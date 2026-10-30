@@ -1180,3 +1180,28 @@
 		L.throw_at(T, dist, 1, L, FALSE)
 		if(prob(40))
 			L.Knockdown(20)
+
+/obj/item/gun/ballistic/twilight_firearm/arquebus/dragon
+	name = "dragon rifle"
+	desc = "Пороховое оружие второго поколения, доработанное анонимным мастером. Удлиненный ствол с прикрученными линзами, позволяет оружию не терять свою мощь на расстоянии."
+	icon = 'modular_twilight_axis/firearms/icons/arquebus/arquebus.dmi' // САЙК СПРАЙТЫ ПОМЕНЯЙ
+	icon_state = "arquebus"
+	item_state = "arquebus"
+	advanced_icon = 'modular_twilight_axis/firearms/icons/arquebus/arquebus.dmi'
+	advanced_icon_norod = 'modular_twilight_axis/firearms/icons/arquebus/arquebus_norod.dmi'
+	effective_range = 12
+
+/obj/item/gun/ballistic/twilight_firearm/arquebus/dragon
+	var/mob/living/carbon/perk_owner
+
+/obj/item/gun/ballistic/twilight_firearm/arquebus/dragon/wield(mob/living/carbon/user, show_message = TRUE)
+	. = ..()
+	if(wielded && !perk_owner && user)
+		perk_owner = user
+		user.change_stat(STATKEY_PER, 2)
+
+/obj/item/gun/ballistic/twilight_firearm/arquebus/dragon/clear_grip_state()
+	. = ..()
+	if(perk_owner)
+		perk_owner.change_stat(STATKEY_PER, -2)
+		perk_owner = null
