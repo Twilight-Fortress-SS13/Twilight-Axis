@@ -4446,6 +4446,7 @@
 #include "modular_twilight_axis\code\modules\spell\spell_types\wizard\projectiles_single\greater_repel.dm"
 #include "modular_twilight_axis\code\modules\spell\spell_types\wizard\buffs_debuffs\shrink.dm"
 #include "modular_twilight_axis\code\modules\spells\spell.dm"
+#include "modular_twilight_axis\code\modules\spells\arrows.dm"
 #include "modular_twilight_axis\code\modules\spells\spell_cooldown.dm"
 #include "modular_twilight_axis\code\modules\spells\soundbreaker.dm"
 #include "modular_twilight_axis\code\modules\spells\shamanic_totem.dm"
