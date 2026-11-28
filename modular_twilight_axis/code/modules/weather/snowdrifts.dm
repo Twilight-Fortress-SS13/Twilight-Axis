@@ -248,6 +248,9 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 		return
 	new /obj/structure/ta_snowdrift(T)
 
+/mob/living
+	var/tmp/ta_snow_step_dir = 0 // TA EDIT
+
 /obj/structure/ta_snowdrift
 	name = "snowdrift"
 	desc = "Слежавшийся снег затрудняет передвижение. Частые шаги постепенно утаптывают тропу."
@@ -271,6 +274,8 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 		return INITIALIZE_HINT_QDEL
 	SSta_snowdrifts.snowdrifts += src
 	RegisterSignal(loc, COMSIG_TURF_CHANGE, PROC_REF(on_snow_turf_change))
+	RegisterSignal(loc, COMSIG_TURF_ENTERED, PROC_REF(on_snow_turf_entered)) // TA EDIT
+	RegisterSignal(loc, COMSIG_TURF_EXITED, PROC_REF(on_snow_turf_exited)) // TA EDIT
 	update_snow_slowdown()
 	update_snow_appearance()
 	update_snow_submersion()
@@ -279,7 +284,7 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 /obj/structure/ta_snowdrift/Destroy()
 	var/turf/open/T = loc
 	if(isturf(loc))
-		UnregisterSignal(loc, COMSIG_TURF_CHANGE)
+		UnregisterSignal(loc, list(COMSIG_TURF_CHANGE, COMSIG_TURF_ENTERED, COMSIG_TURF_EXITED)) // TA EDIT
 	if(istype(T))
 		T.ta_set_snow_slowdown(0)
 	update_snow_submersion(FALSE)
@@ -298,6 +303,31 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 		qdel(src)
 		return
 	update_snow_slowdown()
+
+/obj/structure/ta_snowdrift/proc/on_snow_turf_entered(turf/source, atom/movable/arrived)
+	SIGNAL_HANDLER // TA EDIT START
+	if(!isliving(arrived))
+		return
+	var/mob/living/L = arrived
+	if(L.is_floor_hazard_immune())
+		return
+	if(L.ta_snow_step_dir in list(NORTH, SOUTH, EAST, WEST))
+		register_step(turn(L.ta_snow_step_dir, 180))
+		L.ta_snow_step_dir = 0 // TA EDIT END
+
+/obj/structure/ta_snowdrift/proc/on_snow_turf_exited(turf/source, atom/movable/gone, atom/newloc)
+	SIGNAL_HANDLER // TA EDIT START
+	if(!isliving(gone) || !isturf(newloc))
+		return
+	var/mob/living/L = gone
+	if(L.is_floor_hazard_immune())
+		return
+	var/step_dir = get_dir(source, newloc)
+	if(!(step_dir in list(NORTH, SOUTH, EAST, WEST)))
+		return
+	L.ta_snow_step_dir = step_dir
+	register_step(step_dir) // TA EDIT END
+
 
 /obj/structure/ta_snowdrift/get_mechanics_examine(mob/user)
 	. = ..()
@@ -337,6 +367,7 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 		set_depth(depth + 1)
 	else
 		update_snow_appearance()
+		update_snow_submersion() // TA EDIT
 		if(prob(12))
 			var/turf/open/floor/adjacent = get_step(loc, pick(NORTH, SOUTH, EAST, WEST))
 			SSta_snowdrifts.try_snowfall(adjacent, FALSE)
@@ -355,9 +386,27 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 	update_neighbours(null, previous_depth, depth)
 
 /datum/element/mob_overlay_effect/ta_snow/on_add(datum/source, datum/target)
+	if(isliving(target)) // TA EDIT START
+		var/obj/structure/ta_snowdrift/S
+		if(istype(source, /obj/structure/ta_snowdrift))
+			S = source
+		else if(isturf(source))
+			S = locate(/obj/structure/ta_snowdrift) in source
+		var/mob/living/L = target
+		if(!S || QDELETED(S) || !S.should_sink_living_in_snow(L))
+			return
 	if(istype(target, /obj/structure/fluff/statue) || istype(target, /obj/structure/underworld/carriage_normal) || istype(target, /obj/structure/eoran_pomegranate_tree) || istype(target, /obj/machinery/light/rogue/lanternpost) || istype(target, /obj/structure/fluff/railing/fence) || istype(target, /obj/structure/fluff/psycross))
-		return
+		return // TA EDIT END
 	return ..()
+
+/obj/structure/ta_snowdrift/proc/should_sink_living_in_snow(mob/living/L)
+	if(!L || QDELETED(L)) // TA EDIT START
+		return FALSE
+	if(L.lying || L.buckled || L.is_floor_hazard_immune())
+		return FALSE
+	if(tracks["[SOUTH]"])
+		return FALSE
+	return TRUE // TA EDIT END
 
 /obj/structure/ta_snowdrift/proc/should_sink_in_snow(atom/movable/target)
 	if(!target || target == src || QDELETED(target))
@@ -418,18 +467,10 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 	set_depth(depth - layers_to_melt)
 
 /obj/structure/ta_snowdrift/Crossed(atom/movable/arrived)
-	. = ..()
-	if(isliving(arrived))
-		var/mob/living/L = arrived
-		if(!L.is_floor_hazard_immune())
-			register_step(turn(L.dir, 180))
+	return ..() // TA EDIT
 
 /obj/structure/ta_snowdrift/Uncrossed(atom/movable/gone)
-	. = ..()
-	if(isliving(gone))
-		var/mob/living/L = gone
-		if(!L.is_floor_hazard_immune())
-			register_step(L.dir)
+	return ..() // TA EDIT
 
 /obj/structure/ta_snowdrift/proc/register_step(direction)
 	if(!(direction in list(NORTH, SOUTH, EAST, WEST)))
@@ -442,6 +483,7 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 		update_snow_slowdown()
 	if(!had_track)
 		update_snow_appearance()
+		update_snow_submersion() // TA EDIT
 
 /obj/structure/ta_snowdrift/proc/update_neighbours(obj/structure/ta_snowdrift/ignored, old_depth = 0, new_depth = 0)
 	var/changed_layer = min(old_depth, new_depth) + 1

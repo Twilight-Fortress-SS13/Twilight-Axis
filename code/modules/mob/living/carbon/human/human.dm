@@ -1055,6 +1055,10 @@
 
 /mob/living/carbon/human/update_mobility()
 	. = ..()
+	var/obj/structure/ta_snowdrift/S = locate(/obj/structure/ta_snowdrift) in get_turf(src) // TA EDIT START
+	if(S)
+		SEND_SIGNAL(S, COMSIG_MOB_OVERLAY_FORCE_REMOVE, src)
+		SEND_SIGNAL(S, COMSIG_MOB_OVERLAY_FORCE_UPDATE, src) // TA EDIT END
 	if(!(mobility_flags & MOBILITY_CANSTAND) && mouth?.spitoutmouth)
 		if(stat != DEAD)
 			visible_message(span_warning("[src] spits out [mouth]."))
