@@ -467,6 +467,7 @@
 	deathsight_message = "an acid-scarred depths"
 	detail_text = DETAIL_TEXT_UNDERDARK
 	threat_region = THREAT_REGION_DESERTDARK
+	ceiling_protected = TRUE
 
 /area/rogue/under/desertdark/north
 	name = "Melted Undercity"
@@ -480,6 +481,7 @@
 	droning_sound_night = null
 	detail_text = DETAIL_TEXT_MELTED_UNDERCITY
 	threat_region = THREAT_REGION_DESERTDARK_DEEP
+	ceiling_protected = TRUE
 
 /area/rogue/under/cave/bizbaz
 	name = "Bizzare Bazaare"
@@ -684,6 +686,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	threat_region = THREAT_REGION_DESERTDARK_DEEP
+	ceiling_protected = TRUE
 
 /area/rogue/under/town/sewer/alashur
 	name = "sewer"
@@ -706,3 +709,16 @@
 	warden_area = FALSE
 	ambush_mobs = null
 	threat_region = ""
+
+/area/rogue/under/dungeon/buried_galleon
+	name = "Buried Galleon"
+	loot_budget = LOOT_BUDGET_RH_EAST_MOUNTAINS
+	icon_state = "under"
+	first_time_text = "Buried Galleon"
+	spookysounds = SPOOKY_DUNGEON
+	spookynight = SPOOKY_DUNGEON
+	droning_sound = 'sound/music/area/catacombs.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ambush_mobs = null
+	ceiling_protected = TRUE
