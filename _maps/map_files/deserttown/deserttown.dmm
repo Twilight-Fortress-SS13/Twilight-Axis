@@ -14728,7 +14728,7 @@
 "cMN" = (
 /obj/structure/table/wood/poor/alt,
 /turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "cMR" = (
 /obj/structure/roguewindow/openclose/reinforced{
 	dir = 4
@@ -15230,7 +15230,7 @@
 	pixel_y = 8
 	},
 /turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "cRO" = (
 /obj/structure/mineral_door/wood{
 	name = "Kitchen";
@@ -17195,7 +17195,7 @@
 	pixel_x = 32
 	},
 /turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "dli" = (
 /obj/structure/bars{
 	color = "#755f48";
@@ -22725,7 +22725,7 @@
 "enP" = (
 /obj/structure/roguetent,
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "enW" = (
 /turf/open/floor/carpet/stellar,
 /area/rogue/indoors/town/magician/desert)
@@ -29101,7 +29101,7 @@
 "fzp" = (
 /obj/structure/rack/rogue,
 /turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "fzq" = (
 /obj/item/cushion/desert2,
 /turf/open/floor/carpet/red,
@@ -52273,7 +52273,7 @@
 	pixel_x = 32
 	},
 /turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "jOf" = (
 /obj/structure/mineral_door/wood/donjon/stone{
 	lockid = "inquisition";
@@ -59820,7 +59820,7 @@
 "llw" = (
 /obj/item/reagent_containers/glass/bowl,
 /turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "llx" = (
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/darkpath{
@@ -67321,10 +67321,9 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/desert)
 "mDf" = (
-/turf/closed/wall/mineral/rogue/tent{
-	dir = 1
-	},
-/area/rogue/outdoors/desertdeepwest/above)
+/obj/effect/decal/cleanable/blood/splatter,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/indoors/shelter/desertdeep)
 "mDk" = (
 /obj/structure/flora/roguegrass,
 /obj/machinery/light/roguestreet/walllamp,
@@ -77404,7 +77403,7 @@
 	pixel_y = 5
 	},
 /turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "ouw" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/rock,
 /turf/open/floor/rogue/herringbone{
@@ -86871,7 +86870,7 @@
 	pixel_x = -32
 	},
 /turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "qgY" = (
 /turf/closed/mineral/random/rogue/sandstone/med,
 /area/rogue/under/cave/rhgoblinencampment)
@@ -88943,7 +88942,7 @@
 	dir = 1
 	},
 /turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "qCr" = (
 /obj/structure/spider/stickyweb,
 /obj/structure/spider/stickyweb{
@@ -90187,7 +90186,7 @@
 /obj/structure/table/wood/poor/alt,
 /obj/item/reagent_containers/glass/bowl,
 /turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "qNY" = (
 /obj/structure/underworld/carriage_normal{
 	density = 0;
@@ -100298,7 +100297,7 @@
 	pixel_y = 6
 	},
 /turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "sGl" = (
 /obj/structure/fluff/clock,
 /turf/open/floor/carpet/stellar,
@@ -116461,7 +116460,7 @@
 	pixel_x = -32
 	},
 /turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desertdeepwest/above)
+/area/rogue/indoors/shelter/desertdeep)
 "vCW" = (
 /obj/structure/stairs{
 	dir = 2
@@ -389825,9 +389824,9 @@ lSK
 lSK
 lSK
 lSK
-mDf
-mDf
-mDf
+rIR
+rIR
+rIR
 lSK
 lSK
 vnc
@@ -390135,13 +390134,13 @@ lSK
 lSK
 dEj
 lSK
-krW
-mDf
-mDf
+pZv
+rIR
+rIR
 qCp
-mDf
-mDf
-krW
+rIR
+rIR
+pZv
 lSK
 lSK
 lSK
@@ -390447,13 +390446,13 @@ lSK
 lSK
 lSK
 lSK
-mDf
+rIR
 qNW
 vCK
-eJB
-eJB
+rWN
+rWN
 qgW
-mDf
+rIR
 lSK
 lSK
 lSK
@@ -390758,15 +390757,15 @@ oez
 oez
 lSK
 lSK
-mDf
-mDf
+rIR
+rIR
 ouu
-ahN
+mDf
 llw
-eJB
-eJB
-mDf
-mDf
+rWN
+rWN
+rIR
+rIR
 lSK
 lSK
 lSK
@@ -391070,15 +391069,15 @@ vrp
 lSK
 lSK
 lSK
-mDf
+rIR
 fzp
-eJB
-eJB
+rWN
+rWN
 sGg
-eJB
-eJB
+rWN
+rWN
 fzp
-mDf
+rIR
 lSK
 lSK
 xUA
@@ -391382,15 +391381,15 @@ lSK
 lSK
 lSK
 lSK
-mDf
-mDf
-eJB
+rIR
+rIR
+rWN
 cRK
-eJB
+rWN
 llw
 cMN
-mDf
-mDf
+rIR
+rIR
 lSK
 lSK
 xUA
@@ -391695,13 +391694,13 @@ qFU
 fkl
 lSK
 lSK
-mDf
+rIR
 dlh
-eJB
-eJB
-eJB
+rWN
+rWN
+rWN
 jOe
-mDf
+rIR
 xUA
 lSK
 xUA
@@ -392007,13 +392006,13 @@ lSK
 oez
 lSK
 lSK
-krW
+pZv
+rIR
+rIR
 mDf
-mDf
-ahN
-mDf
-mDf
-krW
+rIR
+rIR
+pZv
 qoa
 xUA
 xUA
@@ -392321,9 +392320,9 @@ lSK
 lSK
 lSK
 lSK
-mDf
+rIR
 enP
-mDf
+rIR
 gHB
 xUA
 xUA
@@ -660792,10 +660791,10 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -661104,10 +661103,10 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -661411,15 +661410,15 @@ kFh
 kFh
 kFh
 kFh
+dwp
+dwp
+dwp
+dwp
 kFh
+dwp
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -661723,15 +661722,15 @@ kFh
 kFh
 kFh
 kFh
+dwp
+dwp
+dwp
+dwp
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -662035,10 +662034,10 @@ kFh
 kFh
 kFh
 kFh
+dwp
 kFh
-kFh
-kFh
-kFh
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -662347,10 +662346,10 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -662659,10 +662658,10 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -663278,10 +663277,10 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -663589,12 +663588,12 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -663901,12 +663900,12 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -664213,12 +664212,12 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -664525,12 +664524,12 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -664837,12 +664836,12 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -665149,12 +665148,12 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
@@ -665461,11 +665460,11 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
+dwp
 dwp
 kFh
 kFh
@@ -665773,11 +665772,11 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
+dwp
 dwp
 kFh
 kFh
@@ -666085,11 +666084,11 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
+dwp
 dwp
 kFh
 kFh
@@ -666397,11 +666396,11 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
+dwp
 dwp
 kFh
 kFh
@@ -666709,11 +666708,11 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
+dwp
 dwp
 kFh
 kFh
@@ -667022,10 +667021,10 @@ kFh
 kFh
 kFh
 kFh
-kFh
-kFh
-kFh
-kFh
+dwp
+dwp
+dwp
+dwp
 kFh
 kFh
 kFh
