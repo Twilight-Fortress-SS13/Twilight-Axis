@@ -30,10 +30,10 @@
 	level = bard_tier
 	switch(bard_tier)
 		if(BARD_T1)
-			maxaudience = 4
-			maxsongs = 2
+			maxaudience = 8 // TA EDIT - ORIGINAL: 4
+			maxsongs = 3 // TA EDIT = ORIGINAL: 2
 		if(BARD_T2)
-			maxaudience = 6
+			maxaudience = 10 // TA EDIT - ORIGINAL: 6
 			maxsongs = 5 // TA EDIT = ORIGINAL: 4
 			rhythm_tracker = new /datum/rhythm_tracker()
 			var/datum/action/cooldown/spell/crescendo/C = new()

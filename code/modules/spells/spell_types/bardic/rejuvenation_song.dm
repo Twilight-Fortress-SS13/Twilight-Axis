@@ -16,9 +16,11 @@
 	duration = 15 SECONDS
 	healing_on_tick = 0.6 // Lesser bard (66%)
 	outline_colour = "#c92f2f"
+	effectedstats = list(STATKEY_CON = BARD_STAT_LESSER)
 
 /datum/status_effect/buff/healing/rejuvenationsong/full
 	healing_on_tick = 1 // Full bard (100%)
+	effectedstats = list(STATKEY_CON = BARD_STAT_FULL)
 
 /datum/status_effect/buff/healing/rejuvenationsong/tick()
 	if(HAS_TRAIT(owner, TRAIT_IRONMAN))
