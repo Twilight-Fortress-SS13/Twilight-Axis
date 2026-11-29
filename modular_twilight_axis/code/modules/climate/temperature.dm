@@ -128,6 +128,8 @@ GLOBAL_VAR_INIT(ta_climate_cold_breath_overlay, mutable_appearance(
 /mob/living/carbon/human/proc/ta_climate_undead_temperature_immune()
 	if(mob_biotypes & MOB_UNDEAD)
 		return TRUE
+	if(is_species(src, /datum/species/dullahan))
+		return TRUE
 	if(istype(src, /mob/living/carbon/human/species/skeleton))
 		return TRUE
 	if(mind && (mind.has_antag_datum(/datum/antagonist/skeleton) || mind.has_antag_datum(/datum/antagonist/lich) || mind.has_antag_datum(/datum/antagonist/vampire) || mind.has_antag_datum(/datum/antagonist/zombie)))
