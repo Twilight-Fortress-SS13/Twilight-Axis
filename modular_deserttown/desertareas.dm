@@ -722,3 +722,30 @@
 	droning_sound_night = null
 	ambush_mobs = null
 	ceiling_protected = TRUE
+
+/area/rogue/under/dungeon/psydon_ages
+	loot_budget = LOOT_BUDGET_RH_FOREST_SOUTH
+	icon_state = "under"
+	spookysounds = SPOOKY_DUNGEON
+	spookynight = SPOOKY_DUNGEON
+	droning_sound = null // TODO: добавить музыку
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ambush_mobs = null
+	ceiling_protected = TRUE
+
+/area/rogue/under/dungeon/psydon_ages/age_500
+	name = "500 Years After Psydon's Death"
+	first_time_text = "500 Years After Psydon's Death"
+
+/area/rogue/under/dungeon/psydon_ages/age_1200
+	name = "1200 Years After Psydon's Death"
+	first_time_text = "1200 Years After Psydon's Death"
+
+/area/rogue/under/dungeon/psydon_ages/age_1526
+	name = "1526 Years After Psydon's Death"
+	first_time_text = "1526 Years After Psydon's Death"
+
+/area/rogue/under/dungeon/psydon_ages/age_2000
+	name = "2000 Years After Psydon's Death"
+	first_time_text = "2000 Years After Psydon's Death"
