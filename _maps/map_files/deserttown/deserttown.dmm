@@ -5388,7 +5388,7 @@
 	dir = 1
 	},
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "bag" = (
 /obj/machinery/light/rogue/candle{
 	pixel_y = -32
@@ -10449,7 +10449,7 @@
 /turf/closed/wall/mineral/rogue/sandbrick{
 	max_integrity = 99900
 	},
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "bXK" = (
 /obj/item/chair/stool/bar/rogue,
 /mob/living/carbon/human/species/dwarfskeleton/ambush/knight,
@@ -17559,7 +17559,7 @@
 "dnl" = (
 /obj/effect/spawner/roguemap/hauntpile,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "dnp" = (
 /obj/structure/roguewindow,
 /obj/structure/window_curtain/old_north_open,
@@ -18968,7 +18968,7 @@
 "dBb" = (
 /obj/structure/deadbody/skeleton,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "dBj" = (
 /obj/structure/fluff/railing/border{
 	dir = 5
@@ -23735,7 +23735,7 @@
 "ews" = (
 /obj/structure/mineral_door/bars,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "ewt" = (
 /obj/structure/table/wood{
 	dir = 1;
@@ -24315,6 +24315,9 @@
 /obj/effect/decal/cleanable/debris/glassy,
 /turf/open/water/river/flow/murk/deep,
 /area/rogue/under/town/sewer/alashur)
+"eCl" = (
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/under/dungeon/desertarena)
 "eCn" = (
 /obj/structure/roguemachine/contractledger{
 	layer = 4;
@@ -24740,7 +24743,7 @@
 "eGR" = (
 /obj/structure/stairs,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "eGS" = (
 /obj/structure/fluff/railing/border/north,
 /turf/open/floor/rogue/wood/nosmooth,
@@ -30336,7 +30339,7 @@
 	max_integrity = 99999
 	},
 /turf/open/floor/rogue/dunes,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "fJk" = (
 /obj/structure/spider/stickyweb,
 /obj/machinery/light/rogue/candle/off/r,
@@ -32670,7 +32673,7 @@
 "ghi" = (
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "ghk" = (
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/town/church)
@@ -33097,7 +33100,7 @@
 "gme" = (
 /obj/machinery/light/rogue/firebowl/standing,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "gmf" = (
 /obj/structure/closet/crate/chest/crate,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
@@ -33808,7 +33811,7 @@
 "gsY" = (
 /obj/machinery/light/rogue/firebowl/standing,
 /turf/open/floor/rogue/lightpath,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "gtc" = (
 /obj/structure/spider/stickyweb{
 	dir = 8;
@@ -39390,7 +39393,7 @@
 "hqB" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "hqD" = (
 /obj/structure/table/wood{
 	icon_state = "tablewood1"
@@ -43574,7 +43577,7 @@
 "ieB" = (
 /obj/effect/decal/cleanable/dirt/cobweb,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "ieD" = (
 /obj/structure/table/wood/long_table/right,
 /obj/effect/decal/cobbleedge{
@@ -45000,7 +45003,7 @@
 /area/rogue/indoors/town/manor/desert)
 "isi" = (
 /turf/open/floor/rogue/lightpath,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "isj" = (
 /obj/effect/landmark/start/hostage,
 /obj/structure/bed/rogue/inn/wool,
@@ -48327,7 +48330,7 @@
 "jaA" = (
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/rogue/dunes,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "jaD" = (
 /mob/living/carbon/human/species/skeleton/npc/easy,
 /turf/open/floor/rogue/dirt/road,
@@ -50289,7 +50292,7 @@
 "jsk" = (
 /obj/structure/mineral_door/bars,
 /turf/open/floor/rogue/lightpath,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "jsq" = (
 /obj/item/natural/poo/horse,
 /turf/open/floor/rogue/dirt/road,
@@ -50354,7 +50357,7 @@
 "jsT" = (
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "jsU" = (
 /obj/structure/fluff/walldeco/painting/queen{
 	pixel_y = 32;
@@ -50746,7 +50749,7 @@
 "jvW" = (
 /obj/effect/decal/cleanable/blood/splatter,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "jwa" = (
 /obj/effect/decal/desertgrassedge,
 /turf/open/floor/rogue/citybrick/citybrick3,
@@ -53851,7 +53854,7 @@
 "jYZ" = (
 /obj/effect/decal/cleanable/dirt/cobweb,
 /turf/open/floor/rogue/lightpath,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "jZa" = (
 /obj/structure/flora/junglebush/large,
 /turf/open/floor/rogue/desert_grass,
@@ -58848,7 +58851,7 @@
 "kYb" = (
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/rogue/lightpath,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "kYg" = (
 /obj/item/natural/worms/leech,
 /obj/item/natural/worms/leech{
@@ -63065,7 +63068,7 @@
 	max_integrity = 99999
 	},
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "lKF" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/bigrat,
 /turf/open/floor/rogue/woodturned/nosmooth,
@@ -66562,7 +66565,7 @@
 "mrd" = (
 /obj/structure/fluff/traveltile/magicportal,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "mrh" = (
 /obj/structure/mineral_door/bars{
 	lockid = "keeper2"
@@ -67235,7 +67238,7 @@
 /area/rogue/indoors/town/tavern/desert)
 "mxM" = (
 /turf/open/floor/rogue/dunes,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "mxS" = (
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/dungeon/psydon_ages/age_2000)
@@ -67385,7 +67388,7 @@
 "myH" = (
 /obj/structure/bed/rogue/shit,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "myI" = (
 /obj/effect/wisp/prestidigitation,
 /turf/open/floor/rogue/greenstone/runed,
@@ -68145,7 +68148,7 @@
 "mGb" = (
 /obj/effect/decal/cleanable/debris,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "mGk" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -83084,7 +83087,7 @@
 "prn" = (
 /obj/item/natural/rock,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "prt" = (
 /obj/structure/stairs/stone{
 	dir = 1
@@ -84780,7 +84783,7 @@
 	pixel_x = -9
 	},
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "pHW" = (
 /obj/effect/decal/cobbleedge{
 	icon_state = "borderfall";
@@ -85756,7 +85759,7 @@
 "pQN" = (
 /obj/structure/bars,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "pQP" = (
 /obj/structure/flora/roguetree/palm{
 	icon_state = "palm2"
@@ -88456,7 +88459,7 @@
 "qqp" = (
 /obj/structure/pillar/sand1,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "qqw" = (
 /obj/structure/table/wood/large_table/north_east,
 /obj/item/rogueweapon/huntingknife/cleaver,
@@ -89878,7 +89881,7 @@
 "qEZ" = (
 /obj/machinery/light/rogue/torchholder/r,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "qFc" = (
 /turf/closed/wall/mineral/rogue/decostone/mossy/end{
 	dir = 8
@@ -91844,7 +91847,7 @@
 /area/rogue/indoors/town/dwarfin/desert)
 "qVZ" = (
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "qWa" = (
 /obj/structure/stairs{
 	dir = 1
@@ -92020,7 +92023,7 @@
 	pixel_x = 9
 	},
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "qXL" = (
 /obj/structure/fluff/walldeco/painting{
 	pixel_x = 32
@@ -97350,7 +97353,7 @@
 "rYC" = (
 /obj/effect/decal/cleanable/blood/tracks,
 /turf/open/floor/rogue/dunes,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "rYE" = (
 /turf/closed/wall/mineral/rogue/pipe,
 /area/rogue/under/cave/abyssor/inner)
@@ -101700,7 +101703,7 @@
 "sNA" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/rogue/cobble,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "sNH" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /turf/open/floor/rogue/grasspurple,
@@ -102014,7 +102017,7 @@
 	max_integrity = 99999
 	},
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "sPY" = (
 /obj/structure/bookcase/random,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -102488,7 +102491,7 @@
 "sUu" = (
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "sUx" = (
 /obj/structure/mineral_door/wood/window,
 /turf/open/floor/rogue/tile{
@@ -105609,7 +105612,7 @@
 	dir = 1
 	},
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "twV" = (
 /obj/effect/wisp/prestidigitation{
 	desc = "A small, fiery ball of light made up of mystical energy.";
@@ -106569,6 +106572,12 @@
 	},
 /turf/open/floor/rogue/grassred,
 /area/rogue/outdoors/desertzoomerzone)
+"tFB" = (
+/turf/closed/wall/mineral/rogue/sandstone{
+	color = "#000000";
+	max_integrity = 99900
+	},
+/area/rogue/under/dungeon/desertarena)
 "tFC" = (
 /obj/structure/bookcase/random/archive,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -114917,7 +114926,7 @@
 /obj/structure/bed/rogue/shit,
 /obj/effect/decal/cleanable/dirt/cobweb,
 /turf/open/floor/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "vdH" = (
 /obj/structure/roguemachine/mail{
 	ournum = 12;
@@ -122672,7 +122681,7 @@
 /area/rogue/under/kingtomb)
 "wFn" = (
 /turf/open/floor/rogue/underworld/space/sparkle_quiet,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "wFo" = (
 /obj/effect/decal/remains/direwolf,
 /turf/open/floor/rogue/dirt,
@@ -130110,7 +130119,7 @@
 /area/rogue/under/cavewet)
 "xXo" = (
 /turf/closed/wall/mineral/rogue/sandbrick,
-/area/rogue)
+/area/rogue/under/dungeon/desertarena)
 "xXs" = (
 /obj/structure/curtain/blue,
 /turf/open/floor/rogue/blocks/stonered/tiny,
@@ -183566,43 +183575,43 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-wwZ
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+eCl
 wwZ
 wwZ
 wwZ
@@ -183874,11 +183883,11 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-wwZ
-wwZ
-tWH
-tWH
+eCl
+eCl
+eCl
+tFB
+tFB
 wFn
 wFn
 wFn
@@ -183913,12 +183922,12 @@ wFn
 wFn
 wFn
 wFn
-tWH
-tWH
-tWH
-wwZ
-wwZ
-wwZ
+tFB
+tFB
+tFB
+eCl
+eCl
+eCl
 wwZ
 wwZ
 wwZ
@@ -184186,10 +184195,10 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-wwZ
-tWH
-tWH
+eCl
+eCl
+tFB
+tFB
 wFn
 wFn
 wFn
@@ -184227,10 +184236,10 @@ wFn
 wFn
 wFn
 wFn
-tWH
-tWH
-wwZ
-wwZ
+tFB
+tFB
+eCl
+eCl
 wwZ
 wwZ
 wwZ
@@ -184498,9 +184507,9 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-tWH
-tWH
+eCl
+tFB
+tFB
 wFn
 wFn
 wFn
@@ -184540,9 +184549,9 @@ wFn
 wFn
 wFn
 wFn
-tWH
-tWH
-wwZ
+tFB
+tFB
+eCl
 wwZ
 wwZ
 wwZ
@@ -184810,8 +184819,8 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-tWH
+eCl
+tFB
 wFn
 wFn
 wFn
@@ -184853,8 +184862,8 @@ wFn
 wFn
 wFn
 wFn
-tWH
-wwZ
+tFB
+eCl
 wwZ
 wwZ
 wwZ
@@ -185122,8 +185131,8 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-tWH
+eCl
+tFB
 wFn
 wFn
 wFn
@@ -185165,8 +185174,8 @@ wFn
 wFn
 wFn
 wFn
-tWH
-wwZ
+tFB
+eCl
 wwZ
 wwZ
 wwZ
@@ -185434,8 +185443,8 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-tWH
+eCl
+tFB
 wFn
 wFn
 wFn
@@ -185477,8 +185486,8 @@ wFn
 wFn
 wFn
 wFn
-tWH
-wwZ
+tFB
+eCl
 wwZ
 wwZ
 wwZ
@@ -185746,8 +185755,8 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
-tWH
+tFB
+tFB
 wFn
 wFn
 wFn
@@ -185789,8 +185798,8 @@ wFn
 wFn
 wFn
 wFn
-tWH
-tWH
+tFB
+tFB
 wwZ
 wwZ
 wwZ
@@ -186058,7 +186067,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -186102,7 +186111,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -186370,7 +186379,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -186414,7 +186423,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -186682,7 +186691,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -186726,7 +186735,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -186994,7 +187003,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -187038,7 +187047,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -187306,7 +187315,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -187350,7 +187359,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -187618,7 +187627,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -187662,7 +187671,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -187930,7 +187939,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -187974,7 +187983,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -188242,7 +188251,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -188286,7 +188295,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -188554,7 +188563,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -188598,7 +188607,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -188866,7 +188875,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -188910,7 +188919,7 @@ xXo
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -189178,7 +189187,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -189222,7 +189231,7 @@ xXo
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -189490,7 +189499,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -189534,7 +189543,7 @@ xXo
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -189802,7 +189811,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -189846,7 +189855,7 @@ xXo
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -190114,7 +190123,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -190158,7 +190167,7 @@ xXo
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -190426,7 +190435,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -190470,7 +190479,7 @@ xXo
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -190738,7 +190747,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -190782,7 +190791,7 @@ xXo
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -191050,7 +191059,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -191094,7 +191103,7 @@ xXo
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -191362,7 +191371,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -191406,7 +191415,7 @@ xXo
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -191674,7 +191683,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -191718,7 +191727,7 @@ xXo
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -191986,7 +191995,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -192030,7 +192039,7 @@ mxM
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -192298,7 +192307,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -192342,7 +192351,7 @@ mxM
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -192610,7 +192619,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -192654,7 +192663,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -192922,7 +192931,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -192966,7 +192975,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -193234,7 +193243,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -193278,7 +193287,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -193546,7 +193555,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -193590,7 +193599,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -193858,7 +193867,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -193902,7 +193911,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -194170,7 +194179,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
+tFB
 wFn
 wFn
 wFn
@@ -194214,7 +194223,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -194482,8 +194491,8 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
-tWH
+tFB
+tFB
 wFn
 wFn
 wFn
@@ -194526,7 +194535,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -194794,8 +194803,8 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-tWH
+eCl
+tFB
 wFn
 wFn
 wFn
@@ -194838,7 +194847,7 @@ wFn
 wFn
 wFn
 wFn
-tWH
+tFB
 wwZ
 wwZ
 wwZ
@@ -195106,8 +195115,8 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-tWH
+eCl
+tFB
 wFn
 wFn
 wFn
@@ -195149,8 +195158,8 @@ wFn
 wFn
 wFn
 wFn
-tWH
-tWH
+tFB
+tFB
 wwZ
 wwZ
 wwZ
@@ -195418,9 +195427,9 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-tWH
-tWH
+eCl
+tFB
+tFB
 wFn
 wFn
 wFn
@@ -195461,8 +195470,8 @@ wFn
 wFn
 wFn
 wFn
-tWH
-wwZ
+tFB
+eCl
 wwZ
 wwZ
 wwZ
@@ -195730,9 +195739,9 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-wwZ
-tWH
+eCl
+eCl
+tFB
 wFn
 wFn
 wFn
@@ -195773,8 +195782,8 @@ wFn
 wFn
 wFn
 wFn
-tWH
-wwZ
+tFB
+eCl
 wwZ
 wwZ
 wwZ
@@ -196042,9 +196051,9 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-wwZ
-tWH
+eCl
+eCl
+tFB
 wFn
 wFn
 wFn
@@ -196084,9 +196093,9 @@ wFn
 wFn
 wFn
 wFn
-tWH
-tWH
-wwZ
+tFB
+tFB
+eCl
 wwZ
 wwZ
 wwZ
@@ -196354,10 +196363,10 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-wwZ
-tWH
-tWH
+eCl
+eCl
+tFB
+tFB
 wFn
 wFn
 wFn
@@ -196395,10 +196404,10 @@ wFn
 wFn
 wFn
 wFn
-tWH
-tWH
-wwZ
-wwZ
+tFB
+tFB
+eCl
+eCl
 wwZ
 wwZ
 wwZ
@@ -196666,11 +196675,11 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
-wwZ
-wwZ
-tWH
-tWH
+eCl
+eCl
+eCl
+tFB
+tFB
 wFn
 wFn
 wFn
@@ -196706,11 +196715,11 @@ wFn
 wFn
 wFn
 wFn
-tWH
-tWH
-wwZ
-wwZ
-wwZ
+tFB
+tFB
+eCl
+eCl
+eCl
 wwZ
 wwZ
 wwZ
@@ -196982,43 +196991,43 @@ wwZ
 wwZ
 wwZ
 wwZ
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
-tWH
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
+tFB
 wwZ
 wwZ
 wwZ
