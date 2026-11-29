@@ -248,8 +248,28 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 		return
 	new /obj/structure/ta_snowdrift(T)
 
+/mob
+	var/tmp/ta_snow_levitating = FALSE
+
+/mob/proc/ta_ignores_snow()
+	return ta_snow_levitating || is_floor_hazard_immune()
+
 /mob/living
 	var/tmp/ta_snow_step_dir = 0 // TA EDIT
+
+/mob/living/proc/ta_set_snow_levitation(enabled)
+	if(ta_snow_levitating == enabled)
+		return
+	ta_snow_levitating = enabled
+	ta_snow_step_dir = 0
+	if(QDELETED(src))
+		return
+	var/turf/T = get_turf(src)
+	update_turf_movespeed(T)
+	var/obj/structure/ta_snowdrift/S = locate(/obj/structure/ta_snowdrift) in T
+	if(S && !QDELETED(S))
+		SEND_SIGNAL(S, COMSIG_MOB_OVERLAY_FORCE_REMOVE, src)
+		SEND_SIGNAL(S, COMSIG_MOB_OVERLAY_FORCE_UPDATE, src)
 
 /obj/structure/ta_snowdrift
 	name = "snowdrift"
@@ -309,7 +329,7 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 	if(!isliving(arrived))
 		return
 	var/mob/living/L = arrived
-	if(L.is_floor_hazard_immune())
+	if(L.ta_ignores_snow())
 		return
 	if(L.ta_snow_step_dir in list(NORTH, SOUTH, EAST, WEST))
 		register_step(turn(L.ta_snow_step_dir, 180))
@@ -320,7 +340,7 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 	if(!isliving(gone) || !isturf(newloc))
 		return
 	var/mob/living/L = gone
-	if(L.is_floor_hazard_immune())
+	if(L.ta_ignores_snow())
 		return
 	var/step_dir = get_dir(source, newloc)
 	if(!(step_dir in list(NORTH, SOUTH, EAST, WEST)))
@@ -402,7 +422,7 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 /obj/structure/ta_snowdrift/proc/should_sink_living_in_snow(mob/living/L)
 	if(!L || QDELETED(L)) // TA EDIT START
 		return FALSE
-	if(L.lying || L.buckled || L.is_floor_hazard_immune())
+	if(L.lying || L.buckled || L.ta_ignores_snow())
 		return FALSE
 	if(tracks["[SOUTH]"])
 		return FALSE
