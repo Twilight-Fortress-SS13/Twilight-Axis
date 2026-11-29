@@ -23,6 +23,43 @@
 			message += "<B>Their core lies silent...</B>"
 		else
 			message += "<B>Their core hums with lyfe.</B>"
+
+	if(ishuman(src) && user.get_skill_level(/datum/skill/misc/medicine) >= SKILL_LEVEL_EXPERT) ///ВО ИМЯ СОХРАНЕНИЯ СРЕДНЕВЕКОВЫХ ВАЙБОВ
+		var/mob/living/carbon/human/patient = src
+		if(stat >= DEAD || HAS_TRAIT(patient, TRAIT_FAKEDEATH) || HAS_TRAIT(patient, TRAIT_NOBREATH))
+			message += "<B>I'm listening to their chest, but I can't hear any breathing...</B>"
+		else if(!patient.getorganslot(ORGAN_SLOT_LUNGS))
+			message += "<B>[patient] has no lungs!</B>"
+		else
+			var/breathing_description
+			if(isdwarfmountain(patient))
+				breathing_description = "Their breathing is deep and rumbling."
+			else if(iself(patient))
+				breathing_description = "Their breathing is quiet and measured."
+			else if(isgoblinp(patient))
+				breathing_description = "Their breathing sounds puerile."
+			else if(isdracon(patient))
+				breathing_description = "I cannot pick their breathing through their thick scales!"
+			else if(isaxian(patient))
+				breathing_description = "Their breaths are so weak, I could barely hear them."
+			else if(patient.stat >= UNCONSCIOUS)
+				breathing_description = "Their breathing is slow and irregular."
+
+			if(breathing_description)
+				message += "<B>[breathing_description]</B>"
+			else
+				message += "<B>Even vesicular breath sounds are heard over the entire surface of their chest.</B>"
+
+			if(patient.has_flaw(/datum/charflaw/addiction/smoker))
+				message += "<B>I could also catch a dry, buzzing wheezing in their lungs...</B>"
+			if(patient.has_status_effect(/datum/status_effect/buff/ozium))
+				message += "<B>[patient]'s breathing is abnormally slow and calm.</B>"
+			if(patient.has_status_effect(/datum/status_effect/buff/moondust) || patient.has_status_effect(/datum/status_effect/buff/moondust_purest))
+				message += "<B>[patient]'s breathing is abnormally fast!</B>"
+			if(patient.has_status_effect(/datum/status_effect/buff/druqks))
+				message += "<B>[patient]'s breathing is irregular, both in pace and depth.</B>"
+			if(patient.get_stress_amount() >= 11)
+				message += "<B>[patient]'s breathing is fast and deep under heavy stress.</B>"
 	var/list/soul_message = soul_examine(user)
 	if(length(soul_message))
 		message += soul_message
