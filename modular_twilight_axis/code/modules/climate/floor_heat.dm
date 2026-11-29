@@ -71,6 +71,18 @@ GLOBAL_VAR_INIT(heat_count, 0)
 		remove_heat_source(F)
 	. = clamp(., 0, 5)
 
+
+/turf/open/floor/AfterChange(flags)
+	. = ..()
+	for(var/obj/machinery/light/rogue/F in src)
+		if(!QDELETED(F) && F.on && F.heat_level > 0)
+			F.update_turf_heat()
+	for(var/D in GLOB.cardinals)
+		var/turf/open/floor/T = get_step(src, D)
+		if(isfloorturf(T) && T.heat > 0)
+			GLOB.hot_floors[T] = TRUE
+			start_heat_ticking()
+
 /proc/heat_tick()
 	set waitfor = FALSE
 	GLOB.heat_count++

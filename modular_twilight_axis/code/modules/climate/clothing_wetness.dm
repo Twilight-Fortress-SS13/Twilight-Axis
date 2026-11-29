@@ -5,6 +5,16 @@ GLOBAL_LIST_EMPTY(ta_climate_active_clothing)
 	var/ta_climate_metal_heat = 0
 	var/ta_climate_mixed_material = FALSE
 	var/ta_climate_exposure_registered = FALSE
+	var/ta_climate_wetness_immune = FALSE
+
+/obj/item/clothing/suit/roguetown/armor/manual
+	ta_climate_wetness_immune = TRUE
+
+/obj/item/clothing/suit/roguetown/armor/regenerating/skin
+	ta_climate_wetness_immune = TRUE
+
+/obj/item/clothing/suit/roguetown/armor/skin_armor
+	ta_climate_wetness_immune = TRUE
 
 /obj/item/clothing/suit/roguetown/armor/brigandine
 	ta_climate_mixed_material = TRUE
@@ -20,8 +30,11 @@ GLOBAL_LIST_EMPTY(ta_climate_active_clothing)
 /obj/item/clothing/proc/ta_climate_is_metal()
 	return ta_climate_has_metal() && !ta_climate_is_mixed_material()
 
+/obj/item/clothing/proc/ta_climate_can_get_wet()
+	return !ta_climate_wetness_immune && !ta_climate_is_metal()
+
 /obj/item/clothing/proc/ta_climate_rain_gain(amount)
-	if(ta_climate_is_metal())
+	if(!ta_climate_can_get_wet())
 		return 0
 	if(ta_climate_is_mixed_material())
 		return max(1, round(amount * 0.6))
@@ -94,7 +107,7 @@ SUBSYSTEM_DEF(ta_clothing_wetness)
 /obj/item/clothing/proc/ta_climate_refresh_exposure()
 	if(QDELETED(src))
 		return
-	var/needs_exposure = isturf(loc) || ta_climate_has_metal()
+	var/needs_exposure = ta_climate_has_metal() || (isturf(loc) && !ta_climate_wetness_immune)
 	if(needs_exposure != ta_climate_exposure_registered)
 		ta_climate_exposure_registered = needs_exposure
 		if(needs_exposure)
@@ -168,7 +181,7 @@ SUBSYSTEM_DEF(ta_clothing_wetness)
 	ta_climate_soak_from_turf()
 
 /obj/item/clothing/proc/ta_climate_soak_from_turf()
-	if(ta_climate_is_metal())
+	if(!ta_climate_can_get_wet())
 		ta_climate_set_wetness(0)
 		return FALSE
 	if(!istype(loc, /turf/open/water))
@@ -195,7 +208,7 @@ SUBSYSTEM_DEF(ta_clothing_wetness)
 	return TRUE
 
 /obj/item/clothing/proc/ta_climate_set_wetness(amount)
-	wetness = ta_climate_is_metal() ? 0 : clamp(round(amount), 0, 100)
+	wetness = ta_climate_can_get_wet() ? clamp(round(amount), 0, 100) : 0
 	if(wetness > 0)
 		GLOB.ta_climate_damp_clothing |= src
 	else
