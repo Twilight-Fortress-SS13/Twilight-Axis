@@ -894,8 +894,23 @@
 	if(on)
 		var/mob/living/carbon/human/H = user
 		if(ishuman(H))
+			if(H.doing || H.stat || !Adjacent(H) || H.bodytemperature >= BODYTEMP_NORMAL_MAX || H.ta_climate_undead_temperature_immune()) // TA EDIT START
+				return TRUE
 			H.visible_message(span_info("[H] warms [user.p_their()] hand near the fire."))
-			H.ta_climate_warm_from_source(75) // TA EDIT
+			var/list/warming = list(world.time, 75)
+			do_after(H, 10 SECONDS, target = src, extra_checks = CALLBACK(src, PROC_REF(ta_climate_warm_hands_tick), H, warming))
+			return TRUE // TA EDIT END
+
+/obj/machinery/light/rogue/campfire/proc/ta_climate_warm_hands_tick(mob/living/carbon/human/H, list/warming)
+	if(QDELETED(src) || !on || QDELETED(H) || H.stat || !Adjacent(H))
+		return FALSE
+	var/elapsed = world.time - warming[1]
+	if(elapsed >= 1 SECONDS && warming[2] > 0)
+		var/amount = min(warming[2], 7.5 * elapsed / (1 SECONDS))
+		warming[1] = world.time
+		warming[2] -= amount
+		H.ta_climate_warm_from_source(amount)
+	return TRUE
 
 /obj/machinery/light/rogue/campfire/process()
 	..()
