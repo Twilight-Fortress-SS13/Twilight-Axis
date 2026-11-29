@@ -694,7 +694,8 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 						to_chat(src, span_warning("I can't sleep like this. My armor is burdening me."))
 						fallingas = TRUE
 					// TA start begin - TAT system
-					if(HAS_TRAIT(src, TRAIT_NUDE_SLEEPER) && (H.wear_armor || H.wear_pants || H.wear_shirt || H.wear_wrists || H.cloak || H.gloves || H.shoes))
+					if(HAS_TRAIT(src, TRAIT_NUDE_SLEEPER) && ((H.wear_armor && !istype(H.wear_armor, /obj/item/clothing/suit/roguetown/armor/manual)) || // TA EDIT
+						(H.wear_shirt && !istype(H.wear_shirt, /obj/item/clothing/suit/roguetown/armor/manual)) || H.wear_pants || H.wear_wrists || H.cloak || H.gloves || H.shoes)) // TA EDIT
 						message = "I am unable to sleep in clothes. I should remove them."
 						if(!fallingas)
 							to_chat(src, span_warning(message))
