@@ -134,7 +134,7 @@
 	fire_act()
 
 /obj/machinery/light/rogue/attackby(obj/item/W, mob/living/user, params)
-	if(on && heat_level > 0 && istype(W, /obj/item/clothing)) // TA EDIT
+	if(on && heat_level > 0 && istype(W, /obj/item/clothing) && !istype(W, /obj/item/clothing/mask/cigarette)) // TA EDIT
 		var/obj/item/clothing/C = W // TA EDIT
 		C.ta_climate_dry_over_fire(src, user) // TA EDIT
 		return TRUE // TA EDIT
