@@ -735,19 +735,19 @@
 	ceiling_protected = TRUE
 
 /area/rogue/under/dungeon/psydon_ages/age_500
-	name = "500 Years After Psydon's Death"
+	name = "500 Years Years of New Order"
 	first_time_text = "500 Years of New Order"
 
 /area/rogue/under/dungeon/psydon_ages/age_1200
-	name = "1200 Years After Psydon's Death"
+	name = "1200 Years Years of New Order"
 	first_time_text = "1200 Years of New Order"
 
 /area/rogue/under/dungeon/psydon_ages/age_1526
-	name = "1526 Years After Psydon's Death"
+	name = "1526 Years Years of New Order"
 	first_time_text = "1526 Years of New Order"
 
 /area/rogue/under/dungeon/psydon_ages/age_2000
-	name = "2000 Years After Psydon's Death"
+	name = "2000 Years Years of New Order"
 	first_time_text = "2000 Years of New Order"
 
 /area/rogue/under/dungeon/desertarena
