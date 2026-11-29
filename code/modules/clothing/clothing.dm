@@ -322,6 +322,8 @@
 
 /obj/item/clothing/MouseDrop(atom/over_object)
 	. = ..()
+	if(!. || QDELETED(src)) // TA EDIT
+		return // TA EDIT
 	var/mob/M = usr
 
 	if(!M.incapacitated() && loc == M && istype(over_object, /atom/movable/screen/inventory/hand))
