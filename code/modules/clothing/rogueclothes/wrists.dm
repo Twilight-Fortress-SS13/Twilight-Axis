@@ -57,7 +57,7 @@
 
 /obj/item/clothing/wrists/roguetown/bracers/gold
 	name = "golden bracers"
-	desc = "A resplendant pair of golden vambraces, further padded with besilked sleeves. Each halve is marked with a holy sigil, sloped upwards to help catch-and-reflect sunlight into the eyes of unsuspecting assailants."
+	desc = "A resplendent pair of golden vambraces, further padded with besilked sleeves. Each halve is marked with a holy sigil, sloped upwards to help catch-and-reflect sunlight into the eyes of unsuspecting assailants."
 	icon_state = "goldbracers"
 	item_state = "goldbracers"
 	body_parts_covered = ARMS | HANDS //Experimental, but should compliment the cost. Let all handhitters fear your presence.. for exactly five strikes.
@@ -120,7 +120,7 @@
 		user.visible_message(span_warning("[user] stops reshaping [src]."))
 		return
 
-/obj/item/clothing/wrists/roguetown/bracers/aalloy
+/obj/item/clothing/wrists/roguetown/bracers/ancient/decrepit
 	name = "decrepit bracers"
 	desc = "Rotted metal cuffings, bound across the wrists. Don't bother counting the tallies left behind by their former legionnaires; none of them ever returned from the battlefields."
 	max_integrity = ARMOR_INT_SIDE_DECREPIT
@@ -131,7 +131,7 @@
 	smeltresult = /obj/item/ingot/aaslag
 	anvilrepair = null
 
-/obj/item/clothing/wrists/roguetown/bracers/paalloy
+/obj/item/clothing/wrists/roguetown/bracers/ancient
 	name = "ancient bracers"
 	desc = "Polished gilbranze cuffings, clasped around the wrists. Through ascension, the chains of mortality are broken; and only through death will the spirit be ready to embrace divinity."
 	icon_state = "ancientbracers"
@@ -139,7 +139,7 @@
 
 /obj/item/clothing/wrists/roguetown/bracers/bronze
 	name = "bronze wristguards"
-	desc = "Padded with hide and cuffed to comfort the joints, these bronze plates fit perfectly around both forearms. Your fingers tingle with an unspoken purpose, as the bracers clasp into place; primordial, yet everclear."
+	desc = "Padded with hide and cuffed to comfort the joints, these bronze plates fit perfectly around both forearms. Your fingers tingle with an unspoken purpose, as the bracers clasp into place; primordial, yet ever-clear."
 	icon_state = "bronzebracers"
 	body_parts_covered = ARMS | HANDS //Experimental, but should play well with the increased durability.
 	smeltresult = /obj/item/ingot/bronze
@@ -238,7 +238,7 @@
 
 /obj/item/clothing/wrists/roguetown/bracers/cloth/naledi
 	name = "sojourner's wrappings"
-	desc = "Sheared burlap and cloth, meticulously fashioned around the forearms. Naledian-trained monks rarely share the same fatalistic mindset as their Otavan cousins, and - consequency - tend to be averse with binding their wrists in jagged thorns. Unbloodied fingers tend to work far better with the arcyne, too. </br>'..And so, the great tears that they wept when it took its last breath, the rain of the Weeper, is what marked this era of silence. Fools would tell you that Psydon has died, that they splintered into ‘ten smaller fragments', but that does not make sense. They are everything within and without, they are beyond size and shape. How can everything become something? No, they have merely turned their ear from us. They mourn, for their greatest child and their worst..'"
+	desc = "Sheared burlap and cloth, meticulously fashioned around the forearms. Naledian-trained monks rarely share the same fatalistic mindset as their Otavan cousins, and - consequently - tend to be averse with binding their wrists in jagged thorns. Unbloodied fingers tend to work far better with the arcyne, too. </br>'..And so, the great tears that they wept when it took its last breath, the rain of the Weeper, is what marked this era of silence. Fools would tell you that Psydon has died, that they splintered into ‘ten smaller fragments', but that does not make sense. They are everything within and without, they are beyond size and shape. How can everything become something? No, they have merely turned their ear from us. They mourn, for their greatest child and their worst..'"
 	color = "#48443B"
 
 /obj/item/clothing/wrists/roguetown/bracers/cloth/gladiator
@@ -417,9 +417,9 @@
 
 //
 
-/obj/item/clothing/wrists/roguetown/bracers/aalloy/chain
+/obj/item/clothing/wrists/roguetown/bracers/ancient/decrepit/chain
 	name = "decrepit chain sleeves"
-	desc = "Coverings of rotted metal maille, fashioned from hundreds of interlinked rings. An aura of decaying harlotry eminates from these sleeves. \
+	desc = "Coverings of rotted metal maille, fashioned from hundreds of interlinked rings. An aura of decaying harlotry emanates from these sleeves. \
 	</br>I can adjust these sleeves to hang further down, rather than simply hugging my wrists."
 	icon_state = "ancientchainsleevesalt"
 	item_state = "ancientchainsleevesalt"
@@ -431,7 +431,7 @@
 	equip_sound = 'sound/foley/equip/equip_armor_chain.ogg'
 	var/wrapped = FALSE
 
-/obj/item/clothing/wrists/roguetown/bracers/aalloy/chain/attack_right(mob/user)
+/obj/item/clothing/wrists/roguetown/bracers/ancient/decrepit/chain/attack_right(mob/user)
 	. = ..()
 	if(!wrapped)
 		icon_state = "ancientchainsleeves"
@@ -452,14 +452,14 @@
 		playsound(user, 'sound/foley/equip/chain_equip.ogg', 50, TRUE)
 		wrapped = FALSE
 
-/obj/item/clothing/wrists/roguetown/bracers/aalloy/chain/ComponentInitialize()
+/obj/item/clothing/wrists/roguetown/bracers/ancient/decrepit/chain/ComponentInitialize()
 	AddComponent(/datum/component/armour_filtering/negative, TRAIT_FENCERDEXTERITY)
 	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
 	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FREEBLADEDEXTERITY)
 
-/obj/item/clothing/wrists/roguetown/bracers/paalloy/chain
+/obj/item/clothing/wrists/roguetown/bracers/ancient/chain
 	name = "ancient chain sleeves"
-	desc = "Coverings of polished gilbranze-maille, fashioned from hundreds of interlinked rings. An aura of undying harlotry eminates from these sleeves. \
+	desc = "Coverings of polished gilbranze-maille, fashioned from hundreds of interlinked rings. An aura of undying harlotry emanates from these sleeves. \
 	</br>I can adjust these sleeves to hang further down, rather than simply hugging my wrists."
 	icon_state = "ancientchainsleevesalt"
 	item_state = "ancientchainsleevesalt"
@@ -471,7 +471,7 @@
 	equip_sound = 'sound/foley/equip/equip_armor_chain.ogg'
 	var/wrapped = FALSE
 
-/obj/item/clothing/wrists/roguetown/bracers/paalloy/chain/attack_right(mob/user)
+/obj/item/clothing/wrists/roguetown/bracers/ancient/chain/attack_right(mob/user)
 	. = ..()
 	if(!wrapped)
 		icon_state = "ancientchainsleeves"
@@ -492,14 +492,14 @@
 		playsound(user, 'sound/foley/equip/chain_equip.ogg', 50, TRUE)
 		wrapped = FALSE
 
-/obj/item/clothing/wrists/roguetown/bracers/paalloy/chain/ComponentInitialize()
+/obj/item/clothing/wrists/roguetown/bracers/ancient/chain/ComponentInitialize()
 	AddComponent(/datum/component/armour_filtering/negative, TRAIT_FENCERDEXTERITY)
 	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
 	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FREEBLADEDEXTERITY)
 
 /obj/item/clothing/wrists/roguetown/bracers/iron/chain
 	name = "iron chain sleeves"
-	desc = "Coverings of iron maille, fashioned from hundreds of interlinked rings. An aura of traditional harlotry eminates from these sleeves. \
+	desc = "Coverings of iron maille, fashioned from hundreds of interlinked rings. An aura of traditional harlotry emanates from these sleeves. \
 	</br>I can adjust these sleeves to hang further down, rather than simply hugging my wrists."
 	icon_state = "ichainsleevesalt"
 	item_state = "ichainsleevesalt"
@@ -539,7 +539,7 @@
 
 /obj/item/clothing/wrists/roguetown/bracers/bronze/chain
 	name = "bronze chain sleeves"
-	desc = "Coverings of bronze maille, fashioned from hundreds of interlinked rings. An aura of antiqual harlotry eminates from these sleeves. \
+	desc = "Coverings of bronze maille, fashioned from hundreds of interlinked rings. An aura of antiqual harlotry emanates from these sleeves. \
 	</br>I can adjust these sleeves to hang further down, rather than simply hugging my wrists."
 	icon_state = "bchainsleevesalt"
 	item_state = "bchainsleevesalt"
@@ -580,7 +580,7 @@
 
 /obj/item/clothing/wrists/roguetown/bracers/chain
 	name = "chain sleeves"
-	desc = "Coverings of steel maille, fashioned from hundreds of interlinked rings. An aura of inexplicable harlotry eminates from these sleeves. \
+	desc = "Coverings of steel maille, fashioned from hundreds of interlinked rings. An aura of inexplicable harlotry emanates from these sleeves. \
 	</br>I can adjust these sleeves to hang further down, rather than simply hugging my wrists."
 	icon_state = "chainsleevesalt"
 	item_state = "chainsleevesalt"
@@ -627,6 +627,7 @@
 	item_state = "matthiosbracers"
 	smeltresult = /obj/item/ingot/component/matthios
 	unenchantable = TRUE
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/clothing/wrists/roguetown/bracers/matthios/Initialize(mapload)
 	. = ..()
@@ -650,6 +651,7 @@
 	armor_class = ARMOR_CLASS_MEDIUM
 	smeltresult = /obj/item/ingot/component/zizo
 	unenchantable = TRUE
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/clothing/wrists/roguetown/bracers/zizo/Initialize(mapload)
 	. = ..()
@@ -669,6 +671,7 @@
 	item_state = "graggarbracers"
 	smeltresult = /obj/item/ingot/component/graggar
 	unenchantable = TRUE
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/clothing/wrists/roguetown/bracers/graggar/Initialize(mapload)
 	. = ..()
@@ -709,6 +712,7 @@
 	resistance_flags = FIRE_PROOF
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 150
 	smeltresult = /obj/item/ingot/component/baotha
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/clothing/wrists/roguetown/bracers/leather/baotha/Initialize(mapload)
 	. = ..()

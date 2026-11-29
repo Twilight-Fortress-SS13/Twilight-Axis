@@ -82,7 +82,7 @@
 		return
 	var/turf/target_turf = get_step(user, user.dir)
 	if(!target_turf || target_turf.density || !user.CanReach(target_turf))
-		to_chat(user, span_warning("I need some room to to flip the content of [src] onto."))
+		to_chat(user, span_warning("I need some room to flip the content of [src] onto."))
 		return
 	var/obj/item/storage/bag/tray/tray = locate() in target_turf
 	var/obj/structure/table/table = locate() in target_turf
@@ -167,7 +167,7 @@
 /datum/intent/mace/strike/pan
 	hitsound = list('sound/combat/hits/blunt/frying_pan(1).ogg', 'sound/combat/hits/blunt/frying_pan(2).ogg', 'sound/combat/hits/blunt/frying_pan(3).ogg', 'sound/combat/hits/blunt/frying_pan(4).ogg')
 
-/obj/item/cooking/pan/aalloy
+/obj/item/cooking/pan/decrepit
 	name = "decrepit pan"
 	desc = "Rotted metal, wrought into a handheld griddle. Just a little oil's more than enough to slicken the surprisingly-unmarred surface."
 	icon_state = "apan"

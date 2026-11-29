@@ -76,7 +76,7 @@
 	name = "Regret"
 	desc = "People bring the small flames of their wishes together... to keep them from burning out, we cast our own flames into the biggest fire we can find. But you know... I didn't bring a flame with me. As for me, maybe I just wandered up to the campfire to warm myself a little..."
 	icon_state = "eiren"
-	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon = 'modular_twilight_axis/icons/obj/items/donor_weapons_64.dmi'
 	max_blade_int = 240
 	wdefense = 4
 	force = 14
@@ -300,9 +300,29 @@
 //Etruscan design cloak resprite
 
 /obj/item/clothing/cloak/poncho/dittocloak
+	name = "etruscan design cloak"
+	desc = "A overly fancy and nicely designed Cloak with what appears to be Etruscan silks. Looks expensive."
+	detail_tag = "_detail"
+	altdetail_tag = "_detailalt"
+	adjustable = CAN_CADJUST
+	alternate_worn_layer = 9.9 // okay look this is weird but its to cover hair :)
+	color = CLOTHING_WHITE
+	detail_color = CLOTHING_WHITE
+	altdetail_color = CLOTHING_WHITE
 	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
 	sleeved = 'modular_twilight_axis/icons/clothing/onmob/donor_sleeves_armor.dmi'
+	icon_state = "dittocloak"
+	item_state = "dittocloak"
+	sleevetype = "dittocloak"
+	nodismemsleeves = TRUE
+	flags_inv = HIDEBOOB
+
+/obj/item/clothing/cloak/poncho/dittocloak
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/donor_sleeves_armor.dmi'
+	flags_inv = HIDEBOOB
 
 /obj/item/clothing/cloak/poncho/dittocloak/Initialize()
 	. = ..()
@@ -1094,3 +1114,520 @@
 		props["wy"] = -1
 		props["ex"] = 0
 		props["ey"] = -1
+
+/obj/item/clothing/head/roguetown/helmet/bascinet/apostle/aventail/grandmaster
+	name = "\improper Knight-Abbot's heavy burgonet"
+	desc = "The Demon's Legion fell before them, like wheat before the swinging scythe. </br>However, the Demon's armies were numberless.</br> \
+	A sea of death, forever coming and marching in flame-borne fervour, crashed upon the Lord and his army in waves."
+	item_state = "dasfox_apostleburgeonet_t"
+	icon_state = "dasfox_apostleburgeonet_t"
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/clothing/suit/roguetown/armor/plate/full/robed/grandmaster
+	name = "\improper Knight-Abbot's plated raiment"
+	desc = "At the Demon's word, the sky grew crimson from flame. At our Lord's, the sound of ten thousand swords rang from their scabbards.</br> \
+	A great hymn rose over the blood-slaked fields, muddy from corpse and rain alike:</br> 'To Endure is to be Holy, as Our Lord is. Be as Him!'"
+	item_state = "dasfox_robedplate"
+	icon_state = "dasfox_robedplate"
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/donor_sleeves_armor.dmi'
+	allowed_sex = list(FEMALE)
+
+/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/fluted/robed/grandmaster
+	name = "\improper Knight-Abbot's plated raiment"
+	desc = "At the Demon's word, the sky grew crimson from flame. At our Lord's, the sound of ten thousand swords rang from their scabbards.</br> \
+	A great hymn rose over the blood-slaked fields, muddy from corpse and rain alike:</br> 'To Endure is to be Holy, as Our Lord is. Be as Him!'"
+	item_state = "dasfox_robedplate"
+	icon_state = "dasfox_robedplate"
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/donor_sleeves_armor.dmi'
+	allowed_sex = list(FEMALE)
+
+/obj/item/clothing/head/roguetown/helmet/bascinet/apostle/grandmaster
+	name = "\improper Knight-Abbot's heavy burgonet"
+	desc = "The Demon's Legion fell before them, like wheat before the swinging scythe. </br>However, the Demon's armies were numberless.</br> \
+	A sea of death, forever coming and marching in flame-borne fervour, crashed upon the Lord and his army in waves."
+	item_state = "dasfox_apostleburgeonet"
+	icon_state = "dasfox_apostleburgeonet"
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/clothing/head/roguetown/helmet/grandmaster_habit
+	name = "\improper Knight-Abbot's habited burgonet"
+	desc = "The Demon's Legion fell before them, like wheat before the swinging scythe. </br>However, the Demon's armies were numberless.</br> \
+	A sea of death, forever coming and marching in flame-borne fervour, crashed upon the Lord and his army in waves."
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	icon_state = "dasfox_habitburgeonet"
+	item_state = "dasfox_habitburgeonet"
+	detail_tag = "_detail"
+	altdetail_tag = "_detailalt"
+	detail_color = CLOTHING_WHITE
+	altdetail_color = CLOTHING_WHITE
+	adjustable = CAN_CADJUST
+	emote_environment = 3
+	body_parts_covered = FULL_HEAD
+	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDESNOUT
+	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH
+	block2add = FOV_BEHIND
+	smeltresult = /obj/item/ingot/steel
+	smelt_bar_num = 2
+	stack_fovs = TRUE
+
+/obj/item/clothing/head/roguetown/helmet/grandmaster_habit/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/head/roguetown/helmet/grandmaster_habit/ComponentInitialize()
+	..()
+	AddComponent(/datum/component/adjustable_clothing, (HEAD|EARS|HAIR), (HIDEEARS|HIDEHAIR), null, 'sound/items/visor.ogg', null, UPD_HEAD)
+	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
+	AddComponent(/datum/component/armour_filtering/negative, TRAIT_FENCERDEXTERITY)
+
+/obj/item/clothing/head/roguetown/helmet/grandmaster_habit/update_icon()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[get_detail_state(icon_state)][detail_tag]"))
+		pic.appearance_flags = RESET_COLOR
+		if(get_detail_color())
+			pic.color = get_detail_color()
+		add_overlay(pic)
+	if(get_altdetail_tag())
+		var/mutable_appearance/pic2 = mutable_appearance(icon(icon, "[get_detail_state(icon_state)][altdetail_tag]"))
+		pic2.appearance_flags = RESET_COLOR
+		if(get_altdetail_color())
+			pic2.color = get_altdetail_color()
+		add_overlay(pic2)
+
+/obj/item/clothing/head/roguetown/helmet/grandmaster_habit/aventail
+	item_state = "dasfox_habitburgeonet_t"
+	icon_state = "dasfox_habitburgeonet_t"
+	adjustable = CAN_CADJUST
+	emote_environment = 3
+	body_parts_covered = FULL_HEAD|NECK
+	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR
+	block2add = FOV_RIGHT|FOV_LEFT
+	max_integrity = ARMOR_INT_HELMET_HEAVY_STEEL + ARMOR_INT_HELMET_HEAVY_ADJUSTABLE_PENALTY
+	smeltresult = /obj/item/ingot/steel
+	smelt_bar_num = 2
+	armor_class = ARMOR_CLASS_HEAVY
+
+/obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/dasfox
+	name = "archaic ceremonial valkyrhelm"
+	desc = "A winged and angular helm of archaic design, tracing its lineage back to the Celestial Empire's fall. \
+		House Timbermere makes sole use of its design within Azuria, claiming it as their heritage right. \
+		This one has been gilded by Astrata's own colors, with a hand-woven plume atop to bear heraldic colors."
+	icon_state = "valkyrhelm"
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/dasfox/attackby(obj/item/W, mob/living/user, params)
+	..()
+	if(!(istype(W, /obj/item/natural/feather) && !detail_tag))
+		return
+	var/choice = input(user, "Choose a color.", "Plume") as anything in COLOR_MAP
+	user.visible_message(span_warning("[user] adds [W] to [src]."))
+	user.transferItemToLoc(W, src, FALSE, FALSE)
+	detail_color = COLOR_MAP[choice]
+	detail_tag = "_detail"
+	update_icon()
+	if(loc == user && ishuman(user))
+		var/mob/living/carbon/H = user
+		H.update_inv_head()
+
+/obj/item/clothing/neck/roguetown/psicross/astrata/dasfox
+	name = "defiled Astratan periapt"
+	desc = "This golden-lashed eye atop a blade was once a periapt of Astrata, \
+	used in prayer and reverence of Her Tyrannical Light. This one has been damaged heavily, \
+	and near-shattered- and is bound together by cloth and silver wires. \
+	In lieu of its former nature, it now serves as amulet or attachment to armor due to the braided wire to be \
+	utilized as a chain."
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	icon_state = "astrata_periapt"
+
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/dasfox
+	name = "archaic ceremonial cuirass"
+	desc = "A cuirass and tasset set of archaic design, tracing its lineage back to the Celestial Empire's fall. \
+		House Timbermere makes sole use of its design within Azuria, claiming it as their heritage right. \
+		This one has been gilded by Astrata's own colors atop a sleeved surcoat to bear heraldic colors."
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	icon_state = "archaiccuirass"
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/donor_sleeves_armor.dmi'
+	detail_tag = "_det"
+	detail_color = CLOTHING_WHITE
+	boobed = FALSE
+	boobed_detail = FALSE
+
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/dasfox/update_icon()
+	cut_overlays()
+	if(!get_detail_tag())
+		return
+	var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+	pic.appearance_flags = RESET_COLOR
+	if(get_detail_color())
+		pic.color = get_detail_color()
+	add_overlay(pic)
+
+/obj/item/clothing/head/roguetown/helmet/bascinet/apostle/aventail/ComponentInitialize()
+	AddComponent(/datum/component/adjustable_clothing, (HEAD|EARS|HAIR|MOUTH|NECK), (HIDEEARS|HIDEHAIR), null, 'sound/items/visor.ogg', null, UPD_HEAD)
+	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
+	AddComponent(/datum/component/armour_filtering/negative, TRAIT_FENCERDEXTERITY)
+
+/obj/item/rogueweapon/example/eiren_sabre
+	name = "Lunae"
+	desc = "Two blades, one forged in Noc's light, a soothing breath of clarity. Here, and here alone, were moon and fire ever together."
+	icon_state = "eiren2"
+	icon = 'modular_twilight_axis/icons/obj/items/donor_weapons.dmi'
+	sheathe_icon = "eiren2"
+
+/obj/item/rogueweapon/example/eiren_sabre_alt
+	name = "Cinis"
+	desc = "Two blades, the other born of Astrata's ire, a raging flame of passion. Here, and here alone, were fates severed and torn."
+	icon_state = "eiren3"
+	icon = 'modular_twilight_axis/icons/obj/items/donor_weapons.dmi'
+	sheathe_icon = "eiren3"
+
+/obj/item/rogueweapon/example/eiren_greatsword
+	name = "Regret"
+	desc = "People bring the small flames of their wishes together... to keep them from burning out, we cast our own flames into the biggest fire we can find. But you know... I didn't bring a flame with me. As for me, maybe I just wandered up to the campfire to warm myself a little..."
+	icon_state = "eiren"
+	icon = 'modular_twilight_axis/icons/obj/items/donor_weapons_64.dmi'
+	bigboy = TRUE
+
+/obj/item/rogueweapon/eirenxiv/eirensword
+	name = "stygian longsword"
+	desc = "A finely crafted steel longsword, its design perfectly combining elegance and practicality. Quenched in white oil, refined by the dwarves of Hammerhold, the blade holds a darker hue than usual."
+	icon_state = "eirensword"
+	icon = 'modular_twilight_axis/icons/obj/items/donor_weapons_64.dmi'
+	sheathe_icon = "eirensword"
+	bigboy = TRUE
+
+/obj/item/rogueweapon/woodstaff/implement/morto
+	base_implement_name = null
+	name = "Frozen Vow"
+	desc = "A magic staff sheathed in dark ice and crowned with flawless blortz gems of exceptional purity. Each crystalline facet drinks in the arcane energy that would otherwise dissipate into the air with every spell, preserving it within the frozen metal before returning it to its wielder. Extremely cold to the touch."
+	icon_state = "mystralstaff"
+	icon = 'modular_twilight_axis/icons/obj/items/donor_weapons_64.dmi'
+
+/obj/item/rogueweapon/woodstaff/implement/grand/magos/morto
+	base_implement_name = null
+	name = "Frozen Vow"
+	desc = "A magic staff sheathed in dark ice and crowned with flawless blortz gems of exceptional purity. Each crystalline facet drinks in the arcane energy that would otherwise dissipate into the air with every spell, preserving it within the frozen metal before returning it to its wielder. Extremely cold to the touch."
+	icon_state = "mystralstaff"
+	icon = 'modular_twilight_axis/icons/obj/items/donor_weapons_64.dmi'
+
+/obj/item/clothing/suit/roguetown/shirt/dress/silkdress/donator_mortosasye_deepcutdress
+	name = "deep cut dress"
+	desc = "A daring dress with a deep V-cut neckline, secured at the sides by sleek, fitted fabric straps. It is tailored to its owner specific measurements. It seems to have a light coat of frost."
+	icon_state = "mortosasye_deepcutdress"
+	item_state = "mortosasye_deepcutdress"
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	color = null
+	allowed_sex = list(FEMALE)
+
+/obj/item/clothing/suit/roguetown/shirt/dress/silkdress/donator_mortosasye_sunrisegown
+	name = "sunrise gown"
+	desc = "A beautiful gown that seems to shimmer with the light of a rising sun, almost abnormally radiant."
+	icon_state = "mortosasye_sunrisegown"
+	item_state = "mortosasye_sunrisegown"
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	color = null
+	allowed_sex = list(FEMALE)
+
+/obj/item/clothing/head/roguetown/crown/serpcrown/mortosuncrown
+	name = "sun crown"
+	article = null
+	desc = "A far too extravagant crown made of gold, sporting a rontz at the center. The metal has been shaped to resemble sunrays."
+	replace_existing_roguemachine_crown = TRUE
+	icon_state = "mortosasye_suncrown"
+	item_state = "mortosasye_suncrown"
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/obj/items/donor_weapons_64.dmi'
+	worn_x_dimension = 64
+	worn_y_dimension = 64
+
+/obj/item/clothing/head/roguetown/circlet/donator_mortosasye_golddiadem
+	name = "gold diadem"
+	desc = "A simple diadem sporting a diamond-shape at the center, made of gold. It is a simple, yet elegant piece of jewelry - passed down through generations of the Xulu noble house."
+	icon_state = "mortosasye_golddiadem"
+	item_state = "mortosasye_golddiadem"
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/obj/items/donor_weapons_64.dmi'
+	worn_x_dimension = 64
+	worn_y_dimension = 64
+
+/obj/item/herbseed/tulip
+	name = "tulip seeds"
+	seed_identity = "tulip seeds"
+	makes_herb = /obj/structure/flora/roguegrass/herb/tulip
+
+/obj/item/herbseed/tulip/black
+	name = "black tulip seeds"
+	seed_identity = "black tulip seeds"
+	makes_herb = /obj/structure/flora/roguegrass/herb/tulip/black
+
+/obj/item/storage/belt/rogue/pouch/tulip_seeds
+	name = "pouch of tulip seeds"
+	desc = "A small pouch of tulip seeds."
+	populate_contents = list(
+	/obj/item/herbseed/tulip,
+	/obj/item/herbseed/tulip,
+	/obj/item/herbseed/tulip,
+	/obj/item/herbseed/tulip,
+	)
+
+/obj/item/storage/belt/rogue/pouch/tulip_seeds/black
+	name = "pouch of black tulip seeds"
+	desc = "A small pouch of black tulip seeds."
+	populate_contents = list(
+	/obj/item/herbseed/tulip/black,
+	/obj/item/herbseed/tulip/black,
+	/obj/item/herbseed/tulip/black,
+	/obj/item/herbseed/tulip/black,
+	)
+
+/obj/structure/flora/roguegrass/herb/tulip
+	name = "tulip"
+	desc = "Originally a white tulip turned blue by the arcane experiments of the Grenzelhoft sages. Symbolizes passion and wisdom, admired amongst the empire's royalty and mages."
+	icon = 'modular_twilight_axis/icons/misc/tulpans.dmi'
+	icon_state = "tulip_flower"
+	herbtype = /obj/item/alch/tulip
+
+/obj/structure/flora/roguegrass/herb/tulip/black
+	name = "black tulip"
+	desc = "This specific flower grows exclusively in the most deep and obscure corners of the Underdark and while can be grown on the surface's soil any seeds extracted from it would turn to ash. That said, there are still a few foolish, desperate or brave who would venture for them and come back."
+	icon_state = "tulip_black_flower"
+	herbtype = /obj/item/alch/tulip/black
+
+/obj/item/alch/tulip
+	name = "tulip"
+	desc = "A blue flower purified by mana and will."
+	icon = 'modular_twilight_axis/icons/misc/tulpans.dmi'
+	icon_state = "tulip"
+	item_state = "tulip"
+	mob_overlay_icon = 'modular_twilight_axis/icons/misc/tulpans.dmi'
+	sellprice = SELLPRICE_HERB_COMMON
+	slot_flags = null
+
+/obj/item/alch/tulip/black
+	name = "black tulip"
+	desc = "An exceptionally rare and elegant flower, seemingly surrounded by mystery."
+	icon_state = "tulip_black"
+	item_state = "tulip_black"
+
+/obj/item/bouquet/tulip
+	name = "tulip bouquet"
+	desc = "Blue tulips bundled together with string and a scrap of parchment. Said to bring wisdom to whoever is handed one."
+	icon = 'modular_twilight_axis/icons/misc/tulpans.dmi'
+	item_state = "tulip_bouquet"
+	icon_state = "tulip_bouquet"
+
+/obj/item/bouquet/tulip/black
+	name = "black tulip bouquet"
+	desc = "Black tulips bundled together with string and a scrap of parchment. Beautiful, and more than a little unsettling."
+	item_state = "tulip_black_bouquet"
+	icon_state = "tulip_black_bouquet"
+
+/datum/crafting_recipe/roguetown/bouquet_tulip
+	name = "tulip bouquet"
+	result = /obj/item/bouquet/tulip
+	reqs = list(/obj/item/alch/tulip = 4,
+				/obj/item/natural/fibers = 2,
+				/obj/item/paper/scroll = 1)
+	craftdiff = 0
+	verbage_simple = "arranged"
+	verbage = "arranges"
+
+/datum/crafting_recipe/roguetown/bouquet_black_tulip
+	name = "black tulip bouquet"
+	result = /obj/item/bouquet/tulip/black
+	reqs = list(/obj/item/alch/tulip/black = 4,
+				/obj/item/natural/fibers = 2,
+				/obj/item/paper/scroll = 1)
+	craftdiff = 0
+	verbage_simple = "arranged"
+	verbage = "arranges"
+
+/datum/alch_grind_recipe/tulip_seed
+	name = "Herb Seed (Tulip)"
+	valid_input = /obj/item/alch/tulip
+	valid_outputs = list(/obj/item/herbseed/tulip = 1)
+
+/datum/alch_grind_recipe/black_tulip_seed
+	name = "Herb Seed (Black Tulip)"
+	valid_input = /obj/item/alch/tulip/black
+	valid_outputs = list(/obj/item/natural/ash = 1)
+
+/obj/item/clothing/suit/roguetown/armor/plate/white_knight
+	name = "white-armored knight armor"
+	desc = ""
+	icon_state = "white_knight_armour"
+	item_state = "white_knight_armour"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	sleevetype = null
+	boobed = FALSE
+
+/obj/item/clothing/suit/roguetown/armor/plate/fluted/white_knight
+	name = "white-armored knight armor"
+	desc = ""
+	icon_state = "white_knight_armour"
+	item_state = "white_knight_armour"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	sleevetype = null
+	boobed = FALSE
+
+/obj/item/clothing/suit/roguetown/armor/plate/full/white_knight
+	name = "white-armored knight armor"
+	desc = ""
+	icon_state = "white_knight_armour"
+	item_state = "white_knight_armour"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	sleevetype = null
+	boobed = FALSE
+
+/obj/item/clothing/suit/roguetown/armor/plate/full/fluted/white_knight
+	name = "white-armored knight armor"
+	desc = ""
+	icon_state = "white_knight_armour"
+	item_state = "white_knight_armour"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	sleevetype = null
+	boobed = FALSE
+
+/obj/item/clothing/suit/roguetown/armor/plate/iron/white_knight
+	name = "white-armored knight armor"
+	desc = ""
+	icon_state = "white_knight_armour"
+	item_state = "white_knight_armour"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	sleevetype = null
+	boobed = FALSE
+
+/obj/item/clothing/suit/roguetown/armor/plate/full/iron/white_knight
+	name = "white-armored knight armor"
+	desc = ""
+	icon_state = "white_knight_armour"
+	item_state = "white_knight_armour"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	sleevetype = null
+	boobed = FALSE
+
+/obj/item/clothing/suit/roguetown/armor/plate/blacksteel/white_knight
+	name = "white-armored knight armor"
+	desc = ""
+	icon_state = "white_knight_armour"
+	item_state = "white_knight_armour"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	sleevetype = null
+	boobed = FALSE
+
+/obj/item/clothing/suit/roguetown/armor/plate/blacksteel/modern/white_knight
+	name = "white-armored knight armor"
+	desc = ""
+	icon_state = "white_knight_armour"
+	item_state = "white_knight_armour"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	sleevetype = null
+	boobed = FALSE
+
+/obj/item/clothing/suit/roguetown/armor/plate/full/blacksteel/white_knight
+	name = "white-armored knight armor"
+	desc = ""
+	icon_state = "white_knight_armour"
+	item_state = "white_knight_armour"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	sleevetype = null
+	boobed = FALSE
+
+/obj/item/clothing/suit/roguetown/armor/plate/full/blacksteel/modern/white_knight
+	name = "white-armored knight armor"
+	desc = ""
+	icon_state = "white_knight_armour"
+	item_state = "white_knight_armour"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	sleevetype = null
+	boobed = FALSE
+
+
+/obj/item/clothing/head/roguetown/helmet/heavy/white_knight
+	name = "white-armored knight helmet"
+	desc = ""
+	icon_state = "white_knight_helmet"
+	item_state = "white_knight_helmet"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	flags_inv = HIDE_HEADTOP|HIDEFACE|HIDESNOUT
+
+
+/obj/item/clothing/gloves/roguetown/plate/white_knight
+	name = "white-armored knight gauntlets"
+	desc = ""
+	icon_state = "white_knight_gloves"
+	item_state = "white_knight_gloves"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	sleeved = null
+	sleevetype = null
+
+
+/obj/item/clothing/shoes/roguetown/boots/armor/white_knight
+	name = "white-armored knight greaves"
+	desc = ""
+	icon_state = "white_knight_greaves"
+	item_state = "white_knight_greaves"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+
+
+/obj/item/clothing/cloak/cape/white_knight
+	name = "white-armored knight cape"
+	desc = ""
+	icon_state = "white_knight_cape"
+	item_state = "white_knight_cape"
+	icon = 'modular_twilight_axis/icons/clothing/white_knight.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/white_knight.dmi'
+	color = null
+	sleeved = null
+	sleevetype = null
+	boobed = FALSE
+

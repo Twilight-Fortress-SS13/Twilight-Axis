@@ -53,7 +53,7 @@
 
 /obj/item/clothing/under/roguetown/skirt/baotha
 	name = "saccharine fauldcoat"
-	desc = "Even as her sister gasped in despair and Ravox yelled in righteous fury, Baotha was born; her ploy was complete. She was cast out without protest. The Eleven became the Ten."
+	desc = "Even as her people gasped in despair, Baotha was reborn. The reign of the Last Empress of the Elves had lasted for the grand period of fifteen minutes." //TA EDIT
 	armor = ARMOR_PADDED
 	icon_state = "baothaskirt"
 	chunkcolor = "#6d1c87"
@@ -62,6 +62,7 @@
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 150
 	body_parts_covered = GROIN | LEGS
 	smeltresult = /obj/item/ingot/component/baotha
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/clothing/under/roguetown/skirt/baotha/Initialize(mapload)
 	. = ..()
@@ -79,7 +80,7 @@
 
 /obj/item/clothing/under/roguetown/skirt/courtphysician
 	name = "sanguine skirt"
-	desc = "An elegant velvet skirt that does you no good when running to someones aid."
+	desc = "An elegant velvet skirt that does you no good when running to someone's aid."
 	icon_state = "docskirt"
 	item_state = "docskirt"
 	icon = 'icons/roguetown/clothing/special/courtphys.dmi'

@@ -1,4 +1,5 @@
 /datum/antagonist/lich
+	overrides_forlorne_vice = TRUE
 	name = "Lich"
 	roundend_category = "Lich"
 	antagpanel_category = "Lich"
@@ -54,11 +55,19 @@
 		TRAIT_SILVER_WEAK,
 		TRAIT_UNCONVERTIBLE,
 		TRAIT_NOWW,
-		TRAIT_BADTRAINER
+		TRAIT_BADTRAINER,
+		TRAIT_NONAMESTEAL
 		)
 
 /datum/antagonist/lich/get_antag_cap_weight()
 	return 3
+
+/datum/antagonist/lich/is_banned(mob/M)
+	if(ishuman(M))
+		var/mob/living/carbon/human/H = M
+		if(tat_is_pliant_roundstart_character(H))
+			return TRUE
+	return ..()
 
 /datum/antagonist/lich/on_gain()
 	owner.unknow_all_people() //ancient lich, nobody knows them
@@ -382,11 +391,11 @@
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		if(H.patron.type == /datum/patron/inhumen/zizo) //DIVINITY. ASCENSION. ZIZO. ZIZO. ZIZO.
-			. += span_rose("A crystalline fragment of divinity, used by Lyches to thwart death's grasp. If a Lych's incarnation is slain, they will be resurrected wherever their nearest phylactrey happens to be, destroying it in the process. Lyches can only be slain, permenantly, once all phylactries linked to their spirit have been destroyed.")
+			. += span_rose("A crystalline fragment of divinity, used by Lyches to thwart death's grasp. If a Lych's incarnation is slain, they will be resurrected wherever their nearest phylactery happens to be, destroying it in the process. Lyches can only be slain, permanently, once all phylacteries linked to their spirit have been destroyed.")
 		else if(H.patron.type == /datum/patron/divine/necra || H.patron.type == /datum/patron/divine/astrata || H.patron.type == /datum/patron/divine/undivided) //Tennites think Necra's getting your soul (hah) and in their eyes your divinity is false, because they're baised towards their masters.
-			. += span_rose("A crystalline fragment of false divinity, used by Lyches to thwart Necra's grasp. If a Lych's incarnation is slain, they will be resurrected wherever their nearest phylactrey happens to be, destroying it in the process. Lyches can only be slain, permenantly, once all phylactries linked to their spirit have been destroyed.")
+			. += span_rose("A crystalline fragment of false divinity, used by Lyches to thwart Necra's grasp. If a Lych's incarnation is slain, they will be resurrected wherever their nearest phylactery happens to be, destroying it in the process. Lyches can only be slain, permanently, once all phylacteries linked to their spirit have been destroyed.")
 		else if(H.patron.type == /datum/patron/old_god) //Psydonites are moderately neutral, as they are wildcards, your divinity is self-made. Interpretation is up to you.
-			. += span_rose("A crystalline fragment of self-made divinity, used by Lyches to thwart death's grasp. If a Lych's incarnation is slain, they will be resurrected wherever their nearest phylactrey happens to be, destroying it in the process. Lyches can only be slain, permenantly, once all phylactries linked to their spirit have been destroyed.")
+			. += span_rose("A crystalline fragment of self-made divinity, used by Lyches to thwart death's grasp. If a Lych's incarnation is slain, they will be resurrected wherever their nearest phylactery happens to be, destroying it in the process. Lyches can only be slain, permanently, once all phylacteries linked to their spirit have been destroyed.")
 
 /obj/item/phylactery/proc/be_consumed(timer)
 	var/offset = prob(50) ? -2 : 2
@@ -413,22 +422,22 @@
 	recharge_time = 20 SECONDS
 
 /obj/effect/proc_holder/spell/self/lich_announce/cast(list/targets, mob/user)
-	if(user.stat)
+	if(user.stat || !user.mind) // TA EDIT
 		return FALSE
 
+	var/datum/mind/commander = user.mind // TA EDIT
 	var/calltext = sanitize(input(user, "Send Your Will To Your Undead", "UNDEAD ANNOUNCE") as text|null)
-	if(!calltext)
+	if(!calltext || QDELETED(src) || QDELETED(user) || user.stat || user.mind != commander || commander.current != user) // TA EDIT
 		return FALSE
 
-	for(var/datum/antagonist/A in GLOB.antagonists)
-		if(!A.owner)
+	log_game("LICH COMMAND: [user.real_name] ([user.ckey]) commanded their minions: \"[calltext]\"") // TA EDIT START
+	for(var/mob/living/recipient in GLOB.player_list)
+		if(QDELETED(recipient) || !recipient.client || recipient.stat == DEAD || recipient.mind?.current != recipient)
 			continue
-		if(!istype(A, /datum/antagonist/skeleton) && !istype(A, /datum/antagonist/lich))
+		if(recipient != user && (!(recipient.mob_biotypes & MOB_UNDEAD) || recipient.mind.lich_command_master?.resolve() != commander))
 			continue
-		var/datum/mind/skele = A.owner
-		log_game("LICH COMMAND: [user.real_name] ([user.ckey]) commanded their minions: \"[calltext]\"")
-		to_chat(skele.current, span_narsie("[span_purple(user.real_name)] shrieks out their commandment: <b>\"[calltext]\"</b>"))
-		skele.current.playsound_local(get_turf(A.owner), 'sound/misc/deadbell.ogg', 50, FALSE)
+		to_chat(recipient, span_narsie("[span_purple(user.real_name)] shrieks out their commandment: <b>\"[calltext]\"</b>"))
+		recipient.playsound_local(get_turf(recipient), 'sound/misc/deadbell.ogg', 50, FALSE, pressure_affected = FALSE) // TA EDIT END
 
 	..()
 

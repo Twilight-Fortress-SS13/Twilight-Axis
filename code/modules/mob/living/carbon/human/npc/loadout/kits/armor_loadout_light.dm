@@ -74,15 +74,16 @@
 	gloves = /obj/item/clothing/gloves/roguetown/leather
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
 
-//** BRIGANDINE **//
-
-/datum/npc_loadout/armor/light/brigandine
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/brigandine
-	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
-	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
-	pants = /obj/item/clothing/under/roguetown/brigandinelegs
-	gloves = /obj/item/clothing/gloves/roguetown/leather
-	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
+/datum/npc_loadout/armor/light/skeleton_caster
+	head = /obj/item/clothing/head/roguetown/roguehood/black
+	mask = /obj/item/clothing/mask/rogue/facemask/ancient/decrepit //face protection
+	shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/ancient/decrepit
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/cloth/lich
+	gloves = /obj/item/clothing/gloves/roguetown/bandages //shittier version used for this
+	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded/dark
+	pants = /obj/item/clothing/under/roguetown/trou/leather
+	shoes = /obj/item/clothing/shoes/roguetown/sandals/ancient/decrepit
 
 //** BANDIT LIGHT **//
 
@@ -105,7 +106,11 @@
 
 //** BOG DESERTER **//
 
-/datum/npc_loadout/armor/light/brigandine/deserter
+/datum/npc_loadout/armor/light/leather/deserter
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	neck = /obj/item/clothing/neck/roguetown/coif
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	head = list(

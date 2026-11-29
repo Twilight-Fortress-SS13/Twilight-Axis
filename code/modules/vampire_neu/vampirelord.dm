@@ -69,9 +69,9 @@
 	ADD_TRAIT(H, TRAIT_NOMOOD, TRAIT_GENERIC) //Stops you getting moodnuked and dropping your weapon non-stop. I didn't want to have to give them this off-the-bat but after seeing this happen, yeaaaah.
 	ADD_TRAIT(H, TRAIT_BADTRAINER, TRAIT_GENERIC) //legendary skill antag, we don't want our skill level to backfire or end up training allies into master swordsmen
 	//remove problematic traits we can somehow roundstart with
-	REMOVE_TRAIT(H, TRAIT_SHIRTLESS, TRAIT_GENERIC)
-	REMOVE_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC) //no mage stuff
-	REMOVE_TRAIT(H, TRAIT_LEYLINE_ATTUNEMENT, TRAIT_GENERIC)
+	REMOVE_TRAIT(H, TRAIT_SHIRTLESS, null)
+	REMOVE_TRAIT(H, TRAIT_ARCYNE, null) //no mage stuff
+	REMOVE_TRAIT(H, TRAIT_LEYLINE_ATTUNEMENT, null)
 	H.update_move_intent_slowdown()
 
 /datum/antagonist/vampire/lord/greet()
@@ -166,7 +166,7 @@
 			continue
 		possible[member.real_name] = member
 	if(!length(possible))
-		to_chat(src, span_warning("You have no subordinates to punish , assign them in the clan menu!"))
+		to_chat(src, span_warning("You have no subordinates to punish, assign them in the clan menu!"))
 		return
 	var/name_choice = input(src, "Who to punish?", "PUNISHMENT") as null|anything in possible
 	if(!name_choice)
@@ -336,7 +336,7 @@
 /obj/item/clothing/suit/roguetown/armor/plate/vampire/get_examine_highlight_status() //best armor in the game, it shouldn't be worn lightly
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, HERESYDESC_VAMPIRE)
 
-/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy/vampire
+/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/ancient/vampire
 	name = "ancient ceremonial vestments"
 	desc = "An ornate aketon, woven from crimson silk and worn beneath a layer of enchanted gilbranze maille. Vheslyn, and Zizo had both failed in their pursuits - yet, the ancient truths they left behind were more valuable than lyfe itself. It's time to show them all how a Lord truly gets it done."
 	icon_state = "vhauberk"
@@ -348,11 +348,11 @@
 	smeltresult = /obj/item/ingot/vampire
 	unenchantable = TRUE //Its pretty much near-perfect protection, you do not need this.
 
-/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy/vampire/Initialize(mapload)
+/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/ancient/vampire/Initialize(mapload)
 	..()
 	add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = GLOW_COLOR_VAMPIRIC, "alpha" = 180, "size" = 1)) //Enchanted look.
 
-/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy/vampire/get_examine_highlight_status() //best armor in the game, it shouldn't be worn lightly
+/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/ancient/vampire/get_examine_highlight_status() //best armor in the game, it shouldn't be worn lightly
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, HERESYDESC_VAMPIRE)
 
 /obj/item/clothing/under/roguetown/platelegs/vampire
@@ -420,7 +420,7 @@
 /obj/item/clothing/gloves/roguetown/chain/vampire/get_examine_highlight_status() //best armor in the game, it shouldn't be worn lightly
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, HERESYDESC_VAMPIRE)
 
-/obj/item/clothing/wrists/roguetown/bracers/paalloy/vampire
+/obj/item/clothing/wrists/roguetown/bracers/ancient/vampire
 	name = "ancient ceremonial bracers"
 	desc = "Enchanted gilbranze cuffings, clasped around the wrists. They call it a 'curse', but what would they know? What would they have in five hundred years? Would the oh-so-valiant heroes truly accept death, or would they see the pointlessness in besmirching eternal lyfe?"
 	icon_state = "vbracers"
@@ -430,14 +430,14 @@
 	unenchantable = TRUE //Its pretty much near-perfect protection, you do not need this.
 	throw_on_break = FALSE //We only get one set.
 
-/obj/item/clothing/wrists/roguetown/bracers/paalloy/vampire/Initialize(mapload)
+/obj/item/clothing/wrists/roguetown/bracers/ancient/vampire/Initialize(mapload)
 	..()
 	add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = GLOW_COLOR_VAMPIRIC, "alpha" = 180, "size" = 1)) //Enchanted look.
 
-/obj/item/clothing/wrists/roguetown/bracers/paalloy/vampire/get_examine_highlight_status() //best armor in the game, it shouldn't be worn lightly
+/obj/item/clothing/wrists/roguetown/bracers/ancient/vampire/get_examine_highlight_status() //best armor in the game, it shouldn't be worn lightly
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, HERESYDESC_VAMPIRE)
 
-/obj/item/clothing/neck/roguetown/gorget/paalloy/vampire
+/obj/item/clothing/neck/roguetown/gorget/ancient/vampire
 	name = "ancient ceremonial gorget"
 	desc = "A neckguard of enchanted gilbranze. Though a vampyre needn't air to lyve, they most certainly need a spine."
 	icon_state = "vgorget"
@@ -447,11 +447,11 @@
 	unenchantable = TRUE //Its pretty much near-perfect protection, you do not need this.
 	throw_on_break = FALSE //We only get one set.
 
-/obj/item/clothing/neck/roguetown/gorget/paalloy/vampire/Initialize(mapload)
+/obj/item/clothing/neck/roguetown/gorget/ancient/vampire/Initialize(mapload)
 	..()
 	add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = GLOW_COLOR_VAMPIRIC, "alpha" = 180, "size" = 1)) //Enchanted look.
 
-/obj/item/clothing/neck/roguetown/gorget/paalloy/vampire/get_examine_highlight_status() //best armor in the game, it shouldn't be worn lightly
+/obj/item/clothing/neck/roguetown/gorget/ancient/vampire/get_examine_highlight_status() //best armor in the game, it shouldn't be worn lightly
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, HERESYDESC_VAMPIRE)
 
 /obj/item/clothing/head/roguetown/helmet/heavy/vampire

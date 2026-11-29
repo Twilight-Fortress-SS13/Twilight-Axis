@@ -4,6 +4,8 @@
 #define HEAVY_AMMO_SPEED	3.5
 #define HEAVY_AMMO_CHARGE	1.5
 #define MIN_SCATTER_RANGE	1
+#define SLING_AIM	-10
+#define HEAVY_AIM	-25
 
 // Slings - 1x Charge Time, 2x ammo capacity in pouch
 // Never penetrate armor, it is meant to win by attrition, so it starts off with
@@ -81,11 +83,7 @@
 	. = ..()
 	inscription = pick(sling_inscriptions)
 
-/obj/item/ammo_casing/caseless/rogue/sling_bullet/aalloy/Initialize(mapload)
-	. = ..()
-	inscription = pick(sling_inscriptions)
-
-/obj/item/ammo_casing/caseless/rogue/sling_bullet/paalloy/Initialize(mapload)
+/obj/item/ammo_casing/caseless/rogue/sling_bullet/ancient/Initialize(mapload)
 	. = ..()
 	inscription = pick(sling_inscriptions)
 
@@ -114,17 +112,17 @@
 	projectile_type = /obj/projectile/bullet/reusable/sling_bullet/bronze
 	icon_state = "bronze_sling_bullet"
 
-/obj/item/ammo_casing/caseless/rogue/sling_bullet/aalloy
+/obj/item/ammo_casing/caseless/rogue/sling_bullet/ancient/decrepit
 	name = "decrepit sling bullet"
 	desc = "A pellet of rotted metal. The alloy flakes apart in your grasp, staining the palm with flecks of brown-and-red."
-	projectile_type = /obj/projectile/bullet/reusable/sling_bullet/aalloy
+	projectile_type = /obj/projectile/bullet/reusable/sling_bullet/ancient/decrepit
 	icon_state = "ancient_sling_bullet"
 	color = "#bb9696"
 
-/obj/item/ammo_casing/caseless/rogue/sling_bullet/paalloy
+/obj/item/ammo_casing/caseless/rogue/sling_bullet/ancient
 	name = "ancient sling bullet"
 	desc = "A pellet of polished gilbranze. The bigger they are, the harder they'll fall; be it Man or God."
-	projectile_type = /obj/projectile/bullet/reusable/sling_bullet/paalloy
+	projectile_type = /obj/projectile/bullet/reusable/sling_bullet/ancient
 	icon_state = "ancient_sling_bullet"
 
 /obj/item/ammo_casing/caseless/rogue/sling_bullet/iron
@@ -148,6 +146,7 @@
 	intdamfactor = BLUNT_DEFAULT_INT_DAMAGEFACTOR // Slings are meant to break armor so this will help
 	flag = "blunt"
 	speed = 0.4
+	aim_mod = SLING_AIM
 
 /obj/projectile/bullet/sling_bullet/on_hit(atom/target)
 	. = ..()
@@ -160,7 +159,7 @@
 		var/mob/living/T = target
 		if(T.stat != DEAD) // If theyre alive
 			skill_multiplier = 4
-	if(skill_multiplier && can_train_combat_skill(L, /datum/skill/combat/slings, SKILL_LEVEL_LEGENDARY))
+	if(skill_multiplier && can_train_combat_skill(L, /datum/skill/combat/slings, SKILL_LEVEL_EXPERT))
 		L.mind.add_sleep_experience(/datum/skill/combat/slings, L.STAINT * skill_multiplier)
 
 /obj/projectile/bullet/reusable/sling_bullet //parent for proper reusable sling bullets
@@ -178,6 +177,7 @@
 	woundclass = BCLASS_BLUNT
 	flag = "blunt"
 	speed = 0.4
+	aim_mod = SLING_AIM
 	ricochets_max = 2
 	ricochet_chance = 80
 	ricochet_auto_aim_angle = 40
@@ -200,7 +200,7 @@
 		var/mob/living/T = target
 		if(T.stat != DEAD) // If theyre alive
 			skill_multiplier = 4
-	if(skill_multiplier && can_train_combat_skill(L, /datum/skill/combat/slings, SKILL_LEVEL_LEGENDARY))
+	if(skill_multiplier && can_train_combat_skill(L, /datum/skill/combat/slings, SKILL_LEVEL_EXPERT))
 		L.mind.add_sleep_experience(/datum/skill/combat/slings, L.STAINT * skill_multiplier)
 
 /obj/projectile/bullet/reusable/sling_bullet/stone
@@ -208,10 +208,10 @@
 	damage = 32 //proper stones are better
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet/stone
 
-/obj/projectile/bullet/reusable/sling_bullet/aalloy
+/obj/projectile/bullet/reusable/sling_bullet/ancient/decrepit
 	name = "decrepit sling bullet"
 	damage = 22
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet/aalloy
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet/ancient/decrepit
 	icon_state = "ancientslingbullet_proj"
 
 /obj/projectile/bullet/reusable/sling_bullet/bronze
@@ -227,10 +227,10 @@
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet/iron
 	icon_state = "ironslingbullet_proj"
 
-/obj/projectile/bullet/reusable/sling_bullet/paalloy
+/obj/projectile/bullet/reusable/sling_bullet/ancient
 	name = "ancient sling bullet"
 	damage = 40
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet/paalloy
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet/ancient
 	icon_state = "ancientslingbullet_proj"
 
 // SCATTERSHOT - Steel pellets that shatter on impact. Non-recoverable.
@@ -248,6 +248,7 @@
 	icon = 'icons/roguetown/weapons/ranged/sling_proj.dmi'
 	icon_state = "scatter_proj"
 	damage = 20
+	aim_mod = 0
 	ricochets_max = 0
 	ricochet_chance = 0
 	min_range = MIN_SCATTER_RANGE
@@ -267,6 +268,7 @@
 	icon = 'icons/roguetown/weapons/ranged/sling_proj.dmi'
 	icon_state = "bsscatter_proj"
 	damage = 30
+	aim_mod = 0
 	ricochets_max = 1
 	ricochet_chance = 25
 	min_range = MIN_SCATTER_RANGE
@@ -285,6 +287,7 @@
 	icon = 'icons/roguetown/weapons/ranged/sling_proj.dmi'
 	icon_state = "blacksteelslingbullet_proj"
 	damage = 30
+	aim_mod = -15
 	ricochets_max = 5
 	ricochet_chance = 100
 	ricochet_decay_damage = 0
@@ -305,6 +308,7 @@
 	damage = 50
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet/heavy_sling_bullet
 	speed = HEAVY_AMMO_SPEED
+	aim_mod = HEAVY_AIM
 	ricochets_max = 0
 	ricochet_chance = 0
 	max_range = 5
@@ -341,6 +345,7 @@
 	woundclass = BCLASS_BURN
 	flag = "fire"
 	speed = HEAVY_AMMO_SPEED
+	aim_mod = HEAVY_AIM
 	min_range = MIN_BULLET_RANGE
 	max_range = MAX_BULLET_RANGE
 	dam_falloff_factor = DAM_FALLOFF_BULLET
@@ -378,10 +383,10 @@
 
 
 //mob projectiles
-/obj/projectile/bullet/reusable/arrow/ancient
+/obj/projectile/bullet/reusable/arrow/skeleton
 	damage = 10
 	armor_penetration = PEN_LIGHT
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/iron/aalloy
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/ancient/decrepit
 	embedchance = 100
 	speed = 2 // I guess slower to be slightly more forgiving to players since they're otherwise aimbots
 
@@ -481,3 +486,5 @@
 #undef HEAVY_AMMO_SPEED
 #undef HEAVY_AMMO_CHARGE
 #undef MIN_SCATTER_RANGE
+#undef SLING_AIM
+#undef HEAVY_AIM

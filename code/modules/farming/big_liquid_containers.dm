@@ -31,7 +31,7 @@
 	reagents.add_reagent(/datum/reagent/water,900)
 
 /obj/structure/fermentation_keg/beer
-	name = "liqour barrel"
+	name = "liquor barrel"
 	desc = "A barrel containing a generic housebrewed small-beer."
 
 /obj/structure/fermentation_keg/beer/Initialize(mapload)
@@ -41,8 +41,8 @@
 
 // Alcohol
 /obj/structure/fermentation_keg/zagul
-	name = "liqour barrel"
-	desc = "A barrel marked with a coastal zagul. An extremely cheap lager hailing from a local brewery."
+	name = "liquor barrel"
+	desc = "A barrel marked with a coastal zagul. An extremely cheap lager hailing from a Saltwick brewery."
 
 /obj/structure/fermentation_keg/zagul/Initialize(mapload)
 	. = ..()
@@ -50,7 +50,7 @@
 
 /obj/structure/fermentation_keg/blackgoat
 	name = "fruitily aromatic barrel"
-	desc = "A barrel marked with the Black Goat Kriek emblem. A fruit-sour beer brewed with jackberries for a tangy taste."
+	desc = "A barrel marked with the Black Goat Kriek emblem. A Grenzelhoftian fruit-sour beer brewed with jackberries for a tangy taste."
 
 /obj/structure/fermentation_keg/blackgoat/Initialize(mapload)
 	. = ..()
@@ -75,7 +75,7 @@
 
 /obj/structure/fermentation_keg/sourwine
 	name = "overwhelmingly sour-toned barrel"
-	desc = "A barrel that contains a Grenzelhoftian classic. An extremely sour wine that is watered down with fresh water, shriveling to all but the most well-atuned lips."
+	desc = "A barrel that contains a Grenzelhoftian classic. An extremely sour wine that is watered down with fresh water, shriveling to all but the most well-attuned lips."
 
 /obj/structure/fermentation_keg/sourwine/Initialize(mapload)
 	. = ..()
@@ -116,7 +116,7 @@
 
 /obj/structure/fermentation_keg/kgsunsake
 	name = "richly sour-toned barrel"
-	desc = "A barrel with a Golden Swan mark. A translucient, pale-blue liquid made from rice, and a favourite drink of the warlords and nobles of Kazengun."
+	desc = "A barrel with a Golden Swan mark. A translucent, pale-blue liquid made from rice, and a favourite drink of the warlords and nobles of Kazengun."
 
 /obj/structure/fermentation_keg/kgsunsake/Initialize(mapload)
 	. = ..()
@@ -166,7 +166,7 @@
 
 /obj/structure/fermentation_keg/spicedwine
 	name = "fragrant barrel"
-	desc = "A barrel that marinates with the alluring aroma of spice. Branded on the side is an unfamiliar brewery's marking, denoting it as a casket for spiced wine."
+	desc = "A barrel that marinates with the alluring aroma of spice. Branded on the side is a Rockhill brewery's marking, denoting it as a casket for spiced wine."
 
 /obj/structure/fermentation_keg/spicedwine/Initialize(mapload)
 	. = ..()
@@ -174,7 +174,7 @@
 
 /obj/structure/fermentation_keg/spicedwineaged
 	name = "potently fragrant barrel"
-	desc = "A barrel that marinates with the alluring aroma of spice. Branded on the side is an unfamiliar brewery's marking, denoting it as a casket for spiced wine. It has been left to age for some time."
+	desc = "A barrel that marinates with the alluring aroma of spice. Branded on the side is a Rockhill brewery's marking, denoting it as a casket for spiced wine. It has been left to age for some time."
 
 /obj/structure/fermentation_keg/spicedwineaged/Initialize(mapload)
 	. = ..()
@@ -182,7 +182,7 @@
 
 /obj/structure/fermentation_keg/spicedwinedelectable
 	name = "captivatingly fragrant barrel"
-	desc = "A barrel that marinates with the alluring aroma of spice. Branded on the side is an unfamiliar brewery's marking, denoting it as a casket for spiced wine. It has been left to evolve into something greater."
+	desc = "A barrel that marinates with the alluring aroma of spice. Branded on the side is a Rockhill brewery's marking, denoting it as a casket for spiced wine. It has been left to evolve into something greater."
 
 /obj/structure/fermentation_keg/spicedwinedelectable/Initialize(mapload)
 	. = ..()

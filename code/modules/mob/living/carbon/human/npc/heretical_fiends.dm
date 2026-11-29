@@ -122,7 +122,6 @@
 	H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_JOURNEYMAN, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_JOURNEYMAN, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_APPRENTICE, TRUE)
-	ADD_TRAIT(H, TRAIT_ALCHEMY_EXPERT, TRAIT_GENERIC)
 	H.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_JOURNEYMAN, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/craft/alchemy, SKILL_LEVEL_APPRENTICE, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/misc/reading, SKILL_LEVEL_JOURNEYMAN, TRUE)
@@ -144,8 +143,8 @@
 //	armor =
 	//Head Gear
 	head = /obj/item/clothing/head/roguetown/roguehood/shroudwhite/evil_ah_ah
-	mask = /obj/item/clothing/mask/rogue/facemask/steel/paalloy
-	neck = /obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy
+	mask = /obj/item/clothing/mask/rogue/facemask/ancient
+	neck = /obj/item/clothing/neck/roguetown/psicross/inhumen/ancient
 	//wrist Gear
 	wrists = /obj/item/clothing/wrists/roguetown/allwrappings/scarlet
 	gloves = /obj/item/clothing/gloves/roguetown/leather
@@ -157,5 +156,5 @@
 	add_random_fiend_beltr_stuff(H)
 	add_random_fiend_beltl_stuff(H)
 	//Weapons
-	r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/padagger
+	r_hand = /obj/item/rogueweapon/huntingknife/idagger/ancient
 //	l_hand =

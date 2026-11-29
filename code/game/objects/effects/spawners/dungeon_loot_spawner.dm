@@ -33,8 +33,8 @@
 		/obj/item/clothing/gloves/roguetown/leather = 4,
 		/obj/item/clothing/shoes/roguetown/boots = 4,
 		/obj/item/clothing/shoes/roguetown/boots/leather = 4,
-		/obj/item/storage/belt/rogue/leather/knifebelt/iron = 2,
-		/obj/item/storage/belt/rogue/leather/knifebelt/black/steel = 1,
+		/obj/item/storage/belt/rogue/leather/tossbelt/blade/iron = 2,
+		/obj/item/storage/belt/rogue/leather/tossbelt/blade/black/steel = 1,
 
 		// Money
 		/obj/item/roguecoin/copper = 5,
@@ -307,7 +307,7 @@
 		/obj/item/quiver/bronzearrows = 2,
 		/obj/item/quiver/bolt/bronze = 2,
 		/obj/item/rogueweapon/mace/woodclub/crafted = 3,
-		/obj/item/rogueweapon/mace/warhammer/bronze = 4,
+		/obj/item/rogueweapon/mace/warclub = 4,
 		/obj/item/rogueweapon/mace/wsword = 3,
 		/obj/item/rogueweapon/woodstaff = 3,
 		/obj/item/rogueweapon/spear/bronze = 3,

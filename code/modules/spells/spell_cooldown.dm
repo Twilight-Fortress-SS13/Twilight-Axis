@@ -130,6 +130,7 @@
 	var/self_cast_possible = TRUE
 	/// The casting range of our spell.
 	var/cast_range = 7
+	var/impact_radius
 	/// If TRUE, this spell may be cast at a target on a different Z-level. Defaults FALSE; only projectile spells opt in.
 	var/allow_cross_z = FALSE
 	/// Variable dictating if the spell will use turf based aim assist.
@@ -146,6 +147,8 @@
 	var/charge_swingdelay_type = SWINGDELAY_NORMAL
 	/// If nonzero, overrides the charge swingdelay penalty/disrupt duration (deciseconds) instead of charge_time + 20.
 	var/charge_swingdelay_duration = 0
+	/// Click spells only: a middle click on the target starts a do_after channel for charge_time instead of a mouse hold.
+	var/channel_cast = FALSE
 	/// Whether we're currently charging the spell.
 	var/currently_charging = FALSE
 	/// Whether the charge bar has completed and the spell is being held ready. While TRUE, hold_drain bleeds per process tick.
@@ -243,6 +246,13 @@
 	/// A parent variable to store devotion cost. -- Kuan's Note: This is kinda needed if we want to shift Miracles from proc_holder to spell/cooldown
 	var/devotion_cost = null
 
+	/// Modes: from 1 to the length of modes.
+	var/current_mode = 1
+	/// Spell modes: list of lists. Each entry is a list of properties for a mode, the only mandatory ones are 'tag' which controls the maptext overlaid on the spell button, and 'name' which is printed to chat. Plenty of other supported properties, see apply_mode.
+	var/modes
+	/// Default maptext_x for the mode text. Generally, 2 is good for 4-5 character modes and 5 is good for 3-character modes. So you can set it per mode, or if they're all the same, just change this variable.
+	var/default_maptext_x = 2
+
 /datum/action/cooldown/spell/New(Target)
 	. = ..()
 	// Create overhead spell icon effect (matching old proc_holder system)
@@ -289,7 +299,8 @@
 		if(!can_cast_spell(TRUE))
 			cancel_casting()
 			return PROCESS_KILL
-		if(is_held_ready())
+		/*
+		if(is_held_ready()) // TA EDIT START
 			if(!fully_charged_at)
 				fully_charged_at = world.time
 			var/held_for = world.time - fully_charged_at
@@ -313,6 +324,7 @@
 				cancel_casting(voluntary = is_held_ready())
 				return PROCESS_KILL
 			invoke_resource_cost(primary_resource_type, ramped_drain)
+		*/ // TA EDIT END
 		refresh_charge_intent()
 		return
 
@@ -370,6 +382,7 @@
 	// TODO: COMSIG_MOB_EQUIPPED_ITEM doesn't exist in AP yet — need to port for garb/antimagic updates
 
 	// TODO: devotion/blood cost signal updates for button status
+	apply_mode() // does nothing on spells with no modes, required to initialize those that do have modes
 
 /datum/action/cooldown/spell/Remove(mob/living/remove_from)
 	UnregisterSignal(remove_from, list(
@@ -425,7 +438,7 @@
 			UnregisterSignal(on_who.client, list(COMSIG_CLIENT_MOUSEDOWN, COMSIG_CLIENT_MOUSEUP))
 
 		if(owner.client) // NPC skip this
-			if(charge_required)
+			if(charge_required && !channel_cast)
 				// If pointed we setup signals to override mouse down to call InterceptClickOn()
 				RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(start_casting))
 			else
@@ -443,7 +456,7 @@
 		return
 	// Defensive: ensure clean slate before re-registering
 	UnregisterSignal(owner.client, list(COMSIG_CLIENT_MOUSEDOWN, COMSIG_CLIENT_MOUSEUP))
-	if(charge_required)
+	if(charge_required && !channel_cast)
 		RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(start_casting))
 	else
 		RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(intercept_mousedown))
@@ -543,7 +556,7 @@
 		else
 			clicker.balloon_alert(clicker, "no fellow in range!")
 
-	if(charge_required && !charged)
+	if(charge_required && !charged && !channel_cast)
 		end_charging()
 		return
 
@@ -807,6 +820,23 @@
 
 	return TRUE
 
+/datum/action/cooldown/spell/proc/get_impact_turfs(atom/center)
+	. = list()
+	var/turf/epicenter = get_turf(center)
+	if(!epicenter || isnull(impact_radius))
+		return
+	for(var/turf/affected in range(impact_radius, epicenter))
+		. += affected
+
+/proc/get_visible_area_turfs(turf/center, radius)
+	. = list()
+	if(!center)
+		return
+	var/list/visible = get_hear(radius, center)
+	for(var/turf/T in range(radius, center))
+		if(T in visible)
+			. += T
+
 /**
  * Check if the target we're casting on is a valid target.
  * For self-casted spells, the target being checked (cast_on) is the caster.
@@ -844,7 +874,7 @@
 
 	// Extra safety
 	if(!check_cost())
-		if(charge_required && click_to_activate && owner?.client)
+		if(charge_required && click_to_activate && !channel_cast && owner?.client)
 			UnregisterSignal(owner.client, list(COMSIG_CLIENT_MOUSEDOWN, COMSIG_CLIENT_MOUSEUP))
 			RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(start_casting))
 		return FALSE
@@ -886,8 +916,8 @@
 	// If cast() returns FALSE, the spell fizzled - skip cooldown, cost, and feedback
 	if(cast_result == FALSE)
 		weapon_penalty_active = FALSE
-		cancel_casting()
-		if(charge_required && click_to_activate && owner?.client)
+		cancel_casting() // TA EDIT
+		if(charge_required && click_to_activate && !channel_cast && owner?.client)
 			UnregisterSignal(owner.client, list(COMSIG_CLIENT_MOUSEDOWN, COMSIG_CLIENT_MOUSEUP))
 			RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(start_casting))
 		build_all_button_icons()
@@ -979,20 +1009,31 @@
 			return sig_return | SPELL_CANCEL_CAST
 
 	// An NPC has no mouse to hold, so it charges through a do_after even on click-to-activate spells.
-	if(charge_required && (!click_to_activate || npc_controlled()))
+	if(charge_required && (!click_to_activate || channel_cast || npc_controlled()))
 		// Use a simple do_after for non-click charge spells
 		var/require_no_move = (spell_requirements & SPELL_REQUIRES_NO_MOVE)
 		on_start_charge()
 		charge_started_at = world.time
 		charge_target_time = charge_time
 		apply_charge_intent()
+		var/kick_cancels = npc_controlled()
+		if(kick_cancels)
+			RegisterSignal(owner, COMSIG_MOB_KICKED_SUCCESSFUL, PROC_REF(signal_cancel), TRUE)
 		var/success = TRUE
 		if(!do_after(owner, charge_time, needhand = FALSE, extra_checks = CALLBACK(src, PROC_REF(do_after_checks), owner, cast_on), no_interrupt = !require_no_move, allow_movement = !require_no_move))
 			success = FALSE
 			sig_return |= SPELL_CANCEL_CAST
+		if(kick_cancels && owner)
+			UnregisterSignal(owner, COMSIG_MOB_KICKED_SUCCESSFUL)
 
 		if(currently_charging) // in case charging was interrupted elsewhere
 			on_end_charge(success)
+		if(channel_cast)
+			charged = FALSE
+
+	if(!(sig_return & SPELL_CANCEL_CAST) && npc_controlled() && !npc_cast_safe(cast_on))
+		npc_aborted = TRUE
+		sig_return |= SPELL_CANCEL_CAST
 
 	return sig_return
 
@@ -1000,6 +1041,8 @@
 	if(!currently_charging)
 		return FALSE
 	if(!can_cast_spell(TRUE))
+		return FALSE
+	if(channel_cast && get_dist(owner, cast_on) > cast_range)
 		return FALSE
 	if(!is_valid_target(cast_on))
 		return FALSE
@@ -1291,7 +1334,7 @@
 
 	// Always restore the spell to "selected and listening" if it's still the active click intercept.
 	// This prevents dead-spell states where charging ends but no input handler is registered.
-	if(click_to_activate && charge_required && owner?.client)
+	if(click_to_activate && charge_required && !channel_cast && owner?.client)
 		RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(start_casting))
 
 /datum/action/cooldown/spell/proc/apply_charge_intent()
@@ -1333,10 +1376,10 @@
 
 /// Bypass the straining / mouse hold mechanics for NPC
 /datum/action/cooldown/spell/proc/is_held_ready()
-	return charge_required && click_to_activate && !npc_controlled()
+	return charge_required && click_to_activate && !channel_cast && !npc_controlled()
 
 /datum/action/cooldown/spell/proc/has_hold_cap()
-	return is_held_ready() && !charge_then_click && hold_max_time > hold_grace_time
+	return FALSE // TA EDIT
 
 /datum/action/cooldown/spell/proc/handle_hold_instability(held_for)
 	if(!has_hold_cap())
@@ -1369,11 +1412,7 @@
 	cancel_casting(voluntary = TRUE, cost_mult_override = SPELL_HOLD_TEAR_COST)
 
 /datum/action/cooldown/spell/proc/is_cancel_penalized()
-	if(!cancel_penalty_mult)
-		return FALSE
-	if(!source_aspect || ispath(source_aspect, /datum/magic_aspect/pseudo))
-		return FALSE
-	return TRUE
+	return FALSE // TA EDIT
 
 /// Whether the charge window has elapsed. Credits real held time so tick lag can't eat a full charge.
 /datum/action/cooldown/spell/proc/charge_complete()
@@ -2044,18 +2083,56 @@
 	vis_contents |= wave
 	wave.color = spell_color
 
-/// Override on spells that have an alt mode (e.g. cycling ward types). Called by the Alt Mode keybind (Shift+G).
+/// Called by the Alt Mode keybind (Shift+G). Do NOT add a spell that has both fellowship-snap and multiple modes to cycle through; they use the same key.
 /// Return TRUE if handled.
 /datum/action/cooldown/spell/proc/toggle_alt_mode(mob/user)
-	if(!supports_fellowship_snap)
-		return FALSE
-	fellowship_snap = !fellowship_snap
-	if(fellowship_snap)
-		to_chat(user, span_notice("[name]: Fellowship Mode enabled - an off-target cast snaps to your nearest fellowship member in range."))
-	else
-		to_chat(user, span_notice("[name]: Fellowship Mode disabled."))
-	update_snap_maptext()
-	return TRUE
+	if(supports_fellowship_snap) // fellowship snap spell
+		fellowship_snap = !fellowship_snap
+		if(fellowship_snap)
+			to_chat(user, span_notice("[name]: Fellowship Mode enabled - an off-target cast snaps to your nearest fellowship member in range."))
+		else
+			to_chat(user, span_notice("[name]: Fellowship Mode disabled."))
+		update_snap_maptext()
+		return TRUE
+	if(LAZYLEN(modes)) // spell with alt modes
+		current_mode = (current_mode % LAZYLEN(modes)) + 1
+		to_chat(user, span_notice("[name]: [modes[current_mode]["name"]] mode."))
+		apply_mode()
+		return TRUE
+	return FALSE // if it's neither, the keybind does nothing
+
+/datum/action/cooldown/spell/proc/update_mode_maptext()
+	for(var/datum/hud/hud as anything in viewers)
+		var/atom/movable/screen/movable/action_button/B = viewers[hud]
+		var/atom/movable/screen/arc_maptext_holder/holder
+		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
+			holder = existing
+			break
+		if(!holder)
+			holder = new(B)
+			B.vis_contents.Add(holder)
+		holder.maptext = MAPTEXT(modes[current_mode]["tag"])
+		holder.color = (modes[current_mode]["color"] || spell_color) // sane fallback
+		holder.maptext_x = (modes[current_mode]["maptext_x"] || holder.maptext_x)
+
+/// Called on mode change, and also on grant. Applies various properties from the modes alists; if you need more properties, either add them here (preferred) or override this if you're sure it's a one-time thing.
+/datum/action/cooldown/spell/proc/apply_mode()
+	SHOULD_CALL_PARENT(TRUE)
+	if(!LAZYLEN(modes))
+		return
+	var/list/mode = modes[current_mode]
+	if(mode["invocation"])
+		invocations = (islist(mode["invocation"]) ? mode["invocation"] : list(mode["invocation"]))
+	invocation_type = (mode["invocation_type"] || invocation_type)
+	button_icon_state = (mode["icon"] || button_icon_state)
+	primary_resource_cost = (mode["cost"] || primary_resource_cost)
+	cooldown_time = (mode["cooldown"] || cooldown_time)
+	charge_time = (mode["charge"] || charge_time)
+	charge_slowdown = (mode["slowdown"] || charge_slowdown)
+	sound = (mode["sound"] || sound)
+	build_all_button_icons()
+	update_mode_maptext()
+	return
 
 /datum/action/cooldown/spell/proc/get_snap_target(mob/living/clicker)
 	if(!clicker.current_fellowship)

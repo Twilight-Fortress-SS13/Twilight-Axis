@@ -26,7 +26,7 @@ type StewardData = {
   defense_costs: Record<string, number>;
   defense_regions_by_type: Record<string, string[]>;
   blockade_region_labels: Record<string, string>;
-  region_tp_multipliers: Record<string, number>;
+  region_scales_by_type: Record<string, Record<string, number>>;
   defense_log: DefenseLogEntry[];
   active_writ_regions: string[];
   bonus_pay_light_mult: number;
@@ -38,6 +38,9 @@ type StewardData = {
   blockade_defender_min: number;
   blockade_defender_max: number;
   blockade_extra_defender_pct: number;
+  blockade_extra_threat_pct: number;
+  veteran_types: string[];
+  veteran_threat_pct: number;
 };
 
 type FundingSource = 'pledge' | 'crown' | 'directive';
@@ -190,6 +193,7 @@ const ComposeView = () => {
   const [bonusPayLevel, setBonusPayLevel] = useState<0 | 1 | 2>(0);
   const [funding, setFunding] = useState<FundingSource>('pledge');
   const [crownTopup, setCrownTopup] = useState<boolean>(false);
+  const [veteran, setVeteran] = useState<boolean>(false);
   const [inflight, setInflight] = useState<boolean>(false);
 
   const aldermanActing = !!data.is_alderman_acting;
@@ -198,6 +202,11 @@ const ComposeView = () => {
   const isBlockade = type === BLOCKADE_TYPE;
   const isHoardRecovery = type === HOARD_RECOVERY_TYPE;
   const isWrit = isBlockade || isHoardRecovery;
+  const canVeteran =
+    !isWrit &&
+    funding !== 'directive' &&
+    (data.veteran_types || []).includes(type);
+  const useVeteran = canVeteran && veteran;
   const regionHasActiveWrit =
     isWrit && !!region && (data.active_writ_regions || []).includes(region);
   const directivesRemaining =
@@ -287,6 +296,7 @@ const ComposeView = () => {
       bonus_pay_level: effectiveLevel,
       funding,
       crown_topup: topupActive ? 1 : 0,
+      veteran: useVeteran ? 1 : 0,
     });
     setTimeout(() => setInflight(false), DISPATCH_DEBOUNCE_MS);
   };
@@ -334,7 +344,7 @@ const ComposeView = () => {
                 : '- pick a region -'}
           </option>
           {regionsForType.map((r) => {
-            const mult = data.region_tp_multipliers?.[r];
+            const mult = data.region_scales_by_type?.[type]?.[r];
             // Only annotate non-writ regions - blockade rows route through economic
             // regions, which don't carry a TP multiplier, and writ rewards are flat.
             const suffix =
@@ -359,7 +369,7 @@ const ComposeView = () => {
         (() => {
           const flavor = regionRewardFlavor(
             region,
-            data.region_tp_multipliers?.[region],
+            data.region_scales_by_type?.[type]?.[region],
           );
           if (!flavor) return null;
           return (
@@ -481,6 +491,20 @@ const ComposeView = () => {
         </FormRow>
       )}
 
+      {canVeteran && (
+        <FormRow label="Veteran">
+          <label>
+            <input
+              type="checkbox"
+              checked={veteran}
+              onChange={(e) => setVeteran(e.target.checked)}
+            />
+            &nbsp;Increases threat by {data.veteran_threat_pct}% and rewards by
+            that proportionally.
+          </label>
+        </FormRow>
+      )}
+
       {!isWrit && funding !== 'directive' && (
         <FormRow label="Deliver As">
           <div className="ContractLedger__InnkeeperModeRow">
@@ -511,21 +535,17 @@ const ComposeView = () => {
         <div className="ContractLedger__InnkeeperFlavor">
           Blockade scrolls always go to your hand. Pin one to the Ledger and it
           needs a fellowship of {data.hoard_recovery_fellowship_min} to sign.
-          You can also give it to a fellowship you trust. Each defender at the
-          blockade beyond the first {data.blockade_defender_min} adds{' '}
-          {data.blockade_extra_defender_pct}% to both the waves and the payout.
-          This counts up to {data.blockade_defender_max} defenders.
+          You can also give it to a fellowship you trust.
         </div>
       )}
 
       {isHoardRecovery && funding !== 'directive' && (
-        // TODO: flavor - plain placeholder, rewrite
         <div className="ContractLedger__InnkeeperFlavor">
           Hoard recovery scrolls always go to your hand and work like blockade
           scrolls: pin one to the Ledger and it needs a fellowship of{' '}
           {data.hoard_recovery_fellowship_min} to sign. You can also give it to
           a fellowship you trust. On top of the usual blockade reward, the
-          holder seizes the region&apos;s brigand hoard. The hoard is taxed as
+          holder takes the region&apos;s brigand hoard. The hoard is taxed as
           Recovered Spoils. The scroll doesn&apos;t block any trade route.
         </div>
       )}

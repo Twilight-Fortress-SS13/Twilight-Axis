@@ -22,19 +22,19 @@
 	caliber = "lightbolt"
 	projectile_type = /obj/projectile/bullet/reusable/bolt/light
 
-/obj/item/ammo_casing/caseless/rogue/bolt/aalloy
+/obj/item/ammo_casing/caseless/rogue/bolt/ancient/decrepit
 	name = "decrepit bolt"
 	desc = "An ancient bolt, tipped with rotted metal. It lacks the luster that it once held, many centuries ago."
 	icon_state = "ancientbolt"
-	projectile_type = /obj/projectile/bullet/reusable/bolt/aalloy
+	projectile_type = /obj/projectile/bullet/reusable/bolt/ancient/decrepit
 	color = "#bb9696"
 
-/obj/item/ammo_casing/caseless/rogue/bolt/paalloy
+/obj/item/ammo_casing/caseless/rogue/bolt/ancient
 	name = "ancient bolt"
 	desc = "An ancient bolt, tipped with polished gilbranze. The razor-thin tip \
 	resembles a sabot more than an arrowhead; something that most alloys cannot reliably withstand."
 	icon_state = "ancientbolt"
-	projectile_type = /obj/projectile/bullet/reusable/bolt/paalloy
+	projectile_type = /obj/projectile/bullet/reusable/bolt/ancient
 
 /obj/item/ammo_casing/caseless/rogue/bolt/bronze
 	name = "bronze bolt"
@@ -78,7 +78,7 @@
 	poisontype = /datum/reagent/water/blessed
 	poisonamount = 7
 	is_silver_proj = TRUE
-	npc_simple_damage_mult = 5
+	antibeast_factor = ANTIBEAST_EXCEPTIONAL
 	speed = 0.8
 	min_range = MIN_BOLT_RANGE - 1
 	max_range = MAX_BOLT_RANGE - 1
@@ -88,7 +88,7 @@
 	name = "bolt"
 	damage = 70
 	damage_type = BRUTE
-	npc_simple_damage_mult = 2
+	antibeast_factor = ANTIBEAST_GREATER
 	armor_penetration = PEN_HEAVY // Meant to punch through plate without issue
 	icon_state = "bolt_proj"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt
@@ -127,21 +127,21 @@
 	max_range = MAX_BOLT_RANGE - 1
 	dam_falloff_factor = DAM_FALLOFF_BOLT
 
-/obj/projectile/bullet/reusable/bolt/aalloy
+/obj/projectile/bullet/reusable/bolt/ancient/decrepit
 	damage = 40
 	armor_penetration = PEN_MEDIUM
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/aalloy
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/ancient/decrepit
 	icon_state = "ancientbolt_proj"
 
-/obj/projectile/bullet/reusable/bolt/paalloy
+/obj/projectile/bullet/reusable/bolt/ancient
 	damage = 60
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/paalloy
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/ancient
 	icon_state = "ancientbolt_proj"
 
 /obj/projectile/bullet/reusable/bolt/bronze
 	damage = 70
 	armor_penetration = PEN_MEDIUM
-	npc_simple_damage_mult = 3
+	antibeast_factor = ANTIBEAST_SUPERIOR
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/bronze
 	icon_state = "bronzebolt_proj"
 	speed = 0.15
@@ -149,7 +149,7 @@
 /obj/projectile/bullet/reusable/bolt/holy
 	name = "sunderbolt"
 	damage = 35 //Halved damage, but same penetration.
-	npc_simple_damage_mult = 5
+	antibeast_factor = ANTIBEAST_EXCEPTIONAL
 	icon_state = "bolthwater_proj"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/holy
 	embedchance = 100
@@ -222,7 +222,7 @@
 		M.visible_message(span_warning("[M] staggers back from the tremendous impact!"))
 		M.apply_status_effect(/datum/status_effect/debuff/staggered, 6 SECONDS)
 		M.apply_status_effect(/datum/status_effect/debuff/exposed, 6 SECONDS) //Done in conjunction with the new Feint testmerge - opens up for a single integrity-destroying attack.
-		M.Slowdown(6)
+		M.apply_slowdown(6 SECONDS)
 		M.OffBalance(1 SECONDS)
 		M.Immobilize(1 SECONDS)
 		return
@@ -248,16 +248,16 @@
 	flag = "blunt"
 	icon_state = "heavybolt_proj"
 
-/obj/item/ammo_casing/caseless/rogue/heavy_bolt/aalloy
+/obj/item/ammo_casing/caseless/rogue/heavy_bolt/ancient/decrepit
 	name = "decrepit heavy bolt"
 	desc = "A length of rotted metal, quilled to take flight and tear down the living. \
-	Metal flakes occassionally peel off from its core, mysteriously hovering about - \
+	Metal flakes occasionally peel off from its core, mysteriously hovering about - \
 	tolerable by the undying, but unbearibly noxious to the living."
 	icon_state = "ancientheavybolt"
-	projectile_type = /obj/projectile/bullet/reusable/heavy_bolt/aalloy
+	projectile_type = /obj/projectile/bullet/reusable/heavy_bolt/ancient/decrepit
 	color = "#bb9696"
 
-/obj/projectile/bullet/reusable/heavy_bolt/aalloy
+/obj/projectile/bullet/reusable/heavy_bolt/ancient/decrepit
 	name = "decrepit heavy bolt"
 	damage = 60
 	object_damage_multiplier = 20 //Ensures the bolt can still, at a minimum, destroy most wooden barricades and doors in one shot.
@@ -268,13 +268,13 @@
 	eyeblur = 2
 	drowsy = 2
 
-/obj/item/ammo_casing/caseless/rogue/heavy_bolt/paalloy
+/obj/item/ammo_casing/caseless/rogue/heavy_bolt/ancient
 	name = "ancient heavy bolt"
 	desc = "A polished length of gilbranze, which chisels away stone-and-spirit alike with each vaulting. It whispers to you; a half-glance to the right, further up to compensate, so that the living's humors may taste utter disruption."
 	icon_state = "ancientheavybolt"
-	projectile_type = /obj/projectile/bullet/reusable/heavy_bolt/paalloy
+	projectile_type = /obj/projectile/bullet/reusable/heavy_bolt/ancient
 
-/obj/projectile/bullet/reusable/heavy_bolt/paalloy
+/obj/projectile/bullet/reusable/heavy_bolt/ancient
 	name = "ancient heavy bolt"
 	icon_state = "ancientbolt_proj"
 	object_damage_multiplier = 16
@@ -298,7 +298,7 @@
 /obj/item/ammo_casing/caseless/rogue/bolt/silver
 	name = "silver bolt"
 	desc = "A masterworked bolt of silver, fitted to a winged rod of boswellia wood. Expensive, yet uncompromisingly lethal; the \
-	final adjucation of abberants, delivered from afar. </br>'Non timebo mala..' - '..I will fear no evil.'"
+	final adjucation of aberrants, delivered from afar. </br>'Non timebo mala..' - '..I will fear no evil.'"
 	projectile_type = /obj/projectile/bullet/reusable/bolt/silver
 	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust)
 	caliber = "regbolt"
@@ -309,7 +309,7 @@
 /obj/projectile/bullet/reusable/bolt/silver
 	name = "silver bolt"
 	damage = 80 //One shot. Make it count. Pray your aim is true - and that whoever's on the other side isn't packing a shield or knows how to sidestep.
-	npc_simple_damage_mult = 6
+	antibeast_factor = ANTIBEAST_SUPREME
 	armor_penetration = PEN_BSTEEL
 	icon_state = "silvbolt_proj"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/silver
@@ -410,7 +410,7 @@
 	hitsound = 'sound/combat/hits/hi_bolt (1).ogg'
 	poisontype = /datum/reagent/water/blessed
 	poisonamount = 3 //Deals 25 BRUTE and 15 BURN, on top of some mild afterburn.
-	npc_simple_damage_mult = 3
+	antibeast_factor = ANTIBEAST_SUPERIOR
 	range = 15
 	speed = 0.4
 	min_range = MIN_BOLT_RANGE - 1
@@ -439,7 +439,7 @@
 	hitsound = 'sound/combat/hits/hi_bolt (1).ogg'
 	poisontype = /datum/reagent/water/blessed
 	poisonamount = 4 //Deals 40 BRUTE and 20 BURN, on top of some mild afterburn.
-	npc_simple_damage_mult = 3
+	antibeast_factor = ANTIBEAST_SUPERIOR
 	is_silver_proj = TRUE
 
 // PYRO AMMO
@@ -456,7 +456,7 @@
 	desc = "A flint-tipped bolt, housed in a thin alloy and smeared with a flammable tincture. The lightest impact tends to violently crumple its alloyed blanket \
 	against the flint, spawning a flurry of sparks that turns its jellified accompaniment into a firestorm."
 	damage = 50
-	npc_simple_damage_mult = 2
+	antibeast_factor = ANTIBEAST_GREATER
 	icon_state = "boltpyro_proj"
 	hitsound = 'sound/blank.ogg'
 	embedchance = 0
@@ -529,7 +529,7 @@
 	name = "blacksteel bolt"
 	damage = 70
 	armor_penetration = PEN_BSTEEL
-	npc_simple_damage_mult = 6
+	antibeast_factor = ANTIBEAST_SUPREME
 	icon_state = "blacksteelbolt_proj"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/blacksteel
 	embedchance = 80

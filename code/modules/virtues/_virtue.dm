@@ -37,6 +37,7 @@ GLOBAL_LIST_EMPTY(virtues)
 	var/custom_text
 	//if a virtue hits the soft cap we give them a 1 skill point boost
 	var/softcap = FALSE
+	var/list/hardcapped_skills = list()
 	/// Whether a virtue should show up in regular selection
 	var/unlisted = FALSE
 	/// Whether the virtue is only available as a second virtue choice (so only available to virtuous / fated)
@@ -95,6 +96,10 @@ GLOBAL_LIST_EMPTY(virtues)
 /datum/virtue/proc/apply_to_human(mob/living/carbon/human/recipient)
 	return
 
+/// Job restrictions that depend on more than the job's virtue_restrictions list. Returns the reason shown to the player, or null.
+/datum/virtue/proc/restricts_job(datum/job/job, datum/preferences/prefs)
+	return null
+
 /datum/virtue/proc/handle_traits(mob/living/carbon/human/recipient)
 	if (!LAZYLEN(added_traits))
 		return
@@ -131,7 +136,7 @@ GLOBAL_LIST_EMPTY(virtues)
 			var/space_left = virtue_limit - current
 			increase_amount = min(inc, space_left)
 
-		if (increase_amount == 0 && softcap && current < 6)
+		if (increase_amount == 0 && softcap && current < 6 && !(S in hardcapped_skills))
 			increase_amount = 1
 
 		if (increase_amount == 0)
@@ -188,7 +193,6 @@ GLOBAL_LIST_EMPTY(virtues)
 	virtue_type.handle_added_languages(recipient)
 	virtue_type.handle_stats(recipient)
 	if(HAS_TRAIT(recipient, TRAIT_RESIDENT))
-		REMOVE_TRAIT(recipient, TRAIT_OUTLANDER, ADVENTURER_TRAIT) //TA EDIT
 		REMOVE_TRAIT(recipient, TRAIT_OUTLANDER, JOB_TRAIT) //TA EDIT
 		REMOVE_TRAIT(recipient, TRAIT_OUTLANDER, TRAIT_GENERIC) //TA EDIT
 		if(SStreasury.has_account(recipient))
@@ -270,6 +274,7 @@ GLOBAL_LIST_EMPTY(virtues)
 			"name" = name,
 			"level" = L[2],
 			"max_level" = SSskills.level_names_plain[L[3]],
+			"hardcap" = (L[1] in hardcapped_skills),
 		))
 	data["added_skills"] = added_skills_data
 

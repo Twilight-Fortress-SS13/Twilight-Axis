@@ -50,20 +50,6 @@ SUBSYSTEM_DEF(treasury)
 	var/list/bathhouse_agents = list()
 	var/list/church_agents = list()
 
-	/// Per-day mammon cap on Agents of the Bathhouse (writ holders) drawing from the bathhouse fund. Set by the Bathmaster.
-	var/bathhouse_agent_daily_withdraw_limit = BATHHOUSE_AGENT_DAILY_WITHDRAW_DEFAULT
-	/// Per-day mammon cap on bathhouse workers (attendants) drawing from the bathhouse fund. Set by the Bathmaster.
-	var/bathhouse_worker_daily_withdraw_limit = BATHHOUSE_WORKER_DAILY_WITHDRAW_DEFAULT
-	/// When TRUE, the Bathmaster has suspended all agent withdrawals from the bathhouse fund.
-	var/bathhouse_agent_withdrawals_suspended = FALSE
-	/// When TRUE, the Bathmaster has suspended all worker withdrawals from the bathhouse fund.
-	var/bathhouse_worker_withdrawals_suspended = FALSE
-	/// Amount each worker or agent has already drawn today, keyed by real_name. One shared
-	/// tally so someone who is somehow both worker and agent cannot double-dip.
-	var/list/bathhouse_withdrawals = list()
-	/// The in-game day bathhouse_withdrawals last reset on.
-	var/bathhouse_withdrawals_day = -1
-
 	var/banditry_debt = 0
 	var/treasury_state = TREASURY_NORMAL
 	var/treasury_debt = 0
@@ -109,6 +95,7 @@ SUBSYSTEM_DEF(treasury)
 	var/loan_max_issuance_day = 5
 	var/list/poll_levy_owed = list()
 	var/list/poll_levies = list()
+	var/list/poll_levy_grace_until = list()
 	var/levy_rates_changed_day = -1
 	/// Steward-settable floor. Stockpile refuses purchases when Crown's Purse would drop below this.
 	var/stockpile_purchase_floor = STOCKPILE_CROWN_PURCHASE_FLOOR_DEFAULT
@@ -349,7 +336,7 @@ SUBSYSTEM_DEF(treasury)
 		return FALSE
 	return mint(account, amt, "Savings", null, LEDGER_CITIZEN_ESTATE)
 
-/datum/controller/subsystem/treasury/proc/give_money_account(amt, target, source, mint_new = FALSE, mint_label, is_salary = FALSE, expense_acct, income_acct)
+/datum/controller/subsystem/treasury/proc/give_money_account(amt, target, source, mint_new = FALSE, mint_label, is_salary = FALSE, expense_acct, income_acct, flow)
 	if(!amt)
 		return
 	if(!target)
@@ -372,9 +359,10 @@ SUBSYSTEM_DEF(treasury)
 			var/payee_acct = income_acct || (is_salary ? LEDGER_CITIZEN_WAGES : null)
 			if(!transfer(discretionary_fund, account, amt, source, payer_acct, payee_acct))
 				return FALSE
-		record_round_statistic(STATS_DIRECT_TREASURY_TRANSFERS, amt)
 		if(!mint_new)
-			record_treasury_payout(usr, istype(target, /mob/living) ? target : null, amt, is_salary)
+			if(!is_salary && !flow)
+				record_round_statistic(STATS_DIRECT_TREASURY_TRANSFERS, amt)
+			record_treasury_payout(usr, istype(target, /mob/living) ? target : null, amt, is_salary, flow)
 		send_ooc_note(source ? "<b>MEISTER:</b> You received [amt]m. ([source])" : "<b>MEISTER:</b> You received [amt]m.", name = target_name)
 		log_game("CROWN GRANT: [usr ? key_name(usr) : "system"] granted [amt]m to [istype(target, /mob/living) ? key_name(target) : target_name] via [source || "unknown"]")
 		if(isliving(target))
@@ -652,6 +640,7 @@ SUBSYSTEM_DEF(treasury)
 	bank_accounts -= person
 	write_off_poll_levy_receivable(poll_levy_owed[person] || 0, "Poll levy arrears written off (departed)")
 	poll_levy_owed -= person
+	poll_levy_grace_until -= person
 	return TRUE
 
 /datum/controller/subsystem/treasury/proc/apply_rate_adjustments(list/adjustments, good_announcement_text, bad_announcement_text)

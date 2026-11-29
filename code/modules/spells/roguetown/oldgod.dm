@@ -1,7 +1,7 @@
 /datum/action/cooldown/spell/psydon
 	background_icon = 'icons/mob/actions/psydonmiracles.dmi'
 	button_icon = 'icons/mob/actions/psydonmiracles.dmi'
-	spell_color = GLOW_COLOR_ASTRATA
+	spell_color = PATRON_COLOR_PSYDON //the glow is invisible anyway but it's fine
 	glow_intensity = null
 
 	ignore_armor_penalty = TRUE
@@ -128,7 +128,7 @@
 
 /datum/action/cooldown/spell/psydon/endure
 	name = "ENDURE"
-	desc = "Invoke an envigoring prayer for those who're faltering in willpower. </br>‎	</br>Provides minor wound regeneration, temporarily halts the target's bleeding, and helps to alleviate those who're struggling to breathe. The more valuable a caster's psycross is, the more health that is restored unto the target - this is further increased if they have been mortally wounded."
+	desc = "Invoke an envigoring prayer for those who're faltering in willpower. </br>‎	</br>Mends minor wounds, dulls the target's pain, slows their bleeding, and helps to alleviate those who're struggling to breathe. Grievous wounds, such as broken bones and severed arteries, are beyond its reach. The more valuable a caster's psycross is, the more health that is restored unto the target - this is further increased if they have been mortally wounded."
 	button_icon_state = "ENDURE"
 	sound = 'sound/magic/ENDVRE.ogg'
 
@@ -178,12 +178,12 @@
 			H.adjust_fire_stacks(8, /datum/status_effect/fire_handler/fire_stacks/vheslyn) //Unique violet firestacks, ANCIENT ENEMY
 			H.ignite_mob()
 			H.adjustBruteLoss(25)
-			owner.visible_message(span_warning("[owner] shuddered. Something's very wrong."), span_userdanger("Cold shoots through my spine, yet my body catches aflame. a feeling of ominious dread washes over me."))
+			owner.visible_message(span_warning("[owner] shuddered. Something's very wrong."), span_userdanger("Cold shoots through my spine, yet my body catches aflame. a feeling of ominous dread washes over me."))
 			return TRUE
 
 		// Bonuses! Flavour! SOVL!
 		for(var/obj/item/clothing/neck/current_item in target.get_equipped_items(TRUE))
-			if(current_item.type in list(/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy, /obj/item/clothing/neck/roguetown/psicross, /obj/item/clothing/neck/roguetown/psicross/wood, /obj/item/clothing/neck/roguetown/psicross/aalloy, /obj/item/clothing/neck/roguetown/psicross/silver,	/obj/item/clothing/neck/roguetown/psicross/g))
+			if(current_item.type in list(/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient, /obj/item/clothing/neck/roguetown/psicross, /obj/item/clothing/neck/roguetown/psicross/wood, /obj/item/clothing/neck/roguetown/psicross/silver, /obj/item/clothing/neck/roguetown/psicross/g))
 				pp += 1
 				if(pp >= 12 & target == owner) // A harmless easter-egg. Only applies on self-cast. You'd have to be pretty deliberate to wear 12 of them.
 					target.visible_message(span_danger("[target]'s many psycrosses reverberate with a strange, ephemeral sound..."), span_userdanger("HE must be waking up! I can hear it! I'm ENDURING so much!"))
@@ -204,7 +204,7 @@
 				switch(current_item.type) // Target-based worn Psicross Piety bonus. For fun.
 					if(/obj/item/clothing/neck/roguetown/psicross/wood)
 						psicross_bonus = 0.1
-					if(/obj/item/clothing/neck/roguetown/psicross/aalloy)
+					if(/obj/item/clothing/neck/roguetown/psicross/ancient)
 						psicross_bonus = 0.2
 					if(/obj/item/clothing/neck/roguetown/psicross)
 						psicross_bonus = 0.3
@@ -214,7 +214,7 @@
 						psicross_bonus = 0.5
 					if(/obj/item/clothing/neck/roguetown/psicross/weeping)
 						psicross_bonus = 0.7
-					if(/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy)
+					if(/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient)
 						zcross_trigger = TRUE
 
 		if(damtotal >= 300) // ARE THEY ENDURING MUCH, IN ONE WAY OR ANOTHER?
@@ -290,11 +290,11 @@
 		var/psicross_bonus = 0
 
 		for(var/obj/item/clothing/neck/current_item in H.get_equipped_items(TRUE))
-			if(current_item.type in list(/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy, /obj/item/clothing/neck/roguetown/psicross, /obj/item/clothing/neck/roguetown/psicross/wood, /obj/item/clothing/neck/roguetown/psicross/aalloy, /obj/item/clothing/neck/roguetown/psicross/silver, /obj/item/clothing/neck/roguetown/psicross/g))
+			if(current_item.type in list(/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient, /obj/item/clothing/neck/roguetown/psicross, /obj/item/clothing/neck/roguetown/psicross/wood, /obj/item/clothing/neck/roguetown/psicross/silver, /obj/item/clothing/neck/roguetown/psicross/g))
 				switch(current_item.type) // Worn Psicross Piety bonus. For fun.
 					if(/obj/item/clothing/neck/roguetown/psicross/wood)
 						psicross_bonus = -1
-					if(/obj/item/clothing/neck/roguetown/psicross/aalloy)
+					if(/obj/item/clothing/neck/roguetown/psicross/ancient)
 						psicross_bonus = -2
 					if(/obj/item/clothing/neck/roguetown/psicross)
 						psicross_bonus = -4
@@ -304,7 +304,7 @@
 						psicross_bonus = -7
 					if(/obj/item/clothing/neck/roguetown/psicross/weeping)
 						psicross_bonus = -9
-					if(/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy)
+					if(/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient)
 						zcross_trigger = TRUE
 		if(zcross_trigger)
 			owner.visible_message(span_warning("[owner] shuddered. Something's very wrong."), span_userdanger("Cold shoots through my spine. Something laughs at me for trying."))
@@ -400,11 +400,11 @@
 		var/psicross_bonus = 0
 
 		for(var/obj/item/clothing/neck/current_item in H.get_equipped_items(TRUE))
-			if(current_item.type in list(/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy, /obj/item/clothing/neck/roguetown/psicross, /obj/item/clothing/neck/roguetown/psicross/wood, /obj/item/clothing/neck/roguetown/psicross/aalloy, /obj/item/clothing/neck/roguetown/psicross/silver, /obj/item/clothing/neck/roguetown/psicross/g))
+			if(current_item.type in list(/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient, /obj/item/clothing/neck/roguetown/psicross, /obj/item/clothing/neck/roguetown/psicross/wood, /obj/item/clothing/neck/roguetown/psicross/ancient, /obj/item/clothing/neck/roguetown/psicross/silver, /obj/item/clothing/neck/roguetown/psicross/g))
 				switch(current_item.type) // Worn Psicross Piety bonus. For fun.
 					if(/obj/item/clothing/neck/roguetown/psicross/wood)
 						psicross_bonus = -2
-					if(/obj/item/clothing/neck/roguetown/psicross/aalloy)
+					if(/obj/item/clothing/neck/roguetown/psicross/ancient)
 						psicross_bonus = -4
 					if(/obj/item/clothing/neck/roguetown/psicross)
 						psicross_bonus = -5
@@ -414,7 +414,7 @@
 						psicross_bonus = -9
 					if(/obj/item/clothing/neck/roguetown/psicross/weeping)
 						psicross_bonus = -11
-					if(/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy)
+					if(/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient)
 						zcross_trigger = TRUE
 		if(zcross_trigger)
 			user.visible_message(span_warning("[user] shuddered. Something's very wrong."), span_userdanger("Cold shoots through my spine. Something laughs at me for trying."))
@@ -510,11 +510,11 @@
 		var/psicross_bonus = 0
 
 		for(var/obj/item/clothing/neck/current_item in H.get_equipped_items(TRUE))
-			if(current_item.type in list(/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy, /obj/item/clothing/neck/roguetown/psicross, /obj/item/clothing/neck/roguetown/psicross/wood, /obj/item/clothing/neck/roguetown/psicross/aalloy, /obj/item/clothing/neck/roguetown/psicross/silver, /obj/item/clothing/neck/roguetown/psicross/g))
+			if(current_item.type in list(/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient, /obj/item/clothing/neck/roguetown/psicross, /obj/item/clothing/neck/roguetown/psicross/wood, /obj/item/clothing/neck/roguetown/psicross/ancient, /obj/item/clothing/neck/roguetown/psicross/silver, /obj/item/clothing/neck/roguetown/psicross/g))
 				switch(current_item.type) // Worn Psicross Piety bonus. For fun.
 					if(/obj/item/clothing/neck/roguetown/psicross/wood)
 						psicross_bonus = -2
-					if(/obj/item/clothing/neck/roguetown/psicross/aalloy)
+					if(/obj/item/clothing/neck/roguetown/psicross/ancient)
 						psicross_bonus = -4
 					if(/obj/item/clothing/neck/roguetown/psicross)
 						psicross_bonus = -5
@@ -524,7 +524,7 @@
 						psicross_bonus = -9
 					if(/obj/item/clothing/neck/roguetown/psicross/weeping)
 						psicross_bonus = -11
-					if(/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy)
+					if(/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient)
 						zcross_trigger = TRUE
 		if(zcross_trigger)
 			user.visible_message(span_warning("[user] shuddered. Something's very wrong."), span_userdanger("Cold shoots through my spine. Something laughs at me for trying."))
@@ -578,43 +578,55 @@
 
 //
 
-/obj/effect/proc_holder/spell/invoked/psydonlux_tamper
+/datum/action/cooldown/spell/psydon/lux
+	click_to_activate = TRUE
+	cast_range = 3
+	self_cast_possible = FALSE
+	required_items = null
+	charge_required = TRUE
+	channel_cast = TRUE
+	charge_swingdelay_type = SWINGDELAY_NORMAL // TA EDIT
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z | SPELL_REQUIRES_NO_MOVE
+	cooldown_time = 30 SECONDS
+
+// TA EDIT - Lux miracles no longer require Golgatha.
+
+/datum/action/cooldown/spell/psydon/lux/do_after_checks(mob/owner, atom/cast_on)
+	. = ..()
+	if(. && world.time >= next_hold_shake)
+		var/mob/living/L = owner
+		L.do_jitter_animation(100)
+		next_hold_shake = world.time + 1.4 SECONDS
+
+/datum/action/cooldown/spell/psydon/lux/weep
 	name = "WEEP"
-	action_icon = 'icons/mob/actions/psydonmiracles.dmi'
-	overlay_icon = 'icons/mob/actions/psydonmiracles.dmi'
-	overlay_state = "WEEP" //Absolver-exclusive. Classified as 'lux-magicka', rather than a traditional miracle. Same line of thought as the Naledians.
-	releasedrain = 33
-	chargedrain = 0
-	chargetime = 0
-	range = 3
-	warnie = "sydwarning"
-	desc = "Lesser lux-magicka. Endure the wounds of another, for their sake. </br>‎	</br>Siphons away lesser injuries, such as gashes and fractures, from the target. In exchange, any siphoned injuries are subsequently imposed onto you. If the target has lost any blood, they will be fully replenished through your own veins."
-	movement_interrupt = FALSE
+	button_icon_state = "WEEP" //Absolver-exclusive. Classified as 'lux-magicka', rather than a traditional miracle. Same line of thought as the Naledians.
+	// TA EDIT START
+	desc = "Lesser lux-magicka. Endure the wounds of another, for their sake. \
+		<br><br>Siphons away lesser injuries, such as gashes and fractures, \
+		from the target. In exchange, any siphoned injuries are subsequently \
+		imposed onto you. If the target has lost any blood, they will be fully \
+		replenished through your own veins. <br><br>Requires a stationary \
+		3-second channel."
+	// TA EDIT END
 	sound = 'sound/magic/psydonbleeds.ogg'
-	associated_skill = /datum/skill/magic/holy
-	antimagic_allowed = FALSE
-	recharge_time = 30 SECONDS
-	miracle = TRUE
-	devotion_cost = 80
+	primary_resource_cost = 80
+	secondary_resource_cost = 33
+	charge_time = 3 SECONDS
 
-/obj/effect/proc_holder/spell/invoked/psydonlux_tamper/cast(list/targets, mob/living/user)
+/datum/action/cooldown/spell/psydon/lux/weep/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/user = owner
 
-	if(!ishuman(targets[1]))
+	if(!ishuman(cast_on))
 		to_chat(user, span_warning("Their Lux cannot be interacted with."))
-		revert_cast()
 		return FALSE
 
-	var/mob/living/carbon/human/H = targets[1]
-
-	if(H == user)
-		to_chat(user, span_warning("I cannot interact with my own Lux."))
-		revert_cast()
-		return FALSE
+	var/mob/living/carbon/human/H = cast_on
 
 	if(!H.key && !H.get_ghost(FALSE, TRUE))
 		to_chat(user, span_warning("[H] is irreversibly gone... There's nothing we can do to bring them back anymore!"))
 		user.emote("cry")
-		revert_cast()
 
 	if(HAS_TRAIT(H, TRAIT_UNFORGIVABLE)) //ANCIENT ENEMY, I DO NOT FEAR YOU.
 		H.visible_message(span_info("[H] stirs for a moment, the miracle is reformed into unmaking flame!"), span_notice("A dull warmth passes through your hollow husk of a body, only to be corrupted and rebuked back at its caster!"))
@@ -629,16 +641,14 @@
 		if(!HAS_TRAIT(user, TRAIT_NOMOOD))
 			user.freak_out()
 		to_chat(user, span_userdanger("I recoil as I'm violently SMITED by profane flame as I attempt to purify their lux by the merging of-.. wait, where's THEIR LUX?!"))
-		return
+		return FALSE
 
 	if(H.stat == DEAD || HAS_TRAIT(H, TRAIT_DEADITE))
 		to_chat(user, span_warning("[H]'s Lux is extinguished... What can I do?!"))
 		user.emote("cry")
-		revert_cast()
 		return FALSE
 
 	if(!ishuman(user))
-		revert_cast()
 		return FALSE
 
 	var/mob/living/carbon/human/C_target = H
@@ -650,7 +660,7 @@
 	if(HAS_TRAIT(H, TRAIT_NOHEAL))
 		H.visible_message(span_artery("--But their Lux is forcefully repelled for some reason!"))
 		H.playsound_local(H, 'sound/magic/PSY.ogg', 100, FALSE, -1)
-		return
+		return FALSE
 
 	if(user.cmode)
 		user.say(pick("RESPITE FOR THY WOUNDS!", "BLEED STANDING!", "I BLEED SO YOU MAY ENDURE!", "PERSIST AGAINST THE PAIN!","LET YOUR WOUNDS WEEP NO MORE!","THIS IS OUR TRIAL!"))
@@ -790,38 +800,34 @@
 
 //
 
-/obj/effect/proc_holder/spell/invoked/psydonabsolve
+/datum/action/cooldown/spell/psydon/lux/absolve
 	name = "ABSOLVE"
-	action_icon = 'icons/mob/actions/psydonmiracles.dmi'
-	overlay_icon = 'icons/mob/actions/psydonmiracles.dmi'
-	overlay_state = "ABSOLVE" //Absolver-exclusive. Classified as 'lux-magicka', rather than a traditional miracle. Same line of thought as the Naledians.
-	desc = "Greater lux-magicka. Exchange your vitality for the sake of another. </br>‎	</br>Siphons away all injuries - be it physical damage, blood loss, or dismemberment - from the target, completely healing them. In exchange, all siphoned injuries are subsequently inflicted unto you. Using this on a target who's dead will fully resurrect them, albeit at the cost of your own lyfe."
-	releasedrain = 50
-	chargedrain = 0
-	chargetime = 0
-	range = 3
-	warnie = "sydwarning"
-	movement_interrupt = FALSE
+	button_icon_state = "ABSOLVE" //Absolver-exclusive. Classified as 'lux-magicka', rather than a traditional miracle. Same line of thought as the Naledians.
+	// TA EDIT START
+	desc = "Greater lux-magicka. Exchange your vitality for the sake of \
+		another. <br><br>Siphons away all injuries - be it physical damage, \
+		blood loss, or dismemberment - from the target, completely healing \
+		them. In exchange, all siphoned injuries are subsequently inflicted \
+		unto you. Using this on a target who's dead will fully resurrect them, \
+		albeit at the cost of your own lyfe. <br><br>Requires a stationary \
+		5-second channel."
+	// TA EDIT END
 	sound = 'sound/magic/psyabsolution.ogg'
-	associated_skill = /datum/skill/magic/holy
-	antimagic_allowed = FALSE
-	recharge_time = 30 SECONDS // 60 seconds cooldown
-	miracle = TRUE
-	devotion_cost = 100
+	primary_resource_cost = 100
+	secondary_resource_cost = 50
+	charge_time = 5 SECONDS
+	/// Whether the caster agreed to trade their lyfe for a dead target this cast
+	var/reviving = FALSE
 
-/obj/effect/proc_holder/spell/invoked/psydonabsolve/cast(list/targets, mob/living/user)
-
-	if(!ishuman(targets[1]))
-		to_chat(user, span_warning("ABSOLUTION is for those who walk in HIS image!"))
-		revert_cast()
-		return FALSE
-
-	if(!ishuman(user))
-		revert_cast()
-		return FALSE
-
-	var/mob/living/carbon/human/H = targets[1]
-	var/mob/living/carbon/human/C = user
+/datum/action/cooldown/spell/psydon/lux/absolve/before_cast(atom/cast_on)
+	reviving = FALSE
+	var/mob/living/carbon/human/H = cast_on
+	var/mob/living/carbon/human/C = owner
+	if(!istype(H) || !istype(C))
+		to_chat(owner, span_warning("ABSOLUTION is for those who walk in HIS image!"))
+		return SPELL_CANCEL_CAST
+	if(get_dist(C, H) > cast_range)
+		return ..()
 
 	// CONSEQUENCE WARNING CHECKS
 
@@ -855,37 +861,44 @@
 		messages += "Continue?"
 
 		if(alert(C, messages.Join("\n"), "ABSOLUTION WARNING", "YES", "NO") != "YES")
-			revert_cast()
-			return FALSE
+			return SPELL_CANCEL_CAST
 
-	if(H == C)
-		to_chat(C, span_warning("You cannot ABSOLVE yourself!"))
-		revert_cast()
-		return FALSE
-
-	H.visible_message(span_red("[user] <i>dangerously</i> connects their Lux with [H]'s own."))
+	H.visible_message(span_red("[C] <i>dangerously</i> connects their Lux with [H]'s own."))
 
 	if(HAS_TRAIT(H, TRAIT_NOHEAL))
 		H.visible_message(span_artery("--But their Lux is forcefully repelled for some reason!"))
 		H.playsound_local(H, 'sound/magic/PSY.ogg', 100, FALSE, -1)
+		return SPELL_CANCEL_CAST
+
+	if(H.stat >= DEAD)
+		if(!H.key && !H.get_ghost(FALSE, TRUE))
+			to_chat(C, span_warning("[H] is irreversibly gone... there's nothing we can do to bring them back anymore!"))
+			C.emote("cry")
+			return SPELL_CANCEL_CAST
+		if(!H.check_revive(C))
+			return SPELL_CANCEL_CAST
+		if(alert(C,"REACH OUT AND PULL?","THERE'S NO LUX IN THERE","YES","NO") != "YES")
+			return SPELL_CANCEL_CAST
+		C.visible_message(span_danger("[C] grabs [H] by the wrists, attempting to ABSOLVE them!"))
+		C.emote("whimper")
+		if(alert(H,"They want to ABSOLVE you. Will you let them?","ABSOLUTION","I accept!","I refuse..") != "I accept!")
+			return SPELL_CANCEL_CAST
+		reviving = TRUE
+
+	return ..()
+
+/datum/action/cooldown/spell/psydon/lux/absolve/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/carbon/human/H = cast_on
+	var/mob/living/carbon/human/C = owner
+	var/mob/living/user = owner
+	if(!istype(H) || !istype(C))
 		return FALSE
 
 	// REVIVE PATH
 	if(H.stat >= DEAD)
-		if(!H.key && !H.get_ghost(FALSE, TRUE))
-			to_chat(user, span_warning("[H] is irreversibly gone... there's nothing we can do to bring them back anymore!"))
-			user.emote("cry")
-			revert_cast()
-			return FALSE
-		if(!H.check_revive(C))
-			revert_cast()
-			return FALSE
-		if(alert(C,"REACH OUT AND PULL?","THERE'S NO LUX IN THERE","YES","NO") != "YES")
-			revert_cast()
-			return FALSE
-		C.visible_message(span_danger("[C] grabs [H] by the wrists, attempting to ABSOLVE them!"))
-		C.emote("whimper")
-		if(alert(H,"They want to ABSOLVE you. Will you let them?","ABSOLUTION","I accept!","I refuse..") != "I accept!")
+		if(!reviving)
+			to_chat(C, span_warning("[H]'s Lux slipped away before I could reach it..."))
 			return FALSE
 		H.apply_status_effect(/datum/status_effect/buff/psyvived)
 		C.say("MY LYFE FOR YOURS! LYVE, AS DOES HE!", forced=TRUE, language=/datum/language/common)
