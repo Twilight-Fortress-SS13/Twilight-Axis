@@ -1232,6 +1232,10 @@
 	max_integrity = 225
 	smeltresult = /obj/item/ingot/avantyne
 
+/obj/item/rogueweapon/sword/rapier/avantyne/Initialize()
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "A-RAPIER")
+
 /obj/item/rogueweapon/sword/rapier/avantyne/get_examine_highlight_status()
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
 
