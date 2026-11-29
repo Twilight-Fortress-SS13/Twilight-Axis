@@ -149,6 +149,9 @@
 	wbalance = WBALANCE_NORMAL
 	experimental_onhip = TRUE
 	experimental_onback = TRUE
+	twirly = SKILL_LEVEL_JOURNEYMAN
+	twirl_verb = "flip"
+	twirl_sound = 'sound/combat/sidesweep_hit.ogg'
 
 /obj/item/rogue/instrument/ztratocaster/Initialize(mapload)
 	. = ..()

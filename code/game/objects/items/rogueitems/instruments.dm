@@ -157,6 +157,9 @@
 	icon_state = "guitar"
 	experimental_onhip = TRUE //TA EDIT
 	experimental_onback = TRUE
+	twirly = SKILL_LEVEL_JOURNEYMAN
+	twirl_verb = "flip"
+	twirl_sound = 'sound/combat/sidesweep_hit.ogg'
 	song_list = list(
 		"Fire-Cast Shadows" = sound("sound/music/instruments/guitar (1).ogg"),
 		"The Forced Hand" = sound("sound/music/instruments/guitar (2).ogg"),
