@@ -95,6 +95,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 
 	/// If this mind's master is another mob (i.e. adamantine golems).
 	var/mob/living/enslaved_to
+	var/datum/weakref/lich_command_master // TA EDIT
 	var/datum/language_holder/language_holder
 	var/unconvertable = FALSE
 	var/late_joiner = FALSE
