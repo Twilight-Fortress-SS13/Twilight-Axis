@@ -272,7 +272,6 @@
 /obj/structure/trap/chill/trap_effect(mob/living/L)
 	to_chat(L, span_danger("<B>You're frozen solid!</B>"))
 	L.Paralyze(20)
-	L.adjust_bodytemperature(-300)
 	L.apply_status_effect(/datum/status_effect/freon)
 
 /obj/structure/trap/damage
@@ -329,11 +328,12 @@
 	icon_state = "bomb_trap_plate"
 	time_between_triggers = 100
 	max_integrity = 500
-	scraptype = /obj/item/impact_grenade/explosion
+	scraptype = /obj/item/explosive/impact/shrapnel
 
 /obj/structure/trap/bomb/trap_effect(mob/living/L)
 	..()
 	explosion(src, light_impact_range = 1, flame_range = 2, smoke = TRUE, soundin = pick('sound/misc/explode/bottlebomb (1).ogg','sound/misc/explode/bottlebomb (2).ogg'))
+	record_round_statistic(STATS_BOMBS_EXPLODED)
 
 /obj/structure/trap/flame // fire can RR easily, dangerous
 	name = "flamejet plate trap"
@@ -341,7 +341,7 @@
 	icon_state = "trap_plate"
 	time_between_triggers = 100
 	max_integrity = 500
-	scraptype = /obj/item/bomb
+	scraptype = /obj/item/explosive/fused/bottle
 
 /obj/structure/trap/flame/trap_effect(mob/living/L)
 	..()
@@ -606,7 +606,6 @@
 /obj/structure/trap/bogtrap/freeze/trap_effect(mob/living/L)
 	to_chat(L, span_danger("<B>You're frozen solid!</B>"))
 	L.Paralyze(50)
-	L.adjust_bodytemperature(-300)
 	playsound(src, 'sound/misc/explode/bottlebomb (1).ogg', 60, TRUE)
 
 
@@ -617,6 +616,7 @@
 /obj/structure/trap/bogtrap/bomb/trap_effect(mob/living/L)
 	to_chat(L, span_danger("<B>A buried charge detonates!</B>"))
 	explosion(src, light_impact_range = 1, flame_range = 3, smoke = TRUE)
+	record_round_statistic(STATS_BOMBS_EXPLODED)
 	playsound(src, 'sound/misc/explode/bottlebomb (1).ogg', 200, TRUE)
 
 //kneestingers

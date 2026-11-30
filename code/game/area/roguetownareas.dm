@@ -15,6 +15,7 @@ GLOBAL_LIST_INIT(roguetown_areas_typecache, typecacheof(list(/area/rogue/indoors
 	requires_power = FALSE
 //	var/previous_ambient = ""
 	var/town_area = FALSE
+	var/town_waters = FALSE
 	var/keep_area = FALSE
 	var/tavern_area = FALSE
 	var/warden_area = FALSE
@@ -102,7 +103,7 @@ GLOBAL_LIST_INIT(roguetown_areas_typecache, typecacheof(list(/area/rogue/indoors
 /area/rogue/indoors/ravoxarena/proc/cleanthearena(turf/returnzone)
 	for(var/obj/item/trash in src)
 		do_teleport(trash, returnzone)
-	GLOB.arenafolks.len = list()
+	GLOB.arenafolks.len = 0 // TA EDIT
 
 /area/rogue/indoors/eventarea
 	name = "Event Area"

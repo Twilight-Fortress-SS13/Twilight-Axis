@@ -242,6 +242,12 @@
 		new_item.name = "[initial(new_item.name)] <font size = 1>([old_name])</font>"
 	else
 		new_item.name = initial(new_item.name)
+	if(I.polished == 4) // TA EDIT START
+		new_item.apply_full_polish()
+	else
+		new_item.polished = I.polished
+	if(I.has_item_quality)
+		new_item.item_quality = I.item_quality // TA EDIT END
 	qdel(I)
 
 	if(!user.put_in_hands(new_item))
@@ -348,10 +354,7 @@
 	if(SFX)
 		qdel(SFX)
 	I.name += " (heeled)"
-	var/datum/component/item_equipped_movement_rustle/heels = I.AddComponent(/datum/component/item_equipped_movement_rustle, SFX_HEELS, 2)
-	if(ismob(I.loc))
-		heels.on_equip(I, I.loc)
-	var/obj/item/clothing/shoes/roguetown/SH = I
+	var/obj/item/clothing/shoes/roguetown/SH = I // TA EDIT
 	SH.stepnoise_flag = STEPNOISE_HEELS
 	do_sparks(2, TRUE, get_turf(SH))
 	qdel(src)
@@ -489,18 +492,6 @@
 	)
 	result_item = null
 	icon_loadout = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/heartplate
-
-/obj/item/enchantingkit/plackart
-	name = "'Plackart' morphing elixir"
-	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of an Iron Breastplate, a Steel Cuirass, or a set of Leather Armor."
-	target_items = list(
-		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron			= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron/donator_girdle,
-		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer/donator_girdle,
-		/obj/item/clothing/suit/roguetown/armor/plate/cuirass				= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/donator_girdle,
-		/obj/item/clothing/suit/roguetown/armor/leather						= /obj/item/clothing/suit/roguetown/armor/leather/donator_girdle
-	)
-	result_item = null
-	icon_loadout = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/donator_girdle
 
 /obj/item/enchantingkit/elvenchainmail
 	name = "'Elven Haubergeon' morphing elixir"
@@ -873,11 +864,23 @@
 	target_items = list(/obj/item/clothing/cloak/templar/xylixian)
 	result_item = /obj/item/clothing/cloak/templar/xylixian/faux
 
-/obj/item/enchantingkit/strudel3
+/obj/item/enchantingkit/strudel3 // TA EDIT START
+	name = "'Experimental Azurian Fellowshippe Staff' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a mage staff."
+	target_items = list(
+		/obj/item/rogueweapon/woodstaff/implement/grand/magos = /obj/item/rogueweapon/woodstaff/implement/grand/magos/fellowshippe,
+		/obj/item/rogueweapon/woodstaff/implement/grand = /obj/item/rogueweapon/woodstaff/implement/grand/fellowshippe,
+		/obj/item/rogueweapon/woodstaff/implement/greater = /obj/item/rogueweapon/woodstaff/implement/greater/fellowshippe,
+		/obj/item/rogueweapon/woodstaff/implement = /obj/item/rogueweapon/woodstaff/implement/fellowshippe
+	)
+	result_item = null
+	custom_name = TRUE // TA EDIT END
+
+/obj/item/enchantingkit/strudel3_etruscan // TA EDIT START
 	name = "'Etruscan Design Cloak' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Poncho"
 	target_items = list(/obj/item/clothing/cloak/poncho)
-	result_item = /obj/item/clothing/cloak/poncho/dittocloak
+	result_item = /obj/item/clothing/cloak/poncho/dittocloak // TA EDIT END
 
 /obj/item/enchantingkit/strudel4
 	name = "'Form-Fitting Padded Gambeson' morphing elixir"
@@ -1055,6 +1058,12 @@
 		/obj/item/clothing/head/roguetown/helmet/heavy/ornate/sallet = /obj/item/clothing/head/roguetown/helmet/heavy/psydonhelm/ryan,
 		/obj/item/clothing/head/roguetown/helmet/heavy/ornate/barbute = /obj/item/clothing/head/roguetown/helmet/heavy/psydonhelm/ryan)
 	icon_loadout = /obj/item/clothing/head/roguetown/helmet/heavy/psydonhelm/ryan
+
+//Ryan180602 - Ogre Mask
+/obj/item/enchantingkit/ryan_ogremask
+	name = "'snouted ogre mask' morphing elixir"
+	target_items = list(/obj/item/clothing/mask/rogue/facemask/steel/kazengun/full)
+	result_item = /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full/ryan
 
 //Ryan180602 - Naginata
 /obj/item/enchantingkit/weapon/ryan_naginata
@@ -1462,22 +1471,6 @@
 	result_item = null
 	icon_loadout = /obj/item/rogueweapon/greatsword/limetease
 
-//MortoSasye - Ice Staffs + Azure Crown
-/obj/item/enchantingkit/morto_staff
-	name = "'Frozen Vow' morphing elixir"
-	target_items = list(
-		/obj/item/rogueweapon/woodstaff/implement/grand/magos		=	/obj/item/rogueweapon/woodstaff/implement/grand/magos/morto,
-		/obj/item/rogueweapon/woodstaff/implement/					=	/obj/item/rogueweapon/woodstaff/implement/morto
-	)
-	result_item = null
-
-/obj/item/enchantingkit/morto_crown
-	name = "'Sun Crown' morphing elixir"
-	target_items = list(
-		/obj/item/clothing/head/roguetown/crown/serpcrown
-	)
-	result_item = /obj/item/clothing/head/roguetown/crown/serpcrown/mortosuncrown
-
 //Tyesca
 
 /obj/item/enchantingkit/weapon/tyesca_sword
@@ -1757,8 +1750,8 @@
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Steel Cuirass or a set of Steel Plate Armor, alongside \
 	its Fluted variants."
 	target_items = list(
-		/obj/item/clothing/suit/roguetown/armor/plate/full/fluted/ornate		= /obj/item/clothing/suit/roguetown/armor/plate/full/apostle,
-		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/apostle,
+		/obj/item/clothing/suit/roguetown/armor/plate/full/fluted/ornate		= /obj/item/clothing/suit/roguetown/armor/plate/full/fluted/ornate/apostle,
+		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate/apostle,
 		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted			= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/apostle,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/fluted				= /obj/item/clothing/suit/roguetown/armor/plate/full/apostle,
 		/obj/item/clothing/suit/roguetown/armor/plate/cuirass					= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/apostle,
@@ -1774,10 +1767,10 @@
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Steel Cuirass, a set of Steel Plate Armor, or a set of Steel Plate-and-Maille, alongside \
 	its Fluted variants."
 	target_items = list(
-		/obj/item/clothing/suit/roguetown/armor/plate/full/fluted/ornate		= /obj/item/clothing/suit/roguetown/armor/plate/full/robed,
-		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/robed,
+		/obj/item/clothing/suit/roguetown/armor/plate/full/fluted/ornate		= /obj/item/clothing/suit/roguetown/armor/plate/full/fluted/ornate/robed,
+		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate/robed,
 		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted			= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/robed,
-		/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/ornate		= /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/fluted/robed,
+		/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/ornate		= /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/ornate/robed,
 		/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/fluted		= /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/fluted/robed,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/fluted				= /obj/item/clothing/suit/roguetown/armor/plate/full/robed,
 		/obj/item/clothing/suit/roguetown/armor/plate/cuirass					= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/robed,
@@ -1877,15 +1870,6 @@
 	)
 	result_item = /obj/item/clothing/mask/rogue/facemask/steel/maille/birdmask
 	icon_loadout = /obj/item/clothing/mask/rogue/facemask/steel/maille/birdmask
-
-// RosySaturniidae - Rosestone Clasped Collar
-/obj/item/enchantingkit/rosy/rosecollar
-	name = "'Rosestone Clasped Collar' morphing elixir"
-	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of an Amulet of Eora."
-	target_items = list(
-		/obj/item/clothing/neck/roguetown/psicross/eora
-	)
-	result_item = /obj/item/clothing/neck/roguetown/psicross/eora/rosecollar
 
 // Noire and Co.
 
@@ -2229,3 +2213,15 @@
 		/obj/item/clothing/gloves/roguetown/knuckles							= /obj/item/clothing/gloves/roguetown/knuckles/dominion_cestus
 	)
 	result_item = null
+
+/obj/item/enchantingkit/bloakplate
+	name = "Woad Blessed Cuirass"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a steel cuirass, fluted cuirass, scalemail armor"
+	target_items = list(/obj/item/clothing/suit/roguetown/armor/plate/cuirass,/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,/obj/item/clothing/suit/roguetown/armor/plate/scale)
+	result_item = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/bloakplate
+
+/obj/item/enchantingkit/bloakbarbute
+	name = "Woad Blessed Barbute"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a bascinet, crusader bucket helmet, great barbute and the elven helmet."
+	target_items = list(/obj/item/clothing/head/roguetown/helmet/bascinet,/obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader,/obj/item/clothing/head/roguetown/helmet/heavy/barbute/great, /obj/item/clothing/head/roguetown/helmet/heavy/elven_helm)
+	result_item = /obj/item/clothing/head/roguetown/helmet/sallet/warden/bloakbarbute

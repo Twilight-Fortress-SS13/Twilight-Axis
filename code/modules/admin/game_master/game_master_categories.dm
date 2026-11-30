@@ -34,7 +34,6 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/carbon/human/species/elf/dark/drowraider = FACTION_DROW,
 	/mob/living/simple_animal/hostile/retaliate/rogue/drider = FACTION_DROW,
 	/mob/living/carbon/human/species/lizardfolk = FACTION_LIZARDS,
-	/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage = FACTION_LIZARDS,
 
 	/mob/living/simple_animal/hostile/retaliate/rogue/infernal = FACTION_INFERNAL,
 	/mob/living/simple_animal/hostile/retaliate/rogue/fae = FACTION_FAE,
@@ -60,11 +59,11 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/simple_animal/hostile/retaliate/smallrat = FACTION_RATS,
 	/mob/living/simple_animal/mouse = FACTION_RATS,
 	/mob/living/simple_animal/hostile/retaliate/rogue/mole = FACTION_MOLES,
-	/mob/living/simple_animal/hostile/retaliate/goat = FACTION_GOATS,
+	/mob/living/simple_animal/hostile/retaliate/rogue/goat = FACTION_GOATS,
 	/mob/living/simple_animal/hostile/retaliate/rogue/goatmale = FACTION_GOATS,
-	/mob/living/simple_animal/cow = FACTION_COWS,
-	/mob/living/simple_animal/chicken = FACTION_CHICKENS,
-	/mob/living/simple_animal/chick = FACTION_CHICKENS,
+	/mob/living/simple_animal/hostile/retaliate/rogue/cow = FACTION_COWS,
+	/mob/living/simple_animal/hostile/retaliate/rogue/chicken = FACTION_CHICKENS,
+	/mob/living/simple_animal/hostile/retaliate/rogue/chick = FACTION_CHICKENS,
 	/mob/living/simple_animal/hostile/lizard = FACTION_LIZARDS,
 	/mob/living/simple_animal/pet = FACTION_NEUTRAL,
 

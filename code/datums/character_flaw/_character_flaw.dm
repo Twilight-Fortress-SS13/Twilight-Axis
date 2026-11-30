@@ -215,7 +215,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	if(!H.wear_mask)
 		H.equip_to_slot_or_del(new glasses_type(H), SLOT_WEAR_MASK)
 	else
-		new glasses_type(get_turf(H))
+		H.put_in_hands(new glasses_type(H))
 
 /datum/charflaw/proc/get_nearby_humans(mob/user, range)
 	. = list()
@@ -426,8 +426,8 @@ GLOBAL_LIST_INIT(averse_factions, list(
 /datum/charflaw/hunted
 	name = "Hunted"
 	desc = "Something in my past has made me a target. I'm always looking over my shoulder.	\
-	\nTHIS IS A DIFFICULT FLAW, YOU WILL BE HUNTED BY GNOLLS. \
-	EXPECT A MORE DIFFICULT EXPERIENCE. PLAY AT YOUR OWN RISK. IT REQUIRES AN EXTRA VICE."
+	\nTHIS IS A DIFFICULT FLAW, Gnolls DO-NOT NEED to ESCALATE against you if you have this vice. To reiterate: please expect \
+	random attacks and-or potential round removal, even if not permanent."
 	ui_fa_icon = "tooth"
 	needs_extra_vice = TRUE
 	var/logged = FALSE
@@ -649,7 +649,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 
 /datum/charflaw/sleepless
 	name = "Sleepless"
-	desc = "I do not sleep. I cannot sleep. I've tried everything."
+	desc = "I do not sleep. I cannot sleep. Only potent alchemical creations can grant me any rest."
 	ui_fa_icon = "face-tired"
 	var/drugged_up = FALSE
 	var/dream_prob = 1000
@@ -658,7 +658,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	ADD_TRAIT(user, TRAIT_NOSLEEP, TRAIT_GENERIC)
 
 /proc/sleepless_drug_up(mob/living/living)
-	var/datum/charflaw/sleepless/sleeper = living.get_flaw()
+	var/datum/charflaw/sleepless/sleeper = living.get_flaw(/datum/charflaw/sleepless)
 	if (!istype(sleeper, /datum/charflaw/sleepless))
 		return
 	sleeper.drugged_up = TRUE
@@ -771,7 +771,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 			send_ooc_note("<b>MEISTER:</b> [alimony]m was taken in debts owed.", name = deadbeat.real_name)
 	else
 		if(bankamt > 0 && SStreasury.burn(account, bankamt, "Defaulted Debts"))
-			send_ooc_note("<b>MEISTER:</b> [bankamt]m was taken in defaulted debts.", name = deadbeat.real_name)
+			send_ooc_note("<b>MEISTER:</b> [format_mammon(bankamt)]m was taken in defaulted debts.", name = deadbeat.real_name)
 		deadbeat.add_stress(/datum/stressevent/debt)
 		if(!bounty_added)
 			if(ishuman(deadbeat))
@@ -780,7 +780,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 				var/height = build_coalesce_description_nofluff(d_list, H, list(MOB_DESCRIPTOR_SLOT_HEIGHT), "%DESC1%")
 				var/body = build_coalesce_description_nofluff(d_list, H, list(MOB_DESCRIPTOR_SLOT_BODY), "%DESC1%")
 				var/voice = build_coalesce_description_nofluff(d_list, H, list(MOB_DESCRIPTOR_SLOT_VOICE), "%DESC1%")
-				add_bounty(H.real_name, H.dna.species, H.gender, height, body, voice, rand(100, 200), FALSE, "Failure to pay outstanding debts.", "The Justiciary of Azuria")
+				add_bounty(H.real_name, H.dna.species, H.gender, height, body, voice, rand(100, 200), "Failure to pay outstanding debts.", "The Justiciary of Azuria")
 			bounty_added = TRUE
 
 /datum/charflaw/averse
@@ -877,7 +877,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 			break
 	if(!averse_found)
 		var/list/options = list("Pick a Random Aversion", "Keep Current (-3 TRI)")
-		var/choice = input(user, "There are no viable candidates for your Aversion. What do you do?", "AVERSION ALERT") as anything in options
+		var/choice = tgui_input_list(user, "There are no viable candidates for your Aversion. What do you do?", "AVERSION ALERT", options)
 		if(choice == "Keep Current (-3 TRI)" || !choice)
 			user.adjust_triumphs(-3)
 			paid_triumphs = TRUE
@@ -939,18 +939,28 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	. = ..()
 	user.adjust_triumphs(1)
 	triumph_given = TRUE
-	origin_turf = get_turf(user)
+	send_away(user)
+	if(!forlorne_turf)
+		return
+	ADD_TRAIT(user, TRAIT_NO_AMBUSH, "forlorne")
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(___TraitRemove), user, TRAIT_NO_AMBUSH, "forlorne"), 30 SECONDS)
+	to_chat(user, span_userdanger("I am lost..."))
+	to_chat(user, span_warning("No heals will be given out for unlucky spawns."))
+
+/// Called before the outfit is equipped so nothing dropped during equipping is left behind at the original spawn.
+/datum/charflaw/forlorne/proc/send_away(mob/user)
+	if(forlorne_turf)
+		return
 	var/list/spots = list()
 	for(var/obj/effect/landmark/forlorne/L as anything in GLOB.forlorne_landmarks)
 		if(isturf(L.loc))
 			spots += L.loc
 	if(!length(spots))
 		return
+	origin_turf = get_turf(user)
 	forlorne_turf = pick(spots)
 	user.forceMove(forlorne_turf)
 	new /obj/item/flashlight/flare/light/forlorne(forlorne_turf)
-	to_chat(user, span_userdanger("I am lost..."))
-	to_chat(user, span_warning("No heals will be given out for unlucky spawns."))
 
 /// Becoming certain antagonists cancels this vice: the triumph is refunded and, if they haven't moved yet, they go back to where they would have spawned.
 /datum/charflaw/forlorne/proc/antag_override(mob/living/carbon/human/user)

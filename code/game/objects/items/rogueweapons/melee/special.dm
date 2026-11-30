@@ -26,19 +26,6 @@
 	clickcd = CLICK_CD_QUICK
 	item_d_type = "stab"
 
-/datum/intent/axe/chop/arbelos
-	damfactor = 1.3
-	clickcd = CLICK_CD_QUICK //Quicker than a conventional axe, but slower than a katar.
-
-/datum/intent/axe/cut/arbelos
-	damfactor = 1.15
-	clickcd = CLICK_CD_QUICK //Same speed as a katar, but with reduced penetration and half-damage. Main appeal's the chopper.
-
-/datum/intent/katar/thrust/arbelos
-	penfactor = PEN_LIGHT
-	damfactor = 0.8
-	clickcd = CLICK_CD_QUICK //Slower than a regular thrust, with slightly less penetration and damage. Inverse to the katar.
-
 /datum/intent/lordbash
 	name = "bash"
 	blade_class = BCLASS_BLUNT
@@ -50,17 +37,44 @@
 
 /datum/intent/lord_electrocute
 	name = "electrocute"
+	desc = "Punish someone in the manor with a shocking bolt while they are within range of your rod. They must hold a Meister account. Can only be used by the Grand Duke."
 	blade_class = null
 	icon_state = "inshock"
 	tranged = TRUE
 	noaa = TRUE
 
+/datum/intent/lord_electrocute/on_afterattack(atom/target, mob/living/user, proximity_flag, params)
+	var/obj/item/rogueweapon/lordscepter/rod = masteritem
+	if(!istype(rod))
+		return
+	var/mob/living/carbon/human/H = rod.get_rod_target(target, user)
+	if(!H)
+		return
+	user.visible_message(span_warning("[user] electrocutes [H] with [rod]."))
+	user.Beam(H, icon_state = "lightning[rand(1,12)]", time = 5)
+	H.electrocute_act(5, rod)
+	COOLDOWN_START(rod, scepter, 20 SECONDS)
+	to_chat(H, span_danger("I'm electrocuted by the scepter!"))
+
 /datum/intent/lord_silence
 	name = "silence"
+	desc = "Silence someone in the manor for twenty seconds while they are within range of your rod. They must hold a Meister account. Can only be used by the Grand Duke."
 	blade_class = null
 	icon_state = "insilence"
 	tranged = TRUE
 	noaa = TRUE
+
+/datum/intent/lord_silence/on_afterattack(atom/target, mob/living/user, proximity_flag, params)
+	var/obj/item/rogueweapon/lordscepter/rod = masteritem
+	if(!istype(rod))
+		return
+	var/mob/living/carbon/human/H = rod.get_rod_target(target, user)
+	if(!H)
+		return
+	user.visible_message(span_warning("[user] silences [H] with [rod]."))
+	H.set_silence(20 SECONDS)
+	COOLDOWN_START(rod, scepter, 10 SECONDS)
+	to_chat(H, span_danger("I'm silenced by the scepter!"))
 
 /// INTENT DATUMS	^
 
@@ -97,69 +111,41 @@
 			if("wielded")
 				return list("shrink" = 0.6,"sx" = 0,"sy" = 2,"nx" = 1,"ny" = 3,"wx" = -2,"wy" = 1,"ex" = 4,"ey" = 1,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
 
-/obj/item/rogueweapon/lordscepter/afterattack(atom/target, mob/user, flag)
-	. = ..()
-	if(get_dist(user, target) > 7)
-		return
-
+/obj/item/rogueweapon/lordscepter/proc/get_rod_target(atom/target, mob/living/user)
+	if(!ishuman(user) || get_dist(user, target) > 7)
+		return null
 	user.changeNext_move(CLICK_CD_MELEE)
-
-	if(ishuman(user))
-		var/mob/living/carbon/human/HU = user
-
-		if(HU.job != "Grand Duke")
-			to_chat(user, span_danger("The rod doesn't obey me."))
-			return
-
-		if(ishuman(target))
-			var/mob/living/carbon/human/H = target
-			var/area/target_area = get_area(H)
-
-			if(!istype(target_area, /area/rogue/indoors/town/manor))
-				to_chat(user, span_danger("The rod cannot be used on targets outside of the manor!"))
-				return
-
-			if(H == HU)
-				return
-
-			if(H.mind.has_antag_datum(/datum/antagonist/vampire/lord) || H.mind.has_antag_datum(/datum/antagonist/lich) || H.mind.has_antag_datum(/datum/antagonist/dreamwalker)) //(prevents exploits w/ the rod like muting a lich/dreamwalker or shocking a pre-ascension VL)
-				to_chat(user, span_danger("[H] doesn't seem remotely susceptible to the rod's influence!"))
-				return
-
-			if(!COOLDOWN_FINISHED(src, scepter))
-				to_chat(user, span_danger("The [src] is not ready yet! [round(COOLDOWN_TIMELEFT(src, scepter) / 10, 1)] seconds left!"))
-				return
-
-			if(H.anti_magic_check())
-				to_chat(user, span_danger("Something is disrupting the rod's power!"))
-				return
-
-			if(!SStreasury.has_account(H))
-				to_chat(user, span_danger("The target must have a Meister account!"))
-				return
-
-			if(istype(user.used_intent, /datum/intent/lord_electrocute))
-				HU.visible_message(span_warning("[HU] electrocutes [H] with the [src]."))
-				user.Beam(target,icon_state="lightning[rand(1,12)]",time=5)
-				H.electrocute_act(5, src)
-				COOLDOWN_START(src, scepter, 20 SECONDS)
-				to_chat(H, span_danger("I'm electrocuted by the scepter!"))
-				return
-
-			if(istype(user.used_intent, /datum/intent/lord_silence))
-				HU.visible_message("<span class='warning'>[HU] silences [H] with \the [src].</span>")
-				H.set_silence(20 SECONDS)
-				COOLDOWN_START(src, scepter, 10 SECONDS)
-				to_chat(H, "<span class='danger'>I'm silenced by the scepter!</span>")
-				return
+	var/mob/living/carbon/human/HU = user
+	if(HU.job != "Grand Duke")
+		to_chat(HU, span_danger("The rod doesn't obey me."))
+		return null
+	if(!ishuman(target) || target == HU)
+		return null
+	var/mob/living/carbon/human/H = target
+	if(!istype(get_area(H), /area/rogue/indoors/town/manor))
+		to_chat(HU, span_danger("The rod cannot be used on targets outside of the manor!"))
+		return null
+	if(H.mind?.has_antag_datum(/datum/antagonist/vampire/lord) || H.mind?.has_antag_datum(/datum/antagonist/lich) || H.mind?.has_antag_datum(/datum/antagonist/dreamwalker)) //(prevents exploits w/ the rod like muting a lich/dreamwalker or shocking a pre-ascension VL)
+		to_chat(HU, span_danger("[H] doesn't seem remotely susceptible to the rod's influence!"))
+		return null
+	if(!SStreasury.has_account(H))
+		to_chat(HU, span_danger("The target must have a Meister account!"))
+		return null
+	if(!COOLDOWN_FINISHED(src, scepter))
+		to_chat(HU, span_danger("\The [src] is not ready yet! [round(COOLDOWN_TIMELEFT(src, scepter) / 10, 1)] seconds left!"))
+		return null
+	if(H.anti_magic_check())
+		to_chat(HU, span_danger("Something is disrupting the rod's power!"))
+		return null
+	return H
 
 /obj/item/rogueweapon/mace/stunmace
-	force = 25
-	force_wielded = 25
 	name = "stunmace"
+	desc = "Pain is our currency here."
 	icon = 'icons/roguetown/weapons/misc32.dmi'
 	icon_state = "stunmace0"
-	desc = "Pain is our currency here."
+	force = 25 // TA EDIT
+	force_wielded = 25 // TA EDIT
 	gripped_intents = null
 	wlength = WLENGTH_NORMAL
 	w_class = WEIGHT_CLASS_NORMAL
@@ -218,6 +204,8 @@
 		if(charge <= 0)
 			on = FALSE
 			charge = 0
+			force = 25 // TA EDIT
+			force_wielded = 25 // TA EDIT
 			update_icon()
 			if(user.a_intent)
 				var/datum/intent/I = user.a_intent
@@ -319,19 +307,6 @@
 				return list("shrink" = 0.4,"sx" = -7,"sy" = -4,"nx" = 7,"ny" = -4,"wx" = -3,"wy" = -4,"ex" = 1,"ey" = -4,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 110,"sturn" = -110,"wturn" = -110,"eturn" = 110,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
-
-/obj/item/rogueweapon/katar/bronze/gladiator
-	name = "arbelos"
-	icon_state = "bronzescissor"
-	item_state = "bronzescissor"
-	desc = "A sharpened axhead that's been mounted onto a bronze gauntlet. Popularized at the turn of the millennium within the Underdark's gladiatorial arenas, \
-	it triumphs over the katar when it comes to thawrting blows and cleaving skulls. The wooden handle used to connect its axhead to the gauntlet is fragile, however; \
-	all it takes is a precise strike to neuter such a weapon."
-	wdefense = 5 //Much higher than usual for most unarmed weapons..
-	max_integrity = 150 //..and tougher, too.
-	max_blade_int = 150 // Reduced sharpness, however, as a result. Such a weapon is built for gladitorial combat, not the rigors of the wilderness. Keep it sharpened
-	possible_item_intents = list(/datum/intent/axe/chop/arbelos, /datum/intent/axe/cut/arbelos, /datum/intent/katar/thrust/arbelos)
-	thrown_bclass = BCLASS_CHOP
 
 /obj/item/rogueweapon/katar/abyssor
 	name = "barotrauma"
@@ -453,6 +428,7 @@
 	max_integrity = 333
 	sharpness_mod = 2
 	smeltresult = /obj/item/ingot/component/graggar
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/rogueweapon/handclaw/steel/graggaredged/Initialize(mapload)
 	. = ..()
@@ -474,6 +450,7 @@
 	max_blade_int = 333
 	max_integrity = 333
 	smeltresult = /obj/item/ingot/component/graggar
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/rogueweapon/handclaw/steel/graggarblunt/Initialize(mapload)
 	. = ..()
@@ -763,7 +740,12 @@
 	force = 15
 	force_wielded = 25
 	possible_item_intents = list(SPEAR_BASH)
-	gripped_intents = list(/datum/intent/spear/cut/scythe, SPEAR_BASH, MACE_STRIKE)
+	gripped_intents = list(
+		/datum/intent/spear/cut/scythe,
+		SPEAR_BASH,
+		MACE_STRIKE,
+		/datum/intent/reap,
+	)
 	name = "scythe"
 	desc = "The bane of fields, the trimmer of grass, the harvester of wheat, and - depending on who you ask - the shepherd of souls to the afterlyfe."
 	icon_state = "peasantscythe"
@@ -780,12 +762,65 @@
 	max_blade_int = 120
 	anvilrepair = /datum/skill/craft/carpentry
 	smeltresult = /obj/item/rogueore/coal
-	associated_skill = /datum/skill/combat/polearms
+	associated_skill = /datum/skill/combat/polearms // TA EDIT
 	walking_stick = TRUE
 	wdefense = 6
 	thrown_bclass = BCLASS_BLUNT
 	throwforce = 10
 	resistance_flags = FLAMMABLE
+
+/obj/item/rogueweapon/scythe/pre_attack(atom/target, mob/living/user, params)
+	if(..())
+		return TRUE
+	if(!istype(user.used_intent, /datum/intent/reap))
+		return FALSE
+	if(wielded && (isturf(target) || istype(target, /obj/structure/soil)))
+		reap_area(user, get_turf(target))
+	return TRUE
+
+/obj/item/rogueweapon/scythe/proc/reap_area(mob/living/user, turf/center)
+	var/turf/origin = user.loc
+	if(!isturf(origin) || !center || center == origin || !origin.Adjacent(center))
+		return
+
+	var/direction = telegraph_cardinal(get_dir(origin, center))
+	var/side = turn(direction, 90)
+	var/reap_time = get_farming_do_time(user, 1.5 SECONDS)
+	user.changeNext_move(CLICK_CD_MELEE)
+	if(!do_after(user, reap_time, target = center))
+		return
+	if(user.loc != origin || !wielded || user.incapacitated())
+		return
+	if(user.get_active_held_item() != src)
+		return
+
+	playsound(user, pick(BLADEWOOSH_LARGE), 100, FALSE)
+	var/reaped = FALSE
+	var/list/rows = list(center, get_step(center, direction))
+	for(var/turf/row in rows)
+		var/list/tiles = list(row, get_step(row, side), get_step(row, turn(side, 180)))
+		for(var/turf/tile in tiles)
+			if(tile == origin || !reap_path_clear(origin, tile))
+				continue
+			var/obj/structure/soil/soil = get_soil_on_turf(tile)
+			if(!soil?.plant || !soil.produce_ready || soil.plant_dead)
+				continue
+			soil.user_harvests(user)
+			reaped = TRUE
+	if(reaped)
+		playsound(center, 'sound/items/seed.ogg', 100, FALSE)
+	else
+		to_chat(user, span_warning("There is nothing to harvest!"))
+
+/obj/item/rogueweapon/scythe/proc/reap_path_clear(turf/origin, turf/destination)
+	var/turf/previous = origin
+	for(var/turf/step in get_line(origin, destination))
+		if(step == origin)
+			continue
+		if(step.is_blocked_turf(exclude_mobs = TRUE) || !previous.Adjacent(step))
+			return FALSE
+		previous = step
+	return previous == destination
 
 /obj/item/rogueweapon/scythe/getonmobprop(tag)
 	. = ..()
@@ -953,7 +988,7 @@
 /obj/item/rogueweapon/handclaw/gronn
 	name = "gronn beast claws"
 	desc = "A pair of uniquely reinforced iron claws forged with the addition of bone by the Iskarn shamans of the Northern Empty. \
-			Their unique design aids them in slipping between the plates in armor and their light weight supports rapid aggressive slashes. \
+			Their unique design aids them in slipping between the plates in armor, and their light weight supports rapid aggressive slashes. \
 			</br>'To see the claws of the four, Is to see the true danger of the north. Not man, Not land but beast. We are all prey in their eyes.'"
 	icon_state = "gronnclaws"
 	icon = 'icons/roguetown/weapons/unarmed32.dmi'
@@ -972,6 +1007,10 @@
 			</br>'Here we stand, to turn and face the odds; sacrifice yourself, or bow to lesser gods!'"
 	smeltresult = /obj/item/ingot/silver
 	icon_state = "silverclaws"
+	wdefense = 3
+	possible_item_intents = list(/datum/intent/claw/cut/gronn, /datum/intent/claw/lunge/gronn, /datum/intent/claw/rend) // TA EDIT
+	wbalance = WBALANCE_NORMAL
+	max_blade_int = 150
 	is_silver = TRUE
 
 /obj/item/rogueweapon/handclaw/gronn/silver/ComponentInitialize()
@@ -1006,32 +1045,25 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
-/datum/intent/claw/lunge
-	name = "lunge"
-	icon_state = "inimpale"
-	attack_verb = list("lunges")
-	animname = "stab"
-	blade_class = BCLASS_STAB
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	item_d_type = "stab"
-
-/datum/intent/claw/lunge/iron
-	damfactor = 1.2
-	swingdelay = 8
-	clickcd = CLICK_CD_MELEE
-	penfactor = PEN_HEAVY
-
-/datum/intent/claw/lunge/steel
-	damfactor = 1.2
-	swingdelay = 12
-	clickcd = CLICK_CD_HEAVY
-	penfactor = PEN_HEAVY
-
-/datum/intent/claw/lunge/gronn
+/datum/intent/claw/chop
+	name = "chop"
+	icon_state = "inchop"
+	attack_verb = list("chops", "hacks")
+	animname = "chop"
+	blade_class = BCLASS_CHOP
+	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
+	item_d_type = "slash"
+	penfactor = PEN_MEDIUM
 	damfactor = 1.1
-	swingdelay = 5
-	clickcd = CLICK_CD_QUICK
-	penfactor = PEN_HEAVY
+	swingdelay = 10
+	clickcd = CLICK_CD_HEAVY
+
+/datum/intent/claw/chop/gronn
+	penfactor = PEN_NONE
+	damfactor = 0.7
+	intent_intdamage_factor = 3
+	swingdelay = 11
+	clickcd = CLICK_CD_MELEE
 
 /datum/intent/claw/cut
 	name = "cut"
@@ -1041,17 +1073,6 @@
 	blade_class = BCLASS_CUT
 	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
 	item_d_type = "slash"
-
-/datum/intent/claw/cut/iron
-	penfactor = PEN_MEDIUM
-	damfactor = 1.1
-	clickcd = CLICK_CD_HEAVY
-
-/datum/intent/claw/cut/steel
-	penfactor = PEN_MEDIUM
-	swingdelay = 4
-	damfactor = 1.3
-	clickcd = CLICK_CD_HEAVY
 
 /datum/intent/claw/cut/gronn
 	penfactor = PEN_MEDIUM
@@ -1076,9 +1097,6 @@
 	misscost = 10
 	intent_intdamage_factor = 0.05
 	demolition_mod = 0.05
-
-/datum/intent/claw/rend/steel
-	damfactor = 3
 
 /datum/intent/peculate
 	name = "peculate"
@@ -1167,3 +1185,44 @@
 /obj/item/rogueweapon/spear/keep_standard/Destroy()
 	GLOB.lordcolor -= src
 	return ..()
+
+/datum/intent/claw/lunge
+	name = "lunge"
+	icon_state = "inimpale"
+	attack_verb = list("lunges")
+	animname = "stab"
+	blade_class = BCLASS_STAB
+	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	item_d_type = "stab"
+
+/datum/intent/claw/lunge/iron
+	damfactor = 1.2
+	swingdelay = 8
+	clickcd = CLICK_CD_MELEE
+	penfactor = PEN_HEAVY
+
+/datum/intent/claw/lunge/steel
+	damfactor = 1.2
+	swingdelay = 12
+	clickcd = CLICK_CD_HEAVY
+	penfactor = PEN_HEAVY
+
+/datum/intent/claw/lunge/gronn
+	damfactor = 1.1
+	swingdelay = 5
+	clickcd = CLICK_CD_QUICK
+	penfactor = PEN_HEAVY
+
+/datum/intent/claw/cut/iron
+	penfactor = PEN_MEDIUM
+	damfactor = 1.1
+	clickcd = CLICK_CD_HEAVY
+
+/datum/intent/claw/cut/steel
+	penfactor = PEN_MEDIUM
+	swingdelay = 4
+	damfactor = 1.3
+	clickcd = CLICK_CD_HEAVY
+
+/datum/intent/claw/rend/steel
+	damfactor = 3

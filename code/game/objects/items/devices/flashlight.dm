@@ -275,11 +275,7 @@
 
 /obj/item/flashlight/flare/torch/attackby(obj/item/I, mob/user, params)
 	if(on && HAS_TRAIT(user, TRAIT_BOMBER_EXPERT)) // only works if ur a badas!
-		if(istype(I, /obj/item/bomb) && !istype(I, /obj/item/bomb/smoke))
-			var/obj/item/bomb/B = I
-			B.fire_act()
-			return
-		if(istype(I, /obj/item/tntstick) || istype(I, /obj/item/satchel_bomb))
+		if(istype(I, /obj/item/explosive/fused))
 			I.fire_act()
 			return
 	return ..()
@@ -508,7 +504,7 @@
 	light_color = "#ceff72ff"
 
 /obj/item/flashlight/flare/torch/lantern/pumpkin/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, "GREAT GOOGLY MOOGLY, THAT PUMPKIN IS PRAISING SHE OF Z!")
+	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, "РАДИ ВСЕГО СВЯТОГО, ЭТА ТЫКВА ПРОСЛАВЛЯЕТ ЗИЗО!") // TA EDIT
 
 /obj/item/flashlight/flare/torch/lantern/pumpkin/grin
 	name = "smiling pumpkin lamptern"

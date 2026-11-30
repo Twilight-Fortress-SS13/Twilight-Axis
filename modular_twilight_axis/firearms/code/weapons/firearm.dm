@@ -735,7 +735,7 @@
 	if(locktype == LOCKTYPE_MATCHLOCK || locktype == LOCKTYPE_WHEELLOCK || locktype == LOCKTYPE_BREECH)
 		..()
 		spawn_muzzle_smoke(user, target)
-		if(!silenced)
+		if(!silenced && ispath(powder_smoke, /obj/effect/particle_effect))
 			var/obj/effect/particle_effect/effect_to_spawn = powder_smoke
 			spawn (5)
 				new effect_to_spawn(get_ranged_target_turf(user,user.dir,1))
@@ -771,8 +771,9 @@
 					var/def_zone = "[(user.active_hand_index == 2) ? "r" : "l" ]_arm"
 					var/obj/item/bodypart/BP = user.get_bodypart(def_zone)
 					BP.add_wound(/datum/wound/dislocation)
-		if(user.buckled)
-			user.Immobilize(50 - (firearm_skill * 5))
+		if(user.buckled && istype(user.buckled, /mob/living))
+			var/mob/living/mount = user.buckled
+			mount.Immobilize(50 - (firearm_skill * 5), ignore_canstun = TRUE)
 	else if(locktype == LOCKTYPE_FUSE)
 		if(advanced_icon_f)
 			icon = advanced_icon_f
@@ -783,7 +784,7 @@
 			if(advanced_icon_s)
 				icon = advanced_icon_s
 
-			if(!silenced)
+			if(!silenced && ispath(powder_smoke, /obj/effect/particle_effect))
 				var/obj/effect/particle_effect/effect_to_spawn = powder_smoke
 				spawn (1)
 					new effect_to_spawn(get_ranged_target_turf(user, user.dir, 1))

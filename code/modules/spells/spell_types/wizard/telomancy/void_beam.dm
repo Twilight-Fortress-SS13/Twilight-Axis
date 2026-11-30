@@ -61,13 +61,14 @@
 
 /datum/action/cooldown/spell/void_beam/proc/windup_and_fire(mob/living/carbon/human/H, atom/target)
 	H.apply_status_effect(/datum/status_effect/swingdelay/penalty, beam_delay + 2)
+	start_windup(H)
 	var/list/warnings = list()
 	var/last_dir = null
 	var/turf/last_origin = null
 	var/list/turf/line = list()
 	var/elapsed = 0
 	while(elapsed < beam_delay)
-		if(QDELETED(H) || H.stat != CONSCIOUS)
+		if(QDELETED(H) || H.stat != CONSCIOUS || windup_broken)
 			finish_windup(H, warnings)
 			return
 		var/turf/origin = get_turf(H)
@@ -82,11 +83,18 @@
 		elapsed += 2
 
 	finish_windup(H, warnings)
-	if(QDELETED(H) || isnull(last_dir))
+	if(QDELETED(H) || isnull(last_dir) || windup_broken)
 		return
 	var/turf/origin = get_turf(H)
 	line = build_beam_line(origin, last_dir)
 	void_beam_detonate(line, H, origin, last_dir, beam_damage, push_dist, expose_duration, src, name)
+
+/datum/action/cooldown/spell/void_beam/get_impact_turfs(atom/center)
+	var/turf/origin = get_turf(owner)
+	var/beam_dir = cardinal_toward(origin, get_turf(center))
+	if(!beam_dir)
+		return list()
+	return build_beam_line(origin, beam_dir)
 
 /datum/action/cooldown/spell/void_beam/proc/build_beam_line(turf/origin, beam_dir)
 	var/list/turf/line = list()
@@ -127,6 +135,7 @@
 		warnings += new /obj/effect/temp_visual/telegraph/telomancy(T)
 
 /datum/action/cooldown/spell/void_beam/proc/finish_windup(mob/living/carbon/human/H, list/warnings)
+	end_windup(H)
 	for(var/obj/effect/old in warnings)
 		qdel(old)
 	warnings.Cut()
@@ -173,8 +182,8 @@
 			if(istype(caster) && !QDELETED(caster) && ishuman(L))
 				if(arcyne_strike(caster, L, null, damage, caster.zone_selected, \
 					BCLASS_PIERCE, spell_name = spell_name, \
-					damage_type = BRUTE, \
-					skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					damage_type = BURN, \
+					skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED) //TA EDIT
 					continue
 			else
 				L.adjustBruteLoss(SPELL_DMG_VS(L, damage))

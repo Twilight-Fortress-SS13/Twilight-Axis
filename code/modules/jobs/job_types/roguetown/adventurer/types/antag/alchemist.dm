@@ -1,4 +1,4 @@
-/datum/advclass/hedgealchemist
+/datum/advclass/bandit/hedgealchemist
 	name = "Hedge Alchemist"
 	tutorial = "Where most devotees greedily take from others you create your own wealth out of nothing, expert in both medicine and alchemical matters you are true menace to society - as your old Lord found out the hard way."
 	allowed_sexes = list(MALE, FEMALE)
@@ -13,6 +13,9 @@
 		STATKEY_SPD = 3,
 		STATKEY_LCK = 3
 	)
+
+	tempo_capable = FALSE
+
 	age_mod = /datum/class_age_mod/bandit/hedgealchemist
 	subclass_skills = list(
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
@@ -59,7 +62,7 @@
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diagnose/secular)
 		var/armor_options = list("Light Armor", "Medium Armor")
-		var/armor_choice = input(H, "Choose your armor.", "TAKE UP ARMS") as anything in armor_options
+		var/armor_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMS", armor_options)
 
 		switch(armor_choice)
 			if("Light Armor")

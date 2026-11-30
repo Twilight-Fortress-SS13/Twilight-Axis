@@ -18,6 +18,11 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	///Icon file for mob worn overlays.
 	///no var for state because it should *always* be the same as icon_state
 	var/icon/mob_overlay_icon
+	/// Opt-in body IDs for [base_state]_taur_[m/f]_[body_id] worn sprites. Does not restrict equipping.
+	var/list/taur_sprite_types
+	/// Optional DMI, or an associative body ID -> DMI list, for wide taur sprites.
+	/// Unlisted bodies use mob_overlay_icon (or the slot's default file).
+	var/taur_mob_overlay_icon
 	//Forced mob worn layer instead of the standard preferred ssize.
 	var/alternate_worn_layer
 
@@ -219,6 +224,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	var/bloody_icon_state = "itemblood"
 	var/dam_icon = 'icons/effects/item_damage32.dmi'
 	var/dam_icon_state = "itemdamaged"
+	var/mutable_appearance/damage_overlay
 	var/boobed = FALSE
 
 	var/firefuel = 0 //add this idiot
@@ -311,6 +317,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	var/is_important = FALSE
 	var/unmintable = FALSE
 	var/atc_sealed = FALSE
+	var/stockpile_stamped = FALSE
 	var/was_crafted = FALSE
 	var/is_carved = FALSE
 	/// does this item/weapon circumvent two-stage death during dismemberment? (do not add this to anything but ultra rare shit)
@@ -328,6 +335,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		pixel_x = rand(-5,5)
 		pixel_y = rand(-5,5)
 
+	if(bait_quality)
+		ADD_TRAIT(src, bait_quality, INNATE_TRAIT)
+
 	if(grid_width <= 0)
 		grid_width = (w_class * world.icon_size)
 	if(grid_height <= 0)
@@ -341,6 +351,36 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		max_integrity += (max_integrity * 0.11142857143)	// don't ask
 		obj_integrity = max_integrity
 
+/obj/item/proc/seals_match(obj/item/other)
+	return atc_sealed == other.atc_sealed && stockpile_stamped == other.stockpile_stamped
+
+/obj/item/proc/copy_seals(obj/item/from)
+	atc_sealed = from.atc_sealed
+	stockpile_stamped = from.stockpile_stamped
+
+/obj/item/proc/get_seals()
+	. = NONE
+	if(atc_sealed)
+		. |= ITEM_SEAL_ATC
+	if(stockpile_stamped)
+		. |= ITEM_SEAL_STOCKPILE
+
+/obj/item/proc/add_seals(seals)
+	if(seals & ITEM_SEAL_ATC)
+		atc_sealed = TRUE
+	if(seals & ITEM_SEAL_STOCKPILE)
+		stockpile_stamped = TRUE
+
+/obj/item/proc/stockpile_stamp_applies()
+	if(!stockpile_stamped)
+		return FALSE
+	var/good_id = get_trade_good_id()
+	if(!good_id)
+		return FALSE
+	if(SStreasury.stockpile_by_trade_good[good_id])
+		return TRUE
+	var/datum/trade_good/TG = GLOB.trade_goods[good_id]
+	return TG.behavior != TRADE_BEHAVIOR_EQUIPMENT && TG.behavior != TRADE_BEHAVIOR_POTION
 
 /obj/item/proc/update_transform()
 	transform = null
@@ -454,16 +494,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	if(sharpness) //give sharp objects butchering functionality, for consistency
 		AddComponent(/datum/component/butchering, 80 * toolspeed)
 
-	if(max_blade_int)
-		if(randomize_blade_int_on_init)
-			//set blade integrity to randomized 60% to 100% if not already set
-			if(!blade_int)
-				blade_int = max_blade_int + rand(-(max_blade_int * 0.4), 0)
-			//set dismemberment integrity to max_blade_int if not already set
-			if(!dismember_blade_int)
-				dismember_blade_int = max_blade_int
-		else
-			blade_int = max_blade_int
+	if(max_blade_int) // TA EDIT
+		blade_int = max_blade_int // TA EDIT
 
 /obj/item/Destroy()
 	item_flags &= ~DROPDEL	//prevent reqdels
@@ -615,15 +647,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		to_chat(usr, output)
 
 	if(href_list["explainpenfactor"])
-		var/output = span_info("Armor Penetration determines how much of this attack goes through armor.\n\
-		Each armor piece has a blocking tier (Light, Medium, Heavy, Blacksteel).\n\
-		Penetration below the armor tier: fully blocked.\n\
-		Penetration at or above the armor tier: Only a portion go through, and the armor absorbs the rest as integrity damage.\n\
-		The wider the gap between your penetration and the armor tier, the more damage gets through. Strength is used to determine how much of the penetration go through. Swift Balance weapon may use Speed instead.\n\
-		A dulled weapon penetrates worse, and a chunked one cannot penetrate at all.\n\
-		Piercing damage (arrows, bolts) ignores those modifiers and uses fixed amounts based on whether penetration matches or exceeds the tier.\n\
-		All attacks go through armor with no protection of that type, including attacks with no armor penetration.\n\
-		Blunt / Burn / Bullet attacks bypass this system entirely and use damage reduction instead.")
+		var/output = span_info(stat_hint_penfactor()) // TA EDIT
 		if(!usr.client.prefs.no_examine_blocks)
 			output = examine_block(output)
 		to_chat(usr, output)
@@ -741,17 +765,18 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 		if(istype(src, /obj/item/ammo_casing/caseless/rogue))
 			var/obj/item/ammo_casing/caseless/rogue/rog_ammo = src
-			if(rog_ammo.BB.damage)
-				inspec += "\n<b>PROJECTILE DAMAGE:</b> [rog_ammo.BB.damage]"
-			inspec += "\n<b>Armor Penetration:</b> [rog_ammo.BB.armor_penetration > PEN_NONE ? colorgrade_rating(uppertext(rog_ammo.BB.flag), rog_ammo.BB.armor_penetration) : "<font color='#808080'>NONE</font>"]"
-			if(rog_ammo.BB.min_range)
-				inspec += "\n<b>MINIMUM EFFECTIVE RANGE:</b> [rog_ammo.BB.min_range] tile(s)"
-			if(rog_ammo.BB.max_range)
-				inspec += "\n<b>MAXIMUM EFFECTIVE RANGE:</b> [rog_ammo.BB.max_range] tile(s)"
-			if(rog_ammo.BB.dam_falloff_factor)
-				inspec += "\n<b>DAMAGE FALLOFF:</b> [get_falloff_string(rog_ammo.BB.dam_falloff_factor)]"
-			if(rog_ammo.BB.antibeast_factor != 1)
-				inspec += "\n<b>ANTI-BEAST MODIFIER:</b> [rog_ammo.BB.antibeast_factor * 100]% <span class='info'><a href='?src=[REF(src)];explainantibeast=1'>{?}</a></span>"
+			if(rog_ammo.BB) //javelins are in the same path but have no projectile variables, causing a runtime when you exmaine them, lets check if there are actual projectile attributes first
+				if(rog_ammo.BB.damage)
+					inspec += "\n<b>PROJECTILE DAMAGE:</b> [rog_ammo.BB.damage]"
+				inspec += "\n<b>Armor Penetration:</b> [rog_ammo.BB.armor_penetration > PEN_NONE ? colorgrade_rating(uppertext(rog_ammo.BB.flag), rog_ammo.BB.armor_penetration) : "<font color='#808080'>NONE</font>"]"
+				if(rog_ammo.BB.min_range)
+					inspec += "\n<b>MINIMUM EFFECTIVE RANGE:</b> [rog_ammo.BB.min_range] tile(s)"
+				if(rog_ammo.BB.max_range)
+					inspec += "\n<b>MAXIMUM EFFECTIVE RANGE:</b> [rog_ammo.BB.max_range] tile(s)"
+				if(rog_ammo.BB.dam_falloff_factor)
+					inspec += "\n<b>DAMAGE FALLOFF:</b> [get_falloff_string(rog_ammo.BB.dam_falloff_factor)]"
+				if(rog_ammo.BB.antibeast_factor != 1)
+					inspec += "\n<b>ANTI-BEAST MODIFIER:</b> [rog_ammo.BB.antibeast_factor * 100]% <span class='info'><a href='?src=[REF(src)];explainantibeast=1'>{?}</a></span>"
 
 //**** CLOTHING STUFF
 
@@ -909,6 +934,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	if(!isturf(loc))
 		return FALSE
 	for(var/obj/structure/table/T in loc)
+		return TRUE
+	for(var/obj/structure/flora/roguetree/stump/S in loc)
 		return TRUE
 	for(var/obj/machinery/anvil/A in loc)
 		return TRUE
@@ -1286,16 +1313,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	if(!get_sharpness() || !affecting.can_dismember(src))
 		return 0
 
-	var/total_dam = affecting.get_damage()
-	var/nuforce = get_complex_damage(src, user)
-	var/pristine_blade = TRUE
-	if(max_blade_int && dismember_blade_int)
-		var/blade_int_modifier = (blade_int / dismember_blade_int)
-		//blade is about as sharp as a brick it won't dismember shit
-		if(blade_int_modifier <= 0.15)
-			return 0
-		nuforce *= blade_int_modifier
-		pristine_blade = (blade_int >= (dismember_blade_int * 0.95))
+	var/nuforce = get_complex_damage(src, user) // TA EDIT
 
 	if(user)
 		if(istype(user.rmb_intent, /datum/rmb_intent/weak))
@@ -1305,10 +1323,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 		if(user.used_intent.blade_class == BCLASS_CHOP) //chopping attacks always attempt dismembering
 			nuforce *= 1.1
-		else if(user.used_intent.blade_class == BCLASS_CUT)
-			if(!pristine_blade && (total_dam < affecting.max_damage * 0.8))
-				return 0
-		else
+		else if(user.used_intent.blade_class != BCLASS_CUT) // TA EDIT
 			return 0
 
 	return affecting.dismemberment_chance_from_force(nuforce, zone_sel)
@@ -1720,12 +1735,12 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			if(!def_armor.blunt && !def_armor.slash && !def_armor.stab && !def_armor.piercing && !def_armor.fire && !def_armor.bullet)
 				str += "<b>NO ARMOR!</b>"
 			else
-				var/defense = "[SPAN_TOOLTIP("Each tier increases effective HP of the armor by 20%. Absorbed attacks never reach HP. The armor must be broken first.", "<u><b>ABSORB:</b></u>")] [colorgrade_rating("BLUNT", def_armor.blunt, elaborate = TRUE, max_tier = 5)]"
+				var/defense = "[SPAN_TOOLTIP(stat_hint_absorb(), "<u><b>ABSORB:</b></u>")] [colorgrade_rating("BLUNT", def_armor.blunt, elaborate = TRUE, max_tier = 5)]" // TA EDIT
 				defense += "<br>"
-				defense += "[SPAN_TOOLTIP("Each tier reduces damage by 20% of base. Reduced damage still reaches HP. Armor absorbs what was blocked.", "<u><b>REDUCE:</b></u>")] [colorgrade_rating("BURN", def_armor.fire, elaborate = TRUE, max_tier = 5)]"
+				defense += "[SPAN_TOOLTIP(stat_hint_reduce(), "<u><b>REDUCE:</b></u>")] [colorgrade_rating("BURN", def_armor.fire, elaborate = TRUE, max_tier = 5)]" // TA EDIT
 				defense += " | [colorgrade_rating("BULLET", def_armor.bullet, elaborate = TRUE, max_tier = 5)]"
 				defense += "<br>"
-				defense += "[SPAN_TOOLTIP("Blocks attacks below this tier (Armor takes all damage). Same tier penetrates 20% (80% goes to armor). Exceeding tier penetrates fully.", "<u><b>BLOCK:</b></u>")] "
+				defense += "[SPAN_TOOLTIP(stat_hint_block(), "<u><b>BLOCK:</b></u>")] " // TA EDIT
 				defense += "[colorgrade_rating("SLASH", def_armor.slash, elaborate = TRUE)] | "
 				defense += "[colorgrade_rating("STAB", def_armor.stab, elaborate = TRUE)] | "
 				defense += "[colorgrade_rating("PIERCING", def_armor.piercing, elaborate = TRUE)]"
@@ -1796,7 +1811,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	return TRUE
 
 /obj/item/proc/update_damaged_state()
-	cut_overlays()
+	if(damage_overlay)
+		cut_overlay(damage_overlay)
+		damage_overlay = null
 	if (!obj_broken)
 		return
 	var/icon/damaged_icon = icon(initial(icon), icon_state, , TRUE)
@@ -1804,6 +1821,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	damaged_icon.Blend(icon(dam_icon, dam_icon_state), ICON_MULTIPLY)
 	var/mutable_appearance/damage = new(damaged_icon)
 	damage.alpha = 150
+	damage_overlay = damage
 	add_overlay(damage)
 
 /obj/item/proc/repair_coverage()
@@ -1864,6 +1882,11 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		sellprice = max(1, round(sellprice * ITEM_QUALITY_MULT(tier)))
 	return tier
 
+/obj/item/proc/get_stockpile_quality_mult()
+	if(!has_item_quality)
+		return 1
+	return ITEM_QUALITY_MULT(item_quality)
+
 /obj/item/proc/mark_as_looted()
 	if(looted)
 		return
@@ -1887,6 +1910,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	worn_out = TRUE
 	has_item_quality = TRUE
 	item_quality = ITEM_QUALITY_WORN
+
+/obj/item/proc/mark_as_gift()
+	has_item_quality = TRUE
+	item_quality = ITEM_QUALITY_GIFT
 
 /obj/item/proc/unmark_as_worn()
 	if(!worn_out)
@@ -1960,21 +1987,21 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 /obj/item/proc/get_examine_highlight_adjective(highlight_type)
 	switch(highlight_type)
 		if(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING)
-			return "HERETICAL"
+			return "ЕРЕСЬ" // TA EDIT
 		if(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS)
-			return "SUSPICIOUS"
+			return "ВЕРОЯТНАЯ ЕРЕСЬ" // TA EDIT
 		if(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD)
-			return "Odd"
+			return "Нечто необычное" // TA EDIT
 		if(EXAMINEHIGHLIGHT_VIBE_FRIEND)
-			return "Sworn Ally"
+			return "Верный союзник" // TA EDIT
 		if(EXAMINEHIGHLIGHT_VIBE_FOE)
-			return "Sworn Enemy"
+			return "Заклятый противник" // TA EDIT
 		if(EXAMINEHIGHLIGHT_VIBE_CROWN)
-			return "Divine"
+			return "Священное" // TA EDIT
 		if(EXAMINEHIGHLIGHT_VIBE_GOLGATHA)
-			return "Blessed"
+			return "Благословленное" // TA EDIT
 		if(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD)
-			return "ALARMINGLY ODD"
+			return "ОЧЕНЬ ПОДОЗРИТЕЛЬНО" // TA EDIT
 	return null
 
 /// See `proc/get_examine_highlight_status()` and `code\__DEFINES\highlight_examine_defines.dm`.

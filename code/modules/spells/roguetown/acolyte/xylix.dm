@@ -80,14 +80,17 @@
 	d_intent = INTENT_PARRY
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
 	del_on_death = TRUE
-	loot = list(/obj/item/bomb/smoke/decoy)
+	loot = list(/obj/item/explosive/impact/smoke/bomb/decoy)
 	ai_controller = /datum/ai_controller/rat/undead/summoned
 
 
-/obj/item/bomb/smoke/decoy/Initialize(mapload)
+/obj/item/explosive/impact/smoke/bomb/decoy/Initialize(mapload)
 	. = ..()
 	playsound(loc, 'sound/magic/decoylaugh.ogg', 50)
-	explode()
+	return INITIALIZE_HINT_LATELOAD
+
+/obj/item/explosive/impact/smoke/bomb/decoy/LateInitialize()
+	detonate()
 
 /mob/living/simple_animal/hostile/rogue/xylixdouble/Initialize(mapload, mob/living/carbon/human/copycat)
 	. = ..()
@@ -479,7 +482,7 @@
 
 /obj/effect/proc_holder/spell/invoked/mimicry/cast(list/targets, mob/living/user)
 	var/turf/T = get_turf(targets[1])
-	var/pickedsound = input(user, "Choose a sound, my wise bureaucrat.", "Mimic Sound") as anything in soundpick
+	var/pickedsound = tgui_input_list(user, "Choose a sound, my wise bureaucrat.", "Mimic Sound", soundpick)
 	if(!pickedsound)
 		revert_cast()
 		return FALSE
@@ -579,7 +582,7 @@
 		revert_cast()
 		return FALSE
 	else
-		var/boonwoe = input(usr, "Boon or Woe, my poor fool?", "Boon/Woe") as anything in boonwoechoice
+		var/boonwoe = tgui_input_list(usr, "Boon or Woe, my poor fool?", "Boon/Woe", boonwoechoice)
 		if(boonwoe == "Nevermind")
 			revert_cast()
 			return FALSE

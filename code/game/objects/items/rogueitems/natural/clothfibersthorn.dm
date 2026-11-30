@@ -75,7 +75,7 @@
 		)
 
 /obj/item/natural/fibers/attackby(obj/item/W, mob/user, params)
-	if(istype(W, /obj/item/bomb) && !istype(W, /obj/item/bomb/tripbomb))
+	if(istype(W, /obj/item/explosive) && !W.anchored)
 		if(!user.cmode || !HAS_TRAIT(user, TRAIT_BOMBER_EXPERT))
 			return
 		W.attackby(src, user, params)
@@ -534,7 +534,7 @@
 			// If there's only one stick left in the bundle...
 			if (amount == 1)
 				// Replace the bundle with a single stick
-				var/obj/item/ST = new stacktype(T)
+				var/obj/item/ST = spawn_single(T)
 				if(user.is_holding(src))
 					user.doUnEquip(src, TRUE, T, silent = TRUE)
 				qdel(src)

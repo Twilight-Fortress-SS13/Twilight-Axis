@@ -35,7 +35,7 @@
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
 	backr = /obj/item/storage/backpack/rogue/satchel
-	belt = /obj/item/storage/belt/rogue/leather/knifebelt/black/steel
+	belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/black/steel
 	gloves = /obj/item/clothing/gloves/roguetown/plate
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/jackchain
@@ -47,7 +47,7 @@
 		)
 	if(H.mind)
 		var/classes = list("The Watchman", "The Gadgeteer", "I AM JUSTICE INCARNATE!!!")
-		var/classchoice = input(H, "Choose your archetypes", "Available archetypes") as anything in classes
+		var/classchoice = tgui_input_list(H, "Choose your archetypes", "Available archetypes", classes)
 		switch(classchoice)
 			if("The Watchman") //Face-to-face CQC. No crit resist. Pure aura. Rorschach.
 				H.set_blindness(0)
@@ -74,7 +74,7 @@
 	ADD_TRAIT(H, TRAIT_BLOOD_RESISTANCE, TRAIT_GENERIC)
 	if(H.mind)
 		var/weapons = list("THE FISTS OF JUSTICE ARE UNISEX!","JUSTICE DISPENSED THROUGH KNUCKLE AND BLADE!")
-		var/weapon_choice = input(H, "Choose your WEAPON.", "THY FISTS ARE THY IMPLEMENT, WATCHMAN!") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "THY FISTS ARE THY IMPLEMENT, WATCHMAN!", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("THE FISTS OF JUSTICE ARE UNISEX!")
@@ -90,8 +90,8 @@
 	backl = /obj/item/rogueweapon/woodstaff/quarterstaff/steel //nonlethal takedowns
 	beltr = /obj/item/quiver/sling/iron
 	l_hand = /obj/item/grapplinghook
-	r_hand = /obj/item/bomb/smoke
-	beltl = /obj/item/bomb/smoke
+	r_hand = /obj/item/explosive/impact/smoke/bomb
+	beltl = /obj/item/explosive/impact/smoke/bomb
 	cloak = /obj/item/clothing/cloak/cape/puritan
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/studded
 	mask = /obj/item/clothing/mask/rogue/duelmask

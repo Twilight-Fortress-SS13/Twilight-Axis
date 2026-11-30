@@ -14,7 +14,6 @@
 	show_in_credits = FALSE
 	min_pq = 20
 	max_pq = null
-	vice_restrictions = list(/datum/charflaw/forlorne)
 
 	obfuscated_job = TRUE
 	class_categories = TRUE
@@ -29,7 +28,7 @@
 	always_show_on_latechoices = TRUE
 	job_reopens_slots_on_death = FALSE
 	same_job_respawn_delay = 30 MINUTES
-	virtue_restrictions = list(/datum/virtue/heretic/zchurch_keyholder) //all wretch classes automatically get this
+	virtue_restrictions = list(/datum/virtue/utility/zchurch_keyholder) // TA EDIT
 	job_traits = list(TRAIT_STEELHEARTED, TRAIT_OUTLAW, TRAIT_HERESIARCH, TRAIT_SELF_SUSTENANCE, TRAIT_ZURCH)
 	job_subclasses = list(
 		/datum/advclass/wretch/licker,
@@ -58,6 +57,8 @@
 	)
 	has_subprefs = TRUE
 	default_subprefs = list("bounty_poster_key" = null, "bounty_severity_key" = null, "my_crime" = null, "favorite_advclass" = null)
+/datum/advclass/wretch
+	tempo_capable = TRUE
 
 // for future viewers, here's how you add subprefs to a job. adventurer provides a simpler example for how to merely add subclass favoriting.
 /datum/job/roguetown/wretch/Topic(href, list/href_list)
@@ -94,7 +95,7 @@
 		<b>Bounty Poster:</b> <a href="?src=[REF(src)];poster=1">[roleprefs["bounty_poster_key"]?GLOB.bounty_posters[roleprefs["bounty_poster_key"]]:"Unset"]</a><br/>
 		<b>Bounty Severity:</b> <a href="?src=[REF(src)];severity=1">[roleprefs["bounty_severity_key"]?GLOB.wretch_severities[roleprefs["bounty_severity_key"]]:"Unset"]</a><br/>
 		<b>Bounty Reason:</b> <a href="?src=[REF(src)];crime=1">[roleprefs["my_crime"]?"Edit":"Unset"]</a><br/>
-		[roleprefs["my_crime"]?"<hr/>[roleprefs["my_crime"]]<hr/>":""]<br/>
+		[roleprefs["my_crime"]?"<hr/>[html_encode(roleprefs["my_crime"])]<hr/>":""]<br/>
 		<center><a href="?src=[REF(src)];subprefsexit=1">EXIT</a>\t\t<a href="?src=[REF(src)];subprefsreset=1">RESET</a></center>
 	"}
 	// the fact that the window width/height will be different each time is the main reason this isn't all done in a parent proc on /datum/job
@@ -146,18 +147,14 @@
 // Proc for wretch to select a bounty
 /proc/wretch_select_bounty(mob/living/carbon/human/H)
 	var/datum/preferences/P = H?.client?.prefs
-	var/bounty_poster_key
-	var/bounty_severity_key
-	var/my_crime
 	var/list/roleprefs = P?.job_subprefs?["Wretch"]
-	if(roleprefs && length(roleprefs))
-		bounty_poster_key = roleprefs["bounty_poster_key"]
-		bounty_severity_key = roleprefs["bounty_severity_key"]
-		my_crime = roleprefs["my_crime"]
-	else if(P?.preset_bounty_enabled)
-		bounty_poster_key = P.preset_bounty_poster_key
-		bounty_severity_key = P.preset_bounty_severity_key
-		my_crime = P.preset_bounty_crime
+	var/bounty_poster_key = roleprefs?["bounty_poster_key"]
+	var/bounty_severity_key = roleprefs?["bounty_severity_key"]
+	var/my_crime = roleprefs?["my_crime"]
+	if(P?.preset_bounty_enabled)
+		bounty_poster_key ||= P.preset_bounty_poster_key
+		bounty_severity_key ||= P.preset_bounty_severity_key
+		my_crime ||= P.preset_bounty_crime
 
 	if(bounty_poster_key && !GLOB.bounty_posters[bounty_poster_key])
 		bounty_poster_key = null
@@ -169,21 +166,21 @@
 		var/list/poster_choices = list()
 		for(var/key in GLOB.bounty_posters)
 			poster_choices[GLOB.bounty_posters[key]] = key
-		var/choice = input(H, "Who placed a bounty on you?", "Bounty Poster") as anything in poster_choices
+		var/choice = tgui_input_list(H, "Who placed a bounty on you?", "Bounty Poster", poster_choices)
 		bounty_poster_key = poster_choices[choice]
 
 	if(!bounty_severity_key)
 		var/list/sev_choices = list()
 		for(var/key in GLOB.wretch_bounty_severities)
 			sev_choices[GLOB.wretch_bounty_severities[key]["name"]] = key
-		var/choice = input(H, "How severe are your crimes?", "Bounty Amount") as anything in sev_choices
+		var/choice = tgui_input_list(H, "How severe are your crimes?", "Bounty Amount", sev_choices)
 		bounty_severity_key = sev_choices[choice]
 
 	var/bounty_poster = GLOB.bounty_posters[bounty_poster_key]
 
 	var/list/sev_data = GLOB.wretch_bounty_severities[bounty_severity_key]
 	var/bounty_total = rand(sev_data["min"], sev_data["max"])
-	if(bounty_severity_key == "ATROCITY")
+	if(bounty_severity_key == "ATROCITY" || bounty_severity_key == "UNFORGIVABLE")
 		if(bounty_poster_key == "AZURIA")
 			GLOB.outlawed_players += H.real_name
 		else
@@ -206,7 +203,7 @@
 	var/descriptor_voice = build_coalesce_description_nofluff(
 		d_list, H, list(MOB_DESCRIPTOR_SLOT_VOICE), "%DESC1%"
 	)
-	add_bounty(H.real_name, race, gender, descriptor_height, descriptor_body, descriptor_voice, bounty_total, FALSE, my_crime, bounty_poster)
+	add_bounty(H.real_name, race, gender, descriptor_height, descriptor_body, descriptor_voice, bounty_total, my_crime, bounty_poster, null, TRUE)
 	if(H.has_flaw(/datum/charflaw/wanted))
 		to_chat(H, span_danger("You are wanted; you have a price on your head. Expect conflict to find you whether you seek it or not."))
 	else

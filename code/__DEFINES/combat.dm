@@ -436,7 +436,7 @@ GLOBAL_LIST_INIT(shove_disarming_types, typecacheof(list(
 
 // Per Mage 3.1 decision - we want ARMOR damage of mage to largely stay the same, whereas post-armor damage is reduced slightly, such that it favors grouping with martial or using melee tools like knives or staff to finish them off, but does not completely prevent you from doing so.
 // Applied at compile time. Simplemobs are exempt and take the unscaled damage.
-#define SPELL_DAMAGE_GENERAL_MODIFIER 0.8
+#define SPELL_DAMAGE_GENERAL_MODIFIER 1 //TA EDIT
 #define SPELL_DAMAGE_INTEGRITY_MODIFIER (1 / SPELL_DAMAGE_GENERAL_MODIFIER)
 #define SPELL_DMG(x) ((x) * SPELL_DAMAGE_GENERAL_MODIFIER)
 #define SPELL_INTDAM(x) ((x) * SPELL_DAMAGE_INTEGRITY_MODIFIER)
@@ -620,7 +620,7 @@ Medical defines
 	Melee Accuracy Defines. See resolve_aimed_zone() and melee_accuracy_check().
 */
 #define ACC_MAJOR_ZONE_BONUS 10			//Aiming at a major limb rather than one of its precise subzones.
-#define ACC_FACE_SUBZONE_PENALTY 24		//Aiming at a face subzone on a player.
+#define ACC_FACE_SUBZONE_PENALTY 24		//Aiming at a face subzone.
 #define ACC_PER_BONUS_PER_POINT 8		//Accuracy gained per PER above 10.
 #define ACC_PER_BONUS_CAP 40			//Ceiling on the PER bonus. Reached at PER 15.
 #define ACC_PER_PENALTY_PER_POINT 10	//Accuracy lost per PER below 10. Deliberately harsher than the bonus.
@@ -642,3 +642,9 @@ Medical defines
 
 // How long we can't use stealth & other misc. things for
 #define IN_COMBAT_DELAY 10 SECONDS
+
+/* ENVENOMED DEFINES */
+#define ENVENOMED_DURATION 8 SECONDS
+#define ENVENOMED_SLOWDOWN SLOWDOWN_SEVERITY_LIGHT
+#define ENVENOMED_ENERGY_DRAIN 2 // Its very very tiny on purpose
+#define ENVENOMED_STAT_PENALTY -1

@@ -599,6 +599,7 @@
 	owner.adjustToxLoss(-healing_on_tick, 0)
 	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -healing_on_tick)
 	owner.adjustCloneLoss(-healing_on_tick, 0)
+	owner.updatehealth() // TA EDIT
 // Lesser miracle effect end
 
 #define REWIND_AURA "originhealing"
@@ -705,8 +706,7 @@
 /datum/status_effect/buff/campfire_stamina/tick()
 	if(HAS_TRAIT(owner, TRAIT_NOREGEN) || HAS_TRAIT(owner, TRAIT_IRONMAN))
 		return
-	owner.adjust_bodytemperature(8)
-	if(owner.in_combat_until > world.time)
+	if(owner.is_in_combat())
 		return
 	owner.energy_add(healing_on_tick * 2)
 
@@ -721,7 +721,7 @@
 	duration = 6 SECONDS
 
 /datum/status_effect/buff/campfire/tick()
-	if(owner.in_combat_until > world.time)
+	if(owner.is_in_combat())
 		return
 	if(HAS_TRAIT(owner, TRAIT_NOHEAL) || HAS_TRAIT(owner, TRAIT_IRONMAN))
 		return
@@ -735,7 +735,7 @@
 		owner.blood_volume = min(owner.blood_volume+healing_on_tick, BLOOD_VOLUME_OKAY)
 	var/list/wCount = owner.get_wounds()
 	if(length(wCount))
-		owner.heal_wounds(wound_heal, list(/datum/wound/slash, /datum/wound/puncture, /datum/wound/bite, /datum/wound/bruise, /datum/wound/dynamic, /datum/wound/dislocation))
+		owner.heal_wounds(wound_heal, list(/datum/wound/slash, /datum/wound/puncture, /datum/wound/bite, /datum/wound/bruise, /datum/wound/dynamic, /datum/wound/dislocation), excluded_types = list(/datum/wound/slash/incision))
 		owner.update_damage_overlays()
 	owner.adjustBruteLoss(-healing_on_tick, 0)
 	owner.adjustFireLoss(-healing_on_tick, 0)
@@ -1628,7 +1628,7 @@
 	guard_disrupted()
 
 /datum/status_effect/buff/clash/proc/guard_swaphands()
-	guard_disrupted()
+	guard_disrupted_swaphand() // TA EDIT - ORIGINAL: guard_disrupted()
 
 /datum/status_effect/buff/clash/proc/apply_cooldown()
 	var/newcd = owner.get_rclick_cd(BASE_RCLICK_CD) //TA EDIT
@@ -1641,6 +1641,14 @@
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
 		H.bad_guard("My focus was disrupted!")
+
+// TA ADDITION START
+/datum/status_effect/buff/clash/proc/guard_disrupted_swaphand()
+	if(ishuman(owner))
+		var/mob/living/carbon/human/H = owner
+		H.bad_guard("My focus was disrupted!", FALSE, 26)
+
+// TA ADDITION END
 
 //We tried to cheese it. Generally reserved for egregious things, like attacking / casting while its active.
 /datum/status_effect/buff/clash/proc/guard_disrupted_cheesy()

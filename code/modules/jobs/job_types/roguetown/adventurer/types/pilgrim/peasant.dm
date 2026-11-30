@@ -8,6 +8,10 @@
 	outfit = /datum/outfit/job/roguetown/adventurer/peasant
 	cmode_music = sound("sound/music/cmode/towner/combat_towner2.ogg")
 	category_tags = list(CTAG_PILGRIM, CTAG_TOWNER)
+	subclass_spells = list(
+		/obj/effect/proc_holder/spell/targeted/blesscrop/secular,
+		/obj/effect/proc_holder/spell/invoked/takeapprentice,
+	)
 	subclass_stats = list(
 		STATKEY_STR = 1,
 		STATKEY_INT = -1
@@ -66,10 +70,9 @@
 		for (var/name in seeds)
 			seedbag_names += name
 		for (var/i = 1 to 2)
-			var/seed_choice = input(H, "Choose your starting seed packs", "Select") as anything in seedbag_names
+			var/seed_choice = tgui_input_list(H, "Choose your starting seed packs", "Select", seedbag_names)
 			if (i == 1)
 				l_hand = seeds[seed_choice]
 			else
 				r_hand = seeds[seed_choice]
 		H.set_blindness(0)
-		H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/blesscrop/secular)

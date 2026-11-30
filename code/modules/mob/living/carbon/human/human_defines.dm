@@ -42,6 +42,8 @@
 	var/voice_color = "#a0a0a0"
 	var/nickname = "Please Change Me"
 	var/highlight_color = "#FF0000"
+	var/political_faction = POLITICAL_FACTION_NEUTRAL
+	var/noble_rank = NOBLE_RANK_NONE
 	var/detail_color = "000"
 
 	/// This is your skin tone, uses words such as 'caucasian1', but also accepts hexcode strings (without #).
@@ -53,6 +55,8 @@
 	var/lip_color = "white"
 
 	var/age = "Adult"		//Player's age
+	var/birthday_month = 0	//TA EDIT
+	var/birthday_day = 0	//TA EDIT
 
 	var/shavelevel = 0
 	var/breathe_tick = 0 // Used for gas mask delays.
@@ -102,6 +106,8 @@
 
 	var/list/possibleclass
 	var/advsetup = 0
+	var/loadout_pending = FALSE
+	var/list/post_loadout_callbacks
 
 
 //	var/alignment = ALIGNMENT_TN
@@ -125,6 +131,8 @@
 	var/headshot_artist_link = null
 	var/standard_headshot_link = null //used to store headshots when swapping for antag ones
 	var/flavortext = null
+	/// Hermes signature. We keep it static per round to minimize meta potential or "HERETICS AT FORT" pen name situation
+	var/pen_name = null
 	/// For setpose
 	var/pose_text = ""
 	var/ooc_notes = null
@@ -133,6 +141,8 @@
 	var/ooc_extra_img_link
 	var/rumour = null
 	var/noble_gossip = null
+	var/list/secrets = list()
+	var/list/remembered_secret_targets = list()
 	var/song_title
 	var/song_artist
 	var/received_resident_key = FALSE
@@ -168,6 +178,9 @@
 
 	var/voice_type = null // LETHALSTONE EDIT: defines what sound pack we use. keep this null so mobs resort to their typical gender typing - preferences set this
 	var/datum/statpack/statpack = null // Lethalstone Port - statpacks for greater customization
+	var/list/statpack_rolls
+	var/list/virtue_records
+	var/list/applied_quirks
 	//setting up vars for vampire color values
 	var/vampire_skin = null
 	var/vampire_eyes = null
@@ -241,3 +254,9 @@
 
 	/// Guarded Virtue (TRAIT_DECEIVING_MEEKNESS) exclusive variable for filtering out our descriptors from examine.
 	var/show_descriptors = TRUE
+
+	/// Our last used key. Updates whenever we lock / unlock doors.
+	var/last_used_keyhash
+
+	/// world.time snapshot until when our last_used_keyhash can be imprinted in wax putty without any alarm.
+	var/key_imprint_valid_until

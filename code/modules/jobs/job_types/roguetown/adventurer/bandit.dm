@@ -32,15 +32,18 @@
 	same_job_respawn_delay = 30 MINUTES // TA EDIT
 	cmode_music = sound("sound/music/cmode/antag/combat_deadlyshadows.ogg") // TA EDIT
 	job_subclasses = list(
-		/datum/advclass/brigand,
-		/datum/advclass/hedgealchemist,
-		/datum/advclass/hedgeknight,
-		/datum/advclass/hedgemage,
-		/datum/advclass/iconoclast,
-		/datum/advclass/knave,
-		/datum/advclass/sellsword,
-		/datum/advclass/twilight_afreet
+		/datum/advclass/bandit/brigand,
+		/datum/advclass/bandit/hedgealchemist,
+		/datum/advclass/bandit/hedgeknight,
+		/datum/advclass/bandit/hedgemage,
+		/datum/advclass/bandit/iconoclast,
+		/datum/advclass/bandit/knave,
+		/datum/advclass/bandit/sellsword,
+		/datum/advclass/bandit/twilight_afreet
 	)
+
+/datum/advclass/bandit
+	tempo_capable = TRUE
 
 /datum/job/roguetown/bandit/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
 	..()
@@ -62,7 +65,7 @@
 		H.grant_language(/datum/language/thievescant)
 		addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, choose_name_popup), "BANDIT"), 5 SECONDS)
 		var/wanted = list("I am a notorious criminal", "I am a nobody")
-		var/wanted_choice = input(H, "Are you a known criminal?") as anything in wanted
+		var/wanted_choice = tgui_input_list(H, "Are you a known criminal?", "make your choice", wanted)
 		switch(wanted_choice)
 			if("I am a notorious criminal") //Extra challenge for those who want it
 				bandit_select_bounty(H)
@@ -92,14 +95,14 @@
 		var/list/poster_choices = list()
 		for(var/key in GLOB.bounty_posters)
 			poster_choices[GLOB.bounty_posters[key]] = key
-		var/choice = input(H, "Who placed a bounty on you?", "Bounty Poster") as anything in poster_choices
+		var/choice = tgui_input_list(H, "Who placed a bounty on you?", "Bounty Poster", poster_choices)
 		bounty_poster_key = poster_choices[choice]
 
 	if(!bounty_severity_key)
 		var/list/sev_choices = list()
 		for(var/key in GLOB.bandit_bounty_severities)
 			sev_choices[GLOB.bandit_bounty_severities[key]["name"]] = key
-		var/choice = input(H, "How notorious are you?", "Bounty Amount") as anything in sev_choices
+		var/choice = tgui_input_list(H, "How notorious are you?", "Bounty Amount", sev_choices)
 		bounty_severity_key = sev_choices[choice]
 	var/bounty_poster = GLOB.bounty_posters[bounty_poster_key]
 
@@ -119,7 +122,7 @@
 	var/descriptor_body = build_coalesce_description_nofluff(d_list, H, list(MOB_DESCRIPTOR_SLOT_BODY), "%DESC1%")
 	var/descriptor_voice = build_coalesce_description_nofluff(d_list, H, list(MOB_DESCRIPTOR_SLOT_VOICE), "%DESC1%")
 
-	add_bounty(H.real_name, race, gender, descriptor_height, descriptor_body, descriptor_voice, bounty_total, FALSE, my_crime, bounty_poster)
+	add_bounty(H.real_name, race, gender, descriptor_height, descriptor_body, descriptor_voice, bounty_total, my_crime, bounty_poster, null, TRUE) // TA EDIT
 
 
 /proc/update_bandits_slots(override_player_count = null) // TA EDIT

@@ -162,6 +162,7 @@
 	force = 25
 	force_wielded = 30
 	smeltresult = /obj/item/ingot/component/zizo
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/rogueweapon/sword/zizo/Initialize(mapload)
 	. = ..()
@@ -372,14 +373,14 @@
 			if("onbelt") return list("shrink" = 0.4, "sx" = -4, "sy" = -6, "nx" = 5, "ny" = -6, "wx" = 0, "wy" = -6, "ex" = -1, "ey" = -6, "nturn" = 100, "sturn" = 156, "wturn" = 90, "eturn" = 180, "nflip" = 0, "sflip" = 0, "wflip" = 0, "eflip" = 0, "northabove" = 0, "southabove" = 1, "eastabove" = 1, "westabove" = 0)
 			if("altgrip") return list("shrink" = 0.6,"sx" = 2,"sy" = 3,"nx" = -7,"ny" = 1,"wx" = -8,"wy" = 0,"ex" = 8,"ey" = -1,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -135,"sturn" = -35,"wturn" = 45,"eturn" = 145,"nflip" = 8,"sflip" = 8,"wflip" = 1,"eflip" = 0)
 
-/obj/item/rogueweapon/sword/long/palloy //no decrepit version, this is a recent artifice found only on unbounds.
+/obj/item/rogueweapon/sword/long/palloy //no decrepit version, this is a recent artifice found only on unbounds/lich spellblades.
 	name = "ancient longsword"
 	desc = "A lethal and perfectly balanced weapon. An artificed recreation of the traditional blades of this era created with \
 	reborn purpose; this blade of polished Gilbranze stands as a reborn testament of Progress against the rot that would claim the old, \
 	it menaces with a slightly-more durable and defensive design over that of traditional steel longswords."
 	icon_state = "ancientlongsword"
-	sheathe_icon = "longsword" //FOR NOW, UNTIL THE REFACTOR IS IN// YELL AT ME, SHADOWS OF ERAS PAST IN THE DISC IF MY DUMBASS FORGOT TO ADD ONE POST-REFACTOR MERGE AND YOUR CODEBASE /IS/ AZURE PEAK
-	max_integrity = 130 //uniquely, slightly more durable as its a unique-weapon for unbound DK.
+	sheathe_icon = "ancientlongsword"
+	max_integrity = 130 //uniquely, slightly more durable as its a unique-weapon for unbound DK + Ancient/Lich Spellblades
 	force = 25
 	force_wielded = 28
 	wdefense_wbonus = 5 //Uniquely, higher defense + lower force slightly, its a side-grade under decablade's unique aspect of durability-alone for a mixture of more durable, less force and more defense.
@@ -598,6 +599,7 @@
 	wdefense_wbonus = 7
 	smeltresult = /obj/item/ingot/component/zizo
 	alt_grips = list(/datum/alt_grip/mordhau/sword/lesser, /datum/alt_grip/halfsword/lesser)
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/rogueweapon/sword/long/zizo/Initialize(mapload)
 	. = ..()
@@ -621,7 +623,7 @@
 	wdefense_wbonus = 5
 	smeltresult = /obj/item/ingot/avantyne
 
-/obj/item/rogueweapon/sword/zizo/get_examine_highlight_status()
+/obj/item/rogueweapon/sword/long/avantyne/get_examine_highlight_status() // TA EDIT
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
 
 /obj/item/rogueweapon/sword/long/heirloom
@@ -709,6 +711,7 @@
 	. = ..()
 	SEND_GLOBAL_SIGNAL(COMSIG_NEW_ICHOR_FANG_SPAWNED, src)
 	RegisterSignal(SSdcs, COMSIG_NEW_ICHOR_FANG_SPAWNED, PROC_REF(on_recall))
+	add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = GLOW_COLOR_VAMPIRIC, "alpha" = 120, "size" = 2)) // TA EDIT
 
 /obj/item/rogueweapon/sword/long/judgement/vlord/get_examine_highlight_status() //Its an unholy longsword sire, what did you expect?
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, HERESYDESC_VAMPIRE_SWORD)
@@ -741,10 +744,6 @@
 	. = ..()
 	if(user.mind?.has_antag_datum(/datum/antagonist/vampire))
 		. += span_notice("You can feel the unholy blade's enchantment resonate with your cursed nature, anyone that does not bear your curse will be unable to touch it.")
-
-/obj/item/rogueweapon/sword/long/judgement/vlord/Initialize(mapload)
-	..()
-	add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = GLOW_COLOR_VAMPIRIC, "alpha" = 120, "size" = 2)) //Its a cursed blade, it gets to glow ominously now.
 
 /obj/item/rogueweapon/sword/long/marlin
 	name = "shalal sabre"
@@ -792,29 +791,6 @@
 	max_blade_int = 330
 	smelt_bar_num = 2 // 1 bar loss
 	vorpal = TRUE // snicker snack this shit cuts heads off effortlessly (DO NOT PUT THIS ON ANYTHING ELSE UNLESS IT'S SUPER FUCKING RARE!!!)
-
-/datum/intent/sword/thrust/exe
-	swingdelay = 4	//Slight delay to stab; big and heavy.
-	penfactor = PEN_NONE //Flat tip? I don't know, man. This intent is won't penetrate anything but it damages armor more.
-	intent_intdamage_factor = 1.3 //This is basically like getting hit by a mace.
-
-/datum/intent/sword/cut/exe/cleave
-	name = "cleaving cut"
-	icon_state = "incleave"
-	attack_verb = list("cleaves", "carves through")
-	clickcd = CLICK_CD_MASSIVE // Distinguished from GSword by being sluggish
-	damfactor = 1.2
-	cleave = /datum/cleave_pattern/forward_cleave
-	desc = "A heavy cleave that cuts through a second target behind the first."
-
-/datum/intent/sword/cut/exe/sweep
-	name = "sweeping cut"
-	icon_state = "insweep"
-	attack_verb = list("sweeps through", "cuts across")
-	clickcd = CLICK_CD_GLACIAL
-	damfactor = 1.2 // Hits harder but clunkier
-	cleave = /datum/cleave_pattern/horizontal_sweep
-	desc = "A heavy sweep that cuts through targets to the front."
 
 /obj/item/rogueweapon/sword/long/exe/astrata
 	name = "\"Solar Judge\""
@@ -1086,6 +1062,7 @@
 	max_integrity = 350
 	max_blade_int = 400
 	awakens = FALSE
+	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/chop/heavy, /datum/intent/sword/thrust/long/deep, /datum/intent/sword/thrust/estoc) // TA EDIT
 
 /obj/item/rogueweapon/sword/long/broadsword/silver/psy/forgotten/relic/ComponentInitialize()
 	AddComponent(\
@@ -1197,7 +1174,6 @@
 	color = "#bb9696"
 	smeltresult = /obj/item/ingot/aaslag
 	anvilrepair = null
-	randomize_blade_int_on_init = TRUE
 
 /obj/item/rogueweapon/sword/short/pashortsword
 	name = "ancient shortsword"
@@ -1277,7 +1253,6 @@
 	color = "#bb9696"
 	smeltresult = /obj/item/ingot/aaslag
 	anvilrepair = null
-	randomize_blade_int_on_init = TRUE
 
 /obj/item/rogueweapon/sword/short/gladius/pagladius
 	name = "ancient gladius"
@@ -1516,7 +1491,7 @@
 	clickcd = 7
 	damfactor = 1.25
 	penfactor = PEN_MEDIUM
-	//max_intent_damage = 25 //TA EDIT
+	//max_intent_damage = 25 // TA EDIT
 
 /datum/intent/effect/daze/freisabre
 	name = "uszkodzić"
@@ -1573,7 +1548,6 @@
 	color = "#bb9696"
 	smeltresult = /obj/item/ingot/aaslag
 	anvilrepair = null
-	randomize_blade_int_on_init = TRUE
 
 /obj/item/rogueweapon/sword/sabre/palloy
 	name = "ancient khopesh"
@@ -1869,6 +1843,7 @@
 	max_integrity = 300
 	max_blade_int = 300
 	wdefense = 7
+	no_loot_taint = TRUE //unique blade
 
 /obj/item/rogueweapon/sword/rapier/eora
 	name = "\"Heartstring\""
@@ -2235,7 +2210,7 @@
 /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/attackby(obj/item/W, mob/living/user, params)
 	..()
 	if(istype(W, /obj/item/natural/cloth) && !detail_tag)
-		var/choice = input(user, "Choose a color.", "Banner") as anything in COLOR_MAP
+		var/choice = tgui_input_list(user, "Choose a color.", "Banner", COLOR_MAP)
 		user.visible_message(span_warning("[user] adds a banner to [src]."))
 		user.transferItemToLoc(W, src, FALSE, FALSE)
 		detail_color = COLOR_MAP[choice]
@@ -2588,3 +2563,26 @@
 #undef LONGSWORD_STOCK_INTENTS
 #undef LONGSWORD_STOCK_GRIPPED_INTENTS
 #undef LONGSWORD_STOCK_ALT_GRIPS
+
+/datum/intent/sword/thrust/exe
+	swingdelay = 4	//Slight delay to stab; big and heavy.
+	penfactor = PEN_NONE //Flat tip? I don't know, man. This intent is won't penetrate anything but it damages armor more.
+	intent_intdamage_factor = 1.3 //This is basically like getting hit by a mace.
+
+/datum/intent/sword/cut/exe/cleave
+	name = "cleaving cut"
+	icon_state = "incleave"
+	attack_verb = list("cleaves", "carves through")
+	clickcd = CLICK_CD_MASSIVE // Distinguished from GSword by being sluggish
+	damfactor = 1.2
+	cleave = /datum/cleave_pattern/forward_cleave
+	desc = "A heavy cleave that cuts through a second target behind the first."
+
+/datum/intent/sword/cut/exe/sweep
+	name = "sweeping cut"
+	icon_state = "insweep"
+	attack_verb = list("sweeps through", "cuts across")
+	clickcd = CLICK_CD_GLACIAL
+	damfactor = 1.2 // Hits harder but clunkier
+	cleave = /datum/cleave_pattern/horizontal_sweep
+	desc = "A heavy sweep that cuts through targets to the front."

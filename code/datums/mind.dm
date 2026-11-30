@@ -95,6 +95,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 
 	/// If this mind's master is another mob (i.e. adamantine golems).
 	var/mob/living/enslaved_to
+	var/datum/weakref/lich_command_master // TA EDIT
 	var/datum/language_holder/language_holder
 	var/unconvertable = FALSE
 	var/late_joiner = FALSE
@@ -135,9 +136,6 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 
 	/// List of personal objectives not tied to the antag roles.
 	var/list/personal_objectives = list()
-
-	var/has_bomb = FALSE
-	var/has_drug_delivery = FALSE
 
 	/// Triumph discount for donators
 	var/triumph_discount_remaining = 0
@@ -212,6 +210,8 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 		if(H.dna && H.dna.species)
 			known_people[H.real_name]["FSPECIES"] = H.dna.species.name
 		known_people[H.real_name]["FAGE"] = H.age
+		known_people[H.real_name]["FBMONTH"] = H.birthday_month // TA EDIT
+		known_people[H.real_name]["FBDAY"] = H.birthday_day // TA EDIT
 		if(ishuman(current))
 			var/mob/living/carbon/human/C = current
 			var/heretic_text = H.get_heretic_symbol(C)
@@ -251,6 +251,8 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 						referred_gender = "Androgynous"
 				M.known_people[H.real_name]["FGENDER"] = referred_gender
 				M.known_people[H.real_name]["FAGE"] = H.age
+				M.known_people[H.real_name]["FBMONTH"] = H.birthday_month // TA EDIT
+				M.known_people[H.real_name]["FBDAY"] = H.birthday_day // TA EDIT
 				if(ishuman(M.current))
 					var/mob/living/carbon/human/C = M.current
 					var/heretic_text = C.get_heretic_symbol(H)
@@ -383,13 +385,15 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 	transfer_antag_huds(hud_to_transfer)				//inherit the antag HUD
 	transfer_actions(new_character)
 	transfer_martial_arts(new_character)
-	if(old_current.skills)
+	if(old_current?.skills)
 		old_current.skills.set_current(new_character)
 
-	RegisterSignal(new_character, COMSIG_MOB_DEATH, PROC_REF(set_death_time))
+	RegisterSignal(new_character, COMSIG_MOB_DEATH, PROC_REF(set_death_time), TRUE)
 	if(active || force_key_move)
 
 		new_character.key = key		//now transfer the key to link the client to our new body
+	if(new_character.client)
+		LAZYCLEARLIST(new_character.client.recent_examines)
 	new_character.update_fov_angles()
 
 	SEND_SIGNAL(src, COMSIG_MIND_TRANSFERRED, old_current)
@@ -519,6 +523,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 			RemoveSpell(existing)
 	aspect.chosen_spell = new_choice
 	if(has_spell(new_path, specific = TRUE))
+		aspect.claim_utility_spell(src, new_path)
 		rebuild_action_order()
 		return TRUE
 	var/datum/action/cooldown/spell/new_spell = new new_path
@@ -753,12 +758,22 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 		var/new_role = input(usr, "Select new role", "Assigned role", assigned_role) as null|anything in sortList(get_all_jobs())
 		if (!new_role)
 			return
+		message_admins(span_danger("[key_name_admin(usr)] changed the assigned role of [key_name_admin(src)] from [assigned_role] to [new_role]."))
+		if(current)
+			current.log_message("had their assigned role changed from [assigned_role] to [new_role] by [key_name(usr)]", LOG_ADMIN)
+		else
+			log_admin("[key_name(usr)] changed the assigned role of [key_name(src)] from [assigned_role] to [new_role].")
 		assigned_role = new_role
 
 	else if (href_list["memory_edit"])
 		var/new_memo = copytext(sanitize(input(usr, "Write new memory", "Memory", memory) as null|message),1,MAX_MESSAGE_LEN)
 		if (isnull(new_memo))
 			return
+		message_admins(span_danger("[key_name_admin(usr)] edited the memory of [key_name_admin(src)]."))
+		if(current)
+			current.log_message("had their memory edited by [key_name(usr)]: [new_memo]", LOG_ADMIN)
+		else
+			log_admin("[key_name(usr)] edited the memory of [key_name(src)]: [new_memo]")
 		memory = new_memo
 
 	else if (href_list["obj_edit"] || href_list["obj_add"])
@@ -862,6 +877,11 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 	else if (href_list["common"])
 		switch(href_list["common"])
 			if("undress")
+				message_admins(span_danger("[key_name_admin(usr)] undressed [key_name_admin(src)]."))
+				if(current)
+					current.log_message("had all their items dropped by [key_name(usr)]", LOG_ADMIN)
+				else
+					log_admin("[key_name(usr)] undressed [key_name(src)].")
 				for(var/obj/item/W in current)
 					current.dropItemToGround(W, TRUE) //The 1 forces all items to drop, since this is an admin undress.
 	else if (href_list["obj_announce"])
@@ -1012,7 +1032,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 
 /datum/mind/proc/show_spell_tip()
 	if(current)
-		to_chat(current, span_nicegreen("Tip: Ctrl-Click any spell button to enter rearrangement mode. Your bar will glow green, spells cannot be cast and you can drag one button onto another to swap them in place. Ctrl-Click again to lock in and re-enable casting. Hotkeys are bound left to right (Alt 1 to Alt 9 default), matching the numbers shown on the buttons. Shift-click a spell to learn more about it."))
+		to_chat(current, span_nicegreen("Tip: Ctrl-Click any spell button to enter rearrangement mode. Your bar will glow green, spells cannot be cast and you can drag one button onto another to swap them in place. Ctrl-Click again to lock in and re-enable casting. Hotkeys follow the action order (Alt 1 to Alt 9 by default), matching the numbers shown even when buttons are moved. Shift-click a spell to learn more about it. Ctrl-Shift-Click toggles free positioning (blue bar); drag buttons anywhere on screen. Alt-Click resets one position; Ctrl-Alt-Click resets all positions. Scroll with the modifier chosen in Game Settings (Ctrl by default) over an action button or the map to select an action without casting; Alt+0 activates the selected action.")) // TA EDIT
 
 /datum/mind/proc/setup_mage_aspects(list/config, grant_attunement = TRUE)
 	mage_aspect_config = config
@@ -1414,7 +1434,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 	// Attempts to retrieve an item from a player's stash, and applies any base colors, where preferable.
 	if(user.mind && isliving(user))
 		if(user.mind.special_items && user.mind.special_items.len)
-			var/item = input(user, "What will I take?", "STASH") as null|anything in user.mind.special_items
+			var/item = tgui_input_list(user, "What will I take?", "STASH", null|user.mind.special_items)
 			if(item)
 				if(user.Adjacent(host_object))
 					if(user.mind.special_items[item])

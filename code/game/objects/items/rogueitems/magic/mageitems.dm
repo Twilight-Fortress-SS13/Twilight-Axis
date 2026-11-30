@@ -60,6 +60,7 @@
 	throw_range = 5
 	throwforce = 5
 	damtype = BRUTE
+	possible_item_intents = list(/datum/intent/use, /datum/intent/food)
 	force = 1
 	w_class = WEIGHT_CLASS_TINY
 	var/obj/effect/decal/cleanable/roguerune/rune_to_scribe = null
@@ -67,15 +68,14 @@
 
 /obj/item/chalk/attack(mob/living/target, mob/living/user)
 
-	user.visible_message(span_notice("[user] begins nibbling on [src]."), span_notice("I begin nibbling on [src]."))
-	if(!do_after(user, 2 SECONDS, target = src))
-		return
-	playsound(user.loc, 'sound/misc/eat.ogg', rand(30,60), TRUE)
-	user.visible_message(span_notice("[user] finishes eating [src]."), span_notice("I finish eating [src]. Yum!"))
-	user.reagents.add_reagent(/datum/reagent/medicine/manapot, 15)
-	qdel(src)
-
-
+	if (istype(user.used_intent, /datum/intent/food))
+		user.visible_message(span_notice("[user] begins nibbling on [src]."), span_notice("I begin nibbling on [src]."))
+		if(!do_after(user, 2 SECONDS, target = src))
+			return
+		playsound(user.loc, 'sound/misc/eat.ogg', rand(30,60), TRUE)
+		user.visible_message(span_notice("[user] finishes eating [src]."), span_notice("I finish eating [src]. Yum!"))
+		user.reagents.add_reagent(/datum/reagent/medicine/manapot, 15)
+		qdel(src)
 
 /obj/item/chalk/attack_self(mob/living/carbon/human/user)
 	if(!HAS_TRAIT(user, TRAIT_LEYLINE_ATTUNEMENT))
@@ -85,7 +85,7 @@
 	var/obj/effect/decal/cleanable/roguerune/pickrune
 	var/runenameinput
 
-	runenameinput = input(user, "Runes", "Runes") as null|anything in GLOB.t3rune_types
+	runenameinput = tgui_input_list(user, "Runes", "Runes", null|GLOB.t3rune_types)
 
 	pickrune = GLOB.rune_types[runenameinput]
 	rune_to_scribe = pickrune
@@ -161,7 +161,7 @@
 		is_bled = TRUE
 		return
 	var/obj/effect/decal/cleanable/roguerune/pickrune
-	var/runenameinput = input(user, "Runes", "All Runes") as null|anything in GLOB.t4rune_types
+	var/runenameinput = tgui_input_list(user, "Runes", "All Runes", null|GLOB.t4rune_types)
 
 	pickrune = GLOB.rune_types[runenameinput]
 	rune_to_scribe = pickrune

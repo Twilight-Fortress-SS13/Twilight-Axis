@@ -68,7 +68,7 @@
 #define TRADE_MERCHANT_MIDDLEMAN_CUT_PERCENT 25
 #define TRADE_MERCHANT_LEVY_DEFAULT_PERCENT 15
 #define TRADE_MERCHANT_LEVY_CAP_PERCENT 50
-#define TRADE_CULTURAL_SHIP_DISCOUNT_PERCENT 50
+#define TRADE_CULTURAL_SHIP_DISCOUNT_PERCENT 70
 
 // For any upgrades you can buy
 #define ADDITIONAL_PIER_FAVOR 1250
@@ -77,7 +77,18 @@
 #define ROSAWOOD_ARSENAL_FAVOR 750
 #define UNDERDARK_CARAVAN_FAVOR 500
 #define SEND_FOR_SHIP_FAVOR 250
+#define EXPORT_LICENCE_FAVOR 250
+
+#define EXPORT_LICENCE_BASE 300
+#define EXPORT_LICENCE_POP_SCALE_START 60
+#define EXPORT_LICENCE_POP_SCALE_FULL 120
+#define EXPORT_LICENCE_POP_MAX_MULT 2
+#define EXPORT_LICENCE_EXTENDED_MULT 2
 #define CATALOG_KIN_BUY_MULT 0.8
+
+#define ITEM_SEAL_ATC (1<<0)
+#define ITEM_SEAL_STOCKPILE (1<<1)
+#define ITEM_SEALS_SURVIVE_CRAFTING ITEM_SEAL_STOCKPILE
 
 #define AUTO_HAILER_TICK_INTERVAL (5 MINUTES)
 #define AUTO_HAILER_DOCK_TIMEOUT (30 MINUTES)
@@ -169,6 +180,22 @@
 #define NAVIGATOR_SMUGGLER_FEE 0.5
 #define NAVIGATOR_SMUGGLER_FACILITATOR_RANGE 7
 #define GOLDFACE_PUBLIC_FEE 0.5
+#define VHESLIE_CATEGORIES list(\
+	"Apparel (Ascendant Amulets)",\
+	"Illicit Medical Supplies",\
+	"Illicit Utility Supplies",\
+	"Apparel",\
+	"Adventuring Supplies",\
+	"Instruments",\
+	"Wardrobe",\
+	"Alcohols",\
+	"Consumable",\
+	"Armor (Light)",\
+	"Armor (Iron)",\
+	"Weapons (Ranged)",\
+	"Weapons (Iron and Shields)",\
+	"Weapons (Bronze)",\
+)
 #define ESCROW_DEFAULT_PERCENT_MARGIN 70
 #define ESCROW_DEFAULT_FLAT_MARGIN 5
 #define SCRAPPER_SEED_BUDGET 50

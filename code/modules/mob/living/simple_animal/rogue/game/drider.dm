@@ -17,18 +17,13 @@
 	icon_dead = "drider_dead"
 	animal_species = null
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 3, /obj/item/natural/bone = 3)
-	base_intents = list(/datum/intent/simple/bite/mirespider_lurker)
+	base_intents = list(/datum/intent/simple/bite/drider)
 	health = DRIDER_HEALTH
 	maxHealth = DRIDER_HEALTH
-	pass_flags = PASSTABLE | PASSMOB
-	mob_size = MOB_SIZE_SMALL
 	milkies = FALSE
-	melee_damage_lower = 60
-	melee_damage_upper = 90
-	retreat_distance = 0
-	minimum_distance = 0
-	retreat_health = 0.3
-	STASPD = 18
+	melee_damage_lower = 50
+	melee_damage_upper = 70
+	STASPD = 15
 	STACON = 8
 	STASTR = 10
 	tame = FALSE
@@ -36,17 +31,21 @@
 	bonus_tame_chance = 15
 	can_saddle = TRUE
 	can_buckle = TRUE
-	aggressive = 1
-	move_to_delay = 8
+	ride_move_delay = 8
+
+	ai_controller = /datum/ai_controller/spider/drider
 
 /mob/living/simple_animal/hostile/retaliate/rogue/drider/tame
 	tame = TRUE
 
+/datum/intent/simple/bite/drider
+	clickcd = DRIDER_ATTACK_SPEED
+
 /mob/living/simple_animal/hostile/retaliate/rogue/drider/Initialize(mapload)
 	. = ..()
-	ADD_TRAIT(src, TRAIT_CRITICAL_RESISTANCE, TRAIT_GENERIC)
-	ADD_TRAIT(src, TRAIT_NOFALLDAMAGE2, TRAIT_GENERIC)
-	ADD_TRAIT(src, TRAIT_NOFIRE, TRAIT_GENERIC)
+	AddComponent(/datum/component/ai_aggro_system)
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
+	ADD_TRAIT(src, TRAIT_NOFALLDAMAGE1, TRAIT_GENERIC)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/drider/update_icon()
 	cut_overlays()
@@ -57,7 +56,6 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/drider/tamed(mob/user) // TA EDIT
 	..(user) // TA EDIT
-	deaggroprob = 20
 	setup_mount()
 
 /mob/living/simple_animal/hostile/retaliate/rogue/drider/get_sound(input)
@@ -73,9 +71,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/drider/taunted(mob/user)
 	emote("aggro")
-	Retaliate()
-	GiveTarget(user)
-	return
+	ai_controller?.force_aggro(user)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/drider/eat_plants()
 	..()
@@ -87,7 +83,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/drider/Life()
 	..()
 	if(stat == CONSCIOUS)
-		if(!pulledby)
+		if(!pulledby && !has_buckled_mobs())
 			for(var/direction in shuffle(list(1,2,4,8,5,6,9,10)))
 				var/step = get_step(src, direction)
 				if(step)

@@ -289,9 +289,43 @@
 
 	dna.update_ui_block(DNA_HAIR_COLOR_BLOCK)
 
-//MAKE DEADITE - TODO make this work for all NPCs + forcefully change their AI//
+//Is this a bad place to put it. yes, but I want you know where these lines are called, so it goes above our make_deadite() Proc
+//Anything that isn't in zizocant (,w) is automatically translated to RGGGHH, UHHHH, GRRRGHH
+GLOBAL_LIST_INIT(zombie_aggro, list(
+	"I feel quite hungry!",
+	"I feel quite hungry!",
+	"I feel quite hungry!",
+	"I feel quite hungry!",
+	"I feel quite hungry!",
+	"I feel quite hungry!",
+	",w Kill...",
+	",w Consume...",
+	",w Cold...",
+	",w Join...",
+	",w Hunger...",
+	",w Flesh...",
+	",w Brains...",
+	",w Die...",
+	"*scream",
+	"*scream",
+	"*groan",
+	"*groan",
+	"*groan",
+	"*groan",
+	"*sigh",
+	"*sigh",
+	"*rage",
+	"*rage",
+	"*rage",
+	"*rage",
+)) //Single Words or noises, feral and empty of mind.
 
+//MAKE DEADITE - TODO make this work for all NPCs + forcefully change their AI//
 /mob/living/carbon/human/proc/make_deadite()
+	if(mob_biotypes & MOB_UNDEAD) //Already a deadite, or undead of another kind like skeletons.
+		return
+
+	drop_all_held_items() //Clear weapons from spawned NPCs, players should already be dead.
 
 	blood_toll_bucket = STATS_KILLED_DEADITES //change to deadite kills
 
@@ -306,20 +340,18 @@
 	eyes.Insert(src)
 	update_body()
 
-	//Grant undead tongue then force it
+	//Grant undead tongue then force common for our groans
 	src.grant_language(/datum/language/undead) //Now we give you the language.
+	src.grant_language(/datum/language/common) //In case we somehow lack this.
 	var/datum/language_holder/language_holder = src.get_language_holder()
-	language_holder.selected_default_language = /datum/language/undead
+	language_holder.selected_default_language = /datum/language/common
 
 	//claws for unarmed attacking
 	src.base_intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, /datum/intent/unarmed/claw)
 	update_a_intents()
 
 	//join zombies/undead factions
-	faction += "zombie"
-	faction += "undead"
-	faction -= "neutral"
-	faction -= "station"
+	faction = list("zombie","undead")
 
 	//Give ourselves the deadite voicepack
 	src.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/zombie/m]
@@ -337,6 +369,8 @@
 	if(organ_ears)
 		organ_ears.accessory_colors = "#868e79"
 	src.regenerate_icons()
+	if(!isooze(src)) //murklings retain their slime colors, instead of rotted blood
+		src.dna.species.blood_color = "#161616"
 
 	//now we take every trait an actual deadite has and apply it.
 	ADD_TRAIT(src, TRAIT_LIMBATTACHMENT, TRAIT_GENERIC)
@@ -370,9 +404,11 @@
 	src.STAPER = 12 //1 less than players
 
 	//Give the body deadite AI - Override the AI too.
+	QDEL_NULL(ai_controller) //upgrade_ai_controller would keep subtypes like archer
 	upgrade_ai_controller(/datum/ai_controller/human_npc) //TODO someone kill this for custom AI
 	src.d_intent = INTENT_DODGE //To simulate that deadites CANNOT parry
 	src.dodgetime = 10
 
 	//lastly, nessessity for ALL NPCs -> our examine trait
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
+	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.zombie_aggro, TRUE)

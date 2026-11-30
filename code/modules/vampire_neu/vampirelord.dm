@@ -24,7 +24,7 @@
 /datum/antagonist/vampire/lord/on_gain()
 	. = ..()
 	addtimer(CALLBACK(owner.current, TYPE_PROC_REF(/mob/living/carbon/human, choose_name_popup), "[name]"), 5 SECONDS)
-	apply_virtue(owner.current, new /datum/virtue/combat/guarded) //HIGHLY EXPERIMENTAL, let them blend in and look weaker than they are.
+	apply_virtue(owner.current, new /datum/virtue/combat/guarded, VIRTUE_SOURCE_ANTAG) //HIGHLY EXPERIMENTAL, let them blend in and look weaker than they are.
 
 	greet()
 
@@ -69,9 +69,9 @@
 	ADD_TRAIT(H, TRAIT_NOMOOD, TRAIT_GENERIC) //Stops you getting moodnuked and dropping your weapon non-stop. I didn't want to have to give them this off-the-bat but after seeing this happen, yeaaaah.
 	ADD_TRAIT(H, TRAIT_BADTRAINER, TRAIT_GENERIC) //legendary skill antag, we don't want our skill level to backfire or end up training allies into master swordsmen
 	//remove problematic traits we can somehow roundstart with
-	REMOVE_TRAIT(H, TRAIT_SHIRTLESS, TRAIT_GENERIC)
-	REMOVE_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC) //no mage stuff
-	REMOVE_TRAIT(H, TRAIT_LEYLINE_ATTUNEMENT, TRAIT_GENERIC)
+	REMOVE_TRAIT(H, TRAIT_SHIRTLESS, null)
+	REMOVE_TRAIT(H, TRAIT_ARCYNE, null) //no mage stuff
+	REMOVE_TRAIT(H, TRAIT_LEYLINE_ATTUNEMENT, null)
 	H.update_move_intent_slowdown()
 
 /datum/antagonist/vampire/lord/greet()
@@ -168,14 +168,14 @@
 	if(!length(possible))
 		to_chat(src, span_warning("You have no subordinates to punish, assign them in the clan menu!"))
 		return
-	var/name_choice = input(src, "Who to punish?", "PUNISHMENT") as null|anything in possible
+	var/name_choice = tgui_input_list(src, "Who to punish?", "PUNISHMENT", null|possible)
 	if(!name_choice)
 		return
 	var/mob/living/carbon/human/choice = possible[name_choice]
 	if(!choice || QDELETED(choice))
 		return
 	var/punishmentlevels = list("Pause", "Pain", "OBLITERATE")
-	var/punishment = input(src, "Severity?", "PUNISHMENT") as null|anything in punishmentlevels
+	var/punishment = tgui_input_list(src, "Severity?", "PUNISHMENT", null|punishmentlevels)
 	if(!punishment)
 		return
 	switch(punishment)

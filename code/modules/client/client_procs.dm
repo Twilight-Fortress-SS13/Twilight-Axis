@@ -377,6 +377,7 @@ GLOBAL_LIST_EMPTY(respawncounts)
 
 #if (PRELOAD_RSC == 0)
 GLOBAL_LIST_EMPTY(external_rsc_urls)
+GLOBAL_VAR(build_rsc_url) // TA EDIT
 #endif
 
 /client/New(TopicData)
@@ -728,6 +729,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 
 /client/Destroy()
 	SSmouse_entered.hovers -= src
+	SSmouse_entered.hover_params -= src // TA EDIT
 	QDEL_NULL(game_master_menu)
 	. = ..() //Even though we're going to be hard deleted there are still some things that want to know the destroy is happening
 	STOP_PROCESSING(SSmousecharge, src)
@@ -1234,11 +1236,15 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 /// Sends both game resources and browser assets.
 /client/proc/send_resources()
 #if (PRELOAD_RSC == 0)
-	var/static/next_external_rsc = 0
-	var/list/external_rsc_urls = CONFIG_GET(keyed_list/external_rsc_urls)
-	if(length(external_rsc_urls))
-		next_external_rsc = WRAP(next_external_rsc+1, 1, external_rsc_urls.len+1)
-		preload_rsc = external_rsc_urls[next_external_rsc]
+	if(CONFIG_GET(flag/build_rsc_preload)) // TA EDIT START
+		if(GLOB.build_rsc_url)
+			preload_rsc = GLOB.build_rsc_url
+	else
+		var/static/next_external_rsc = 0
+		var/list/external_rsc_urls = CONFIG_GET(keyed_list/external_rsc_urls)
+		if(length(external_rsc_urls))
+			next_external_rsc = WRAP(next_external_rsc+1, 1, external_rsc_urls.len+1)
+			preload_rsc = external_rsc_urls[next_external_rsc] // TA EDIT END
 #endif
 
 	spawn (10) //removing this spawn causes all clients to not get verbs. (this can't be addtimer because these assets may be needed before the mc inits)
@@ -1451,6 +1457,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 		panel_tabs |= verb_to_init.category
 		verblist[++verblist.len] = list(verb_to_init.category, verb_to_init.name)
 	stat_panel.send_message("init_verbs", list(panel_tabs = panel_tabs, verblist = verblist))
+	send_emote_panel_data() // TA EDIT
 
 /client/verb/fix_stat_panel()
 	set name = "Fix Stat Panel"
@@ -1461,6 +1468,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
  * Handles incoming messages from the stat-panel TGUI.
  */
 /client/proc/on_stat_panel_message(type, payload)
+	handle_emote_panel_message(type, payload) // TA EDIT
 	switch(type)
 		if("Update-Verbs")
 			init_verbs()
@@ -1473,6 +1481,10 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 		if("Set-Tab")
 			stat_tab = payload["tab"]
 			SSstatpanels.immediate_send_stat_data(src)
+		if("Stat-Help")
+			var/stat_text = stat_help_text(payload["stat"])
+			if(stat_text)
+				to_chat(src, "<span class='notice stathelp'>[stat_text]</span>")
 
 /// Attempts to make the client orbit the given object, for administrative purposes.
 /// If they are not an observer, will try to aghost them.

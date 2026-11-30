@@ -10,7 +10,7 @@
 	sewrepair = TRUE //Vrell - AFAIK, all cloaks are cloth ATM. Technically semi-less future-proof, but it removes a line of code from every subtype, which is worth it IMO.
 	experimental_inhand = TRUE
 	var/overarmor = TRUE
-	var/storage = TRUE
+	var/storage = /datum/component/storage/concrete/roguetown/cloak
 
 	grid_width = 64
 	grid_height = 64
@@ -26,7 +26,7 @@
 /obj/item/clothing/cloak/ComponentInitialize()
 	. = ..()
 	if(storage)
-		AddComponent(/datum/component/storage/concrete/roguetown/cloak)
+		AddComponent(storage)
 
 /obj/item/clothing/cloak/dropped(mob/living/carbon/human/user)
 	..()
@@ -60,11 +60,8 @@
 	icon_state = "bandolier"
 	item_state = "bandolier"
 	resistance_flags = FIRE_PROOF
-	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK_R|ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK //Same slots as the regular tabard, with the added bonus of being slingable on the rightmost backslot.
 	salvage_result = /obj/item/natural/hide/cured
-	grid_width = 64
-	grid_height = 96
 
 //////////////////////////
 /// TABARD
@@ -104,7 +101,7 @@
 		..()
 		return
 	var/the_time = world.time
-	var/design = input(user, "Select a design.","Tabard Design") as null|anything in list("No changes!", "None", "Symbol", "Split", "Quadrants", "Boxes", "Diamonds")
+	var/design = tgui_input_list(user, "Select a design.","Tabard Design", null|list("No changes!", "None", "Symbol", "Split", "Quadrants", "Boxes", "Diamonds"))
 	if(!design)
 		return
 	if(world.time > (the_time + 30 SECONDS))
@@ -115,7 +112,7 @@
 	var/symbol_chosen = FALSE
 	if(design == "Symbol")
 		design = null
-		design = input(user, "Select a symbol.","Tabard Design") as null|anything in list("chalice","psy","peace","z","imp","skull","widow","arrow")
+		design = tgui_input_list(user, "Select a symbol.","Tabard Design", null|list("chalice","psy","peace","z","imp","skull","widow","arrow"))
 		if(!design)
 			return
 		design = "_[design]"
@@ -127,12 +124,12 @@
 		colors_to_pick["Secondary Keep Color"] = GLOB.lordsecondary
 	var/list/color_map_list = COLOR_MAP
 	colors_to_pick += color_map_list.Copy()
-	var/colorone = input(user, "Select a primary color.","Tabard Design") as null|anything in colors_to_pick
+	var/colorone = tgui_input_list(user, "Select a primary color.","Tabard Design", null|colors_to_pick)
 	if(!colorone)
 		return
 	var/colortwo
 	if(design != "None")
-		colortwo = input(user, "Select a secondary color.","Tabard Design") as null|anything in colors_to_pick
+		colortwo = tgui_input_list(user, "Select a secondary color.","Tabard Design", null|colors_to_pick)
 		if(!colortwo)
 			return
 	if(world.time > (the_time + 30 SECONDS))
@@ -392,15 +389,15 @@
 	icon_state = "necratabard"
 
 /obj/item/clothing/cloak/templar/necrancleric
+	name = "necran cloak"
+	desc = "A dark, battle-worn cloak secured with a silver buckle. Marked with the somber symbols of Necra, its frayed hem bears testament to endless skirmishes with death."
+	icon_state = "necraclerictabard"
+	boobed = FALSE
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
 	alternate_worn_layer = CLOAK_BEHIND_LAYER
 	slot_flags = ITEM_SLOT_BACK_R|ITEM_SLOT_CLOAK
 	sleeved = 'icons/roguetown/clothing/onmob/cloaks.dmi'
 	sleevetype = "shirt"
-	name = "necran cloak"
-	desc = "A dark, battle-worn cloak secured with a silver buckle. Marked with the somber symbols of Necra, its frayed hem bears testament to endless skirmishes with death."
-	icon_state = "necraclerictabard"
-	boobed = FALSE
 
 /obj/item/clothing/cloak/templar/pestran
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
@@ -627,7 +624,7 @@
 		..()
 		return
 	var/the_time = world.time
-	var/design = input(user, "Select a design.","Tabard Design") as null|anything in list("Default", "Gold Cross", "Jeruah", "BlackGold", "BlackWhite")
+	var/design = tgui_input_list(user, "Select a design.","Tabard Design", null|list("Default", "Gold Cross", "Jeruah", "BlackGold", "BlackWhite"))
 	if(!design)
 		return
 	if(world.time > (the_time + 30 SECONDS))
@@ -666,7 +663,7 @@
 		..()
 		return
 	var/the_time = world.time
-	var/design = input(user, "Select a design.","Tabard Design") as null|anything in list("Default", "RedBlack", "BlackRed")
+	var/design = tgui_input_list(user, "Select a design.","Tabard Design", null|list("Default", "RedBlack", "BlackRed"))
 	if(!design)
 		return
 	if(world.time > (the_time + 30 SECONDS))
@@ -930,6 +927,14 @@
 		var/mob/L = loc
 		L.update_inv_cloak()
 
+/obj/item/clothing/cloak/tabard/stabard/overvestments
+	name = "overvestments"
+	desc = "A heavy surcoat that offers complete modesty and protection against the weather, but leaves the thinner-framed with sorer shoulders. Commonly seen upon \
+	the bods of paladin-errants, priests, and pilgrims across Psydonia's more intemperate climates."
+	icon_state = "priest_surcoat"
+	sleeved = 'icons/roguetown/clothing/onmob/cloaks.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
+	custom_design = TRUE
 
 ////////////////
 /// SURCOATS ///
@@ -981,6 +986,10 @@
 /obj/item/clothing/cloak/tabard/stabard/black
 	color = CLOTHING_BLACK
 
+/obj/item/clothing/cloak/tabard/stabard/hedgeknight
+	color = CLOTHING_WHITE
+	detail_tag = "_dim"
+	detail_color = CLOTHING_BLACK
 
 /obj/item/clothing/cloak/lordcloak
 	name = "lordly cloak"
@@ -1252,12 +1261,6 @@
 	GLOB.lordcolor -= src
 	return ..()
 
-/obj/item/clothing/cloak/cape/puritan
-	icon_state = "puritan_cape"
-	allowed_race = CLOTHED_RACES_TYPES
-	salvage_result = /obj/item/natural/silk
-	salvage_amount = 1
-
 /obj/item/clothing/cloak/cape/archivist
 	icon_state = "puritan_cape"
 	color = CLOTHING_BLACK
@@ -1275,27 +1278,21 @@
 	nodismemsleeves = TRUE
 	inhand_mod = TRUE
 
-/obj/item/clothing/cloak/cape/inquisitorgold
-	name = "golden order cloak"
-	desc = "A time honored cloak inlaid with golden threading, the stitchwork tethers it to the Golden Orders; a catch-all term for the various faith-militances that \
-	ward Psydonia from heathens, cultists, and the ever-looming threat of another calamity."
-	icon_state = "inquisitor_cloak"
-	icon = 'icons/roguetown/clothing/cloaks.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/cloaks.dmi'
-	sleevetype = "inquisitor"
-	color = null
+/obj/item/clothing/cloak/cape/puritan
+	icon_state = "puritan_cape"
+	allowed_race = CLOTHED_RACES_TYPES
+	salvage_result = /obj/item/natural/silk
+	salvage_amount = 1
 
-/obj/item/clothing/cloak/cape/inquisitorsilver
+/obj/item/clothing/cloak/cape/puritan/gold
+	name = "golden order cloak"
+	desc = "A time-honored cloak inlaid with golden threading, worn by those who ward Psydonia from heathens, cultists, and calamities-yet-foreseen."
+	icon_state = "inquisitor_cloak"
+
+/obj/item/clothing/cloak/cape/puritan/silver
 	name = "silver order cloak"
-	desc = "A time honored cloak inlaid with silver threading, the stitchwork tethers it to the Silver Orders; a catch-all term for the various faith-militances that \
-	ward Psydonia from monsters, creechers, and the ever-looming threat of the Archdevil's return."
+	desc = "A time-honored cloak inlaid with silver threading, worn by those who ward Psydonia from monsters, creechers, and archdevils-yet-revived."
 	icon_state = "sinquisitor_cloak"
-	icon = 'icons/roguetown/clothing/cloaks.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/cloaks.dmi'
-	sleevetype = "inquisitor"
-	color = null
 
 /obj/item/clothing/cloak/cape/rogue
 	name = "cape"
@@ -1696,7 +1693,7 @@
 		..()
 		return
 	var/the_time = world.time
-	var/chosen = input(user, "Select a design.","Tabard Design") as null|anything in list("Split")
+	var/chosen = tgui_input_list(user, "Select a design.","Tabard Design", null|list("Split"))
 	if(world.time > (the_time + 10 SECONDS))
 		return
 	if(!chosen)
@@ -1802,6 +1799,7 @@
 	sleevetype = "shirt"
 	nodismemsleeves = TRUE
 	inhand_mod = TRUE
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/clothing/cloak/graggar/Initialize(mapload)
 	. = ..()
@@ -2081,12 +2079,66 @@
 	desc = "A flamboyant red duelists cape that is sure to catch the eye."
 	icon_state = "duelistcape"
 	item_state = "duelistcape"
-	color = null
+	color = CLOTHING_SCARLET
 	nodismemsleeves = TRUE
+	detail_tag = "_detail"
+	detail_color = CLOTHING_GOLD_METALLIC
+	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_cloaks.dmi'
+	sleevetype = "shirt"
 	sleeved = 'icons/roguetown/clothing/onmob/cloaks.dmi'
 	slot_flags = ITEM_SLOT_BACK_R|ITEM_SLOT_CLOAK
 	allowed_race = NON_DWARVEN_RACE_TYPES
 	inhand_mod = FALSE
+
+/obj/item/clothing/cloak/half/duelcape/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/cloak/half/duelcape/update_icon()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		pic.appearance_flags = RESET_COLOR
+		if(get_detail_color())
+			pic.color = get_detail_color()
+		add_overlay(pic)
+
+/obj/item/clothing/cloak/half/duelcape/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/cloak/half/duelcape_alt  //sprites from vanderlin
+	name = "duelist cloak"
+	desc = "A flamboyant red duelists cape that is sure to catch the eye. This one had it's cape trimmed, leaving only the cloak"
+	icon_state = "duelistcape_alt"
+	item_state = "duelistcape_alt"
+	color = CLOTHING_SCARLET
+	nodismemsleeves = TRUE
+	detail_tag = "_detail"
+	detail_color = CLOTHING_GOLD_METALLIC
+	sleeved = null
+	sleevetype = "shirt"
+	sleeved = 'icons/roguetown/clothing/onmob/cloaks.dmi'
+	slot_flags = ITEM_SLOT_BACK_R|ITEM_SLOT_CLOAK
+	allowed_race = NON_DWARVEN_RACE_TYPES
+	inhand_mod = FALSE
+
+/obj/item/clothing/cloak/half/duelcape_alt/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/cloak/half/duelcape_alt/update_icon()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		pic.appearance_flags = RESET_COLOR
+		if(get_detail_color())
+			pic.color = get_detail_color()
+		add_overlay(pic)
+
+/obj/item/clothing/cloak/half/duelcape_alt/Initialize(mapload)
+	. = ..()
+	update_icon()
 
 /obj/item/clothing/cloak/rosa
 	name = "regal cloak"
@@ -2132,3 +2184,19 @@
 		if(get_altdetail_color())
 			pic2.color = get_altdetail_color()
 		add_overlay(pic2)
+
+/obj/item/clothing/cloak/mountaineer
+	name = "mountaineer cloak"
+	desc = "A traditional cloak favored by those who dwell high in the mountains. Warm, practical, and it brings a little color into an otherwise dreary landscape."
+	icon_state = "mountaineer"
+	item_state = "mountaineer"
+	alternate_worn_layer = CLOAK_BEHIND_LAYER
+	slot_flags = ITEM_SLOT_BACK_R|ITEM_SLOT_CLOAK
+	sleeved = 'icons/roguetown/clothing/onmob/cloaks.dmi'
+	sleevetype = "shirt"
+	nodismemsleeves = TRUE
+	inhand_mod = TRUE
+	resistance_flags = FIRE_PROOF
+	detail_tag = "_detail"
+	detail_color = "#772821"
+	color = "#747435"

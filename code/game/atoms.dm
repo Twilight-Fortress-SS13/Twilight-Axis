@@ -403,6 +403,19 @@
 	return ""
 
 /**
+ * Called when a mob examines this atom twice within EXAMINE_MORE_WINDOW.
+ * Extra detail that would clutter the first look.
+ *
+ * Produces a signal COMSIG_ATOM_EXAMINE_MORE
+ */
+/atom/proc/examine_more(mob/user)
+	SHOULD_CALL_PARENT(TRUE)
+	RETURN_TYPE(/list)
+
+	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_EXAMINE_MORE, user, .)
+
+/**
  * Called when a mob examines (shift click or verb) this atom
  *
  * Default behaviour is to get the name and icon of the object and it's reagents where
@@ -959,6 +972,8 @@
 			log_whisper(log_text)
 		if(LOG_EMOTE)
 			log_emote(log_text)
+		if(LOG_SUBTLE)
+			log_subtle(log_text)
 		if(LOG_DSAY)
 			log_dsay(log_text)
 		if(LOG_PDA)
@@ -982,7 +997,7 @@
 		if(LOG_OWNERSHIP)
 			log_game(log_text)
 		if(LOG_CRAFT)
-			log_game(log_text)
+			log_craft(log_text)
 		if(LOG_GAME)
 			log_game(log_text)
 		if(LOG_MECHA)

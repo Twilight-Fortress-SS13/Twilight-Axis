@@ -40,7 +40,7 @@
 				break
 			spawned++
 			var/mob/living/simple_animal/hostile/retaliate/rogue/voidstoneobelisk/obelisk = new /mob/living/simple_animal/hostile/retaliate/rogue/voidstoneobelisk(spawn_turfs[spawned])
-			addtimer(CALLBACK(obelisk, TYPE_PROC_REF(/mob/living/simple_animal/hostile, FindTarget)), 1 SECONDS) // so you have SOME time to react. without this, they just sit there until attacked
+			addtimer(CALLBACK(obelisk.ai_controller, TYPE_PROC_REF(/datum/ai_controller, force_aggro), user), 1 SECONDS) // so you have SOME time to react
 		return TRUE
 	var/mob/living/bound = bind_ritual_mob(user, loc, mob_to_bind)
 	if(!bound)
@@ -67,28 +67,28 @@
 // ----- Familiar Binding -----
 
 /datum/runeritual/binding/infernal
-	name = "Bind Lesser Daemon"
+	name = "Bind Infernal Familiar"
 	desc = "Bind a lesser infernal to your service: a being of daemonic hatred, specializing in fiery destruction."
 	blacklisted = FALSE
 	mob_to_bind = /mob/living/carbon/human/species/familiar/infernal
 	invocation = "Appare, spiritus infernus!"
 
 /datum/runeritual/binding/fae
-	name = "Bind Lesser Fae"
+	name = "Bind Fae Familiar"
 	desc =		"Bind a lesser fae to your service: a being of natural whimsy, specializing in mobility and alchemy."
 	blacklisted = FALSE
 	mob_to_bind = /mob/living/carbon/human/species/familiar/fae
 	invocation = "Appare, spiritus silvae!"
 
 /datum/runeritual/binding/elemental
-	name = "Bind Lesser Elemental"
+	name = "Bind Elemental Familiar"
 	desc = "Bind a lesser elemental to your service: a creature of earthen durability, specializing in world-manipulation and repairs."
 	blacklisted = FALSE
 	mob_to_bind = /mob/living/carbon/human/species/familiar/elemental
 	invocation = "Appare, spiritus terrae!"
 
 /datum/runeritual/binding/void
-	name = "Bind Void Drakeling"
+	name = "Bind Void Drakeling Familiar"
 	desc = "Reach into the void and grasp a fragment of draconic power, shaping it into a familiar."
 	blacklisted = FALSE
 	mob_to_bind = /mob/living/carbon/human/species/familiar/void
@@ -139,14 +139,14 @@
 		user.say(line, language = /datum/language/common, ignore_spam = TRUE, forced = "cult invocation")
 		// Beams: visually leyline → circle and circle → caster (origin.Beam draws FROM origin)
 		var/turf/leyline_turf = get_turf(leyline)
-		active_beams += leyline_turf.Beam(loc, icon_state = "b_beam", time = 2 SECONDS, maxdistance = 10)
-		active_beams += loc.Beam(user, icon_state = "b_beam", time = 2 SECONDS, maxdistance = 10)
+		active_beams += leyline_turf.Beam(loc, icon_state = "b_beam", time = 2 SECONDS, max_distance = 10)
+		active_beams += loc.Beam(user, icon_state = "b_beam", time = 2 SECONDS, max_distance = 10)
 		// Drain energy from all chanters
 		user.energy_add(-10)
 		if(!do_after(user, 2 SECONDS, target = leyline))
 			to_chat(user, span_warning("The ritual is interrupted!"))
 			for(var/datum/beam/B in active_beams)
-				B.End()
+				qdel(B)
 			qdel(rift)
 			return FALSE
 	qdel(rift)
@@ -270,7 +270,7 @@
 		if(user.has_status_effect(buff))
 			to_chat(user, span_warning("You can only bear one planar pact at a time!"))
 			return FALSE
-	var/pretty_choice = input(user, "Choose a pact:","ACROSS THE VEIL") as anything in pretty_buff_names
+	var/pretty_choice = tgui_input_list(user, "Choose a pact:","ACROSS THE VEIL", pretty_buff_names)
 	var/datum/status_effect/buff/familiar/chosen_buff = planar_buffs[pretty_buff_names.Find(pretty_choice)]
 	if(!chosen_buff)
 		return FALSE

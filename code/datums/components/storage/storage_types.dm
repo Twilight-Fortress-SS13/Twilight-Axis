@@ -59,7 +59,7 @@
 
 /datum/component/storage/concrete/roguetown/coin_pouch/New(list/raw_args)
 	. = ..()
-	cant_hold = typecacheof(list(/obj/item/smallDelivery))
+	cant_hold = typecacheof(list(/obj/item/smallDelivery, /obj/item/roguekey/waxkey))
 
 /datum/component/storage/concrete/roguetown/coin_pouch/cloth
 	screen_max_rows = 2
@@ -87,8 +87,9 @@
 /datum/component/storage/concrete/roguetown/keyring/New(datum/P, ...)
 	. = ..()
 	can_hold = typecacheof(list(/obj/item/roguekey))
+	cant_hold = typecacheof(list(/obj/item/roguekey/waxkey))
 
-/datum/component/storage/concrete/roguetown/belt/knife_belt
+/datum/component/storage/concrete/roguetown/belt/tossbelt
 	screen_max_rows = 3		//Lets you hold a regular knife + keys basically.
 	screen_max_columns = 1
 
@@ -105,11 +106,6 @@
 
 /datum/component/storage/concrete/roguetown/cloak/lord
 	max_w_class = WEIGHT_CLASS_BULKY
-
-/datum/component/storage/concrete/roguetown/mailmaster
-	max_w_class = WEIGHT_CLASS_HUGE
-	screen_max_rows = 10
-	screen_max_columns = 10
 
 /datum/component/storage/concrete/roguetown/bin
 	max_w_class = WEIGHT_CLASS_HUGE
@@ -176,6 +172,22 @@
 		/obj/item/alch/horn,
 		/obj/item/reagent_containers/spidervenom_inert,
 		/obj/item/natural/head // this only works for animal heads
+		))
+
+/datum/component/storage/concrete/grid/meatsack/fish
+	max_w_class = WEIGHT_CLASS_BULKY
+
+/datum/component/storage/concrete/grid/meatsack/fish/New(datum/P, ...)
+	. = ..()
+	set_holdable(list(
+		/obj/item/reagent_containers/food/snacks/fish,
+		/obj/item/natural/worms,
+		/obj/item/natural/bundle/worms,
+		/obj/item/leechtick,
+		/obj/item/leechtick_bloated,
+		/obj/item/reagent_containers/food/snacks/rogue/cheddarslice,
+		/obj/item/reagent_containers/food/snacks/eoran_aril/cerulean,
+		/obj/item/fishing,
 		))
 
 /datum/component/storage/concrete/grid/magebag
@@ -297,6 +309,18 @@
 		/obj/item/clothing/mask/cigarette/rollie,
 		/obj/item/flint,
 		))
+
+/datum/component/storage/concrete/roguetown/zig_box/noble
+	screen_max_rows = 2
+	screen_max_columns = 2
+
+/datum/component/storage/concrete/roguetown/zig_box/noble/show_to(mob/M)
+	. = ..()
+	update_icon()
+
+/datum/component/storage/concrete/roguetown/zig_box/noble/hide_from(mob/M)
+	. = ..()
+	update_icon()
 
 /datum/component/storage/concrete/roguetown/zig_bandolier
 	screen_max_rows = 8

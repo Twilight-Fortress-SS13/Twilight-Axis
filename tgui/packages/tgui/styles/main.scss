@@ -31,6 +31,7 @@
 @include meta.load-css('./themes/parchment.scss');
 @include meta.load-css('./themes/parchment_vellum.scss');
 @include meta.load-css('./themes/parchment_leatherbound.scss');
+@include meta.load-css('./themes/marquette.scss');
 
 // Interfaces
 @include meta.load-css('./interfaces/AlertModal.scss');
@@ -46,6 +47,7 @@
 @include meta.load-css('./interfaces/ExperimentConfigure.scss');
 @include meta.load-css('./interfaces/FamilySettingsPanel.scss');
 @include meta.load-css('./interfaces/Fabricator.scss');
+@include meta.load-css('./interfaces/Fishing.scss');
 @include meta.load-css('./interfaces/GameMaster.scss');
 @include meta.load-css('./interfaces/HellishRunes.scss');
 @include meta.load-css('./interfaces/HotKeysHelp.scss');
