@@ -137,6 +137,7 @@
 			playsound(user, 'sound/foley/climb.ogg', 100, TRUE)
 			if(L.mind) // idk just following whats going on above
 				L.mind.add_sleep_experience(/datum/skill/misc/climbing, exp_to_gain, FALSE)
+		L.regenerate_icons() // TA ADDITION
 
 /mob/living/proc/get_tree_climb_time(use_furniture = TRUE)
 	if(!mind)
