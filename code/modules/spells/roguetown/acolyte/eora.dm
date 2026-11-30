@@ -207,6 +207,7 @@
 	id = "twilight_eoranaura"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_creation
 	duration = -1
+	effectedstats = list(STATKEY_CON = 1, STATKEY_WIL = 1)
 
 /datum/status_effect/buff/twilight_eoranaura_creation/tick()
 	if(!HAS_TRAIT(owner, TRAIT_PACIFISM))
