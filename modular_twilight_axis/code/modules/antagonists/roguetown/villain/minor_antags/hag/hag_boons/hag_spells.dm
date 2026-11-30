@@ -46,7 +46,7 @@
 /obj/effect/proc_holder/spell/self/roots_movement
 	name = "Movement of roots"
 	desc = "Move through the roots to someone you know..."
-	recharge_time = 10 MINUTES
+	recharge_time = 5 MINUTES
 	miracle = FALSE
 	devotion_cost = 0
 	clothes_req = FALSE
@@ -54,21 +54,30 @@
 
 /obj/effect/proc_holder/spell/self/roots_movement/cast(list/targets, mob/user)
 	var/mob/living/carbon/human/C = user
-	var/list/possible = C.mind.known_people.Copy()
-
+	var/datum/component/hag_curio_tracker/HCT = C.GetComponent(/datum/component/hag_curio_tracker)
+	if(!HCT)
+		revert_cast()
+		return FALSE
+	var/list/possible = list()
+	for(var/mob/living/carbon/human/H as anything in GLOB.human_list)
+		if(HAS_TRAIT(H, TRAIT_FEYBOUND))
+			possible += H
+		if(HAS_TRAIT(H, TRAIT_ANCIENT_HAG) && H != C)
+			possible += H
+	for(var/t_name in HCT.boon_registry)
+		var/mob/living/carbon/target = HCT.find_target(t_name)
+		possible += target
+	for(var/mob/living/carbon/human/H as anything in GLOB.bogged_players)
+		possible += H
 	if(!possible.len)
-		to_chat(C, span_warning("I have no known livings."))
+		to_chat(C, span_warning("I have no known fey or booned living."))
 		revert_cast()
 		return FALSE
 
 	var/prompt = "Choose living being to move to..."
 	var/target_name = tgui_input_list(C, prompt, "Roots Moving", sort_list(possible))
 
-	var/mob/living/carbon/human/found_mob
-	for(var/mob/living/carbon/human/HL in GLOB.human_list)
-		if(HL.real_name == target_name)
-			found_mob = HL
-			break
+	var/mob/living/carbon/human/found_mob = target_name
 
 	if(!found_mob)
 		revert_cast()

@@ -74,7 +74,7 @@
 
 // Grants T1 spell of any patron
 /proc/grant_poke_spell_devotee(mob/living/carbon/human/user)
-	var/list/poke_options = list("Eoran Bud", "Divine Strike", "Locate Dead", "Malum Forge", "Beast Tame", "Enlightenment", "Sacred Flame", "Twined Gaze", "Vicious Mockery", "Vicious Mockery", "Abyssor Bends", "Infestation", "Baothan Blessing", "Heavy Stomp", "Equalize", "Profane Bone", "Absolve")
+	var/list/poke_options = list("Eoran Bud", "Divine Strike", "Locate Dead", "Malum Forge", "Beast Tame", "Enlightenment", "Sacred Flame", "Twined Gaze", "Vicious Mockery", "Abyssor Bends", "Infestation", "Baothan Blessing", "Heavy Stomp", "Equalize", "Profane Bone", "Absolve")
 	var/poke_choice = tgui_input_list(user, "Choose your devotee blessing.", "Devotee Progress", poke_options)
 	if(!poke_choice || !user.mind)
 		return
@@ -342,3 +342,9 @@
 
 /datum/hag_boon/buff/storm_rebirth
 	points = 50
+
+/datum/status_effect/buff/hag_boon/creeping_moss
+	tick_interval = 1 SECONDS
+
+/datum/status_effect/buff/hag_boon/natural_communion
+	tick_interval = 1 SECONDS
