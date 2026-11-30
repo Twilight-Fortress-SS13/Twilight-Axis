@@ -157,7 +157,6 @@ export const RollTooltip = (props: RollTooltipProps) => {
               {roll.faces.map((face, j) => (
                 <Die
                   size={size}
-                  // biome-ignore lint/suspicious/noArrayIndexKey: faces repeat
                   key={j}
                   face={face}
                   sides={roll.sides}
