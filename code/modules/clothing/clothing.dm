@@ -253,6 +253,7 @@
 					body_parts_covered &= ~LEG_RIGHT
 				var/obj/item/Sr = new salvage_result(get_turf(src))
 				Sr.color = color
+				Sr.add_seals(get_seals())
 				user.put_in_hands(Sr)
 			else
 				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src]."))
@@ -279,6 +280,7 @@
 					body_parts_covered &= ~LEG_LEFT
 				var/obj/item/Sr = new salvage_result(get_turf(src))
 				Sr.color = color
+				Sr.add_seals(get_seals())
 				user.put_in_hands(Sr)
 			else
 				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src]."))
@@ -322,6 +324,8 @@
 
 /obj/item/clothing/MouseDrop(atom/over_object)
 	. = ..()
+	if(!. || QDELETED(src)) // TA EDIT
+		return // TA EDIT
 	var/mob/M = usr
 
 	if(!M.incapacitated() && loc == M && istype(over_object, /atom/movable/screen/inventory/hand))
@@ -727,29 +731,19 @@ BLIND		// can't see anything
 	. = ..()
 
 
-/obj/proc/generate_tooltip(examine_text)
+/obj/proc/generate_tooltip(examine_text, mob/living/user = null) // TA EDIT
 	return examine_text
 
-/obj/item/clothing/generate_tooltip(examine_text)
+/obj/item/clothing/generate_tooltip(examine_text, mob/living/user = null) // TA EDIT
 	var/examine_highlight_status = get_examine_highlight_status()
-	if(!armor)	// No armor
+	if(!armor || (armor.getRating("slash") == 0 && armor.getRating("stab") == 0 && armor.getRating("blunt") == 0 && armor.getRating("piercing") == 0 && armor.getRating("fire") == 0 && armor.getRating("bullet") == 0)) // TA EDIT
 		if(examine_highlight_status)
 			var/severity = examine_highlight_status[1]
-			var/labeled_string = get_examine_highlight_labeled_string(severity, examine_text)
-			var/tooltip_string = get_examine_highlight_tooltip_string(examine_highlight_status)
-			return SPAN_TOOLTIP_DANGEROUS_HTML(tooltip_string, labeled_string)
-		else
-			return examine_text
-
-	// Fake armor
-	if(armor.getRating("slash") == 0 && armor.getRating("stab") == 0 && armor.getRating("blunt") == 0 && armor.getRating("piercing") == 0 && armor.getRating("fire") == 0 && armor.getRating("bullet") == 0)
-		if(examine_highlight_status)
-			var/severity = examine_highlight_status[1]
-			var/labeled_string = get_examine_highlight_labeled_string(severity, examine_text)
-			var/tooltip_string = get_examine_highlight_tooltip_string(examine_highlight_status)
-			return SPAN_TOOLTIP_DANGEROUS_HTML(tooltip_string, labeled_string)
-		else
-			return examine_text
+			if(can_reveal_heresy(user, severity)) // TA EDIT START
+				var/labeled_string = get_examine_highlight_labeled_string(severity, examine_text)
+				var/tooltip_string = get_examine_highlight_tooltip_string(examine_highlight_status)
+				return SPAN_TOOLTIP_DANGEROUS_HTML(tooltip_string, labeled_string)
+		return examine_text // TA EDIT END
 
 	var/str
 	str += "<b>ABSORPTION:</b> [colorgrade_rating("🔨 BLUNT", armor.blunt, elaborate = TRUE, max_tier = 5)]<br>"
@@ -766,7 +760,7 @@ BLIND		// can't see anything
 			resists += colorgrade_rating("💣 BULLET", armor.bullet, elaborate = TRUE, max_tier = 5)
 		str += resists.Join(" | ")
 
-	if(examine_highlight_status)
+	if(examine_highlight_status && can_reveal_heresy(user, examine_highlight_status[1])) // TA EDIT
 		var/heresy_desc = get_examine_highlight_description(examine_highlight_status)
 		var/severity = examine_highlight_status[1]
 		if(heresy_desc)

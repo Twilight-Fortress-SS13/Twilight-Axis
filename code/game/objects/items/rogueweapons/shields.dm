@@ -144,6 +144,7 @@
 	hitsound = list('sound/combat/parry/shield/metalshield (1).ogg')
 
 /obj/item/rogueweapon/shield/wood
+	bullet_damage_mult = 0.7 // TA EDIT
 	name = "wooden shield"
 	desc = "A sturdy wooden shield. Will block anything you can imagine."
 	icon_state = "woodsh"
@@ -151,7 +152,6 @@
 	anvilrepair = /datum/skill/craft/carpentry
 	coverage = 30
 	max_integrity = 120
-	bullet_damage_mult = 0.7 //TA EDIT
 	heraldry_x_offset = 1
 	heraldry_y_offset = -1 // 1px right and down to make it look centered
 
@@ -426,6 +426,7 @@
 				return list("shrink" = 0.6,"sx" = 1,"sy" = 4,"nx" = 1,"ny" = 2,"wx" = 3,"wy" = 3,"ex" = -3,"ey" = 3,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
 
 /obj/item/rogueweapon/shield/tower/metal
+	bullet_damage_mult = 0 // TA EDIT
 	name = "kite shield"
 	desc = "A kite-shaped steel shield. Reliable and sturdy."
 	icon_state = "kitesh"
@@ -653,6 +654,7 @@
 	smeltresult = /obj/item/ingot/blacksteel
 
 /obj/item/rogueweapon/shield/heater
+	bullet_damage_mult = 0.7 // TA EDIT
 	name = "heater shield"
 	desc = "A sturdy wood and leather shield. Made to not be too encumbering while still providing good protection."
 	icon_state = "heatersh"
@@ -661,7 +663,6 @@
 	throwforce = 10
 	dropshrink = 0.8
 	coverage = 30
-	bullet_damage_mult = 0.7 //TA EDIT
 	attacked_sound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
 	parrysound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
 	max_integrity = 220
@@ -676,6 +677,7 @@
 				return list("shrink" = 0.6,"sx" = 1,"sy" = 4,"nx" = 1,"ny" = 2,"wx" = 3,"wy" = 3,"ex" = -3,"ey" = 3,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
 
 /obj/item/rogueweapon/shield/iron
+	bullet_damage_mult = 0.5 // TA EDIT
 	name = "iron shield"
 	desc = "A heavy iron shield. It's cheaper than steel, but more encumbering."
 	icon_state = "ironsh"
@@ -685,7 +687,6 @@
 	coverage = 30
 	resistance_flags = null
 	flags_1 = CONDUCT_1
-	bullet_damage_mult = 0.5 //TA EDIT
 	attacked_sound = list('sound/combat/parry/shield/metalshield (1).ogg','sound/combat/parry/shield/metalshield (2).ogg','sound/combat/parry/shield/metalshield (3).ogg')
 	parrysound = list('sound/combat/parry/shield/metalshield (1).ogg','sound/combat/parry/shield/metalshield (2).ogg','sound/combat/parry/shield/metalshield (3).ogg')
 	possible_item_intents = list(SHIELD_SMASH_METAL, SHIELD_BLOCK) // No SHIELD_BASH. Too heavy to swing quickly, or something.
@@ -727,6 +728,7 @@
 #undef SHIELD_BANG_COOLDOWN
 
 /obj/item/rogueweapon/shield/bronze
+	bullet_damage_mult = 0.55 // TA EDIT
 	name = "hoplon shield"
 	desc = "The finest companion to a javelin, gladius, and warclub; a thick-yet-sturdy shield of bronze."
 	icon_state = "bronzeshield"
@@ -737,7 +739,6 @@
 	resistance_flags = null
 	flags_1 = CONDUCT_1
 	minstr = 11 //Particularly heavy to use as a melee weapon.
-	bullet_damage_mult = 0.55 //TA EDIT
 	attacked_sound = list('sound/combat/parry/shield/metalshield (1).ogg','sound/combat/parry/shield/metalshield (2).ogg','sound/combat/parry/shield/metalshield (3).ogg')
 	parrysound = list('sound/combat/parry/shield/metalshield (1).ogg','sound/combat/parry/shield/metalshield (2).ogg','sound/combat/parry/shield/metalshield (3).ogg')
 	possible_item_intents = list(/datum/intent/shield/block, /datum/intent/mace/smash/shield/metal, /datum/intent/effect/daze) // No SHIELD_BASH. Able to inflict Daze due to its weight.
@@ -878,3 +879,4 @@
 	possible_item_intents = list(/datum/intent/shield/bash/metal, /datum/intent/shield/block, /datum/intent/mace/smash/shield/metal, /datum/intent/effect/daze)
 	minstr = 11
 	wdefense = 13
+

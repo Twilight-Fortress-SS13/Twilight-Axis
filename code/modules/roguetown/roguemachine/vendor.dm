@@ -176,8 +176,7 @@
 		if(!can_use_vendor_purchase(usr) || !locked) //Twilight Axis Edit - TAT
 			return
 		if(ishuman(usr) && budget > 0)
-			budget2change(budget, usr)
-			budget = 0
+			budget = refund_pouch(budget, usr)
 
 	// WITHDRAW GAIN (owner withdraws stored profit when unlocked)
 	if(href_list["withdrawgain"])

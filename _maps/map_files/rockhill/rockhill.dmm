@@ -25126,7 +25126,7 @@
 /obj/item/storage/belt/rogue/pouch/coins/rich,
 /obj/item/storage/belt/rogue/pouch/coins/rich,
 /obj/item/storage/belt/rogue/pouch/coins/rich,
-/obj/item/roguecoin/aalloy/pile/rich,
+/obj/item/roguecoin/psila/pile/rich,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/grim/rockhill)
 "dEr" = (
@@ -37911,7 +37911,7 @@
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/outdoors/town/roofs/rockhillroofs)
 "fAe" = (
-/obj/item/clothing/neck/roguetown/chaincoif/iron/aalloy,
+/obj/item/clothing/neck/roguetown/chaincoif/paalloy/decrepit,
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/shelter/bograt)
@@ -50427,8 +50427,8 @@
 /area/rogue/under/cave/inhumen/rockhill)
 "hui" = (
 /obj/structure/closet/crate/chest,
-/obj/item/roguecoin/aalloy/pile,
-/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/psila/pile,
 /obj/item/roguecoin/gold/pile,
 /obj/effect/spawner/lootdrop/general_loot_hi,
 /obj/item/roguegem/random,
@@ -51330,7 +51330,7 @@
 /area/rogue/indoors/town/church/chapel)
 "hCa" = (
 /obj/structure/rack/rogue/shelf/biggest,
-/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/psila/pile,
 /turf/open/floor/rogue/churchrough{
 	color = "#d4ffcf"
 	},
@@ -60941,12 +60941,12 @@
 /area/rogue/indoors/rh_sea)
 "iWN" = (
 /obj/structure/table/wood/poor,
-/obj/item/roguecoin/aalloy/pile,
-/obj/item/roguecoin/aalloy/pile{
+/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/psila/pile{
 	pixel_x = 6;
 	pixel_y = -9
 	},
-/obj/item/roguecoin/aalloy/pile{
+/obj/item/roguecoin/psila/pile{
 	pixel_x = -9;
 	pixel_y = -5
 	},
@@ -94756,7 +94756,7 @@
 /area/rogue/under/town/basement)
 "nWQ" = (
 /obj/effect/decal/cleanable/dirt/cobweb,
-/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/psila/pile,
 /obj/structure/table/wood/poor,
 /obj/machinery/light/rogue/candle/off,
 /turf/open/floor/rogue/ruinedwood,
@@ -95214,15 +95214,15 @@
 	dir = 1;
 	icon_state = "tablewood1"
 	},
-/obj/item/roguecoin/aalloy{
+/obj/item/roguecoin/psila{
 	pixel_x = 8;
 	pixel_y = 11
 	},
-/obj/item/roguecoin/aalloy{
+/obj/item/roguecoin/psila{
 	pixel_x = 15;
 	pixel_y = 12
 	},
-/obj/item/roguecoin/aalloy{
+/obj/item/roguecoin/psila{
 	pixel_x = 9;
 	pixel_y = -10
 	},
@@ -112248,21 +112248,21 @@
 	dir = 1;
 	icon_state = "tablewood1"
 	},
-/obj/item/roguecoin/aalloy,
-/obj/item/roguecoin/aalloy,
-/obj/item/roguecoin/aalloy{
+/obj/item/roguecoin/psila,
+/obj/item/roguecoin/psila,
+/obj/item/roguecoin/psila{
 	pixel_x = -7;
 	pixel_y = -4
 	},
-/obj/item/roguecoin/aalloy{
+/obj/item/roguecoin/psila{
 	pixel_x = 9;
 	pixel_y = 0
 	},
-/obj/item/roguecoin/aalloy{
+/obj/item/roguecoin/psila{
 	pixel_x = -8;
 	pixel_y = 2
 	},
-/obj/item/roguecoin/aalloy{
+/obj/item/roguecoin/psila{
 	pixel_x = 4;
 	pixel_y = 8
 	},
@@ -119384,7 +119384,7 @@
 /obj/item/clothing/gloves/roguetown/plate/aalloy,
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/aalloy,
 /obj/item/clothing/mask/rogue/facemask/aalloy,
-/obj/item/clothing/neck/roguetown/chaincoif/iron/aalloy,
+/obj/item/clothing/neck/roguetown/chaincoif/paalloy/decrepit,
 /obj/item/clothing/neck/roguetown/psicross/aalloy,
 /obj/item/clothing/shoes/roguetown/boots/aalloy,
 /obj/item/clothing/suit/roguetown/armor/plate/paalloy,
@@ -122290,8 +122290,8 @@
 "scX" = (
 /obj/effect/decal/cleanable/blood/old,
 /obj/structure/table/wood/large_table/north_east,
-/obj/item/roguecoin/aalloy/pile,
-/obj/item/roguecoin/aalloy/pile/rich,
+/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/psila/pile/rich,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/licharena/grim/rockhill)
 "scY" = (
@@ -146630,7 +146630,7 @@
 /area/rogue/outdoors/woodsrat/south)
 "vKN" = (
 /obj/structure/fluff/railing/border/north,
-/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/psila/pile,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/outdoors/mountains/decap/somewhere)
 "vKO" = (
@@ -151412,7 +151412,7 @@
 /area/rogue/indoors/town/magician/tower)
 "wuU" = (
 /obj/structure/fluff/railing/border/north,
-/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/psila/pile,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/mountains/decap/somewhere)
 "wuV" = (

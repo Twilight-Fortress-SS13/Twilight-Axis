@@ -22,7 +22,7 @@
 
 /datum/crafting_recipe/roguetown/alchemy/hag/faded_moss
 	name = "moss faded"
-	result = list(/obj/item/alch/hag_moss/enchanted/random/low = 1)
+	result = list(/obj/item/alch/hag_moss/enchanted/random/low, /obj/item/alch/hag_moss/enchanted/random/low) // TA EDIT - ORIGINAL: result = list(/obj/item/alch/hag_moss/enchanted/random/low = 1)
 	reqs = list(/obj/item/alch/hag_moss/sorrow = 1, /obj/item/alch/valeriana = 1)
 	craftdiff = 4
 
@@ -69,6 +69,11 @@
 	reqs = list(/obj/item/alch/hag_moss/mercy = 1, /obj/item/natural/fibers = 3)
 	craftdiff = 6
 
+/datum/crafting_recipe/roguetown/alchemy/hag/vibrant_moss
+	name = "moss vibrant"
+	result = list(/obj/item/alch/hag_moss/enchanted/vibrant = 1)
+	reqs = list(/obj/item/alch/hag_moss/mercy = 1, /obj/item/alch/rosa = 1, /obj/item/alch/hypericum = 1)
+	craftdiff = 6
 
 /datum/crafting_recipe/roguetown/alchemy/hag/creeping_moss
 	name = "moss creeping"
