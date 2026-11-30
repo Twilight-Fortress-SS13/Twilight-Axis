@@ -82,9 +82,9 @@
 		H.set_patron(/datum/patron/divine/malum)
 		H.AddComponent(/datum/component/ore_sight) // controversial, and powerful, but it means you're spending less Wretch Time just mining.
 	var/weapons = list("Path of the Hammer - Steel Warhammer", "Path of the Crossbow - Crossbow and Bolts", "Path of the Pick - Pulaski Axe", "Path of Artifice - Steel Wrench and Engineering")
-	var/weapon_choice = input(H, "Choose your weapon.", "HOT IS THE ANVYL") as anything in weapons
+	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "HOT IS THE ANVYL", weapons)
 	var/crimes = list("I'm nobody", "They fear me")
-	var/crimeschoice = input(H, "Who is me", "How much have I done?") as anything in crimes
+	var/crimeschoice = tgui_input_list(H, "Who is me", "How much have I done?", crimes)
 	if(crimeschoice == "I'm nobody")
 		GLOB.excommunicated_players += H.real_name
 	else if(crimeschoice == "They fear me")

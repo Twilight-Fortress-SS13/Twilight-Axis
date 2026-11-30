@@ -73,7 +73,7 @@
 			custom_entry = new /datum/custom_descriptor_entry()
 
 		custom_entry.prefix_type = sanitize_integer(custom_entry.prefix_type, 1, CUSTOM_PREFIX_AMOUNT, CUSTOM_PREFIX_HAS_A)
-		custom_entry.content_text = sanitize_custom_descriptor_text(custom_entry.content_text)
+		custom_entry.content_text = sanitize_custom_descriptor_text(UNLINT(html_decode(custom_entry.content_text)))
 		if(isnull(custom_entry.content_text))
 			custom_entry.content_text = ""
 		valid_custom_descriptors += custom_entry
