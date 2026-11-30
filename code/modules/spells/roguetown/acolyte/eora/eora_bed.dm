@@ -137,6 +137,8 @@
 		return
 	if(HAS_TRAIT(owner, TRAIT_HALFHEAL))
 		heal_amount /= 2
+	if(HAS_TRAIT(owner, TRAIT_PACIFISM))
+		heal_amount *= 1.25
 	var/obj/effect/temp_visual/heal/H = new /obj/effect/temp_visual/heal_rogue(get_turf(owner))
 	H.color = "#b74ae2"
 	if(owner.blood_volume < BLOOD_VOLUME_NORMAL)
