@@ -137,7 +137,7 @@
 	id = "eoran_aura_healing"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_healing
 	duration = 4 SECONDS
-	healing_on_tick = 0.8
+	healing_on_tick = 1
 	outline_colour = "#b74ae2"
 
 /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_healing
