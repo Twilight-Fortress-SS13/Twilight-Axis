@@ -152,6 +152,7 @@
 	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -heal_amount)
 	owner.adjustCloneLoss(-heal_amount, 0)
 	owner.updatehealth()
+	owner.energy_add(5)
 
 /datum/status_effect/buff/eoran_aura_healing/on_remove()
 	owner.remove_filter("eora_heal_glow")
