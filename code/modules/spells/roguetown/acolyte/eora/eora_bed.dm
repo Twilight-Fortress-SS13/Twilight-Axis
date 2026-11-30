@@ -139,6 +139,10 @@
 	duration = 4 SECONDS
 	outline_colour = "#b74ae2"
 
+/datum/status_effect/buff/healing/eoran_aura_healing/on_creation(mob/living/new_owner, new_healing_on_tick, is_inhumen)
+	. = ..()
+	healing_on_tick = new_healing_on_tick
+
 /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_healing
 	name = "Eora's Aura"
 	desc = "Friendship and love makes me feel really better."
