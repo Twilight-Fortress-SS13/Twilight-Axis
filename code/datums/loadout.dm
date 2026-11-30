@@ -6146,3 +6146,67 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	path = /obj/item/enchantingkit/dominion_cestus
 	donatitem = TRUE
 	donat_tier = 2
+
+/datum/loadout_item/donator_white_knight_armour
+	name = "Donator Kit - white-armored knight armor - Required: Iron, Steel or Blacksteel Plate/Half-Plate"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/white_knight_armour
+	donatitem = TRUE
+	ckeywhitelist = list("n1ght1ngale")
+
+/datum/loadout_item/donator_white_knight_helmet
+	name = "Donator Kit - white-armored knight helmet - Required: Barbute"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/white_knight_helmet
+	donatitem = TRUE
+	ckeywhitelist = list("n1ght1ngale")
+
+/datum/loadout_item/donator_white_knight_gloves
+	name = "Donator Kit - white-armored knight gauntlets - Required: Plate Gauntlets"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/white_knight_gloves
+	donatitem = TRUE
+	ckeywhitelist = list("n1ght1ngale")
+
+/datum/loadout_item/donator_white_knight_greaves
+	name = "Donator Kit - white-armored knight greaves - Required: Plated Boots"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/white_knight_greaves
+	donatitem = TRUE
+	ckeywhitelist = list("n1ght1ngale")
+
+/datum/loadout_item/donator_white_knight_cape
+	name = "Donator Kit - white-armored knight cape - Required: Cape"
+	category = list("Плащи", "Донат")
+	path = /obj/item/enchantingkit/white_knight_cape
+	donatitem = TRUE
+	ckeywhitelist = list("n1ght1ngale")
+
+/datum/loadout_item/donator/bloakplate
+	name = "Donator kit - Woad Blessed Cuirass"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/bloakplate
+	ckeywhitelist = list("koruu", "gabopwn", "dakken12")
+
+/datum/loadout_item/donator/bloakhelm
+	name = "Donator kit - Woad Blessed Barbute"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/bloakbarbute
+	ckeywhitelist = list("koruu", "gabopwn", "dakken12")
+
+/datum/loadout_item/donator/easternpipe
+	name = "Donator Item - Ornate Eastern Pipe"
+	category = list("Разное", "Донат")
+	path = /obj/item/clothing/mask/cigarette/pipe/donator_eastern
+	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes")
+
+/datum/loadout_item/donator/forgefiendrobe
+	name = "Donator Item - Forgefiend Robes"
+	category = list("Одежда", "Донат")
+	path = /obj/item/clothing/cloak/forgefiend
+	ckeywhitelist = list("tamaya")
+
+/datum/loadout_item/donator/universal/forgefiendhood
+	name = "Donator Item - Forgefiend Hood"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/clothing/head/roguetown/roguehood/forgefiend

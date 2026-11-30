@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Button, Section } from 'tgui-core/components';
 
 import { resolveAsset } from '../assets';
@@ -618,9 +619,10 @@ const CardView = ({
 }) => {
   const [hovered, setHovered] = useState(false);
   const [tooltipPlacement, setTooltipPlacement] = useState<{
-    side: 'left' | 'center' | 'right';
-    vertical: 'above' | 'below';
-  }>({ side: 'center', vertical: 'below' });
+    left: number;
+    top: number;
+    above: boolean;
+  }>({ left: 0, top: 0, above: false });
   const tooltip = cardTooltip(card);
   const tooltipWidth = compact ? 108 : 172;
   const tooltipGap = compact ? 8 : 10;
@@ -645,18 +647,11 @@ const CardView = ({
     const tooltipHeight = compact
       ? Math.min(200, 42 + tooltip.length * 17)
       : Math.min(260, 52 + tooltip.length * 22);
-    let side: 'left' | 'center' | 'right' = 'center';
-    if (centerX - tooltipWidth / 2 < 12) {
-      side = 'left';
-    } else if (centerX + tooltipWidth / 2 > window.innerWidth - 12) {
-      side = 'right';
-    }
+    const above = rect.bottom + tooltipHeight + tooltipGap > window.innerHeight;
     setTooltipPlacement({
-      side,
-      vertical:
-        rect.bottom + tooltipHeight + tooltipGap <= window.innerHeight
-          ? 'below'
-          : 'above',
+      left: Math.max(12, Math.min(centerX - tooltipWidth / 2, window.innerWidth - tooltipWidth - 12)),
+      top: above ? rect.top - tooltipGap : rect.bottom + tooltipGap,
+      above,
     });
   };
   return (
@@ -739,25 +734,12 @@ const CardView = ({
           HERO
         </div>
       )}
-      {hovered && (
+      {hovered && createPortal(
         <div
           style={{
-            position: 'absolute',
-            left:
-              tooltipPlacement.side === 'right'
-                ? undefined
-                : tooltipPlacement.side === 'left'
-                  ? 0
-                  : '50%',
-            right: tooltipPlacement.side === 'right' ? 0 : undefined,
-            top:
-              tooltipPlacement.vertical === 'below'
-                ? `calc(100% + ${tooltipGap}px)`
-                : undefined,
-            bottom:
-              tooltipPlacement.vertical === 'above'
-                ? `calc(100% + ${tooltipGap}px)`
-                : undefined,
+            position: 'fixed',
+            left: tooltipPlacement.left,
+            top: tooltipPlacement.top,
             width: `${tooltipWidth}px`,
             maxWidth: '70vw',
             padding: compact ? '10px' : '14px',
@@ -770,10 +752,7 @@ const CardView = ({
             zIndex: 1000,
             boxShadow: '0 8px 24px rgba(0,0,0,0.85)',
             pointerEvents: 'none',
-            transform:
-              tooltipPlacement.side === 'center'
-                ? 'translateX(-50%)'
-                : undefined,
+            transform: tooltipPlacement.above ? 'translateY(-100%)' : undefined,
             whiteSpace: 'normal',
             overflowWrap: 'break-word',
           }}
@@ -790,7 +769,8 @@ const CardView = ({
           {tooltip.slice(1).map((line) => (
             <div key={line}>{line}</div>
           ))}
-        </div>
+        </div>,
+        document.body,
       )}
 
       <div

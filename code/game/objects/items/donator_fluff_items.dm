@@ -553,15 +553,6 @@
 	req_table = TRUE
 	bypass_dupe_test = TRUE
 
-/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer/donator_gothic
-	name = "gothic chestplate"
-	desc = "A magnificent steel cuirass, assembled by an Azurian mastersmith. The intricate fluting and interlocked plates are clear \
-	signs of its Grenzelhoftian heritage; expensive, but second-to-none when it comes to what truly matters in life."
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	item_state = "gcuirass"
-	icon_state = "gcuirass"
-
 /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer/ornate/donator_gothic
 	name = "gothic chestplate"
 	desc = "A magnificent ornate cuirass, assembled by an Azurian mastersmith. The intricate fluting and interlocked plates are clear \
@@ -967,7 +958,7 @@
 	custom_design = TRUE
 	body_parts_covered = CHEST
 	slot_flags = ITEM_SLOT_HEAD | ITEM_SLOT_CLOAK
-	storage = FALSE
+	storage = null
 	grid_width = 32
 	grid_height = 32
 
@@ -1011,7 +1002,7 @@
 /obj/item/clothing/shoes/roguetown/simpleshoes/heels/attack_right(mob/user)
 	..()
 	if(!picked)
-		var/choice = input(user, "Choose a color.", "Uniform colors") as anything in COLOR_MAP
+		var/choice = tgui_input_list(user, "Choose a color.", "Uniform colors", COLOR_MAP)
 		var/playerchoice = COLOR_MAP[choice]
 		picked = TRUE
 		detail_color = playerchoice
@@ -1024,8 +1015,7 @@
 
 /obj/item/clothing/shoes/roguetown/simpleshoes/heels/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_HEELS, 2)
-	stepnoise_flag = STEPNOISE_HEELS // This will prevent default footstep noise from being made by the heels (sounds odd)
+	stepnoise_flag = STEPNOISE_HEELS // TA EDIT
 
 /obj/item/clothing/shoes/roguetown/simpleshoes/heels/update_icon()
 	cut_overlays()
@@ -1202,7 +1192,7 @@
 /obj/item/clothing/head/roguetown/roguehood/shadedhat/attackby(obj/item/W, mob/living/user, params)
 	..()
 	if(istype(W, /obj/item/natural/fur) && !detail_tag)
-		var/choice = input(user, "Choose a color.", "Fur") as anything in COLOR_MAP
+		var/choice = tgui_input_list(user, "Choose a color.", "Fur", COLOR_MAP)
 		detail_color = COLOR_MAP[choice]
 		detail_tag = "_detail"
 		user.visible_message(span_warning("[user] adds [W] to [src]."))
@@ -1212,7 +1202,7 @@
 			var/mob/living/carbon/H = user
 			H.update_inv_head()
 	if(istype(W, /obj/item/natural/cloth) && !altdetail_tag)
-		var/choice = input(user, "Choose a color.", "Cloth") as anything in COLOR_MAP
+		var/choice = tgui_input_list(user, "Choose a color.", "Cloth", COLOR_MAP)
 		detail_color = COLOR_MAP[choice]
 		detail_tag = "_detailalt"
 		user.visible_message(span_warning("[user] adds [W] to [src]."))
@@ -1280,7 +1270,7 @@
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/rockhill/attackby(obj/item/W, mob/living/user, params)
 	..()
 	if(istype(W, /obj/item/natural/cloth) && !altdetail_tag)
-		var/choicealt = input(user, "Choose a color.", "Scarf") as anything in COLOR_MAP + GLOB.pridelist
+		var/choicealt = tgui_input_list(user, "Choose a color.", "Scarf", COLOR_MAP + GLOB.pridelist)
 		user.visible_message(span_warning("[user] adds [W] to [src]."))
 		user.transferItemToLoc(W, src, FALSE, FALSE)
 		altdetail_color = COLOR_MAP[choicealt]
@@ -2284,6 +2274,14 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes64.dmi'
 
+/obj/item/clothing/mask/rogue/facemask/steel/kazengun/full/ryan
+	name = "snouted ogre mask"
+	desc = "\"Fortune is an ugly, two-faced goddess.\""
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	icon_state = "ryan_ogremask"
+	item_state = "ryan_ogremask"
+
 /obj/item/rogueweapon/example/ryan_naginata
 	name = "+5 common profane naginata"
 	desc = "A traditional Kazengunite polearm, tarnished with profane iconography. A caged slave of a weapon under new management."
@@ -2798,7 +2796,6 @@ As Excaliber."
 
 /obj/item/clothing/shoes/roguetown/boots/tabi/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_HEELS, 2) //Slay, sire.
 	stepnoise_flag = STEPNOISE_HEELS
 
 /obj/item/clothing/shoes/roguetown/boots/tabi/otavan
@@ -3833,7 +3830,7 @@ As Excaliber."
 	..()
 	if(!(istype(W, /obj/item/natural/feather) && !detail_tag))
 		return
-	var/choice = input(user, "Choose a color.", "Wings") as anything in COLOR_MAP
+	var/choice = tgui_input_list(user, "Choose a color.", "Wings", COLOR_MAP)
 	user.visible_message(span_warning("[user] adds [W] to [src]."))
 	user.transferItemToLoc(W, src, FALSE, FALSE)
 	detail_color = COLOR_MAP[choice]
@@ -3888,7 +3885,7 @@ As Excaliber."
 	..()
 	if(!(istype(W, /obj/item/natural/feather) && !detail_tag))
 		return
-	var/choice = input(user, "Choose a color.", "Wings") as anything in COLOR_MAP
+	var/choice = tgui_input_list(user, "Choose a color.", "Wings", COLOR_MAP)
 	user.visible_message(span_warning("[user] adds [W] to [src]."))
 	user.transferItemToLoc(W, src, FALSE, FALSE)
 	detail_color = COLOR_MAP[choice]
@@ -3928,7 +3925,7 @@ As Excaliber."
 	..()
 	if(!(istype(W, /obj/item/natural/feather) && !detail_tag))
 		return
-	var/choice = input(user, "Choose a color.", "Wings") as anything in COLOR_MAP
+	var/choice = tgui_input_list(user, "Choose a color.", "Wings", COLOR_MAP)
 	user.visible_message(span_warning("[user] adds [W] to [src]."))
 	user.transferItemToLoc(W, src, FALSE, FALSE)
 	detail_color = COLOR_MAP[choice]
@@ -3960,21 +3957,6 @@ As Excaliber."
 /obj/item/clothing/mask/rogue/facemask/steel/maille/birdmask/ComponentInitialize()
 	pass() // *flips the bird at you* (this isnt meant to be adjustable)
 
-/obj/item/clothing/head/roguetown/wizhat/bighat
-	name = "Eryn’s archwyzardly hat"
-	desc = "In the oldest days, a magos’s mastery of the Arcyne was documented by the size of their hat. This one is comically large."
-	icon = 'icons/clothing/donor_clothes.dmi'
-	icon_state = "bighat"
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes64.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
-	detail_tag = "_detail"
-	altdetail_tag = "_detailalt"
-	dynamic_hair_suffix = "+generic"
-	color = "#660fcc"
-	detail_color = CLOTHING_GOLD
-	altdetail_color = CLOTHING_GOLD
-
-//ROSYSATURNIIDAE
 /obj/item/clothing/neck/roguetown/psicross/eora/rosecollar
 	name = "rosestone clasped collar"
 	desc = "A simple rigid collar fashioned out of rosestone.</br>\
@@ -5336,3 +5318,65 @@ As Excaliber."
 	block2add = FOV_DEFAULT
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD|ITEM_SLOT_MOUTH
 	experimental_onhip = TRUE
+
+/obj/item/clothing/mask/cigarette/pipe/donator_eastern
+	name = "ornate eastern pipe"
+	desc = "\"More evil gets done in the name of righteousness than any other way.\""
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	icon_state = "easternpipeoff"
+	item_state = "easternpipeoff"
+	icon_on = "easternpipeon"
+	icon_off = "easternpipeoff"
+
+/obj/item/storage/belt/rogue/pouch/zigarrete/noble
+	name = "ornate zigbox"
+	desc = "A lacquered case of deep red trimmed in gold, its lid embossed with a rose. Snug enough for four smokes."
+	icon = 'icons/clothing/donor_clothes.dmi'
+	icon_state = "zigbox_noble"
+	item_state = "zigbox_noble"
+	component_type = /datum/component/storage/concrete/roguetown/zig_box/noble
+
+/obj/item/storage/belt/rogue/pouch/zigarrete/noble/update_icon_state()
+	var/datum/component/storage/S = GetComponent(/datum/component/storage)
+	icon_state = LAZYLEN(S?.is_using) ? "zigbox_noble_open" : "zigbox_noble"
+	return ..()
+
+/obj/item/storage/belt/rogue/pouch/zigarrete/noble/update_overlays()
+	. = ..()
+	if(icon_state != "zigbox_noble_open")
+		return
+	var/slot = 0
+	for(var/obj/item/clothing/mask/cigarette/rollie/R in contents)
+		. += mutable_appearance(icon, "zigbox_[istype(R, /obj/item/clothing/mask/cigarette/rollie/blunt) ? "blunt" : "zig"][++slot]")
+
+//Tamaya
+
+/obj/item/clothing/cloak/forgefiend
+	name = "robe of the metalworker's convent"
+	desc = "Burdensome robes, blossoming at the shoulders as a capelet and casting downwards as a slit-dress. <br>\
+	An eccentric offshoot of the traditional attire worn by the members of the metalworker's convent, sacrificing protection from sparks, errant molten metal, and spalling for the sake of showmanship.<br>\
+	'There are temperatures where the fire ceases to consume. This is not the agony of burning - this is the rapture of ceaseless change.'"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_clothes.dmi'
+	item_state = "astrobe"
+	icon_state = "astrobe"
+	body_parts_covered = CHEST|GROIN
+	slot_flags = ITEM_SLOT_CLOAK|ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
+	flags_inv = HIDECROTCH|HIDEBOOB
+	allowed_sex = list(FEMALE)
+
+/obj/item/clothing/head/roguetown/roguehood/forgefiend
+	name = "veil of the metalworker's convent"
+	desc = "A scarlet and white hood of thick, heavy fabric, made to sheathe the hair and head from the heat and metal of the forge.<br>\
+	Traditionally worn by the members of the metalworker's convent, who venerate the flames of creation that Malum gifted humenity.<br>\
+	'Give our flesh, so our work be done. Give our blood, so our metals be quenched. Give our minds, so our tools be shaped. To the flames we give all, so our creations might be born.'"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	item_state = "asteriahood"
+	icon_state = "asteriahood"
+	hidesnoutADJ = FALSE
+	flags_inv = HIDEEARS|HIDEHAIR|HIDEFACIALHAIR
+	block2add = null
+	color = null
