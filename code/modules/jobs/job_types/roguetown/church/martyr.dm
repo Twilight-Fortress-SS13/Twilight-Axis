@@ -7,7 +7,7 @@
 	var/list/allowed_patrons = list()
 	var/cooldown = 30 MINUTES
 	var/last_activation = 0
-	var/next_activation = 0
+	var/static/next_activation = 0 // TA EDIT
 	var/end_activation = 0
 	var/ignite_chance = 2
 	var/traits_applied = list(TRAIT_NOPAIN, TRAIT_NOPAINSTUN, TRAIT_NOMOOD, TRAIT_NOHUNGER, TRAIT_NOBREATH, TRAIT_DEATHLESS, TRAIT_BLOODLOSS_IMMUNE, TRAIT_LONGSTRIDER, TRAIT_STRONGBITE, TRAIT_STRENGTH_UNCAPPED, TRAIT_GRABIMMUNE, TRAIT_TEMPO, TRAIT_STUNIMMUNE)
