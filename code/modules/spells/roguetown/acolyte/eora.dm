@@ -203,48 +203,15 @@
 		ADD_TRAIT(user, TRAIT_PACIFISM, "peaceflower_[REF(src)]")
 		if(user.patron.type != /datum/patron/divine/eora)
 			user.AddComponent(/datum/component/peaceflower_tracker, src)
-// TA ADDITION START
+		// TA ADDITION START
 		else
-			user.apply_status_effect(/datum/status_effect/buff/twilight_eoranaura_creation)
-
-/datum/status_effect/buff/twilight_eoranaura_creation
-	id = "twilight_eoranaura"
-	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_creation
-	duration = -1
-	effectedstats = list(STATKEY_CON = 1, STATKEY_WIL = 1)
-
-/datum/status_effect/buff/twilight_eoranaura_creation/tick()
-	if(!HAS_TRAIT(owner, TRAIT_PACIFISM))
-		qdel(src)
-		return
-	if(owner.stat != CONSCIOUS)
-		qdel(src)
-		return
-	if(QDELETED(owner))
-		qdel(src)
-		return
-
-	var/skill_level = owner.get_skill_level(/datum/skill/magic/holy)
-	if(!skill_level)
-		skill_level = 1
-	var/total_healing = (0.2 * skill_level)
-	for(var/mob/living/carbon/human/H as anything in SSspatial_grid.orthogonal_range_search(owner, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, 3))
-		if(!H.mind)
-			continue
-		if(H.stat == DEAD)
-			continue
-		H.apply_status_effect(/datum/status_effect/buff/eoran_aura_healing, total_healing)
-
-/atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_creation
-	name = "Eora's Aura"
-	desc = "The warmth of friendship and love heals any wounds!"
-
-// TA ADDITION END
+			user.apply_status_effect(/datum/status_effect/buff/mass_eora_bond)
+		// TA ADDITION END
 
 /obj/item/clothing/head/peaceflower/dropped(mob/living/carbon/human/user)
 	..()
 	REMOVE_TRAIT(user, TRAIT_PACIFISM, "peaceflower_[REF(src)]")
-	user.remove_status_effect(/datum/status_effect/buff/twilight_eoranaura_creation) // TA ADDITION
+	user.remove_status_effect(/datum/status_effect/buff/mass_eora_bond) // TA ADDITION
 	var/datum/component/peaceflower_tracker/T = user.GetComponent(/datum/component/peaceflower_tracker)
 	if(T)
 		qdel(T)

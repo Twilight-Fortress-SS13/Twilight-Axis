@@ -4548,6 +4548,7 @@
 #include "modular_twilight_axis\code\modules\spells\pantheon\divine\astrata.dm"
 #include "modular_twilight_axis\code\modules\spells\necromancer.dm"
 #include "modular_twilight_axis\code\modules\spells\pantheon\divine\dendor.dm"
+#include "modular_twilight_axis\code\modules\spells\pantheon\divine\eora.dm"
 #include "modular_twilight_axis\code\modules\spells\pantheon\inhumen\baotha.dm"
 #include "modular_twilight_axis\code\modules\spells\pantheon\inhumen\graggar.dm"
 #include "modular_twilight_axis\code\modules\spells\pantheon\divine\ravox.dm"
