@@ -214,12 +214,16 @@
 		owner.remove_status_effect(src)
 		return FALSE
 
+	var/skill_level = owner.get_skill_level(/datum/skill/magic/holy)
+	if(!skill_level)
+		skill_level = 1
+	var/total_healing = (0.2 * skill_level) // min 0.25 - max 1.2
 	for(var/mob/living/carbon/human/H as anything in SSspatial_grid.orthogonal_range_search(owner, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, 3))
 		if(!H.mind)
 			continue
 		if(H.stat == DEAD)
 			continue
-		H.apply_status_effect(/datum/status_effect/buff/healing/eoran_aura_healing)
+		H.apply_status_effect(/datum/status_effect/buff/healing/eoran_aura_healing, total_healing)
 
 /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_creation
 	name = "Eora's Aura"
