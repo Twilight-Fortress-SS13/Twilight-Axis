@@ -79,7 +79,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eora_bed
 	// Smoother than 10 seconds with the bed CD
 	duration = 11 SECONDS
-	healing_on_tick = 0.5
+	healing_on_tick = 0.7 // TA EDIT - ORIGINAL: 0.5
 	outline_colour = "#d04ae2"
 
 /atom/movable/screen/alert/status_effect/buff/healing/eora_bed
@@ -99,6 +99,7 @@
 	owner.adjustFireLoss(-healing_on_tick, 0)
 	owner.adjustToxLoss(-healing_on_tick, 0)
 	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -0.5)
+	owner.energy_add(5) // TA ADDITION
 
 	if(owner.blood_volume < BLOOD_VOLUME_OKAY && !bleeding)
 		owner.blood_volume = min(owner.blood_volume + healing_on_tick, BLOOD_VOLUME_OKAY)
