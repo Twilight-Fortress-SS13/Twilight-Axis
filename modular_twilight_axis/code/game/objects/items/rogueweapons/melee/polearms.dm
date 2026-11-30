@@ -50,6 +50,7 @@
 /datum/special_intent/balance_switch/process_attack()
 	var/obj/item/rogueweapon/W = iparent
 	W.wbalance = !W.wbalance //Since SWIFT = 1 and NORMAL = 0, we can just do that. lol
+	to_chat(howner, span_baotha_plain("I change the grip on the spear. My attacks are [W.wbalance ? "SWIFT" : "NORMAL" ] now"))
 	playsound(howner.loc, pick('sound/combat/weaponr1.ogg','sound/combat/weaponr2.ogg'), 100, TRUE)
 	. = ..()
 
