@@ -114,7 +114,7 @@
 
 /datum/status_effect/buff/eoran_aura_healing/proc/spawn_visual()
 	var/obj/effect/temp_visual/heal/H = new /obj/effect/temp_visual/heal_rogue(get_turf(owner))
-	H.color = outline_colour
+	H.color = "#b74ae2"
 
 /datum/status_effect/buff/eoran_aura_healing
 	id = "eoran_aura_healing"
@@ -138,7 +138,7 @@
 	if(HAS_TRAIT(owner, TRAIT_HALFHEAL))
 		heal_amount /= 2
 	var/obj/effect/temp_visual/heal/H = new /obj/effect/temp_visual/heal_rogue(get_turf(owner))
-	H.color = "#75456d"
+	H.color = "#b74ae2"
 	if(owner.blood_volume < BLOOD_VOLUME_NORMAL)
 		owner.blood_volume = min(owner.blood_volume+heal_amount, BLOOD_VOLUME_NORMAL)
 	var/list/wCount = owner.get_wounds()
