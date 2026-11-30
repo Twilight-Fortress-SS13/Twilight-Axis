@@ -138,6 +138,7 @@
 
 /obj/structure/roguemachine/steward/ui_data(mob/user)
 	var/list/data = list()
+	data["realm_labels"] = ta_economy_realm_labels_payload()
 	data["treasury"] = SStreasury?.discretionary_fund?.balance || 0
 	data["day"] = ECONOMY_DAY
 
@@ -469,7 +470,7 @@ GLOBAL_LIST_INIT(steward_trade_sequestration_locked_actions, list(
 	if(locked || !user_can_act(usr))
 		return
 	if(SStreasury.is_in_receivership() && (action in GLOB.steward_trade_sequestration_locked_actions))
-		to_chat(usr, span_warning("Trade controls are locked under sequestration. Petitions, taxes and fines still work."))
+		to_chat(usr, span_warning("[ta_economy_trade_company_the()] holds [ta_economy_authority_lower()]'s commerce in sequestration. Petition, tax, and fine are your remaining instruments."))
 		ui.send_update()
 		return
 	if(action in GLOB.steward_trade_sequestration_locked_actions)

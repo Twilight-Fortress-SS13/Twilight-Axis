@@ -25,6 +25,23 @@
 			"cost" = cost,
 			"detail" = "[base_cost]m base, plus [per_player]m per active person for [pop] active people",
 		))
+
+	var/list/outpost_info = get_outpost_banditry_support() //TA EDIT START
+	if(outpost_info["workers"] > 0)
+		var/reduction = min(result["total"], ceil(outpost_info["weighted_workers"] * 7))
+		if(reduction > 0)
+			var/remaining_reduction = reduction
+			for(var/list/row as anything in result["rows"])
+				var/share = min(row["cost"], remaining_reduction)
+				row["cost"] -= share
+				row["detail"] += "; outpost relief: [share]m"
+				result["by_region"][row["region"]] -= share
+				remaining_reduction -= share
+				if(remaining_reduction <= 0)
+					break
+			result["total"] -= reduction
+			result["outpost_reduction"] = reduction
+			result["outpost_manors"] = outpost_info["manors"] //TA EDIT END
 	return result
 
 /datum/controller/subsystem/economy/proc/total_banditry_hoard()
@@ -32,6 +49,23 @@
 	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
 		total += TR.banditry_hoard
 	return total
+
+/datum/controller/subsystem/economy/proc/get_outpost_banditry_support() //TA EDIT START
+	var/list/info = list("workers" = 0, "weighted_workers" = 0, "manors" = list(), "owners" = list(), "owner_names" = list())
+	for(var/mob/living/carbon/human/H in GLOB.human_list)
+		if(!H || !H.mind)
+			continue
+		var/datum/manor/manor = H.mind.get_owned_manor()
+		if(!manor)
+			continue
+		var/list/ws_info = manor.get_outpost_workers()
+		if(ws_info["workers"] <= 0)
+			continue
+		info["weighted_workers"] += ws_info["workers"] * ws_info["production_modifier"]
+		info["owners"] += H
+		info["workers"] += ws_info["workers"]
+		info["manors"] += list("[manor.manor_name]" = "[H.real_name]")
+	return info //TA EDIT END
 
 /datum/controller/subsystem/economy/proc/tick_banditry_drain()
 	if(!SStreasury?.discretionary_fund)
@@ -67,3 +101,33 @@
 	record_round_statistic(STATS_BANDITRY_LOSSES, total_drain)
 	GLOB.azure_round_stats[STATS_BANDITRY_DEBT_OUTSTANDING] = SStreasury.banditry_debt
 	GLOB.azure_round_stats[STATS_BANDITRY_HOARD_OUTSTANDING] = total_banditry_hoard()
+	var/outpost_reduction = preview["outpost_reduction"] || 0
+	for(var/mob/living/carbon/human/H in GLOB.human_list)
+		if(!H || !H.mind)
+			continue
+		var/datum/manor/manor = H.mind.get_owned_manor()
+		if(!manor)
+			continue
+		var/list/outpost_workers = manor.get_outpost_workers()
+		if(outpost_workers["workers"] <= 0)
+			continue
+		if(H.client)
+			if(outpost_reduction > 0)
+				to_chat(H, span_notice("Ваши отряды на заставе помогли снизить потери от бандитизма на [outpost_reduction] маммон."))
+			else
+				to_chat(H, span_notice("Ваши отряды на заставе были мобилизованы, но сильный бандитский натиск не позволил немедленно уменьшить потери."))
+
+	var/list/outpost_candidates = list()
+	var/outpost_info = get_outpost_banditry_support()
+	if(outpost_info["workers"] > 0)
+		for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
+			if(TR.get_danger_level() > DANGER_LEVEL_SAFE)
+				outpost_candidates += TR
+		if(length(outpost_candidates) && prob(10))
+			var/datum/threat_region/TR = pick(outpost_candidates)
+			var/reduction_amount = min(TR.latent_ambush - TR.min_ambush, 5 + floor(outpost_info["workers"] / 5))
+			if(reduction_amount > 0)
+				TR.reduce_latent_ambush(reduction_amount)
+				for(var/mob/living/carbon/human/H in outpost_info["owners"])
+					if(H.client)
+						to_chat(H, span_notice("Ваши отряды на заставе помогли снизить опасность в регионе [TR.region_name].")) //TA EDIT END
