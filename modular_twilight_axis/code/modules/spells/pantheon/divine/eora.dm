@@ -16,7 +16,7 @@
 	duration = -1
 	effectedstats = list(STATKEY_CON = 3, STATKEY_WIL = 3) // We gain big amount of con and wil, cuz we gonna SUFFER
 	tick_interval = 2 SECONDS
-	var/heal_amount = 1.3
+	var/heal_amount = 1.2
 
 /datum/status_effect/buff/mass_eora_bond/tick()
 	if(!HAS_TRAIT(owner, TRAIT_PACIFISM))
