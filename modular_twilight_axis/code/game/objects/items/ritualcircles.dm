@@ -395,7 +395,7 @@
 			l_hand = null
 		if("Avantyne Sword and Shield")
 			r_hand = /obj/item/rogueweapon/sword/zizo
-			l_hand = /obj/item/rogueweapon/shield/kite/zizo
+			l_hand = /obj/item/rogueweapon/shield/tower/metal/zizo
 		if("Cursed Greatsword")
 			r_hand = /obj/item/rogueweapon/greatsword/zizo
 			l_hand = null
@@ -404,7 +404,7 @@
 			l_hand = null
 		if("Cursed Axe and Shield")
 			r_hand = /obj/item/rogueweapon/stoneaxe/battle/zizo
-			l_hand = /obj/item/rogueweapon/shield/kite/zizo
+			l_hand = /obj/item/rogueweapon/shield/tower/metal/zizo
 			ta_weapon_skill = /datum/skill/combat/axes
 		if("Cursed Greataxe")
 			r_hand = /obj/item/rogueweapon/greataxe/steel/doublehead/zizo
@@ -420,7 +420,7 @@
 			ta_weapon_skill = /datum/skill/combat/polearms
 		if("Cursed Mace and Shield")
 			r_hand = /obj/item/rogueweapon/mace/steel/zizo
-			l_hand = /obj/item/rogueweapon/shield/kite/zizo
+			l_hand = /obj/item/rogueweapon/shield/tower/metal/zizo
 			ta_weapon_skill = /datum/skill/combat/maces
 
 /datum/outfit/job/roguetown/viciousrite

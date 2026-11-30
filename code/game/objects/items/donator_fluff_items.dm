@@ -817,7 +817,7 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
 
-/obj/item/clothing/wrists/roguetown/bracers/ancient/decrepit/armharness
+/obj/item/clothing/wrists/roguetown/bracers/aalloy/armharness
 	name = "decrepit plate arm harness"
 	desc = "A frayed pair of interlocked bronze plate arm harnesses, composed of pauldrons, rerebraces, couters, and vambraces - all snugly latched around the limb and secured to one another thanks to a series of leather straps, metal aglets, and sliding rivets. The engineering is so meticulous that flexibility of the limb is hardly impeded."
 	item_state = "aarmharness"
@@ -826,7 +826,7 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
 
-/obj/item/clothing/wrists/roguetown/bracers/ancient/armharness
+/obj/item/clothing/wrists/roguetown/bracers/paalloy/armharness
 	name = "ancient plate arm harness"
 	desc = "A polished pair of interlocked gilbranze plate arm harnesses, composed of pauldrons, rerebraces, couters, and vambraces - all snugly latched around the limb and secured to one another thanks to a series of leather straps, metal aglets, and sliding rivets. The engineering is so meticulous that flexibility of the limb is hardly impeded."
 	item_state = "aarmharness"
@@ -1002,7 +1002,7 @@
 /obj/item/clothing/shoes/roguetown/simpleshoes/heels/attack_right(mob/user)
 	..()
 	if(!picked)
-		var/choice = input(user, "Choose a color.", "Uniform colors") as anything in COLOR_MAP
+		var/choice = tgui_input_list(user, "Choose a color.", "Uniform colors", COLOR_MAP)
 		var/playerchoice = COLOR_MAP[choice]
 		picked = TRUE
 		detail_color = playerchoice
@@ -1192,7 +1192,7 @@
 /obj/item/clothing/head/roguetown/roguehood/shadedhat/attackby(obj/item/W, mob/living/user, params)
 	..()
 	if(istype(W, /obj/item/natural/fur) && !detail_tag)
-		var/choice = input(user, "Choose a color.", "Fur") as anything in COLOR_MAP
+		var/choice = tgui_input_list(user, "Choose a color.", "Fur", COLOR_MAP)
 		detail_color = COLOR_MAP[choice]
 		detail_tag = "_detail"
 		user.visible_message(span_warning("[user] adds [W] to [src]."))
@@ -1202,7 +1202,7 @@
 			var/mob/living/carbon/H = user
 			H.update_inv_head()
 	if(istype(W, /obj/item/natural/cloth) && !altdetail_tag)
-		var/choice = input(user, "Choose a color.", "Cloth") as anything in COLOR_MAP
+		var/choice = tgui_input_list(user, "Choose a color.", "Cloth", COLOR_MAP)
 		detail_color = COLOR_MAP[choice]
 		detail_tag = "_detailalt"
 		user.visible_message(span_warning("[user] adds [W] to [src]."))
@@ -1270,7 +1270,7 @@
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/rockhill/attackby(obj/item/W, mob/living/user, params)
 	..()
 	if(istype(W, /obj/item/natural/cloth) && !altdetail_tag)
-		var/choicealt = input(user, "Choose a color.", "Scarf") as anything in COLOR_MAP + GLOB.pridelist
+		var/choicealt = tgui_input_list(user, "Choose a color.", "Scarf", COLOR_MAP + GLOB.pridelist)
 		user.visible_message(span_warning("[user] adds [W] to [src]."))
 		user.transferItemToLoc(W, src, FALSE, FALSE)
 		altdetail_color = COLOR_MAP[choicealt]
@@ -1403,7 +1403,7 @@
 	icon_state = "donator_hammer"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 
-/obj/item/rogueweapon/flail/steel/donator_elegant
+/obj/item/rogueweapon/flail/sflail/donator_elegant
 	name = "elegant flail"
 	desc = "An elegant flail for an elegant wielder."
 	icon_state = "donator_flail"
@@ -1575,7 +1575,7 @@
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	bigboy = TRUE
 
-/obj/item/rogueweapon/shield/kite/donator_elegant
+/obj/item/rogueweapon/shield/tower/metal/donator_elegant
 	name = "elegant kite shield"
 	desc = "An elegant kite shield for an elegant wielder."
 	icon_state = "donatorsh"
@@ -1608,7 +1608,7 @@
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	bigboy = TRUE
 
-/obj/item/rogueweapon/flail/great/iron/donator_elegant
+/obj/item/rogueweapon/flail/peasantwarflail/iron/donator_elegant
 	name = "elegant greatflail"
 	desc = "An elegant greatflail for an elegant wielder."
 	icon_state = "donatorgreatflail"
@@ -1624,7 +1624,7 @@
 
 //
 
-/obj/item/rogueweapon/example/donator_imbuedlongsword
+/obj/item/rogueweapon/donator_imbuedlongsword
 	name = "imbued longsword"
 	desc = "A lethal and perfectly balanced weapon, imbued with decorative flair. The longsword is the protagonist of endless tales and myths \
 	all across Psydonia, seen in the hands of noblemen and an ever-decreasing quantity of master duelists. \
@@ -2273,6 +2273,14 @@
 	icon_state = "ryan_maimedhelm"
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes64.dmi'
+
+/obj/item/clothing/mask/rogue/facemask/steel/kazengun/full/ryan
+	name = "snouted ogre mask"
+	desc = "\"Fortune is an ugly, two-faced goddess.\""
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	icon_state = "ryan_ogremask"
+	item_state = "ryan_ogremask"
 
 /obj/item/rogueweapon/example/ryan_naginata
 	name = "+5 common profane naginata"
@@ -3352,7 +3360,7 @@ As Excaliber."
 			pic.color = get_detail_color()
 		add_overlay(pic)
 
-/obj/item/rogueweapon/flail/great/drow
+/obj/item/rogueweapon/flail/peasantwarflail/drow
 	name = "skikudic greatflail"
 	desc = "Bend the knee."
 	icon_state = "drowgreatflail"
@@ -3362,7 +3370,7 @@ As Excaliber."
 	anvilrepair = /datum/skill/craft/weaponsmithing
 	smeltresult = /obj/item/ingot/drow
 
-/obj/item/rogueweapon/flail/great/drow/alt
+/obj/item/rogueweapon/flail/peasantwarflail/drow/alt
 	icon_state = "drowgreatflailb"
 
 //Truill
@@ -3822,7 +3830,7 @@ As Excaliber."
 	..()
 	if(!(istype(W, /obj/item/natural/feather) && !detail_tag))
 		return
-	var/choice = input(user, "Choose a color.", "Wings") as anything in COLOR_MAP
+	var/choice = tgui_input_list(user, "Choose a color.", "Wings", COLOR_MAP)
 	user.visible_message(span_warning("[user] adds [W] to [src]."))
 	user.transferItemToLoc(W, src, FALSE, FALSE)
 	detail_color = COLOR_MAP[choice]
@@ -3877,7 +3885,7 @@ As Excaliber."
 	..()
 	if(!(istype(W, /obj/item/natural/feather) && !detail_tag))
 		return
-	var/choice = input(user, "Choose a color.", "Wings") as anything in COLOR_MAP
+	var/choice = tgui_input_list(user, "Choose a color.", "Wings", COLOR_MAP)
 	user.visible_message(span_warning("[user] adds [W] to [src]."))
 	user.transferItemToLoc(W, src, FALSE, FALSE)
 	detail_color = COLOR_MAP[choice]
@@ -3917,7 +3925,7 @@ As Excaliber."
 	..()
 	if(!(istype(W, /obj/item/natural/feather) && !detail_tag))
 		return
-	var/choice = input(user, "Choose a color.", "Wings") as anything in COLOR_MAP
+	var/choice = tgui_input_list(user, "Choose a color.", "Wings", COLOR_MAP)
 	user.visible_message(span_warning("[user] adds [W] to [src]."))
 	user.transferItemToLoc(W, src, FALSE, FALSE)
 	detail_color = COLOR_MAP[choice]
@@ -4785,7 +4793,7 @@ As Excaliber."
 	altdetail_color = CLOTHING_GOLD
 
 /obj/item/clothing/cloak/templar/ravoxcleric/koruu
-	name = "Sefirot's cloak"
+	name = "Sefirot's Cloak"
 	desc = "A tattered red tabard dyed in the bold colors of Ravox. Its striking crimson fabric stands out on the front lines, signaling unyielding judgment. For a thousand yils, our ancestors have defied the darkness. May their descendants defy the darkness for a thousand more."
 	armor = ARMOR_CLOTHING
 
@@ -4796,7 +4804,7 @@ As Excaliber."
 	item_state = "ravoxclerichelmet"
 
 /obj/item/clothing/cloak/templar/astratancleric/koruu
-	name = "cloak of the Order of the Sun"
+	name = "Cloak of the Order of the Sun"
 	desc = "A golden-colored cloak with frayed edges, bearing the radiant hues of Astrata. It marks the wearer as a beacon of light amidst the chaos of battle."
 	armor = ARMOR_CLOTHING
 
@@ -4872,7 +4880,7 @@ As Excaliber."
 		add_overlay(pic2)
 
 /obj/item/rogueweapon/sword/sabre/donator_rezathedwarf
-	name = "the Enclave Blade"
+	name = "The Enclave Blade"
 	desc = "A decorated saber of gold and steel, with added gems to show wealth and majesty, heavily reinforced with blacksteel to \
 	keep its integrity and stopping power. Looted from the last living noble of an Astratan-blessed family. Taken after dueling the \
 	founder of the house in his days as a slave. On its handle reads, originally read, \"The Chosen Have Nothing to Fear,\" but a new \
@@ -4882,21 +4890,21 @@ As Excaliber."
 
 // LIMETEASE
 /obj/item/rogueweapon/sword/sabre/donator_limetease
-	name = "malevolent sabre"
+	name = "Malevolent Sabre"
 	desc = "A sinister-looking sabre with a deep malevolent aura. Its blade seems to pulse with an otherworldly energy only a god could imbue."
 	icon_state = "limesaber"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 
 // LIMETEASE
 /obj/item/rogue/instrument/guitar/rosa_silveredguitar
-	name = "silvered rosa guitar"
+	name = "Silvered Rosa Guitar"
 	desc = "A guitar adorned with rosas, silvered strings, and a mauve body, crafted by the finest luthiers of Rosawood. Its sound resonates with a clarity that can soothe even the most troubled soul."
 	icon = 'icons/obj/items/donor_music.dmi'
 	icon_state = "rosa_silveredguitar"
 
 // LIMETEASE
 /obj/item/rogue/instrument/guitar/silveredguitar
-	name = "silvered guitar"
+	name = "Silvered Guitar"
 	desc = "A guitar adorned with silvered strings and a mauve body, crafted by the finest luthiers of Rosawood. Its sound resonates with a clarity that can soothe even the most troubled soul."
 	icon = 'icons/obj/items/donor_music.dmi'
 	icon_state = "silveredguitar"
@@ -4931,7 +4939,7 @@ As Excaliber."
 
 // LIMETEASE
 /obj/item/clothing/cloak/tabard/limeastratatabard
-	name = "astratan tabard"
+	name = "Astratan Tabard"
 	desc = "A unique tabard adorned with the golden markings of the sun monarch, the wearers of this tabard are often."
 	icon_state = "limeastratatabard"
 	icon = 'icons/clothing/donor_clothes.dmi'
@@ -4939,7 +4947,7 @@ As Excaliber."
 
 // LIMETEASE
 /obj/item/clothing/cloak/tabard/limetabard
-	name = "leathery tabard"
+	name = "Leathery Tabard"
 	desc = "A warm tabard that's snatched at the waist, inside that leathery coffin is ."
 	icon_state = "limetabard"
 	icon = 'icons/clothing/donor_clothes.dmi'
@@ -4947,7 +4955,7 @@ As Excaliber."
 
 // LIMETEASE
 /obj/item/clothing/head/roguetown/helmet/heavy/astratahelm/limeastratahelm
-	name = "the True Astratan Helmet"
+	name = "The True Astratan Helmet"
 	desc = "An ornate steel cap, adorned with a firey sun crown. Optionally worn with a coif, this fashionable statement of faith is usually given to astratans who give their nobility up in the sake of faith."
 	item_state = "limeastratahelm"
 	icon_state = "limeastratahelm"
@@ -4967,7 +4975,7 @@ As Excaliber."
 
 // LIMETEASE
 /obj/item/clothing/cloak/poncho/guidress
-	name = "kazengun silken lounge jacket"
+	name = "Kazengun Silken Lounge Jacket"
 	desc = "A fine silken jacket from the shores of Kazegun, although calling this garment a jacket is a stretch. Typically worn by courtesans or those of ill-repute. The long sleaves give an air of elegance while the low-cut in front bring the viewer's eyes to the wearer's more delicate 'assets'."
 	icon_state = "guidress"
 	icon = 'icons/clothing/donor_clothes.dmi'
@@ -4992,7 +5000,7 @@ As Excaliber."
 
 // LIMETEASE
 /obj/item/storage/belt/rogue/leather/ulqbelt
-	name = "belt of the Potionkeeper"
+	name = "Belt of the Potionkeeper"
 	desc = "Gronnic leather adorned with a golden volf-esque symbol, this belt carries heavy sloshing potions that radiate a terrible feeling."
 	icon_state = "ulqbelt"
 	icon = 'icons/clothing/donor_clothes.dmi'
@@ -5000,7 +5008,7 @@ As Excaliber."
 
 // LIMETEASE
 /obj/item/storage/belt/rogue/leather/ulqsusbelt
-	name = "messy belt of the Potionkeeper"
+	name = "Messy Belt of the Potionkeeper"
 	desc = "Gronnic leather adorned with a golden volf-esque symbol, this belt carries heavy sloshing waste that exudes a freeky feeling."
 	icon_state = "ulqsusbelt"
 	icon = 'icons/clothing/donor_clothes.dmi'
@@ -5008,7 +5016,7 @@ As Excaliber."
 
 // Solar Dominion Cestus
 /obj/item/clothing/gloves/roguetown/knuckles/dominion_cestus
-	name = "dominion cestus"
+	name = "Dominion cestus"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon_state = "dominion_cestus"
 	icon = 'icons/clothing/donor_clothes.dmi'
@@ -5071,7 +5079,7 @@ As Excaliber."
 	source.update_inv_gloves()
 
 /obj/item/clothing/gloves/roguetown/knuckles/bronze/dominion_cestus
-	name = "dominion cestus"
+	name = "Dominion cestus"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
@@ -5084,7 +5092,7 @@ As Excaliber."
 	AddComponent(/datum/component/dominion_cestus_cycle)
 
 /obj/item/clothing/gloves/roguetown/knuckles/iron/dominion_cestus
-	name = "dominion cestus"
+	name = "Dominion cestus"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
@@ -5097,7 +5105,7 @@ As Excaliber."
 	AddComponent(/datum/component/dominion_cestus_cycle)
 
 /obj/item/clothing/gloves/roguetown/knuckles/silver/dominion_cestus
-	name = "dominion cestus"
+	name = "Dominion cestus"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
@@ -5110,7 +5118,7 @@ As Excaliber."
 	AddComponent(/datum/component/dominion_cestus_cycle)
 
 /obj/item/clothing/gloves/roguetown/knuckles/blacksteel/dominion_cestus
-	name = "dominion cestus"
+	name = "Dominion cestus"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
@@ -5123,7 +5131,7 @@ As Excaliber."
 	AddComponent(/datum/component/dominion_cestus_cycle)
 
 /obj/item/clothing/gloves/roguetown/leather/dominion_cestus
-	name = "dominion cestus"
+	name = "Dominion cestus"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
@@ -5136,7 +5144,7 @@ As Excaliber."
 	AddComponent(/datum/component/dominion_cestus_cycle)
 
 /obj/item/clothing/gloves/roguetown/angle/dominion_cestus
-	name = "dominion cestus"
+	name = "Dominion cestus"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
@@ -5149,7 +5157,7 @@ As Excaliber."
 	AddComponent(/datum/component/dominion_cestus_cycle)
 
 /obj/item/clothing/gloves/roguetown/chain/dominion_cestus
-	name = "dominion cestus"
+	name = "Dominion cestus"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
@@ -5162,7 +5170,7 @@ As Excaliber."
 	AddComponent(/datum/component/dominion_cestus_cycle)
 
 /obj/item/clothing/gloves/roguetown/plate/dominion_cestus
-	name = "dominion cestus"
+	name = "Dominion cestus"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
@@ -5175,7 +5183,7 @@ As Excaliber."
 	AddComponent(/datum/component/dominion_cestus_cycle)
 
 /obj/item/clothing/gloves/roguetown/bandages/weighted/dominion_cestus
-	name = "dominion cestus"
+	name = "Dominion cestus"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
@@ -5188,7 +5196,7 @@ As Excaliber."
 	AddComponent(/datum/component/dominion_cestus_cycle)
 
 /obj/item/clothing/gloves/roguetown/bandages/pugilist/dominion_cestus
-	name = "dominion cestus"
+	name = "Dominion cestus"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
@@ -5310,3 +5318,65 @@ As Excaliber."
 	block2add = FOV_DEFAULT
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD|ITEM_SLOT_MOUTH
 	experimental_onhip = TRUE
+
+/obj/item/clothing/mask/cigarette/pipe/donator_eastern
+	name = "ornate eastern pipe"
+	desc = "\"More evil gets done in the name of righteousness than any other way.\""
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	icon_state = "easternpipeoff"
+	item_state = "easternpipeoff"
+	icon_on = "easternpipeon"
+	icon_off = "easternpipeoff"
+
+/obj/item/storage/belt/rogue/pouch/zigarrete/noble
+	name = "ornate zigbox"
+	desc = "A lacquered case of deep red trimmed in gold, its lid embossed with a rose. Snug enough for four smokes."
+	icon = 'icons/clothing/donor_clothes.dmi'
+	icon_state = "zigbox_noble"
+	item_state = "zigbox_noble"
+	component_type = /datum/component/storage/concrete/roguetown/zig_box/noble
+
+/obj/item/storage/belt/rogue/pouch/zigarrete/noble/update_icon_state()
+	var/datum/component/storage/S = GetComponent(/datum/component/storage)
+	icon_state = LAZYLEN(S?.is_using) ? "zigbox_noble_open" : "zigbox_noble"
+	return ..()
+
+/obj/item/storage/belt/rogue/pouch/zigarrete/noble/update_overlays()
+	. = ..()
+	if(icon_state != "zigbox_noble_open")
+		return
+	var/slot = 0
+	for(var/obj/item/clothing/mask/cigarette/rollie/R in contents)
+		. += mutable_appearance(icon, "zigbox_[istype(R, /obj/item/clothing/mask/cigarette/rollie/blunt) ? "blunt" : "zig"][++slot]")
+
+//Tamaya
+
+/obj/item/clothing/cloak/forgefiend
+	name = "robe of the metalworker's convent"
+	desc = "Burdensome robes, blossoming at the shoulders as a capelet and casting downwards as a slit-dress. <br>\
+	An eccentric offshoot of the traditional attire worn by the members of the metalworker's convent, sacrificing protection from sparks, errant molten metal, and spalling for the sake of showmanship.<br>\
+	'There are temperatures where the fire ceases to consume. This is not the agony of burning - this is the rapture of ceaseless change.'"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_clothes.dmi'
+	item_state = "astrobe"
+	icon_state = "astrobe"
+	body_parts_covered = CHEST|GROIN
+	slot_flags = ITEM_SLOT_CLOAK|ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
+	flags_inv = HIDECROTCH|HIDEBOOB
+	allowed_sex = list(FEMALE)
+
+/obj/item/clothing/head/roguetown/roguehood/forgefiend
+	name = "veil of the metalworker's convent"
+	desc = "A scarlet and white hood of thick, heavy fabric, made to sheathe the hair and head from the heat and metal of the forge.<br>\
+	Traditionally worn by the members of the metalworker's convent, who venerate the flames of creation that Malum gifted humenity.<br>\
+	'Give our flesh, so our work be done. Give our blood, so our metals be quenched. Give our minds, so our tools be shaped. To the flames we give all, so our creations might be born.'"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	item_state = "asteriahood"
+	icon_state = "asteriahood"
+	hidesnoutADJ = FALSE
+	flags_inv = HIDEEARS|HIDEHAIR|HIDEFACIALHAIR
+	block2add = null
+	color = null
