@@ -314,10 +314,10 @@
 		if(spell_guard_check(target, TRUE))
 			target.visible_message(span_warning("[target] shrugs off the haze!"))
 			return TRUE
-		target.apply_status_effect(/datum/status_effect/buff/druqks)
-		target.apply_status_effect(/datum/status_effect/buff/drunk)
+		target.apply_status_effect(/datum/status_effect/buff/druqks/eora) // TA EDIT - ORIGINAL: target.apply_status_effect(/datum/status_effect/buff/druqks)
+		target.apply_status_effect(/datum/status_effect/buff/drunk/eora) // TA EDIT - ORIGINAL: target.apply_status_effect(/datum/status_effect/buff/drunk)
 		target.visible_message("<span class='info'>A purple haze shrouds [target]!</span>", "<span class='notice'>I feel much calmer.</span>")
-		//target.blur_eyes(10)
+		target.blur_eyes(10)
 		return TRUE
 	revert_cast()
 	return FALSE
