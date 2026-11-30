@@ -48,8 +48,8 @@
 		/obj/item/rogueweapon/mace/goden/steel = /obj/item/hag_catalyst/synth_base,
 		/obj/item/rogueweapon/mace/maul/grand = /obj/item/hag_catalyst/synth_base,
 		// REGULAR STEEL - FLAILS
-		/obj/item/rogueweapon/flail/steel = /obj/item/hag_catalyst/synth_base,
-		/obj/item/rogueweapon/flail/great/iron = /obj/item/hag_catalyst/synth_base,
+		/obj/item/rogueweapon/flail/sflail = /obj/item/hag_catalyst/synth_base,
+		/obj/item/rogueweapon/flail/peasantwarflail/iron = /obj/item/hag_catalyst/synth_base,
 		/obj/item/rogueweapon/flail/militia = /obj/item/hag_catalyst/synth_base,
 		// REGULAR STEEL - GREATSWORDS
 		/obj/item/rogueweapon/greatsword = /obj/item/hag_catalyst/synth_base,
@@ -224,7 +224,7 @@
 			var/obj/item/temp = path
 			name_to_path[initial(temp.name)] = path
 
-	var/selection = input(user, "What shall you knit from the sticks?", "Synthesis") as null|anything in name_to_path
+	var/selection = tgui_input_list(user, "What shall you knit from the sticks?", "Synthesis", null|name_to_path)
 	if(!selection)
 		return FALSE
 

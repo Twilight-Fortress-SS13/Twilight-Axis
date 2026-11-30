@@ -1481,6 +1481,10 @@ GLOBAL_VAR(build_rsc_url) // TA EDIT
 		if("Set-Tab")
 			stat_tab = payload["tab"]
 			SSstatpanels.immediate_send_stat_data(src)
+		if("Stat-Help")
+			var/stat_text = stat_help_text(payload["stat"])
+			if(stat_text)
+				to_chat(src, "<span class='notice stathelp'>[stat_text]</span>")
 
 /// Attempts to make the client orbit the given object, for administrative purposes.
 /// If they are not an observer, will try to aghost them.

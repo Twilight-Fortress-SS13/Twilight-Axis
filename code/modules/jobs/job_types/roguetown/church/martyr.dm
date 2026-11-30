@@ -573,7 +573,7 @@
 	beltr = /obj/item/storage/keyring/church
 	beltl = /obj/item/storage/belt/rogue/pouch/coins/rich
 	backr = /obj/item/storage/backpack/rogue/satchel
-	backl = /obj/item/rogueweapon/shield/kite/holysee
+	backl = /obj/item/rogueweapon/shield/tower/holysee
 	gloves = /obj/item/clothing/gloves/roguetown/plate/holysee
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	neck = /obj/item/clothing/neck/roguetown/gorget/steel
@@ -592,7 +592,7 @@
 	H.AddComponent(/datum/component/wise_tree_alert)
 	if(H.mind)
 		var/helmets = list("Holy Silver Bascinet","Holy Silver Armet")
-		var/helmets_choice = input(H, "Choose your helmet.", "TAKE UP ARMS") as anything in helmets
+		var/helmets_choice = tgui_input_list(H, "Choose your helmet.", "TAKE UP ARMS", helmets)
 		H.set_blindness(0)
 		switch(helmets_choice)
 			if("Holy Silver Bascinet")
