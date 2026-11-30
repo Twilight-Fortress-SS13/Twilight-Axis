@@ -79,7 +79,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eora_bed
 	// Smoother than 10 seconds with the bed CD
 	duration = 11 SECONDS
-	healing_on_tick = 0.8 // TA EDIT - ORIGINAL: 0.5
+	healing_on_tick = 0.5
 	outline_colour = "#d04ae2"
 
 /atom/movable/screen/alert/status_effect/buff/healing/eora_bed
@@ -99,7 +99,6 @@
 	owner.adjustFireLoss(-healing_on_tick, 0)
 	owner.adjustToxLoss(-healing_on_tick, 0)
 	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -0.5)
-	owner.energy_add(5) // TA ADDITION
 
 	if(owner.blood_volume < BLOOD_VOLUME_OKAY && !bleeding)
 		owner.blood_volume = min(owner.blood_volume + healing_on_tick, BLOOD_VOLUME_OKAY)
@@ -109,6 +108,44 @@
 /datum/status_effect/buff/healing/bed_rest/proc/spawn_visual()
 	var/obj/effect/temp_visual/heal/H = new /obj/effect/temp_visual/heal_rogue(get_turf(owner))
 	H.color = outline_colour
+
+
+// TA ADDITION START
+/datum/status_effect/buff/healing/eoran_aura_healing/tick()
+	if(!owner || owner.stat == DEAD)
+		return
+
+	spawn_visual()
+	var/bleeding = owner.bleed_rate > 1
+
+	owner.heal_wounds(healing_on_tick)
+	owner.adjustBruteLoss(-healing_on_tick, 0)
+	owner.adjustFireLoss(-healing_on_tick, 0)
+	owner.adjustToxLoss(-healing_on_tick, 0)
+	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -0.5)
+
+	if(owner.blood_volume < BLOOD_VOLUME_OKAY && !bleeding)
+		owner.blood_volume = min(owner.blood_volume + healing_on_tick, BLOOD_VOLUME_OKAY)
+	if(!bleeding)
+		owner.adjustOxyLoss(-healing_on_tick, 0)
+
+/datum/status_effect/buff/healing/eoran_aura_healing/proc/spawn_visual()
+	var/obj/effect/temp_visual/heal/H = new /obj/effect/temp_visual/heal_rogue(get_turf(owner))
+	H.color = outline_colour
+
+/datum/status_effect/buff/healing/eoran_aura_healing
+	id = "eoran_aura_healing"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_healing
+	duration = 4 SECONDS
+	healing_on_tick = 0.8
+	outline_colour = "#b74ae2"
+
+/atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_healing
+	name = "Eora's Aura"
+	desc = "Friendship and love makes me feel really better."
+	icon_state = "eorabed"
+
+// TA ADDITION END
 
 /obj/structure/bed/rogue/sanctuary/eora
 	name = "flower bed"

@@ -218,7 +218,7 @@
 			continue
 		if(H.stat == DEAD)
 			continue
-		H.apply_status_effect(/datum/status_effect/buff/healing/bed_rest)
+		H.apply_status_effect(/datum/status_effect/buff/healing/eoran_aura_healing)
 
 /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_creation
 	name = "Eora's Aura"
