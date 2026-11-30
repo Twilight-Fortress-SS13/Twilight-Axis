@@ -188,7 +188,7 @@
 
 		return
 	else
-		var/obj/totake = input(user, "What will you take off?", "[src.name]") as obj in attacheditems
+		var/obj/totake = tgui_input_list(user, "What will you take off?", "[src.name]", attacheditems)
 		if(!totake)
 			return
 		if(totake == baited)
@@ -526,7 +526,7 @@
 	difficulty_modifier = FISHING_ROD_BLACKSTEEL_DIFFICULTY
 	bait_height_mult = FISHING_ROD_BLACKSTEEL_BAIT_HEIGHT
 
-/obj/item/fishingrod/ancient
+/obj/item/fishingrod/aalloy
 	name = "ancient fishing rod"
 	desc = "The Comet Syon's impact drowned the world, long ago. The waves've long since receded, but His greatest works remain shrouded far beneath the sea."
 	icon_state = "arod"

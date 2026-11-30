@@ -20,6 +20,28 @@
 	grid_width = 32
 	component_type = /datum/component/storage/concrete/roguetown/coin_pouch
 
+/obj/item/storage/belt/rogue/pouch/Initialize(mapload)
+	. = ..()
+	update_icon_state()
+
+/obj/item/storage/belt/rogue/pouch/update_icon_state()
+	. = ..()
+	switch(initial(icon_state))
+		if("pouch")
+			icon_state = length(contents) ? "pouch" : "pouch_e"
+		if("clothpouch")
+			icon_state = length(contents) ? "clothpouch" : "clothpouch_e"
+		if("pouch_merchant")
+			icon_state = length(contents) ? "pouch_merchant" : "pouch_merchant_e"
+
+/obj/item/storage/belt/rogue/pouch/Entered(atom/movable/arrived, atom/old_loc)
+	. = ..()
+	update_icon_state()
+
+/obj/item/storage/belt/rogue/pouch/Exited(atom/movable/gone, direction)
+	. = ..()
+	update_icon_state()
+
 /obj/item/storage/belt/rogue/pouch/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	. = ..()
 	if(!proximity_flag)
@@ -283,46 +305,46 @@
 		if(!SEND_SIGNAL(src, COMSIG_TRY_STORAGE_INSERT, H, null, TRUE, TRUE))
 			SSwardrobe.recycle_object(H)
 
-/obj/item/storage/belt/rogue/pouch/coins/psila
+/obj/item/storage/belt/rogue/pouch/coins/aalloy
 
-/obj/item/storage/belt/rogue/pouch/coins/psila/get_types_to_preload()
+/obj/item/storage/belt/rogue/pouch/coins/aalloy/get_types_to_preload()
 	var/list/to_preload = list()
-	to_preload += /obj/item/roguecoin/psila/pile
+	to_preload += /obj/item/roguecoin/aalloy/pile
 	return to_preload
 
-/obj/item/storage/belt/rogue/pouch/coins/psila/PopulateContents()
+/obj/item/storage/belt/rogue/pouch/coins/aalloy/PopulateContents()
 	. = ..()
-	var/obj/item/roguecoin/psila/pile/A = SSwardrobe.provide_type(/obj/item/roguecoin/psila/pile, loc)
+	var/obj/item/roguecoin/aalloy/pile/A = SSwardrobe.provide_type(/obj/item/roguecoin/aalloy/pile, loc)
 	if(istype(A))
 		if(!SEND_SIGNAL(src, COMSIG_TRY_STORAGE_INSERT, A, null, TRUE, TRUE))
 			SSwardrobe.recycle_object(A)
 
-/obj/item/storage/belt/rogue/pouch/coins/psila/mid
+/obj/item/storage/belt/rogue/pouch/coins/aalloy/mid
 
-/obj/item/storage/belt/rogue/pouch/coins/psila/mid/get_types_to_preload()
+/obj/item/storage/belt/rogue/pouch/coins/aalloy/mid/get_types_to_preload()
 	var/list/to_preload = list()
-	to_preload += /obj/item/roguecoin/psila/pile
+	to_preload += /obj/item/roguecoin/aalloy/pile
 	return to_preload
 
-/obj/item/storage/belt/rogue/pouch/coins/psila/mid/PopulateContents()
+/obj/item/storage/belt/rogue/pouch/coins/aalloy/mid/PopulateContents()
 	. = ..()
 	for(var/i in 1 to 2) //hilarious
-		var/obj/item/roguecoin/psila/pile/A = SSwardrobe.provide_type(/obj/item/roguecoin/psila/pile, loc)
+		var/obj/item/roguecoin/aalloy/pile/A = SSwardrobe.provide_type(/obj/item/roguecoin/aalloy/pile, loc)
 		if(istype(A))
 			if(!SEND_SIGNAL(src, COMSIG_TRY_STORAGE_INSERT, A, null, TRUE, TRUE))
 				SSwardrobe.recycle_object(A)
 
-/obj/item/storage/belt/rogue/pouch/coins/psila/rich
+/obj/item/storage/belt/rogue/pouch/coins/aalloy/rich
 
-/obj/item/storage/belt/rogue/pouch/coins/psila/rich/get_types_to_preload()
+/obj/item/storage/belt/rogue/pouch/coins/aalloy/rich/get_types_to_preload()
 	var/list/to_preload = list()
-	to_preload += /obj/item/roguecoin/psila/pile
+	to_preload += /obj/item/roguecoin/aalloy/pile
 	return to_preload
 
-/obj/item/storage/belt/rogue/pouch/coins/psila/rich/PopulateContents()
+/obj/item/storage/belt/rogue/pouch/coins/aalloy/rich/PopulateContents()
 	. = ..()
 	for(var/i in 1 to 3) //hilarious
-		var/obj/item/roguecoin/psila/pile/A = SSwardrobe.provide_type(/obj/item/roguecoin/psila/pile, loc)
+		var/obj/item/roguecoin/aalloy/pile/A = SSwardrobe.provide_type(/obj/item/roguecoin/aalloy/pile, loc)
 		if(istype(A))
 			if(!SEND_SIGNAL(src, COMSIG_TRY_STORAGE_INSERT, A, null, TRUE, TRUE))
 				SSwardrobe.recycle_object(A)

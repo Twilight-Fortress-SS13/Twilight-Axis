@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { resolveAsset } from 'tgui/assets';
 import { useBackend } from 'tgui/backend';
+import { sanitizeText } from 'tgui/sanitize';
 import { Box, Button, Image, Section, Stack } from 'tgui-core/components';
 import type { ExaminePanelData } from './data';
 
@@ -13,6 +14,44 @@ const sanitizeMarkupValue = (value?: string | null) => {
     return '';
   }
   return value;
+};
+
+const ExamineMarkup = ({ text }: { text: string }) => {
+  const html = sanitizeText(text, false, [
+    'a',
+    'b',
+    'blockquote',
+    'br',
+    'center',
+    'code',
+    'del',
+    'div',
+    'em',
+    'font',
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'hr',
+    'i',
+    'li',
+    'ol',
+    'p',
+    'pre',
+    's',
+    'span',
+    'strong',
+    'u',
+    'ul',
+  ]);
+  return (
+    <Box>
+      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
+      <span className="Chat" dangerouslySetInnerHTML={{ __html: html }} />
+    </Box>
+  );
 };
 
 export const FlavorTextPage = () => {
@@ -39,38 +78,8 @@ export const FlavorTextPage = () => {
   const safeFlavorTextNsfw = sanitizeMarkupValue(flavor_text_nsfw);
   const safeOocNotes = sanitizeMarkupValue(ooc_notes);
   const safeOocNotesNsfw = sanitizeMarkupValue(ooc_notes_nsfw);
-  const safeOocExtraImage = sanitizeMarkupValue(ooc_extra_image);
-  const safeNsfwOocExtraImage = sanitizeMarkupValue(nsfw_ooc_extra_image);
   const canShowNsfwFlavor =
     Boolean(safeFlavorTextNsfw) && Boolean(is_naked || nsfw_examine_always);
-
-  const flavorHTML = useMemo(
-    () => ({
-      __html: `<span class='Chat'>${safeFlavorText}</span>`,
-    }),
-    [safeFlavorText],
-  );
-
-  const nsfwHTML = useMemo(
-    () => ({
-      __html: `<span class='Chat'>${safeFlavorTextNsfw}</span>`,
-    }),
-    [safeFlavorTextNsfw],
-  );
-
-  const oocHTML = useMemo(
-    () => ({
-      __html: `<span class='Chat'>${safeOocNotes}</span>`,
-    }),
-    [safeOocNotes],
-  );
-
-  const oocnsfwHTML = useMemo(
-    () => ({
-      __html: `<span class='Chat'>${safeOocNotesNsfw}</span>`,
-    }),
-    [safeOocNotesNsfw],
-  );
 
   // TA EDIT START
   useEffect(() => {
@@ -152,14 +161,14 @@ export const FlavorTextPage = () => {
               >
                 {oocNotesIndex === 'SFW' &&
                   (safeOocNotes ? (
-                    <Box dangerouslySetInnerHTML={oocHTML} />
+                    <ExamineMarkup text={safeOocNotes} />
                   ) : (
                     <Box color="gray">No OOC notes available.</Box>
                   ))}
 
                 {oocNotesIndex === 'NSFW' &&
                   (safeOocNotesNsfw ? (
-                    <Box dangerouslySetInnerHTML={oocnsfwHTML} />
+                    <ExamineMarkup text={safeOocNotesNsfw} />
                   ) : (
                     <Box color="gray">No NSFW OOC notes available.</Box>
                   ))}
@@ -201,38 +210,25 @@ export const FlavorTextPage = () => {
         >
           {flavorTextIndex === 'SFW' && (
             <>
-              {safeFlavorText ? (
-                <Box dangerouslySetInnerHTML={flavorHTML} />
-              ) : (
-                <Box color="gray">No flavor text available.</Box>
-              )}
-              {Boolean(safeOocExtraImage) && (
-                <Box
-                  mt={1}
-                  dangerouslySetInnerHTML={{
-                    __html: safeOocExtraImage,
-                  }}
-                />
-
+              <ExamineMarkup text={safeFlavorText} />
+              {ooc_extra_image && (
+                <Box mt={1} textAlign="center">
+                  <Image maxWidth="100%" src={resolveAsset(ooc_extra_image)} />
+                </Box>
               )}
             </>
           )}
 
           {flavorTextIndex === 'NSFW' && (
             <>
-              {safeFlavorTextNsfw ? (
-                <Box dangerouslySetInnerHTML={nsfwHTML} />
-              ) : (
-                <Box color="gray">No NSFW flavor text available.</Box>
-              )}
-              {Boolean(safeNsfwOocExtraImage) && (
-                <Box
-                  mt={1}
-                  dangerouslySetInnerHTML={{
-                    __html: safeNsfwOocExtraImage,
-                  }}
-                />
-
+              <ExamineMarkup text={safeFlavorTextNsfw} />
+              {canShowNsfwFlavor && nsfw_ooc_extra_image && (
+                <Box mt={1} textAlign="center">
+                  <Image
+                    maxWidth="100%"
+                    src={resolveAsset(nsfw_ooc_extra_image)}
+                  />
+                </Box>
               )}
             </>
           )}
