@@ -74,11 +74,15 @@
 			var/list/region_ids = list()
 			for(var/datum/economic_region/region as anything in get_subroute_regions(subroute))
 				region_ids += region.region_id
+			if(!length(region_ids))
+				continue
 			subroutes += list(list(
 				"id" = "[subroute]",
 				"name" = initial(subroute.name),
 				"region_ids" = region_ids,
 			))
+		if(!length(subroutes))
+			continue
 		caravan_routes += list(list(
 			"id" = "[route]",
 			"name" = get_route_name(route),

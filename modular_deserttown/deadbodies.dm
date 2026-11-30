@@ -293,7 +293,7 @@
 		/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/aalloy  = 10,
 		/obj/item/clothing/under/roguetown/platelegs/aalloy               = 8,
 		/obj/item/clothing/wrists/roguetown/bracers/aalloy                = 8,
-		/obj/item/clothing/neck/roguetown/chaincoif/paalloy/decrepit           = 8,
+		/obj/item/clothing/neck/roguetown/chaincoif/iron/aalloy           = 8,
 	)
 	loot_table_lucky = list(
 		/obj/item/rogueweapon/greatsword/aalloy                           = 20,
@@ -303,7 +303,7 @@
 		/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/aalloy  = 20,
 		/obj/item/clothing/under/roguetown/platelegs/aalloy               = 15,
 		/obj/item/clothing/wrists/roguetown/bracers/aalloy                = 15,
-		/obj/item/clothing/neck/roguetown/chaincoif/paalloy/decrepit           = 15,
+		/obj/item/clothing/neck/roguetown/chaincoif/iron/aalloy           = 15,
 	)
 
 /obj/structure/deadbody/rogue

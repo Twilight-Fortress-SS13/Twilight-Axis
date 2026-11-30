@@ -75,7 +75,7 @@
 
 /datum/outfit/job/roguetown/human/species/human/northern/mad_touched_treasure_hunter/pre_equip(mob/living/carbon/human/H)
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
-	mask = /obj/item/clothing/mask/rogue/facemask/ancient/mad_touched
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/paalloy/mad_touched
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy
 	pants = /obj/item/clothing/under/roguetown/platelegs/iron
 	belt = /obj/item/storage/belt/rogue/leather

@@ -1296,3 +1296,149 @@
 		if(is_secret_mail_recipient(I, H))
 			return TRUE
 	return M && length(M.mail_for(H.real_name))
+
+/obj/structure/roguemachine/mail/proc/inqlock()
+	inqonly = !inqonly
+
+/obj/structure/roguemachine/mail/proc/display_marquette(mob/user)
+	if(!inqcoins || !HAS_TRAIT(user, TRAIT_INQUISITION))
+		return
+	if(!marquette)
+		marquette = new(src)
+	marquette.ui_interact(user)
+
+/obj/structure/roguemachine/mail/Topic(href, href_list)
+	. = ..()
+
+	if(!usr || !usr.canUseTopic(src, BE_CLOSE))
+		return
+
+	if(href_list["directory"])
+		view_directory(usr)
+
+/// The MARQUETTE gets its own tgui datum since the HERMES itself already hosts the letter UI.
+/datum/marquette_panel
+	var/obj/structure/roguemachine/mail/host
+
+/datum/marquette_panel/New(obj/structure/roguemachine/mail/host)
+	src.host = host
+
+/datum/marquette_panel/Destroy()
+	SStgui.close_uis(src)
+	host = null
+	return ..()
+
+/datum/marquette_panel/ui_host(mob/user)
+	return host
+
+/datum/marquette_panel/ui_state(mob/user)
+	return GLOB.human_adjacent_state
+
+/datum/marquette_panel/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "Marquette", "MARQUETTE")
+		ui.open()
+
+/datum/marquette_panel/ui_static_data(mob/user)
+	var/list/categories = list()
+	var/list/contents = list()
+	for(var/path in GLOB.inqsupplies)
+		var/datum/inqports/PA = GLOB.inqsupplies[path]
+		if(!PA.name)
+			continue
+		categories |= PA.category
+		var/list/lines = list()
+		if(PA.content_desc)
+			lines += PA.content_desc
+		else if(PA.contains)
+			for(var/atom/item_path as anything in PA.contains)
+				lines += "[PA.contains[item_path]]x [capitalize(initial(item_path.name))]"
+		else
+			var/atom/item_path = PA.item_type
+			lines += capitalize(initial(item_path.name))
+		contents["[path]"] = lines
+	return list("categories" = categories, "contents" = contents)
+
+/// Items keep their declaration order from inqshop.dm.
+/datum/marquette_panel/ui_data(mob/user)
+	var/list/items_data = list()
+	for(var/path in GLOB.inqsupplies)
+		var/datum/inqports/PA = GLOB.inqsupplies[path]
+		if(!PA.name)
+			continue
+		if(istype(PA, /datum/inqports/equipment/garrote) && !HAS_TRAIT(user, TRAIT_BLACKBAGGER))
+			continue
+		items_data += list(list(
+			"ref" = "[PA.type]",
+			"name" = PA.name,
+			"category" = PA.category,
+			"cost" = PA.marquescost,
+			"remaining" = PA.remaining,
+			"maximum" = PA.maximum,
+		))
+	return list(
+		"marques" = host.inqcoins,
+		"locked" = host.inqonly,
+		"is_puritan" = HAS_TRAIT(user, TRAIT_PURITAN),
+		"items" = items_data,
+	)
+
+/datum/marquette_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
+		return TRUE
+	var/mob/user = usr
+	if(QDELETED(host) || !HAS_TRAIT(user, TRAIT_INQUISITION)) // TA EDIT
+		return TRUE
+	switch(action)
+		if("eject")
+			if(host.inqcoins <= 0)
+				return TRUE
+			host.coin_loaded = FALSE
+			host.update_icon()
+			budget2change(host.inqcoins, user, "MARQUE")
+			host.inqcoins = 0
+			ui.close()
+			return TRUE
+		if("toggle_lock")
+			if(!HAS_TRAIT(user, TRAIT_PURITAN))
+				return TRUE
+			playsound(host.loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
+			for(var/obj/structure/roguemachine/mail/everyhermes in SSroguemachine.hermailers)
+				everyhermes.inqlock()
+			return TRUE
+		if("buy")
+			var/datum/inqports/PA = GLOB.inqsupplies[text2path(params["ref"])]
+			if(!PA?.name || host.inqcoins < PA.marquescost || (PA.maximum && PA.remaining <= 0)) // TA EDIT
+				return TRUE
+			if(host.inqonly && !HAS_TRAIT(user, TRAIT_PURITAN))
+				return TRUE
+			if(istype(PA, /datum/inqports/equipment/garrote) && !HAS_TRAIT(user, TRAIT_BLACKBAGGER)) // TA EDIT
+				return TRUE // TA EDIT
+			var/area/A = GLOB.areas_by_type[/area/rogue/indoors/inq/import]
+			if(!A)
+				return TRUE
+			var/list/turfs = list()
+			for(var/turf/T in A)
+				turfs += T
+			if(!length(turfs) || !PA.can_purchase(user)) // TA EDIT
+				return TRUE // TA EDIT
+			host.inqcoins -= PA.marquescost
+			if(PA.maximum)
+				PA.remaining--
+			host.visible_message(span_warning("[user] sends something."))
+			playsound(host.loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
+			var/turf/T = pick(turfs)
+			playsound(T, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
+			var/atom/delivery = new PA.item_type(T)
+			if(istype(delivery, /obj/item/paper/inquisition_suspicion)) // TA EDIT START
+				var/obj/item/paper/inquisition_suspicion/purchased_writ = delivery
+				purchased_writ.record_purchase(user, host) // TA EDIT END
+			for(var/item_path in PA.contains)
+				for(var/i in 1 to PA.contains[item_path])
+					new item_path(delivery)
+			if(!host.inqcoins)
+				host.coin_loaded = FALSE
+				host.update_icon()
+				ui.close()
+			return TRUE
