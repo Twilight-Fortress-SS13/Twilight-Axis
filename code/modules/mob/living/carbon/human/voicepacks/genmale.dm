@@ -207,4 +207,10 @@
 				used = list('sound/vo/wolfwhistle1.ogg', 'sound/vo/wolfwhistle2.ogg')
 			if("iwhistle")
 				used = list('sound/vo/impresswhistle1.ogg', 'sound/vo/impresswhistle2.ogg')
+
+			//MODULAR TWILIGHT AXIS
+			if("softmoan")
+				used = list('sound/misc/mat/sex_moans/fem_man/SWFMoan213.ogg')
+			if("moan")
+				used = list('modular_twilight_axis/sound/misc/vo/male/gen/moan.ogg')
 	return used

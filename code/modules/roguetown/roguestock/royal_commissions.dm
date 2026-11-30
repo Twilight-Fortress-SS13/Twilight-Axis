@@ -51,7 +51,7 @@
 		/obj/item/clothing/shoes/roguetown/boots/leather/reinforced,
 		/obj/item/rogueweapon/stoneaxe/woodcut/wardenpick,
 		/obj/item/rogueweapon/huntingknife/idagger/warden_machete,
-		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/warden,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/warden,
 		/obj/item/quiver/arrows,
 		/obj/item/storage/belt/rogue/leather,
 		/obj/item/storage/keyring/warden,
