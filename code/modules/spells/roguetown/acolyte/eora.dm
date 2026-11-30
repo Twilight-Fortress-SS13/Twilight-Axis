@@ -211,8 +211,14 @@
 
 /datum/status_effect/buff/twilight_eoranaura_creation/tick()
 	if(!HAS_TRAIT(owner, TRAIT_PACIFISM))
-		owner.remove_status_effect(src)
-		return FALSE
+		qdel(src)
+		return
+	if(owner.stat != CONSCIOUS)
+		qdel(src)
+		return
+	if(QDELETED(owner))
+		qdel(src)
+		return
 
 	var/skill_level = owner.get_skill_level(/datum/skill/magic/holy)
 	if(!skill_level)
