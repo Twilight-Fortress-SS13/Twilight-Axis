@@ -214,7 +214,7 @@
 		return FALSE
 
 	for(var/mob/living/carbon/human/H as anything in SSspatial_grid.orthogonal_range_search(owner, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, 3))
-		if(HAS_TRAIT(H, TRAIT_SILVER_WEAK))
+		if(!H.mind)
 			continue
 		if(H.stat == DEAD)
 			continue

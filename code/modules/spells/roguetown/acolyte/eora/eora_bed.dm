@@ -79,7 +79,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eora_bed
 	// Smoother than 10 seconds with the bed CD
 	duration = 11 SECONDS
-	healing_on_tick = 0.7 // TA EDIT - ORIGINAL: 0.5
+	healing_on_tick = 0.8 // TA EDIT - ORIGINAL: 0.5
 	outline_colour = "#d04ae2"
 
 /atom/movable/screen/alert/status_effect/buff/healing/eora_bed
