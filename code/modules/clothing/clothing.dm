@@ -95,7 +95,7 @@
 		else
 			materia = list(/datum/materia_aspect/animal)
 		if(smeltresult == /obj/item/ingot/aaslag && findtext(name, "ancient"))
-			materia += /datum/materia_aspect/ancient
+			materia += /datum/materia_aspect/aalloy
 
 /obj/item/clothing/examine(mob/user)
 	. = ..()
@@ -253,6 +253,7 @@
 					body_parts_covered &= ~LEG_RIGHT
 				var/obj/item/Sr = new salvage_result(get_turf(src))
 				Sr.color = color
+				Sr.add_seals(get_seals())
 				user.put_in_hands(Sr)
 			else
 				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src]."))
@@ -279,6 +280,7 @@
 					body_parts_covered &= ~LEG_LEFT
 				var/obj/item/Sr = new salvage_result(get_turf(src))
 				Sr.color = color
+				Sr.add_seals(get_seals())
 				user.put_in_hands(Sr)
 			else
 				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src]."))

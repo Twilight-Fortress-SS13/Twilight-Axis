@@ -350,10 +350,8 @@
 	return uppertext(copytext(as_text, 1, 2)) + copytext(as_text, 2)
 
 /datum/manor/proc/process_goods_sold_to_market(datum/roguestock/stockpile_entry, units_sold)
-	var/list/region_info = SSeconomy.get_best_import_region(stockpile_entry.trade_good_id)
-	var/datum/trade_good/tg = GLOB.trade_goods[stockpile_entry.trade_good_id]
-	var/unit_price = region_info ? region_info["unit_price"] : (tg ? tg.base_price : 1)
-	return unit_price * units_sold
+	stockpile_entry.refresh_auto_price()
+	return stockpile_entry.market_bid(units_sold)
 
 /datum/manor/proc/produce_resources(mob/living/carbon/human/owner, is_dawn = FALSE, is_dusk = FALSE)
 	if(!owner || !owner.mind || owner.mind.get_owned_manor() != src)
@@ -406,7 +404,8 @@
 				var/resources_multiplier = pick(0.5, 1.0, 1.5)
 				units = ceil(units * resources_multiplier)
 			if(!is_foreign)
-				stockpile_entry.stockpile_amount += units
+				stockpile_entry.royal_stock += units
+				SStreasury.dirty_market_view(stockpile_entry)
 				total_profit_money += max(process_goods_sold_to_market(stockpile_entry, units)/3, 1)
 			else
 				total_profit_money += max(process_goods_sold_to_market(stockpile_entry, units), 1)

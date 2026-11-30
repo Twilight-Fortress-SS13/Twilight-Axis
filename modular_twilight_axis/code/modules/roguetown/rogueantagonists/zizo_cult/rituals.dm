@@ -534,10 +534,10 @@ GLOBAL_LIST_INIT(ritual_counters, list())
 	if(istiefling(target) || isdullahan(target)) //TA EDIT
 		to_chat(user, span_danger("Его люкс инфернальный. Это не сработает."))
 		return FALSE
-	if(isaasimar(target) && !(HAS_TRAIT(target, TRAIT_ANCIENT_HAG) || HAS_TRAIT(target, TRAIT_FEYTOUCHED)))
+	if(isaasimar(target) && !(HAS_TRAIT(target, TRAIT_ANCIENT_HAG) || HAS_TRAIT(target, TRAIT_FEYBOUND))) // TA EDIT - ORIGINAL: if(isaasimar(target) && !(HAS_TRAIT(target, TRAIT_ANCIENT_HAG) || HAS_TRAIT(target, TRAIT_FEYTOUCHED)))
 		new /obj/item/reagent_containers/lux(target.loc)
 		apply_greater = TRUE
-	else if(HAS_TRAIT(target, TRAIT_ANCIENT_HAG) || HAS_TRAIT(target, TRAIT_FEYTOUCHED))
+	else if(HAS_TRAIT(target, TRAIT_ANCIENT_HAG) || HAS_TRAIT(target, TRAIT_FEYBOUND)) // TA EDIT - ORIGINAL: else if(HAS_TRAIT(target, TRAIT_ANCIENT_HAG) || HAS_TRAIT(target, TRAIT_FEYTOUCHED))
 		new /obj/item/reagent_containers/lux_moss(target.loc)
 	else
 		new /obj/item/reagent_containers/lux_impure(target.loc)
@@ -1288,13 +1288,13 @@ GLOBAL_LIST_INIT(ritual_counters, list())
 
 /datum/ritual/weaponary/cross/invoke(mob/living/user, turf/center)
 	. = ..()
-	new /obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit/cult(center)
+	new /obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy/cult(center)
 	to_chat(user, span_notice("The psycross is transmuted into an amulet of Zizo."))
 
 /datum/ritual/weaponary/repaircross
 	name = "Восполнить амулет"
 	desk = "Восполняет амулет зизо, возвращая его защиту."
-	center_requirement = /obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit/cult
+	center_requirement = /obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy/cult
 
 	w_req = /obj/item/natural/bone
 	e_req = /obj/item/natural/bone
@@ -1307,7 +1307,7 @@ GLOBAL_LIST_INIT(ritual_counters, list())
 
 	playsound(get_turf(center), pick('sound/items/bsmith1.ogg','sound/items/bsmith2.ogg','sound/items/bsmith3.ogg','sound/items/bsmith4.ogg'), 100, FALSE)
 
-	new /obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit/cult(center)
+	new /obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy/cult(center)
 	to_chat(user, span_notice("Крест вновь может защитить вас.."))
 
 /datum/ritual/weaponary/zdagger
