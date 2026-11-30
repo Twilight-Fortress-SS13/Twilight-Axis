@@ -49,7 +49,7 @@
 	to_chat(H, span_warning("You are a professional soldier, clad in maille, with years of experience in warfare and battle under your belt, far more than most mortals could claim. Your lord's will be done."))
 	if(H.mind)
 		var/weapons = list("Warhammer & Shield","Sabre & Shield","Longsword & Shield","Axe & Shield","Battleaxe","Billhook","Greataxe","Halberd")
-		var/weapon_choice = input(H, "Choose your weapon.", "ARMS TO HERALD THE NITE") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO HERALD THE NITE", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Warhammer & Shield") //Steel warhammer for armor + skull shatterer
@@ -60,7 +60,7 @@
 			if("Flail & Shield")
 				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/flail/steel
+				r_hand = /obj/item/rogueweapon/flail/sflail
 				backl = /obj/item/rogueweapon/shield/iron
 			if("Sabre & Shield")
 				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
@@ -103,7 +103,7 @@
 		"Winged Helmet"	= /obj/item/clothing/head/roguetown/helmet/winged,
 		"None"
 		)
-		var/helmchoice = input(H, "Choose your Helm.", "A VISAGE IN THE NITE") as anything in helmets
+		var/helmchoice = tgui_input_list(H, "Choose your Helm.", "A VISAGE IN THE NITE", helmets)
 		if(helmchoice != "None")
 			head = helmets[helmchoice]
 
@@ -111,10 +111,10 @@
 
 	cloak = /obj/item/clothing/cloak/tabard/stabard/vamp
 	mask = /obj/item/clothing/mask/rogue/facemask/steel //so they don't get sundered in the face
-	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/ancient
+	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/paalloy
 	pants = /obj/item/clothing/under/roguetown/chainlegs
 	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/ancient
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/paalloy
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	gloves = /obj/item/clothing/gloves/roguetown/plate/iron //Intended semi-weakspot 4 more unarmed damage
@@ -174,9 +174,9 @@
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson //Less protection, due to archery's potental
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/brigandine
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/ancient
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/paalloy
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
-	gloves = /obj/item/clothing/gloves/roguetown/chain/ancient
+	gloves = /obj/item/clothing/gloves/roguetown/chain/paalloy
 
 	belt = /obj/item/storage/belt/rogue/leather/black
 	beltr = /obj/item/rogueweapon/stoneaxe/woodcut //demolishing fortifications or setting them up.
@@ -190,7 +190,7 @@
 
 	if(H.mind)
 		var/weapons = list("Recurve Bow","Yew Longbow","Crossbow")
-		var/weapon_choice = input(H, "Choose your weapon.", "ARMS TO HERALD THE NITE") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO HERALD THE NITE", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Recurve Bow")
@@ -242,7 +242,7 @@
 	H.set_blindness(0)
 	if(H.mind)
 		var/weapons = list("Messer & Parrying Dagger","Messer & Buckler","Heavy Dagger & Parrying Dagger","Dual Wield Messers") //Rapiers are a newer design, therefore ancient vampires use something else...
-		var/weapon_choice = input(H, "Choose your weapon.", "ARMS TO HERALD THE NITE") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO HERALD THE NITE", weapons)
 		switch(weapon_choice)
 			if("Messer & Parrying Dagger")
 				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
@@ -274,7 +274,7 @@
 	head = /obj/item/clothing/head/roguetown/duelhat/vamp //lowest of all guards in head armor in that only their coif really gives them any.
 	mask = /obj/item/clothing/mask/rogue/duelmask //I AM THE NIGHT
 	cloak = /obj/item/clothing/cloak/half/vamp //They get to auramax, as a treat
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/ancient
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/paalloy
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy
@@ -335,8 +335,8 @@
 
 	cloak = /obj/item/clothing/cloak/tabard/stabard/vamp
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/guard //ancient-esc look
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/ancient
-	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/ancient
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/paalloy
+	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/paalloy
 	pants = /obj/item/clothing/under/roguetown/brigandinelegs
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy //Weaker to chest stabs, intentional, go upgrade your armor
 	backl = /obj/item/storage/backpack/rogue/satchel/black
@@ -389,7 +389,7 @@
 	to_chat(H, span_warning("Betwixt an occasional visit to a brothel, tavern or flophouse for your thirst for blood, you once told legends and myths of yils untold. One that someone could only dream of lyving, except you; yet now you've a prophecy to fulfil. Your lord's will be done."))
 	head = /obj/item/clothing/head/roguetown/bardhat //Thou hath nae hat then thou art nae bard O' myne.
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/ancient //Covers head, also semi-noticeable
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/paalloy //Covers head, also semi-noticeable
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	mask = /obj/item/clothing/mask/rogue/ragmask/black //Obligary face coverage
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson //Less protection, due to support class.
@@ -414,7 +414,7 @@
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
 		var/weapons = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman", "Psyaltery", "Flute")
-		var/weapon_choice = input(H, "Choose your instrument.", "STRINGS TO PLAY LYKE MORTALS.") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your instrument.", "STRINGS TO PLAY LYKE MORTALS.", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Harp")
@@ -484,7 +484,7 @@
 	shirt = /obj/item/clothing/suit/roguetown/shirt/tunic/white
 	armor = /obj/item/clothing/cloak/tabard/stabard/vamp
 	pants = /obj/item/clothing/under/roguetown/skirt/vamp
-	neck = /obj/item/clothing/neck/roguetown/gorget/ancient //No head armor but good anti-decap armor, intended.
+	neck = /obj/item/clothing/neck/roguetown/gorget/paalloy //No head armor but good anti-decap armor, intended.
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	belt = /obj/item/storage/belt/rogue/leather/battleskirt
 	beltl = /obj/item/rogueweapon/spellbook/ruby // TA EDIT (Реворк магических имплементов)

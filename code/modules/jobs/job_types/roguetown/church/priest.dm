@@ -47,7 +47,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	virtue_restrictions = list(/datum/virtue/utility/noble)
 	quirk_restrictions = list(/datum/quirk/noble)
 	vice_restrictions = list(/datum/charflaw/silverweakness, /datum/charflaw/wanted)
-	job_traits = list(TRAIT_CHOSEN, TRAIT_RITUALIST, TRAIT_GRAVEROBBER, TRAIT_HOMESTEAD_EXPERT, TRAIT_MEDICINE_EXPERT, TRAIT_CLERGY, TRAIT_MARRIAGE_CAPABLE)
+	job_traits = list(TRAIT_CHOSEN, TRAIT_RITUALIST, TRAIT_GRAVEROBBER, TRAIT_HOMESTEAD_EXPERT, TRAIT_MEDICINE_EXPERT, TRAIT_CLERGY, TRAIT_MARRIAGE_CAPABLE, TRAIT_HALLOWED)
 	advclass_cat_rolls = list(CTAG_BISHOP = 2)
 	job_subclasses = list(/datum/advclass/bishop)
 	has_subprefs = FALSE // only one subclass
@@ -128,7 +128,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_UPPER_CLASS, H)
 		var/bishop_drip = list("Traditional Astratan Outfit", "Holy See Outfit")
-		var/bishop_drip_choice = input(H, "Choose your armor.", "TAKE UP ARMS") as anything in bishop_drip
+		var/bishop_drip_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMS", bishop_drip)
 		switch(bishop_drip_choice)
 			if("Traditional Astratan Outfit")
 				head = /obj/item/clothing/head/roguetown/priestmask
@@ -253,6 +253,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 		removeomen(OMEN_NOLORD)
 		say("By the authority of the gods, I pronounce you [ruler_title] of [realm]!")
 		priority_announce("[real_name] the [dispjob] has named [HU.real_name] the [ruler_title] of [realm]!", title = "Long Live [HU.real_name]!", sound = 'sound/misc/bell.ogg')
+		announce_ruling_faction(HU)
 		var/datum/job/roguetown/nomoredukes = SSjob.GetJob("Grand Duke")
 		if(nomoredukes)
 			nomoredukes.total_positions = -1000 //We got what we got now.
@@ -496,6 +497,12 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	if(!H)
 		return
 
+	// TA ADDITION START
+	if(HAS_TRAIT(H, TRAIT_NORECONCILE))
+		to_chat(src, span_warning("You can't reconcile someone shamed by god!"))
+		return
+
+	// TA ADDITION ENDs
 	var/target_name = H.real_name
 
 	if (target_name in GLOB.excommunicated_players)
