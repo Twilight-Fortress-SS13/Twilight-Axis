@@ -217,7 +217,7 @@
 	var/skill_level = owner.get_skill_level(/datum/skill/magic/holy)
 	if(!skill_level)
 		skill_level = 1
-	var/total_healing = (0.2 * skill_level)
+	var/total_healing = (0.3 * skill_level)
 	for(var/mob/living/carbon/human/H as anything in SSspatial_grid.orthogonal_range_search(owner, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, 3))
 		if(!H.mind)
 			continue
