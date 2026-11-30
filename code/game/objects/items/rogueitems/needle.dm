@@ -232,7 +232,7 @@
 	if(!length(sewable))
 		to_chat(doctor, span_warning("There aren't any wounds to be sewn."))
 		return FALSE
-	var/datum/wound/target_wound = sewable.len > 1 ? input(doctor, "Which wound?", "[src]") as null|anything in sewable : sewable[1]
+	var/datum/wound/target_wound = sewable.len > 1 ? tgui_input_list(doctor, "Which wound?", "[src]", null|sewable) : sewable[1]
 	if(!target_wound)
 		return FALSE
 
@@ -341,7 +341,7 @@
 	stringamt = 30
 	maxstring = 30
 
-/obj/item/needle/decrepit
+/obj/item/needle/aalloy
 	name = "decrepit needle"
 	icon_state = "needle"
 	desc = "This decrepit old needle doesn't seem helpful for much."

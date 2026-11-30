@@ -57,7 +57,7 @@
 	H.adjust_blindness(-3)
 	var/weapons = list("Kriegmesser & Buckler","Falchion & Kite Shield","Sword & Crossbow")
 	if(H.mind)
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Kriegmesser & Buckler") //Grenzel
@@ -66,7 +66,7 @@
 				beltr = /obj/item/rogueweapon/scabbard/sword
 			if("Falchion & Kite Shield") //Otavan
 				r_hand = /obj/item/rogueweapon/sword/short/falchion
-				backl= /obj/item/rogueweapon/shield/kite
+				backl= /obj/item/rogueweapon/shield/tower/metal
 				beltr = /obj/item/rogueweapon/scabbard/sword
 			if("Sword & Crossbow") //Etruscan
 				backl= /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow

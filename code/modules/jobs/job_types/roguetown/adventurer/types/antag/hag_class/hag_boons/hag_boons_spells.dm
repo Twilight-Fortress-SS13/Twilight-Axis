@@ -16,6 +16,9 @@
 		// Miracles granted by hags don't care about devotion.
 		spell_inst.devotion_cost = 0
 		spell_inst.miracle = FALSE
+		// TA ADDITION START
+		spell_inst.req_items = list()
+		// TA ADDITION END
 	L.mind.AddSpell(spell_inst)
 	to_chat(L, span_notice("A strange, flickering knowledge of <b>[spell_inst.name]</b> takes root in your mind."))
 	return
@@ -153,7 +156,7 @@
 	var/static/list/treasure_pool = list(
 		/obj/item/roguecoin/gold/pile = 15,
 		/obj/item/roguecoin/silver/pile = 25,
-		/obj/item/roguecoin/psila/pile = 10,
+		/obj/item/roguecoin/aalloy/pile = 10,
 		/obj/item/clothing/neck/roguetown/psicross = 5,
 		/obj/item/clothing/neck/roguetown/collar = 3,
 		/obj/item/reagent_containers/glass/cup/golden = 2,
