@@ -111,33 +111,51 @@
 
 
 // TA ADDITION START
-/datum/status_effect/buff/healing/eoran_aura_healing/tick()
-	if(!owner || owner.stat == DEAD)
-		return
 
-	spawn_visual()
-	var/bleeding = owner.bleed_rate > 1
-
-	owner.heal_wounds(healing_on_tick)
-	owner.adjustBruteLoss(-healing_on_tick, 0)
-	owner.adjustFireLoss(-healing_on_tick, 0)
-	owner.adjustToxLoss(-healing_on_tick, 0)
-	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -0.5)
-
-	if(owner.blood_volume < BLOOD_VOLUME_OKAY && !bleeding)
-		owner.blood_volume = min(owner.blood_volume + healing_on_tick, BLOOD_VOLUME_OKAY)
-	if(!bleeding)
-		owner.adjustOxyLoss(-healing_on_tick, 0)
-
-/datum/status_effect/buff/healing/eoran_aura_healing/proc/spawn_visual()
+/datum/status_effect/buff/eoran_aura_healing/proc/spawn_visual()
 	var/obj/effect/temp_visual/heal/H = new /obj/effect/temp_visual/heal_rogue(get_turf(owner))
 	H.color = outline_colour
 
-/datum/status_effect/buff/healing/eoran_aura_healing
+/datum/status_effect/buff/eoran_aura_healing
 	id = "eoran_aura_healing"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_healing
 	duration = 4 SECONDS
-	outline_colour = "#b74ae2"
+	var/heal_amount
+
+/datum/status_effect/buff/eoran_aura_healing/on_creation(mob/living/new_owner, new_heal_amount)
+	heal_amount = new_heal_amount
+	return ..()
+
+/datum/status_effect/buff/eoran_aura_healing/on_apply()
+	var/filter = owner.get_filter("eora_heal_glow")
+	if (!filter)
+		owner.add_filter("eora_heal_glow", 2, list("type" = "outline", "color" = "#b74ae2", "alpha" = 60, "size" = 1))
+	return TRUE
+
+/datum/status_effect/buff/eoran_aura_healing/tick()
+	if(HAS_TRAIT(owner, TRAIT_NOHEAL) || HAS_TRAIT(owner, TRAIT_IRONMAN))
+		return
+	if(HAS_TRAIT(owner, TRAIT_HALFHEAL))
+		heal_amount /= 2
+	var/obj/effect/temp_visual/heal/H = new /obj/effect/temp_visual/heal_rogue(get_turf(owner))
+	H.color = "#FF0000"
+	if(owner.blood_volume < BLOOD_VOLUME_NORMAL)
+		owner.blood_volume = min(owner.blood_volume+heal_amount, BLOOD_VOLUME_NORMAL)
+	var/list/wCount = owner.get_wounds()
+	if(length(wCount))
+		owner.heal_wounds(heal_amount)
+		owner.update_damage_overlays()
+	owner.adjustBruteLoss(-heal_amount, 0)
+	owner.adjustFireLoss(-heal_amount, 0)
+	owner.adjustOxyLoss(-heal_amount, 0)
+	owner.adjustToxLoss(-heal_amount, 0)
+	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -heal_amount)
+	owner.adjustCloneLoss(-heal_amount, 0)
+	owner.updatehealth()
+
+/datum/status_effect/buff/eoran_aura_healing/on_remove()
+	owner.remove_filter("eora_heal_glow")
+	owner.update_damage_hud()
 
 /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_healing
 	name = "Eora's Aura"
