@@ -299,5 +299,3 @@
 /datum/sprite_accessory/wings/pinioned
 	name = "Pinioned Wings"
 	icon_state = "pinioned"
-
-
