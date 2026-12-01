@@ -50,8 +50,6 @@
 	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -heal_amount)
 	owner.adjustCloneLoss(-heal_amount, 0)
 	owner.energy_add(2)
-	var/stam_regen = 0.05 * owner.max_stamina
-	owner.stamina_add(-stam_regen)
 	owner.updatehealth()
 
 	for(var/mob/living/carbon/human/H as anything in SSspatial_grid.orthogonal_range_search(owner, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, 2))
