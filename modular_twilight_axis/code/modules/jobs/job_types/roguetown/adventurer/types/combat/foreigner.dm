@@ -53,7 +53,9 @@
 
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
-			if(H.mind)
+			if(H.get_gronn_amulet()) // TA EDIT START
+				id = H.get_gronn_amulet() // TA EDIT END
+			else if(H.mind)
 				var/talismans = list("The Wolf, Plotting", "The Spider, Rising")
 				var/talismanschoice = input(H, "Choose your path", "Beasts of the North") as anything in talismans
 				switch(talismanschoice)

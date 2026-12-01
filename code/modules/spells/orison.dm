@@ -98,7 +98,7 @@
 	. = ..()
 	if (user.has_status_effect(/datum/status_effect/light_buff))
 		user.remove_status_effect(/datum/status_effect/light_buff)
-		user.visible_message(span_notice("[user] closes [user.p_their()] eyes, and the holy light surrounding them retreats into their chest and disappears."), span_notice("I relinquish the gift of [get_god_name(user.patron)]'s light."))
+		user.visible_message(span_notice("[user] closes [user.p_their()] eyes, and the holy light surrounding them retreats into their chest and disappears."), span_notice("I relinquish the gift of [get_god_name(user.get_display_patron())]'s light.")) // TA EDIT
 		return
 
 ////////////////////
@@ -163,10 +163,10 @@
 		return
 
 	if(!isliving(victim))
-		to_chat(caster, span_notice("Only living creachers can bear the blessing of [caster.patron.name]'s light."))
+		to_chat(caster, span_notice("Only living creachers can bear the blessing of [caster.get_display_patron()?.name]'s light.")) // TA EDIT
 		return
 
-	var/god_title = istype(caster.patron, /datum/patron/divine/undivided) ? "Ten Undivided" : "Blessed [caster.patron.name]"
+	var/god_title = istype(caster.patron, /datum/patron/divine/undivided) ? "Ten Undivided" : "Blessed [caster.get_display_patron()?.name]" // TA EDIT
 
 	if(victim != caster)
 		caster.visible_message(span_notice("[caster] reaches gently towards [victim], beads of light glimmering at [caster.p_their()] fingertips..."), span_notice("[god_title], I ask but for a light to guide the way..."))
@@ -214,7 +214,7 @@
 	if (victim == caster)
 		// give us a buff that makes our next spoken thing really loud and also cause any linked, un-muted scom to shriek out the phrase at a 15% chance
 		var/cast_time = 50 - (holy_skill * 5)
-		caster.visible_message(span_notice("[caster] lowers [caster.p_their()] head solemnly, whispered prayers spilling from [caster.p_their()] lips..."), span_notice("O holy [caster.patron.name], share unto me a sliver of your power..."))
+		caster.visible_message(span_notice("[caster] lowers [caster.p_their()] head solemnly, whispered prayers spilling from [caster.p_their()] lips..."), span_notice("O holy [caster.get_display_patron()?.name], share unto me a sliver of your power...")) // TA EDIT
 
 		if (!caster.has_status_effect(/datum/status_effect/thaumaturgy))
 			if (do_after(caster, cast_time, target = caster))
@@ -405,7 +405,7 @@
 			to_chat(caster, span_warning("[victim] is full."))
 			return
 
-		caster.visible_message(span_info("[caster] closes [caster.p_their()] eyes in prayer and extends a hand over [victim] as water begins to stream from [caster.p_their()] fingertips..."), span_notice("I utter forth a plea to [caster.patron.name] for succour, and hold my hand out above [victim]..."))
+		caster.visible_message(span_info("[caster] closes [caster.p_their()] eyes in prayer and extends a hand over [victim] as water begins to stream from [caster.p_their()] fingertips..."), span_notice("I utter forth a plea to [caster.get_display_patron()?.name] for succour, and hold my hand out above [victim]...")) // TA EDIT
 
 		var/holy_skill = caster.get_skill_level(/datum/skill/magic/holy)
 		var/drip_speed = 1.5 SECONDS
@@ -439,7 +439,7 @@
 			to_chat(caster, span_warning("I cannot soak this cloth any further"))
 			return
 		the_cloth.wet = holy_skill * 5
-		caster.visible_message(span_info("[caster] closes [caster.p_their()] eyes in prayer, beads of moisture coalescing in [caster.p_their()] hands to moisten [the_cloth]."), span_notice("I utter forth a plea to [caster.patron.name] for succour, and will moisture into [the_cloth]. I should be able to clean with it properly now."))
+		caster.visible_message(span_info("[caster] closes [caster.p_their()] eyes in prayer, beads of moisture coalescing in [caster.p_their()] hands to moisten [the_cloth]."), span_notice("I utter forth a plea to [caster.get_display_patron()?.name] for succour, and will moisture into [the_cloth]. I should be able to clean with it properly now.")) // TA EDIT
 		return water_moisten
 	else if (istype(victim, /obj/item/reagent_containers/powder/flour))
 		// these three should probably be abstracted but the type pathing here is a nightmare and it's only three cases for now so it's probably fine
@@ -455,7 +455,7 @@
 		the_mineral.wet(src, caster)
 		return
 	else if (istype(victim, /obj/structure/soil))
-		caster.visible_message(span_info("[caster] conjures water over the soil."), span_notice("I utter forth a plea to [caster.patron.name] for succour, and will moisture into the soil."))
+		caster.visible_message(span_info("[caster] conjures water over the soil."), span_notice("I utter forth a plea to [caster.get_display_patron()?.name] for succour, and will moisture into the soil.")) // TA EDIT
 		return
 	else
 		to_chat(caster, span_info("I'll need to find a container that can hold water."))
@@ -518,7 +518,7 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		return FALSE
 
 	if (!victim.Adjacent(caster))
-		to_chat(caster, span_info("I need to be closer to [victim] to grant them [get_god_name(caster.patron)]'s grace."))
+		to_chat(caster, span_info("I need to be closer to [victim] to grant them [get_god_name(caster.get_display_patron())]'s grace.")) // TA EDIT
 		return FALSE
 
 	// no converting NPCs. if they're SSD this may also trigger, but why are you trying to convert ssd players. also, no ping-ponging back and forth in a single round or converting patron-locked roles
@@ -550,10 +550,12 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 	if(alert(caster, "Do you wish to attempt to convert [new_convert]? THIS IS NOT SOMETHING TO BE DONE LIGHTLY. READ THE SPELL DESCRIPTION IF YOU DO NOT KNOW WHAT THIS DOES.", "FOCUS THE LIGHT", "Yes", "No") != "Yes")
 		return FALSE
 
-	visible_message(span_info("[src] whispers rapid prayers, performing a rite to bring [new_convert] before their patron's gaze..."), span_info("You whisper prayers to [get_god_name(caster.patron)], casting their gaze upon [new_convert]..."))
+	visible_message(span_info("[src] whispers rapid prayers, performing a rite to bring [new_convert] before their patron's gaze..."), span_info("You whisper prayers to [get_god_name(caster.get_display_patron())], casting their gaze upon [new_convert]...")) // TA EDIT
 	var/convert_message
 	if(istype(caster.patron, /datum/patron/old_god))
 		convert_message = "[caster.real_name] is trying to guide you onto PSYDON's path. Will you embrace Him, and forswear any lesser 'gods'?"
+	else if(caster.get_display_patron()?.mechanical_patron) // TA EDIT
+		convert_message = "[caster.real_name] is trying to guide you to [caster.get_display_patron()?.name]. Will you accept?" // TA EDIT
 	else if(is_tennite)
 		convert_message = "[caster.real_name] is trying to bring you into the Ten's embrace. Will you bask in Their light?"
 	else
@@ -567,11 +569,11 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 			if(/datum/patron/inhumen/baotha)
 				convert_message = "[caster.real_name] is trying to offer you Baotha's mercy. Will you indulge?"
 			else // this should not happen but if people add more gods and don't update this it's good to have a fallback
-				convert_message = "[caster.real_name] is trying to convert you to [get_god_name(caster.patron)]. Will you accept?"
+				convert_message = "[caster.real_name] is trying to convert you to [get_god_name(caster.get_display_patron())]. Will you accept?" // TA EDIT
 	convert_message += " THIS WILL CHANGE YOUR PATRON."
 	var/list/result = list()
 	var/list/poll_done = list()
-	if(!is_tennite && istype(caster.patron, new_convert.patron.type))
+	if(!is_tennite && caster.get_display_patron() == new_convert.get_display_patron()) // TA EDIT
 		poll_done += TRUE
 	else
 		INVOKE_ASYNC(src, PROC_REF(poll_conversion), new_convert, convert_message, result, poll_done)
@@ -583,6 +585,7 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 	// we have a player that has accepted and is valid for conversion: it's go time
 	var/datum/patron/new_patron = caster.patron.type
 	var/datum/patron/old_patron = new_convert.patron
+	var/datum/patron/old_display_patron = new_convert.get_display_patron() // TA EDIT
 	if(is_tennite && length(result)) // TA EDIT; tennites can convert to any tennite faith, since they're a package deal; inhumen are much more individualized
 		var/list/patrons_named = list()
 		for(var/path as anything in GLOB.patrons_by_faith[/datum/faith/divine])
@@ -591,14 +594,20 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 				continue
 			if(istype(patron, old_patron.type))
 				continue // no converting astratans to astrata
-			patrons_named[patron.name] = patron.type
+			var/datum/patron/display = caster.get_patron_aspect(patron.type) // TA EDIT
+			patrons_named[display?.name || patron.name] = patron.type // TA EDIT
 		new_patron = patrons_named[tgui_input_list(new_convert, "Which of the Ten calls to you most?", "THE GODS SMILE", patrons_named)]
 
+	if(!new_patron) // TA EDIT START
+		return FALSE
+	var/datum/patron/display_patron = caster.get_patron_aspect(new_patron) // TA EDIT END
 	if(ispath(new_patron, /datum/patron/divine/xylix))
 		caster.say(pick_assoc(GLOB.convert_incantations)) // just like torturing a xylixian has random lines from all the other gods, converting someone TO xylix will troll you as well
 		playsound(new_convert, 'sound/magic/mockery.ogg', 60, FALSE, -1) // so they know it didn't just bug out and this is, in fact, xylix playing a prank on you
+	else if(display_patron?.mechanical_patron) // TA EDIT START
+		caster.say("[display_patron.name], witness our pledge!")
 	else
-		caster.say(GLOB.convert_incantations[new_patron.type])
+		caster.say(GLOB.convert_incantations[new_patron]) // TA EDIT END
 
 	if(istype(new_convert.patron, /datum/patron/inhumen) && !ispath(new_patron, /datum/patron/inhumen) && length(result)) // TA EDIT; you're no longer a heretic
 		REMOVE_TRAIT(new_convert, TRAIT_HERESIARCH, TRAIT_GENERIC)
@@ -655,7 +664,9 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		new_convert.devotion.Destroy()
 
 	// basic god traits are swapped over here
-	new_convert.set_patron(new_patron)
+	new_convert.patron_culture = caster.patron_culture // TA EDIT START
+	new_convert.regional_patron = null
+	new_convert.set_patron(display_patron || new_patron) // TA EDIT END
 
 	if(!istype(new_convert.patron, /datum/patron/inhumen) && new_convert.mind.has_spell(/datum/action/cooldown/spell/convert_heretic))
 		new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/convert_heretic)
@@ -666,7 +677,7 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		if(!istype(new_convert.patron, /datum/patron/old_god)) // psydonites don't get new miracles, since psydonite "miracles" don't work like real miracles
 			new_devotion.grant_miracles(new_convert, saved_level, saved_devotion_gain, saved_max_progression)
 			if(had_blast)
-				var/blast_to_grant = (istype(new_convert.patron, /datum/patron/inhumen) ? /datum/action/cooldown/spell/projectile/divine_blast : /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
+				var/blast_to_grant = (istype(new_convert.patron, /datum/patron/inhumen) ? /datum/action/cooldown/spell/projectile/divine_blast/inhumen : /datum/action/cooldown/spell/projectile/divine_blast) // TA EDIT
 				new_convert.mind.AddSpell(new blast_to_grant)
 			// why are you like this
 			if(saved_level >= 3 && istype(new_convert.patron, /datum/patron/inhumen/zizo) && !new_convert.mind.has_spell(/datum/action/cooldown/spell/minion_mark))
@@ -684,13 +695,13 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 			caster.add_stress(/datum/stressevent/convert)*/ //TA EDIT END
 		new_convert.add_stress(/datum/stressevent/convert/recipient)
 
-	message_admins("CONVERSION: [caster.real_name] ([caster.ckey]) has converted [new_convert.real_name] ([new_convert.ckey]) to [new_convert.patron.name]")
-	log_game("CONVERSION: [caster.real_name] ([caster.ckey]) converted [new_convert.real_name] ([new_convert.ckey]) to [new_convert.patron.name]")
-	//to_chat(caster, span_danger("You've converted [new_convert.name] to follow [get_god_name(new_convert.patron)]!")) //TA EDIT
+	message_admins("CONVERSION: [caster.real_name] ([caster.ckey]) has converted [new_convert.real_name] ([new_convert.ckey]) to [new_convert.get_display_patron()?.name]") // TA EDIT
+	log_game("CONVERSION: [caster.real_name] ([caster.ckey]) converted [new_convert.real_name] ([new_convert.ckey]) to [new_convert.get_display_patron()?.name]") // TA EDIT
+	//to_chat(caster, span_danger("You've converted [new_convert.name] to follow [get_god_name(new_convert.get_display_patron())]!")) //TA EDIT
 	if(istype(new_convert.patron, /datum/patron/old_god))
-		to_chat(new_convert, span_danger("You feel divine energies shift as [get_god_name(old_patron)]'s blessings forsake you!")) // woe is you, blessed fool
+		to_chat(new_convert, span_danger("You feel divine energies shift as [get_god_name(old_display_patron || old_patron)]'s blessings forsake you!")) // woe is you, blessed fool // TA EDIT
 	else
-		to_chat(new_convert, span_danger("You feel divine energies shift as [get_god_name(old_patron)]'s blessings forsake you, and [get_god_name(new_convert.patron)]'s embrace envelops you!"))
+		to_chat(new_convert, span_danger("You feel divine energies shift as [get_god_name(old_display_patron || old_patron)]'s blessings forsake you, and [get_god_name(new_convert.get_display_patron())]'s embrace envelops you!")) // TA EDIT
 
 	if(istype(new_convert.patron, /datum/patron/inhumen) && !istype(old_patron, /datum/patron/inhumen)) // this is a heretic conversion: pass in the effects from the old heretic conversion spell
 		var/absolved = FALSE

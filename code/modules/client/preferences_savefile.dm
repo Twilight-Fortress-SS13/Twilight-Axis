@@ -836,12 +836,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	var/patron_typepath
 	S["selected_patron"]	>> patron_typepath
-	if(patron_typepath && GLOB.patronlist[patron_typepath]) // TA EDIT START
-		selected_patron = GLOB.patronlist[patron_typepath]
-	else
-		selected_patron = GLOB.patronlist[default_patron]
-		if(selected_patron)
-			WRITE_FILE(S["selected_patron"], selected_patron.type) // TA EDIT END
+	set_selected_patron(patron_typepath ? (GLOB.preference_patrons[patron_typepath] || GLOB.patronlist[patron_typepath]) : null) // TA EDIT START
+	validate_regional_patron()
+	if(get_display_patron()?.type != patron_typepath && get_display_patron())
+		WRITE_FILE(S["selected_patron"], get_display_patron()?.type) // TA EDIT END
 
 	var/list/tat_character_data
 	S["tat_build"] >> tat_character_data
@@ -1224,10 +1222,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	var/patron_typepath
 	S["selected_patron"] >> patron_typepath
-	if(patron_typepath && GLOB.patronlist[patron_typepath])
-		selected_patron = GLOB.patronlist[patron_typepath]
-	else
-		selected_patron = GLOB.patronlist[default_patron]
+	set_selected_patron(patron_typepath ? (GLOB.preference_patrons[patron_typepath] || GLOB.patronlist[patron_typepath]) : null) // TA EDIT
 
 
 	var/saved_virtue_type
@@ -1254,7 +1249,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	virtuetwo = load_clean_virtue(virtuetwo_data[1], virtuetwo_data[2])
 	virtue_origin = load_clean_virtue(origin_data[1], origin_data[2])
 	migrate_forgotten_empires_origin() // TA EDIT
-
+	validate_regional_patron() // TA EDIT
 
 	charflaws = list()
 	var/list/loaded_flaws
@@ -1322,7 +1317,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["job_subclass_preferences"], job_subclass_preferences) // TA EDIT START
 	WRITE_FILE(S["job_subclass_strict"], job_subclass_strict) // TA EDIT END
 	//Patron
-	WRITE_FILE(S["selected_patron"]		, selected_patron.type)
+	validate_regional_patron() // TA EDIT
+	WRITE_FILE(S["selected_patron"]		, get_display_patron()?.type) // TA EDIT
 
 	// Organs
 	var/list/packed_hair = list()
