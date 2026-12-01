@@ -41,8 +41,8 @@ GLOBAL_LIST_INIT(political_factions, init_political_factions())
 	examine_text = "A despicable neutral."
 	commoner_examine_text = "A neutral in the politics of this land."
 	self_examine_text = "A neutral in the politics of this land."
-	motto = "And irresolute princes, to avoid present dangers, generally follow the neutral path, and are generally ruined."
-	description = "By circumstances, or because you truly do not hold an opinion, you do not declare your allegiance to any of the existing political factions in Azuria. A normal path for a wandering sort, a peasant, or perhaps one of the Church. But a rather odd choice if you're a noble, for there is none as perfidious as one who refuses to choose any side. For the victorious shall build a bond of amity with those who were on their side out of gratitude, and should those you ally with lose, you shall be sheltered and aided by them when they are able, and you become companions on a fortune that may rise again."
+	motto = "Нерешительные правители, желая избежать ближайших опасностей, чаще всего идут нейтральным путём и чаще всего гибнут."
+	description = "В силу обстоятельств или потому, что у вас и в самом деле нет мнения, вы не заявляете о своей приверженности ни одной из политических фракций Азурии. Это обычный путь для странника, крестьянина или, пожалуй, служителя церкви. Но довольно странный выбор для дворянина: нет никого вероломнее того, кто отказывается выбирать сторону. Победители из благодарности скрепляют дружбу с теми, кто был на их стороне, а если ваши союзники проиграют, они укроют вас и помогут, когда окрепнут, и вы разделите судьбу, которая ещё может пойти в гору."
 
 	// Paraphrased from Machiavelli's The Prince
 
@@ -51,45 +51,45 @@ GLOBAL_LIST_INIT(political_factions, init_political_factions())
 	name = "Azurosa"
 	color_name = "Blue"
 	color = "#4a78d4"
-	wiki_url = "https://azurepeak.miraheze.org/wiki/Azuria#Azurosa_(Blue)"
-	motto = "Royal Power is the foundation of this country, and without a strong Court and army to back it up, the realm of Azuria will surely be destroyed by its many enemies."
-	description = "The faction of royal power. The Azurosa faction has been ascendant in Azurian politics ever since the War of the Valley. They believe in centralizing more power around the Grand Duke and their appointed court, dominated by the lower gentries and budding bureaucrats, and that under the Grand Duke's guidance Azuria will prosper forevermore."
-	members = "Nobles of the central Azurian court, budding bureaucrats, lower gentries, minor nobles and some burghers of Kingsfield, Kingshold and Rockhill, knights and retainers without land of their own, certain protectionist craftsmen"
-	goals = "Centralization, professionalization of Azuria's army and navy, taxation and land improvements"
+	wiki_url = "https://wiki.twilight-fortress-axis.ru/index.php?title=Великое_Герцогство_Азурия"
+	motto = "Азурия сильна нейтралитетом и верностью престолу. Пока Великий Герцог держит равновесие между Валорией и Грензельхофтом, долина остаётся тихой гаванью Западных Королевств."
+	description = "Фракция престола и действующего политического курса. Азуроса поддерживает власть Великого Герцога и Герцогского Совета и выступает за сохранение независимости и нейтралитета Герцогства, которому удалось остаться в стороне от Сумеречной Войны. Её сторонники считают, что Азурия, зажатая между Грензельхофтом и Валорийским торговым союзом, уцелеет, лишь пока не склоняется ни к одному из соседей, а потому не желают ни перемен в курсе двора, ни резких шагов во внешней политике."
+	members = "Придворные дворяне Сумеречной Оси, члены Герцогского Совета и их окружение, чиновники и служащие казны, мелкое и среднее дворянство, горожане Сумеречной Оси и Кингсфилда, рыцари на службе Великого Герцога, лейб-гвардия, гарнизоны Нортфорта и Лазурного Анклава, владельцы поместий Генавы, часть мастеров Азурийской Гильдии Мастеров"
+	goals = "Сохранение нынешнего политического курса, баланс во внешней политике между Валорией и Грензельхофтом, независимость и нейтралитет Герцогства, укрепление Кингсфилда и границ, стабильность казны, мирное сосуществование Церкви Десяти и Церкви Всеотца"
 
 /datum/political_faction/heartfelt
 	id = POLITICAL_FACTION_HEARTFELT
-	name = "Heartfelt"
-	color_name = "Red"
-	color = "#c43b3b"
-	wiki_url = "https://azurepeak.miraheze.org/wiki/Azuria#Heartfelt_(Red)"
-	motto = "Only through the strength of arms and the blood of the Heartfeltian has this country been saved from utter destruction. The rights of the armed nobility who protect the denizens of this land are paramount."
-	description = "The faction of decentralization. Once dominant for nearly two centuries since the end of the Anarchy, the Heartfelt faction was behind the stability of Azuria for the last two centuries, and its elective succession system. They believe that Royal Power is prone to being abused, and that the Azurosa faction's expansion of royal power will only lead to ruination. They hold that both the great magnates of Azuria and its cities and towns deserve autonomy, and that Azuria's frontier is best managed and defended by the valiant knights and armsmen who live there. The aftermath of the War of the Valley led to the Heartfelt faction abandoning its Psydonite members and becoming a bitter, staunchly Tennite faction."
-	members = "Nobles of Heartfelt, nobles with large landed estates in Rockhill and Central Azuria, knights and armsmen from the western part of Azuria, burghers of western and central Azuria"
-	goals = "Fortification rights, lower taxation for the \"Common defense of the realm\", restoring land grants for defenses, expulsion of the Inquisition"
+	name = "Kaiserstadt"
+	color_name = "Golden"
+	color = "#b78309"
+	wiki_url = "https://wiki.twilight-fortress-axis.ru/index.php?title=Великое_Герцогство_Азурия"
+	motto = "Кровь Великого Герцога восходит к Чёрной Империи, а сила Азурии держится на империи. Кто стоит рядом с Грензельхофтом, тому не страшны ни враги, ни время."
+	description = "Фракция, стремящаяся к сближению с Грензельхофтом. Её сторонники напоминают, что династия Великого Герцога происходит от дома Грензельхофт, что порох и артиллерия поступают в Кингсфилд из Империи, а Чёрная Империя - сильнейшая держава континента, чья защита надёжнее любых договоров. Они считают нейтралитет слабостью, которая рано или поздно обернётся для Азурии изоляцией, и видят будущее Герцогства в тесном союзе с Империей: торговом, военном и политическом, вплоть до признания за Грензельхофтом права голоса в делах долины. Противники упрекают их в желании превратить независимое Герцогство в вассала Империи."
+	members = "Дворяне с родственными и торговыми связями в Грензельхофте, офицеры и артиллеристы Кингсфилда, комендант и гарнизон Нортфорта, промышленники и рабочие Хагенвальда (в том числе выходцы из Грензельхофта), поставщики пороха и оружия, сторонники Имперской Церкви Одиннадцати, часть мастеров Азурийской Гильдии Мастеров, торгующих с грензельхофтскими лигами"
+	goals = "Политический, военный и торговый союз с Грензельхофтом, расширение поставок имперского пороха и вооружений, перенятие имперского опыта в организации армии и флота, привилегии для имперских купцов, признание особой связи династии Азурии с Домом Грензельхофт"
 
 /datum/political_faction/rosawood
 	id = POLITICAL_FACTION_ROSAWOOD
-	name = "Rosawood"
-	color_name = "White"
-	color = "#e8e4d8"
-	wiki_url = "https://azurepeak.miraheze.org/wiki/Azuria#Rosawood_(White)"
-	motto = "A stronger Azuria protects the elves from the dominion of Grenzelhoft, but only so much as it respects our right and our traditions."
-	description = "The Rosawood faction is led by the Count of Rosawood and, since the early 1400s, allied with the rising Azurian Trading Company. The merchants of the company and the Rossan elves found common cause in curbing excessive royal and noble power, and maintaining the autonomy of their interests. It is the only faction that can truly claim to be in favor of free trade, whereas the other two more dominant factions are more mercantilist in nature, seeing merchant interests as one way to further their own. The Rosawood faction has generally played kingmaker for most of Azuria's history, and may wish to see an elf or half-elf on the throne to secure their interests."
-	members = "Elves of Rosawood, Rhu Rosha, Eveswood, Azurian Trading Company, burghers and merchants interested in property rights and devolution of Crown powers"
-	goals = "City charters and merchant and elven privileges, continued recognition of Eveswood and Rosawood's autonomy and their right to manage their land, securing succession of elves or half-elven heirs or dukes"
+	name = "Republicani"
+	color_name = "Burgundy"
+	color = "#b51a37"
+	wiki_url = "https://wiki.twilight-fortress-axis.ru/index.php?title=Великое_Герцогство_Азурия"
+	motto = "Богатство Азурии создают её мастера и купцы, а не двор. Валория показала, что торговля и свободные города надёжнее трона и меча."
+	description = "Фракция, стремящаяся к сближению с Валорийским торговым союзом. Републикани восхищаются устройством городов-республик, где власть принадлежит советам и гильдиям, а не одному правителю. Они уверены, что будущее Азурии - в свободной торговле, ограничении властных полномочий герцогской короны и тесных связях с Валорией, куда уходят лучшие изделия азурийских мастеров, и с Валорийским Святым Престолом. Фракция особенно сильна среди эльфов и торгового люда, и нередко именно от её голоса зависит исход споров между двором и остальными силами долины. Недоброжелатели видят в ней партию купцов, готовых продать независимость Герцогства за выгодные контракты."
+	members = "Эльфы Розавуда, купцы и мастера Азурийской Гильдии Мастеров, торгующие с Валорией, горожане Пилигрима и Кингсфилда, торговцы Солтвика и Мрачного побережья, учёные и лекари Университета Азурии, сторонники Валорийской церкви Десяти, представители купеческих домов, заинтересованные в свободной торговле и гарантиях собственности"
+	goals = "Политическое и торговое сближение с Валорией, свободная торговля и защита прав собственности, городские хартии и льготы купцам и мастерам, сохранение самоуправления Розавуда и его права распоряжаться своими землями, ограничение власти короны над гильдиями и графствами"
 
 /datum/political_faction/benedictus
 	id = POLITICAL_FACTION_BENEDICTUS
-	name = "Benedictus"
-	color_name = "Green"
-	color = "#4f9a4f"
+	name = "Gloire"
+	color_name = "Silver"
+	color = "#c0c0c0"
 
-	wiki_url = "https://azurepeak.miraheze.org/wiki/Azuria#Benedictus"
-	motto = "Here, in Psydon's HOLIEST land, His faithful are few, yet we endure in the test of the faith. All will turn to the worship of the one true benevolent god of this world, so long as we persist."
-	description = "The Benedictus faction, or the greens as others call them, are the least established and the most recent of all political factions, having only really come into being after the War of the Valley in 1492. They also uniquely do not use a Rosa as their insignia. The aftermath of the war saw the Heartfelters abandon the cause of supporting Psydonite religious rights, tolerance and autonomy, and rendered the Psydonites of Azuria politically homeless. The arrival of the Inquisition gave a small amount of military and political backing to the Psydonites' cause - but also made them reviled by the rest of Azuria."
-	members = "Psydonites from all social and economic strata, possibly members of the Inquisition"
-	goals = "Rights of the Psydonite minority, survival at all cost"
+	wiki_url = "https://wiki.twilight-fortress-axis.ru/index.php?title=Великое_Герцогство_Азурия"
+	motto = "В десятинском герцогстве последователи Всеотца немногочисленны, но Он не оставит верных. Придёт день, и Азурия вернётся к вере в Единого Бога."
+	description = "Фракция псайдонитов, стремящаяся усилить влияние Учения Псайдона в Герцогстве, где господствует Церковь Десяти, и сблизить Азурию с Отавой. Она сложилась как политический приют для староверов, у которых нет покровителей среди светской знати. Её опорой служат крепости Ордена, соседние с Азурией, и магистр Инквизиции, чьё присутствие даёт фракции немного военной и политической поддержки, но делает её парией для многих. Другие силы Герцогства опасаются Глории, подозревая в ней орудие Отавы, а Церковь Десяти считает её угрозой Сумеречному Конкордату."
+	members = "Псайдониты всех сословий, староверы-беженцы, мастера пара и пороха, магистр Инквизиции и служители Ордена, выходцы из Отавы, часть обездоленных и гонимых, нашедших приют в долине"
+	goals = "Укрепление Учения Псайдона в Азурии, права и безопасность псайдонитского меньшинства, сближение Герцогства с Отавой, расширение полномочий Инквизиции, выживание веры любой ценой"
 	psydonite_only = TRUE
 
 /mob/living/carbon/human/proc/political_faction_seen_by(mob/viewer)
