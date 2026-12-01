@@ -629,6 +629,7 @@
 	var/datum/patron/regional_patron
 
 /datum/preferences/proc/get_display_patron()
+	RETURN_TYPE(/datum/patron)
 	return regional_patron || selected_patron
 
 /datum/preferences/proc/set_selected_patron(datum/patron/picked)
@@ -679,6 +680,7 @@
 	return get_regional_patron(patron_type, patron_culture) || GLOB.patronlist[patron_type]
 
 /mob/living/proc/get_display_patron()
+	RETURN_TYPE(/datum/patron)
 	return get_patron_aspect() || patron
 
 /mob/living/proc/get_gronn_amulet()
