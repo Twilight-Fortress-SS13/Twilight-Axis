@@ -29,6 +29,10 @@
 		/datum/sprite_accessory/wings/wide/spider,
 		/datum/sprite_accessory/wings/huge/dragon,
 		/datum/sprite_accessory/wings/large/harpyswept,
+		/datum/sprite_accessory/wings/sciss,
+		/datum/sprite_accessory/wings/sciss2,
+		/datum/sprite_accessory/wings/sciss3,
+		/datum/sprite_accessory/wings/huge/sciss4
 		)
 
 /datum/sprite_accessory/wings/wide/featheralt1
