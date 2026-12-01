@@ -16,7 +16,7 @@
 	advclass_cat_rolls = list(CTAG_ROYALGUARD = 20)
 	job_traits = list(TRAIT_NOBLE, TRAIT_STEELHEARTED, TRAIT_GUARDSMAN, TRAIT_EXPERT_HUNTER)
 	give_bank_account = TRUE
-	noble_income = 15
+	noble_rank = NOBLE_RANK_GENTRY
 	min_pq = 10
 	max_pq = null
 	round_contrib_points = 2
@@ -111,7 +111,7 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		var/weapons = list("Claymore","Great Mace","Battle Axe","Poleaxe","Estoc","Halberd","Stecher","Lucerne", "Partizan")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Claymore")
@@ -168,7 +168,7 @@
 			"Snouted Roundface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/snouted,
 			"None"
 		)
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
+		var/helmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmets)
 		if(helmchoice != "None")
 			head = helmets[helmchoice]
 
@@ -178,7 +178,7 @@
 			"Steel Cuirass"		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
 			"Fluted Cuirass"	= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
 		)
-		var/armorchoice = input(H, "Choose your armor.", "TAKE UP ARMOR") as anything in armors
+		var/armorchoice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMOR", armors)
 		armor = armors[armorchoice]
 
 		var/onhelm = list( //TA EDIT START
@@ -249,14 +249,14 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		var/weapons = list("Longsword","Flail","Warhammer","Sabre")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Longsword")
 				beltl = /obj/item/rogueweapon/scabbard/sword/noble
 				l_hand = /obj/item/rogueweapon/sword/long
 			if("Flail")
-				beltr = /obj/item/rogueweapon/flail/steel
+				beltr = /obj/item/rogueweapon/flail/sflail
 			if ("Warhammer")
 				beltr = /obj/item/rogueweapon/mace/warhammer/steel //This is one-handed and pairs well with shields, there are many better weapons w/ specials/reach now.
 			if("Sabre")
@@ -265,7 +265,7 @@
 
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail
 	pants = /obj/item/clothing/under/roguetown/chainlegs
-	backl = /obj/item/rogueweapon/shield/kite
+	backl = /obj/item/rogueweapon/shield/tower/metal
 	if(H.mind)
 		var/helmets = list(
 			"Pigface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
@@ -291,7 +291,7 @@
 			"Snouted Roundface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/snouted,
 			"None"
 		)
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
+		var/helmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmets)
 		if(helmchoice != "None")
 			head = helmets[helmchoice]
 
@@ -301,7 +301,7 @@
 			"Steel Cuirass"		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
 			"Fluted Cuirass"	= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
 		)
-		var/armorchoice = input(H, "Choose your armor.", "TAKE UP ARMOR") as anything in armors
+		var/armorchoice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMOR", armors)
 		armor = armors[armorchoice]
 
 		var/onhelm = list( //TA EDIT START
@@ -387,7 +387,7 @@
 			"Lance + Kite Shield",
 			"Halberd + Crossbow"
 		)
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Longsword + Crossbow")
@@ -417,7 +417,7 @@
 				beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
 			if("Lance + Kite Shield")
 				r_hand = /obj/item/rogueweapon/spear/lance
-				backl = /obj/item/rogueweapon/shield/kite
+				backl = /obj/item/rogueweapon/shield/tower/metal
 				H.adjust_skillrank_up_to(/datum/skill/combat/shields, 2, TRUE) // Let them skip dummy hitting
 
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail
@@ -450,7 +450,7 @@
 			"Snouted Roundface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/snouted,
 			"None"
 		)
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
+		var/helmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmets)
 		if(helmchoice != "None")
 			head = helmets[helmchoice]
 
@@ -460,7 +460,7 @@
 			"Steel Cuirass"		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
 			"Fluted Cuirass"	= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
 		)
-		var/armorchoice = input(H, "Choose your armor.", "TAKE UP ARMOR") as anything in armors
+		var/armorchoice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMOR", armors)
 		armor = armors[armorchoice]
 
 		var/onhelm = list( //TA EDIT START
@@ -537,8 +537,8 @@
 	if(H.mind)
 		var/weapons = list("Rapier + Longbow","Estoc + Recurve Bow","Stecher + Recurve Bow","Sabre + Buckler","Whip + Crossbow","Poleaxe + Sling", "Threaded Sword-Whip", "Shamshir + Pistol", "Rapier + Pistol")
 		var/armor_options = list("Light Armor", "Medium Armor", "Medium Cuirass")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		var/armor_choice = input(H, "Choose your armor.", "TAKE UP ARMS") as anything in armor_options
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
+		var/armor_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMS", armor_options)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Rapier + Longbow")
@@ -644,7 +644,7 @@
 			"None"
 		)
 
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
+		var/helmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmets)
 		if(helmchoice != "None")
 			head = helmets[helmchoice]
 
@@ -690,6 +690,7 @@
 	traits_applied = list(TRAIT_HEAVYARMOR)
 
 	subclass_stashed_items = list("Ducal Caparison" = /obj/item/caparison/azure)
+	subclass_languages = list(/datum/language/oldazurian)
 	extra_context = "This class gains Master skill in their weapon of choice. Receives Azurean Caparison in its stash."
 
 	subclass_stats = list(
@@ -745,6 +746,7 @@
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/knight]
 
 	add_verb(H, /mob/proc/haltyell)
+	add_verb(H, /mob/living/carbon/human/proc/remember_ruler_title)
 
 	SStreasury.grant_savings(ECONOMIC_RICH, H)
 
@@ -762,7 +764,7 @@
 		"Sabre",
 		"Lance",
 		)
-	var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 	H.set_blindness(0)
 	switch(weapon_choice)
 		if("Edict & Aegis (Sabre & Buckler)")
@@ -798,7 +800,7 @@
 			beltr = /obj/item/rogueweapon/scabbard/sword/royal
 		if("Flail")
 			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_MASTER, TRUE)
-			beltr = /obj/item/rogueweapon/flail/steel
+			beltr = /obj/item/rogueweapon/flail/sflail
 		if("Sabre")
 			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
 			beltr = /obj/item/rogueweapon/scabbard/sword/royal
@@ -812,10 +814,10 @@
 			"Crossbow",
 			"Recurve Bow",
 		)
-		var/secondary_choice = input(H, "Choose your secondary.", "TAKE UP ARMS") as anything in secondary
+		var/secondary_choice = tgui_input_list(H, "Choose your secondary.", "TAKE UP ARMS", secondary)
 		switch(secondary_choice)
 			if("Kite Shield")
-				backl = /obj/item/rogueweapon/shield/kite
+				backl = /obj/item/rogueweapon/shield/tower/metal
 			if("Crossbow")
 				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, 4, TRUE)
 				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
@@ -831,7 +833,7 @@
 		"Fluted Cuirass",
 		"Champion's Plate"
 	)
-	var/armorchoice = input(H, "Choose your armor.", "TAKE UP ARMOR") as anything in armors
+	var/armorchoice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMOR", armors)
 	switch(armorchoice)
 		if("Brigandine")
 			armor = /obj/item/clothing/suit/roguetown/armor/brigandine/retinue
@@ -853,7 +855,7 @@
 			"Banneret's Snouted Bascinet"	= /obj/item/clothing/head/roguetown/helmet/heavy/banneret/bascinet,
 			"None"
 		)
-		var/bannerethelmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in bannerethelms
+		var/bannerethelmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", bannerethelms)
 		if(bannerethelmchoice != "None")
 			head = bannerethelms[bannerethelmchoice]
 		return
@@ -885,7 +887,7 @@
 		"Snouted Roundface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/snouted,
 		"None"
 	)
-	var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
+	var/helmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmets)
 	if(helmchoice != "None")
 		head = helmets[helmchoice]
 

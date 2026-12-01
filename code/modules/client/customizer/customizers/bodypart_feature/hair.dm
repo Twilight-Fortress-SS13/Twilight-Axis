@@ -1103,6 +1103,28 @@
 		/datum/sprite_accessory/hair/head/ziegler,
 		/datum/sprite_accessory/hair/head/zoey,
 		/datum/sprite_accessory/hair/head/zone,
+		/datum/sprite_accessory/hair/head/berserker, // TA EDIT START
+		/datum/sprite_accessory/hair/head/chair_manbun,
+		/datum/sprite_accessory/hair/head/chair_ponytail6,
+		/datum/sprite_accessory/hair/head/courtier,
+		/datum/sprite_accessory/hair/head/druid,
+		/datum/sprite_accessory/hair/head/fatherless_elf_f,
+		/datum/sprite_accessory/hair/head/female,
+		/datum/sprite_accessory/hair/head/heroic,
+		/datum/sprite_accessory/hair/head/messy_f,
+		/datum/sprite_accessory/hair/head/miner,
+		/datum/sprite_accessory/hair/head/mysterious_elf,
+		/datum/sprite_accessory/hair/head/neuter,
+		/datum/sprite_accessory/hair/head/plain_f,
+		/datum/sprite_accessory/hair/head/scribe,
+		/datum/sprite_accessory/hair/head/shortmessy,
+		/datum/sprite_accessory/hair/head/shrine_f,
+		/datum/sprite_accessory/hair/head/spikyponytail,
+		/datum/sprite_accessory/hair/head/tied_f,
+		/datum/sprite_accessory/hair/head/tiedlong,
+		/datum/sprite_accessory/hair/head/warrior,
+		/datum/sprite_accessory/hair/head/woodsman_elf,
+		/datum/sprite_accessory/hair/head/zybantu, // TA EDIT END
 
 		//TA Hairs
 		/datum/sprite_accessory/hair/head/ta/dreadlocks_accurate, // TA EDIT START
@@ -1431,6 +1453,8 @@
 		/datum/sprite_accessory/hair/head/wisp,
 		/datum/sprite_accessory/hair/head/ziegler,
 		/datum/sprite_accessory/hair/head/zone,
+		/datum/sprite_accessory/hair/head/shortmessy, // TA EDIT
+		/datum/sprite_accessory/hair/head/spikyponytail, // TA EDIT
 		)
 
 
