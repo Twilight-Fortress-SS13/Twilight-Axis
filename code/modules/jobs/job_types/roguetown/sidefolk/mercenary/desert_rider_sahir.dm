@@ -43,10 +43,10 @@
 	// Gear - same as Almah, with a chosen martial focus + scholar's pouch
 	head = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen
 	neck = /obj/item/clothing/neck/roguetown/gorget/copper
-	mask = /obj/item/clothing/mask/rogue/facemask/copper
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/paalloy
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/raneshen
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/raneshen
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/copper
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
 	gloves = /obj/item/clothing/gloves/roguetown/angle
 	pants = /obj/item/clothing/under/roguetown/trou/leather/pontifex/raneshen
 	shoes = /obj/item/clothing/shoes/roguetown/shalal
