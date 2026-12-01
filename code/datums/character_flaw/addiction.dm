@@ -84,7 +84,7 @@
 	if(oldsated)
 		if(next_sate && world.time >= next_sate)
 			for(var/datum/charflaw/addiction/vice in H.charflaws) // TA EDIT START
-				if(vice != src && !vice.sated)
+				if(vice != src && !vice.sated && !istype(vice, /datum/charflaw/addiction/lovefiend))
 					next_sate = world.time + (5 MINUTES)
 					return // TA EDIT END
 			sated = FALSE
