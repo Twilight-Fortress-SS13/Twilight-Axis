@@ -4,10 +4,12 @@
 	recharge_time = 2 MINUTES
 
 /datum/status_effect/buff/druqks/eora
+	duration = 25 SECONDS
 	effectedstats = list(STATKEY_INT = -1,STATKEY_SPD = -4)
 
 /datum/status_effect/buff/drunk/eora
 	effectedstats = list(STATKEY_INT = -2,STATKEY_WIL = -1)
+	duration = 25 SECONDS
 
 // MASS BOND
 /datum/status_effect/buff/mass_eora_bond
@@ -99,7 +101,7 @@
 			BP = C.get_bodypart(BODY_ZONE_CHEST)
 		BP.receive_damage(shared_damage, 0)
 		C.update_damage_overlays()
-		if(prob(15))
+		if(prob(damage))
 			C.visible_message(span_danger("[C]'s wounds bleed profusely!"))
 			BP.add_wound(/datum/wound/bite/small)
 
@@ -116,7 +118,7 @@
 			BP = C.get_bodypart(BODY_ZONE_CHEST)
 		BP.receive_damage(shared_damage, 0)
 		C.update_damage_overlays()
-		if(prob(15))
+		if(prob(damage))
 			C.visible_message(span_danger("[C]'s wounds bleed profusely!"))
 			BP.add_wound(/datum/wound/dynamic/burn)
 
