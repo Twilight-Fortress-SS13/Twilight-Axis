@@ -3,17 +3,104 @@
 /obj/effect/proc_holder/spell/invoked/eora_blessing
 	recharge_time = 2 MINUTES
 
-/obj/effect/proc_holder/spell/invoked/eoracurse
-	releasedrain = 25
-	recharge_time = 15 SECONDS
+/datum/action/cooldown/spell/miracle/eoran_curse
+	name = "Eora's Curse"
+	desc = "Cast a curse on the living, punishing them for every hit they make!"
+	background_icon = 'icons/mob/actions/eoramiracles.dmi'
+	button_icon = 'icons/mob/actions/eoramiracles.dmi'
+	button_icon_state = "curse2"
+	cast_range = 5
+	cooldown_time = 45 SECONDS
+	spell_color = "#b74ae2"
+	invocations = list("Eora, stop the violence!")
+	sound = 'sound/magic/whiteflame.ogg'
+	invocation_type = INVOCATION_WHISPER
+	click_to_activate = TRUE
+	self_cast_possible = FALSE
+	primary_resource_cost = SPELLCOST_MIRACLE_MINOR
+	secondary_resource_cost = SPELLCOST_MINOR_PROJECTILE
+	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z | SPELL_REQUIRES_NO_ANTIMAGIC
 
-/datum/status_effect/buff/druqks/eora
-	duration = 25 SECONDS
-	effectedstats = list(STATKEY_INT = -2,STATKEY_SPD = -2)
+/datum/action/cooldown/spell/miracle/eoran_curse/cast(atom/cast_on)
+	. = ..()
+	if(!istype(owner, /mob/living/carbon/human))
+		return FALSE
 
-/datum/status_effect/buff/drunk/eora
-	effectedstats = list(STATKEY_STR = -2)
-	duration = 25 SECONDS
+	var/mob/living/spelltarget = cast_on
+
+	if(!isliving(spelltarget))
+		return FALSE
+
+	if(HAS_TRAIT(spelltarget, TRAIT_PSYDONITE))
+		spelltarget.visible_message(span_info("[spelltarget] stirs for a moment, the miracle dissipates."), span_blue("A dull warmth swells in your heart, only to fade as quickly as it arrived."))
+		owner.playsound_local(owner, 'sound/magic/PSY.ogg', 100, FALSE, -1)
+		playsound(spelltarget, 'sound/magic/PSY.ogg', 100, FALSE, -1)
+		return TRUE
+
+	if(spelltarget.has_status_effect(/datum/status_effect/debuff/eoran_curse))
+		return FALSE
+
+	spelltarget.apply_status_effect(/datum/status_effect/debuff/eoran_curse)
+	to_chat(spelltarget, span_eora("EORA is WATCHING over YOU... IF YOU HURT SOMEONE, it WILL be WORSE!"))
+	return TRUE
+
+/datum/status_effect/debuff/eoran_curse
+	id = "eoran_curse"
+	status_type = STATUS_EFFECT_UNIQUE
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/eoran_curse
+	duration = 20 SECONDS
+	var/hit_amount = 0
+
+/datum/status_effect/debuff/eoran_curse/on_apply()
+	. = ..()
+	RegisterSignal(owner, COMSIG_MOB_ITEM_ATTACK, PROC_REF(on_item_attack))
+	RegisterSignal(owner, COMSIG_MOB_ATTACK_HAND, PROC_REF(on_hand_attack))
+
+/datum/status_effect/debuff/eoran_curse/on_remove()
+	. = ..()
+	UnregisterSignal(owner, COMSIG_MOB_ITEM_ATTACK)
+	UnregisterSignal(owner, COMSIG_MOB_ATTACK_HAND)
+	if(hit_amount > 0)
+		owner.apply_status_effect(/datum/status_effect/debuff/eoran_curse_stage_two, hit_amount)
+		to_chat(owner, span_eora("YOU'VE BEEN TOO EVIL.. THE WEIGHT OF YOUR VIOLENCE IS NOW YOUR PROBLEM!"))
+
+/datum/status_effect/debuff/eoran_curse/proc/on_item_attack(mob/living/source, mob/living/target, mob/living/user, obj/item/weapon)
+	SIGNAL_HANDLER
+	if(!isliving(target) || target == owner || target.stat == DEAD)
+		return
+
+	hit_amount += 1
+	to_chat(owner, span_eora("EORA is WATCHING over YOU... the MORE YOU ATTACK, the HEAVIER WEIGHT!"))
+
+/datum/status_effect/debuff/eoran_curse/proc/on_hand_attack(mob/living/carbon/human/source, mob/living/carbon/human/attacker, mob/living/carbon/human/target, datum/martial_art/attacker_style)
+	SIGNAL_HANDLER
+	if(!isliving(target) || target == owner || target.stat == DEAD)
+		return
+
+	hit_amount += 1
+	to_chat(owner, span_eora("EORA is WATCHING over YOU... the MORE YOU ATTACK, the HEAVIER WEIGHT!"))
+
+/atom/movable/screen/alert/status_effect/debuff/eoran_curse
+	name = "Eora's Curse"
+	desc = "EORA is WATCHING over YOU... IF YOU HURT SOMEONE, it WILL be WORSE!"
+
+/datum/status_effect/debuff/eoran_curse_stage_two
+	id = "eoran_curse"
+	status_type = STATUS_EFFECT_UNIQUE
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/eoran_curse_stage_two
+	duration = 60 SECONDS
+	var/hit_amount = 0
+
+/datum/status_effect/debuff/eoran_curse_stage_two/on_creation(mob/living/new_owner, new_hit_amount)
+	hit_amount = new_hit_amount
+	if(hit_amount > 5)
+		hit_amount = 5
+	effectedstats = list(STATKEY_SPD = -hit_amount, STATKEY_STR = -hit_amount, STATKEY_LCK = -hit_amount)
+	return ..()
+
+/atom/movable/screen/alert/status_effect/debuff/eoran_curse_stage_two
+	name = "Eora's Curse"
+	desc = "Eora has punished you for your violence..."
 
 // MASS BOND
 /datum/status_effect/buff/mass_eora_bond
