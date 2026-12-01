@@ -193,7 +193,7 @@
 	w_class = WEIGHT_CLASS_TINY
 	throw_speed = 1
 	throw_range = 3
-	equip_delay_other = 10 SECONDS
+	equip_delay_other = 5 SECONDS // TA EDIT - ORIGINAL: 10 SECONDS
 	// Pretty fragile
 	max_integrity = 150
 
