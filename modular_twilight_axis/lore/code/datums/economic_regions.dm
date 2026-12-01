@@ -4,7 +4,7 @@
 
 /datum/economic_region/rosawood
 	name = "Rosawood"
-	description = "The last vassal of Azuria still ruled by an elven lord with a majority elven population. An elven enclave on a peninsula jutting north of Mount Decapitation, alongside a narrow strip of infertile coastal woodland known as the Southern Rosawood. Access is largely by sea. Lumber is exported from the southern edge. The county is unusually, almost magically cold, its growing season barely three months a yil. Its inhabitants feed themselves on those three months of harvest, supplemented by fish from the northern sea, though it never produces or exports enough to supply Azuria. The overland route through the passes below Decapitation is passable, but slow, and fraught with rogue Black Oaks. And the elves prefer it that way. Some say, the beautiful white cloaks of the Rosawood Count, are woven in the same manner as those of the Black Oaks, notorious mercenaries that are barely tolerated the Crown. As for any allegations of collusion, the Count of Rosawood has always been quick to deny them, and the Crown has never found any evidence to the contrary."
+	description = "The last county of Azuria still ruled by an elven lord with a majority elven population. An elven enclave on a peninsula jutting north of Mount Decapitation, alongside a narrow strip of infertile coastal woodland known as the Southern Rosawood. Access is largely by sea. Lumber is exported from the southern edge. The county is unusually, almost magically cold, its growing season barely three months a yil. Its inhabitants feed themselves on those three months of harvest, supplemented by fish from the northern sea, though it never produces or exports enough to supply Azuria. The overland route through the passes below Decapitation is passable, but slow, and fraught with rogue Black Oaks. And the elves prefer it that way. Some say, the beautiful white cloaks of the Rosawood Count, are woven in the same manner as those of the Black Oaks, notorious mercenaries that are barely tolerated the Crown. As for any allegations of collusion, the Count of Rosawood has always been quick to deny them, and the Crown has never found any evidence to the contrary."
 
 /datum/economic_region/rockhill
 	name = "Genava"
@@ -37,3 +37,32 @@
 /datum/economic_region/hagenwald
 	name = "Hagenwald"
 	description = "The industrial heart of Azuria, sitting on the northern face of Mount Decapitation, where Daftsmarch's ore is taken by mules to be smelted, refined, and forged. Hagenwald produces nearly every ingot of iron, steel, copper, and tin the kingdom uses - without its furnaces, Azuria's smiths would be reduced to working scrap. The town's wealth is built on coppiced woodland that flanks it on three sides, cut and re-cut on a generational rotation so the fire never go out. Its workforce is half Grenzelhoftian by descent, drawn over the centuries by wages, and the streets are perpetually grey with soot. The Crown garrisons it quietly."
+
+/datum/economic_region/eveswood
+	name = "Eveswood"
+	description = "The forest of Eveswood lies in the north-west of the Azurian Valley, beyond the Azure Enclave. It is larger than Rosawood to the east, yet poorer, with thin and stony soil. It is considered the ancestral homeland of the valley's elves and forms a barony ruled by a Highwarden, who swears fealty directly to the Grand Duke rather than to the Count of Rosawood."
+
+/datum/economic_region/rhu_rosha
+	name = "Rhu Rosha"
+	description = "Rhu Rosha, called North Rosawood on Azurian maps, is the arable peninsula that juts out north of Mount Decapitation. It is a barony of the County of Rosawood and is home to the harbor town of Calrosh. The land is unnaturally cold, colder than anywhere else in the Duchy, with a short growing season. This same cold, however, brings an unnaturally rich fishery to its shore."
+
+/datum/economic_region/south_syons
+	name = "Southspur"
+	description = "The Southspur is the mountain wall south of Kingsfield. Together with the western ridges it seals the valley off from the rest of the continent, and its passes are almost impassable by land. The barony is held of the Crown and answers to the Marshal at Kingsfield. Its valleys and foothills are home to the Earii, highlanders who have lived a transhumant life for centuries, herding sheep between the spurs and the alluvial plains of the River Azur."
+
+/datum/economic_region/north_syons
+	name = "Sunhollow"
+	description = "The sheltered valleys of Sunhollow lie in the western mountains, behind ridges that keep out the cold winds of the Azure Basin. Their climate is unusually pleasant, said to be warmed by the heat of the mountain itself, which makes them a rare place in the Duchy for citrus and apple orchards. Saiga herds graze the slopes beside Earii settlements. The barony is held of the Crown, and its roads are watched over by the garrison of the Azure Enclave."
+
+/datum/economic_region/dalesworth
+	name = "Dalesworth"
+	description = "The barony of Dalesworth is a peaceful agricultural land on the lower reach of the River Azur, a day's ride west of Kingsfield. It is centred on Wendale, an ordinary riverine market town best known for the Wendale Academy, a college of the University of Azuria bound by the Covenant of Noc and Pestra. Since the last Baron of Dalesworth died without an heir, Wendale has held ducal immediacy, and its Lord Mayor rules the barony, collecting taxes and tithes on behalf of the Church of the Ten and the Crown."
+
+/datum/economic_region/avondale
+	name = "Avondale"
+	description = "The barony of Avondale is a triangular tract of land between the western ridges and the River Azur, west of the Azure Enclave. It has the highest elven, half-elven and elvish ancestry in the Duchy outside Rosawood and Eveswood, a legacy of the Great Migration out of Eveswood. It is ruled by the Baron of Avondale from the castle of Aberavon. In matters of defence the Baron answers to the castellan of the Azure Enclave."
+
+/datum/economic_region/bewmarch
+	name = "Bewmarch"
+	description = "Bewmarch is the border march at the far end of the coastal road, the only land route out of the valley. It was carved out by the agreement that admitted the Inquisition into the Duchy: the Order received the right to keep a Psydonite enclave on the road, and the toll collected at Vaucourt is split in half between the Crown and the Order. Vaucourt, its seat, is the most prominent Psydonite settlement in Azuria and retains a distinctively Otavan style. The barony has no notable specialised export except cheese and wine, which are often traded beyond the border and resold as Otavan wine and cheese."
+
