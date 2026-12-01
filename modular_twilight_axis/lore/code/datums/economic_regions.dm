@@ -66,3 +66,42 @@
 	name = "Bewmarch"
 	description = "Bewmarch is the border march at the far end of the coastal road, the only land route out of the valley. It was carved out by the agreement that admitted the Inquisition into the Duchy: the Order received the right to keep a Psydonite enclave on the road, and the toll collected at Vaucourt is split in half between the Crown and the Order. Vaucourt, its seat, is the most prominent Psydonite settlement in Azuria and retains a distinctively Otavan style. The barony has no notable specialised export except cheese and wine, which are often traded beyond the border and resold as Otavan wine and cheese."
 
+// Eveswood, Rhu Rosha
+/datum/trade_subroute/rossan_coast
+	name = "Elven Coast"
+	route = /datum/trade_route/northern_seaway
+
+// Rosawood, Genava
+/datum/trade_subroute/eastern_shores
+	name = "North-Eastern Valley"
+	route = /datum/trade_route/northern_seaway
+
+// Kingsfield, Saltwick
+/datum/trade_subroute/kingsfield_circuit
+	name = "Kingsfield Circuit"
+	route = /datum/trade_route/southern_seaway
+
+// Bleakcoast, Southspur
+/datum/trade_subroute/southern_shore
+	name = "South-Eastern Valley"
+	route = /datum/trade_route/southern_seaway
+
+// Hagenwald, Sunhollow
+/datum/trade_subroute/syonic_passes
+	name = "Headless Passes"
+	route = /datum/trade_route/ore_road
+
+// Daftsmarch, Blackholt
+/datum/trade_subroute/terrorbog_causeway
+	name = "Terrorbog Causeway"
+	route = /datum/trade_route/ore_road
+
+// Dalesworth, Avondale
+/datum/trade_subroute/riverine_azuria
+	name = "Azur Vale"
+	route = /datum/trade_route/river_azur
+
+// Northfort, Azure Enclave, Bewmarch
+/datum/trade_subroute/east_bank_of_arwin
+	name = "Border Marches"
+	route = /datum/trade_route/river_azur
