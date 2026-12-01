@@ -42,3 +42,25 @@
 /datum/sprite_accessory/wings/wide/featheralt2
 	name = "Feathery Alt 2"
 	icon_state = "featheryalt2"
+
+/datum/sprite_accessory/wings/sciss
+	name = "wretched"
+	icon = 'modular_twilight_axis/icons/mob/wings_clipped.dmi'
+	icon_state = "sciss"
+
+/datum/sprite_accessory/wings/sciss2
+	name = "torned"
+	icon = 'modular_twilight_axis/icons/mob/wings_clipped.dmi'
+	icon_state = "sciss2"
+
+/datum/sprite_accessory/wings/sciss3
+	name = "torned"
+	icon = 'modular_twilight_axis/icons/mob/wings_clipped.dmi'
+	icon_state = "sciss3"
+
+/datum/sprite_accessory/wings/huge/sciss4
+	name = "torned angel"
+	icon = 'modular_twilight_axis/icons/mob/wings_clipped_huge.dmi'
+	relevant_layers = list(BODY_BEHIND_LAYER, BODY_ADJ_LAYER, BODY_FRONT_LAYER)
+	icon_state = "sciss4"
+	can_hide = TRUE
