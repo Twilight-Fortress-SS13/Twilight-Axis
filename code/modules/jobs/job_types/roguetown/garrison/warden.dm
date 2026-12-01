@@ -124,6 +124,7 @@
 				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
 				H.adjust_skillrank_up_to(/datum/skill/combat/slings, SKILL_LEVEL_EXPERT, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
+				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_JOURNEYMAN, TRUE)
 				H.change_stat(STATKEY_SPD, -1)
 				H.change_stat(STATKEY_STR, 1)
 
