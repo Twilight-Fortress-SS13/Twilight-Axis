@@ -1,6 +1,6 @@
 GLOBAL_LIST_INIT(default_ruler_styles, list(
 	"Lord of Lords of the Azurian Valley and Duke of Twilight Axis",
-	"Heir of the Grenzelhoft Dynasty",
+	"Scion of the Grenzelhoft Dynasty",
 	"Suzerain of Kingsfield, Blackholt, Hagenwald, Saltwick, Rosewood, Genava, Eveswood and Daftsmarch",
 	"Lord Protector of Sunhollow and Dalesworth",
 	"Banneret of the Bleakcoast, Northfort, and the Azure Enclave",
@@ -10,7 +10,7 @@ GLOBAL_LIST_INIT(default_ruler_styles, list(
 
 GLOBAL_LIST_INIT(default_ruler_old_styles, list(
 	"King of Kings of the Azurian Valley and Duke of Twilight Axis",
-	"Heir of the Grenzelhoft Dynasty",
+	"Scion of the Grenzelhoft Dynasty",
 	"Suzerain of Kingsfield, Blackholt, Hagenwald, Saltwick, Rosewood, Genava, Eveswood, and Daftsmarch",
 	"King Emeritus of Sunhollow and Dalesworth",
 	"Banneret of the Bleakcoast, Northfort, and the Azure Enclave",
