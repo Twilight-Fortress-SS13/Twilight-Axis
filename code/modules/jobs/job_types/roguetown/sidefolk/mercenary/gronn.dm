@@ -89,7 +89,7 @@
 				H.adjust_skillrank_up_to(/datum/skill/combat/knives, 3, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, 4, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, 3, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, 2, TRUE)
+				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, 3, TRUE) //TA EDIT, всем более-менее силовым классам, надо выдавать тройку в анармеде.
 				H.change_stat(STATKEY_STR, 2)
 				H.change_stat(STATKEY_PER, 2) //You technically wield a shortsword
 				H.change_stat(STATKEY_WIL, 2)
@@ -109,8 +109,8 @@
 				neck = /obj/item/clothing/neck/roguetown/coif/heavypadding
 				H.adjust_skillrank_up_to(/datum/skill/combat/axes, 2, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, 3, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, 3, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, 2, TRUE)
+				//H.adjust_skillrank_up_to(/datum/skill/combat/shields, 3, TRUE) //TA EDIT, мне показалось странным что доджер имеет щит.
+				H.adjust_skillrank_up_to(/datum/skill/combat/knives, 3, TRUE) //TA EDIT
 				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, 4, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, 3, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, 2, TRUE)
@@ -153,7 +153,7 @@
 		STATKEY_INT = 2,
 		STATKEY_CON = 3,
 		STATKEY_PER = -1, //CAN'T SEE SHIT OUTTA THIS THING!!
-		STATKEY_SPD = -3 //SLOW AND UNWIELDY
+		STATKEY_SPD = -2 //SLOW AND UNWIELDY //TA EDIT
 	)
 	subclass_skills = list(
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
@@ -161,7 +161,7 @@
 		/datum/skill/craft/crafting = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/tanning = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/labor/fishing = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/misc/swimming = SKILL_LEVEL_EXPERT, //All of you can suck my dick they're SEAMEN
+		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN, //TA EDIT, no fishman in heavy armor
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
