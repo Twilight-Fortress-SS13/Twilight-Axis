@@ -36,7 +36,7 @@
 	backr = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
 		/obj/item/roguekey/mercenary,
-		/obj/item/flashlight/flare/torch,
+		/obj/item/flashlight/flare/torch/lantern,
 		/obj/item/rogueweapon/huntingknife/idagger/steel,
 		/obj/item/storage/belt/rogue/pouch/coins/poor,
 		/obj/item/rogueweapon/whip/nagaika,
@@ -67,7 +67,7 @@
 				H.adjust_skillrank(/datum/skill/combat/knives, 3, TRUE)
 				H.adjust_skillrank(/datum/skill/misc/athletics, 3, TRUE)
 				H.adjust_skillrank(/datum/skill/combat/wrestling, 3, TRUE)
-				H.adjust_skillrank(/datum/skill/combat/unarmed, 2, TRUE)
+				H.adjust_skillrank(/datum/skill/combat/unarmed, 3, TRUE) //TA EDIT +1 unarmed
 				H.adjust_skillrank(/datum/skill/misc/tracking, 2, TRUE)
 				H.change_stat(STATKEY_STR, 2)
 				H.change_stat(STATKEY_WIL, 1)
@@ -100,7 +100,7 @@
 				H.adjust_skillrank(/datum/skill/combat/knives, 2, TRUE)
 				H.adjust_skillrank(/datum/skill/misc/athletics, 4, TRUE)
 				H.adjust_skillrank(/datum/skill/combat/wrestling, 3, TRUE)
-				H.adjust_skillrank(/datum/skill/combat/unarmed, 2, TRUE)
+				H.adjust_skillrank(/datum/skill/combat/unarmed, 3, TRUE) //TA EDIT +1 unarmed
 				H.adjust_skillrank_up_to(/datum/skill/craft/carpentry, 2, TRUE)		//To avoid virtue cheese
 				H.adjust_skillrank_up_to(/datum/skill/craft/crafting, 2, TRUE)		//Ditto
 				H.adjust_skillrank_up_to(/datum/skill/labor/mining, 3, TRUE)		//Ditto
