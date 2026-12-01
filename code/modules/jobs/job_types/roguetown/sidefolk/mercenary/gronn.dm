@@ -30,6 +30,7 @@
 	//Universal gear
 	backl = /obj/item/storage/backpack/rogue/satchel/black
 	belt = /obj/item/storage/belt/rogue/leather
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy //TA EDIT
 	beltl = /obj/item/storage/belt/rogue/pouch/coins/poor
 	backpack_contents = list(
 		/obj/item/flashlight/flare/torch/metal = 1,
@@ -127,7 +128,7 @@
 					switch(weapon_choice)
 						if("Handclaws")
 							H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
-							l_hand = /obj/item/rogueweapon/handclaw //You dont get the insane fucking steel or the special Iskarn ones
+							l_hand = /obj/item/rogueweapon/handclaw/steel //You dont get the insane fucking steel or the special Iskarn ones //он очень грустно выглядел с железными когтями.
 						if("Dual Handaxes")
 							H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
 							r_hand = /obj/item/rogueweapon/stoneaxe/handaxe
@@ -181,6 +182,7 @@
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/gronn
 	gloves = /obj/item/clothing/gloves/roguetown/plate/iron/gronn
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/iron/gronn
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy //TA EDIT
 	cloak = /obj/item/clothing/cloak/volfmantle			//Aura farming.
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron //Weakspot.
 	pants = /obj/item/clothing/under/roguetown/platelegs/iron/gronn
