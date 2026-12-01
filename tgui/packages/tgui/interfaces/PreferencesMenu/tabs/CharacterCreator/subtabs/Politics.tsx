@@ -29,7 +29,7 @@ const FACTION_HELP =
   "Your faction will always apply to your character. It is always visible to other nobles if you're a noble, but otherwise only to people of the same faction.";
 
 const ESTATE_HELP =
-  "Estates will only apply if your character is a noble. Your estate determines which region your character's estate is located in, and determines what kind of tributes in kind you will receive every day / every two day, the gifts you will receive every third dae, and what blockades will affect your income. Foreign estates arrive every other dae and are immune to blockades.";
+  "Your estate location determines which economic region your Manor is in. Manor income comes from staffed workstations and is held during blockades. When workstations provide shipments, those are held until the route is clear. Manors set to a foreign realm or Landless are outside blockaded regions.";
 
 const LANDLESS = 'landless';
 
@@ -290,40 +290,16 @@ const EstateSection = (props: { constantData: ConstantData }) => {
         >
           {landless ? (
             <Box>
-              Landless nobles only receive noble income and gain noble
-              privilege, but will not be affected by blockades.
+              Landless Manors are not assigned to a blockaded trade region, so
+              blockades do not affect their workstation income.
             </Box>
           ) : found ? (
             <>
               <Box color="label">{found.label}</Box>
-              {found.region.parcels.length ? (
-                <>
-                  <Box mt={1}>
-                    <b>Parcels:</b> {found.region.parcels.join(', ')}
-                  </Box>
-                  {found.region.occasional.length ? (
-                    <Box mt={0.5}>
-                      <b>Occasionally:</b>{' '}
-                      {found.region.occasional.join(', ')}
-                    </Box>
-                  ) : null}
-                  <Box mt={0.5} color="label">
-                    {found.raid
-                      ? 'You get a random selection of goods mailed to you every dae through the HERMES from your estate.'
-                      : 'You get a random selection of goods mailed to you through the HERMES from your estate.'}
-                  </Box>
-                </>
-              ) : null}
-              {found.region.gifts.length ? (
-                <Box mt={0.5}>
-                  <b>Gifts, every third dae:</b>{' '}
-                  {found.region.gifts.join(', ')}
-                </Box>
-              ) : null}
               <Box mt={0.5} color="average">
                 {found.raid
-                  ? `A raid on ${found.raid} will hold back estate income, and you will lose the parcel every dae it is not cleared.`
-                  : `Rent from foreign estates are handled by ${found.region.carrier} who remit it every other dae. Foreign Estates are immune to blockade, but the ATC will collect a third of the rent due to you as their fee for paying you by proxy. Each delivery carries the income, goods and gifts owed since the last.`}
+                  ? `A blockade on ${found.raid} will hold back Manor workstation income and any pending shipments until it is cleared.`
+                  : 'Manors in this location are outside blockaded trade regions.'}
               </Box>
               {found.region.description ? (
                 <Box mt={1}>{found.region.description}</Box>

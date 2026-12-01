@@ -170,7 +170,7 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 			scom_announce_new_dawn()
 			if(SStreasury?.initialized)
 				SStreasury.tick_rural_tax()
-				SSeconomy?.pay_estates()
+				SSeconomy?.process_manor_shipments() //TA EDIT
 				SStreasury.distribute_daily_payments()
 				SSeconomy?.daily_tick()
 				SStreasury.tick_burgher_pledge()
@@ -197,8 +197,12 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 		return
 
 	for(var/mob/living/player in GLOB.player_list)
-		if(player && player.mind)
+		if(ishuman(player) && player.mind) //TA EDIT START
 			var/datum/manor/manor = player.mind.get_owned_manor()
+			if(!manor && SSeconomy.estates[player])
+				var/datum/manor_panel/panel = new(player)
+				manor = panel.create_manor_for_user(player)
+				qdel(panel) //TA EDIT END
 			if(!manor)
 				continue
 			if(is_dawn && !(manor.patron == /datum/patron/divine/noc || manor.patron == /datum/patron/inhumen/zizo))

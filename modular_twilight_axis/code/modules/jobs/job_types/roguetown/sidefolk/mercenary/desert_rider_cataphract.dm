@@ -9,7 +9,6 @@
 	class_select_category = CLASS_CAT_RANESHENI
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_NOBLE)
-	noble_income = 15
 	cmode_music = 'sound/music/combat_desertrider.ogg'
 	subclass_stats = list(
 		STATKEY_CON = 2,
