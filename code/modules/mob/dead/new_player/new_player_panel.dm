@@ -14,7 +14,8 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "NewPlayerPanel", "Lobby Menu")
-		ui.open()
+		if(!ui.open() && !QDELETED(ui)) // TA EDIT
+			qdel(ui) // TA EDIT
 
 /mob/dead/new_player/ui_close(mob/user)
 	. = ..()
