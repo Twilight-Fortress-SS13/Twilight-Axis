@@ -317,7 +317,14 @@
 		target.apply_status_effect(/datum/status_effect/buff/druqks/eora) // TA EDIT - ORIGINAL: target.apply_status_effect(/datum/status_effect/buff/druqks)
 		target.apply_status_effect(/datum/status_effect/buff/drunk/eora) // TA EDIT - ORIGINAL: target.apply_status_effect(/datum/status_effect/buff/drunk)
 		target.visible_message("<span class='info'>A purple haze shrouds [target]!</span>", "<span class='notice'>I feel much calmer.</span>")
-		target.blur_eyes(10)
+		// TA EDIT START - ORIGINAL:
+		/*
+		//target.blur_eyes(10)
+		*/
+		// TA ORIGINAL END
+		target.Dizzy(10)
+		target.blur_eyes(20)
+		// TA EDIT END
 		return TRUE
 	revert_cast()
 	return FALSE
