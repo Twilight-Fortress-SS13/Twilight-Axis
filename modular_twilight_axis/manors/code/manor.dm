@@ -486,7 +486,7 @@
 				var/datum/fund/foreign_estate_fund = new("Foreign Estate Income for [owner.real_name]", owner, total_profit_money, CURRENCY_MAMMON)
 				estate_levy = SStreasury.apply_tax(foreign_estate_fund, total_profit_money, TAX_CATEGORY_ESTATE_LEVY, "Foreign estate levy income")
 				import_tariff = SStreasury.apply_tax(foreign_estate_fund, foreign_estate_fund.balance, TAX_CATEGORY_IMPORT_TARIFF, "Foreign estate import tariff")
-				total_profit_money = ceil(foreign_estate_fund.balance)
+				total_profit_money = foreign_estate_fund.balance
 				qdel(foreign_estate_fund)
 			send_foreign_estate_income_mail(owner, total_profit_money, estate_levy, import_tariff)
 		else
@@ -494,7 +494,7 @@
 			if(owner_account)
 				if(patron != /datum/patron/inhumen/matthios) //FREEDOM OF TRANSACTION
 					estate_levy = SStreasury.apply_tax(owner_account, total_profit_money, TAX_CATEGORY_ESTATE_LEVY, "Estate levy income")
-					total_profit_money = ceil(total_profit_money - estate_levy)
+					total_profit_money = total_profit_money - estate_levy
 				SStreasury.generate_money_account(total_profit_money, owner)
 
 	var/message = "За этот дае ваше имение поставило Короне: "
