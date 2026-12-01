@@ -2236,7 +2236,6 @@
 /datum/status_effect/buff/ravox_vow
 	id = "ravox_vow"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/ravox_vow
-	effectedstats = list(STATKEY_STR = 1, STATKEY_WIL = 1) // TA ADDITION
 	status_type = STATUS_EFFECT_UNIQUE
 	duration = 20 MINUTES
 	tick_interval = -1
