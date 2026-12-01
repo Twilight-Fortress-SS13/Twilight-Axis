@@ -43,6 +43,7 @@ const HelpButton = (props: { text: string }) => (
 );
 
 export const SubtabPolitics = () => {
+  const { data } = useBackendStrict<PoliticsData>();
   const [constantData] = useConstantPrefs();
   if (!constantData) {
     return <LoadingScreen label="Loading Politics..." />;
@@ -52,10 +53,60 @@ export const SubtabPolitics = () => {
       <Stack.Item>
         <FactionSection constantData={constantData} />
       </Stack.Item>
-      <Stack.Item grow basis={0} style={{ minHeight: 0 }}>
-        <EstateSection constantData={constantData} />
+      <Stack.Item>
+        <ManorSection />
       </Stack.Item>
+      {!!data.have_manor && (
+        <Stack.Item grow basis={0} style={{ minHeight: 0 }}>
+          <EstateSection constantData={constantData} />
+        </Stack.Item>
+      )}
     </Stack>
+  );
+};
+
+const ManorSection = () => {
+  const { act, data } = useBackendStrict<PoliticsData>();
+
+  return (
+    <Section title="Manor">
+      <Stack>
+        <Stack.Item>
+          <Button
+            selected={!!data.have_manor}
+            onClick={() => act('toggle_manor')}
+          >
+            {data.have_manor ? 'Manor: Enabled' : 'Manor: Disabled'}
+          </Button>
+        </Stack.Item>
+        {!!data.have_manor && (
+          <>
+            <Stack.Item grow basis={0} style={{ minWidth: 0 }}>
+              <Button
+                fluid
+                tooltip={data.manor_name || 'Choose a name for your manor'}
+                onClick={() => act('set_manor_name')}
+              >
+                <Box
+                  style={{
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  Name: {data.manor_name || 'Unknown Manor'}
+                </Box>
+              </Button>
+            </Stack.Item>
+            <Stack.Item>
+              <Button onClick={() => act('set_manor_type')}>
+                Type: {data.manor_type}
+              </Button>
+            </Stack.Item>
+          </>
+        )}
+      </Stack>
+    </Section>
   );
 };
 
