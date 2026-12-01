@@ -95,7 +95,7 @@
 	hit_amount = new_hit_amount
 	if(hit_amount > 5)
 		hit_amount = 5
-	effectedstats = list(STATKEY_SPD = -hit_amount, STATKEY_STR = -hit_amount, STATKEY_LCK = -hit_amount)
+	effectedstats = list(STATKEY_SPD = -hit_amount, STATKEY_STR = -hit_amount)
 	return ..()
 
 /atom/movable/screen/alert/status_effect/debuff/eoran_curse_stage_two
