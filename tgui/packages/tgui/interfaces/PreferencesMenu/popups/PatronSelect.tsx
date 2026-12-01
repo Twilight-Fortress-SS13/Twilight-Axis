@@ -84,6 +84,7 @@ const getGodheadIcon = (patron: ConstantPatron) => {
     case 'Zizo':
       return '\u16E3';
     case 'Grinning Moose': // TA EDIT START
+      return '\uD800\uDC82';
     case 'Al-Psilla':
     case 'Saidon':
       return '\u16C9';
