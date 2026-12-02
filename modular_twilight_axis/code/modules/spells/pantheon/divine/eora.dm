@@ -113,14 +113,11 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_creation
 	duration = -1
 	effectedstats = list(STATKEY_CON = 3, STATKEY_WIL = 3, STATKEY_STR = -2, STATKEY_PER = -1) // We gain big amount of con and wil, cuz we gonna SUFFER
-	tick_interval = 2 SECONDS
 	var/heal_amount = 1.5
 
 /datum/status_effect/buff/mass_eora_bond/tick()
 	if(!HAS_TRAIT(owner, TRAIT_PACIFISM))
 		qdel(src)
-		return
-	if(owner.stat != CONSCIOUS)
 		return
 	if(QDELETED(owner))
 		qdel(src)
@@ -143,6 +140,9 @@
 	owner.adjustCloneLoss(-heal_amount, 0)
 	owner.energy_add(2)
 	owner.updatehealth()
+
+	if(owner.stat != CONSCIOUS)
+		return
 
 	for(var/mob/living/carbon/human/H as anything in SSspatial_grid.orthogonal_range_search(owner, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, 2))
 		if(!H.mind)
