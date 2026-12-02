@@ -23,6 +23,9 @@
 	return missing_organs
 
 /mob/living/carbon/human/proc/change_name(new_name)
+	new_name = reject_bad_name(new_name, max_length = MAX_NAME_LEN)
+	if(!new_name)
+		return FALSE
 	for(var/mob/living/carbon/human/H in GLOB.player_list)
 		var/datum/mind/M = H.mind
 		if(M && (real_name in M.known_people))
@@ -30,6 +33,7 @@
 			M.known_people.Remove(real_name)
 	real_name = new_name
 	SStreasury?.rename_account(src, new_name)
+	return TRUE
 
 /mob/living/carbon/human/restrained(ignore_grab = TRUE)
 	. = ((wear_armor && wear_armor.breakouttime) || ..())
@@ -152,7 +156,7 @@
 		if("gnoll")
 			return has_flaw(/datum/charflaw/hunted)
 		if("hag")
-			return HAS_TRAIT(src, TRAIT_FEYTOUCHED)
+			return HAS_TRAIT(src, TRAIT_FEYBOUND) // TA EDIT - ORIGINAL: HAS_TRAIT(src, TRAIT_FEYTOUCHED)
 		if("vampire")
 			if(H.remembers_secret_target(src, secret_type))
 				return TRUE

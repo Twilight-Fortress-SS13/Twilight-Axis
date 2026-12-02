@@ -1,0 +1,4 @@
+author: "novakid94"
+delete-after: True
+changes:
+  - bugfix: "fixed a Miaodao blade and sheath placement"
