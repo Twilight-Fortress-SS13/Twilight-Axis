@@ -658,7 +658,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 // TA EDIT START
 /datum/preferences/proc/_load_gear_list(savefile/S)
 	S["gear_list"] >> gear_list
-	restore_loadout_names()
+	gear_list = SANITIZE_LIST(gear_list)
+	for(var/item_name in gear_list)
+		if(!(item_name in GLOB.loadout_items_by_name))
+			gear_list -= item_name
 // TA EDIT END
 
 /datum/preferences/proc/_load_combat_music(S)
