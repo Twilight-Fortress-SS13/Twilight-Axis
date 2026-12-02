@@ -532,11 +532,9 @@
 /datum/intent/sword/cut/zwei/greatsword // TA EDIT START
 	damfactor = 1.2
 	penfactor = PEN_LIGHT
-	clickcd = CLICK_CD_MELEE
 
 /datum/intent/sword/thrust/zwei/greatsword
 	penfactor = PEN_MEDIUM
-	clickcd = CLICK_CD_MELEE
 
 /datum/intent/sword/cut/zwei/cleave/greatsword
 	damfactor = 1.1
