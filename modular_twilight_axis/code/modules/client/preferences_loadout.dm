@@ -389,3 +389,19 @@
 			modifiers = 6
 
 	return modifiers ? max(base_slots * modifiers, base_slots) : base_slots
+
+/datum/preferences/proc/restore_loadout_names()
+	gear_list = SANITIZE_LIST(gear_list)
+	for(var/item_name in gear_list.Copy())
+		if(item_name in GLOB.loadout_items_by_name)
+			continue
+
+		var/static/list/legacy_names
+		if(!legacy_names)
+			var/list/catalog = safe_json_decode(file2text('modular_twilight_axis/strings/loadout_legacy_names.json'))
+			legacy_names = catalog || list()
+
+		var/current_name = legacy_names[item_name]
+		if(current_name && (current_name in GLOB.loadout_items_by_name) && !(current_name in gear_list))
+			gear_list[current_name] = gear_list[item_name]
+		gear_list -= item_name

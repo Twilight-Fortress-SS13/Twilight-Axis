@@ -1448,7 +1448,10 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 				while(label in choices)
 					label = "[base_label] ([index++])"
 				choices[label] = stash_key
+			var/datum/mind/stash_owner = user.mind
 			var/choice = tgui_input_list(user, "What will I take?", "STASH", choices)
+			if(user.mind != stash_owner || QDELETED(host_object))
+				return
 			var/item = choices[choice]
 			// TA EDIT END
 			if(item)
