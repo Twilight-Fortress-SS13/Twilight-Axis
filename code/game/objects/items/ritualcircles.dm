@@ -163,6 +163,8 @@
 			playsound(loc, 'sound/magic/holyshield.ogg', 80, FALSE, -1)
 			moonlightdance(src)
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
+		// TA REMOVAL START - RITUAL REMOVED CUZ THERE IS SAME ABILITY IN MIRACLES.
+		/*
 		if("Moonlight Inspiration")
 			if(!do_after(user, 5 SECONDS))
 				return
@@ -177,16 +179,22 @@
 			playsound(loc, 'sound/magic/holyshield.ogg', 80, FALSE, -1)
 			mooninspiration(src)
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
+		*/
+		// TA REMOVAL END
 
 /obj/structure/ritualcircle/noc/proc/moonlightdance(src)
 	var/ritualtargets = view(7, loc)
 	for(var/mob/living/carbon/human/target in ritualtargets)
 		target.apply_status_effect(/datum/status_effect/buff/moonlightdance)
 
+// TA REMOVAL START - RITUAL REMOVED CUZ THERE IS SAME ABILITY IN MIRACLES.
+/*
 /obj/structure/ritualcircle/noc/proc/mooninspiration(src)
 	var/ritualtargets = view(2, loc)
 	for(var/mob/living/carbon/human/target in ritualtargets)
 		target.mind.sleep_adv.sleep_adv_points += 3
+*/
+// TA REMOVAL END
 
 /obj/structure/ritualcircle/xylix
 	name = "Rune of Trickery"
@@ -710,7 +718,7 @@
 	var/obj/upgraded_rune_type = /obj/structure/active_abyssor_rune/greater
 
 /obj/item/abyssal_marker/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, "It shatters the barrier between reality and NIGHTMARE")
+	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, "Оно раскалывает барьер между реальностью и КОШМАРОМ") // TA EDIT
 
 /obj/item/abyssal_marker/volatile
 	name = "volatile abyssal marker"
@@ -994,7 +1002,7 @@
 			turf_data[T] = T.type
 			T.ChangeTurf(/turf/open/floor/rogue/dark_ice, flags = CHANGETURF_IGNORE_AIR)
 			playsound(T, 'sound/magic/fleshtostone.ogg', 30, TRUE)
-			sleep(10)
+			stoplag(1 SECONDS)
 
 	end_conversion()
 
@@ -1477,6 +1485,14 @@
 	switch(riteselection) // put ur rite selection here
 		if()
 */
+#define TA_ARMAMENTS_RITE_MIN_POP 30 //TA EDIT
+
+/proc/ta_armaments_rite_pop_gate(mob/user) //TA EDIT
+	if(GLOB.joined_player_list.len >= TA_ARMAMENTS_RITE_MIN_POP)
+		return TRUE
+	to_chat(user, span_warning("Ten's influence is too strong for this ritual for now."))
+	return FALSE
+
 // TIME FOR THE ASCENDANT. These can be stronger. As they are pretty much antag exclusive - Iconoclast for Matthios, Lich for ZIZO. ZIZO!
 
 /*
@@ -1507,15 +1523,14 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	var/riteselection = tgui_input_list(user, "Rituals of Progress", src, null|zizorites)
 	switch(riteselection)
 		if("Rite of Armaments")
+			if(!ta_armaments_rite_pop_gate(user)) //TA EDIT
+				return
 			if(user.has_status_effect(/datum/status_effect/debuff/armamentrites))
 				to_chat(user, span_warning("I am not yet ready to perform this rite."))
 				return
 			var/onrune = view(1, loc)
 			var/list/folksonrune = list()
-			var/is_spy = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic/spy)
-			for(var/mob/living/carbon/human/persononrune in onrune)
-				if(is_spy && persononrune == user)
-					continue
+			for(var/mob/living/carbon/human/persononrune in onrune) // TA EDIT
 				if(HAS_TRAIT(persononrune, TRAIT_CABAL))
 					folksonrune += persononrune
 			var/mob/living/carbon/human/target = tgui_input_list(user, "Choose a host", "make your choice", null|folksonrune)
@@ -1523,25 +1538,15 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 				return
 			if(!do_after(user, 5 SECONDS))
 				return
-			var/list/helm_options = list(
-				"Avantyne Barbute" = image(icon = 'icons/roguetown/clothing/head.dmi', icon_state = "zizobarbute"),
-				"Avantyne Froggemund" = image(icon = 'icons/roguetown/clothing/head.dmi', icon_state = "zizofrogmouth"),
-				"Avantyne Volf-Plate" = image(icon = 'icons/roguetown/clothing/head.dmi', icon_state = "volfplate_avantyne"),
-				"Avantyne Bascinet" = image(icon = 'icons/roguetown/clothing/head.dmi', icon_state = "zizobascinet")
-			)
-
-			var/helm_choice = show_radial_menu(user, src, helm_options, require_near = TRUE, tooltips = TRUE)
-			if(!helm_choice)
-				helm_choice = "Avantyne Barbute"
-
-			var/list/armor_options = list(
-				"Avantyne Half-Plate" = image(icon = 'icons/roguetown/clothing/armor.dmi', icon_state = "zizoplatechest_med"),
-				"Avantyne Full-Plate" = image(icon = 'icons/roguetown/clothing/armor.dmi', icon_state = "zizoplate")
-			)
-
-			var/armor_choice = show_radial_menu(user, src, armor_options, require_near = TRUE, tooltips = TRUE)
+			var/armor_choice = ta_select_zizo_armor(user, src) // TA EDIT START
 			if(!armor_choice)
-				armor_choice = "Avantyne Full-Plate"
+				return
+			var/helm_choice = ta_select_zizo_helm(user, src, armor_choice)
+			if(!helm_choice)
+				return
+			var/weapon_choice = ta_select_rite_weapon(user, src, /datum/patron/inhumen/zizo)
+			if(!weapon_choice)
+				return // TA EDIT END
 
 			user.say("ZIZO! ZIZO! DAME OF PROGRESS!!")
 			playsound(user, 'sound/misc/carriage4.ogg', 100, FALSE, -1)
@@ -1560,10 +1565,10 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 			spawn(5)
 				new /obj/effect/temp_visual/zizorite(get_turf(target))
 				user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
-				var/is_heretic = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic || /datum/advclass/wretch/heretic/spy || /datum/advclass/gnoll/shaman)
+				var/is_heretic = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic) || istype(user.mind?.picked_advclass, /datum/advclass/gnoll/shaman) // TA EDIT
 				if(is_heretic)
 					user.apply_status_effect(/datum/status_effect/debuff/armamentrites)
-				zizoarmaments(target, helm_choice, armor_choice)
+				zizoarmaments(target, helm_choice, armor_choice, weapon_choice) // TA EDIT
 				spawn(115)
 					icon_state = "zizo_chalky"
 
@@ -1642,11 +1647,11 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	playsound(loc, 'sound/magic/zizo_snuff.ogg', 200, FALSE, -1)
 	loc.visible_message(span_cult("Suddenly a great cloud of cold fog pours out of the rune, engulfing all lights around it!"))
 
-/obj/structure/ritualcircle/zizo/proc/zizoarmaments(mob/living/carbon/human/target, helm_choice, armor_choice)
+/obj/structure/ritualcircle/zizo/proc/zizoarmaments(mob/living/carbon/human/target, helm_choice, armor_choice, weapon_choice = null) // TA EDIT
 	if(!HAS_TRAIT(target, TRAIT_CABAL))
 		loc.visible_message(span_cult("THE RITE REJECTS ONE NOT OF THE CABAL!!"))
 		return
-	var/obj/item/clothing/head/roguetown/helmet/heavy/helm_path
+	var/obj/item/clothing/head/roguetown/helmet/helm_path // TA EDIT
 	var/outfit_path = /datum/outfit/job/roguetown/darksteelrite
 	switch(helm_choice)
 		if("Avantyne Barbute")
@@ -1658,6 +1663,9 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 		if("Avantyne Bascinet")
 			helm_path = /obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet
 	switch(armor_choice)
+		if("Avantyne Light Armor") // TA EDIT START
+			outfit_path = /datum/outfit/job/roguetown/darksteelrite/light
+			helm_path = /obj/item/clothing/head/roguetown/helmet/skullcap/cult // TA EDIT END
 		if("Avantyne Half-Plate")
 			outfit_path = /datum/outfit/job/roguetown/darksteelrite/medium
 		if("Avantyne Full-Plate")
@@ -1674,6 +1682,7 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 		playsound(loc, 'sound/combat/hits/onmetal/grille (2).ogg', 50)
 		var/datum/outfit/job/roguetown/darksteelrite/ritual_outfit = new outfit_path()
 		ritual_outfit.selected_helm_path = helm_path
+		ritual_outfit.ta_weapon_choice = weapon_choice // TA EDIT
 		target.equipOutfit(ritual_outfit)
 		tag_kit_items(target, list(
 			"armor" = target.get_item_by_slot(SLOT_ARMOR),
@@ -1688,12 +1697,12 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 			"r_hand" = target.get_item_for_held_index(2),
 			"l_hand" = target.get_item_for_held_index(1),
 		), list("armor", "shirt", "pants", "shoes", "wrists", "gloves", "head", "neck", "backr", "r_hand", "l_hand"))
-		target.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
+		target.adjust_skillrank_up_to(ritual_outfit.ta_weapon_skill, SKILL_LEVEL_EXPERT, TRUE) // TA EDIT
 		spawn(40)
 			to_chat(target, span_purple("<br>They are ignorant, backwards, without hope. You. You will be powerful.<br>"))
 
 /datum/outfit/job/roguetown/darksteelrite
-	var/obj/item/clothing/head/roguetown/helmet/heavy/selected_helm_path = /obj/item/clothing/head/roguetown/helmet/heavy/zizo
+	var/obj/item/clothing/head/roguetown/helmet/selected_helm_path = /obj/item/clothing/head/roguetown/helmet/heavy/zizo // TA EDIT
 	var/selected_weapon_choice = "Avantyne Longsword"
 
 /datum/outfit/job/roguetown/darksteelrite/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
@@ -1712,11 +1721,13 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	head = selected_helm_path
 	neck = /obj/item/clothing/neck/roguetown/bevor/zizo
 	r_hand = /obj/item/rogueweapon/sword/long/zizo
+	ta_apply_weapon_choice() // TA EDIT
 
-	H.mind.RemoveSpell(/datum/action/cooldown/spell/mending) // brute forcing this one, hope this works ryon!
-	H.mind.AddSpell(new /datum/action/cooldown/spell/mending/lesser)
-	if(!H.mind.has_spell(/datum/action/cooldown/spell/miracle/intervention) && H.devotion.max_devotion == CLERIC_REQ_4)	// Devotion check to make sure we give it to the HWretch not some Guy
-		H.mind.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
+	if(type == /datum/outfit/job/roguetown/darksteelrite && H.mind) // TA EDIT
+		H.mind.AddSpell(new /datum/action/cooldown/spell/mending)
+		ADD_TRAIT(H, TRAIT_UNCONVERTIBLE, TRAIT_RITUAL) // TA EDIT
+//	if(!H.mind.has_spell(/datum/action/cooldown/spell/miracle/intervention) && H.devotion.max_devotion == CLERIC_REQ_4)	// Devotion check to make sure we give it to the HWretch not some Guy
+//		H.mind.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
 
 /datum/outfit/job/roguetown/darksteelrite/medium/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	..()
@@ -1729,6 +1740,7 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	neck = /obj/item/clothing/neck/roguetown/bevor/zizo
 	r_hand = /obj/item/rogueweapon/sword/zizo
 	l_hand = /obj/item/rogueweapon/shield/tower/metal/zizo
+	ta_apply_weapon_choice() // TA EDIT
 
 	H.mind.RemoveSpell(new /datum/action/cooldown/spell/mending/lesser)
 
@@ -1752,18 +1764,17 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
-	var/riteselection = tgui_input_list(user, "Rituals of Transaction", src, null|matthiosrites)
+	var/riteselection = tgui_input_list(user, "Rituals of Brotherhood", src, null|matthiosrites)
 	switch(riteselection) // put ur rite selection here
 		if("Rite of Armaments")
+			if(!ta_armaments_rite_pop_gate(user)) //TA EDIT
+				return
 			if(user.has_status_effect(/datum/status_effect/debuff/armamentrites))
 				to_chat(user, span_warning("I am not yet ready to perform this rite."))
 				return
 			var/onrune = view(1, loc)
 			var/list/folksonrune = list()
-			var/is_spy = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic/spy)
-			for(var/mob/living/carbon/human/persononrune in onrune)
-				if(is_spy && persononrune == user)
-					continue
+			for(var/mob/living/carbon/human/persononrune in onrune) // TA EDIT
 				if(HAS_TRAIT(persononrune, TRAIT_FREEMAN))
 					folksonrune += persononrune
 			var/mob/living/carbon/human/target = tgui_input_list(user, "Choose a host", "make your choice", null|folksonrune)
@@ -1771,18 +1782,18 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 				return
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("Gold and Silver, He feeds!")
+			user.say("Lord of No Realm, heed my call!!") //TA Lore edit.
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("Pieces o' tens, hundreds, thousands; o', the Transactor feeds 'pon them all!")
+			user.say("The hour draws closer for tyrants to fall!!") //TA Lore edit
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("Arms to claim, Arms to TAAAAAAAKE!!")
+			user.say("The arms of freedom, to crush them by nightfall!!") //TA Lore edit
 			if(!do_after(user, 5 SECONDS))
 				return
 			icon_state = "matthios_active"
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
-			var/is_heretic = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic || /datum/advclass/wretch/heretic/spy || /datum/advclass/gnoll/shaman)
+			var/is_heretic = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic) || istype(user.mind?.picked_advclass, /datum/advclass/gnoll/shaman) // TA EDIT
 			if(is_heretic)
 				user.apply_status_effect(/datum/status_effect/debuff/armamentrites)
 			matthiosarmaments(target)
@@ -1791,13 +1802,13 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 		if("Defenestration")
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("The window is open, the transaction is made!")
+			user.say("Father of freedom, pay heed to our litany!!") //TA Lore edit
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("Pieces o' tens, hundreds, thousands; o', the Transactor feeds 'pon them all!")
+			user.say("To thou we offer - a scion of tyranny!!") //TA Lore edit
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("Accept my transaction o' unmatched value, and FEAST upon this gluttonous PIIIIG!!")
+			user.say("Ravage their soul, a penance for villainy!!") //TA Lore edit
 			if(!do_after(user, 5 SECONDS))
 				return
 			icon_state = "matthios_active"
@@ -1811,7 +1822,18 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 
 /obj/structure/ritualcircle/matthios/proc/matthiosarmaments(mob/living/carbon/human/target)
 	if(!HAS_TRAIT(target, TRAIT_FREEMAN))
-		loc.visible_message(span_cult("THE RITE REJECTS ONE WITHOUT GREED IN THEIR HEART!!"))
+		loc.visible_message(span_cult("THE RITE REJECTS ONES WHO BOW DOWN TO TYRANNY!!")) //TA Lore edit
+		return
+	if(HAS_TRAIT(target, TRAIT_OATHBREAKER)) //TA EDIT START
+		target.Stun(60)
+		playsound(loc, 'sound/misc/smelter_fin.ogg', 50)
+		loc.visible_message(span_cult("[target]'s lux pours from their nose and into the rune! Gleeming gold simmers and contorts upon it, before manifesting itself into a blade!"))
+		spawn(20)
+			playsound(loc, 'sound/foley/equip/swordlarge1.ogg', 90)
+			playsound(loc, 'sound/items/bsmith1.ogg', 50)
+			target.put_in_hands(new /obj/item/rogueweapon/sword/long/oathbreaker_matthios(target), forced = TRUE)
+			spawn(40)
+				to_chat(target, span_cult("Take up these arms, and claim your right.")) //TA EDIT END
 		return
 	target.Stun(60)
 	target.Knockdown(60)
@@ -1835,7 +1857,7 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 		), list("armor", "shirt", "pants", "shoes", "wrists", "gloves", "head", "neck", "backr"))
 		target.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
 		spawn(40)
-			to_chat(target, span_cult("More to the maw, this shall help feed our greed."))
+			to_chat(target, span_cult("Take up these arms, and claim your right.")) //TA Lore edit
 
 /// Performs the de-noblification ritual, which requires a noble character in the center of the circle. TRUE on success, FALSE on failure.
 /obj/structure/ritualcircle/matthios/proc/defenestration()
@@ -1890,6 +1912,7 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	to_chat(victim, span_userdanger("ASTRATA WEEPS!"))
 	victim.emote("superagony")
 	REMOVE_TRAIT(victim, TRAIT_NOBLE, TRAIT_GENERIC)
+	REMOVE_TRAIT(victim, TRAIT_NOBLE, JOB_TRAIT)
 	REMOVE_TRAIT(victim, TRAIT_NOBLE, TRAIT_VIRTUE)
 	ADD_TRAIT(victim, TRAIT_DEFILED_NOBLE, TRAIT_GENERIC)
 	playsound(loc, 'sound/misc/evilevent.ogg', 100, FALSE, -1)
@@ -1913,9 +1936,10 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/matthios
 	backr = /obj/item/rogueweapon/flail/peasantwarflail/matthios
 
-	H.mind.AddSpell(new /datum/action/cooldown/spell/mending/lesser)
-	if(!H.mind.has_spell(/datum/action/cooldown/spell/miracle/intervention) && H.devotion.max_devotion == CLERIC_REQ_4)	// Devotion check to make sure we give it to the HWretch not some Guy
-		H.mind.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
+	H.mind.AddSpell(new /datum/action/cooldown/spell/mending) // TA EDIT
+	ADD_TRAIT(H, TRAIT_UNCONVERTIBLE, TRAIT_RITUAL) // TA EDIT
+//	if(!H.mind.has_spell(/datum/action/cooldown/spell/miracle/intervention) && H.devotion.max_devotion == CLERIC_REQ_4)	// Devotion check to make sure we give it to the HWretch not some Guy
+//		H.mind.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
 
 /obj/structure/ritualcircle/graggar
 	name = "Rune of Violence"
@@ -1938,15 +1962,14 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	var/riteselection = tgui_input_list(user, "Rituals of Violence", src, null|graggarrites)
 	switch(riteselection) // put ur rite selection here
 		if("Rite of Armaments")
+			if(!ta_armaments_rite_pop_gate(user)) //TA EDIT
+				return
 			if(user.has_status_effect(/datum/status_effect/debuff/armamentrites))
 				to_chat(user, span_warning("I am not yet ready to perform this rite."))
 				return
 			var/onrune = view(1, loc)
 			var/list/folksonrune = list()
-			var/is_spy = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic/spy)
-			for(var/mob/living/carbon/human/persononrune in onrune)
-				if(is_spy && persononrune == user)
-					continue
+			for(var/mob/living/carbon/human/persononrune in onrune) // TA EDIT
 				if(HAS_TRAIT(persononrune, TRAIT_HORDE))
 					folksonrune += persononrune
 			var/mob/living/carbon/human/target = tgui_input_list(user, "Choose a host", "make your choice", null|folksonrune)
@@ -1969,6 +1992,9 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 			var/armor_choice = show_radial_menu(user, src, armor_options, require_near = TRUE, tooltips = TRUE)
 			if(!armor_choice)
 				armor_choice = "Vicious Full-Plate"
+			var/weapon_choice = ta_select_rite_weapon(user, src, /datum/patron/inhumen/graggar) // TA EDIT START
+			if(!weapon_choice)
+				return // TA EDIT END
 			user.say("MOTIVE FORCE, O' VIOLENCE!!")
 			if(!do_after(user, 5 SECONDS))
 				return
@@ -1980,10 +2006,10 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 				return
 			icon_state = "graggar_active"
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
-			var/is_heretic = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic || /datum/advclass/wretch/heretic/spy || /datum/advclass/gnoll/shaman)
+			var/is_heretic = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic) || istype(user.mind?.picked_advclass, /datum/advclass/gnoll/shaman) // TA EDIT
 			if(is_heretic)
 				user.apply_status_effect(/datum/status_effect/debuff/armamentrites)
-			graggararmor(target, helm_choice, armor_choice)
+			graggararmor(target, helm_choice, armor_choice, weapon_choice) // TA EDIT
 			spawn(120)
 				icon_state = "graggar_chalky"
 		if("War Ritual")
@@ -2007,7 +2033,7 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 			spawn(120)
 				icon_state = "graggar_chalky"
 
-/obj/structure/ritualcircle/graggar/proc/graggararmor(mob/living/carbon/human/target, helm_choice, armor_choice)
+/obj/structure/ritualcircle/graggar/proc/graggararmor(mob/living/carbon/human/target, helm_choice, armor_choice, weapon_choice) // TA EDIT
 	if(!HAS_TRAIT(target, TRAIT_HORDE))
 		loc.visible_message(span_cult("THE RITE REJECTS ONE WITHOUT SLAUGHTER IN THEIR HEART!!"))
 		return
@@ -2037,6 +2063,7 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 		playsound(loc, 'sound/combat/hits/onmetal/grille (2).ogg', 50)
 		var/datum/outfit/job/roguetown/viciousrite/ritual_outfit = new outfit_path()
 		ritual_outfit.selected_helm_path = helm_path
+		ritual_outfit.ta_weapon_choice = weapon_choice // TA EDIT
 		target.equipOutfit(ritual_outfit)
 		tag_kit_items(target, list(
 			"armor" = target.get_item_by_slot(SLOT_ARMOR),
@@ -2056,8 +2083,8 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 		spawn(40)
 			to_chat(target, span_cult("Break them."))
 
-	if(!target.mind.has_spell(/datum/action/cooldown/spell/miracle/intervention) && target.devotion.max_devotion == CLERIC_REQ_4)	// Devotion check to make sure we give it to the HWretch not some Guy
-		target.mind.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
+//	if(!target.mind.has_spell(/datum/action/cooldown/spell/miracle/intervention) && target.devotion.max_devotion == CLERIC_REQ_4)	// Devotion check to make sure we give it to the HWretch not some Guy
+//		target.mind.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
 
 /// Performs the war ritual, which requires a noble, clergy, or inquisition member in the center of the circle. TRUE on success, FALSE on failure.
 /obj/structure/ritualcircle/graggar/proc/perform_warritual()
@@ -2119,6 +2146,7 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	neck = /obj/item/clothing/neck/roguetown/gorget/steel/graggar
 	cloak = /obj/item/clothing/cloak/graggar
 	r_hand = /obj/item/rogueweapon/greataxe/steel/doublehead/graggar
+	ta_apply_weapon_choice() // TA EDIT
 
 	H.mind.RemoveSpell(new /datum/action/cooldown/spell/mending/lesser)
 
@@ -2136,8 +2164,10 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	cloak = /obj/item/clothing/cloak/graggar/heavy
 	r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/graggar
 	l_hand = /obj/item/rogueweapon/shield/iron/graggar
+	ta_apply_weapon_choice() // TA EDIT
 
-	H.mind.AddSpell(new /datum/action/cooldown/spell/mending/lesser)
+	H.mind.AddSpell(new /datum/action/cooldown/spell/mending) // TA EDIT
+	ADD_TRAIT(H, TRAIT_UNCONVERTIBLE, TRAIT_RITUAL) // TA EDIT
 
 /obj/structure/ritualcircle/baotha
 	name = "Rune of Hedonism"
@@ -2160,6 +2190,8 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	var/riteselection = tgui_input_list(user, "Rituals of Indulgence", src, null|baotharites)
 	switch(riteselection) // put ur rite selection here
 		if("Rite of Armaments")
+			if(!ta_armaments_rite_pop_gate(user)) //TA EDIT
+				return
 			if(user.has_status_effect(/datum/status_effect/debuff/armamentrites))
 				to_chat(user, span_warning("I am not yet ready to perform this rite."))
 				return
@@ -2257,9 +2289,10 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/baotha
 	backr = /obj/item/rogueweapon/spear/partizan/baotha
 
-	H.mind.AddSpell(new /datum/action/cooldown/spell/mending/lesser)
-	if(!H.mind.has_spell(/datum/action/cooldown/spell/miracle/intervention) && H.devotion.max_devotion == CLERIC_REQ_4)	// Devotion check to make sure we give it to the HWretch not some Guy
-		H.mind.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
+	H.mind.AddSpell(new /datum/action/cooldown/spell/mending) // TA EDIT
+	ADD_TRAIT(H, TRAIT_UNCONVERTIBLE, TRAIT_RITUAL) // TA EDIT
+//	if(!H.mind.has_spell(/datum/action/cooldown/spell/miracle/intervention) && H.devotion.max_devotion == CLERIC_REQ_4)	// Devotion check to make sure we give it to the HWretch not some Guy
+//		H.mind.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
 
 /obj/effect/decal/cleanable/roguerune/god/psydon
 	name = "Rune of Perseverance"
@@ -2305,3 +2338,5 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	user.apply_status_effect(/datum/status_effect/debuff/devitalised/lesser)
 
 	return TRUE
+
+#undef TA_ARMAMENTS_RITE_MIN_POP
