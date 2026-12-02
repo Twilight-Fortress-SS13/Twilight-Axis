@@ -9,19 +9,123 @@
 
 /proc/build_deserttown_economic_regions()
 	var/list/regions = list()
-	var/datum/economic_region/oasis = deserttown_make_economic_region(TRADE_REGION_AL_ASHUR_OASIS, "Al-Ashur Oasis", "The inner oasis feeds the court, the bazaar and the bathhouses. It exports staples, poultry and civic luxuries, but it constantly hungers for worked metal, cloth, lumber, fish and temple-grade reagents.", /datum/trade_subroute/al_ashur_oasis, /datum/region_type/al_ashur_oasis)
+	var/datum/economic_region/oasis = deserttown_make_economic_region(
+		TRADE_REGION_AL_ASHUR_OASIS,
+		"Al-Ashur Oasis",
+		"The inner oasis feeds the court, the bazaar and the bathhouses. It exports staples, poultry and civic luxuries, but it constantly hungers for worked metal, cloth, lumber, fish and temple-grade reagents.",
+		/datum/trade_subroute/al_ashur_oasis,
+		/datum/region_type/al_ashur_oasis,
+		list(TRADE_GOOD_GRAIN, TRADE_GOOD_RICE),
+		list(
+			TRADE_GOOD_GRAIN = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_RICE = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_POULTRY = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_EGG = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_CHEESE = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_BUTTER = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_RABBIT = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_ONION = ESTATE_GOOD_OCCASIONAL,
+		),
+		list(
+			/obj/item/perfume/jasmine,
+			/obj/item/soap/citrus,
+			/obj/item/reagent_containers/food/snacks/rogue/tangerinebiscuit,
+		)
+	)
 	regions[oasis.region_id] = oasis
 
-	var/datum/economic_region/caravan = deserttown_make_economic_region(TRADE_REGION_AL_ASHUR_CARAVAN_ROAD, "Al-Ashur Caravan Road", "The road between the oasis, the western sea lanes and Zybantian hinterlands lives on guarded caravans. It exports salt, hides, pack goods and rough food, but blockades here bite the whole city.", /datum/trade_subroute/al_ashur_caravan, /datum/region_type/al_ashur_caravan)
+	var/datum/economic_region/caravan = deserttown_make_economic_region(
+		TRADE_REGION_AL_ASHUR_CARAVAN_ROAD,
+		"Al-Ashur Caravan Road",
+		"The road between the oasis, the western sea lanes and Zybantian hinterlands lives on guarded caravans. It exports salt, hides, pack goods and rough food, but blockades here bite the whole city.",
+		/datum/trade_subroute/al_ashur_caravan,
+		/datum/region_type/al_ashur_caravan,
+		list(TRADE_GOOD_SALT, TRADE_GOOD_HIDE),
+		list(
+			TRADE_GOOD_SALT = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_HIDE = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_CURED_LEATHER = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_MEAT = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_FUR = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_FIBERS = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_WOOD = ESTATE_GOOD_OCCASIONAL,
+		),
+		list(
+			/obj/item/reagent_containers/glass/bottle/rogue/spicedwine,
+			/obj/item/perfume/frankincense,
+			/obj/item/soap/coffee,
+		)
+	)
 	regions[caravan.region_id] = caravan
 
-	var/datum/economic_region/spice = deserttown_make_economic_region(TRADE_REGION_AL_ASHUR_SPICE_DUNES, "Spice Dunes", "The spice dunes are the prize that set the Sultan against the sheikhs. Their plantations, drying tents and guarded wells send herbs, silk and glass into the bazaar, but demand food, armed protection and refined tools.", /datum/trade_subroute/al_ashur_spice, /datum/region_type/al_ashur_spice)
+	var/datum/economic_region/spice = deserttown_make_economic_region(
+		TRADE_REGION_AL_ASHUR_SPICE_DUNES,
+		"Spice Dunes",
+		"The spice dunes are the prize that set the Sultan against the sheikhs. Their plantations, drying tents and guarded wells send herbs, silk and glass into the bazaar, but demand food, armed protection and refined tools.",
+		/datum/trade_subroute/al_ashur_spice,
+		/datum/region_type/al_ashur_spice,
+		list(TRADE_GOOD_SILK, TRADE_GOOD_GLASS_BATCH),
+		list(
+			TRADE_GOOD_SILK = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_GLASS_BATCH = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_CALENDULA = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_POPPY = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_DENDOR_ESSENCE = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_CLAY = ESTATE_GOOD_OCCASIONAL,
+		),
+		list(
+			/obj/item/perfume/cinnamon,
+			/obj/item/perfume/sandalwood,
+			/obj/item/perfume/myrrh,
+		)
+	)
 	regions[spice.region_id] = spice
 
-	var/datum/economic_region/giza = deserttown_make_economic_region(TRADE_REGION_AL_ASHUR_GIZA_ROUTE, "Giza Route", "The southern road binds Al-Ashur to Giza, the Zybantian fields and the imperial coast. It keeps the city fed, but relies on Ashurian salt, leather, glass and escorts.", /datum/trade_subroute/al_ashur_giza, /datum/region_type/al_ashur_giza)
+	var/datum/economic_region/giza = deserttown_make_economic_region(
+		TRADE_REGION_AL_ASHUR_GIZA_ROUTE,
+		"Giza Route",
+		"The southern road binds Al-Ashur to Giza, the Zybantian fields and the imperial coast. It keeps the city fed, but relies on Ashurian salt, leather, glass and escorts.",
+		/datum/trade_subroute/al_ashur_giza,
+		/datum/region_type/al_ashur_giza,
+		list(TRADE_GOOD_CLOTH, TRADE_GOOD_GRAIN),
+		list(
+			TRADE_GOOD_CLOTH = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_GRAIN = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_RICE = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_FIBERS = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_CABBAGE = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_CARROT = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_TURNIP = ESTATE_GOOD_OCCASIONAL,
+		),
+		list(
+			/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice,
+			/obj/item/reagent_containers/food/snacks/rogue/biscuit,
+			/obj/item/soap/rosa,
+		)
+	)
 	regions[giza.region_id] = giza
 
-	var/datum/economic_region/ruins = deserttown_make_economic_region(TRADE_REGION_AL_ASHUR_SUNKEN_RUINS, "Sunken Ashurian Ruins", "Old Ashurian ruins and desert mines yield stone, ores, coal, clay and relic metals. Their camps consume food, cloth and medicine, and their roads are easiest for raiders and dead things to sever.", /datum/trade_subroute/al_ashur_ruins, /datum/region_type/al_ashur_ruins)
+	var/datum/economic_region/ruins = deserttown_make_economic_region(
+		TRADE_REGION_AL_ASHUR_SUNKEN_RUINS,
+		"Sunken Ashurian Ruins",
+		"Old Ashurian ruins and desert mines yield stone, ores, coal, clay and relic metals. Their camps consume food, cloth and medicine, and their roads are easiest for raiders and dead things to sever.",
+		/datum/trade_subroute/al_ashur_ruins,
+		/datum/region_type/al_ashur_ruins,
+		list(TRADE_GOOD_IRON_ORE, TRADE_GOOD_COAL),
+		list(
+			TRADE_GOOD_IRON_ORE = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_COAL = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_CINNABAR = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_GOLD_ORE = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_SILVER_ORE = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_GLASS_BATCH = ESTATE_GOOD_OCCASIONAL,
+		),
+		list(
+			/obj/item/candle/gold,
+			/obj/item/candle/silver,
+			/obj/item/perfume/myrrh,
+		)
+	)
 	regions[ruins.region_id] = ruins
 
 	var/datum/economic_region/deep_west = deserttown_make_economic_region(
@@ -29,13 +133,27 @@
 		"Deep Western Dunes",
 		"The deep western reaches of the desert are battered by sandstorms and prowled by raiders. Mineral wealth hides beneath the sands, but the route demands armed escorts, food and medicine.",
 		/datum/trade_subroute/al_ashur_deep_west,
-		/datum/region_type/al_ashur_deep_west
+		/datum/region_type/al_ashur_deep_west,
+		list(TRADE_GOOD_COPPER_ORE, TRADE_GOOD_TIN_ORE),
+		list(
+			TRADE_GOOD_COPPER_ORE = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_TIN_ORE = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_STONE = ESTATE_GOOD_REGULAR,
+			TRADE_GOOD_GOLD_ORE = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_SILVER_ORE = ESTATE_GOOD_OCCASIONAL,
+			TRADE_GOOD_HIDE = ESTATE_GOOD_OCCASIONAL,
+		),
+		list(
+			/obj/item/perfume/frankincense,
+			/obj/item/reagent_containers/food/snacks/rogue/meat/coppiette,
+			/obj/item/candle/skull,
+		)
 	)
 	regions[deep_west.region_id] = deep_west
 
 	return regions
 
-/proc/deserttown_make_economic_region(region_id, name, description, subroute, region_type)
+/proc/deserttown_make_economic_region(region_id, name, description, subroute, region_type, list/tribute_goods, list/estate_goods, list/gifts)
 	var/datum/economic_region/region = new /datum/economic_region()
 	region.region_id = region_id
 	region.name = name
@@ -44,6 +162,12 @@
 	region.threat_region_id = get_subroute_threat_region(subroute)
 	region.associated_marker_id = "[region_id]_blockade"
 	region.region_types = list(region_type = REGION_SIZE_MEDIUM)
+	if(length(tribute_goods))
+		region.tribute_goods = tribute_goods
+	if(length(estate_goods))
+		region.estate_goods = estate_goods
+	if(length(gifts))
+		region.gifts = gifts
 	region.build_trade_lists()
 	return region
 
@@ -193,6 +317,12 @@
 		TRADE_GOOD_GLASS_BATCH = TG_VOLUME_LOW,
 		TRADE_GOOD_FISH_FILET = TG_VOLUME_HEAVY,
 		TRADE_GOOD_CALENDULA = TG_VOLUME_MODEST,
+	)
+	request_kinds = list(
+		/datum/request_kind/arms,
+		/datum/request_kind/light_armor,
+		/datum/request_kind/finery,
+		/datum/request_kind/potions,
 	)
 
 /datum/trade_subroute/al_ashur_ruins

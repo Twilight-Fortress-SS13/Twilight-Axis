@@ -249,17 +249,21 @@ GLOBAL_LIST_INIT(crown_authority_roles, list(
 GLOBAL_LIST_INIT(commission_full_roles, list(
 	"Steward",
 	"Grand Duke",
+	"Sultan", //TA EDIT
+	"Vizier", //TA EDIT
 ))
 
 GLOBAL_LIST_INIT(contract_proxy_officials, list(
 	"Steward",
 	"Clerk",
+	"Vizier", //TA EDIT
 ))
 
 GLOBAL_LIST_INIT(contract_issuer_roles, list(
 	"Steward",
 	"Clerk",
 	"Innkeeper",
+	"Vizier", //TA EDIT
 ))
 
 /obj/structure/roguemachine/contractledger/proc/commission_access(mob/user)
