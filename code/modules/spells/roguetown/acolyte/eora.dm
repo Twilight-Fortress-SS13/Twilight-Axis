@@ -213,7 +213,8 @@
 			user.AddComponent(/datum/component/peaceflower_tracker, src)
 		// TA ADDITION START
 		else
-			user.apply_status_effect(/datum/status_effect/buff/mass_eora_bond)
+			if(user.devotion?.level >= CLERIC_T1)
+				user.apply_status_effect(/datum/status_effect/buff/mass_eora_bond)
 		// TA ADDITION END
 
 /obj/item/clothing/head/peaceflower/dropped(mob/living/carbon/human/user)
