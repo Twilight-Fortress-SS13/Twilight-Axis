@@ -331,8 +331,6 @@
 	maxSeverity = 5
 	weather_duration_lower = 4 MINUTES
 	weather_duration_upper = 8 MINUTES
-	parallax_weather = TRUE
-	weather_parallax_speed = 3
 	weather_tile_count = 5
 /datum/particle_weather/fireflies/weather_act(mob/living/L)
 	if(ishuman(L))
@@ -364,6 +362,7 @@
 	target_trait = PARTICLEWEATHER_RAIN
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	var/next_lightning = 0
+	var/ta_climate_next_tornado = 0
 
 /datum/particle_weather/hurricane/weather_act(mob/living/L)
 	if((HAS_TRAIT(L, TRAIT_WEATHER_PROTECTED) || HAS_TRAIT(L, TRAIT_WEATHER_IMMUNE)))
@@ -380,11 +379,16 @@
 	if(world.time >= next_lightning)
 		next_lightning = world.time + rand(5, 40) SECONDS
 		ta_climate_spawn_lightning(src, 6)
-	if(prob(40))
-		ta_climate_spawn_wind_hazard(/obj/effect/weather/ta_climate_tornado/abyssors_rage, 2, 8, 20, 30, 5, src)
+	if(!ta_climate_next_tornado)
+		ta_climate_next_tornado = world.time + 1 MINUTES
+	else if(world.time >= ta_climate_next_tornado)
+		ta_climate_next_tornado = world.time + 1 MINUTES
+		if(prob(15))
+			ta_climate_spawn_wind_hazard(/obj/effect/weather/ta_climate_tornado/abyssors_rage, 2, 8, 20, 30, 5, src)
 
 /datum/particle_weather/rain_storm
 	var/ta_climate_next_lightning = 0
+	var/ta_climate_next_tornado = 0
 
 /datum/particle_weather/rain_storm/ChangeSeverity()
 	if(!running || ta_climate_winding_down || SSParticleWeather?.runningWeather != src)
@@ -416,8 +420,12 @@
 	if(world.time >= ta_climate_next_lightning)
 		ta_climate_next_lightning = world.time + rand(5, 40) SECONDS
 		ta_climate_spawn_lightning(src, 6)
-	if(prob(5))
-		ta_climate_spawn_wind_hazard(/obj/effect/weather/ta_climate_tornado, 2, 8, 20, 30, 3, src)
+	if(!ta_climate_next_tornado)
+		ta_climate_next_tornado = world.time + 1 MINUTES
+	else if(world.time >= ta_climate_next_tornado)
+		ta_climate_next_tornado = world.time + 1 MINUTES
+		if(prob(5))
+			ta_climate_spawn_wind_hazard(/obj/effect/weather/ta_climate_tornado, 2, 8, 20, 30, 3, src)
 
 /atom/movable/screen/fullscreen/ta_climate_sandstorm_dust
 	icon = 'modular_twilight_axis/icons/mob/temperature/temperature_fullscreen.dmi'

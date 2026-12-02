@@ -256,6 +256,8 @@ GLOBAL_VAR_INIT(ta_climate_cold_breath_overlay, mutable_appearance(
 
 /mob/living/carbon/human/proc/relieve_heatstroke_from_cold()
 	for(var/obj/item/bodypart/BP in bodyparts)
+		if(!length(BP.wounds))
+			continue
 		for(var/datum/wound/W in BP.wounds.Copy())
 			if(istype(W, /datum/wound/heatstroke) || istype(W, /datum/wound/heatexhaustion))
 				W.remove_from_bodypart()
@@ -279,9 +281,26 @@ GLOBAL_VAR_INIT(ta_climate_cold_breath_overlay, mutable_appearance(
 	remove_status_effect(/datum/status_effect/debuff/ta_climate_brittle)
 	remove_status_effect(/datum/status_effect/debuff/ta_climate_overheat)
 
-/mob/living/carbon/human/proc/ta_climate_temperature_death_signal(datum/source, gibbed)
+/datum/element/ta_climate_temperature_signals
+
+/datum/element/ta_climate_temperature_signals/Attach(datum/target)
+	if(!ishuman(target))
+		return ELEMENT_INCOMPATIBLE
+	. = ..()
+	RegisterSignal(target, COMSIG_LIVING_DEATH, PROC_REF(on_death))
+	RegisterSignal(target, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
+
+/datum/element/ta_climate_temperature_signals/Detach(datum/source)
+	UnregisterSignal(source, list(COMSIG_LIVING_DEATH, COMSIG_MOVABLE_MOVED))
+	return ..()
+
+/datum/element/ta_climate_temperature_signals/proc/on_death(mob/living/carbon/human/source, gibbed)
 	SIGNAL_HANDLER
-	ta_climate_temperature_death_cleanup()
+	source.ta_climate_temperature_death_cleanup()
+
+/datum/element/ta_climate_temperature_signals/proc/on_moved(mob/living/carbon/human/source)
+	SIGNAL_HANDLER
+	source.ta_climate_wetness_moved(source)
 
 /mob/living/carbon/human/proc/ta_climate_temperature_death_cleanup()
 	ta_climate_wet_until = 0
@@ -332,8 +351,7 @@ GLOBAL_VAR_INIT(ta_climate_cold_breath_overlay, mutable_appearance(
 
 /mob/living/carbon/human/proc/ta_climate_temperature_tick()
 	if(!ta_climate_temperature_death_signal_registered)
-		RegisterSignal(src, COMSIG_LIVING_DEATH, PROC_REF(ta_climate_temperature_death_signal))
-		RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(ta_climate_wetness_moved))
+		AddElement(/datum/element/ta_climate_temperature_signals)
 		ta_climate_temperature_death_signal_registered = TRUE
 	ta_climate_limit_ordinary_heat_overflow()
 	ta_climate_update_temperature_hud()
