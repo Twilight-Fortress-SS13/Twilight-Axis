@@ -276,6 +276,7 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 	desc = "Слежавшийся снег затрудняет передвижение. Частые шаги постепенно утаптывают тропу."
 	icon = 'modular_twilight_axis/icons/effects/snowdrifts.dmi'
 	icon_state = "blank"
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	anchored = TRUE
 	density = FALSE
 	plane = GAME_PLANE
@@ -556,6 +557,7 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 		var/image/cached_image = image_cache[cache_key]
 		if(!cached_image)
 			cached_image = image(icon, state, dir = draw_direction)
+			cached_image.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 			image_cache[cache_key] = cached_image
 		overlays += cached_image
 	if(length(track_state))
@@ -563,6 +565,7 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 		var/image/track_image = image_cache[track_key]
 		if(!track_image)
 			track_image = image(icon, track_state)
+			track_image.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 			image_cache[track_key] = track_image
 		overlays += track_image
 
