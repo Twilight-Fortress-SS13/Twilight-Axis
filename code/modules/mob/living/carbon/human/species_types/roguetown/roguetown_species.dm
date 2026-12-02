@@ -287,4 +287,34 @@
 		return capitalize(replacement)
 	return replacement
 
+/proc/accent_emote_quotes(message)
+	// Stop early for messages with no quotes to handle.
+	if(!message)
+		return message
+	if(!findtext(message, "\"") && !findtext(message, "&#34;") && !findtext(message, "&quot;"))
+		return message
+
+	// Built once. Matches an opening quote in any of its three forms
+	var/static/regex/quote_regex = regex(@{"(&#34;|&quot;|")([\S\s\n]*?)(&#34;|&quot;|")"})
+	if(!GLOB.string_cache[UNIVERSAL_ACCENT_FILENAME])
+		strings(UNIVERSAL_ACCENT_FILENAME, "full")
+	var/search_pos = 1
+
+	while(quote_regex.Find(message, search_pos))
+		var/match_at = quote_regex.index
+		var/match_len = length(quote_regex.match)
+		var/open_quote = quote_regex.group[1]
+		var/inner_text = quote_regex.group[2]
+		var/close_quote = quote_regex.group[3]
+		// Accent only the text inside the quotes.
+		var/accented = treat_message_accent(inner_text, GLOB.string_cache[UNIVERSAL_ACCENT_FILENAME])
+		// Keep the same quote marks that were matched, whichever form they arrived in.
+		var/rebuilt = "[open_quote][accented][close_quote]"
+		// Put the accented text (with its quotes) back into the message.
+		message = copytext(message, 1, match_at) + rebuilt + copytext(message, match_at + match_len)
+
+		// Move past what we just wrote so we don't scan it again.
+		search_pos = match_at + length(rebuilt)
+	return message
+
 #undef UNIVERSAL_ACCENT_FILENAME

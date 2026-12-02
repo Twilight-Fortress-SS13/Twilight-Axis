@@ -317,6 +317,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	var/is_important = FALSE
 	var/unmintable = FALSE
 	var/atc_sealed = FALSE
+	var/stockpile_stamped = FALSE
 	var/was_crafted = FALSE
 	var/is_carved = FALSE
 	/// does this item/weapon circumvent two-stage death during dismemberment? (do not add this to anything but ultra rare shit)
@@ -350,6 +351,36 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		max_integrity += (max_integrity * 0.11142857143)	// don't ask
 		obj_integrity = max_integrity
 
+/obj/item/proc/seals_match(obj/item/other)
+	return atc_sealed == other.atc_sealed && stockpile_stamped == other.stockpile_stamped
+
+/obj/item/proc/copy_seals(obj/item/from)
+	atc_sealed = from.atc_sealed
+	stockpile_stamped = from.stockpile_stamped
+
+/obj/item/proc/get_seals()
+	. = NONE
+	if(atc_sealed)
+		. |= ITEM_SEAL_ATC
+	if(stockpile_stamped)
+		. |= ITEM_SEAL_STOCKPILE
+
+/obj/item/proc/add_seals(seals)
+	if(seals & ITEM_SEAL_ATC)
+		atc_sealed = TRUE
+	if(seals & ITEM_SEAL_STOCKPILE)
+		stockpile_stamped = TRUE
+
+/obj/item/proc/stockpile_stamp_applies()
+	if(!stockpile_stamped)
+		return FALSE
+	var/good_id = get_trade_good_id()
+	if(!good_id)
+		return FALSE
+	if(SStreasury.stockpile_by_trade_good[good_id])
+		return TRUE
+	var/datum/trade_good/TG = GLOB.trade_goods[good_id]
+	return TG.behavior != TRADE_BEHAVIOR_EQUIPMENT && TG.behavior != TRADE_BEHAVIOR_POTION
 
 /obj/item/proc/update_transform()
 	transform = null
@@ -1880,6 +1911,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	worn_out = TRUE
 	has_item_quality = TRUE
 	item_quality = ITEM_QUALITY_WORN
+
+/obj/item/proc/mark_as_gift()
+	has_item_quality = TRUE
+	item_quality = ITEM_QUALITY_GIFT
 
 /obj/item/proc/unmark_as_worn()
 	if(!worn_out)

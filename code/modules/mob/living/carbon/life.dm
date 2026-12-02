@@ -694,7 +694,7 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 						to_chat(src, span_warning("I can't sleep like this. My armor is burdening me."))
 						fallingas = TRUE
 					// TA start begin - TAT system
-					if(HAS_TRAIT(src, TRAIT_NUDE_SLEEPER) && (H.wear_armor || H.wear_pants || H.wear_shirt || H.wear_wrists || H.cloak || H.gloves || H.shoes))
+					if(HAS_TRAIT(src, TRAIT_NUDE_SLEEPER) && ((H.wear_armor && !istype(H.wear_armor, /obj/item/clothing/suit/roguetown/armor/manual)) || (H.wear_shirt && !istype(H.wear_shirt, /obj/item/clothing/suit/roguetown/armor/manual)) || H.wear_pants || H.wear_wrists || H.cloak || H.gloves || H.shoes)) // TA EDIT
 						message = "I am unable to sleep in clothes. I should remove them."
 						if(!fallingas)
 							to_chat(src, span_warning(message))
@@ -738,7 +738,7 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 								span_cultsmall("There is a dark star in the sky. The grassy field turns black. I begin coughing-- I clutch at my chest...")
 							)
 							var/terrible_dreams = TRUE
-							if(istype(src.mouth, /obj/item/roguecoin/psila)) // psila will Show You Things. i talked 2 ambrose about this like 2 months ago.
+							if(istype(src.mouth, /obj/item/roguecoin/aalloy)) // psila will Show You Things. i talked 2 ambrose about this like 2 months ago.
 								evil_dreams = list(
 									span_gamedeadsay("My deft hands rattle along a table, odd machinery laid around me. I fetch my scalpel and begin shoving a rat into a box..."),
 									span_gamedeadsay("I stand over sketches of a chair, swiftly inspeckting vial after vial of a queer green fluid. It's still not ready. Not just yet."),

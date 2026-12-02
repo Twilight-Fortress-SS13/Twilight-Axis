@@ -182,7 +182,7 @@
 
 	// Only heal if we actually have brute damage or wounds
 	var/list/wounds = H.get_wounds()
-	if(H.getBruteLoss() <= 0 && !length(wounds))
+	if(H.getBruteLoss() <= 0 && !length(wounds) && H.blood_volume >= BLOOD_VOLUME_NORMAL) // TA EDIT - ORIGINAL: if(H.getBruteLoss() <= 0 && !length(wounds))
 		return
 
 	// Scaling heal based on moss layer
