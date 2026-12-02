@@ -4,7 +4,7 @@
 
 /obj/effect/proc_holder/spell/invoked/eora_blessing
 	name = "Eora's Blessing"
-	desc = "Bestow a person with Eora's calm, if only for a little while. Restores their mood, as well as a tinge of hunger and thirst."
+	desc = "Bestow a person with Eora's calm, if only for a little while. Restores their mood, energy and purges toxins, as well as a tinge of hunger and thirst." // TA EDIT - ORIGINAL: "Bestow a person with Eora's calm, if only for a little while. Restores their mood, as well as a tinge of hunger and thirst."
 	action_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_icon = 'icons/mob/actions/eoramiracles.dmi'
 	sound = 'sound/magic/eora_bless.ogg'
@@ -59,6 +59,14 @@
 	// Same as above, but adjusts thirst.
 	H.adjust_hydration(100 + ((assocskill * assocskill)*2))
 
+	// TA ADDITION START
+	H.energy_add(100 + ((assocskill * assocskill)*2))
+	H.adjustToxLoss(-4 * assocskill)
+	var/datum/reagents/holder = H.reagents
+	for(var/datum/reagent/R in H.reagents.reagent_list)
+		if(R.harmful)
+			holder.remove_reagent(R.type, 1)
+	// TA ADDITION END
 
 	// Apply stress effects
 	if(assocskill > SKILL_LEVEL_APPRENTICE)
