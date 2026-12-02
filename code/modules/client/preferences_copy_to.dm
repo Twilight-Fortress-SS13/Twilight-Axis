@@ -25,6 +25,8 @@
 	var/obj/item/organ/breasts/breast_organ = character.getorganslot(ORGAN_SLOT_BREASTS)
 	if(breast_organ)
 		breast_organ.lactating = lactating
+		var/datum/erp_sex_organ/breasts/sex_breasts = breast_organ.sex_organ
+		sex_breasts?.refresh_from_organ(breast_organ)
 	if(roundstart_checks)
 		if(CONFIG_GET(flag/humans_need_surnames) && ((pref_species.id == "human") || (pref_species.id == "humen")))
 			var/firstspace = findtext(real_name, " ")
