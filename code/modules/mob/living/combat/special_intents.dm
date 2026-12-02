@@ -17,6 +17,8 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 	var/atom/movable/iparent
 
 	var/special_armor_penetration = null // TA EDIT
+	var/special_standard_penetration = FALSE // TA EDIT
+	var/special_integrity_factor = 1 // TA EDIT
 
 	/// The main place where we can draw out the pattern. Every tile entry is a list with two numbers.
 	/// The origin (0,0) is one step forward from the dir the owner is facing.
@@ -396,10 +398,20 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 ///Targets with no armor will always take damage, even if no_pen is set.
 ///!This proc is inherently tied to iparent as a rogueweapon type!
 ///!Do NOT use this for generic "magic" type of damage or if it's called from an obj like a trap!
-/datum/special_intent/proc/apply_generic_weapon_damage(mob/living/target, dam, d_type, zone, bclass, no_pen = FALSE, full_pen = FALSE)
+/datum/special_intent/proc/apply_generic_weapon_damage(mob/living/target, dam, d_type, zone, bclass, no_pen = FALSE, full_pen = FALSE, armor_only = FALSE) // TA EDIT
 	if(!istype(iparent, /obj/item/rogueweapon))
 		return
 	var/obj/item/rogueweapon/W = iparent
+	// TA EDIT START
+	if(armor_only)
+		if(special_standard_penetration && (cancelled || !ta_greatsword_ready(howner, W)))
+			return
+		if(!QDELETED(target) && !HAS_TRAIT(target, "ethereal"))
+			target.run_armor_check(zone, d_type, damage = dam, used_weapon = W, armor_penetration = PEN_NONE, blade_dulling = bclass, intdamfactor = 1, no_debuff = TRUE)
+		return
+	if(special_standard_penetration)
+		return ta_greatsword_damage(target, W, dam, d_type, zone, bclass, no_pen, full_pen)
+	// TA EDIT END
 	var/msg = ("<font color = '#c2663c'>[name] strikes [target] in the [span_combatsecondarybp(parse_zone(zone))]!")
 	if(ishuman(target))
 		var/mob/living/carbon/human/HT = target
@@ -499,7 +511,7 @@ SPECIALS START HERE
 
 /datum/special_intent/side_sweep
 	name = "Distracting Swipe"
-	desc = "Swings at your primary flank in a distracting fashion. Anyone caught in it will be exposed for a short while. Aims for the targeted zone."
+	desc = "Размашистый удар со стороны ведущей руки. На 4 секунды нарушает защиту пораженных противников. Требует двуручного хвата. Удар направлен в выбранную часть тела." // TA EDIT
 	tile_coordinates = list(list(0,0), list(1,0), list(1,-1))	//L shape that hugs our -right- flank.
 	mirror_coordinates = list(list(0,0), list(-1,0), list(-1,-1))
 	post_icon_state = "sweep_fx"
@@ -531,7 +543,7 @@ SPECIALS START HERE
 
 /datum/special_intent/shin_swipe
 	name = "Shin Prod"
-	desc = "A hasty attack at the legs, extending ourselves. Slows down the opponent if hit. Always targets the legs."
+	desc = "Быстрый взмах по ногам противников перед собой. Замедляет их на 5 секунд, затрудняет передвижение и делает уязвимыми на 3 секунды. Удар всегда направлен в ноги." // TA EDIT
 	tile_coordinates = list(list(0,0), list(1,0), list(-1,0))
 	post_icon_state = "sweep_fx"
 	sfx_post_delay = 'sound/combat/shin_swipe.ogg'
@@ -559,7 +571,7 @@ SPECIALS START HERE
 
 /datum/special_intent/piercing_lunge
 	name = "Piercing Lunge"
-	desc = "A planned thrust forward, extending ourselves. Pierces our enemy's armor and knocks the wind from them. Aims for the targeted zone."
+	desc = "Колющий выпад вперед, игнорирующий броню противника. Истощает его выносливость и делает уязвимым на 3 секунды. Удар направлен в выбранную часть тела." // TA EDIT
 	tile_coordinates = list(list(0,0), list(0,1))
 	post_icon_state = "stab"
 	sfx_post_delay = 'sound/combat/parry/bladed/bladedsmall (3).ogg'
@@ -746,7 +758,7 @@ SPECIALS START HERE
 
 /datum/special_intent/axe_swing
 	name = "Hefty Swing"
-	desc = "Swings from left to right. Anyone caught in the swing get immobilized and exposed. Always targets the legs."
+	desc = "Тяжелый размашистый удар по ногам. Обездвиживает пораженных противников на 3,5 секунды и нарушает их защиту на 6 секунд. Требует двуручного хвата." // TA EDIT
 	tile_coordinates = list(list(-1,0), list(0,0, 0.2 SECONDS), list(1,0, 0.4 SECONDS))
 	mirror_coordinates = list(list(-1,0, 0.4 SECONDS), list(0,0, 0.2 SECONDS), list(1,0))
 	post_icon_state = "sweep_fx"
@@ -912,6 +924,7 @@ SPECIALS START HERE
 	var/dam = 60
 	var/slow_dur = 2 SECONDS
 	var/hitcount = 0
+	var/list/ta_wave_targets // TA EDIT
 	var/self_immob = 2.5 SECONDS
 	var/self_clickcd = 3 SECONDS
 	var/self_vuln = 3 SECONDS
@@ -934,20 +947,31 @@ SPECIALS START HERE
 
 /datum/special_intent/wave_swing/post_delay(list/turfs)
 	hitcount++
+	if(special_standard_penetration) // TA EDIT START
+		ta_wave_targets = list()
 	. = ..()
+	ta_wave_targets = null // TA EDIT END
 	playsound(howner, 'sound/combat/wooshes/bladed/wooshlarge (3).ogg', 100, TRUE)
 
 /datum/special_intent/wave_swing/apply_hit(turf/T)
 	for(var/mob/living/L in T)
 		if(L != howner)
+			// TA EDIT START
+			if(special_standard_penetration)
+				if(cancelled || !ta_greatsword_ready(howner, iparent))
+					break
+				if(!ta_greatsword_valid_target(L) || ta_wave_targets[L])
+					continue
+				ta_wave_targets[L] = TRUE
+			// TA EDIT END
 
 			L.apply_slowdown(slow_dur)
 			if(L.mobility_flags & MOBILITY_STAND)
 				if(hitcount == expose_wave)
 					L.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
 				apply_generic_weapon_damage(L, dam * (LAZYACCESS(wave_mults, hitcount) || 1), "slash", BODY_ZONE_CHEST, bclass = BCLASS_CUT)
-				if(hitcount == length(wave_mults))	//Last hit deals a bit of extra damage to integrity only. Facetanking it is highly discouraged!
-					apply_generic_weapon_damage(L, (dam * 0.8), "slash", BODY_ZONE_CHEST, bclass = BCLASS_CUT, no_pen = TRUE)
+				if(!QDELETED(L) && hitcount == length(wave_mults))	// TA EDIT - Last hit deals a bit of extra damage to integrity only. Facetanking it is highly discouraged!
+					apply_generic_weapon_damage(L, (dam * 0.8), "slash", BODY_ZONE_CHEST, bclass = BCLASS_CUT, no_pen = TRUE, armor_only = istype(src, /datum/special_intent/wave_swing/greatsword)) // TA EDIT
 					if(expose_wave)
 						L.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
 			playsound(T, 'sound/combat/sp_gsword_hit.ogg', 100, TRUE)
@@ -958,7 +982,7 @@ SPECIALS START HERE
 
 /datum/special_intent/wave_swing/greatsword
 	name = "Great Swing"
-	desc = "Swing your greatsword all around you in a ring of Judgement. Always targets the chest."
+	desc = "Три последовательных размашистых удара вокруг себя, каждый из которых сильнее предыдущего. Последняя волна дополнительно повреждает доспехи. Замедляет пораженных противников. Во время приема владелец обездвижен и уязвим. Удары направлены в грудь." // TA EDIT
 	tile_coordinates = list(
 		list(0,0), list(1,0), list(1,-1),list(1,-2),list(0,-2),list(-1,-2),list(-1,-1),list(-1,0),\
 		list(0,1, GAREN_WAVE1), list(1,1, GAREN_WAVE1), list(-1,1, GAREN_WAVE1),list(1,-3, GAREN_WAVE1),list(0,-3, GAREN_WAVE1),list(-1,-3, GAREN_WAVE1),list(-2,0, GAREN_WAVE1),list(-2,-1, GAREN_WAVE1),list(-2,-2, GAREN_WAVE1),list(2,0, GAREN_WAVE1),list(2,-1, GAREN_WAVE1),list(2,-2, GAREN_WAVE1),\
@@ -981,7 +1005,7 @@ SPECIALS START HERE
 
 /datum/special_intent/wave_swing/vicious
 	name = "Vicious Swing"
-	desc = "A swing of your blade, in all quadrants. The last two swings expose."
+	desc = "Четыре последовательных размашистых удара вокруг себя. Каждый следующий удар сильнее предыдущего. Замедляет пораженных противников, а последние два удара нарушают их защиту. Во время приема владелец обездвижен и уязвим. Удары направлены в грудь. Требует двуручного хвата." // TA EDIT
 	tile_coordinates = list(
 		list(-1,0), list(0,0), list(1,0), // front arc
 		list(-1,-2, VICIOUS_WAVE1), list(-1,-1, VICIOUS_WAVE1), list(-1,0, VICIOUS_WAVE1), // left arc
@@ -1001,8 +1025,7 @@ SPECIALS START HERE
 
 /datum/special_intent/limbguard
 	name = "Limb Guard"
-	desc = "Raise your shield to protect a limb. You will deflect projectiles and anyone striking that limb will be severely penalized. \n\
-		You cannot regain stamina while this is active. It can be cancelled by jumping, kicking or by using MMB again with the same shield out."
+	desc = "Поднимает щит для защиты выбранной части тела. Отражает снаряды и значительно затрудняет атаки по защищенной области. Пока действует прием, выносливость не восстанавливается. Стойку можно отменить прыжком, пинком или повторным нажатием средней кнопки мыши с тем же щитом в руках." // TA EDIT
 	respect_adjacency = FALSE
 	cooldown = 60 SECONDS
 	stamcost = 25
@@ -1029,7 +1052,7 @@ SPECIALS START HERE
 
 /datum/special_intent/polearm_backstep
 	name = "Backstep"
-	desc = "A defensive used to quickly gain distance, shoving back any pursuer backwards, slowing and exposing them. Always targets the chest."
+	desc = "Защитный взмах с отступлением назад. Отталкивает пораженных противников, замедляет их на 5 секунд и нарушает защиту на 3 секунды. Удар всегда направлен в грудь." // TA EDIT
 	tile_coordinates = list(
 		list(0,-1), list(1,-1), list(-1,-1)
 		)
@@ -1534,7 +1557,7 @@ tile_coordinates = list(list(1,1), list(-1,1), list(-1,-1), list(1,-1),list(0,0)
 
 /datum/special_intent/dagger_dash
 	name = "Dagger Dash"
-	desc = "Become quicker on your feet and pass through other beings for a short time. Boost scales with worn armor. Afterwards, neither Phase nor Dagger Dash can be used until 30 seconds later."
+	desc = "На короткое время увеличивает скорость передвижения и позволяет проходить сквозь других существ, защищая от захватов. Сила и длительность ускорения зависят от тяжести надетой брони. В течение 30 секунд после активации нельзя использовать Phase или Dagger Dash." // TA EDIT
 	cooldown = 90 SECONDS
 	stamcost = 25
 

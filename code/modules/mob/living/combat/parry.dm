@@ -385,6 +385,11 @@
 			if(mind)
 				dodgetime = CLAMP(dodgetime - 2, 0, CLICK_CD_DODGE)
 				changeMaxDodge(2)
+			if(istype(used_weapon, /obj/item/rogueweapon/greatsword/grenz/flamberge)) // TA EDIT START
+				var/obj/item/rogueweapon/greatsword/grenz/flamberge/F = used_weapon
+				if(istype(F.special, /datum/special_intent/ta_greatsword/serpents_bind))
+					var/datum/special_intent/ta_greatsword/serpents_bind/S = F.special
+					S.riposte(defender, attacker) // TA EDIT END
 			return TRUE
 		else
 			return FALSE

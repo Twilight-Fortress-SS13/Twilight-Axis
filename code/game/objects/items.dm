@@ -1556,6 +1556,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 /obj/item/proc/clear_grip_state()
 	if(!wielded && !altgripped)
 		return FALSE
+	SEND_SIGNAL(src, COMSIG_ITEM_TA_GRIP_CHANGED) // TA EDIT
 	if(wielded)
 		wielded = FALSE
 		if(force_wielded)

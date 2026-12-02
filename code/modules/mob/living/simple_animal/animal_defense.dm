@@ -67,20 +67,26 @@
 		if(I.force_dynamic)
 			return TRUE
 
+// TA EDIT START
+/mob/living/simple_animal/proc/get_barding_armor_rating(def_zone, type)
+	if(!type || !bbarding || bbarding.obj_broken)
+		return 0
+	var/armorval = bbarding.armor.getRating(type)
+	if(mount_initialized)
+		switch(check_zone(def_zone))
+			if(BODY_ZONE_HEAD)
+				armorval *= 0.85
+			if(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
+				armorval *= 0.45
+			else
+				armorval = min(100, armorval * 1.2)
+	return armorval
+
 /mob/living/simple_animal/getarmor(def_zone, type, damage, armor_penetration, blade_dulling, intdamfactor = 1, used_weapon)
 	if(!type)
 		return 0
-	var/armorval = 0
-	if(bbarding && !bbarding.obj_broken)
-		armorval = bbarding.armor.getRating(type)
-		if(mount_initialized) // TA EDIT START
-			switch(check_zone(def_zone))
-				if(BODY_ZONE_HEAD)
-					armorval *= 0.85
-				if(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
-					armorval *= 0.45
-				else
-					armorval = min(100, armorval * 1.2) // TA EDIT END
+	var/armorval = get_barding_armor_rating(def_zone, type)
+	if(bbarding && !bbarding.obj_broken) // TA EDIT END
 		var/intdamage = damage
 		if(type != "blunt")
 			if((damage + armor_penetration) > armorval)

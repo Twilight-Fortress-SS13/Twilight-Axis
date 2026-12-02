@@ -290,6 +290,7 @@
 		clear_grip_state()
 	else
 		clear_altgrip_state()
+	SEND_SIGNAL(src, COMSIG_ITEM_TA_GRIP_CHANGED) // TA EDIT
 	current_alt_grip = state
 	current_alt_grip_index = index
 	state.apply_to(src)
@@ -793,3 +794,12 @@
 	var_overrides = list(
 		"wlength" = WLENGTH_NORMAL
 	)
+
+// TA EDIT START
+/datum/alt_grip/halfsword/greatsword/ta
+	grip_intents = list(
+		/datum/intent/sword/thrust/long/halfsword/jab,
+		/datum/intent/sword/thrust/long/deep/halfsword,
+		/datum/intent/sword/thrust/long/halfsword
+	)
+// TA EDIT END
