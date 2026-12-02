@@ -119,6 +119,9 @@
 	if(!HAS_TRAIT(owner, TRAIT_PACIFISM))
 		qdel(src)
 		return
+	if(owner.stat == DEAD)
+		qdel(src)
+		return
 	if(QDELETED(owner))
 		qdel(src)
 		return
