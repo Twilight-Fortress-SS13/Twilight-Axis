@@ -27,41 +27,9 @@
 	var/datum/economic_region/deep_west = deserttown_make_economic_region(
 		TRADE_REGION_AL_ASHUR_DEEP_WEST,
 		"Deep Western Dunes",
-		"Windswept dunes, raider camps and buried tombs",
 		"The deep western reaches of the desert are battered by sandstorms and prowled by raiders. Mineral wealth hides beneath the sands, but the route demands armed escorts, food and medicine.",
-		THREAT_REGION_DESERT_DEEP_WEST,
-		list(
-			TRADE_GOOD_IRON_ORE = TG_SUPPLY_IRON,
-			TRADE_GOOD_COPPER_ORE = TG_SUPPLY_TIN_BRONZE,
-			TRADE_GOOD_TIN_ORE = TG_SUPPLY_TIN_BRONZE,
-			TRADE_GOOD_COAL = TG_SUPPLY_IRON,
-			TRADE_GOOD_STONE = TG_SUPPLY_CHEAP_RAW_MAT,
-			TRADE_GOOD_CLAY = TG_SUPPLY_CHEAP_RAW_MAT,
-			TRADE_GOOD_GOLD_ORE = TG_SUPPLY_PRECIOUS_METAL,
-			TRADE_GOOD_SILVER_ORE = TG_SUPPLY_PRECIOUS_METAL,
-			TRADE_GOOD_HIDE = TG_SUPPLY_LEATHER,
-		),
-		list(
-			TRADE_GOOD_GRAIN = TG_DEMAND_LOCAL_GRAIN,
-			TRADE_GOOD_RICE = TG_DEMAND_LOCAL_GRAIN,
-			TRADE_GOOD_MEAT = TG_DEMAND_MEAT_BULK,
-			TRADE_GOOD_CLOTH = TG_DEMAND_CLOTH,
-			TRADE_GOOD_CURED_LEATHER = TG_DEMAND_LEATHER,
-			TRADE_GOOD_SALT = TG_DEMAND_SALT,
-			TRADE_GOOD_CALENDULA = TG_DEMAND_SPECIALTY_HERB,
-			TRADE_GOOD_POPPY = TG_DEMAND_SPECIALTY_HERB,
-			TRADE_GOOD_WOOD = TG_DEMAND_CHEAP_RAW_MAT * 2,
-		),
-		list(
-			/datum/standing_order/demand_smithing,
-			/datum/standing_order/demand_construction_bulk,
-			/datum/standing_order/demand_victualling_mines,
-			/datum/standing_order/demand_artificery,
-			/datum/standing_order/demand_equipment_armaments,
-			/datum/standing_order/demand_equipment_armor_light,
-			/datum/standing_order/demand_trophy_heads,
-			/datum/standing_order/demand_frontier_gear,
-		)
+		/datum/trade_subroute/al_ashur_deep_west,
+		/datum/region_type/al_ashur_deep_west
 	)
 	regions[deep_west.region_id] = deep_west
 
@@ -86,6 +54,10 @@
 /datum/trade_route/al_ashur_deep
 	name = "The Deep Dunes"
 	threat_region_id = THREAT_REGION_DESERT_DEEP
+
+/datum/trade_route/al_ashur_deep_west
+	name = "Deep Western Dunes"
+	threat_region_id = THREAT_REGION_DESERT_DEEP_WEST
 
 /datum/trade_subroute/al_ashur_oasis
 	name = "Al-Ashur Oasis"
@@ -258,6 +230,43 @@
 		/datum/request_kind/prosthetics,
 		/datum/request_kind/hunt_trophies,
 		/datum/request_kind/enchantment_scrolls,
+	)
+
+/datum/trade_subroute/al_ashur_deep_west
+	name = "Deep Western Dunes"
+	route = /datum/trade_route/al_ashur_deep_west
+
+/datum/region_type/al_ashur_deep_west
+	name = "Deep Western Dunes"
+	description = "Windswept dunes, raider camps and buried tombs"
+	produces = list(
+		TRADE_GOOD_IRON_ORE = TG_VOLUME_HEAVY,
+		TRADE_GOOD_COPPER_ORE = TG_VOLUME_BULK,
+		TRADE_GOOD_TIN_ORE = TG_VOLUME_BULK,
+		TRADE_GOOD_COAL = TG_VOLUME_HEAVY,
+		TRADE_GOOD_STONE = TG_VOLUME_STAPLE,
+		TRADE_GOOD_CLAY = TG_VOLUME_STAPLE,
+		TRADE_GOOD_GOLD_ORE = TG_VOLUME_STANDARD,
+		TRADE_GOOD_SILVER_ORE = TG_VOLUME_STANDARD,
+		TRADE_GOOD_HIDE = TG_VOLUME_STANDARD,
+	)
+	demands = list(
+		TRADE_GOOD_GRAIN = TG_VOLUME_BULK,
+		TRADE_GOOD_RICE = TG_VOLUME_BULK,
+		TRADE_GOOD_MEAT = TG_VOLUME_BULK,
+		TRADE_GOOD_CLOTH = TG_VOLUME_BULK,
+		TRADE_GOOD_CURED_LEATHER = TG_VOLUME_MODEST,
+		TRADE_GOOD_SALT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_CALENDULA = TG_VOLUME_MODEST,
+		TRADE_GOOD_POPPY = TG_VOLUME_MODEST,
+		TRADE_GOOD_WOOD = TG_VOLUME_MASS,
+	)
+	request_kinds = list(
+		/datum/request_kind/arms,
+		/datum/request_kind/light_armor,
+		/datum/request_kind/artificery,
+		/datum/request_kind/potions,
+		/datum/request_kind/hunt_trophies,
 	)
 
 /datum/threat_region/al_ashur_oasis
