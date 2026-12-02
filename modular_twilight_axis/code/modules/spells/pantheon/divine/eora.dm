@@ -112,9 +112,9 @@
 	id = "twilight_eoranaura"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_creation
 	duration = -1
-	effectedstats = list(STATKEY_CON = 3, STATKEY_WIL = 3) // We gain big amount of con and wil, cuz we gonna SUFFER
+	effectedstats = list(STATKEY_CON = 3, STATKEY_WIL = 3, STATKEY_STR = -2, STATKEY_PER = -1) // We gain big amount of con and wil, cuz we gonna SUFFER
 	tick_interval = 2 SECONDS
-	var/heal_amount = 1.2
+	var/heal_amount = 1.5
 
 /datum/status_effect/buff/mass_eora_bond/tick()
 	if(!HAS_TRAIT(owner, TRAIT_PACIFISM))
