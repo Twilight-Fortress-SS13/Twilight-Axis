@@ -156,17 +156,17 @@
 				armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/steppe
 				cloak = /obj/item/clothing/cloak/volfmantle			//Crazed man, gives the look.
 				wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
-				beltr = /obj/item/rogueweapon/shield/buckler		//Doesn't get good shield skill + no armor, so they get this to compensate for no parry on whip.
+				beltr = /obj/item/rogueweapon/whip/witcher_chain	//Doesn't get good shield skill + no armor, so they get this to compensate for no parry on whip.
 				beltl = /obj/item/rogueweapon/whip
-				neck = /obj/item/clothing/neck/roguetown/bevor		//Better neckpiece for slightly less skill variety. Based it off a cool piece of art...
+				neck = /obj/item/clothing/neck/roguetown/chaincoif/full		//Better neckpiece for slightly less skill variety. Based it off a cool piece of art...
 				H.adjust_skillrank(/datum/skill/combat/whipsflails, 4, TRUE)
 				H.adjust_skillrank(/datum/skill/misc/athletics, 4, TRUE)
 				H.adjust_skillrank(/datum/skill/combat/wrestling, 4, TRUE)		//Bit high but he doesn't get huge strength boons so makes up for it. Same as a guard.
 				H.adjust_skillrank(/datum/skill/combat/unarmed, 3, TRUE)
 				H.adjust_skillrank(/datum/skill/combat/swords, 3, TRUE)
-				H.adjust_skillrank(/datum/skill/combat/knives, 2, TRUE)
+				H.adjust_skillrank(/datum/skill/combat/knives, 3, TRUE)
 				H.adjust_skillrank(/datum/skill/misc/tracking, 2, TRUE)
-				H.adjust_skillrank(/datum/skill/combat/shields, 1, TRUE)
+				//H.adjust_skillrank(/datum/skill/combat/shields, 1, TRUE)
 				H.change_stat(STATKEY_STR, 1)
 				H.change_stat(STATKEY_PER, 2)
 				H.change_stat(STATKEY_WIL, 1)
