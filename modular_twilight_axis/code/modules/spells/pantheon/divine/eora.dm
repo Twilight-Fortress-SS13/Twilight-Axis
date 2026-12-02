@@ -93,10 +93,15 @@
 
 /datum/status_effect/debuff/eoran_curse_stage_two/on_creation(mob/living/new_owner, new_hit_amount)
 	hit_amount = new_hit_amount
-	if(hit_amount > 5)
-		hit_amount = 5
-	effectedstats = list(STATKEY_SPD = -hit_amount, STATKEY_STR = -hit_amount)
+	if(hit_amount > 8)
+		hit_amount = 8
+	var/stat = round(hit_amount * 0.5)
+	effectedstats = list(STATKEY_SPD = -stat, STATKEY_STR = -stat)
 	return ..()
+
+/datum/status_effect/debuff/eoran_curse_stage_two/on_apply()
+	. = ..()
+	owner.stamina_add(hit_amount * 5)
 
 /atom/movable/screen/alert/status_effect/debuff/eoran_curse_stage_two
 	name = "Eora's Curse"
