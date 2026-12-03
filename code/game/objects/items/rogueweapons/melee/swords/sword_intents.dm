@@ -533,9 +533,6 @@
 	damfactor = 1.2
 	penfactor = PEN_LIGHT
 
-/datum/intent/sword/thrust/zwei/greatsword
-	penfactor = PEN_MEDIUM
-
 /datum/intent/sword/cut/zwei/cleave/greatsword
 	damfactor = 1.1
 	penfactor = PEN_LIGHT

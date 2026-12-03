@@ -4,7 +4,7 @@
 	force_wielded = 30
 	possible_item_intents = list(/datum/intent/sword/chop, /datum/intent/sword/strike) //bash is for nonlethal takedowns, only targets limbs
 	// Design Intent: I have a big fucking sword and I want to cut everything in sight.
-	gripped_intents = list(/datum/intent/sword/cut/zwei/greatsword, /datum/intent/sword/thrust/zwei/greatsword, /datum/intent/sword/cut/zwei/cleave/greatsword, /datum/intent/sword/cut/zwei/sweep/greatsword) // TA EDIT
+	gripped_intents = list(/datum/intent/sword/cut/zwei/greatsword, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave/greatsword, /datum/intent/sword/cut/zwei/sweep/greatsword) // TA EDIT
 	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword/ta) // TA EDIT
 	name = "greatsword"
 	desc = "Might be able to chop anything in half!"
