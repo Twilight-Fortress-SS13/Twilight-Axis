@@ -134,7 +134,7 @@
 			var/item_type = pickweight(shipment_options)
 			manor.pending_shipments[item_type] = (manor.pending_shipments[item_type] || 0) + 1
 
-		var/datum/economic_region/region = manor.get_economic_region()
+		var/datum/economic_region/region = manor.get_economic_region(H)
 		if(!region?.is_region_blockaded)
 			ship_manor_shipments(H, manor)
 
@@ -146,7 +146,7 @@
 		var/datum/manor/manor = H.mind.get_owned_manor()
 		if(!manor)
 			continue
-		var/datum/economic_region/region = manor.get_economic_region()
+		var/datum/economic_region/region = manor.get_economic_region(H)
 		if(region?.is_region_blockaded)
 			continue
 		manor.process_blocked_production(H)
