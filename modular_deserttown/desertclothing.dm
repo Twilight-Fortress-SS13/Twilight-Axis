@@ -138,6 +138,7 @@
 	..()
 
 /obj/item/clothing/suit/roguetown/shirt/robe/bisht
+	heat_protection = CHEST | GROIN | LEGS | ARMS
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 	name = "bisht"
 	desc = "A long robe typical in Zybantine."
@@ -190,6 +191,7 @@
 	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/onmob/helpers/sleeves_armor.dmi'
 
 /obj/item/clothing/suit/roguetown/shirt/robe/bisht/merchantbisht
+	heat_protection = CHEST
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 	body_parts_covered = CHEST|VITALS
 	icon = 'modular_deserttown/icons/clothing/armor.dmi'
@@ -333,6 +335,7 @@
 //Eastern Clothing by Infrared Baron
 
 /obj/item/clothing/head/roguetown/turban
+	ta_climate_sandstorm_headwear = TRUE
 	name = "turban"
 	desc = "A long cloth, wound around the head."
 	color = null
@@ -392,6 +395,7 @@
 	craftdiff = 4
 
 /obj/item/clothing/head/roguetown/tagelmust
+	ta_climate_sandstorm_headwear = TRUE
 	name = "tagelmust"
 	desc = "A long cloth, wound around the head, and a veil."
 	body_parts_covered = HEAD|EARS|HAIR|NECK|NOSE|MOUTH
@@ -411,6 +415,7 @@
 	craftdiff = 3
 //
 /obj/item/clothing/head/roguetown/sultan
+	ta_climate_sandstorm_headwear = TRUE
 	name = "sultan's turban"
 	desc = "Bask in its noble size and granduer!"
 	icon = 'modular_deserttown/icons/clothing/head.dmi'
@@ -573,6 +578,7 @@
 	salvage_result = /obj/item/natural/silk
 
 /obj/item/clothing/head/hooded/rainhood/amirhood
+	ta_climate_sandstorm_headwear = TRUE
 	name = "amir's hood"
 	desc = "A silky red hood as light as a feather, embroidened with gold patterns. Fit for a prince of Zybantine."
 	icon = 'modular_deserttown/icons/clothing/head.dmi'
