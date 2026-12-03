@@ -185,16 +185,18 @@
 
 /datum/special_intent/proc/ta_greatsword_reachable(turf/T)
 	var/turf/start = get_turf(howner)
-	if(!start || !T || start.z != T.z || get_dist(start, T) > 2 || is_anchored_dense_turf(T))
+	if(!start || !T || start.z != T.z || get_dist(start, T) > 2)
 		return FALSE
 	if(start == T)
-		return TRUE
-	if(get_dist(start, T) == 1)
-		return howner.Adjacent(T)
-	var/turf/middle = get_step_towards(start, T)
-	if(!middle || is_anchored_dense_turf(middle) || !howner.Adjacent(middle))
-		return FALSE
-	return CheckToolReach(howner, T, 2)
+		return !T.is_blocked_turf(exclude_mobs = TRUE)
+	var/turf/previous = start
+	for(var/turf/step in get_line(start, T))
+		if(step == start)
+			continue
+		if(step.is_blocked_turf(exclude_mobs = TRUE) || !previous.Adjacent(step))
+			return FALSE
+		previous = step
+	return previous == T
 
 /datum/special_intent/proc/ta_greatsword_filter(list/turfs)
 	var/list/valid = list()
@@ -333,7 +335,7 @@
 	if(wave_number == 1)
 		. = ..()
 		if(!QDELETED(target) && target.stat != DEAD && !target.buckled && (target.mobility_flags & MOBILITY_STAND))
-			var/turf/push_to = get_step(target, get_dir(howner, target))
+			var/turf/push_to = get_step(target, start_dir)
 			if(push_to && !is_anchored_dense_turf(push_to))
 				target.safe_throw_at(push_to, 1, 1, howner, spin = FALSE, force = target.move_force)
 	else
