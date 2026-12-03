@@ -29,6 +29,7 @@
 	job_reopens_slots_on_death = FALSE
 	same_job_respawn_delay = 30 MINUTES
 	virtue_restrictions = list(/datum/virtue/utility/zchurch_keyholder) // TA EDIT
+	vice_restrictions = list(/datum/charflaw/wanted) // TA ADDITION
 	job_traits = list(TRAIT_STEELHEARTED, TRAIT_OUTLAW, TRAIT_HERESIARCH, TRAIT_SELF_SUSTENANCE, TRAIT_ZURCH)
 	job_subclasses = list(
 		/datum/advclass/wretch/licker,
@@ -155,7 +156,26 @@
 		bounty_poster_key ||= P.preset_bounty_poster_key
 		bounty_severity_key ||= P.preset_bounty_severity_key
 		my_crime ||= P.preset_bounty_crime
-
+		// TA ADDITION START
+		if(bounty_severity_key == "MISDEED")
+			to_chat(H, span_alert("К сожалению или счастью, я почти не привлёк внимания людей..."))
+		else if(bounty_severity_key == "HARM")
+			H.change_stat(STATKEY_LCK, 1)
+		else if(bounty_severity_key == "ATROCITY")
+			H.change_stat(STATKEY_CON, 1)
+			H.change_stat(STATKEY_INT, 1)
+			H.change_stat(STATKEY_PER, 1)
+			H.change_stat(STATKEY_WIL, 1)
+			H.change_stat(STATKEY_LCK, 1)
+		else if(bounty_severity_key == "UNFORGIVABLE")
+			H.change_stat(STATKEY_CON, 1)
+			H.change_stat(STATKEY_STR, 1)
+			H.change_stat(STATKEY_SPD, 1)
+			H.change_stat(STATKEY_INT, 1)
+			H.change_stat(STATKEY_PER, 1)
+			H.change_stat(STATKEY_WIL, 1)
+			H.change_stat(STATKEY_LCK, 1)
+		// TA ADDITION END
 	if(bounty_poster_key && !GLOB.bounty_posters[bounty_poster_key])
 		bounty_poster_key = null
 
@@ -166,14 +186,14 @@
 		var/list/poster_choices = list()
 		for(var/key in GLOB.bounty_posters)
 			poster_choices[GLOB.bounty_posters[key]] = key
-		var/choice = tgui_input_list(H, "Who placed a bounty on you?", "Bounty Poster", poster_choices)
+		var/choice = input(H, "Who placed a bounty on you?", "Bounty Poster") as anything in poster_choices // TA EDIT - ORIGINAL: var/choice = tgui_input_list(H, "Who placed a bounty on you?", "Bounty Poster", poster_choices)
 		bounty_poster_key = poster_choices[choice]
 
 	if(!bounty_severity_key)
 		var/list/sev_choices = list()
 		for(var/key in GLOB.wretch_bounty_severities)
 			sev_choices[GLOB.wretch_bounty_severities[key]["name"]] = key
-		var/choice = tgui_input_list(H, "How severe are your crimes?", "Bounty Amount", sev_choices)
+		var/choice = input(H, "How severe are your crimes?", "Bounty Amount") as anything in sev_choices // TA EDIT - ORIGINAL: var/choice = tgui_input_list(H, "How severe are your crimes?", "Bounty Amount", sev_choices)
 		bounty_severity_key = sev_choices[choice]
 		// TA ADDITION START
 		if(bounty_severity_key == "MISDEED")
@@ -182,8 +202,6 @@
 			H.change_stat(STATKEY_LCK, 1)
 		else if(bounty_severity_key == "ATROCITY")
 			H.change_stat(STATKEY_CON, 1)
-			H.change_stat(STATKEY_STR, 1)
-			H.change_stat(STATKEY_SPD, 1)
 			H.change_stat(STATKEY_INT, 1)
 			H.change_stat(STATKEY_PER, 1)
 			H.change_stat(STATKEY_WIL, 1)

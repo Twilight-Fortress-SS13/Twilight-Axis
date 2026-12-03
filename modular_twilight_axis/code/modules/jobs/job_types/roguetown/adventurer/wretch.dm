@@ -58,11 +58,75 @@
 /proc/bountychoice_necromancer(mob/living/carbon/human/H)
 	wretch_select_bounty(H)
 	H.mind.mage_aspect_config["minor"] += 1
-	H.mind.mage_aspect_config["utility"] += 3
+	H.mind.mage_aspect_config["utilities"] += 3
 	H.mind.check_learnspell()
 
 /proc/bountychoice_roguemage(mob/living/carbon/human/H)
 	wretch_select_bounty(H)
 	H.mind.mage_aspect_config["minor"] += 1
-	H.mind.mage_aspect_config["utility"] += 3
+	H.mind.mage_aspect_config["utilities"] += 3
 	H.mind.check_learnspell()
+
+
+/proc/outlaw_select_bounty(mob/living/carbon/human/H)
+	var/datum/preferences/P = H?.client?.prefs
+	var/list/roleprefs = P?.job_subprefs?["Wretch"]
+	var/bounty_poster_key = roleprefs?["bounty_poster_key"]
+	var/bounty_severity_key = roleprefs?["bounty_severity_key"]
+	var/my_crime = roleprefs?["my_crime"]
+	if(P?.preset_bounty_enabled)
+		bounty_poster_key ||= P.preset_bounty_poster_key
+		bounty_severity_key ||= P.preset_bounty_severity_key
+		my_crime ||= P.preset_bounty_crime
+
+	if(bounty_poster_key && !GLOB.bounty_posters[bounty_poster_key])
+		bounty_poster_key = null
+
+	if(bounty_severity_key && !GLOB.outlaw_bounty_severities[bounty_severity_key])
+		bounty_severity_key = null
+
+	if(!bounty_poster_key)
+		var/list/poster_choices = list()
+		for(var/key in GLOB.bounty_posters)
+			poster_choices[GLOB.bounty_posters[key]] = key
+		var/choice = input(H, "Who placed a bounty on you?", "Bounty Poster") as anything in poster_choices
+		bounty_poster_key = poster_choices[choice]
+
+	if(!bounty_severity_key)
+		var/list/sev_choices = list()
+		for(var/key in GLOB.outlaw_bounty_severities)
+			sev_choices[GLOB.outlaw_bounty_severities[key]["name"]] = key
+		var/choice = input(H, "How severe are your crimes?", "Bounty Amount") as anything in sev_choices
+		bounty_severity_key = sev_choices[choice]
+	var/bounty_poster = GLOB.bounty_posters[bounty_poster_key]
+
+	var/list/sev_data = GLOB.outlaw_bounty_severities[bounty_severity_key]
+	var/bounty_total = rand(sev_data["min"], sev_data["max"])
+	if(bounty_severity_key == "ATROCITY" || bounty_severity_key == "UNFORGIVABLE")
+		if(bounty_poster_key == "AZURIA")
+			GLOB.outlawed_players += H.real_name
+		else
+			GLOB.excommunicated_players += H.real_name
+	if(!my_crime)
+		my_crime = input(H, "What is your crime?", "Crime") as text|null
+	if(!my_crime)
+		my_crime = "crimes against the Crown"
+
+	var/race = H.dna.species
+	var/gender = H.gender
+	var/list/d_list = H.get_mob_descriptors()
+
+	var/descriptor_height = build_coalesce_description_nofluff(
+		d_list, H, list(MOB_DESCRIPTOR_SLOT_HEIGHT), "%DESC1%"
+	)
+	var/descriptor_body = build_coalesce_description_nofluff(
+		d_list, H, list(MOB_DESCRIPTOR_SLOT_BODY), "%DESC1%"
+	)
+	var/descriptor_voice = build_coalesce_description_nofluff(
+		d_list, H, list(MOB_DESCRIPTOR_SLOT_VOICE), "%DESC1%"
+	)
+	add_bounty(H.real_name, race, gender, descriptor_height, descriptor_body, descriptor_voice, bounty_total, my_crime, bounty_poster, null, TRUE)
+	if(H.has_flaw(/datum/charflaw/wanted))
+		to_chat(H, span_danger("You are wanted; you have a price on your head. Expect conflict to find you whether you seek it or not."))
+	else
+		to_chat(H, span_danger("You are playing an Antagonist role. By choosing to spawn as a Wretch, you are expected to actively create conflict with other players. Failing to play this role with the appropriate gravitas may result in punishment for Low Roleplay standards."))
