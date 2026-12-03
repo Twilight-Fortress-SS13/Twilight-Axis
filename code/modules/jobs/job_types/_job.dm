@@ -493,9 +493,12 @@
 
 	if(ishuman(H))
 		var/mob/living/carbon/human/human = H
-		if(political_faction)
-			human.political_faction = political_faction
-		var/datum/political_faction/faction = GLOB.political_factions[human.political_faction]
+		var/datum/political_faction/faction = get_forced_political_faction(political_faction) // TA EDIT START
+		if(!faction || !faction.allows_patron(human.patron))
+			faction = get_active_political_faction(human.political_faction)
+		if(!faction || !faction.allows_patron(human.patron))
+			faction = get_active_political_faction(POLITICAL_FACTION_NEUTRAL)
+		human.political_faction = faction.id // TA EDIT END
 		if(faction && faction.id != POLITICAL_FACTION_NEUTRAL && !HAS_TRAIT(human, TRAIT_OUTLAW))
 			record_featured_object_stat(FEATURED_STATS_POLITICAL_FACTIONS, faction.name)
 

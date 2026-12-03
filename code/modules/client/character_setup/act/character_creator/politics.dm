@@ -54,7 +54,7 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("set_political_faction")
-			var/datum/political_faction/faction = GLOB.political_factions[params["faction_id"]]
+			var/datum/political_faction/faction = get_active_political_faction(params["faction_id"]) // TA EDIT
 			if(!faction || !faction.allows_patron(selected_patron))
 				return CHARACTER_ACT_DATA_UPDATE
 			var/datum/political_faction/current = GLOB.political_factions[political_faction]
@@ -63,7 +63,7 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("open_faction_wiki")
-			var/datum/political_faction/faction = GLOB.political_factions[params["faction_id"]]
+			var/datum/political_faction/faction = get_active_political_faction(params["faction_id"]) // TA EDIT
 			if(faction?.wiki_url)
 				user << link(faction.wiki_url)
 			return CHARACTER_ACT_DATA_UPDATE
