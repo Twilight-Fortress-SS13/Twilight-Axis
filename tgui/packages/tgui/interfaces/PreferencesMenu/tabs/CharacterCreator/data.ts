@@ -336,6 +336,9 @@ export type CharFlaw = {
 
 // --------------- PoliticsData ---------------
 export type PoliticsData = {
+  have_manor: BooleanLike;
+  manor_name: string;
+  manor_type: string;
   political_faction: string;
   estate_region: string;
   psydonite: BooleanLike;
