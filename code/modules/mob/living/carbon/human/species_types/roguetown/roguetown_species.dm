@@ -137,7 +137,7 @@
 	if(message[1] == "*") //this is to ignore emotes
 		return message
 
-	message = html_decode(message)
+	message = UNLINT(html_decode(message)) // TA EDIT
 	var/list/tokens = splittext_char(message, " ")
 	var/list/modded_tokens = list()
 	var/total_tokens = length_char(tokens)
