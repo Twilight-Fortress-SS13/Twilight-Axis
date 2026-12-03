@@ -66,7 +66,7 @@ const ExamineMedia = ({ url }: { url: string }) => {
       />
     );
   }
-  return <Image maxWidth="100%" src={url} />;
+  return <Image fixBlur={false} maxWidth="100%" src={url} />;
 };
 // TA EDIT END
 
@@ -329,6 +329,7 @@ export const ImageGalleryPage = () => {
             <Stack.Item grow key={val}>
               <Section align="center">
                 <Image
+                  fixBlur={false} // TA EDIT
                   maxHeight="100%"
                   maxWidth="100%"
                   src={resolveAsset(val)}
