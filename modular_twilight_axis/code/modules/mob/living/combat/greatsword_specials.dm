@@ -4,18 +4,20 @@
 	var/obj/item/rogueweapon/weapon
 	var/turf/origin
 	var/list/wave_delays
+	var/list/tile_offsets
 	var/list/telegraphs = list()
 	var/list/current_tiles = list()
 	var/turf/last_turf
 	var/last_facing
 
-/datum/ta_following_sword_attack/New(datum/special_intent/source, list/delays)
+/datum/ta_following_sword_attack/New(datum/special_intent/source, list/delays, list/offsets = null)
 	..()
 	special = source
 	user = source.howner
 	weapon = source.iparent
 	origin = get_turf(user)
 	wave_delays = delays.Copy()
+	tile_offsets = offsets ? offsets.Copy() : list(list(0, 1), list(0, 2))
 
 /datum/ta_following_sword_attack/proc/start()
 	if(!can_track())
@@ -39,6 +41,7 @@
 	weapon = null
 	origin = null
 	wave_delays = null
+	tile_offsets = null
 	current_tiles = null
 	last_turf = null
 	return ..()
@@ -55,7 +58,7 @@
 	var/list/tiles = list()
 	var/turf/current = get_turf(user)
 	var/facing = telegraph_cardinal(user.dir)
-	var/list/pattern = telegraph_resolve_turfs(current, facing, list(list(0, 1), list(0, 2)))
+	var/list/pattern = telegraph_resolve_turfs(current, facing, tile_offsets)
 	for(var/turf/T in pattern)
 		if(!special.ta_greatsword_reachable(T))
 			break
@@ -104,7 +107,7 @@
 	qdel(src)
 
 /datum/special_intent/proc/ta_greatsword_ready(mob/living/user, obj/item/W)
-	return !QDELETED(user) && !QDELETED(W) && user.get_active_held_item() == W && W.wielded && !W.gripswapping && !W.obj_broken && !W.current_alt_grip_index && !user.stat && (user.mobility_flags & MOBILITY_STAND) && !user.incapacitated()
+	return !QDELETED(user) && !QDELETED(W) && user.get_active_held_item() == W && (!requires_wielding || W.wielded) && !W.gripswapping && !W.obj_broken && !W.current_alt_grip_index && !user.stat && (user.mobility_flags & MOBILITY_STAND) && !user.incapacitated()
 
 /datum/special_intent/proc/ta_greatsword_interrupted(datum/source)
 	SIGNAL_HANDLER
@@ -267,7 +270,8 @@
 	if(world.time < busy_until)
 		return FALSE
 	if(!ta_greatsword_ready(user, I))
-		to_chat(user, span_warning("I need to use the standard two-handed grip!"))
+		if(requires_wielding)
+			to_chat(user, span_warning("I need to use the standard two-handed grip!"))
 		return FALSE
 	return TRUE
 
@@ -323,7 +327,7 @@
 
 /datum/special_intent/ta_greatsword/sweeping_guard
 	name = "Sweeping Guard"
-	desc = "Два широких рубящих удара перед собой. Первый отталкивает противников, второй замедляет их на 2 секунды. Оба удара направлены в грудь."
+	desc = "Два широких рубящих удара перед собой. Первый замедляет противников на 2.5 секунды, второй делает их уязвимыми на 2 секунды. Оба удара направлены в грудь."
 	tile_coordinates = list(list(-1,0), list(0,0), list(1,0), list(-1,1), list(0,1), list(1,1), list(-1,0, 0.8 SECONDS), list(0,0, 0.8 SECONDS), list(1,0, 0.8 SECONDS), list(-1,1, 0.8 SECONDS), list(0,1, 0.8 SECONDS), list(1,1, 0.8 SECONDS))
 	delay = 0.6 SECONDS
 	cooldown = 25 SECONDS
@@ -332,20 +336,19 @@
 	dam = 35
 
 /datum/special_intent/ta_greatsword/sweeping_guard/hit_target(mob/living/target)
+	if(!apply_generic_weapon_damage(target, dam, "slash", BODY_ZONE_CHEST, BCLASS_CUT))
+		return
+	if(QDELETED(target) || target.stat == DEAD)
+		return
 	if(wave_number == 1)
-		. = ..()
-		if(!QDELETED(target) && target.stat != DEAD && !target.buckled && (target.mobility_flags & MOBILITY_STAND))
-			var/turf/push_to = get_step(target, start_dir)
-			if(push_to && !is_anchored_dense_turf(push_to))
-				target.safe_throw_at(push_to, 1, 1, howner, spin = FALSE, force = target.move_force)
+		target.apply_slowdown(2.5 SECONDS)
 	else
-		. = ..()
-		if(!QDELETED(target) && target.stat != DEAD)
-			target.apply_slowdown(2 SECONDS)
+		target.apply_status_effect(/datum/status_effect/debuff/vulnerable, 2 SECONDS)
 
 /datum/special_intent/ta_greatsword/highland_onslaught
 	name = "Highland Onslaught"
-	desc = "Два последовательных удара по груди противника. Первый нарушает его защиту на 2 секунды, второй наносит более сильный удар по той же клетке."
+	desc = "Два последовательных удара по груди противника. Первый нарушает его защиту на 2 секунды, второй наносит более сильный удар по той же клетке. Можно использовать в одноручном хвате без снижения урона приема."
+	requires_wielding = FALSE
 	tile_coordinates = list(list(0,0), list(0,0, 0.7 SECONDS))
 	delay = 0.5 SECONDS
 	cooldown = 22 SECONDS
@@ -360,7 +363,7 @@
 /datum/special_intent/ta_greatsword/crescent_cut
 	name = "Crescent Cut"
 	desc = "После короткого замаха наносит мощный рубящий удар по широкой дуге перед собой. Всегда поражает грудь."
-	tile_coordinates = list(list(-1,0), list(0,0), list(1,0), list(-2,1), list(-1,1), list(0,1), list(1,1), list(2,1))
+	tile_coordinates = list(list(-1,0), list(0,0), list(1,0), list(-1,1), list(1,1))
 	delay = 0.8 SECONDS
 	cooldown = 25 SECONDS
 	stamcost = 25
@@ -369,7 +372,7 @@
 
 /datum/special_intent/ta_greatsword/reaping_sweep
 	name = "Reaping Sweep"
-	desc = "Широкий низкий взмах по ногам противников, замедляющий их на 4 секунды. При попадании по всаднику с вероятностью 25% выбивает его из седла."
+	desc = "Широкий низкий взмах по ногам противников, замедляющий их на 4 секунды. При попадании по всаднику с вероятностью 50% выбивает его из седла."
 	tile_coordinates = list(list(-1,0), list(0,0), list(1,0), list(-1,1), list(0,1), list(1,1))
 	delay = 0.7 SECONDS
 	cooldown = 25 SECONDS
@@ -383,12 +386,12 @@
 		return
 	target.apply_slowdown(4 SECONDS)
 	var/mob/living/simple_animal/mount = target.buckled
-	if(istype(mount) && mount.mount_initialized && mount.buckle_lying <= 0 && prob(25))
+	if(istype(mount) && mount.mount_initialized && mount.buckle_lying <= 0 && prob(50))
 		mount.unbuckle_mob(target, TRUE)
 
 /datum/special_intent/ta_greatsword/flowing_blade
 	name = "Flowing Blade"
-	desc = "Два быстрых последовательных рубящих удара по груди. Область удара следует за направлением взгляда и перемещением владельца. Позволяет свободно перемещаться во время приема."
+	desc = "Два быстрых последовательных рубящих удара по груди. Второй удар замедляет противников на 2 секунды. Область удара следует за направлением взгляда и перемещением владельца. Позволяет свободно перемещаться во время приема."
 	tile_coordinates = list(list(0,0), list(0,1), list(0,0, 0.5 SECONDS), list(0,1, 0.5 SECONDS))
 	delay = 0.4 SECONDS
 	cooldown = 18 SECONDS
@@ -403,6 +406,12 @@
 /datum/special_intent/ta_greatsword/flowing_blade/_manage_grid()
 	var/datum/ta_following_sword_attack/attack = new(src, list(delay, 0.5 SECONDS))
 	attack.start()
+
+/datum/special_intent/ta_greatsword/flowing_blade/hit_target(mob/living/target)
+	if(!apply_generic_weapon_damage(target, dam, "slash", BODY_ZONE_CHEST, BCLASS_CUT))
+		return
+	if(wave_number == 2 && !QDELETED(target) && target.stat != DEAD)
+		target.apply_slowdown(2 SECONDS)
 
 /datum/special_intent/ta_greatsword/dancing_edge
 	name = "Dancing Edge"
@@ -438,7 +447,7 @@
 
 /datum/special_intent/ta_greatsword/sundering_strike
 	name = "Sundering Strike"
-	desc = "После замаха наносит тяжелый удар по груди противников прямо перед собой. Обладает повышенным бронепробитием и наносит на 50% больше урона прочности доспехов."
+	desc = "После замаха наносит тяжелый удар по груди противников прямо перед собой. Обладает повышенным бронепробитием и наносит на 50% больше урона прочности доспехов. Область удара следует за направлением взгляда и перемещением владельца. Позволяет свободно перемещаться во время замаха."
 	tile_coordinates = list(list(0,0))
 	delay = 1 SECONDS
 	cooldown = 25 SECONDS
@@ -446,7 +455,15 @@
 	dam = 55
 	special_armor_penetration = PEN_MEDIUM
 	special_integrity_factor = 1.5
-	commit_time = 1.1 SECONDS
+	allowed_movement = null
+
+/datum/special_intent/ta_greatsword/sundering_strike/on_create()
+	. = ..()
+	howner.apply_status_effect(/datum/status_effect/debuff/clickcd, 1.1 SECONDS)
+
+/datum/special_intent/ta_greatsword/sundering_strike/_manage_grid()
+	var/datum/ta_following_sword_attack/attack = new(src, list(delay), list(list(0, 1)))
+	attack.start()
 
 /datum/special_intent/ta_greatsword/serpents_bind
 	name = "Serpent's Bind"

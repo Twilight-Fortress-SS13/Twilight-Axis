@@ -178,7 +178,7 @@
 
 /obj/item/rogueweapon/greatsword/grenz/flamberge
 	name = "flamberge"
-	wdefense_wbonus = 4 // TA EDIT
+	wdefense_wbonus = 3 // TA EDIT
 	special = /datum/special_intent/ta_greatsword/serpents_bind // TA EDIT
 	desc = "A close relative of the Grenzelhoftian \"zweihander\", favored by Otavan nobility. The name comes from its unique, flame-shaped blade; a labor only surmountable by Psydonia's finest weaponsmiths."
 	icon_state = "steelflamberge"
