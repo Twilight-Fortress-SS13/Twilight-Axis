@@ -58,13 +58,13 @@
 	neck = /obj/item/clothing/neck/roguetown/coif
 	head = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm
 	id = /obj/item/mattcoin
-	r_hand = /obj/item/rogueweapon/woodstaff/implement/greater/ruby // TA EDIT (Реворк магических имплементов)
 
 	if(H.age == AGE_OLD)
 		head = /obj/item/clothing/head/roguetown/wizhat/gen
 		armor = /obj/item/clothing/suit/roguetown/shirt/robe
 
 	if(H.mind) //TA EDIT START
+		choose_staff(H, /obj/item/roguegem/ruby, SLOT_HANDS) // TA EDIT (Реворк магических имплементов)
 		var/list/subtype = list("Specialist", "Jack of 2 Trades")
 		var/subtype_choice = input(H, "Choose your path.", "TAKE UP ARCANA") as anything in subtype
 		H.set_blindness(0)

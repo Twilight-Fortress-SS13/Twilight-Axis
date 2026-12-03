@@ -35,7 +35,7 @@
 	shirt = /obj/item/clothing/suit/roguetown/shirt/robe/bisht/red
 	head = /obj/item/clothing/head/roguetown/turban/red
 	r_hand = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine
-	l_hand = /obj/item/rogueweapon/woodstaff/implement/grand
+	choose_staff(H, /obj/item/roguegem/diamond, SLOT_BACK_L) // TA EDIT (Реворк магических имплементов)
 	beltl = /obj/item/rogueweapon/scabbard/sword
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/special
 	backpack_contents = list(

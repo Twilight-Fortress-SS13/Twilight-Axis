@@ -238,7 +238,7 @@
 		if("Seminary Dropout (Hierophant)")
 			H.set_patron(/datum/patron/old_god)
 			to_chat(H, span_warning("A promising Magos in the study halls, until envy turned to accusation. Branded Djinn-touched by your peers, you fled Naledi before the deepest secrets of the Hierophants were yours, left with only incomplete theories."))
-			r_hand = /obj/item/rogueweapon/woodstaff/implement
+			choose_staff(H, /obj/item/roguegem/yellow, SLOT_HANDS) // TA EDIT (Реворк магических имплементов)
 			head = /obj/item/clothing/head/roguetown/roguehood/hierophant
 			cloak = /obj/item/clothing/cloak/hierophant
 			backpack_contents += list(/obj/item/rogueweapon/spellbook/toper = 1) // TA EDIT (Реворк магических имплементов)
@@ -267,7 +267,7 @@
 		if("Wandering Yogi (Vizier)")
 			H.set_patron(/datum/patron/old_god)
 			to_chat(H, span_warning("A Vizier healer in training, you practiced Origin Magyck to restore body and spirit in Psydon’s name. Your work drew suspicion, and you were cast out before completing your vows, now wandering in exile with only fragments of the art."))
-			r_hand = /obj/item/rogueweapon/woodstaff/implement
+			choose_staff(H, /obj/item/roguegem/yellow, SLOT_HANDS) // TA EDIT (Реворк магических имплементов)
 			shirt = /obj/item/clothing/suit/roguetown/shirt/tunic
 			cloak = /obj/item/clothing/cloak/raincloak/white
 			head = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/white
