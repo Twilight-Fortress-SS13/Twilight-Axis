@@ -17,7 +17,6 @@
 	whitelist_req = TRUE
 	give_bank_account = 44
 	noble_rank = NOBLE_RANK_PEER
-	noble_income = 22
 	quest_claim_barred = TRUE
 	is_quest_giver = TRUE
 	min_pq = 17

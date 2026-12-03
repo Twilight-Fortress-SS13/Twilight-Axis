@@ -53,7 +53,7 @@
 	character.vampire_hair = vampire_hair
 	character.vampire_ears = vampire_ears
 	character.set_patron(selected_patron)
-	var/datum/political_faction/faction = GLOB.political_factions[political_faction]
+	var/datum/political_faction/faction = get_active_political_faction(political_faction) // TA EDIT
 	character.political_faction = faction?.allows_patron(selected_patron) ? faction.id : POLITICAL_FACTION_NEUTRAL
 
 	character.defiant = defiant

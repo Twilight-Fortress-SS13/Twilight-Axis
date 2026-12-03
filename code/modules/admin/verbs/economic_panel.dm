@@ -325,7 +325,7 @@ GLOBAL_DATUM_INIT(economic_panel, /datum/economic_panel, new)
 			SStreasury.tick_rural_tax()
 			SStreasury.tick_loans()
 			SStreasury.tick_burgher_pledge()
-			SSeconomy.pay_estates()
+			SSeconomy.process_manor_shipments() //TA EDIT
 			SStreasury.distribute_daily_payments()
 			SSeconomy.daily_tick()
 			SStreasury.tick_poll_levy_arrears()
@@ -351,9 +351,9 @@ GLOBAL_DATUM_INIT(economic_panel, /datum/economic_panel, new)
 			SStreasury.tick_burgher_pledge()
 			admin_log_fiscal("fired tick_burgher_pledge", "Fire Pledge Tick")
 			return TRUE
-		if("fire_estate_incomes")
-			SSeconomy.pay_estates()
-			admin_log_fiscal("distributed estate incomes", "Distribute Estates")
+		if("process_manor_shipments") //TA EDIT START
+			SSeconomy.process_manor_shipments()
+			admin_log_fiscal("processed manor shipments", "Process Manor Shipments") //TA EDIT END
 			return TRUE
 		if("fire_payroll")
 			SStreasury.distribute_daily_payments()

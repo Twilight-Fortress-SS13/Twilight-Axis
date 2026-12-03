@@ -18,7 +18,6 @@
 	advclass_cat_rolls = list(CTAG_SHEIKH = 2)
 
 	give_bank_account = 40
-	noble_income = 20
 	min_pq = 5
 	max_pq = null
 	round_contrib_points = 2
