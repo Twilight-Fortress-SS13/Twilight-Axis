@@ -89,7 +89,7 @@
 	color_theme = "#2b8c87"
 	// TA EDIT START
 	preset_pool = GAMEMODE_POOL_NOANTAG
-	alternate_preset = /datum/storyteller/gamemode/no_antag/standard
+	alternate_preset = null // TA EDIT
 	midpop_vote_mult = 0.66
 	lowpop_vote_mult = 0.33
 	// TA EDIT END

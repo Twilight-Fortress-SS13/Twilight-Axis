@@ -39,6 +39,7 @@
 	. = ..()
 	if(floating == FALSE)
 		floating = TRUE
+		user.ta_set_snow_levitation(TRUE) // TA EDIT
 		original_pixel_y = user.pixel_y
 		animate(user, pixel_y = original_pixel_y + 4, time = 0, loop = -1)
 		animate(pixel_y = original_pixel_y - 2, time = 15, loop = -1)
@@ -52,6 +53,7 @@
 		return TRUE
 	else
 		floating = FALSE
+		user.ta_set_snow_levitation(FALSE) // TA EDIT
 		animate(user, time = 0)
 		animate(user, pixel_y = original_pixel_y, time = 5)
 		if(hadtrait == FALSE)
@@ -59,3 +61,9 @@
 		user.apply_status_effect(STATUS_EFFECT_OFFBALANCED, 1, "floatingoff")
 		to_chat(user, span_notice("I descend back to the ground."))
 		return TRUE
+
+/datum/action/cooldown/spell/levitation/Remove(mob/living/remove_from) // TA EDIT START
+	if(floating && remove_from == owner && remove_from)
+		floating = FALSE
+		remove_from.ta_set_snow_levitation(FALSE)
+	return ..() // TA EDIT END

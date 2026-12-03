@@ -87744,7 +87744,7 @@
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/town/rockhill)
 "mXr" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/white_stag_corpse{
+/mob/living/simple_animal/hostile/retaliate/rogue/white_stag{
 	health = 3000;
 	maxHealth = 3000;
 	aggressive = 1

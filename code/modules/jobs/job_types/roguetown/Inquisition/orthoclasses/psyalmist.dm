@@ -67,7 +67,7 @@
 	I.grant_inspiration(H, bard_tier = BARD_T2)
 	H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
 
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
+	//change_origin(H, /datum/virtue/origin/otava, "Holy order") // TA EDIT
 
 /datum/outfit/job/roguetown/psyaltrist/choose_loadout(mob/living/carbon/human/H)
 	. = ..()

@@ -160,6 +160,9 @@
 
 		if(was_alive && stat == DEAD && client)
 			record_round_statistic(STATS_PEOPLE_DROWNED)
+			if(ishuman(src)) // TA EDIT START
+				var/mob/living/carbon/human/H = src
+				GLOB.dream_omens_handler.handle_drown(H) // TA EDIT END
 
 		if(!QDELETED(src) && stat != DEAD)
 			emote("drown")

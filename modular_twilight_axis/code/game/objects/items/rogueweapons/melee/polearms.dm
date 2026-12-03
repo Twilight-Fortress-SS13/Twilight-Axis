@@ -5,6 +5,7 @@
 	force_wielded = 35
 	possible_item_intents = list(/datum/intent/sword/thrust/long, /datum/intent/sword/cut/long, /datum/intent/sword/strike, /datum/intent/sword/thrust/heavy)
 	gripped_intents = list(SPEAR_THRUST, /datum/intent/spear/cut, PARTIZAN_REND, /datum/intent/spear/cut/glaive/sweep)
+	special = /datum/special_intent/balance_switch
 	icon_state = "swordstaff"
 	icon = 'icons/roguetown/weapons/polearms64.dmi'
 	parrysound = list(
@@ -40,6 +41,18 @@
 
 /obj/item/rogueweapon/spear/partizan/baotha_ta/get_examine_highlight_status()
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_WEAPON)
+
+/datum/special_intent/balance_switch
+	name = "Grip change"
+	desc = "A change of grip, shifting weapon's balance towards or away from it's edge. Either provides <b>SWIFT</b> strikes or a more <b>NORMAL</b> balance."
+	cooldown = 2 SECONDS
+
+/datum/special_intent/balance_switch/process_attack()
+	var/obj/item/rogueweapon/W = iparent
+	W.wbalance = !W.wbalance //Since SWIFT = 1 and NORMAL = 0, we can just do that. lol
+	to_chat(howner, span_baotha_plain("I change the grip on the spear. My attacks are [W.wbalance ? "SWIFT" : "NORMAL" ] now"))
+	playsound(howner.loc, pick('sound/combat/weaponr1.ogg','sound/combat/weaponr2.ogg'), 100, TRUE)
+	. = ..()
 
 /obj/item/rogueweapon/halberd/bardiche/twilight_necrascythe
 	name = "\"Equipoise\""
