@@ -29,8 +29,8 @@
 	var/undelivered_dawn_cycles = 0
 	var/undelivered_dusk_cycles = 0
 
-/datum/manor/proc/get_economic_region()
-	if(region_id == ESTATE_LANDLESS || GLOB.estate_realms[region_id])
+/datum/manor/proc/get_economic_region(mob/living/carbon/human/owner)
+	if(region_id == ESTATE_LANDLESS || is_foreign_estate(owner))
 		return null
 	return GLOB.economic_regions[region_id] || GLOB.economic_regions[TRADE_REGION_KINGSFIELD]
 
@@ -366,7 +366,7 @@
 /datum/manor/proc/produce_resources(mob/living/carbon/human/owner, is_dawn = FALSE, is_dusk = FALSE)
 	if(!owner || !owner.mind || owner.mind.get_owned_manor() != src)
 		return null
-	var/datum/economic_region/region = get_economic_region()
+	var/datum/economic_region/region = get_economic_region(owner)
 	if(region?.is_region_blockaded)
 		if(is_dawn)
 			undelivered_dawn_cycles++
@@ -381,7 +381,7 @@
 /datum/manor/proc/process_blocked_production(mob/living/carbon/human/owner)
 	if(!owner || !owner.mind || owner.mind.get_owned_manor() != src)
 		return
-	var/datum/economic_region/region = get_economic_region()
+	var/datum/economic_region/region = get_economic_region(owner)
 	if(region?.is_region_blockaded)
 		return
 	var/dawn_cycles = undelivered_dawn_cycles

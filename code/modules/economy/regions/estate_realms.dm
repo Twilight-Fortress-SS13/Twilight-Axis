@@ -1,11 +1,12 @@
 GLOBAL_LIST_INIT(estate_realms, init_estate_realms())
 
 /proc/init_estate_realms()
-	var/list/result = list()
+	/*var/list/result = list()
 	for(var/path in subtypesof(/datum/estate_realm))
 		var/datum/estate_realm/realm = new path()
 		result[realm.id] = realm
-	return result
+	return result*/ //TA EDIT
+	return null //TA EDIT
 
 /datum/estate_realm
 	var/id
