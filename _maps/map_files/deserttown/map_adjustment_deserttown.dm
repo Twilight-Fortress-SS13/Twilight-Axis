@@ -7,6 +7,11 @@
 /datum/map_adjustment/template/deserttown
 	map_file_name = "deserttown.dmm"
 	realm_name = "Al-Ashur"
+	political_faction_set = POLITICAL_FACTION_SET_AL_ASHUR // TA EDIT START
+	political_faction_overrides = list(
+		POLITICAL_FACTION_BENEDICTUS = POLITICAL_FACTION_PENANCE,
+		POLITICAL_FACTION_ROSAWOOD = POLITICAL_FACTION_TAWAIF_AL_HIRAF,
+	) // TA EDIT END
 	// BEGIN DESERT TOWN CONTRACTS (Rollback by removing this list)
 	threat_regions = list(
 		THREAT_REGION_DESERT_NEAR,
