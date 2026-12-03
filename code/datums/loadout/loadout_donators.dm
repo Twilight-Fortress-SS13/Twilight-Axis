@@ -512,7 +512,7 @@
 	ckeywhitelist = list("kitchifox")
 
 /datum/loadout_item/donator/mansa
-	name = "Donator Kit - Wortträger"
+	name = "Donator Kit - Worttr├дger"
 	path = /obj/item/enchantingkit/ryebread
 	ckeywhitelist = list("pepperoniplayboy")	//Byond maybe doesn't like spaces. If a name has a space, do it as one continious name.
 
@@ -709,7 +709,7 @@
 	path = /obj/item/clothing/head/roguetown/nyle/consortcrown/drd
 
 /datum/loadout_item/donator/drd/smallsword
-	name = "Donator Kit - 'Mære'"
+	name = "Donator Kit - 'M├жre'"
 	path = /obj/item/enchantingkit/drd_rapier
 
 /datum/loadout_item/donator/drd/caparison
@@ -863,7 +863,7 @@
 	ckeywhitelist = list("vakiova", "maesune", "astartee")
 
 /datum/loadout_item/donator/sakuyzo
-	name = "Donator Kit - Hævatein"
+	name = "Donator Kit - H├жvatein"
 	path = /obj/item/enchantingkit/weapon/sakuyzo
 	ckeywhitelist = list("sakuzyo")
 
