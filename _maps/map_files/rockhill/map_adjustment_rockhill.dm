@@ -7,6 +7,10 @@
 /datum/map_adjustment/template/rockhill
 	map_file_name = "rockhill.dmm"
 	realm_name = "Enigma"
+	political_faction_set = POLITICAL_FACTION_SET_ENIGMA // TA EDIT START
+	political_faction_overrides = list(
+		POLITICAL_FACTION_BENEDICTUS = POLITICAL_FACTION_MISSION,
+	) // TA EDIT END
 	realm_type = "Kingdom"
 	realm_type_short = "Kingdom"
 	blacklist = list(

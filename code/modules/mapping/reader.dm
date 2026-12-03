@@ -779,6 +779,7 @@ GLOBAL_LIST_EMPTY(map_model_default)
 				if(bad_paths)
 					// Rare case, avoid the var to save time most of the time
 					LAZYOR(bad_paths[copytext(line, 1, -1)], model_key)
+				members_attributes.Cut(members_attributes.len) // TA EDIT
 				continue
 			// Index is already incremented either way, just gotta set the path and all
 			members += atom_def

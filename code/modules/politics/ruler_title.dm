@@ -1,24 +1,20 @@
 GLOBAL_LIST_INIT(default_ruler_styles, list(
-	"Lord of Lords of the Azurian",
-	"Heir of the Exarchs",
-	"Duke of Heartfelt and Lord of the Arwinii of the East",
-	"Liege of Rosawood and Eveswood",
-	"Protector of the Rossan Elves",
-	"Lord of the Two Syons and the Earii",
-	"Master of the Azur from Spring to Sea",
-	"Shield of the Ten and Guardian of Syon's Hallow",
+	"Lord of Lords of the Azurian Valley and Duke of Twilight Axis",
+	"Scion of the Grenzelhoft Dynasty",
+	"Suzerain of Kingsfield, Blackholt, Hagenwald, Saltwick, Rosewood, Genava, Eveswood and Daftsmarch",
+	"Lord Protector of Sunhollow and Dalesworth",
+	"Banneret of the Bleakcoast, Northfort, and the Azure Enclave",
+	"Shield of the Ten Undivided and Keeper of the Twilight Concordat",
 	"Warden of the Church of Azuria",
 ))
 
 GLOBAL_LIST_INIT(default_ruler_old_styles, list(
-	"King of Kings of the Azurian",
-	"Heir of the Exarchs",
-	"Duke of Heartfelt and King of the Arwinii of the East",
-	"Liege of Rosawood and Eveswood",
-	"Protector of the Rossan Elves",
-	"King of the Two Syons and the Earii",
-	"Master of the Azur from Spring to Sea",
-	"Shield of the Ten and Guardian of Syon's Hallow",
+	"King of Kings of the Azurian Valley and Duke of Twilight Axis",
+	"Scion of the Grenzelhoft Dynasty",
+	"Suzerain of Kingsfield, Blackholt, Hagenwald, Saltwick, Rosewood, Genava, Eveswood, and Daftsmarch",
+	"King Emeritus of Sunhollow and Dalesworth",
+	"Banneret of the Bleakcoast, Northfort, and the Azure Enclave",
+	"Shield of the Ten Undivided and Keeper of the Twilight Concordat",
 	"Warden of the Church of Azuria",
 ))
 
