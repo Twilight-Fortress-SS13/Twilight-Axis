@@ -686,3 +686,66 @@
 /mob/living/proc/get_gronn_amulet()
 	var/datum/patron/display = get_display_patron()
 	return display?.regional_amulet
+
+/mob/living/proc/uses_original_miracle_names()
+	if(job)
+		var/datum/job/current_job = SSjob.GetJob(job)
+		if(current_job?.department_flag == CHURCHMEN)
+			return TRUE
+	if(mind?.assigned_role && mind.assigned_role != job)
+		var/datum/job/assigned_job = SSjob.GetJob(mind.assigned_role)
+		if(assigned_job?.department_flag == CHURCHMEN)
+			return TRUE
+	return FALSE
+
+/mob/proc/regionalize_miracle_invocation(message)
+	if(!istext(message) || !length(message))
+		return message
+	var/mob/living/caster = src
+	if(!istype(caster) || !caster.patron_culture || caster.uses_original_miracle_names())
+		return message
+
+	var/static/list/patrons_by_name = list()
+	if(!length(patrons_by_name))
+		for(var/patron_type in ALL_DIVINE_PATRONS + ALL_INHUMEN_PATRONS + list(/datum/patron/old_god))
+			var/datum/patron/canonical = GLOB.patronlist[patron_type]
+			if(!canonical?.name)
+				continue
+			patrons_by_name[lowertext(canonical.name)] = canonical
+			if(canonical.translated_name)
+				patrons_by_name[lowertext(canonical.translated_name)] = canonical
+
+	var/static/regex/word_pattern = regex(@"[A-Za-zА-Яа-яЁё0-9_]+")
+	var/scan_position = 1
+	var/copied_until = 1
+	var/result = ""
+	while(scan_position <= length(message))
+		var/match_start = word_pattern.Find(message, scan_position)
+		if(!match_start)
+			break
+		var/word = word_pattern.match
+		scan_position = match_start + length(word)
+		var/word_lower = lowertext(word)
+		var/datum/patron/canonical = patrons_by_name[word_lower]
+		if(!canonical)
+			continue
+		var/datum/patron/aspect = caster.get_patron_aspect(canonical.type)
+		if(!aspect || aspect.mechanical_patron != canonical.type)
+			continue
+		var/russian = canonical.translated_name && word_lower == lowertext(canonical.translated_name)
+		var/replacement = russian ? aspect.translated_name : aspect.name
+		if(!replacement)
+			continue
+		if(russian && caster.patron_culture == /datum/virtue/origin/gronn)
+			var/comma = findtext(replacement, ",")
+			if(comma)
+				replacement = copytext(replacement, 1, comma)
+		if(word == uppertext(word))
+			replacement = uppertext(replacement)
+		else if(word == word_lower)
+			replacement = lowertext(replacement)
+		if(replacement == word)
+			continue
+		result += copytext(message, copied_until, match_start) + replacement
+		copied_until = scan_position
+	return copied_until == 1 ? message : result + copytext(message, copied_until)

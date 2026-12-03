@@ -602,12 +602,12 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		return FALSE
 	var/datum/patron/display_patron = caster.get_patron_aspect(new_patron) // TA EDIT END
 	if(ispath(new_patron, /datum/patron/divine/xylix))
-		caster.say(pick_assoc(GLOB.convert_incantations)) // just like torturing a xylixian has random lines from all the other gods, converting someone TO xylix will troll you as well
+		caster.say(caster.regionalize_miracle_invocation(pick_assoc(GLOB.convert_incantations))) // TA EDIT; just like torturing a xylixian has random lines from all the other gods, converting someone TO xylix will troll you as well
 		playsound(new_convert, 'sound/magic/mockery.ogg', 60, FALSE, -1) // so they know it didn't just bug out and this is, in fact, xylix playing a prank on you
-	else if(display_patron?.mechanical_patron) // TA EDIT START
+	else if(display_patron?.mechanical_patron && !caster.uses_original_miracle_names()) // TA EDIT START
 		caster.say("[display_patron.name], witness our pledge!")
 	else
-		caster.say(GLOB.convert_incantations[new_patron]) // TA EDIT END
+		caster.say(caster.regionalize_miracle_invocation(GLOB.convert_incantations[new_patron])) // TA EDIT END
 
 	if(istype(new_convert.patron, /datum/patron/inhumen) && !ispath(new_patron, /datum/patron/inhumen) && length(result)) // TA EDIT; you're no longer a heretic
 		REMOVE_TRAIT(new_convert, TRAIT_HERESIARCH, TRAIT_GENERIC)

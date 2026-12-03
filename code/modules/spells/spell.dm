@@ -503,6 +503,8 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 		return
 
 	var/chosen_invocation = pick(invocations)
+	if((invocation_type == INVOCATION_SHOUT || invocation_type == INVOCATION_WHISPER) && (miracle || associated_skill == /datum/skill/magic/holy || !isnull(get_miracle_tier(type)) || istype(src, /obj/effect/proc_holder/spell/invoked/summon_rift))) // TA EDIT
+		chosen_invocation = user.regionalize_miracle_invocation(chosen_invocation) // TA EDIT
 	switch(invocation_type)
 		if("shout")
 			if(prob(50))//Auto-mute? Fuck that noise
