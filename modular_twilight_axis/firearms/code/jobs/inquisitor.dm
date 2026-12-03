@@ -128,8 +128,6 @@
 	gloves = /obj/item/clothing/gloves/roguetown/otavan/inqgloves
 	id = /obj/item/clothing/ring/signet/psy
 
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
-
 /obj/item/rogueweapon/sword/rapier/psy/folding/relic
 	name = "\"Testament\""
 	desc = "Commissioned by the Inquisition and wrought by the blacksmiths of Arkenfeit, this peculiar blade was made for those \

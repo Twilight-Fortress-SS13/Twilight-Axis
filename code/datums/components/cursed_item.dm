@@ -41,10 +41,9 @@
 		user.ignite_mob()
 		user.Stun(40)
 
-/datum/component/cursed_item/proc/demilitirize(mob/living/user)
+/datum/component/cursed_item/proc/demilitirize()
 	var/obj/item/clothing/I = parent
-	I.armor = null
+	I.armor.setRating(0,0,0,0,0,0,0)
+	I.obj_integrity = 50
 	I.max_integrity = 50
-	if(I.obj_integrity > I.max_integrity)
-		I.obj_integrity = I.max_integrity
 //TA Edit end
