@@ -212,6 +212,7 @@
 		if(wCount.len > 0)
 			L.heal_wounds(shared_damage)
 			L.update_damage_overlays()
+			L.blood_volume = min(L.blood_volume + (BLOOD_VOLUME_SURVIVE / 3), BLOOD_VOLUME_NORMAL)
 		L.adjustFireLoss(-shared_damage, 0)
 
 		var/obj/item/bodypart/BP = null
