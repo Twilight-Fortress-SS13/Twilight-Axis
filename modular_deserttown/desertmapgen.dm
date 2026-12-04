@@ -56,7 +56,7 @@
 
 /datum/mapGeneratorModule/desertgrass
 	clusterCheckFlags = CLUSTER_CHECK_ALL
-	allowed_turfs = list(/turf/open/floor/rogue/dirt, /turf/open/floor/rogue/desert_grass)
+	allowed_turfs = list(/turf/open/floor/rogue/dirt, /turf/open/floor/rogue/desert_grass, /turf/open/floor/rogue/grass/desert)
 	excluded_turfs = list(/turf/open/floor/rogue/dirt/road)
 	//  = list(/area/rogue/indoors/shelter/town, /area/rogue/outdoors/town/roofs, /area/rogue/indoors/town, /area/rogue/under/town/basement)
 	spawnableAtoms = list(/obj/structure/flora/roguetree/palm = 7,
