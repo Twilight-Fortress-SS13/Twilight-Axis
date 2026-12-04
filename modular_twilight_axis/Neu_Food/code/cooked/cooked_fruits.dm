@@ -1,7 +1,7 @@
 /obj/item/reagent_containers/food/snacks/rogue/fruit/banana_baked
 	name = "baked banana"
 	desc = "A soft baked banana with golden edges."
-	icon = 'modular_twilight_axis/Neu_Food/icons/cooked/fruits2.dmi'
+	icon = 'modular_twilight_axis/Neu_Food/icons/cooked/cooked_fruits.dmi'
 	icon_state = "banana_baked"
 	dish_type = DISH_FRUIT
 	faretype = FARE_FINE
@@ -12,7 +12,7 @@
 /obj/item/reagent_containers/food/snacks/rogue/fruit/banana_chocolate
 	name = "chocolate-covered banana"
 	desc = "A baked banana coated in chocolate, served as a sweet in Otava."
-	icon = 'modular_twilight_axis/Neu_Food/icons/cooked/fruits2.dmi'
+	icon = 'modular_twilight_axis/Neu_Food/icons/cooked/cooked_fruits.dmi'
 	icon_state = "banana_choko3"
 	cuisine = CUISINE_OTAVAIS
 	dish_type = DISH_SWEET | DISH_FRUIT
