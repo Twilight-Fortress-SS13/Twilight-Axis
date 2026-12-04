@@ -4127,6 +4127,12 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/outdoors/town/manor/desert)
+"aMv" = (
+/turf/closed/wall/mineral/rogue/sandstone{
+	color = "#545454";
+	climbdiff = 2
+	},
+/area/rogue/outdoors/caves)
 "aMx" = (
 /obj/structure/closet/crate/roguecloset,
 /turf/open/floor/rogue/deserttile{
@@ -41569,12 +41575,6 @@
 /obj/structure/rack/rogue/shelf/biggest,
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/town/desert)
-"hyE" = (
-/turf/closed/wall/mineral/rogue/sandstone{
-	color = "#545454";
-	climbdiff = 2
-	},
-/area/rogue/outdoors/caves)
 "hyH" = (
 /obj/structure/fluff/railing/border,
 /obj/structure/fermentation_keg,
@@ -43783,6 +43783,15 @@
 	},
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/town/bath/desert)
+"hSY" = (
+/obj/structure/roguemachine/mossmother/travel{
+	pixel_x = -38;
+	pixel_y = -30
+	},
+/turf/open/floor/rogue/darkpath{
+	color = "#c4abff"
+	},
+/area/rogue/outdoors/desertzoomerzone)
 "hTa" = (
 /obj/effect/decal/remains/wolf,
 /turf/open/floor/rogue/cobble,
@@ -54207,11 +54216,13 @@
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/cave)
 "jKr" = (
-/obj/structure/roguemachine/mossmother/travel,
-/turf/open/floor/rogue/darkpath{
-	color = "#c4abff"
+/obj/structure/flora/roguegrass,
+/obj/structure/roguemachine/mossmother/travel{
+	pixel_x = -19;
+	pixel_y = -29
 	},
-/area/rogue/outdoors/desertzoomerzone)
+/turf/open/floor/rogue/dirt/desert,
+/area/rogue/outdoors/desertdeep)
 "jKs" = (
 /obj/structure/fluff/pillow/black{
 	dir = 8
@@ -265068,9 +265079,9 @@ wPj
 jpC
 jpC
 jpC
-hyE
+aMv
 sSl
-hyE
+aMv
 jpC
 jpC
 jpC
@@ -266989,7 +267000,7 @@ kvr
 kvr
 ydN
 ydN
-axQ
+jKr
 scE
 eWR
 eWR
@@ -493646,8 +493657,8 @@ jdJ
 jdJ
 jdJ
 xQC
+hSY
 xQC
-jKr
 xCy
 uiX
 uiX
@@ -498234,8 +498245,8 @@ gkz
 boO
 jdJ
 jdJ
-xCy
 dva
+xCy
 xCy
 xCy
 xCy
@@ -514100,9 +514111,9 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -514410,13 +514421,13 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -514722,13 +514733,13 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -515033,15 +515044,15 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -515345,15 +515356,15 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -515657,15 +515668,15 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -515970,13 +515981,13 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -516282,13 +516293,13 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -516596,9 +516607,9 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
