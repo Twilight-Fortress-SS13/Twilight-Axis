@@ -177,10 +177,13 @@
 
 /datum/status_effect/buff/mass_eora_bond_effect/on_apply()
 	. = ..()
-	RegisterSignal(owner, COMSIG_MOB_APPLY_DAMGE, PROC_REF(on_damage))
+	RegisterSignal(owner, COMSIG_MOB_APPLY_DAMGE_BLOCKED, PROC_REF(on_damage))
 
-/datum/status_effect/buff/mass_eora_bond_effect/proc/on_damage(datum/source, damage, damagetype, def_zone)
+/datum/status_effect/buff/mass_eora_bond_effect/proc/on_damage(datum/source, damage, damagetype, def_zone, blocked)
 	if(!isliving(owner) || !isliving(caster))
+		return
+
+	if(blocked >= 100)
 		return
 
 	var/mob/living/carbon/L = owner
@@ -230,7 +233,7 @@
 
 /datum/status_effect/buff/mass_eora_bond_effect/on_remove()
 	. = ..()
-	UnregisterSignal(owner, COMSIG_MOB_APPLY_DAMGE)
+	UnregisterSignal(owner, COMSIG_MOB_APPLY_DAMGE_BLOCKED)
 
 /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_effect
 	name = "Eora's Aura Effect"
