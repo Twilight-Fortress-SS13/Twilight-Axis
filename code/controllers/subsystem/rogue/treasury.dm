@@ -397,7 +397,7 @@ SUBSYSTEM_DEF(treasury)
 		return
 	return TRUE
 
-/datum/controller/subsystem/treasury/proc/grant_estate_income(mob/living/recipient, amount, is_starter = FALSE)
+/*/datum/controller/subsystem/treasury/proc/grant_estate_income(mob/living/recipient, amount, is_starter = FALSE)
 	if(!recipient || amount <= 0)
 		return FALSE
 	if(HAS_TRAIT(recipient, TRAIT_OUTLAW))
@@ -422,7 +422,7 @@ SUBSYSTEM_DEF(treasury)
 	total_noble_income += payout
 	send_ooc_note("<b>MEISTER:</b> You received [format_mammon(payout)]m. ([source])", name = recipient.real_name)
 	return TRUE
-
+*/ //TA EDIT
 /datum/controller/subsystem/treasury/proc/distribute_daily_payments()
 	if(!discretionary_fund)
 		return

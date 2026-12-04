@@ -16,7 +16,6 @@
         Пусть никто не забывает, в чье ухо вы шепчете. Этими губами вы погубили больше людей, чем любой мастер клинка за всю свою жизнь."
 	whitelist_req = TRUE
 	give_bank_account = 44
-	noble_income = 22
 	min_pq = 17
 	max_pq = null
 	round_contrib_points = 3

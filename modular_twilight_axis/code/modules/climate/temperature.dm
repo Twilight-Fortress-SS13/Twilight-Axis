@@ -56,7 +56,7 @@ GLOBAL_VAR_INIT(ta_climate_cold_breath_overlay, mutable_appearance(
 		else
 			protection = -0.1 * get_cold_protection(loc_temp)
 		env_adjust = -(0.25 + protection)
-	if(loc_temp <= BODYTEMP_NORMAL_MIN && !istype(cur_turf, /turf/open/water))
+	if(!HAS_TRAIT(src, TRAIT_NOBREATH) && loc_temp <= BODYTEMP_NORMAL_MIN && !istype(cur_turf, /turf/open/water))
 		if(!(GLOB.ta_climate_cold_breath_overlay in overlays))
 			add_overlay(GLOB.ta_climate_cold_breath_overlay)
 	else if(GLOB.ta_climate_cold_breath_overlay in overlays)

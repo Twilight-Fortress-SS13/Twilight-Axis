@@ -18,7 +18,6 @@
 	advclass_cat_rolls = list(CTAG_ROYALKNIGHT = 20)
 	job_traits = list(TRAIT_NOBLE, TRAIT_STEELHEARTED, TRAIT_EXPERT_HUNTER)
 	give_bank_account = TRUE
-	noble_income = 10
 	min_pq = 10
 	max_pq = null
 	round_contrib_points = 2
