@@ -329,7 +329,7 @@
 /datum/loadout_item/donator/koruu_etrusc
 	name = "Donator Kit - Colada"
 	category = list("Оружие", "Донат")
-	path = /obj/item/enchantingkit/weapon/koruu_etrusc
+	path = /obj/item/enchantingkit/weapon/koruu_etrusca
 	donatitem = TRUE
 	donat_tier = 2
 
