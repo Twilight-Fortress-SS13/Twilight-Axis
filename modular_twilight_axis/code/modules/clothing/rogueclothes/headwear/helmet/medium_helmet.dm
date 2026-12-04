@@ -116,3 +116,11 @@
 	icon_state = "hussarhelm"
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/head.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/head.dmi'
+
+/obj/item/clothing/head/roguetown/helmet/kettle/republican
+	name = "republican kettle hat"
+	desc = "A kettle helmet covered with a traditional hat straight from Heartfelt"
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/head.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/head.dmi'
+	icon_state = "republicanhat"
+	item_state = "republicanhat"

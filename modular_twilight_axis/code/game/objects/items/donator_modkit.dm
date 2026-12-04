@@ -562,3 +562,39 @@
 	desc = "A small container of special morphing dust, perfect to make a specific item. Required: Cape"
 	target_items = list(/obj/item/clothing/cloak/cape)
 	result_item = /obj/item/clothing/cloak/cape/white_knight
+
+/obj/item/enchantingkit/weapon/eiren
+	name = "'Regret' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Zweihander"
+	target_items = list(
+		/obj/item/rogueweapon/greatsword/grenz/flamberge,
+		/obj/item/rogueweapon/greatsword/zwei,
+		/obj/item/rogueweapon/greatsword
+	)
+	result_item = /obj/item/rogueweapon/example/eiren_greatsword
+	icon_loadout = /obj/item/rogueweapon/example/eiren_greatsword
+
+/obj/item/enchantingkit/weapon/eirensabre
+	name = "'Lunae' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Sabre"
+	target_items = list(/obj/item/rogueweapon/sword/sabre)
+	result_item = /obj/item/rogueweapon/example/eiren_sabre
+
+/obj/item/enchantingkit/weapon/eirensabre2
+	name = "'Cinis' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Sabre"
+	target_items = list(/obj/item/rogueweapon/sword/sabre)
+	result_item = /obj/item/rogueweapon/example/eiren_sabre_alt
+
+/obj/item/enchantingkit/weapon/eirensword
+	name = "'stygian longsword' morphing elixir"
+	target_items = list(
+		/obj/item/rogueweapon/sword/long
+	)
+	result_item = /obj/item/rogueweapon/eirenxiv/eirensword
+
+/obj/item/enchantingkit/aisuwand
+	name = "Crystalline Rapier morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Rapier"
+	target_items = list(/obj/item/rogueweapon/sword/rapier)
+	result_item = /obj/item/rogueweapon/sword/rapier/aisu

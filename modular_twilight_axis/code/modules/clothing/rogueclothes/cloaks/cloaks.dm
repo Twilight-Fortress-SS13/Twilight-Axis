@@ -432,3 +432,16 @@
 	allowed_race = NON_DWARVEN_RACE_TYPES
 	salvage_amount = 3
 	cold_protection = 20
+
+/obj/item/clothing/cloak/hrtcape
+	name = "comandant's cape"
+	desc = "A stylish raincoat that protects you from the rain and makes you look great"
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/cloaks.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/cloaks.dmi'
+	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/onmob/cloaks.dmi'
+	icon_state = "hrtcape"
+	item_state = "hrtcape"
+	slot_flags = ITEM_SLOT_CLOAK
+	inhand_mod = FALSE
+	color = null
+	allowed_race = NON_DWARVEN_RACE_TYPES

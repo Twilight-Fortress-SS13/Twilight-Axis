@@ -55,39 +55,39 @@
 				weapons += "Vicious Axe"
 			if(/datum/patron/inhumen/baotha)
 				weapons += "Saccharine Swordspear"
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		switch(weapon_choice)
 			if("Longsword")
 				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
 				r_hand = /obj/item/rogueweapon/sword/long
-				l_hand = /obj/item/rogueweapon/shield/kite
+				l_hand = /obj/item/rogueweapon/shield/tower/metal
 				beltr = /obj/item/rogueweapon/scabbard/sword
 			if("Arming Sword")
 				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
 				r_hand = /obj/item/rogueweapon/sword
-				l_hand = /obj/item/rogueweapon/shield/kite
+				l_hand = /obj/item/rogueweapon/shield/tower/metal
 				beltr = /obj/item/rogueweapon/scabbard/sword
 			if("Axe")
 				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
 				beltr = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 			if("Battle Axe")
 				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/shield/kite
+				l_hand = /obj/item/rogueweapon/shield/tower/metal
 				beltr = /obj/item/rogueweapon/stoneaxe/battle
 			if("Warhammer")
 				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/shield/kite
+				l_hand = /obj/item/rogueweapon/shield/tower/metal
 				beltr = /obj/item/rogueweapon/mace/warhammer/steel
 			if("Flail")
 				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/shield/kite
-				beltr = /obj/item/rogueweapon/flail/steel
+				l_hand = /obj/item/rogueweapon/shield/tower/metal
+				beltr = /obj/item/rogueweapon/flail/sflail
 			if("Avantyne Longsword")
 				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
 				H.put_in_hands(new /obj/item/rogueweapon/sword/long/zizo(H))
 			if("Gilded Flail")
 				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-				H.put_in_hands(new /obj/item/rogueweapon/flail/great/matthios(H))
+				H.put_in_hands(new /obj/item/rogueweapon/flail/peasantwarflail/matthios(H))
 			if("Vicious Axe")
 				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
 				H.put_in_hands(new /obj/item/rogueweapon/greataxe/steel/doublehead/graggar(H))
