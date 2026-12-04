@@ -142,6 +142,8 @@
 	if(active_match)
 		release_finished_match()
 	. = ..()
+	if(!. || QDELETED(src))
+		return
 	var/mob/living/user = usr
 	if(!istype(user) || !(user.mobility_flags & MOBILITY_PICKUP) || !Adjacent(user))
 		return

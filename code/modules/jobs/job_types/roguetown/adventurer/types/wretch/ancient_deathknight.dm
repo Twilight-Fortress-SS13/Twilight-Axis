@@ -65,10 +65,10 @@
 
 	// Equipment — gilbranze loadout loosely matching lich skeleton death knight/bulwark -> helm picks and stuff come later
 	belt = /obj/item/storage/belt/rogue/leather/black
-	pants = /obj/item/clothing/under/roguetown/platelegs/ancient
-	shoes = /obj/item/clothing/shoes/roguetown/boots/ancient
-	gloves = /obj/item/clothing/gloves/roguetown/plate/ancient
-	neck = /obj/item/clothing/neck/roguetown/gorget/ancient
+	pants = /obj/item/clothing/under/roguetown/platelegs/paalloy
+	shoes = /obj/item/clothing/shoes/roguetown/boots/paalloy
+	gloves = /obj/item/clothing/gloves/roguetown/plate/paalloy
+	neck = /obj/item/clothing/neck/roguetown/gorget/paalloy
 	mask = /obj/item/clothing/head/roguetown/armingcap/padded //a little bit extra protection as stage 2 skullcrack is death.
 	backr = /obj/item/storage/backpack/rogue/satchel/black
 
@@ -77,67 +77,67 @@
 	H.adjust_blindness(-3)
 
 	var/helmets = list(
-		"Gilbranze Knight Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight/ancient,
-		"Gilbranze Sayovard Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/guard/ancient,
+		"Gilbranze Knight Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight/paalloy,
+		"Gilbranze Sayovard Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/guard/paalloy,
 	)
-	var/helmchoice = input(H, "Choose your Helm.", "A VISAGE UNBOUND.") as anything in helmets
+	var/helmchoice = tgui_input_list(H, "Choose your Helm.", "A VISAGE UNBOUND.", helmets)
 	if(helmchoice != "None")
 		head = helmets[helmchoice]
 
-	var/armor_choice = input(H, "Choose your Armor.", "A BULWARK TO LAST FOREVER.") as anything in list("Halfplate", "Cuirass & Haulberk", "Heavy Haulberk")
+	var/armor_choice = tgui_input_list(H, "Choose your Armor.", "A BULWARK TO LAST FOREVER.", list("Halfplate", "Cuirass & Haulberk", "Heavy Haulberk"))
 	switch(armor_choice)
 		if("Halfplate")
 			shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
-			armor = /obj/item/clothing/suit/roguetown/armor/plate/ancient
-			wrists = /obj/item/clothing/wrists/roguetown/bracers/ancient
+			armor = /obj/item/clothing/suit/roguetown/armor/plate/paalloy
+			wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy
 		if("Cuirass & Haulberk")
-			shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/ancient
-			armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/ancient
-			wrists = /obj/item/clothing/wrists/roguetown/bracers/ancient
+			shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy
+			armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/paalloy
+			wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy
 		if("Heavy Haulberk")
 			shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
-			armor = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/ancient/heavy
-			wrists = /obj/item/clothing/wrists/roguetown/bracers/ancient/chain
+			armor = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy/heavy
+			wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy/chain
 
-	var/weapon_choice = input(H, "Choose your WEAPON.", "RAGE AGAINST THE LYVING.") as anything in list("Ancient Longsword + Shield", "Ancient Greatsword", "Ancient Axe + Shield", "Ancient Mace + Shield", "Ancient Flail + Shield", "Ancient Warhammer + Shield", "Bardiche", "Grand Mace")
+	var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "RAGE AGAINST THE LYVING.", list("Ancient Longsword + Shield", "Ancient Greatsword", "Ancient Axe + Shield", "Ancient Mace + Shield", "Ancient Flail + Shield", "Ancient Warhammer + Shield", "Bardiche", "Grand Mace"))
 	switch(weapon_choice)
 		if("Ancient Longsword + Shield")
 			beltl = /obj/item/rogueweapon/scabbard/sword
-			l_hand = /obj/item/rogueweapon/sword/long/ancient //role unique
-			backl = /obj/item/rogueweapon/shield/tower/ancient
+			l_hand = /obj/item/rogueweapon/sword/long/palloy //role unique
+			backl = /obj/item/rogueweapon/shield/tower/metal/palloy
 			H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
 		if("Ancient Greatsword") //No Flameberge, go be a REAL death knight for that.
-			r_hand = /obj/item/rogueweapon/greatsword/ancient
+			r_hand = /obj/item/rogueweapon/greatsword/paalloy
 			H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
 		if("Ancient Axe + Shield")
-			beltl = /obj/item/rogueweapon/stoneaxe/woodcut/ancient
-			backl = /obj/item/rogueweapon/shield/tower/ancient
+			beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel/paaxe
+			backl = /obj/item/rogueweapon/shield/tower/metal/palloy
 			H.adjust_skillrank_up_to(/datum/skill/combat/axes, 4, TRUE)
 		if("Ancient Mace + Shield")
-			beltr = /obj/item/rogueweapon/mace/ancient
-			backl = /obj/item/rogueweapon/shield/tower/ancient
+			beltr = /obj/item/rogueweapon/mace/steel/palloy
+			backl = /obj/item/rogueweapon/shield/tower/metal/palloy
 			H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
 		if("Ancient Flail + Shield")
-			beltr = /obj/item/rogueweapon/flail/ancient
-			backl = /obj/item/rogueweapon/shield/tower/ancient
+			beltr = /obj/item/rogueweapon/flail/sflail/paflail
+			backl = /obj/item/rogueweapon/shield/tower/metal/palloy
 			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, 4, TRUE)
 		if("Ancient Warhammer + Shield")
-			beltr = /obj/item/rogueweapon/mace/warhammer/ancient
-			backl = /obj/item/rogueweapon/shield/tower/ancient
+			beltr = /obj/item/rogueweapon/mace/warhammer/steel/paalloy
+			backl = /obj/item/rogueweapon/shield/tower/metal/palloy
 			H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
 		if("Bardiche")
 			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			r_hand = /obj/item/rogueweapon/halberd/bardiche/ancient
+			r_hand = /obj/item/rogueweapon/halberd/bardiche/paalloy
 			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 4, TRUE)
 		if("Grand Mace") //Arguably amongst the stronger picks.
-			r_hand = /obj/item/rogueweapon/mace/goden/ancient
+			r_hand = /obj/item/rogueweapon/mace/goden/steel/paalloy
 			H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
 
 	backpack_contents = list(
-		/obj/item/rogueweapon/huntingknife/idagger/ancient = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/padagger = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1,
 		/obj/item/natural/feather = 1, //For your helm
-		/obj/item/storage/belt/rogue/pouch/coins/psila/rich = 1, //Hilarious
+		/obj/item/storage/belt/rogue/pouch/coins/aalloy/rich = 1, //Hilarious
 	)
 
 	if(H.mind)
@@ -148,7 +148,7 @@
 	H.set_blindness(0)
 
 	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
-	var/tabard_choice = input(H, "Choose your CLOAK.", "BEAR YOUR HERALDRY.") as anything in tabards
+	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR HERALDRY.", tabards)
 	switch(tabard_choice)
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro

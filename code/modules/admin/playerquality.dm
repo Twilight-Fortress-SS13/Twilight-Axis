@@ -214,6 +214,7 @@ GLOBAL_LIST_EMPTY(playerquality_cache)
 	if(!fexists(full_path))
 		to_chat(usr, span_boldwarning("User does not exist."))
 		return
+	log_admin_view(GLOB.directory[canonical_ckey] || canonical_ckey, "had their PQ history viewed")
 	var/popup_window_data = "<center>[canonical_ckey]</center>" // TA EDIT
 	popup_window_data += "<center>PQ: [get_playerquality(canonical_ckey, TRUE)] ([get_playerquality(canonical_ckey, FALSE)])</center>" // TA EDIT
 	popup_window_data += "<center><a href='?_src_=holder;[HrefToken()];cursemenu=[canonical_ckey]'>CURSES</a></center>" // TA EDIT

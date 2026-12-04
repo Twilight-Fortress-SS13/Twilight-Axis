@@ -334,6 +334,16 @@ export type CharFlaw = {
   picked_choices: { index: number; choice: string }[];
 };
 
+// --------------- PoliticsData ---------------
+export type PoliticsData = {
+  have_manor: BooleanLike;
+  manor_name: string;
+  manor_type: string;
+  political_faction: string;
+  estate_region: string;
+  psydonite: BooleanLike;
+};
+
 // --------------- VillainData ---------------
 export type VillainData = {
   antag_banned: BooleanLike;
