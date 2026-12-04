@@ -8847,21 +8847,6 @@
 	icon_state = "tiledrab2"
 	},
 /area/rogue/indoors/town/garrison/desert)
-"bFw" = (
-/obj/structure/deadbodyrandom/low{
-	pixel_x = 7;
-	pixel_y = -2
-	},
-/obj/item/roguekey{
-	icon_state = "rustkey";
-	lockid = "waterkey4";
-	pixel_x = -8;
-	pixel_y = 1
-	},
-/turf/open/floor/rogue/metal{
-	icon_state = "plating2"
-	},
-/area/rogue/under/town/sewer/alashur)
 "bFy" = (
 /obj/structure/fermentation_keg/fancypot/water{
 	pixel_x = 0;
@@ -40521,9 +40506,9 @@
 /area/rogue/indoors/town/physician/desert)
 "hnI" = (
 /obj/structure/gate{
-	gid = "gatemanor";
-	name = "Throne Room Gate";
-	redstone_id = "gatemanor"
+	gid = "thronegate";
+	name = "The Throne";
+	redstone_id = "thronegate"
 	},
 /turf/open/floor/rogue/concrete{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
@@ -51026,15 +51011,6 @@
 /mob/living/carbon/human/species/elf/dark/drowraider,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/desertdark)
-"jhV" = (
-/obj/machinery/gear_painter{
-	pixel_x = 8;
-	pixel_y = -4
-	},
-/turf/open/floor/rogue/tile/brownbrick{
-	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
-	},
-/area/rogue/indoors/town/garrison/desert)
 "jhW" = (
 /obj/structure/closet/crate/roguecloset/inn,
 /obj/item/burial_shroud,
@@ -60936,6 +60912,21 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/desertdark)
+"kXD" = (
+/obj/structure/deadbodyrandom/low{
+	pixel_x = 7;
+	pixel_y = -2
+	},
+/obj/item/roguekey{
+	icon_state = "rustkey";
+	lockid = "waterkey4";
+	pixel_x = -8;
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/metal{
+	icon_state = "plating2"
+	},
+/area/rogue/under/town/sewer/alashur)
 "kXG" = (
 /obj/effect/spawner/lootdrop/cheap_tableware_spawner,
 /obj/structure/table/wood{
@@ -98241,14 +98232,14 @@
 /turf/open/floor/rogue/cobble/mossy/winter,
 /area/rogue/outdoors/desertzoomerzone)
 "rym" = (
-/obj/effect/decal/cleanable/blood{
-	icon_state = "floor6-old"
+/obj/machinery/gear_painter{
+	pixel_x = 8;
+	pixel_y = -4
 	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f"
+/turf/open/floor/rogue/tile/brownbrick{
+	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
-/turf/open/floor/rogue/church,
-/area/rogue/under/town/sewer/alashur)
+/area/rogue/indoors/town/garrison/desert)
 "ryB" = (
 /obj/structure/drape/zybantine,
 /turf/closed/wall/mineral/rogue/sandbrick,
@@ -105402,10 +105393,12 @@
 /area/rogue/indoors/town/shop/desert)
 "sME" = (
 /obj/structure/winch{
+	gid = "thronegate";
+	name = "Throne gate";
+	redstone_id = "thronegate";
 	dir = 4;
-	gid = "gatemanor";
-	pixel_x = -6;
-	redstone_id = "gatemanor"
+	pixel_x = -9;
+	pixel_y = -2
 	},
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/town/manor/desert)
@@ -135296,6 +135289,15 @@
 /obj/structure/spider/stickyweb,
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/outdoors/mountains)
+"yaU" = (
+/obj/effect/decal/cleanable/blood{
+	icon_state = "floor6-old"
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/turf/open/floor/rogue/church,
+/area/rogue/under/town/sewer/alashur)
 "ybb" = (
 /obj/structure/bars/pipe{
 	dir = 4
@@ -219750,7 +219752,7 @@ eJJ
 sSw
 dDA
 dDA
-bFw
+kXD
 pDt
 cHS
 eSK
@@ -222568,7 +222570,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-rym
+yaU
 wwZ
 wwZ
 wwZ
@@ -481180,7 +481182,7 @@ ruT
 cWO
 jyw
 jyw
-jhV
+rym
 ruT
 bFt
 aBm
