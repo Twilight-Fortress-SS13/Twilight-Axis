@@ -138,7 +138,10 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/shop/desert)
 "abo" = (
-/obj/item/enchantmentscroll/greater,
+/obj/item/enchantmentscroll/superior/featherstep{
+	pixel_x = 4;
+	pixel_y = 0
+	},
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/dungeon/desertarena)
 "abs" = (
@@ -1321,7 +1324,7 @@
 	pixel_x = 8;
 	pixel_y = 7
 	},
-/obj/item/enchantmentscroll/basic,
+/obj/item/enchantmentscroll/greater/lightning,
 /turf/open/floor/rogue/tile/brownbrick{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
@@ -2385,7 +2388,7 @@
 	dir = 1;
 	icon_state = "tablewood1"
 	},
-/obj/item/enchantmentscroll/mythic,
+/obj/item/enchantmentscroll/superior/lockpicking,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/dungeon/desert_pyramid)
 "awG" = (
@@ -56489,7 +56492,10 @@
 	},
 /area/rogue/indoors/town/manor/desert)
 "kfc" = (
-/obj/item/enchantmentscroll/basic,
+/obj/item/enchantmentscroll/greater/lifesteal{
+	pixel_x = -7;
+	pixel_y = -7
+	},
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/dungeon/desertarena)
 "kfd" = (
@@ -57889,7 +57895,7 @@
 /area/rogue/under/town/basement/desert/keep)
 "kss" = (
 /obj/structure/closet/crate/coffin,
-/obj/item/enchantmentscroll/basic,
+/obj/item/enchantmentscroll/mythic/infernalflame,
 /turf/open/floor/rogue/citybrick/citybrick5,
 /area/rogue/under/town/basement/desert)
 "ksw" = (
@@ -62870,6 +62876,10 @@
 /obj/item/rogueweapon/huntingknife/cleaver,
 /obj/item/kitchen/rollingpin{
 	pixel_x = 15
+	},
+/obj/item/flint{
+	pixel_x = -4;
+	pixel_y = 4
 	},
 /turf/open/floor/rogue/tile{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
@@ -69636,9 +69646,9 @@
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cavewet/bogcaves/camp)
 "mwV" = (
-/obj/item/enchantmentscroll/mythic{
-	pixel_x = -9;
-	pixel_y = 13
+/obj/item/enchantmentscroll/mythic/freeze{
+	pixel_x = -12;
+	pixel_y = 1
 	},
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/dungeon/desertarena)
@@ -74941,6 +74951,7 @@
 /obj/item/rogueweapon/sickle,
 /obj/item/rogueweapon/sickle,
 /obj/item/rogueweapon/sickle,
+/obj/item/rogueweapon/thresher,
 /obj/item/rogueweapon/thresher,
 /turf/open/floor/rogue/tile/brownbrick{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
@@ -108750,7 +108761,7 @@
 	dir = 1;
 	icon_state = "longtable"
 	},
-/obj/item/enchantmentscroll/basic,
+/obj/item/enchantmentscroll/superior/nightvision,
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/under/dungeon/desert_pyramid)
 "tpw" = (
@@ -117264,6 +117275,7 @@
 /obj/item/storage/roguebag,
 /obj/item/rogueweapon/shovel/bronze,
 /obj/item/storage/roguebag,
+/obj/item/rogueweapon/thresher/bronze,
 /turf/open/floor/rogue/tile/brownbrick{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
