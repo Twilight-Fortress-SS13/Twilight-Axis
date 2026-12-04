@@ -253,6 +253,7 @@ export type IdentityData = {
   pen_name: string | null; // null indicates unset
   highlight_color: Color;
   age: string;
+  birthday: string; // TA EDIT
 
   pronouns: string;
   titles_pref: string;
@@ -331,6 +332,16 @@ export type CharFlaw = {
   warning: BooleanLike;
   max_choices: number;
   picked_choices: { index: number; choice: string }[];
+};
+
+// --------------- PoliticsData ---------------
+export type PoliticsData = {
+  have_manor: BooleanLike;
+  manor_name: string;
+  manor_type: string;
+  political_faction: string;
+  estate_region: string;
+  psydonite: BooleanLike;
 };
 
 // --------------- VillainData ---------------

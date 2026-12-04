@@ -2,7 +2,7 @@
 	if(!istext(text))
 		return null
 
-	text = STRIP_HTML_SIMPLE(LOWER_TEXT(html_decode(text)), PREVENT_CHARACTER_TRIM_LOSS(CUSTOM_DESCRIPTOR_TEXT_LENGTH))
+	text = STRIP_HTML_SIMPLE(LOWER_TEXT(UNLINT(html_decode(text))), PREVENT_CHARACTER_TRIM_LOSS(CUSTOM_DESCRIPTOR_TEXT_LENGTH)) // TA EDIT
 	if(!is_english_custom_descriptor_text(text))
 		return null
 
@@ -73,7 +73,7 @@
 			custom_entry = new /datum/custom_descriptor_entry()
 
 		custom_entry.prefix_type = sanitize_integer(custom_entry.prefix_type, 1, CUSTOM_PREFIX_AMOUNT, CUSTOM_PREFIX_HAS_A)
-		custom_entry.content_text = sanitize_custom_descriptor_text(custom_entry.content_text)
+		custom_entry.content_text = sanitize_custom_descriptor_text(UNLINT(html_decode(custom_entry.content_text)))
 		if(isnull(custom_entry.content_text))
 			custom_entry.content_text = ""
 		valid_custom_descriptors += custom_entry

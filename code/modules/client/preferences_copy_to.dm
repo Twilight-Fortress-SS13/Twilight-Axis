@@ -13,9 +13,14 @@
 		set_new_race(new /datum/species/human/northern)
 
 	character.age = age
+	character.birthday_month = birthday_month //TA EDIT
+	character.birthday_day = birthday_day //TA EDIT
 	character.dna.features = features.Copy()
 	character.gender = gender
 	character.set_species(chosen_species, icon_update = FALSE, pref_load = src)
+	var/datum/component/ooze_color_shift/color_shift = character.GetComponent(/datum/component/ooze_color_shift)
+	if(color_shift)
+		color_shift.apply_preferences(src)
 	character.dna.update_body_size()
 	var/obj/item/organ/breasts/breast_organ = character.getorganslot(ORGAN_SLOT_BREASTS)
 	if(breast_organ)
@@ -48,6 +53,9 @@
 	character.vampire_hair = vampire_hair
 	character.vampire_ears = vampire_ears
 	character.set_patron(selected_patron)
+	var/datum/political_faction/faction = get_active_political_faction(political_faction) // TA EDIT
+	character.political_faction = faction?.allows_patron(selected_patron) ? faction.id : POLITICAL_FACTION_NEUTRAL
+
 	character.defiant = defiant
 	character.check_manor_pref = have_manor
 	// done in two loops just in case it matters

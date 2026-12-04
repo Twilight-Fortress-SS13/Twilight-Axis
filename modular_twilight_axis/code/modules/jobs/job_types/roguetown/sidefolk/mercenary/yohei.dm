@@ -235,119 +235,75 @@
 		switch(tag)
 			if("gen")
 				return list(
-					"shrink" = 0.6,
-					"sx" = -14,
+					"shrink" = 0.55,
+					"sx" = 7,
 					"sy" = -8,
-					"nx" = 15,
-					"ny" = -7,
-					"wx" = -10,
-					"wy" = -5,
-					"ex" = 7,
-					"ey" = -6,
+					"nx" = -7,
+					"ny" = -9,
+					"wx" = -16,
+					"wy" = -9,
+					"ex" = 10,
+					"ey" = -8,
 					"northabove" = 0,
 					"southabove" = 1,
 					"eastabove" = 1,
 					"westabove" = 0,
-					"nturn" = -13,
-					"sturn" = 110,
-					"wturn" = -60,
-					"eturn" = -30,
-					"nflip" = 1,
-					"sflip" = 1,
+					"nturn" = -70,
+					"sturn" = 65,
+					"wturn" = -68,
+					"eturn" = 66,
+					"nflip" = 8,
+					"sflip" = 0,
 					"wflip" = 8,
-					"eflip" = 1,
+					"eflip" = 0,
 				)
 			if("wielded")
 				return list(
-					"shrink" = 0.6,
-					"sx" = 9,
-					"sy" = 3,
-					"nx" = -7,
-					"ny" = 3,
-					"wx" = -9,
-					"wy" = 2,
-					"ex" = 10,
-					"ey" = 2,
+					"shrink" = 0.65,
+					"sx" = 10,
+					"sy" = 0,
+					"nx" = -12,
+					"ny" = 2,
+					"wx" = -10,
+					"wy" = 8,
+					"ex" = 14,
+					"ey" = 4,
 					"northabove" = 0,
 					"southabove" = 1,
 					"eastabove" = 1,
 					"westabove" = 0,
-					"nturn" = 5,
-					"sturn" = -10,
-					"wturn" = -170,
-					"eturn" = -10,
+					"nturn" = 27,
+					"sturn" = -21,
+					"wturn" = 46,
+					"eturn" = -46,
 					"nflip" = 8,
 					"sflip" = 0,
-					"wflip" = 1,
-					"eflip" = 0,
-				)
-
-/obj/item/rogueweapon/scabbard/sword/kazengun/miaodao
-	name = "lacquered miaodao scabbard"
-	desc = "An elongated wooden scabbard coated in dark lacquer, designed to protect and balance a heavy curved two-handed blade."
-	icon = 'modular_twilight_axis/icons/roguetown/weapons/64.dmi'
-	icon_state = "odscabbard"
-	item_state = "odscabbard"
-	pixel_y = -16
-	pixel_x = -16
-	inhand_x_dimension = 64
-	inhand_y_dimension = 64
-	bigboy = 1
-	valid_blade = /obj/item/rogueweapon/greatsword/miaodao
-	max_integrity = 200
-	wlength = WLENGTH_GREAT
-
-/obj/item/rogueweapon/scabbard/sword/miaodao/getonmobprop(tag)
-	. = ..()
-	if(tag)
-		switch(tag)
-			if("onbelt")
-				return list(
-					"shrink" = 0.6,
-					"sx" = -1,
-					"sy" = -3,
-					"nx" = 2,
-					"ny" = -3,
-					"wx" = -4,
-					"wy" = -2,
-					"ex" = 3,
-					"ey" = -2,
-					"northabove" = 1,
-					"southabove" = 0,
-					"eastabove" = 0,
-					"westabove" = 0,
-					"nturn" = 34,
-					"sturn" = -26,
-					"wturn" = -16,
-					"eturn" = 20,
-					"nflip" = 0,
-					"sflip" = 8,
 					"wflip" = 8,
 					"eflip" = 0,
 				)
 			if("onback")
 				return list(
-					"shrink" = 0.6,
-					"sx" = 4,
-					"sy" = 6,
-					"nx" = -6,
-					"ny" = 5,
-					"wx" = 5,
-					"wy" = 5,
-					"ex" = -5,
-					"ey" = 5,
+					"shrink" = 0.5,
+					"sx" = -1,
+					"sy" = 2,
+					"nx" = 0,
+					"ny" = 2,
+					"wx" = 2,
+					"wy" = 1,
+					"ex" = 0,
+					"ey" = 1,
+					"nturn" = 0,
+					"sturn" = 0,
+					"wturn" = 70,
+					"eturn" = 15,
+					"nflip" = 1,
+					"sflip" = 1,
+					"wflip" = 1,
+					"eflip" = 1,
 					"northabove" = 1,
 					"southabove" = 0,
 					"eastabove" = 0,
 					"westabove" = 0,
-					"nturn" = 0,
-					"sturn" = 0,
-					"wturn" = 0,
-					"eturn" = 0,
-					"nflip" = 8,
-					"sflip" = 0,
-					"wflip" = 0,
-					"eflip" = 4,
 				)
 
 /obj/item/clothing/suit/roguetown/armor/basiceast/yohei
@@ -471,17 +427,6 @@
 	sharpness = IS_SHARP
 	minstr = 11
 	slot_flags = ITEM_SLOT_BACK
-
-/obj/item/rogueweapon/greatsword/miaodao/getonmobprop(tag)
-	. = ..()
-	if(tag)
-		switch(tag)
-			if("gen")
-				return list("shrink" = 0.5, "sx" = -14, "sy" = -8, "nx" = 15, "ny" = -7, "wx" = -10, "wy" = -5, "ex" = 7, "ey" = -6, "northabove" = 0, "southabove" = 1, "eastabove" = 1, "westabove" = 0, "nturn" = -13, "sturn" = 110, "wturn" = -60, "eturn" = -30, "nflip" = 1, "sflip" = 1, "wflip" = 8, "eflip" = 1)
-			if("wielded")
-				return list("shrink" = 0.6,"sx" = 9,"sy" = 3,"nx" = -7,"ny" = 3,"wx" = -9,"wy" = 2,"ex" = 10,"ey" = 2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 5,"sturn" = -10,"wturn" = -170,"eturn" = -10,"nflip" = 8,"sflip" = 0,"wflip" = 1,"eflip" = 0)
-			if("onback")
-				return list("shrink" = 0.5, "sx" = -1, "sy" = 2, "nx" = 0, "ny" = 2, "wx" = 2, "wy" = 1, "ex" = 0, "ey" = 1, "nturn" = 0, "sturn" = 0, "wturn" = 70, "eturn" = 15, "nflip" = 1, "sflip" = 1, "wflip" = 1, "eflip" = 1, "northabove" = 1, "southabove" = 0, "eastabove" = 0, "westabove" = 0)
 
 /obj/item/rogueweapon/spear/boar/kazengun
 	name = "jūmonji yari"

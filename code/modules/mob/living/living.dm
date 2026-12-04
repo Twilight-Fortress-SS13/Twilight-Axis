@@ -209,9 +209,13 @@
 			switch(sprint_distance)
 				// Point blank
 				if(0 to 1)
-					self_points -= 99
-					instafail = TRUE
-					fail_reason = "no headstart"
+					if(HAS_TRAIT(src, TRAIT_BIGGUY))
+						stamina_add(30)
+						self_points -= 4
+					else
+						self_points -= 99
+						instafail = TRUE
+						fail_reason = "no headstart"
 				// One to two tile between the people
 				if(2 to 3)
 					self_points -= 2
@@ -226,12 +230,21 @@
 			var/list/obj/item/user_inhand = get_held_items()
 			var/list/obj/item/target_inhand = L.get_held_items()
 
+			var/user_shield_bonus = FALSE
 			for(var/obj/I in user_inhand)
 				if(istype(I, /obj/item/rogueweapon/shield))
-					self_points += 2
+					user_shield_bonus = TRUE
+					break
+			if(user_shield_bonus || HAS_TRAIT(src, TRAIT_BIGGUY))
+				self_points += 2
+
+			var/target_shield_bonus = FALSE
 			for(var/obj/I in target_inhand)
 				if(istype(I, /obj/item/rogueweapon/shield))
-					target_points += 2
+					target_shield_bonus = TRUE
+					break
+			if(target_shield_bonus || HAS_TRAIT(L, TRAIT_BIGGUY))
+				target_points += 2
 
 			// Randomize con roll from -1 to +1 to make it less consistent
 			self_points += rand(-1, 1)
@@ -1033,7 +1046,7 @@
 	stuttering = 0
 	slurring = 0
 	jitteriness = 0
-	slowdown = 0
+	remove_status_effect(/datum/status_effect/debuff/slowed)
 	update_mobility()
 	stop_sound_channel(CHANNEL_HEARTBEAT)
 
@@ -1784,7 +1797,7 @@
 	return TRUE
 
 /mob/living/proc/can_use_guns(obj/item/G)//actually used for more than guns!
-	if(HAS_TRAIT(src, TRAIT_TINYPAWS))
+	if(HAS_TRAIT(src, TRAIT_WEAPONLESS))
 		to_chat(src, span_warning("I am unable to fire this!"))
 		return FALSE
 	if(G.trigger_guard == TRIGGER_GUARD_NONE)
@@ -2235,6 +2248,22 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 		client.mouse_pointer_icon = ranged_ability.ranged_mousepointer
 
 /mob/living/vv_edit_var(var_name, var_value)
+	var/static/list/vv_stat_keys = list(
+		"STASTR" = STATKEY_STR,
+		"STAPER" = STATKEY_PER,
+		"STAINT" = STATKEY_INT,
+		"STACON" = STATKEY_CON,
+		"STAWIL" = STATKEY_WIL,
+		"STASPD" = STATKEY_SPD,
+		"STALUC" = STATKEY_LCK,
+	)
+	var/statkey = vv_stat_keys[var_name]
+	if(statkey)
+		if(!isnum(var_value))
+			return FALSE
+		change_stat(statkey, clamp(round(var_value), 1, 20) - get_stat(statkey))
+		datum_flags |= DF_VAR_EDITED
+		return TRUE
 	switch(var_name)
 		if ("maxHealth")
 			if (!isnum(var_value) || var_value <= 0)
@@ -2704,12 +2733,14 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 		return
 	if(!client.pixel_x && !client.pixel_y && client.perspective == MOB_PERSPECTIVE && client.eye == client.mob)
 		return
-	animate(client, pixel_x = 0, pixel_y = 0, 2, easing = SINE_EASING)
-	client.set_particle_weather_parallax_camera_offset(0, 0, 2, SINE_EASING)
-	client.set_particle_weather_world_camera_offset(0, 0, 2, SINE_EASING)
-	if(client)
+	if(client.pixel_x || client.pixel_y) // TA EDIT START
+		animate(client, pixel_x = 0, pixel_y = 0, 2, easing = SINE_EASING)
 		client.pixel_x = 0
 		client.pixel_y = 0
+	if(client.particle_weather_parallax_camera_offset_x || client.particle_weather_parallax_camera_offset_y)
+		client.set_particle_weather_parallax_camera_offset(0, 0, 2, SINE_EASING)
+	if(client.particle_weather_world_camera_offset_x || client.particle_weather_world_camera_offset_y)
+		client.set_particle_weather_world_camera_offset(0, 0, 2, SINE_EASING) // TA EDIT END
 	if(isdullahan(src))
 		var/mob/living/carbon/human/human = src
 		var/obj/item/organ/dullahan_vision/vision = human.getorganslot(ORGAN_SLOT_HUD)
@@ -2765,7 +2796,7 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 
 	if(stealthy)
 		to_chat(src, span_notice("I secretly offer [offered_item] to [offered_to]."))
-		to_chat(offered_to, span_notice("[offered_to] secretly offers [offered_item] to me..."))
+		to_chat(offered_to, span_notice("[src] secretly offers [offered_item] to me..."))
 	else if(!isnull(offered_glass_other) && istype(offered_glass_other) && offered_glass_other?.reagents?.maximum_volume > 0) // Credit to tmyqlfpir; allows for the clinking of everything up to blacksteel tankards.
 		playsound(src,offered_glass_other.reagents.maximum_volume > 50 ? 'sound/misc/clink_drink_big.ogg' : 'sound/misc/clink_drink.ogg', 100, TRUE) //Adds a new sound if the clinked container is above 50 drams in size.
 		addtimer(CALLBACK(src, PROC_REF(stop_offering_item)), 0.6 SECONDS)
@@ -2885,5 +2916,8 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 		return
 	dust()
 
+///the humanmob version of this proc accounts for hag names. in general, use real_name directly when you want to use it INTERNALLY. use get_unmasked_name if you want to display someone's "real name" to players
+/mob/living/proc/get_unmasked_name()
+	return real_name
 /mob/living/proc/resist_leash()
 	return

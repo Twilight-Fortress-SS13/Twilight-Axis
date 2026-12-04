@@ -105,12 +105,12 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 	var/language_type = player.prefs.extra_language
 	if(virtue_type)
 		if(virtue_check(virtue_type, species))
-			apply_virtue(character, virtue_type)
+			apply_virtue(character, virtue_type, VIRTUE_SOURCE_CHOSEN)
 		else
 			to_chat(character, "Incorrect Virtue parameters! It will not be applied.")
 	if(virtuetwo_type && virtuous)
 		if(virtue_check(virtuetwo_type, species))
-			apply_virtue(character, virtuetwo_type)
+			apply_virtue(character, virtuetwo_type, VIRTUE_SOURCE_CHOSEN)
 		else
 			to_chat(character, "Incorrect Second Virtue parameters! It will not be applied.")
 	if(origin_type)
@@ -130,15 +130,15 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 		if((language_type && language_type != "None"))
 			character.grant_language(language_type)
 		if(forced_origin)
-			apply_virtue(character, forced_origin)
+			apply_virtue(character, forced_origin, VIRTUE_SOURCE_JOB)
 			qdel(forced_origin)
 		else
 			if(origin_check(origin_type, species))
-				apply_virtue(character, origin_type)
+				apply_virtue(character, origin_type, VIRTUE_SOURCE_CHOSEN)
 			else
 				to_chat(character, "Incorrect Origin parameters! Resetting to default.")
 				origin_type = new character.dna.species.origin_default
-				apply_virtue(character, origin_type)
+				apply_virtue(character, origin_type, VIRTUE_SOURCE_RACE)
 
 /proc/force_character_origin(mob/living/carbon/human/H, new_origin)
 	if(!new_origin)
@@ -241,7 +241,7 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 	if(ispath(bonus))	//The bonus is a real path
 		if(ispath(bonus, /datum/virtue))
 			var/datum/virtue/v = bonus
-			apply_virtue(character, new v)
+			apply_virtue(character, new v, VIRTUE_SOURCE_RACE)
 	if(bonus in MOBSTATS)
 		var/statchange = 1
 		if(parentlist)
@@ -286,13 +286,7 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 			needs_extra_vice = TRUE
 		else
 			has_extra_vice = TRUE
-	var/list/flaw_order = list() // TA EDIT START
-	for(var/datum/charflaw/cf in character.charflaws.Copy())
-		if(cf.relocates_owner)
-			flaw_order.Insert(1, cf)
-		else
-			flaw_order += cf
-	for(var/datum/charflaw/cf in flaw_order)
+	for(var/datum/charflaw/cf in character.charflaws.Copy()) // TA EDIT START
 		if(!(cf in character.charflaws))
 			continue
 		cf.apply_post_equipment(character)

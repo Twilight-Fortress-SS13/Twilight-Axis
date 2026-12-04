@@ -155,7 +155,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	for(var/datum/admin_help/ticket in active_tickets)
 		var/list/ticket_data = list()
 		ticket_data["id"] = ticket.id
-		ticket_data["name"] = html_decode(ticket.name)
+		ticket_data["name"] = UNLINT(html_decode(ticket.name)) // TA EDIT
 		ticket_data["state"] = "ACTIVE"
 		ticket_data["initiator_ckey"] = ticket.initiator_ckey
 		ticket_data["initiator_name"] = ticket.initiator_key_name
@@ -168,7 +168,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	for(var/datum/admin_help/ticket in closed_tickets)
 		var/list/ticket_data = list()
 		ticket_data["id"] = ticket.id
-		ticket_data["name"] = html_decode(ticket.name)
+		ticket_data["name"] = UNLINT(html_decode(ticket.name)) // TA EDIT
 		ticket_data["state"] = "CLOSED"
 		ticket_data["initiator_ckey"] = ticket.initiator_ckey
 		ticket_data["initiator_name"] = ticket.initiator_key_name
@@ -181,7 +181,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	for(var/datum/admin_help/ticket in resolved_tickets)
 		var/list/ticket_data = list()
 		ticket_data["id"] = ticket.id
-		ticket_data["name"] = html_decode(ticket.name)
+		ticket_data["name"] = UNLINT(html_decode(ticket.name)) // TA EDIT
 		ticket_data["state"] = "RESOLVED"
 		ticket_data["initiator_ckey"] = ticket.initiator_ckey
 		ticket_data["initiator_name"] = ticket.initiator_key_name
@@ -989,7 +989,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	var/list/data = list()
 
 	data["ticket_id"] = id
-	data["ticket_name"] = html_decode(name)
+	data["ticket_name"] = UNLINT(html_decode(name)) // TA EDIT
 	data["ticket_state"] = state == AHELP_ACTIVE ? "ACTIVE" : (state == AHELP_CLOSED ? "CLOSED" : "RESOLVED")
 	data["can_send"] = (state == AHELP_ACTIVE)
 	data["initiator_ckey"] = initiator_ckey
@@ -1048,7 +1048,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 			clean_text = copytext(clean_text, 1, tag_start) + copytext(clean_text, tag_end + 1)
 
 		// Decode HTML entities so special characters like ', <, > display correctly
-		clean_text = html_decode(clean_text)
+		clean_text = UNLINT(html_decode(clean_text)) // TA EDIT
 
 		// Detect message type and parse accordingly
 		if(findtext(rest, "<font color='red'>"))

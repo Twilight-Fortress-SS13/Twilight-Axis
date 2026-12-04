@@ -22,7 +22,9 @@
 	var/list/traits_applied
 	var/cmode_music
 
-	var/noble_income = FALSE //Passive income every day from noble estate
+	//var/noble_income = FALSE //Passive income every day from noble estate //TA EDIT
+	var/noble_rank = NOBLE_RANK_NONE
+	//var/estate_pay_rank = NOBLE_RANK_NONE //TA EDIT
 
 	/// This class is immune to species-based swapped gender locks
 	var/immune_to_genderswap = FALSE
@@ -75,7 +77,7 @@
 
 	var/class_tempo_faction = null
 
-	var/tempo_capable = TRUE
+	var/tempo_capable = FALSE
 
 /datum/advclass/New()
 	if(ispath(age_mod) && !istype(age_mod))
@@ -96,6 +98,7 @@
 	if(!H)
 		return FALSE
 
+	var/list/snapshot = dummy ? null : H.snapshot_build()
 	if(outfit)
 		H.equipOutfit(outfit, dummy)
 
@@ -111,10 +114,8 @@
 	for(var/trait in traits_applied)
 		ADD_TRAIT(H, trait, JOB_TRAIT)
 
-	if(noble_income)
-		var/already_has_income = !isnull(SStreasury.noble_incomes[H])
-		SStreasury.noble_incomes[H] = noble_income
-		SStreasury.grant_estate_income(H, noble_income, !already_has_income)
+	if(noble_rank) //TA EDIT
+		SSeconomy.register_estate(H, noble_rank) //TA EDIT
 
 	if(adaptive_name)
 		H.adaptive_name = TRUE
@@ -128,7 +129,9 @@
 			H.mind.AddSpell(new spell)
 
 	if(reset_stats)
+		H.record_build_changes(BUILD_SOURCE_JOB, snapshot)
 		H.reset_stats()
+		snapshot = H.snapshot_build()
 
 	if(length(subclass_stats))
 		for(var/stat in subclass_stats)
@@ -138,6 +141,8 @@
 		for(var/skill in subclass_skills)
 			H.adjust_skillrank_up_to(skill, subclass_skills[skill], TRUE)
 
+	H.record_build_changes(BUILD_SOURCE_JOB, snapshot)
+
 	// Set up spell systems before virtues so Arcyne Potential can detect and add to them
 	if(LAZYLEN(subclass_mage_aspects))
 		H.mind?.setup_mage_aspects(subclass_mage_aspects.Copy())
@@ -146,7 +151,7 @@
 		for(var/virtue in subclass_virtues)
 			if(!virtue)
 				continue
-			apply_virtue(H, new virtue)
+			apply_virtue(H, new virtue, VIRTUE_SOURCE_JOB)
 
 	if(age_mod)
 		if(istype(age_mod))
@@ -395,8 +400,10 @@
 // Basically the handler has a chance to plus up a class, heres a generic proc you can override to handle behavior related to it.
 // For now you just get an extra stat in everything depending on how many plusses you managed to get.
 /datum/advclass/proc/boost_by_plus_power(plus_factor, mob/living/carbon/human/H)
+	var/list/snapshot = H.snapshot_build()
 	for(var/S in MOBSTATS)
 		H.change_stat(S, plus_factor)
+	H.record_build_changes(BUILD_SOURCE_JOB, snapshot)
 
 
 //Final proc in the set for really silly shit
