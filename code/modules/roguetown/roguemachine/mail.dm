@@ -278,7 +278,7 @@
 		logged_content = replacetext(logged_content, "<br>", "\\n")
 		logged_content = replacetext(logged_content, "<br/>", "\\n")
 		logged_content = replacetext(logged_content, "<br />", "\\n")
-		logged_content = html_decode(logged_content)
+		logged_content = UNLINT(html_decode(logged_content))
 		logged_content = replacetext(logged_content, "\n", "\\n")
 	else
 		logged_content = "(no text content)"
@@ -513,8 +513,8 @@
 /proc/mail_name_match(recipient, target)
 	if(!istext(recipient) || !istext(target))
 		return FALSE
-	var/r = html_decode(recipient)
-	var/t = html_decode(target)
+	var/r = UNLINT(html_decode(recipient))
+	var/t = UNLINT(html_decode(target))
 	r = replacetext(r, "'", "")
 	t = replacetext(t, "'", "")
 	return (strip_diacritics(r) == strip_diacritics(t)) // TA EDIT
@@ -579,8 +579,10 @@
 				to_chat(user, span_warning("I have no such name to sign with."))
 				return TRUE
 			var/obj/item/paper/P = build_sanitized_letter(user, params["recipient"], content, signed_as)
-			var/send2place = html_decode(P.mailedto) // TA EDIT END
-			P.mailedto = send2place // TA EDIT
+			var/send2place = P.mailedto // TA EDIT END
+			if(!send2place) // TA EDIT START
+				qdel(P)
+				return TRUE // TA EDIT END
 			var/free_send = check_free_send(user, send2place) // TA EDIT
 			var/is_free = free_send_ready(user)
 			if(!free_send && !is_free && coin_loaded < 1) // TA EDIT
