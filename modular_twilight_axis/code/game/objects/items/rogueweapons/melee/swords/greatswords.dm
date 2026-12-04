@@ -1,21 +1,3 @@
-/obj/item/rogueweapon/greatsword/psygsword
-	wdefense_wbonus = 3
-	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
-	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
-	special = /datum/special_intent/wave_swing/greatsword
-
-/obj/item/rogueweapon/greatsword/bsword/psy/relic
-	wdefense_wbonus = 3
-	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
-	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
-	special = /datum/special_intent/wave_swing/greatsword
-
-/obj/item/rogueweapon/greatsword/bsword/psy/unforgotten
-	wdefense_wbonus = 3
-	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
-	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
-	special = /datum/special_intent/wave_swing/greatsword
-
 /obj/item/rogueweapon/greatsword/grenz/flamberge/relevement
 	name = "\"Relevement\""
 	desc = "The grave wounds caused by flame-bladed swords make them a highly sought-after weapon among the Dark Elves - the charges of dishonorable warfare notwithstanding. Consequentially, these weapons are often wielded by both sides of the Underdark Feud Wars."
@@ -41,7 +23,7 @@
 	wbalance = WBALANCE_SWIFT
 	possible_item_intents = list(/datum/intent/sword/cut/miaodao, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/strike)
 	gripped_intents = list(/datum/intent/sword/cut/miaodao/fast, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/sweep, /datum/intent/sword/cut/rend)
-	special = /datum/special_intent/ta_greatsword/flowing_blade
+	special = /datum/special_intent/shin_swipe
 	alt_grips = null
 
 /obj/item/rogueweapon/greatsword/miaodao/getonmobprop(tag)
