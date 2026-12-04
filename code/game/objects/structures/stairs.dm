@@ -138,7 +138,6 @@
 /obj/structure/stairs/d/OnCrafted(dirin, mob/user)
 	dir = turn(dirin, 180)
 	var/turf/partner = get_step_multiz(get_turf(src), DOWN)
-	log_craft("[user.real_name], ([user.ckey]) has built stairs at [get_turf(src)], [AREACOORD(src)]")
 	partner = get_step(partner, dirin)
 	if(isopenturf(partner))
 		var/obj/stairs = new /obj/structure/stairs(partner)
@@ -150,7 +149,6 @@
 /obj/structure/stairs/stone/d/OnCrafted(dirin, mob/user)
 	dir = turn(dirin, 180)
 	var/turf/partner = get_step_multiz(get_turf(src), DOWN)
-	log_craft("[user.real_name], ([user.ckey]) has built stairs at [get_turf(src)], [AREACOORD(src)]")
 	partner = get_step(partner, dirin)
 	if(isopenturf(partner))
 		var/obj/stairs = new /obj/structure/stairs/stone(partner)
@@ -164,32 +162,41 @@
 	if(!isliving(AM))
 		AM.forceMove(newtarg)
 		return
-	var/mob/living/L = AM
-	var/atom/movable/pulling = L.pulling
+	var/mob/living/traveler = AM
+	var/atom/movable/pull_target = traveler.pulling
+	if(QDELETED(pull_target) || pull_target.pulledby != traveler || !traveler.Adjacent(pull_target))
+		pull_target = null
+
 	var/obj/item/inqarticles/garrote/cord
-	if(pulling && !(pulling in L.buckled_mobs))
-		for(var/obj/item/inqarticles/garrote/G in L.held_items)
-			if(G.victim == pulling)
+	if(pull_target && !(pull_target in traveler.buckled_mobs))
+		for(var/obj/item/inqarticles/garrote/G in traveler.held_items)
+			if(G.victim == pull_target)
 				cord = G
-				REMOVE_TRAIT(pulling, TRAIT_GARROTED, TRAIT_GENERIC)
+				REMOVE_TRAIT(pull_target, TRAIT_GARROTED, TRAIT_GENERIC)
 				break
-	L.travel_z_with_riders(newtarg)
-	if(L.loc != newtarg)
-		return
-	if(pulling && !(pulling in L.buckled_mobs))
-		L.stop_pulling() // TA EDIT START
-		var/was_stair_dragged = pulling.stair_dragged
-		pulling.stair_dragged = TRUE // TA EDIT END
-		if(isliving(pulling))
-			var/mob/living/pulled_mob = pulling
-			pulled_mob.travel_z_with_riders(newtarg)
-		else
-			pulling.forceMove(newtarg)
-		if(!QDELETED(pulling)) // TA EDIT
-			pulling.stair_dragged = was_stair_dragged // TA EDIT
-		if(cord)
-			if(!cord.wrap(L, pulling))
-				cord.wipeslate(L)
+	traveler.z_travel_pull_target = pull_target
+	traveler.travel_z_with_riders(newtarg)
+	if(traveler.loc == newtarg && !QDELETED(pull_target) && traveler.pulling == pull_target && pull_target.pulledby == traveler)
+		if(!(pull_target in traveler.buckled_mobs))
+			var/was_stair_dragged = pull_target.stair_dragged
+			pull_target.stair_dragged = TRUE
+			if(isliving(pull_target))
+				var/mob/living/pulled_mob = pull_target
+				var/was_zfalling = pulled_mob.zfalling
+				pulled_mob.zfalling = TRUE
+				pulled_mob.travel_z_with_riders(newtarg)
+				pulled_mob.zfalling = was_zfalling
+			else
+				pull_target.forceMove(newtarg)
+			if(!QDELETED(pull_target))
+				pull_target.stair_dragged = was_stair_dragged
+	traveler.z_travel_pull_target = null
+	if(cord && !QDELETED(pull_target))
+		if(!cord.wrap(traveler, pull_target))
+			cord.wipeslate(traveler)
+
+	if(traveler.pulling == pull_target && pull_target && (QDELETED(pull_target) || !traveler.Adjacent(pull_target)))
+		traveler.stop_pulling()
 
 /mob/living/proc/travel_z_with_riders(turf/destination)
 	var/atom/origin = loc

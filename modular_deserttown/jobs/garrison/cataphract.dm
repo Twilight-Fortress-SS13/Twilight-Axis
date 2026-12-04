@@ -17,7 +17,6 @@
 	advclass_cat_rolls = list(CTAG_CATAPHRACT = 20)
 	job_traits = list(TRAIT_NOBLE, TRAIT_STEELHEARTED, TRAIT_GUARDSMAN)
 	give_bank_account = 22
-	noble_income = 10
 	min_pq = 10
 	max_pq = null
 	round_contrib_points = 2
@@ -437,7 +436,7 @@
 		switch(second_weapon_choice)
 			if("Kite Shield & elvish dagger")
 				beltr = /obj/item/rogueweapon/huntingknife/idagger/silver/elvish
-				l_hand = /obj/item/rogueweapon/shield/kite
+				l_hand = /obj/item/rogueweapon/shield/tower/metal
 				H.adjust_skillrank(/datum/skill/combat/shields, SKILL_LEVEL_MASTER, TRUE)
 			if("Crossbow & bolts")
 				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow

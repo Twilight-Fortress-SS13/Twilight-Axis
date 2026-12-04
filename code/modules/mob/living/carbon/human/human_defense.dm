@@ -62,7 +62,7 @@
 			if(has_status_effect(/datum/status_effect/buff/iron_skin))
 				intdamage *= 0.75
 
-			if(istype(used_weapon) && used_weapon.is_silver && ((used.smeltresult in list(/obj/item/ingot/aaslag, /obj/item/ingot/decrepit, /obj/item/ingot/ancient, /obj/item/ingot/component/zizo, /obj/item/ingot/component/graggar, /obj/item/ingot/component/matthios, /obj/item/ingot/component/baotha, /obj/item/ingot/avantyne, /obj/item/ingot/vampire)) || used.GetComponent(/datum/component/cursed_item)))
+			if(istype(used_weapon) && used_weapon.is_silver && ((used.smeltresult in list(/obj/item/ingot/aaslag, /obj/item/ingot/aalloy, /obj/item/ingot/purifiedaalloy, /obj/item/ingot/component/zizo, /obj/item/ingot/component/graggar, /obj/item/ingot/component/matthios, /obj/item/ingot/component/baotha, /obj/item/ingot/avantyne, /obj/item/ingot/vampire)) || used.GetComponent(/datum/component/cursed_item)))
 				var/datum/component/silverbless/bless = used_weapon.GetComponent(/datum/component/silverbless)
 				if(bless.is_blessed)
 					intdamage = round(intdamage * bless.cursed_item_intdamage)
@@ -370,7 +370,7 @@
 	. = ..()
 	if(.)
 		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
-		if(check_shields(M, damage, "the [M.name]", MELEE_ATTACK, M.armor_penetration))
+		if(check_shields(M, damage, "the [M.name]", MELEE_ATTACK))
 			return FALSE
 		var/zones = M.zone_selected
 		if(!M.ckey)
@@ -382,7 +382,10 @@
 		var/obj/item/bodypart/affecting = get_bodypart(M.ckey ? ran_zone(dam_zone) : check_zone(dam_zone))
 		if(!affecting)
 			affecting = get_bodypart(BODY_ZONE_CHEST)
-		var/armor = run_armor_check(affecting, M.d_type, armor_penetration = M.armor_penetration, damage = damage)
+		var/datum/intent/attack_intent = M.a_intent
+		var/d_type = attack_intent.item_d_type
+		var/pen_info = get_pen_info(src, M, get_best_worn_armor(affecting.body_zone, d_type), affecting.body_zone, d_type, attack_intent.penfactor)
+		var/armor = run_armor_check(affecting, d_type, armor_penetration = attack_intent.penfactor, damage = damage, blade_dulling = attack_intent.blade_class, pen_info = pen_info)
 		next_attack_msg.Cut()
 
 		var/nodmg = FALSE
@@ -696,6 +699,18 @@
 			examination += "[m1] [IsSleeping() ? "asleep" : "unconscious"]."
 	else
 		examination += span_dead("[m1] dead.")
+
+	switch(get_temperature_state()) // TA EDIT
+		if("Очень холодно") // TA EDIT
+			examination += span_warning("[m1] сильно мёрзнет.") // TA EDIT
+		if("Холодно") // TA EDIT
+			examination += span_info("[m1] ощущает холод.") // TA EDIT
+		if("Нормальная температура") // TA EDIT
+			examination += span_info("[m1] чувствует себя комфортно по температуре.") // TA EDIT
+		if("Жарко") // TA EDIT
+			examination += span_warning("[m1] сильно потеет.") // TA EDIT
+		if("Очень жарко") // TA EDIT
+			examination += span_danger("[m1] страдает от сильной жары.") // TA EDIT
 
 	switch(blood_volume)
 		if(-INFINITY to BLOOD_VOLUME_SURVIVE)

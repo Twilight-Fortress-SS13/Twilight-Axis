@@ -723,6 +723,8 @@
 							return
 					client.prefs?.save_preferences()
 					client.prefs?.save_character()
+					message_admins(span_danger("[key_name_admin(usr)] purged the [choice] portion of [key_name_admin(src)]'s saved slot."))
+					log_message("had the [choice] portion of their saved slot purged by [key_name(usr)]", LOG_ADMIN)
 
 	if(href_list[VV_HK_PURGE_SLOT])
 		if(!check_rights(R_SPAWN))
@@ -731,6 +733,8 @@
 			return
 		if(alert(usr,"This will irreversibly purge this ENTIRE character's slot (OOC, FT, OOC Ex.)","PURGE","PURGE","Nevermind") == "PURGE")
 			if(alert(usr,"This cannot be undone. Are you sure?","DON'T FATFINGER THIS","Yes","No") == "Yes")
+				message_admins(span_danger("[key_name_admin(usr)] purged the entire saved slot of [key_name_admin(src)]."))
+				log_message("had their entire saved slot purged by [key_name(usr)]", LOG_ADMIN)
 				flavortext = null
 				nsfwflavortext = null
 				ooc_extra_img = null
@@ -768,14 +772,18 @@
 			return
 		if(!client || !client.prefs)
 			return
+		message_admins(span_danger("[key_name_admin(usr)] reapplied the preferences of [key_name_admin(src)]."))
+		log_message("had their preferences reapplied by [key_name(usr)]", LOG_ADMIN)
 		client.prefs.copy_to(src, TRUE, FALSE)
 	if(href_list[VV_HK_SET_SPECIES])
 		if(!check_rights(R_SPAWN))
 			return
-		var/result = input(usr, "Please choose a new species","Species") as null|anything in GLOB.species_list
+		var/result = tgui_input_list(usr, "Please choose a new species","Species", null|GLOB.species_list)
 		if(result)
 			var/newtype = GLOB.species_list[result]
 			admin_ticket_log("[key_name_admin(usr)] has modified the bodyparts of [src] to [result]")
+			message_admins(span_danger("[key_name_admin(usr)] set the species of [key_name_admin(src)] to [result]."))
+			log_message("had their species set to [result] by [key_name(usr)]", LOG_ADMIN)
 			set_species(newtype)
 
 /mob/living/carbon/human/MouseDrop_T(atom/dragged, mob/living/user)
@@ -1055,6 +1063,10 @@
 
 /mob/living/carbon/human/update_mobility()
 	. = ..()
+	var/obj/structure/ta_snowdrift/S = locate(/obj/structure/ta_snowdrift) in get_turf(src) // TA EDIT START
+	if(S)
+		SEND_SIGNAL(S, COMSIG_MOB_OVERLAY_FORCE_REMOVE, src)
+		SEND_SIGNAL(S, COMSIG_MOB_OVERLAY_FORCE_UPDATE, src) // TA EDIT END
 	if(!(mobility_flags & MOBILITY_CANSTAND) && mouth?.spitoutmouth)
 		if(stat != DEAD)
 			visible_message(span_warning("[src] spits out [mouth]."))
@@ -1121,7 +1133,7 @@
 		var/any_bad = FALSE
 		var/any_bloody = FALSE
 		for(var/obj/item/I in get_equipped_items())
-			if((I.item_quality != ITEM_QUALITY_WORN) && (I.item_quality < ITEM_QUALITY_STANDARD))
+			if((I.item_quality != ITEM_QUALITY_WORN) && (I.item_quality != ITEM_QUALITY_GIFT) && (I.item_quality < ITEM_QUALITY_STANDARD))
 				any_bad = TRUE
 			if(!cmode && (HAS_BLOOD_DNA(I) || I.GetComponent(/datum/component/decal/blood)))
 				any_bloody = TRUE

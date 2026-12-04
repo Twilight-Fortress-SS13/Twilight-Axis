@@ -53,7 +53,7 @@
 	head = /obj/item/clothing/head/roguetown/roguehood/psydon/confessor
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/confessor
 	cloak = /obj/item/storage/backpack/rogue/satchel/beltpack
-	wrists = /obj/item/clothing/neck/roguetown/psicross/silver
+	//wrists = /obj/item/clothing/neck/roguetown/psicross/silver //TA EDIT
 	gloves = /obj/item/clothing/gloves/roguetown/otavan/psygloves
 	neck = /obj/item/clothing/neck/roguetown/gorget
 	backr = /obj/item/storage/backpack/rogue/satchel/otavan
@@ -72,18 +72,19 @@
 		/obj/item/grapplinghook = 1,
 		/obj/item/paper/inqslip/arrival/ortho = 1,
 		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/psy = 1,
-		/obj/item/rogueweapon/scabbard/sheath = 1
+		/obj/item/rogueweapon/scabbard/sheath = 1,
+		/obj/item/clothing/neck/roguetown/psicross/silver = 1 //TA EDIT
 		)
 
 	add_verb(H, /mob/living/carbon/human/proc/faith_test)
 	add_verb(H, /mob/living/carbon/human/proc/torture_victim)
 
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
+	//change_origin(H, /datum/virtue/origin/otava, "Holy order") // TA EDIT
 
 /datum/outfit/job/roguetown/confessor/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
 	var/shirts = list("Inquisitorial Leather Tunic", "Cuir-Bouilli Vest")
-	var/shirt_choice = input(H, "Choose your UNDERLAYER.", "TAKE UP PSYDON'S VESTMENTS.") as anything in shirts
+	var/shirt_choice = tgui_input_list(H, "Choose your UNDERLAYER.", "TAKE UP PSYDON'S VESTMENTS.", shirts)
 	switch(shirt_choice)
 		if("Inquisitorial Leather Tunic")
 			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/inq, SLOT_SHIRT, TRUE)
@@ -91,7 +92,7 @@
 			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/leather/studded/cuirbouilli, SLOT_SHIRT, TRUE)
 
 	var/weapons = list("Psydonic Rapier", "Psydonic Shortsword", "Psydonic Tomahawk", "Psydonic Cudgel", "Psydonic Flanged Mace", "Psydonic Whip")
-	var/weapon_choice = input(H,"Choose your WEAPON.", "TAKE UP PSYDON'S ARMS.") as anything in weapons
+	var/weapon_choice = tgui_input_list(H,"Choose your WEAPON.", "TAKE UP PSYDON'S ARMS.", weapons)
 	switch(weapon_choice)
 		if("Psydonic Rapier")
 			H.put_in_hands(new /obj/item/rogueweapon/sword/rapier/silver/psy)
@@ -114,9 +115,29 @@
 			H.put_in_hands(new /obj/item/rogueweapon/whip/silver/psy)
 			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
 
-	var/rangedweapons = list("Slurbow - Lesser Damage, Rapid & Accurate", "Crossbow - Access To Special Bolts")
-	var/rangedweapon_choice = input(H,"Choose your BOW.", "TAKE UP PSYDON'S ARCAGE.") as anything in rangedweapons
+	var/rangedweapons = list("Bracer-mounted crossbow - Lesser Damage, Compact", "Crossbow - Access To Special Bolts", "Slurbow - Lesser Damage, Rapid & Accurate")
+	var/rangedweapon_choice = tgui_input_list(H,"Choose your BOW.", "TAKE UP PSYDON'S ARCAGE.", rangedweapons)
 	switch(rangedweapon_choice)
+		if("Bracer-mounted crossbow - Lesser Damage, Compact")
+			H.equip_to_slot_or_del(new /obj/item/clothing/wrists/roguetown/bracers/handcrossbow, SLOT_WRISTS, TRUE)
+			var/lightquivers = list("Light Bolts - Steel-Tipped", "Light Sunderbolts - Silver-Tipped, Halved Damage")
+			var/lightboltchoice = tgui_input_list(H,"Choose your MUNITIONS.", "TAKE UP PSYDON'S MISSILES.", lightquivers)
+			switch(lightboltchoice)
+				if("Light Bolts - Steel-Tipped")
+					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/light, SLOT_BELT_L, TRUE)
+				if("Light Sunderbolts - Silver-Tipped, Halved Damage")
+					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/lightholy, SLOT_BELT_L, TRUE)
+		if("Crossbow - Access To Special Bolts")
+			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, SLOT_BACK_L, TRUE)
+			var/quivers = list("Bolts - Steel-Tipped", "Sunderbolts - Silver-Tipped, Halved Damage", "Pyrobolts - Incendiary-Tipped, Minimal Damage")
+			var/boltchoice = tgui_input_list(H,"Choose your MUNITIONS.", "TAKE UP PSYDON'S MISSILES.", quivers)
+			switch(boltchoice)
+				if("Bolts - Steel-Tipped")
+					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/standard, SLOT_BELT_L, TRUE)
+				if("Sunderbolts - Silver-Tipped, Halved Damage")
+					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/holy, SLOT_BELT_L, TRUE)
+				if("Pyrobolts - Incendiary-Tipped, Minimal Damage")
+					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/pyro, SLOT_BELT_L, TRUE)
 		if("Slurbow - Lesser Damage, Rapid & Accurate")
 			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow, SLOT_BACK_L, TRUE)
 			var/lightquivers = list("Light Bolts - Steel-Tipped", "Light Sunderbolts - Silver-Tipped, Halved Damage")
@@ -126,14 +147,3 @@
 					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/light, SLOT_BELT_L, TRUE)
 				if("Light Sunderbolts - Silver-Tipped, Halved Damage")
 					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/lightholy, SLOT_BELT_L, TRUE)
-		if("Crossbow - Access To Special Bolts")
-			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, SLOT_BACK_L, TRUE)
-			var/quivers = list("Bolts - Steel-Tipped", "Sunderbolts - Silver-Tipped, Halved Damage", "Pyrobolts - Incendiary-Tipped, Minimal Damage")
-			var/boltchoice = input(H,"Choose your MUNITIONS.", "TAKE UP PSYDON'S MISSILES.") as anything in quivers
-			switch(boltchoice)
-				if("Bolts - Steel-Tipped")
-					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/standard, SLOT_BELT_L, TRUE)
-				if("Sunderbolts - Silver-Tipped, Halved Damage")
-					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/holy, SLOT_BELT_L, TRUE)
-				if("Pyrobolts - Incendiary-Tipped, Minimal Damage")
-					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/pyro, SLOT_BELT_L, TRUE)

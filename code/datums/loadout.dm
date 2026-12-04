@@ -1290,7 +1290,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 /datum/loadout_item/psicross/zizo
 	name = "Decrepit Zcross"
 	category = "Аксессуары"
-	path = /obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit
+	path = /obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy
 
 /datum/loadout_item/zcross_iron
 	name = "Iron Zcross"
@@ -2013,7 +2013,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 
 /datum/loadout_item/donator/koruu_etrusc
 	name = "Donator Kit - Colada - Required: Longsword Or Judgement"
-	path = /obj/item/enchantingkit/weapon/koruu_etrusc
+	path = /obj/item/enchantingkit/weapon/koruu_etrusca
 	category = list("Оружие", "Донат")
 	donatitem = TRUE
 	donat_tier = 2
@@ -4238,7 +4238,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 /datum/loadout_item/psicross/decrepit
 	name = "Decrepit Psycross"
 	category = "Аксессуары"
-	path = /obj/item/clothing/neck/roguetown/psicross/ancient/decrepit
+	path = /obj/item/clothing/neck/roguetown/psicross/aalloy
 
 /datum/loadout_item/psicross/naledi
 	name = "Naledian Psy-Bracelet"
@@ -4265,7 +4265,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 /datum/loadout_item/wedding_band_ancient
 	name = "Wedding Band, Ancient"
 	category = "Аксессуары"
-	path = /obj/item/clothing/ring/band/ancient
+	path = /obj/item/clothing/ring/band/paalloy
 	donatitem = TRUE
 
 /datum/loadout_item/triumph_satchel
@@ -4331,19 +4331,19 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 /datum/loadout_item/psicross/paalloy
 	name = "Ancient Psycross"
 	category = list("Триумфы")
-	path = /obj/item/clothing/neck/roguetown/psicross/ancient
+	path = /obj/item/clothing/neck/roguetown/psicross/paalloy
 	triumph_cost = 2
 
 /datum/loadout_item/psicross/inhumen/paalloy
 	name = "Ancient Inverted Psycross"
 	category = list("Триумфы")
-	path = /obj/item/clothing/neck/roguetown/psicross/inhumen/ancient
+	path = /obj/item/clothing/neck/roguetown/psicross/inhumen/paalloy
 	triumph_cost = 2
 
 /datum/loadout_item/psicross/noc/paalloy
 	name = "Ancient Amulet of Noc"
 	category = list("Триумфы")
-	path = /obj/item/clothing/neck/roguetown/psicross/noc/ancient
+	path = /obj/item/clothing/neck/roguetown/psicross/noc/paalloy
 	triumph_cost = 2
 
 /datum/loadout_item/triumph_winterdress
@@ -6197,3 +6197,74 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	donatitem = TRUE
 	donat_tier = 2
 	donat_ignore = list("uedhighcommand","imony")
+
+/datum/loadout_item/donator/bloakplate
+	name = "Donator kit - Woad Blessed Cuirass"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/bloakplate
+	ckeywhitelist = list("koruu", "gabopwn", "dakken12")
+
+/datum/loadout_item/donator/bloakhelm
+	name = "Donator kit - Woad Blessed Barbute"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/bloakbarbute
+	ckeywhitelist = list("koruu", "gabopwn", "dakken12")
+
+/datum/loadout_item/donator/easternpipe
+	name = "Donator Item - Ornate Eastern Pipe"
+	category = list("Разное", "Донат")
+	path = /obj/item/clothing/mask/cigarette/pipe/donator_eastern
+	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes")
+
+/datum/loadout_item/donator/forgefiendrobe
+	name = "Donator Item - Forgefiend Robes"
+	category = list("Одежда", "Донат")
+	path = /obj/item/clothing/cloak/forgefiend
+	ckeywhitelist = list("tamaya")
+
+/datum/loadout_item/donator/universal/forgefiendhood
+	name = "Donator Item - Forgefiend Hood"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/clothing/head/roguetown/roguehood/forgefiend
+
+/datum/loadout_item/donator/trueterrydactyl_rapier
+	name = "Donator Kit - Fatalis"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/terry_rapier
+	ckeywhitelist = list("trueterrydactyl")
+
+/datum/loadout_item/donator/norgi_leaf_cloak
+	name = "Donator Item - Leafed Cloak"
+	category = list("Плащи", "Донат")
+	path = /obj/item/clothing/cloak/raincloak/leaf
+	ckeywhitelist = list("nooriginality", "zoetheorc", "bungofungo", "koruu") // Originally made with assets from ZoeTheOrc's cloak (with their permission).
+
+/datum/loadout_item/donator/norgi_deccrossbow
+	name = "Donator Kit - Decorated Crossbow"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/donator_norgi_deccrossbow
+	ckeywhitelist = list("nooriginality")
+
+/datum/loadout_item/donator/norgi_burgeonet
+	name = "Gift - Kit, Visored Burgeonet"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/donator_norgi_burgeonet
+	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
+
+/datum/loadout_item/donator/norgi_burgeonetdec
+	name = "Gift - Kit, Decorated Burgeonet"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/donator_norgi_burgeonetdec
+	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
+
+/datum/loadout_item/donator/norgi_radiantmask
+	name = "Donator Item - Radiant Naledian Mask"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/clothing/mask/rogue/lordmask/naledi/radiant
+	ckeywhitelist = list("mystoganzi", "nooriginality")
+
+/datum/loadout_item/donator/norgi_radiantmask_kit
+	name = "Donator Kit - Radiant Naledian Mask"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/donator_norgi_mask
+	ckeywhitelist = list("nooriginality")
