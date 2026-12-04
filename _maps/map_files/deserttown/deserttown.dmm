@@ -9449,6 +9449,11 @@
 	},
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/kingtomb)
+"bLb" = (
+/turf/closed/wall/mineral/rogue/wooddark/window{
+	max_integrity = 1600
+	},
+/area/rogue/indoors/town/desert)
 "bLc" = (
 /obj/structure/table/church/end/alt,
 /obj/item/candle/skull/lit{
@@ -11857,7 +11862,9 @@
 /area/rogue/under/dungeon/psydon_ages/age_1200)
 "cgo" = (
 /obj/structure/bars,
-/turf/closed/wall/mineral/rogue/wooddark/window,
+/turf/closed/wall/mineral/rogue/wooddark/window{
+	max_integrity = 1600
+	},
 /area/rogue/indoors/town/desert)
 "cgv" = (
 /obj/structure/roguewindow,
@@ -13795,6 +13802,10 @@
 	},
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/desert)
+"cxv" = (
+/obj/structure/closet/dirthole/closed/loot,
+/turf/open/floor/rogue/dirt/road/desert,
+/area/rogue/outdoors/desert)
 "cxA" = (
 /obj/machinery/light/rogue/firebowl/off,
 /turf/open/floor/rogue/naturalstone,
@@ -15740,10 +15751,6 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/licharena)
-"cPS" = (
-/obj/structure/closet/dirthole/closed/loot,
-/turf/open/floor/rogue/dirt/road/desert,
-/area/rogue/outdoors/desert)
 "cPT" = (
 /obj/structure/fluff/railing/wood{
 	dir = 4;
@@ -85171,12 +85178,6 @@
 	},
 /turf/open/floor/rogue/grasspurple,
 /area/rogue/under/desertdark)
-"phP" = (
-/obj/structure/bars/passage/shutter{
-	redstone_id = "keeperchurch"
-	},
-/turf/open/floor/rogue/metal/barograte,
-/area/rogue/indoors/town/church/basement)
 "phS" = (
 /obj/structure/fluff/railing/border/north,
 /turf/open/floor/rogue/naturalstone,
@@ -101354,6 +101355,13 @@
 /obj/machinery/light/rogue/candle/l,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/desert)
+"sag" = (
+/obj/structure/mineral_door/wood/donjon/stone{
+	lockid = "church";
+	locked = 1
+	},
+/turf/open/floor/rogue/blocks/stonered,
+/area/rogue/indoors/town/church/basement)
 "sas" = (
 /obj/structure/table/wood{
 	dir = 1;
@@ -106058,11 +106066,6 @@
 	},
 /turf/open/floor/carpet/stellar,
 /area/rogue/indoors/town/desert)
-"sQf" = (
-/turf/closed/wall/mineral/rogue/wooddark/window{
-	max_integrity = 1600s
-	},
-/area/rogue/indoors/town/desert)
 "sQg" = (
 /obj/effect/decal/cleanable/debris/woody,
 /turf/open/floor/rogue/sandbrick,
@@ -108642,13 +108645,6 @@
 /obj/item/natural/stone,
 /turf/open/floor/rogue/lightpath,
 /area/rogue/indoors/town/desert/warden)
-"tnY" = (
-/obj/structure/mineral_door/wood/donjon/stone{
-	lockid = "church";
-	locked = 1
-	},
-/turf/open/floor/rogue/blocks/stonered,
-/area/rogue/indoors/town/church/basement)
 "too" = (
 /obj/structure/bars/cemetery,
 /turf/open/floor/rogue/darkpath,
@@ -112597,6 +112593,12 @@
 "tUt" = (
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/desert/arenaview)
+"tUv" = (
+/obj/structure/bars/passage/shutter{
+	redstone_id = "keeperchurch"
+	},
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/indoors/town/church/basement)
 "tUz" = (
 /obj/machinery/light/rogue/firebowl,
 /turf/open/floor/rogue/dunes,
@@ -120431,13 +120433,6 @@
 /obj/effect/decal/cleanable/debris/glassy,
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/dungeon/psydon_ages/age_1526)
-"voq" = (
-/obj/structure/flora/roguegrass,
-/mob/living/simple_animal/hostile/retaliate/rogue/fox/guildpet{
-	name = "Vasilisa"
-	},
-/turf/open/floor/rogue/desert_grass,
-/area/rogue/druidsgrove)
 "vor" = (
 /obj/structure/deadbodyrandom/low,
 /turf/open/floor/rogue/sandbrick,
@@ -128465,6 +128460,13 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/outdoors/town/desert)
+"wOC" = (
+/obj/structure/flora/roguegrass,
+/mob/living/simple_animal/hostile/retaliate/rogue/fox/guildpet{
+	name = "Vasilisa"
+	},
+/turf/open/floor/rogue/desert_grass,
+/area/rogue/druidsgrove)
 "wOG" = (
 /obj/item/natural/bone,
 /turf/open/floor/rogue/blocks/stonered,
@@ -136252,7 +136254,9 @@
 /obj/structure/bars{
 	layer = 2
 	},
-/turf/closed/wall/mineral/rogue/wooddark/window,
+/turf/closed/wall/mineral/rogue/wooddark/window{
+	max_integrity = 1600
+	},
 /area/rogue/indoors/town/desert)
 "ygu" = (
 /obj/structure/rack/rogue,
@@ -333544,7 +333548,7 @@ lEA
 lEA
 lEA
 lEA
-tnY
+sag
 lEA
 gDC
 pnG
@@ -334788,7 +334792,7 @@ oBZ
 bin
 gzr
 bin
-phP
+tUv
 xAU
 oCJ
 xAU
@@ -335100,7 +335104,7 @@ lEA
 aqV
 bin
 bin
-phP
+tUv
 xAU
 xAU
 xAU
@@ -347406,7 +347410,7 @@ vUW
 vUW
 nNx
 vUW
-voq
+wOC
 aOT
 aOT
 cdM
@@ -469327,7 +469331,7 @@ cGg
 bep
 nwM
 nwM
-dtT
+bLb
 nwM
 nwM
 xAX
@@ -469956,7 +469960,7 @@ wUz
 wUz
 qkO
 nwM
-sQf
+ygp
 nwM
 gDQ
 cRY
@@ -470269,7 +470273,7 @@ wUz
 wUz
 nph
 qGE
-sQf
+ygp
 cRY
 cRY
 cRY
@@ -470572,7 +470576,7 @@ cwO
 cGg
 icQ
 bep
-dtT
+bLb
 qGE
 wUz
 klh
@@ -470893,7 +470897,7 @@ mlS
 pGc
 qGE
 qGE
-sQf
+ygp
 cRY
 cRY
 cRY
@@ -471204,7 +471208,7 @@ dgx
 dgx
 nwM
 nwM
-sQf
+ygp
 nwM
 gDQ
 cRY
@@ -473072,10 +473076,10 @@ iZc
 bep
 nwM
 cgo
-dtT
+ygp
 cgo
 nwM
-sQf
+ygp
 nwM
 gDQ
 cRY
@@ -473700,7 +473704,7 @@ oKd
 oKd
 oKd
 oKd
-dtT
+ygp
 cRY
 cRY
 cRY
@@ -483395,7 +483399,7 @@ eMy
 cRY
 hWH
 nrK
-cPS
+cxv
 kCh
 sbK
 kCh
