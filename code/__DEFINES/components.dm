@@ -274,7 +274,7 @@
 	#define COMPONENT_DAMAGE_HANDLED (1<<1)
 // TA ADDITION
 #define COMSIG_MOB_APPLY_DAMGE_BLOCKED "mob_apply_damage_blocked"
-	#define COMPONENT_DAMAGE_HANDLED (1<<1)
+	#define COMPONENT_DAMAGE_HANDLED_NOTBLOCKED (1<<1)
 // TA ADDITION END
 #define COMSIG_MOB_AFTERATTACK_SUCCESS "mob_afterattack_success"//from base of /mob/living/carbon/human/attack_animal(): (mob/living/simple_animal/M)
 #define COMSIG_MOB_ITEM_AFTERATTACK "mob_item_afterattack"		//from base of obj/item/afterattack(): (atom/target, mob/user, proximity_flag, click_parameters)

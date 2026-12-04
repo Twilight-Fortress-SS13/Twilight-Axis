@@ -18,7 +18,7 @@
 
 	// TA ADDITION START
 	var/second_signal_result = SEND_SIGNAL(src, COMSIG_MOB_APPLY_DAMGE_BLOCKED, damage, damagetype, def_zone, blocked)
-	if(second_signal_result & COMPONENT_DAMAGE_HANDLED)
+	if(second_signal_result & COMPONENT_DAMAGE_HANDLED_NOTBLOCKED)
 		return 0
 	// TA ADDITION END
 
