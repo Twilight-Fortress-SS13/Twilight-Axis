@@ -1000,12 +1000,6 @@
 /obj/item/ration,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/kingtomb)
-"ajI" = (
-/obj/structure/fluff/railing/border{
-	dir = 1
-	},
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "ajJ" = (
 /obj/structure/meathook,
 /obj/effect/decal/cleanable/blood{
@@ -2733,12 +2727,9 @@
 /turf/closed/wall/mineral/rogue/stone/unbreakable,
 /area/rogue/under/desertdark)
 "aAf" = (
-/obj/structure/table/wood{
-	icon_state = "tablewood1"
-	},
-/obj/item/millstone,
-/obj/structure/rack/rogue/shelf,
-/turf/open/floor/rogue/tile/brownbrick,
+/obj/item/reagent_containers/food/snacks/crow,
+/obj/structure/fluff/nest,
+/turf/closed/wall/mineral/rogue/wooddark/window,
 /area/rogue/indoors/town/desert)
 "aAj" = (
 /obj/structure/table/wood/long_table/right,
@@ -3084,7 +3075,9 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/bath/desert)
 "aCE" = (
-/turf/open/floor/rogue/ruinedwood/turned,
+/obj/machinery/light/rogue/candle/off,
+/obj/structure/fluff/pillow/purple,
+/turf/open/floor/carpet/purple,
 /area/rogue/indoors/town/desert)
 "aCI" = (
 /obj/machinery/light/rogue/firebowl/church,
@@ -4099,12 +4092,6 @@
 	color = "#b8ae9e"
 	},
 /area/rogue/indoors/town/manor/desert)
-"aLB" = (
-/obj/structure/fluff/railing/border{
-	dir = 6
-	},
-/turf/open/floor/carpet/royalblack,
-/area/rogue/indoors/town/desert)
 "aLD" = (
 /obj/structure/bars{
 	color = "#755f48";
@@ -4616,10 +4603,6 @@
 	color = "#e3edff"
 	},
 /area/rogue/outdoors/desert/above)
-"aQq" = (
-/obj/structure/fermentation_keg/sandpot/water,
-/turf/open/floor/rogue/tile/brownbrick,
-/area/rogue/indoors/town/desert)
 "aQy" = (
 /obj/structure/stairs/desert,
 /turf/open/floor/rogue/sandbrick,
@@ -6610,6 +6593,13 @@
 /obj/structure/fluff/pillow/red,
 /turf/open/floor/carpet/inn,
 /area/rogue/indoors/town/tavern/desert)
+"bjk" = (
+/obj/machinery/light/rogue/candle/green{
+	pixel_y = -32
+	},
+/obj/structure/flora/roguegrass/herb/random,
+/turf/open/floor/rogue/dirt/desert,
+/area/rogue/indoors/town/desert)
 "bjt" = (
 /obj/structure/roguewindow/harem3,
 /obj/structure/drape/desert{
@@ -7217,6 +7207,13 @@
 "bom" = (
 /turf/closed/wall/mineral/rogue/decostone/center,
 /area/rogue/indoors/town/church)
+"bon" = (
+/obj/structure/spider/stickyweb{
+	dir = 4;
+	icon_state = "stickyweb2"
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/outdoors/desertdeepwest/above)
 "boo" = (
 /obj/structure/fluff/railing/border{
 	dir = 1
@@ -8331,10 +8328,6 @@
 /obj/structure/fluff/walldeco/church/line,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church)
-"bzW" = (
-/obj/machinery/light/rogue/candle/green,
-/turf/open/floor/rogue/ruinedwood/platform,
-/area/rogue/indoors/town/desert)
 "bzY" = (
 /obj/effect/decal/cleanable/debris/woody,
 /obj/effect/decal/cleanable/debris/woody{
@@ -8554,6 +8547,13 @@
 /obj/structure/bed/rogue/shit,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/bizbaz)
+"bBU" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "bBW" = (
 /obj/structure/roguewindow/openclose/reinforced{
 	dir = 4
@@ -8646,6 +8646,16 @@
 	},
 /turf/open/water/bath,
 /area/rogue/indoors/town/manor/desert)
+"bCX" = (
+/obj/structure/spider/stickyweb{
+	color = "#d1cdc7"
+	},
+/obj/structure/spider/stickyweb{
+	dir = 4;
+	icon_state = "stickyweb2"
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/outdoors/desertdeepwest/above)
 "bDa" = (
 /obj/structure/fluff/railing/fence,
 /turf/open/floor/rogue/naturalstone/sandstone,
@@ -8758,15 +8768,6 @@
 /obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/dtsanctum)
-"bDR" = (
-/obj/structure/table/wood{
-	dir = 5;
-	icon_state = "largetable"
-	},
-/obj/item/cooking/platter/aalloy,
-/obj/item/kitchen/fork/aalloy,
-/turf/open/floor/carpet/royalblack,
-/area/rogue/indoors/town/desert)
 "bDU" = (
 /obj/structure/fluff/railing/wood,
 /obj/structure/fluff/railing/wood{
@@ -8895,6 +8896,14 @@
 	},
 /turf/open/floor/rogue/citybrick/citybrick6,
 /area/rogue/outdoors/town/desert)
+"bEJ" = (
+/obj/structure/fluff/pillow/purple{
+	dir = 1;
+	pixel_x = -9;
+	pixel_y = -9
+	},
+/turf/open/floor/carpet/purple,
+/area/rogue/indoors/town/desert)
 "bEK" = (
 /obj/structure/pillar/sand1{
 	color = "#c4d9ff"
@@ -10349,13 +10358,6 @@
 /obj/item/cushion/desert2,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/outdoors/desert/above)
-"bSL" = (
-/obj/structure/fluff/railing/border{
-	dir = 4
-	},
-/obj/structure/fluff/railing/border,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "bSQ" = (
 /obj/structure/fluff/walldeco/vinez,
 /turf/closed/mineral/rogue/sandstone,
@@ -10901,10 +10903,6 @@
 	icon_state = "bathtileratwood"
 	},
 /area/rogue/indoors/town/physician/desert/keep)
-"bWO" = (
-/obj/structure/chair/stool/rogue,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "bWS" = (
 /turf/closed/wall/mineral/rogue/decostone/mossy/red/end{
 	dir = 8
@@ -11852,6 +11850,14 @@
 /obj/item/roguegem/random,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/licharena/bossroom)
+"ceJ" = (
+/obj/structure/spider/stickyweb{
+	dir = 8
+	},
+/turf/open/floor/rogue/cobblerock{
+	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
+	},
+/area/rogue/outdoors/desertdeepwest/above)
 "ceM" = (
 /obj/machinery/light/rogue/chand,
 /turf/open/transparent/openspace,
@@ -13670,6 +13676,12 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/desertdark)
+"cub" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/indoors/town/desert)
 "cug" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/hyena,
 /turf/open/floor/rogue/lightpath,
@@ -14782,6 +14794,15 @@
 /mob/living/carbon/human/species/skeleton/npc/supereasy,
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desertdeep/above)
+"cFA" = (
+/obj/structure/rack/rogue/shelf,
+/obj/structure/table/wood/poor,
+/obj/item/clothing/mask/cigarette/pipe,
+/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry,
+/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry,
+/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/indoors/town/desert)
 "cFD" = (
 /obj/item/roguebin/water,
 /turf/open/floor/rogue/blocks,
@@ -16498,14 +16519,6 @@
 	},
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/town/manor/desert)
-"cUG" = (
-/obj/structure/fermentation_keg/water,
-/obj/machinery/light/rogue/candle/blue,
-/obj/structure/fluff/railing/border{
-	dir = 5
-	},
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "cUJ" = (
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/dungeon/desert_pyramid)
@@ -17342,13 +17355,6 @@
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/twig,
 /area/rogue/under/cave)
-"dck" = (
-/obj/item/rope/chain,
-/obj/effect/decal/cleanable/dirt/cobweb{
-	dir = 1
-	},
-/turf/open/floor/rogue/naturalstone/sandstone,
-/area/rogue/indoors/town/desert)
 "dcp" = (
 /turf/open/floor/rogue/concrete{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
@@ -18903,6 +18909,13 @@
 /obj/effect/decal/cleanable/debris/stony,
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/dungeon/psydon_ages/age_1526)
+"dri" = (
+/obj/effect/decal/cobbleedge{
+	dir = 9
+	},
+/obj/structure/fluff/alch,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "drk" = (
 /obj/structure/fluff/walldeco/vinez/l,
 /obj/structure/flora/ausbushes/ppflowers,
@@ -19876,12 +19889,6 @@
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/outdoors/town/roofs/desert/tavern)
-"dAj" = (
-/obj/structure/stairs{
-	icon = 'modular_deserttown/icons/stairs.dmi'
-	},
-/turf/open/floor/rogue/naturalstone/sandstone,
-/area/rogue/outdoors/desertdeepwest/above)
 "dAm" = (
 /obj/structure/fluff/walldeco/church/line,
 /turf/open/floor/rogue/deserttile{
@@ -20335,10 +20342,6 @@
 /obj/item/reagent_containers/glass/cup/wooden,
 /turf/open/floor/carpet/red,
 /area/rogue/indoors/town/tavern/desert)
-"dEy" = (
-/obj/structure/closet/crate/drawer/inn,
-/turf/open/floor/carpet/royalblack,
-/area/rogue/indoors/town/desert)
 "dEG" = (
 /obj/structure/bars,
 /turf/open/floor/rogue/sandbrick,
@@ -20828,14 +20831,6 @@
 /obj/structure/bookcase/random/archive,
 /turf/open/floor/rogue/grasspurple,
 /area/rogue/under/cavewet)
-"dJa" = (
-/obj/structure/fluff/nest,
-/mob/living/carbon/human/species/goblin/moon,
-/obj/item/clothing/neck/roguetown/collar/leather,
-/obj/item/leash,
-/obj/item/natural/bone,
-/turf/open/floor/rogue/hay,
-/area/rogue/outdoors/desertdeepwest/above)
 "dJb" = (
 /obj/machinery/light/rogue/torchholder/l{
 	dir = 8
@@ -22796,6 +22791,10 @@
 /obj/structure/table/wood/poor,
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desert)
+"eaq" = (
+/obj/structure/stairs,
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "ear" = (
 /obj/structure/fluff/railing/corner/north_east,
 /turf/open/floor/rogue/tile/masonic/inverted,
@@ -23270,10 +23269,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/outdoors/desert)
-"efJ" = (
-/obj/structure/flora/roguegrass/herb/calendula,
-/turf/open/floor/rogue/dirt/desert,
-/area/rogue/indoors/town/desert)
 "efN" = (
 /obj/structure/closet/crate/chest/old_crate,
 /turf/open/floor/rogue/deserttile{
@@ -23422,10 +23417,6 @@
 /obj/item/roguebin/water,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/desertdark)
-"ehz" = (
-/obj/structure/flora/roguegrass/herb/random,
-/turf/open/floor/rogue/dirt/desert,
-/area/rogue/indoors/town/desert)
 "ehA" = (
 /obj/effect/decal/duneedge{
 	dir = 1
@@ -24182,6 +24173,13 @@
 /obj/structure/flora/roguegrass/herb/random,
 /turf/open/floor/rogue/dirt/road/desert,
 /area/rogue/indoors/town/physician/desert)
+"ept" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/composter,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "epw" = (
 /obj/structure/chair/bench/coucha,
 /obj/structure/fluff/wallclock,
@@ -24529,6 +24527,13 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
 /turf/open/floor/rogue/dirt/road/desert,
 /area/rogue/under/town/sewer/alashur)
+"esY" = (
+/obj/structure/roguemachine/mail{
+	mailtag = "Dune Witch"
+	},
+/obj/structure/rack/rogue/shelf/big,
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/indoors/town/desert)
 "eti" = (
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/town/basement/desert)
@@ -25403,13 +25408,6 @@
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/crimsondunes,
 /area/rogue/outdoors/desertzoomerzone)
-"eBk" = (
-/obj/effect/decal/cleanable/debris/glassy,
-/obj/structure/fluff/railing/border{
-	dir = 1
-	},
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "eBo" = (
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/cave)
@@ -25807,6 +25805,18 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/inq/basement)
+"eEU" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/reagent_containers/glass/cup/wooden,
+/obj/item/reagent_containers/glass/cup/wooden,
+/obj/item/rogueweapon/huntingknife/chefknife{
+	pixel_x = -5;
+	pixel_y = 15
+	},
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "eEV" = (
 /obj/structure/spider/stickyweb{
 	dir = 1;
@@ -29208,6 +29218,15 @@
 	},
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under)
+"fki" = (
+/obj/structure/bed/rogue/inn/wooldouble{
+	dir = 1
+	},
+/obj/item/bedsheet/rogue/double_pelt{
+	dir = 1
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/indoors/town/desert)
 "fkk" = (
 /obj/item/magic/infernal/ash,
 /obj/effect/oneway/ifrit{
@@ -29751,6 +29770,10 @@
 	},
 /turf/open/floor/rogue/darkpath,
 /area/rogue/indoors/town/cell/desert_warden)
+"fpQ" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/desert)
 "fpV" = (
 /mob/living/carbon/human/species/human/northern/bum/ambush,
 /turf/open/floor/rogue/dirt,
@@ -32250,10 +32273,6 @@
 "fNs" = (
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cavewet/bogcaves/camp)
-"fNw" = (
-/obj/structure/bed/rogue/shit,
-/turf/open/floor/rogue/naturalstone/sandstone,
-/area/rogue/indoors/town/desert)
 "fNx" = (
 /obj/machinery/light/rogue/candle/l,
 /turf/open/floor/rogue/carpet,
@@ -32394,9 +32413,6 @@
 "fPt" = (
 /turf/open/transparent/openspace,
 /area/rogue/indoors/town/physician/desert)
-"fPu" = (
-/turf/open/water/swamp,
-/area/rogue/indoors/town/desert)
 "fPy" = (
 /obj/structure/bed/rogue/bedroll,
 /turf/open/floor/rogue/blocks,
@@ -32537,6 +32553,12 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/outdoors/town/manor/desert)
+"fQE" = (
+/obj/structure/stairs{
+	icon = 'modular_deserttown/icons/stairs.dmi'
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/outdoors/desertdeepwest/above)
 "fQF" = (
 /obj/structure/lever/wall{
 	pixel_x = 19;
@@ -33582,6 +33604,13 @@
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/dungeon/buried_galleon)
+"gak" = (
+/obj/item/natural/worms/leech,
+/obj/item/natural/worms/leech{
+	pixel_x = 5
+	},
+/turf/open/water/swamp,
+/area/rogue/indoors/town/desert)
 "gam" = (
 /obj/structure/rack/rogue,
 /obj/item/clothing/head/roguetown/helmet/heavy/cataphract,
@@ -34262,6 +34291,12 @@
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desertdeep/above)
+"ghg" = (
+/obj/item/reagent_containers/powder/flour,
+/obj/item/reagent_containers/powder/flour,
+/obj/structure/closet/crate/chest/wicker,
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "ghi" = (
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/rogue/sandbrick,
@@ -34489,6 +34524,15 @@
 	},
 /turf/open/lava,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
+"gjF" = (
+/obj/machinery/light/rogue/candle/off,
+/obj/structure/fluff/pillow/purple{
+	dir = 8;
+	pixel_x = 8;
+	pixel_y = 5
+	},
+/turf/open/floor/carpet/purple,
+/area/rogue/indoors/town/desert)
 "gjP" = (
 /obj/structure/roguesand/dune{
 	dir = 1
@@ -39031,6 +39075,27 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/antlion/tame/saddled,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/indoors/town/desert/warden)
+"gWr" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/reagent_containers/glass/bottle/rogue,
+/obj/item/reagent_containers/glass/bottle/rogue{
+	pixel_x = -5
+	},
+/obj/item/reagent_containers/glass/bottle/rogue{
+	pixel_x = 5
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 10;
+	icon_state = "cobbleedge-e"
+	},
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "gWt" = (
 /obj/structure/fluff/railing/border{
 	dir = 4
@@ -39193,6 +39258,9 @@
 	},
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/town/bath/desert)
+"gYh" = (
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/indoors/town/desert)
 "gYi" = (
 /obj/machinery/anvil/crafted,
 /obj/item/rogueweapon/hammer/iron,
@@ -39372,11 +39440,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/chevron,
 /area/rogue/outdoors/mountains)
-"gZv" = (
-/obj/machinery/light/rogue/candle/off,
-/obj/structure/fluff/pillow/purple,
-/turf/open/floor/carpet/purple,
-/area/rogue/indoors/town/desert)
 "gZx" = (
 /obj/structure/bed/rogue{
 	dir = 1
@@ -40559,6 +40622,13 @@
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desertdeep)
+"hkg" = (
+/obj/structure/spider/stickyweb{
+	dir = 4;
+	icon_state = "stickyweb2"
+	},
+/turf/open/floor/rogue/dirt/desert,
+/area/rogue/outdoors/desertdeepwest/above)
 "hkq" = (
 /obj/effect/decal/cleanable/blood/gibs/limb,
 /obj/effect/decal/cleanable/blood/gibs/up,
@@ -42234,6 +42304,10 @@
 	},
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cavewet/bogcaves/camp)
+"hzO" = (
+/obj/structure/fermentation_keg/sandpot/water,
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "hzU" = (
 /obj/structure/closet/crate/roguecloset/inn,
 /obj/item/rogueweapon/whip/bronze,
@@ -42339,6 +42413,14 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/town/desert)
+"hAK" = (
+/obj/structure/table/wood{
+	dir = 6;
+	icon_state = "largetable"
+	},
+/obj/item/natural/clay/rawbowl,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/indoors/town/desert)
 "hAP" = (
 /obj/structure/fluff/railing/border{
 	dir = 8
@@ -42357,17 +42439,6 @@
 	},
 /turf/open/floor/rogue/darkpath,
 /area/rogue/outdoors/town/desert)
-"hBa" = (
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 8
-	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 1
-	},
-/turf/open/floor/rogue/tile/harem,
-/area/rogue/indoors/town/desert)
 "hBc" = (
 /obj/effect/wisp/prestidigitation{
 	desc = "A small, fiery ball of light made up of mystical energy.";
@@ -42955,10 +43026,6 @@
 	color = "#c4abff"
 	},
 /area/rogue/under/dungeon/desertifrit)
-"hGd" = (
-/obj/structure/fluff/pillow/green,
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/desert)
 "hGe" = (
 /obj/structure/roguesand/dune/two{
 	dir = 1
@@ -43619,10 +43686,6 @@
 /obj/effect/spawner/roguemap/hauntpile,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave)
-"hLB" = (
-/obj/structure/fluff/railing/border,
-/turf/closed/wall/mineral/rogue/sandbrick,
-/area/rogue/indoors/town/desert)
 "hLE" = (
 /obj/structure/flora/roguegrass/desertgrass,
 /turf/open/floor/rogue/dirt/desert/nospawn,
@@ -46539,13 +46602,6 @@
 /obj/structure/flora/grass/jungle,
 /turf/open/floor/rogue/desert_grass,
 /area/rogue/outdoors/town/desert)
-"ilL" = (
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 1
-	},
-/turf/open/floor/rogue/tile/harem,
-/area/rogue/indoors/town/desert)
 "ilM" = (
 /obj/structure/flora/ausbushes/lavendergrass,
 /obj/structure/flora/roguegrass,
@@ -47175,16 +47231,6 @@
 /obj/structure/rune_ward/stun,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/outdoors/desertzoomerzone)
-"isd" = (
-/obj/structure/rack/rogue/shelf/biggest,
-/obj/item/rogueweapon/shovel,
-/obj/item/rogueweapon/hoe,
-/obj/item/storage/roguebag,
-/obj/structure/fluff/railing/border{
-	dir = 10
-	},
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "ise" = (
 /obj/structure/chair/wood/rogue/chair3{
 	dir = 1
@@ -47618,16 +47664,6 @@
 	},
 /turf/open/floor/rogue/tile/harem2,
 /area/rogue/indoors/town/bath/desert)
-"iwd" = (
-/obj/structure/stairs{
-	icon = 'modular_deserttown/icons/stairs.dmi'
-	},
-/obj/structure/fluff/railing/wood{
-	dir = 4;
-	pixel_x = 9
-	},
-/turf/open/floor/rogue/naturalstone/sandstone,
-/area/rogue/outdoors/desertdeepwest/above)
 "iwe" = (
 /obj/item/soap{
 	pixel_x = -4;
@@ -48664,6 +48700,13 @@
 	},
 /turf/closed/wall/mineral/rogue/sandbrick,
 /area/rogue/indoors/town/bath/desert)
+"iFx" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/turf/open/floor/rogue/tile/harem,
+/area/rogue/indoors/town/desert)
 "iFB" = (
 /obj/effect/decal/cobbleedge{
 	icon_state = "borderfall";
@@ -48838,6 +48881,9 @@
 	},
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave)
+"iHb" = (
+/turf/open/water/swamp,
+/area/rogue/indoors/town/desert)
 "iHe" = (
 /obj/structure/table/wood{
 	icon_state = "tablewood1"
@@ -48924,6 +48970,44 @@
 	},
 /turf/open/floor/rogue/blocks/flipped,
 /area/rogue/under/town/sewer/alashur)
+"iHQ" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/reagent_containers/glass/bottle/alchemical{
+	pixel_x = 7;
+	pixel_y = 8
+	},
+/obj/item/reagent_containers/glass/bottle/alchemical{
+	pixel_x = 7
+	},
+/obj/item/reagent_containers/glass/bottle/alchemical{
+	pixel_x = 7;
+	pixel_y = -5
+	},
+/obj/item/reagent_containers/glass/bottle/alchemical{
+	pixel_y = 8
+	},
+/obj/item/reagent_containers/glass/bottle/alchemical,
+/obj/item/reagent_containers/glass/bottle/alchemical{
+	pixel_y = -5
+	},
+/obj/item/reagent_containers/glass/bottle/alchemical{
+	pixel_x = -7;
+	pixel_y = 8
+	},
+/obj/item/reagent_containers/glass/bottle/alchemical{
+	pixel_x = -7
+	},
+/obj/item/reagent_containers/glass/bottle/alchemical{
+	pixel_x = -7;
+	pixel_y = -5
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 10;
+	icon_state = "cobbleedge-e"
+	},
+/obj/machinery/light/rogue/candle/blue/r,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "iHT" = (
 /obj/structure/bed/rogue/inn/wool,
 /obj/item/bedsheet/rogue/pelt,
@@ -48967,6 +49051,10 @@
 /obj/item/roguebin/trash,
 /turf/open/floor/rogue/tile/harem1,
 /area/rogue/outdoors/town/desert)
+"iIC" = (
+/obj/structure/fluff/pillow/green,
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/desert)
 "iIG" = (
 /obj/item/cushion/desert1,
 /turf/open/floor/rogue/blocks/stonered/tiny,
@@ -49144,6 +49232,12 @@
 /obj/effect/spawner/lootdrop/roguetown/sewers,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/outdoors/desertdeepwest/above)
+"iKD" = (
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 1
+	},
+/turf/open/transparent/openspace,
+/area/rogue/indoors/town/desert)
 "iKE" = (
 /obj/structure/fluff/railing/border,
 /obj/structure/closet/crate/chest/old_crate,
@@ -49187,6 +49281,10 @@
 	},
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cavewet)
+"iKR" = (
+/obj/structure/closet/crate/drawer/inn,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/indoors/town/desert)
 "iKS" = (
 /obj/effect/decal/duneedge{
 	dir = 4
@@ -49649,6 +49747,14 @@
 	},
 /turf/open/floor/rogue/dirt/road/desert,
 /area/rogue/outdoors/town/manor/desert)
+"iPx" = (
+/obj/structure/fluff/clock,
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 1
+	},
+/obj/machinery/light/rogue/candle/off,
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/desert)
 "iPD" = (
 /obj/effect/landmark/quest_spawner/generic,
 /turf/open/floor/rogue/naturalstone/sandstone,
@@ -50621,6 +50727,11 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/under/dungeon/psydon_ages/age_1526)
+"iZk" = (
+/obj/structure/roguewindow/openclose/reinforced,
+/obj/structure/curtain/magenta,
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/desert)
 "iZw" = (
 /obj/structure/chair/bench/church/mid{
 	dir = 1
@@ -51975,11 +52086,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/town/desert/warden)
-"jlt" = (
-/obj/structure/roguewindow/openclose/reinforced,
-/obj/structure/curtain/magenta,
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/desert)
 "jlw" = (
 /obj/machinery/light/rogue/candle/blue,
 /turf/open/floor/rogue/ruinedwood,
@@ -53297,13 +53403,6 @@
 /obj/machinery/light/rogue/firebowl/standing,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/dungeon/desert_pyramid)
-"jwA" = (
-/obj/effect/decal/cleanable/dirt/cobweb{
-	dir = 1
-	},
-/obj/machinery/light/rogue/candle/off,
-/turf/open/floor/rogue/tile/brownbrick,
-/area/rogue/indoors/town/desert)
 "jwD" = (
 /obj/item/candle/candlestick/silver/lit,
 /obj/structure/table/wood/long_table,
@@ -53434,14 +53533,6 @@
 "jxC" = (
 /turf/closed/wall/mineral/rogue/decostone/long/east_west,
 /area/rogue/indoors/town/church/chapel)
-"jxJ" = (
-/obj/structure/table/wood{
-	dir = 6;
-	icon_state = "largetable"
-	},
-/obj/item/natural/clay/rawbowl,
-/turf/open/floor/carpet/royalblack,
-/area/rogue/indoors/town/desert)
 "jxL" = (
 /obj/structure/flora/roguegrass/herb/random,
 /turf/open/floor/rogue/dirt,
@@ -53475,6 +53566,12 @@
 /mob/living/simple_animal/hostile/rogue/spectral,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/kingtomb)
+"jya" = (
+/obj/structure/spider/stickyweb{
+	dir = 8
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/outdoors/desertdeepwest/above)
 "jyb" = (
 /turf/closed/wall/mineral/rogue/decostone/long,
 /area/rogue/under/cave/licharena)
@@ -53658,6 +53755,10 @@
 	},
 /turf/open/floor/rogue/darkpath,
 /area/rogue/indoors/town/physician/desert)
+"jzQ" = (
+/obj/structure/flora/roguegrass/herb/calendula,
+/turf/open/floor/rogue/dirt/desert,
+/area/rogue/indoors/town/desert)
 "jzT" = (
 /obj/effect/decal/cleanable/dirt/cobweb{
 	dir = 8
@@ -53755,6 +53856,13 @@
 	color = "#b0b0b0"
 	},
 /area/rogue/under/cave)
+"jBb" = (
+/obj/structure/spider/stickyweb{
+	dir = 1;
+	icon_state = "stickyweb2"
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/outdoors/desertdeepwest/above)
 "jBc" = (
 /obj/effect/decal/duneedge{
 	dir = 1
@@ -53764,6 +53872,13 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/outdoors/desert)
+"jBg" = (
+/obj/effect/decal/carpet/kover_darkred{
+	pixel_x = 16;
+	pixel_y = -7
+	},
+/turf/open/floor/carpet/purple,
+/area/rogue/indoors/town/desert)
 "jBj" = (
 /obj/structure/table/church/alt,
 /obj/item/clothing/neck/roguetown/psicross/necra,
@@ -53924,10 +54039,6 @@
 /obj/structure/closet/crate/roguecloset,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/indoors/town/desert/warden)
-"jCd" = (
-/obj/machinery/light/rogue/torchholder/c,
-/turf/open/floor/rogue/tile/brownbrick,
-/area/rogue/indoors/town/desert)
 "jCi" = (
 /obj/effect/decal/duneedge{
 	dir = 1
@@ -54004,6 +54115,12 @@
 	},
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/indoors/town/manor/desert)
+"jCC" = (
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/mutated,
+/turf/open/floor/rogue/cobblerock{
+	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
+	},
+/area/rogue/outdoors/desertdeepwest/above)
 "jCD" = (
 /obj/structure/closet/crate/roguecloset/lord{
 	lockid = "nightman";
@@ -55049,6 +55166,14 @@
 "jLH" = (
 /turf/open/floor/rogue/tile,
 /area/rogue/outdoors/caves)
+"jLO" = (
+/obj/machinery/light/rogue/candle/l,
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 9
+	},
+/turf/open/floor/rogue/tile/harem,
+/area/rogue/indoors/town/desert)
 "jLX" = (
 /obj/structure/stairs{
 	dir = 8;
@@ -55198,6 +55323,13 @@
 	color = "#c4abff"
 	},
 /area/rogue/under/cave/spider)
+"jNy" = (
+/obj/machinery/light/rogue/cauldron,
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "jNz" = (
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/naturalstone/sandstone,
@@ -55864,6 +55996,12 @@
 	},
 /turf/open/floor/carpet/purple,
 /area/rogue/indoors/town/manor/desert)
+"jSS" = (
+/obj/structure/closet/crate/roguecloset/crafted,
+/obj/item/clothing/suit/roguetown/shirt/dress/gen/random,
+/obj/item/clothing/under/roguetown/tights/random,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/indoors/town/desert)
 "jST" = (
 /obj/structure/fluff/railing/border{
 	dir = 10
@@ -55979,6 +56117,13 @@
 	},
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/dungeon)
+"jUl" = (
+/obj/effect/decal/cleanable/debris/glassy,
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "jUm" = (
 /obj/structure/bars/grille{
 	resistance_flags = 115
@@ -56912,10 +57057,6 @@
 /obj/structure/composter/halffull,
 /turf/open/floor/rogue/tile/harem1,
 /area/rogue/indoors/town/manor/desert)
-"kcE" = (
-/obj/machinery/light/rogue/torchholder/c,
-/turf/open/floor/rogue/naturalstone/sandstone,
-/area/rogue/outdoors/desertdeepwest/above)
 "kcJ" = (
 /turf/open/floor/rogue/dirt/desert,
 /area/rogue/indoors/town/manor/desert)
@@ -57193,10 +57334,6 @@
 "kfw" = (
 /turf/closed/mineral/random/rogue/sandstone/high,
 /area/rogue/under/desertdark)
-"kfD" = (
-/obj/structure/bookcase/random,
-/turf/open/floor/rogue/tile/brownbrick,
-/area/rogue/indoors/town/desert)
 "kfF" = (
 /obj/item/natural/rock/desert{
 	icon_state = "sandrock2";
@@ -59591,6 +59728,13 @@
 /obj/machinery/light/rogue/candle/blue/l,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/desertdark)
+"kCJ" = (
+/obj/structure/spider/stickyweb{
+	dir = 1;
+	icon_state = "stickyweb2"
+	},
+/turf/open/floor/rogue/dirt/desert,
+/area/rogue/outdoors/desertdeepwest/above)
 "kCR" = (
 /obj/item/carvedgem/shell/tablet{
 	desc = "Табличка из хрупкого материала, чудом дожившая до наших дней. Текст в количестве пяти строчек написан на давно забытом языке, который вряд ли сможет распознать даже Древний. Что-то подсказывает, что написанное представляет мало ценности для этого мира, как и сама табличка."
@@ -60531,12 +60675,6 @@
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cavewet/bogcaves/camp)
-"kNb" = (
-/obj/structure/fluff/railing/border{
-	dir = 4
-	},
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "kNe" = (
 /obj/structure/rack/rogue,
 /obj/item/rogueweapon/pick/aalloy,
@@ -61640,10 +61778,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/town/desert)
-"kXg" = (
-/obj/structure/rack/rogue/shelf,
-/turf/open/floor/carpet/royalblack,
-/area/rogue/indoors/town/desert)
 "kXh" = (
 /obj/structure/closet/crate/chest/neu_iron,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
@@ -62422,6 +62556,19 @@
 	},
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cavewet/bogcaves/camp)
+"ldL" = (
+/obj/machinery/light/rogue/candle,
+/obj/structure/rack/rogue{
+	pixel_y = 10
+	},
+/obj/item/grown/log/tree/small,
+/obj/item/grown/log/tree/small,
+/obj/item/grown/log/tree/small{
+	pixel_x = -6;
+	pixel_y = 8
+	},
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "ldM" = (
 /obj/structure/fluff/walldeco/painting,
 /turf/closed/wall/mineral/rogue/sandbrick,
@@ -62587,12 +62734,6 @@
 	pixel_y = -32
 	},
 /turf/open/floor/carpet/stellar,
-/area/rogue/indoors/town/desert)
-"lfD" = (
-/obj/structure/mineral_door/wood/deadbolt{
-	dir = 4
-	},
-/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/desert)
 "lfH" = (
 /obj/machinery/light/rogue/candle/l{
@@ -63554,6 +63695,12 @@
 	},
 /turf/open/floor/rogue/AzureSand,
 /area/rogue/under/dungeon/desertifrit)
+"lom" = (
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/indoors/town/desert)
 "lop" = (
 /obj/structure/rack/rogue,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
@@ -63744,6 +63891,12 @@
 	},
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/indoors/town/church)
+"lqb" = (
+/obj/machinery/light/rogue/candle/off{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/desert)
 "lqd" = (
 /obj/machinery/light/rogue/candle/floorcandle{
 	pixel_x = -5;
@@ -64018,6 +64171,10 @@
 /obj/structure/rack/rogue,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave)
+"lsj" = (
+/obj/structure/mineral_door/wood/towner/witch,
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/desert)
 "lsk" = (
 /obj/structure/closet/crate/chest,
 /obj/item/roguegear{
@@ -64325,6 +64482,12 @@
 /obj/item/roguekey/manor,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/steward)
+"lva" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "lvb" = (
 /obj/structure/table/church/m{
 	icon_state = "churchtable_end"
@@ -64919,13 +65082,6 @@
 /obj/effect/decal/desertgrassedge,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/dungeon/psydon_ages/age_1200)
-"lAp" = (
-/obj/item/natural/worms/leech,
-/obj/item/natural/worms/leech{
-	pixel_x = 5
-	},
-/turf/open/water/swamp,
-/area/rogue/indoors/town/desert)
 "lAq" = (
 /obj/machinery/light/rogue/candle/l,
 /turf/open/floor/rogue/darkpath,
@@ -66534,13 +66690,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/town/academy/desert)
-"lOL" = (
-/obj/structure/roguemachine/mail{
-	mailtag = "Dune Witch"
-	},
-/obj/structure/rack/rogue/shelf/big,
-/turf/open/floor/rogue/ruinedwood/turned,
-/area/rogue/indoors/town/desert)
 "lOO" = (
 /obj/structure/table/wood{
 	icon_state = "tablewood1"
@@ -66703,6 +66852,14 @@
 	},
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/dungeon/alLuqmani)
+"lQe" = (
+/obj/structure/fluff/nest,
+/mob/living/carbon/human/species/goblin/moon,
+/obj/item/clothing/neck/roguetown/collar/leather,
+/obj/item/leash,
+/obj/item/natural/bone,
+/turf/open/floor/rogue/hay,
+/area/rogue/outdoors/desertdeep)
 "lQh" = (
 /obj/machinery/light/rogue/candle,
 /obj/structure/stairs{
@@ -67784,10 +67941,6 @@
 /obj/machinery/light/rogue/firebowl/church,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/licharena/bossroom)
-"lZM" = (
-/obj/machinery/light/rogue/candle/blue/l,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "lZR" = (
 /obj/structure/closet/crate/drawer/inn,
 /obj/item/reagent_containers/powder/ozium,
@@ -68479,6 +68632,16 @@
 	},
 /turf/open/floor/rogue/blocks/flipped,
 /area/rogue/under/town/sewer/alashur)
+"mgt" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/rogueweapon/shovel,
+/obj/item/rogueweapon/hoe,
+/obj/item/storage/roguebag,
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "mgC" = (
 /obj/structure/closet/crate/chest/crate,
 /obj/effect/spawner/lootdrop/general_loot_mid,
@@ -69887,11 +70050,6 @@
 	},
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/town/manor/desert)
-"mrG" = (
-/obj/item/reagent_containers/food/snacks/crow,
-/obj/structure/fluff/nest,
-/turf/closed/wall/mineral/rogue/wooddark/window,
-/area/rogue/indoors/town/desert)
 "mrH" = (
 /obj/machinery/light/rogue/torchholder/c,
 /obj/machinery/tanningrack{
@@ -73055,6 +73213,17 @@
 /obj/item/reagent_containers/glass/bucket,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/dungeon/buried_galleon)
+"mTf" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/turf/open/floor/rogue/tile/harem,
+/area/rogue/indoors/town/desert)
 "mTu" = (
 /obj/structure/rack/rogue,
 /obj/item/flashlight/flare/torch/lantern/copper,
@@ -73618,6 +73787,13 @@
 	},
 /turf/open/floor/rogue/citybrick,
 /area/rogue/under/cave/dtsanctum)
+"mYB" = (
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 1
+	},
+/obj/machinery/light/rogue/candle/off,
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "mYC" = (
 /mob/living/carbon/human/species/goblin/npc/cave,
 /turf/open/floor/rogue/sandbrick,
@@ -74717,13 +74893,6 @@
 /obj/item/cushion/desert1,
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/desert)
-"nim" = (
-/obj/effect/decal/carpet/kover_darkred{
-	pixel_x = 16;
-	pixel_y = -7
-	},
-/turf/open/floor/carpet/purple,
-/area/rogue/indoors/town/desert)
 "nin" = (
 /obj/structure/table/wood{
 	icon_state = "tablewood1"
@@ -74825,13 +74994,6 @@
 	},
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/dungeon/alLuqmani)
-"nji" = (
-/obj/structure/fluff/railing/border{
-	dir = 8
-	},
-/obj/structure/fluff/railing/border,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "njj" = (
 /obj/item/burial_shroud{
 	pixel_y = 8
@@ -75151,15 +75313,6 @@
 /obj/structure/fluff/walldeco/chains,
 /turf/closed/wall/mineral/rogue/sandstone,
 /area/rogue/under/cave/rhgoblinencampment)
-"nmy" = (
-/obj/machinery/light/rogue/candle/off,
-/obj/structure/fluff/pillow/purple{
-	dir = 8;
-	pixel_x = 8;
-	pixel_y = 5
-	},
-/turf/open/floor/carpet/purple,
-/area/rogue/indoors/town/desert)
 "nmC" = (
 /obj/effect/decal/duneedge{
 	dir = 8
@@ -76599,6 +76752,10 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/outdoors/desert/above)
+"nzV" = (
+/obj/structure/chair/stool/rogue,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "nzX" = (
 /obj/effect/landmark/chimeric_calyx_spawner/fifteen,
 /turf/open/floor/rogue/naturalstone,
@@ -77079,19 +77236,6 @@
 /obj/structure/stairs/desert,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave)
-"nEL" = (
-/obj/machinery/light/rogue/candle,
-/obj/structure/rack/rogue{
-	pixel_y = 10
-	},
-/obj/item/grown/log/tree/small,
-/obj/item/grown/log/tree/small,
-/obj/item/grown/log/tree/small{
-	pixel_x = -6;
-	pixel_y = 8
-	},
-/turf/open/floor/rogue/tile/brownbrick,
-/area/rogue/indoors/town/desert)
 "nEN" = (
 /obj/structure/fireaxecabinet/south,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -77236,12 +77380,6 @@
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/indoors/town/cell/desert_warden)
-"nGi" = (
-/obj/structure/closet/crate/roguecloset/crafted,
-/obj/item/clothing/suit/roguetown/shirt/dress/gen/random,
-/obj/item/clothing/under/roguetown/tights/random,
-/turf/open/floor/carpet/royalblack,
-/area/rogue/indoors/town/desert)
 "nGq" = (
 /obj/machinery/light/rogue/forge{
 	status = 1
@@ -78282,20 +78420,6 @@
 /obj/structure/mineral_door/wood/bath/courtesan,
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/bath/desert)
-"nQQ" = (
-/obj/machinery/light/rogue/hearth{
-	pixel_y = 10
-	},
-/obj/item/reagent_containers/glass/bucket/pot,
-/obj/structure/rack/rogue/shelf,
-/obj/machinery/light/rogue/oven/east,
-/obj/structure/table/finestone,
-/obj/item/cooking/pan{
-	pixel_x = -3;
-	pixel_y = 35
-	},
-/turf/open/floor/rogue/tile/brownbrick,
-/area/rogue/indoors/town/desert)
 "nQU" = (
 /obj/structure/vine,
 /turf/open/floor/rogue/cobble,
@@ -81358,10 +81482,6 @@
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/deserttile,
 /area/rogue/under/cave/bizbaz)
-"opM" = (
-/obj/machinery/light/rogue/candle/red/r,
-/turf/open/floor/rogue/naturalstone/sandstone,
-/area/rogue/indoors/town/desert)
 "opO" = (
 /obj/structure/mineral_door/wood{
 	locked = 1;
@@ -83297,6 +83417,12 @@
 	},
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel)
+"oHz" = (
+/obj/structure/spider/stickyweb{
+	color = "#d1cdc7"
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/outdoors/desertdeepwest/above)
 "oHB" = (
 /obj/effect/spawner/lootdrop/roguetown/dungeon,
 /turf/open/floor/rogue/naturalstone,
@@ -83963,10 +84089,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/under/town/sewer/alashur)
-"oMl" = (
-/obj/structure/mineral_door/wood/towner/witch,
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/desert)
 "oMm" = (
 /obj/structure/flora/rock/pile,
 /turf/open/floor/rogue/darkpath,
@@ -86045,6 +86167,11 @@
 	},
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains)
+"pfH" = (
+/obj/structure/bookcase/random,
+/obj/machinery/light/rogue/candle/off,
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/desert)
 "pfP" = (
 /obj/structure/stairs{
 	dir = 1
@@ -86842,6 +86969,14 @@
 /obj/item/flashlight/flare/torch/lantern,
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/desertdeepwest/above)
+"pnx" = (
+/obj/item/natural/worms/leech,
+/obj/item/natural/worms/leech{
+	pixel_x = 5
+	},
+/obj/machinery/light/rogue/candle/blue/l,
+/turf/open/water/swamp,
+/area/rogue/indoors/town/desert)
 "pnz" = (
 /obj/item/bedsheet/rogue/fabric_double,
 /obj/structure/bed/rogue/inn/wooldouble,
@@ -87724,6 +87859,10 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/tavern/desert)
+"puB" = (
+/obj/structure/flora/roguegrass/herb/random,
+/turf/open/floor/rogue/dirt/desert,
+/area/rogue/indoors/town/desert)
 "puE" = (
 /obj/structure/fluff/railing/border{
 	dir = 1
@@ -87910,14 +88049,6 @@
 /mob/living/simple_animal/hostile/rogue/spectral/servant,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/kingtomb)
-"pvT" = (
-/obj/machinery/light/rogue/candle/l,
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 9
-	},
-/turf/open/floor/rogue/tile/harem,
-/area/rogue/indoors/town/desert)
 "pwd" = (
 /obj/structure/roguemachine/talkstatue/mercenary,
 /turf/closed/wall/mineral/rogue/sandbrick,
@@ -88086,6 +88217,10 @@
 "pxz" = (
 /turf/open/floor/rogue/citybrick/citybrick5,
 /area/rogue/outdoors/town/desert)
+"pxA" = (
+/obj/structure/rack/rogue/shelf,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/indoors/town/desert)
 "pxB" = (
 /obj/structure/vase,
 /obj/structure/flora/roguegrass/bush/desertshrub/decor,
@@ -90602,6 +90737,9 @@
 	},
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/town/bath/desert)
+"pTW" = (
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "pTZ" = (
 /obj/item/cushion/zybantine,
 /turf/open/floor/rogue/tile/harem2{
@@ -91710,14 +91848,6 @@
 	},
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/indoors/town/manor/desert)
-"qdL" = (
-/obj/item/natural/worms/leech,
-/obj/item/natural/worms/leech{
-	pixel_x = 5
-	},
-/obj/machinery/light/rogue/candle/blue/l,
-/turf/open/water/swamp,
-/area/rogue/indoors/town/desert)
 "qdO" = (
 /obj/machinery/light/rogue/candle/off{
 	pixel_y = -32
@@ -92524,18 +92654,6 @@
 	pixel_y = 5
 	},
 /turf/open/floor/rogue/tile/harem,
-/area/rogue/indoors/town/desert)
-"qme" = (
-/obj/structure/table/wood{
-	icon_state = "tablewood1"
-	},
-/obj/item/reagent_containers/glass/cup/wooden,
-/obj/item/reagent_containers/glass/cup/wooden,
-/obj/item/rogueweapon/huntingknife/chefknife{
-	pixel_x = -5;
-	pixel_y = 15
-	},
-/turf/open/floor/rogue/tile/brownbrick,
 /area/rogue/indoors/town/desert)
 "qmg" = (
 /obj/structure/table/wood/long_table,
@@ -93355,6 +93473,25 @@
 	},
 /turf/open/floor/rogue/dirt/nospawn,
 /area/rogue/under/town/sewer/alashur)
+"quh" = (
+/obj/structure/table/wood{
+	dir = 10;
+	icon_state = "largetable"
+	},
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/indoors/town/desert)
+"quk" = (
+/obj/structure/stairs{
+	icon = 'modular_deserttown/icons/stairs.dmi'
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 4;
+	pixel_x = 9
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/outdoors/desertdeepwest/above)
 "qum" = (
 /obj/item/cushion/desert1,
 /turf/open/floor/rogue/naturalstone/sandstone,
@@ -93616,6 +93753,14 @@
 /obj/structure/curtain/green,
 /turf/open/floor/rogue/woodturned,
 /area/rogue/indoors/town/desert/warden)
+"qwC" = (
+/obj/structure/fermentation_keg/water,
+/obj/machinery/light/rogue/candle/blue,
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "qwH" = (
 /obj/structure/flora/roguegrass/water,
 /obj/structure/flora/roguegrass/water/reeds,
@@ -94774,10 +94919,6 @@
 /obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/citybrick/citybrick2,
 /area/rogue/under/dungeon/desertifrit)
-"qHh" = (
-/obj/structure/stairs,
-/turf/open/floor/rogue/tile/brownbrick,
-/area/rogue/indoors/town/desert)
 "qHo" = (
 /obj/structure/bed/rogue/shit,
 /obj/effect/decal/cleanable/debris/stony,
@@ -95621,12 +95762,6 @@
 /obj/machinery/light/rogue/oven,
 /turf/closed/mineral/random/rogue,
 /area/rogue/under/town/sewer/alashur)
-"qOO" = (
-/obj/item/reagent_containers/powder/flour,
-/obj/item/reagent_containers/powder/flour,
-/obj/structure/closet/crate/chest/wicker,
-/turf/open/floor/rogue/tile/brownbrick,
-/area/rogue/indoors/town/desert)
 "qOP" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/rogue/sandbrick,
@@ -96031,6 +96166,20 @@
 "qRx" = (
 /turf/open/floor/rogue/desert_grass,
 /area/rogue/outdoors/desertdeep/above)
+"qRy" = (
+/obj/machinery/light/rogue/hearth{
+	pixel_y = 10
+	},
+/obj/item/reagent_containers/glass/bucket/pot,
+/obj/structure/rack/rogue/shelf,
+/obj/machinery/light/rogue/oven/east,
+/obj/structure/table/finestone,
+/obj/item/cooking/pan{
+	pixel_x = -3;
+	pixel_y = 35
+	},
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "qRz" = (
 /obj/structure/fluff/customsign{
 	icon_state = "signwrote";
@@ -98698,13 +98847,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/shelter/desertdeepwest/deserterfort)
-"rqA" = (
-/obj/structure/fluff/railing/border{
-	dir = 8
-	},
-/obj/structure/composter,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "rqB" = (
 /obj/structure/fluff/railing/border{
 	dir = 6;
@@ -100078,6 +100220,13 @@
 /obj/item/reagent_containers/glass/cup/steel,
 /turf/open/floor/carpet/purple,
 /area/rogue/indoors/town/garrison/desert)
+"rCY" = (
+/obj/item/rope/chain,
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 1
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/indoors/town/desert)
 "rCZ" = (
 /obj/structure/curtain/brown,
 /turf/open/floor/rogue/herringbone{
@@ -103014,12 +103163,6 @@
 /obj/structure/flora/roguegrass/bush/westleach,
 /turf/open/floor/rogue/dirt/desert,
 /area/rogue/outdoors/town/desert)
-"sfG" = (
-/obj/machinery/light/rogue/candle/off{
-	pixel_y = -32
-	},
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/desert)
 "sfL" = (
 /obj/effect/landmark/chimeric_calyx_spawner/fifteen,
 /turf/open/floor/rogue/naturalstone,
@@ -103851,6 +103994,14 @@
 /obj/structure/spider/cocoon,
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/cave)
+"smg" = (
+/obj/structure/fluff/nest,
+/mob/living/carbon/human/species/goblin/moon,
+/obj/item/clothing/neck/roguetown/collar/leather,
+/obj/item/leash,
+/obj/item/natural/bone,
+/turf/open/floor/rogue/hay,
+/area/rogue/outdoors/desertdeepwest/above)
 "sml" = (
 /obj/structure/fermentation_keg/sandpot/random/water,
 /turf/open/floor/rogue/sandbrick,
@@ -104929,6 +105080,10 @@
 	},
 /turf/open/floor/rogue/metal/barograte,
 /area/rogue/under/desertdark/north)
+"svA" = (
+/obj/machinery/light/rogue/candle/red/r,
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/indoors/town/desert)
 "svJ" = (
 /turf/closed/wall/mineral/rogue/stonebrick,
 /area/rogue/under/kingtomb)
@@ -106259,6 +106414,18 @@
 /obj/structure/fluff/walldeco/customflag/deserttown,
 /turf/closed/wall/mineral/rogue/sandstone,
 /area/rogue/indoors/town/desert)
+"sGE" = (
+/obj/structure/fluff/railing/wood{
+	dir = 1;
+	layer = 2.7;
+	pixel_y = 7
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 4;
+	pixel_x = 9
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/outdoors/desertdeepwest/above)
 "sGI" = (
 /obj/structure/spider/stickyweb,
 /obj/effect/decal/cleanable/debris/woody,
@@ -106442,6 +106609,10 @@
 	},
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/town/manor/desert)
+"sIw" = (
+/obj/structure/fluff/railing/border,
+/turf/closed/wall/mineral/rogue/sandbrick,
+/area/rogue/indoors/town/desert)
 "sIx" = (
 /obj/structure/spider/stickyweb,
 /turf/open/floor/rogue/woodturned/nosmooth,
@@ -107459,6 +107630,14 @@
 /obj/structure/glowshroom,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/town/sewer/alashur)
+"sRl" = (
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/mutated,
+/obj/structure/spider/stickyweb{
+	dir = 4;
+	icon_state = "stickyweb2"
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/outdoors/desertdeepwest/above)
 "sRo" = (
 /turf/open/floor/rogue/citybrick/citybrick6,
 /area/rogue/outdoors/town/desert)
@@ -109017,12 +109196,6 @@
 "tfH" = (
 /turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/desertdeepwest/above)
-"tfM" = (
-/obj/effect/decal/cleanable/dirt/cobweb{
-	dir = 1
-	},
-/turf/open/transparent/openspace,
-/area/rogue/indoors/town/desert)
 "tfN" = (
 /obj/item/natural/stone{
 	pixel_x = 0;
@@ -110598,13 +110771,6 @@
 /obj/structure/stairs/stone,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/desertdark)
-"tts" = (
-/obj/machinery/light/rogue/candle/green{
-	pixel_y = -32
-	},
-/obj/structure/flora/roguegrass/herb/random,
-/turf/open/floor/rogue/dirt/desert,
-/area/rogue/indoors/town/desert)
 "ttz" = (
 /obj/structure/bars/cemetery,
 /turf/closed/basic,
@@ -112060,15 +112226,6 @@
 "tGl" = (
 /turf/closed/mineral/rogue,
 /area/rogue/outdoors/desertdeepwest/above)
-"tGp" = (
-/obj/structure/bed/rogue/inn/wooldouble{
-	dir = 1
-	},
-/obj/item/bedsheet/rogue/double_pelt{
-	dir = 1
-	},
-/turf/open/floor/carpet/royalblack,
-/area/rogue/indoors/town/desert)
 "tGr" = (
 /obj/effect/particle_effect/smoke{
 	lifetime = 14400
@@ -113440,6 +113597,12 @@
 	},
 /turf/open/floor/rogue/desert_grass/nospawn,
 /area/rogue/outdoors/town/manor/desert/roofs)
+"tRp" = (
+/obj/structure/mineral_door/wood/deadbolt{
+	dir = 4
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "tRq" = (
 /obj/structure/table/wood/large_table/middle{
 	dir = 5
@@ -114374,27 +114537,6 @@
 	},
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desertdeepwest/above)
-"tYP" = (
-/obj/structure/rack/rogue/shelf/biggest,
-/obj/item/reagent_containers/glass/bottle/rogue,
-/obj/item/reagent_containers/glass/bottle/rogue{
-	pixel_x = -5
-	},
-/obj/item/reagent_containers/glass/bottle/rogue{
-	pixel_x = 5
-	},
-/obj/effect/decal/cobbleedge{
-	dir = 10;
-	icon_state = "cobbleedge-e"
-	},
-/obj/effect/decal/cleanable/dirt/cobweb{
-	dir = 1
-	},
-/obj/structure/fluff/railing/border{
-	dir = 9
-	},
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "tYR" = (
 /obj/machinery/light/rogue/candle,
 /obj/item/reagent_containers/glass/bucket{
@@ -114623,14 +114765,6 @@
 /obj/structure/underworld/carriage_normal,
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desertdeep)
-"uaY" = (
-/obj/structure/fluff/railing/wood{
-	dir = 1;
-	layer = 2.7;
-	pixel_y = 7
-	},
-/turf/open/floor/rogue/naturalstone/sandstone,
-/area/rogue/outdoors/desertdeepwest/above)
 "ubc" = (
 /obj/item/natural/rock,
 /turf/open/floor/rogue/blocks,
@@ -115427,6 +115561,10 @@
 /obj/structure/bed/rogue/shit,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/dungeon/buried_galleon)
+"uhK" = (
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "uhR" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -115960,18 +116098,6 @@
 	},
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/outdoors/town/desert)
-"umG" = (
-/obj/structure/fluff/railing/wood{
-	dir = 1;
-	layer = 2.7;
-	pixel_y = 7
-	},
-/obj/structure/fluff/railing/wood{
-	dir = 4;
-	pixel_x = 9
-	},
-/turf/open/floor/rogue/naturalstone/sandstone,
-/area/rogue/outdoors/desertdeepwest/above)
 "umH" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -116519,6 +116645,15 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/town/desert)
+"usb" = (
+/obj/structure/table/wood{
+	dir = 5;
+	icon_state = "largetable"
+	},
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/indoors/town/desert)
 "usc" = (
 /obj/item/skull,
 /turf/open/floor/rogue/cobble/mossy/winter,
@@ -117056,12 +117191,6 @@
 	},
 /turf/open/floor/rogue/dirt/road/desert,
 /area/rogue/outdoors/town/manor/desert)
-"uvY" = (
-/obj/structure/fluff/railing/border{
-	dir = 10
-	},
-/turf/open/floor/rogue/ruinedwood/turned,
-/area/rogue/indoors/town/desert)
 "uwa" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
@@ -117806,6 +117935,14 @@
 	},
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/dungeon/psydon_ages/age_1526)
+"uDw" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/millstone,
+/obj/structure/rack/rogue/shelf,
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "uDx" = (
 /obj/machinery/light/rogue/candle/l,
 /turf/open/floor/rogue/tile/harem1,
@@ -118133,6 +118270,10 @@
 /obj/item/needle,
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church)
+"uGC" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "uGE" = (
 /obj/effect/decal/cleanable/blood/drip{
 	pixel_x = 5;
@@ -118866,15 +119007,6 @@
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/under/kingtomb)
-"uMP" = (
-/obj/structure/table/wood{
-	dir = 10;
-	icon_state = "largetable"
-	},
-/obj/item/cooking/platter/aalloy,
-/obj/item/kitchen/fork/aalloy,
-/turf/open/floor/carpet/royalblack,
-/area/rogue/indoors/town/desert)
 "uMR" = (
 /obj/structure/table/church/m,
 /obj/machinery/light/rogue/candle,
@@ -121071,10 +121203,6 @@
 	color = "#c4abff"
 	},
 /area/rogue/indoors/town/bath/desert)
-"vgf" = (
-/obj/structure/fluff/railing/border,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "vgi" = (
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/dungeon/desert_pyramid)
@@ -121224,6 +121352,10 @@
 	},
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/outdoors/caves)
+"vhG" = (
+/obj/machinery/light/rogue/candle/green,
+/turf/open/floor/rogue/ruinedwood/platform,
+/area/rogue/indoors/town/desert)
 "vhJ" = (
 /obj/structure/table/church{
 	dir = 1;
@@ -121669,10 +121801,6 @@
 "vmB" = (
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/desertdeep)
-"vmF" = (
-/obj/structure/closet/crate/roguecloset,
-/turf/open/floor/rogue/tile/brownbrick,
-/area/rogue/indoors/town/desert)
 "vmN" = (
 /obj/item/cushion/desert1{
 	pixel_x = 3;
@@ -121680,17 +121808,6 @@
 	},
 /turf/open/floor/rogue/grasspurple,
 /area/rogue/under/cavewet)
-"vmP" = (
-/obj/structure/bookcase/random,
-/obj/machinery/light/rogue/candle/off,
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/desert)
-"vmV" = (
-/obj/structure/stairs{
-	icon = 'modular_deserttown/icons/stairs.dmi'
-	},
-/turf/open/floor/rogue/lightpath,
-/area/rogue/outdoors/desertdeepwest/above)
 "vnc" = (
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/desert_grass,
@@ -122396,6 +122513,10 @@
 /obj/structure/flora/ausbushes/fullgrass,
 /turf/open/floor/rogue/desert_grass,
 /area/rogue/outdoors/desert)
+"vuD" = (
+/obj/machinery/tanningrack,
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "vuE" = (
 /turf/open/water/river/flow/west,
 /area/rogue/druidsgrove)
@@ -123893,6 +124014,10 @@
 /obj/structure/roguesand/dune,
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desert)
+"vIN" = (
+/obj/machinery/light/rogue/candle/off,
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "vIP" = (
 /obj/structure/table/wood{
 	dir = 1;
@@ -124811,6 +124936,15 @@
 /obj/effect/spawner/lootdrop/cheap_clutter_spawner,
 /turf/open/floor/rogue/deserttile,
 /area/rogue/under/dungeon)
+"vRu" = (
+/obj/effect/decal/duneedge{
+	dir = 1
+	},
+/obj/effect/decal/duneedge{
+	dir = 8
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/outdoors/desertdeepwest/above)
 "vRv" = (
 /obj/structure/fluff/psycross/zizocross,
 /obj/effect/wisp/prestidigitation{
@@ -124927,10 +125061,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/under/kingtomb)
-"vSD" = (
-/obj/machinery/light/rogue/candle/off,
-/turf/open/floor/rogue/tile/brownbrick,
-/area/rogue/indoors/town/desert)
 "vSF" = (
 /obj/machinery/light/rogue/candle/floorcandle/alt,
 /turf/open/floor/rogue/wood,
@@ -125090,6 +125220,12 @@
 "vTy" = (
 /turf/closed/wall/mineral/rogue/decostone/center,
 /area/rogue/under/cave/licharena/bossroom)
+"vTz" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "vTB" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/structure/flora/roguegrass,
@@ -125113,44 +125249,6 @@
 /obj/structure/bookcase/random/archive,
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/dungeon/psydon_ages/age_1526)
-"vTP" = (
-/obj/structure/rack/rogue/shelf/biggest,
-/obj/item/reagent_containers/glass/bottle/alchemical{
-	pixel_x = 7;
-	pixel_y = 8
-	},
-/obj/item/reagent_containers/glass/bottle/alchemical{
-	pixel_x = 7
-	},
-/obj/item/reagent_containers/glass/bottle/alchemical{
-	pixel_x = 7;
-	pixel_y = -5
-	},
-/obj/item/reagent_containers/glass/bottle/alchemical{
-	pixel_y = 8
-	},
-/obj/item/reagent_containers/glass/bottle/alchemical,
-/obj/item/reagent_containers/glass/bottle/alchemical{
-	pixel_y = -5
-	},
-/obj/item/reagent_containers/glass/bottle/alchemical{
-	pixel_x = -7;
-	pixel_y = 8
-	},
-/obj/item/reagent_containers/glass/bottle/alchemical{
-	pixel_x = -7
-	},
-/obj/item/reagent_containers/glass/bottle/alchemical{
-	pixel_x = -7;
-	pixel_y = -5
-	},
-/obj/effect/decal/cobbleedge{
-	dir = 10;
-	icon_state = "cobbleedge-e"
-	},
-/obj/machinery/light/rogue/candle/blue/r,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "vTS" = (
 /obj/structure/ritualcircle/graggar,
 /turf/open/floor/rogue/naturalstone/sandstone,
@@ -125619,15 +125717,6 @@
 /obj/effect/spawner/lootdrop/ancient_equipment_spawner,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/dtsanctum)
-"vYA" = (
-/obj/structure/rack/rogue/shelf,
-/obj/structure/table/wood/poor,
-/obj/item/clothing/mask/cigarette/pipe,
-/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry,
-/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry,
-/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry,
-/turf/open/floor/carpet/royalblack,
-/area/rogue/indoors/town/desert)
 "vYH" = (
 /obj/structure/bars/pipe{
 	dir = 8
@@ -125912,6 +126001,14 @@
 	color = "#c4abff"
 	},
 /area/rogue/under/dungeon/desertifrit)
+"wbx" = (
+/obj/structure/fluff/railing/wood{
+	dir = 1;
+	layer = 2.7;
+	pixel_y = 7
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/outdoors/desertdeepwest/above)
 "wby" = (
 /obj/effect/decal/duneedge{
 	dir = 8
@@ -126587,14 +126684,6 @@
 	name = "Tailor"
 	},
 /turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/desert)
-"whI" = (
-/obj/structure/fluff/pillow/purple{
-	dir = 1;
-	pixel_x = -9;
-	pixel_y = -9
-	},
-/turf/open/floor/carpet/purple,
 /area/rogue/indoors/town/desert)
 "whQ" = (
 /obj/structure/fluff/railing/corner/south_east,
@@ -127671,13 +127760,6 @@
 	color = "#7f726a"
 	},
 /area/rogue/under/desertdark/north)
-"wrH" = (
-/obj/machinery/light/rogue/cauldron,
-/obj/structure/fluff/railing/border{
-	dir = 6
-	},
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "wrJ" = (
 /obj/structure/roguewindow/harem3,
 /turf/open/floor/rogue/wood,
@@ -127698,6 +127780,10 @@
 /obj/structure/roguemachine/vendor/inndesert,
 /turf/closed/wall/mineral/rogue/wooddark/window,
 /area/rogue/indoors/town/tavern/desert)
+"wrR" = (
+/obj/machinery/light/rogue/candle/blue/l,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "wrS" = (
 /obj/structure/fluff/railing/border/west,
 /obj/structure/chair/wood/rogue{
@@ -128431,6 +128517,12 @@
 /obj/item/reagent_containers/glass/bottle/rogue/redwine,
 /turf/open/floor/rogue/carpet,
 /area/rogue/indoors/town/manor/desert)
+"wzK" = (
+/obj/structure/stairs{
+	icon = 'modular_deserttown/icons/stairs.dmi'
+	},
+/turf/open/floor/rogue/lightpath,
+/area/rogue/outdoors/desertdeepwest/above)
 "wzL" = (
 /obj/item/natural/stone,
 /turf/open/floor/rogue/concrete,
@@ -128607,6 +128699,10 @@
 	},
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/outdoors/desertdeep)
+"wBN" = (
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/outdoors/desertdeepwest/above)
 "wBP" = (
 /turf/open/floor/rogue/crimsondunes,
 /area/rogue/outdoors/caves)
@@ -129851,6 +129947,10 @@
 	},
 /turf/open/floor/rogue/darkpath,
 /area/rogue/outdoors/town/roofs/desert/tavern)
+"wNz" = (
+/obj/structure/bookcase/random,
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "wNA" = (
 /obj/structure/stairs{
 	dir = 1;
@@ -130943,6 +131043,13 @@
 "wXM" = (
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/skeletoncrypt)
+"wXP" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/desert)
 "wXR" = (
 /obj/structure/mineral_door/wood/towner/fisher,
 /turf/open/floor/rogue/concrete{
@@ -133350,6 +133457,10 @@
 /obj/structure/chair/wood/zybantine,
 /turf/open/floor/rogue/tile/brick,
 /area/rogue/outdoors/town/manor/desert/roofs)
+"xsf" = (
+/obj/structure/closet/crate/roguecloset,
+/turf/open/floor/rogue/tile/brownbrick,
+/area/rogue/indoors/town/desert)
 "xsg" = (
 /obj/machinery/light/rogue/candle/l,
 /obj/structure/table/wood{
@@ -133527,13 +133638,14 @@
 /turf/closed/mineral/rogue/sandstone,
 /area/rogue/outdoors/town/manor/desert)
 "xub" = (
-/obj/structure/fluff/clock,
-/obj/effect/decal/cleanable/dirt/cobweb{
-	dir = 1
+/obj/structure/spider/stickyweb{
+	dir = 1;
+	icon_state = "stickyweb2"
 	},
-/obj/machinery/light/rogue/candle/off,
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/desert)
+/turf/open/floor/rogue/cobblerock{
+	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
+	},
+/area/rogue/outdoors/desertdeepwest/above)
 "xue" = (
 /obj/effect/decal/carpet/square{
 	dir = 4;
@@ -133581,6 +133693,10 @@
 	},
 /turf/open/floor/carpet/royalblack,
 /area/rogue/under/desertdark)
+"xut" = (
+/obj/structure/bed/rogue/shit,
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/indoors/town/desert)
 "xuA" = (
 /obj/item/cushion/zybantine,
 /turf/open/floor/rogue/tile/harem1,
@@ -134532,10 +134648,6 @@
 	},
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/dwarfin/desert)
-"xDu" = (
-/obj/machinery/tanningrack,
-/turf/open/floor/rogue/tile/brownbrick,
-/area/rogue/indoors/town/desert)
 "xDx" = (
 /obj/structure/closet/crate/chest/wicker,
 /obj/item/reagent_containers/food/snacks/grown/wheat,
@@ -135493,10 +135605,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/under/dungeon/desert_pyramid)
-"xMc" = (
-/obj/structure/fluff/railing/border,
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/desert)
 "xMe" = (
 /obj/effect/wisp/prestidigitation{
 	color = "#ffff00";
@@ -135803,14 +135911,6 @@
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/dungeon/buried_galleon)
-"xOK" = (
-/obj/structure/fluff/nest,
-/mob/living/carbon/human/species/goblin/moon,
-/obj/item/clothing/neck/roguetown/collar/leather,
-/obj/item/leash,
-/obj/item/natural/bone,
-/turf/open/floor/rogue/hay,
-/area/rogue/outdoors/desertdeep)
 "xOM" = (
 /obj/structure/spider/stickyweb,
 /turf/open/water/sewer,
@@ -138019,9 +138119,6 @@
 	},
 /turf/open/floor/rogue/grasscold,
 /area/rogue/under/desertdark)
-"yir" = (
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "yis" = (
 /obj/structure/bars/cemetery,
 /obj/structure/drape/zybantine{
@@ -138303,13 +138400,6 @@
 /obj/effect/spawner/lootdrop/helmet_spawner,
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/dtsanctum)
-"ykk" = (
-/obj/effect/decal/cobbleedge{
-	dir = 9
-	},
-/obj/structure/fluff/alch,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/desert)
 "ykl" = (
 /turf/open/floor/rogue/darkpath,
 /area/rogue/outdoors/town/roofs/desert)
@@ -401661,9 +401751,9 @@ uia
 uia
 uia
 uia
-uia
-uia
-uia
+ebe
+pax
+mjI
 uia
 uia
 uia
@@ -401973,9 +402063,9 @@ jPv
 jPv
 jPv
 uia
-uia
-uia
-uia
+ebe
+pax
+dzZ
 uia
 uia
 uia
@@ -402278,16 +402368,16 @@ uia
 uia
 mQK
 mQK
+plW
+plW
 mQK
 mQK
 mQK
 mQK
 mQK
-mQK
-mQK
-mQK
-mQK
-mQK
+mRf
+qMn
+aGq
 mQK
 uia
 uia
@@ -402587,19 +402677,19 @@ mQK
 mQK
 mQK
 mQK
+plW
+plW
+mQK
+plW
+plW
+plW
+plW
 mQK
 mQK
 mQK
-mQK
-mQK
-mQK
-mQK
-mQK
-mQK
-mQK
-mQK
-mQK
-mQK
+fln
+ebe
+qMn
 mQK
 mQK
 mQK
@@ -402902,15 +402992,15 @@ mQK
 mQK
 mQK
 mQK
+plW
+plW
+plW
+plW
+plW
+plW
 mQK
-mQK
-mQK
-mQK
-mQK
-mQK
-mQK
-mQK
-mQK
+fln
+vEf
 mQK
 mQK
 mQK
@@ -403218,12 +403308,12 @@ xen
 xen
 xen
 xen
+plW
+plW
 xen
-xen
-xen
-xen
-xen
-xen
+iAE
+bon
+mQK
 mQK
 mQK
 mQK
@@ -403525,20 +403615,20 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+mQK
+mQK
+uia
+uia
+uia
+plW
+uia
+mQK
+bCX
+dzZ
+mQK
+mQK
+xdy
+xdy
 mQK
 mQK
 mQK
@@ -403837,20 +403927,20 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+mQK
+mQK
+mQK
+uia
+uia
+plW
+uia
+mQK
+oHz
+iAE
+mQK
+mQK
+xdy
+plW
 mQK
 mQK
 mQK
@@ -404150,19 +404240,19 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+mQK
+mQK
+uia
+uia
+uia
+uia
+jPv
+aGq
+oHz
+aGq
+mQK
+xdy
+xdy
 mQK
 mQK
 mQK
@@ -404462,19 +404552,19 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+mQK
+mQK
+uia
+uia
+uia
+uia
+mQK
+mQK
+mQK
+oHz
+mQK
+xdy
+xdy
 mQK
 mQK
 mQK
@@ -404774,20 +404864,20 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+plW
+plW
+plW
+uia
+uia
+uia
 mQK
+mQK
+oHz
+bon
+mQK
+plW
+plW
+plW
 mQK
 mQK
 mQK
@@ -405085,22 +405175,22 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+plW
+plW
+plW
+plW
+uia
+uia
+uia
+uia
 mQK
-mQK
+ebe
+qMn
+jPv
+xdy
+xdy
+plW
+plW
 mQK
 mQK
 mQK
@@ -405397,22 +405487,22 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+plW
+plW
+plW
+plW
+uia
+plW
+uia
+uia
 mQK
-mQK
+ebe
+jCC
+jPv
+xdy
+xdy
+plW
+plW
 mQK
 mQK
 mQK
@@ -405709,22 +405799,22 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
 mQK
+plW
+plW
+plW
+uia
+plW
+uia
+uia
+jPv
+qMn
+ebe
 mQK
+xdy
+xdy
+plW
+plW
 mQK
 mQK
 mQK
@@ -406021,24 +406111,24 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+mQK
+plW
+plW
+uia
+uia
+plW
+uia
+uia
 mQK
 mQK
+ebe
 mQK
-mQK
+xdy
+xdy
+plW
+plW
+plW
+plW
 mQK
 mQK
 xen
@@ -406333,24 +406423,24 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+plW
+plW
+plW
+uia
+uia
+plW
+uia
+uia
+uia
 mQK
-mQK
-mQK
-mQK
+qMn
+jPv
+xdy
+xdy
+plW
+plW
+plW
+plW
 mQK
 mQK
 mQK
@@ -406645,26 +406735,26 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+plW
+plW
+plW
+uia
+uia
+plW
+uia
+uia
+uia
 mQK
+qMn
+qMn
+sRl
+xdy
+xdy
+xdy
+plW
+plW
+xdy
+xdy
 mQK
 mQK
 uia
@@ -406957,25 +407047,25 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+plW
+plW
+plW
+uia
+uia
+uia
+uia
+uia
+uia
+mQK
+ebe
+jya
+bon
+xdy
+xdy
+xdy
+xdy
+plW
+xdy
 mQK
 mQK
 mQK
@@ -407269,27 +407359,27 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+plW
+plW
+plW
+uia
+uia
+uia
+uia
+uia
 mQK
 mQK
+ebe
+jPv
+xdy
+xdy
+xdy
+xdy
+xdy
+plW
+xdy
+xdy
+xdy
 mQK
 uia
 uia
@@ -407581,28 +407671,28 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+mQK
+xdy
+xdy
+uia
+uia
+uia
+uia
+uia
+jPv
+mjI
+ebe
+vEf
+ebe
+pax
+xdy
+plW
+plW
+plW
+xdy
+xdy
+xdy
+xdy
 uia
 uia
 uia
@@ -407893,28 +407983,28 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+mQK
+xdy
+xdy
+uia
+uia
+uia
+uia
+uia
+jPv
+vEf
+ebe
+qMn
+vEf
+ujh
+xdy
+plW
+plW
+plW
+xdy
+xdy
+xdy
+xdy
 uia
 uia
 uia
@@ -408205,28 +408295,28 @@ gkz
 gkz
 gkz
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+mQK
+xdy
+plW
+uia
+uia
+uia
+uia
+uia
+mQK
+vEf
+qMn
+ujh
+ujh
+ujh
+xdy
+xdy
+plW
+plW
+xdy
+xdy
+xdy
+xdy
 uia
 uia
 uia
@@ -408517,28 +408607,28 @@ qbK
 lbf
 lbf
 lbf
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+mQK
+xdy
+xdy
+uia
+uia
+uia
+plW
+plW
+mQK
+vEf
+pax
+mQK
+ujh
+ujh
+xdy
+xdy
+plW
+plW
+xdy
+xdy
+xdy
+xdy
 uia
 uia
 uia
@@ -408828,26 +408918,26 @@ qbK
 qbK
 qbK
 lbf
-lbf
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+kvr
+mQK
+mQK
+xdy
+uia
+uia
+uia
+plW
+plW
+plW
+qMn
+ebe
+xdy
+xdy
+xdy
+xdy
+plW
+plW
+plW
+xdy
 uia
 uia
 uia
@@ -409140,26 +409230,26 @@ qbK
 qbK
 qbK
 qbK
-lbf
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+kvr
+mQK
+mQK
+xdy
+plW
+plW
+uia
+plW
+plW
+plW
+vEf
+ebe
+jya
+xdy
+xdy
+xdy
+xdy
+xdy
+xdy
+xdy
 uia
 uia
 uia
@@ -409452,26 +409542,26 @@ aex
 qbK
 qbK
 qbK
-lbf
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+kvr
+mQK
+mQK
+xdy
+plW
+plW
+plW
+plW
+plW
+jPv
+pax
+jCC
+hkg
+plW
+xdy
+xdy
+plW
+xdy
+xdy
+xdy
 uia
 uia
 uia
@@ -409765,25 +409855,25 @@ qbK
 qbK
 qbK
 qbK
+mQK
+uia
+xdy
+plW
+plW
+xdy
+plW
+plW
+jPv
+vEf
+ceJ
+kCJ
+plW
+plW
+plW
 gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+xdy
+xdy
+xdy
 uia
 uia
 uia
@@ -410077,25 +410167,25 @@ qbK
 qbK
 qbK
 qbK
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+mQK
+uia
+mQK
+xdy
+xdy
+xdy
+plW
+plW
+plW
+bon
+jBb
+xub
+jPv
+xdy
+xdy
+xdy
+xdy
+xdy
+xdy
 uia
 uia
 uia
@@ -410389,20 +410479,20 @@ aex
 qbK
 qbK
 qbK
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
 uia
+uia
+uia
+uia
+uia
+xdy
+xdy
+xdy
+xdy
+xdy
+jya
+ebe
+ebe
+qMn
 uia
 uia
 uia
@@ -410701,20 +410791,20 @@ mEG
 qbK
 qbK
 qbK
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
 uia
+uia
+uia
+uia
+uia
+xdy
+xdy
+xdy
+xdy
+xdy
+vEf
+qMn
+ebe
+vEf
 uia
 uia
 uia
@@ -411013,21 +411103,21 @@ gWj
 qbK
 qbK
 qbK
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
 uia
 uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+vEf
+vEf
+vEf
+ebe
+vEf
 uia
 uia
 uia
@@ -411325,22 +411415,22 @@ aex
 cLg
 qbK
 qbK
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
 uia
 uia
 uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+jPv
+vEf
+qMn
+vEf
+vRu
+eJB
 uia
 xUA
 xUA
@@ -411637,26 +411727,26 @@ aex
 cLg
 qbK
 qbK
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
 uia
 uia
 uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+vEf
+vRu
+eJB
+eJB
 nuO
 lak
 xUA
-xUA
+lak
 xUA
 hxe
 aDO
@@ -411738,7 +411828,7 @@ hXP
 hXP
 xUA
 lak
-vmV
+wzK
 mQK
 mQK
 mQK
@@ -411949,25 +412039,25 @@ cLg
 cLg
 qbK
 qbK
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
 uia
 uia
 uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+eJB
+eJB
+lak
 lak
 nuO
-xUA
+lak
 xUA
 tIg
 aDO
@@ -412050,7 +412140,7 @@ lak
 lak
 lak
 xUA
-vmV
+wzK
 mQK
 mQK
 mQK
@@ -412261,24 +412351,24 @@ qbK
 qbK
 qbK
 qbK
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
 uia
 uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+eJB
+eJB
 xUA
-xUA
-xUA
+lak
+lak
 lak
 lak
 nuO
@@ -412573,25 +412663,25 @@ qbK
 qbK
 qbK
 qbK
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
 uia
 uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
 xUA
 xUA
-xUA
-xUA
+lak
+lak
 xUA
 xUA
 nuO
@@ -412885,19 +412975,19 @@ qbK
 qbK
 qbK
 qbK
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
 uia
 uia
 xUA
@@ -413197,19 +413287,19 @@ qbK
 qbK
 qbK
 qbK
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
-gkz
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
+uia
 uia
 uia
 xUA
@@ -418328,7 +418418,7 @@ xUA
 xUA
 xUA
 mQK
-dJa
+smg
 mQK
 mQK
 wPj
@@ -418954,7 +419044,7 @@ ydN
 ydN
 ydN
 ydN
-xOK
+lQe
 wPj
 wPj
 rRb
@@ -529993,8 +530083,8 @@ mQK
 mQK
 atX
 atX
-xDu
-vmF
+vuD
+xsf
 atX
 atX
 mQK
@@ -530300,14 +530390,14 @@ ujh
 ujh
 ujh
 ujh
-dAj
+fQE
 vEf
 mQK
 atX
-nQQ
+qRy
 jPo
 jPo
-aQq
+hzO
 atX
 mQK
 mQK
@@ -530612,14 +530702,14 @@ ujh
 ujh
 ujh
 ujh
-iwd
+quk
 vEf
 mQK
 atX
-nEL
+ldL
 jPo
 jPo
-qOO
+ghg
 atX
 mQK
 mQK
@@ -530928,8 +531018,8 @@ vEf
 vEf
 atX
 atX
-aAf
-qme
+uDw
+eEU
 clQ
 atX
 atX
@@ -531236,15 +531326,15 @@ ujh
 ujh
 mQK
 mQK
-kcE
+wBN
 vEf
 atX
-jCd
+uhK
 clQ
 clQ
 clQ
 atX
-kfD
+wNz
 atX
 mQK
 mQK
@@ -531547,15 +531637,15 @@ ujh
 ujh
 ujh
 ujh
-umG
+sGE
 vEf
 vEf
-oMl
+lsj
 clQ
 clQ
-hBa
+mTf
 qwh
-pvT
+jLO
 lCD
 atX
 mQK
@@ -531860,12 +531950,12 @@ ujh
 ujh
 ujh
 ujh
-uaY
+wbx
 atX
 atX
-vSD
+vIN
 clQ
-ilL
+iFx
 daI
 daI
 lCD
@@ -532174,14 +532264,14 @@ ujh
 ujh
 mQK
 atX
-nmy
+gjF
 wZD
 clQ
-ilL
+iFx
 jbV
-uMP
+quh
 lCD
-kfD
+wNz
 atX
 mQK
 mQK
@@ -532486,14 +532576,14 @@ ujh
 ujh
 ujh
 mmh
-nim
-whI
+jBg
+bEJ
 clQ
-ilL
-bDR
-jxJ
+iFx
+usb
+hAK
 lCD
-kfD
+wNz
 atX
 mQK
 mQK
@@ -532797,11 +532887,11 @@ ujh
 ujh
 ujh
 ujh
-jlt
+iZk
 wZD
 wZD
 clQ
-ilL
+iFx
 cJd
 cJd
 lCD
@@ -533110,10 +533200,10 @@ ujh
 mQK
 mQK
 atX
-gZv
+aCE
 wZD
 clQ
-ilL
+iFx
 rXi
 lCD
 rXi
@@ -533423,15 +533513,15 @@ mQK
 mQK
 atX
 atX
-jwA
-qHh
+mYB
+eaq
 atX
 atX
-lfD
+tRp
 atX
 atX
 ttg
-ehz
+puB
 mQK
 mQK
 mQK
@@ -533738,13 +533828,13 @@ atX
 atX
 atX
 atX
-cUG
-yir
-lZM
-isd
-rqA
-nji
-efJ
+qwC
+pTW
+wrR
+mgt
+ept
+wXP
+jzQ
 mQK
 mQK
 mQK
@@ -534049,14 +534139,14 @@ mQK
 mQK
 mQK
 mQK
-qdL
-ajI
-yir
-yir
-yir
-yir
-vgf
-tts
+pnx
+vTz
+pTW
+pTW
+pTW
+pTW
+uGC
+bjk
 mQK
 mQK
 mQK
@@ -534361,13 +534451,13 @@ mQK
 mQK
 mQK
 mQK
-lAp
-eBk
-bWO
+gak
+jUl
+nzV
 goN
-wrH
-kNb
-bSL
+jNy
+lva
+bBU
 ttg
 mQK
 mQK
@@ -534674,12 +534764,12 @@ mQK
 mQK
 mQK
 atX
-tYP
-vTP
-ykk
-hLB
+gWr
+iHQ
+dri
+sIw
 ttg
-ehz
+puB
 mQK
 mQK
 mQK
@@ -649802,9 +649892,9 @@ mQK
 mQK
 mQK
 atX
-dEy
-tGp
-nGi
+iKR
+fki
+jSS
 atX
 mQK
 mQK
@@ -650116,7 +650206,7 @@ atX
 atX
 gnx
 nXa
-hGd
+iIC
 atX
 mQK
 mQK
@@ -650423,7 +650513,7 @@ ujh
 ujh
 mQK
 atX
-vmP
+pfH
 vfk
 atX
 aFh
@@ -650735,12 +650825,12 @@ ujh
 ujh
 mQK
 atX
-vYA
+cFA
 dnC
 nXa
 nXa
 nXa
-sfG
+lqb
 atX
 mQK
 mQK
@@ -651046,7 +651136,7 @@ ujh
 ujh
 ujh
 ujh
-jlt
+iZk
 wWg
 dnC
 nXa
@@ -651671,8 +651761,8 @@ ujh
 mQK
 mQK
 atX
-kXg
-aLB
+pxA
+cub
 xWh
 xWh
 nXa
@@ -651983,12 +652073,12 @@ ujh
 mQK
 mQK
 atX
-xub
-xMc
-tfM
+iPx
+fpQ
+iKD
 kTk
 nXa
-sfG
+lqb
 atX
 mQK
 mQK
@@ -652296,7 +652386,7 @@ mQK
 aEJ
 aEJ
 aEJ
-uvY
+lom
 atX
 atX
 aFh
@@ -652606,13 +652696,13 @@ ujh
 ujh
 mQK
 aEJ
-lOL
-aCE
-aCE
+esY
+gYh
+gYh
 atX
 bPZ
 bPZ
-fNw
+xut
 atX
 mQK
 mQK
@@ -652918,14 +653008,14 @@ ujh
 ujh
 ujh
 aEJ
-bzW
+vhG
 aEJ
 aEJ
 atX
-dck
-opM
+rCY
+svA
 bPZ
-fPu
+iHb
 mQK
 mQK
 mQK
@@ -653230,7 +653320,7 @@ ujh
 ujh
 ujh
 aEJ
-mrG
+aAf
 aEJ
 eUp
 atX
