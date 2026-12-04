@@ -295,10 +295,14 @@
 /datum/particle_weather/dry_thunderstorm/tick()
 	if(!running || ta_climate_winding_down || severity <= 0)
 		return
+	var/desert_climate = ta_climate_is_desert_climate()
+	if(desert_climate && !next_lightning)
+		next_lightning = world.time + rand(60, 120) SECONDS
+		return
 	if(world.time < next_lightning)
 		return
-	next_lightning = world.time + rand(5, 40) SECONDS
-	ta_climate_spawn_lightning(src, 10)
+	next_lightning = world.time + (desert_climate ? rand(60, 120) : rand(5, 40)) SECONDS
+	ta_climate_spawn_lightning(src, desert_climate ? 2 : 10)
 
 /datum/particle_weather/ashstorm/weather_act(mob/living/L)
 	if((HAS_TRAIT(L, TRAIT_WEATHER_PROTECTED) || HAS_TRAIT(L, TRAIT_WEATHER_IMMUNE)))
