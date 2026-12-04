@@ -422,22 +422,22 @@
 	recharge_time = 20 SECONDS
 
 /obj/effect/proc_holder/spell/self/lich_announce/cast(list/targets, mob/user)
-	if(user.stat)
+	if(user.stat || !user.mind) // TA EDIT
 		return FALSE
 
+	var/datum/mind/commander = user.mind // TA EDIT
 	var/calltext = sanitize(input(user, "Send Your Will To Your Undead", "UNDEAD ANNOUNCE") as text|null)
-	if(!calltext)
+	if(!calltext || QDELETED(src) || QDELETED(user) || user.stat || user.mind != commander || commander.current != user) // TA EDIT
 		return FALSE
 
-	for(var/datum/antagonist/A in GLOB.antagonists)
-		if(!A.owner)
+	log_game("LICH COMMAND: [user.real_name] ([user.ckey]) commanded their minions: \"[calltext]\"") // TA EDIT START
+	for(var/mob/living/recipient in GLOB.player_list)
+		if(QDELETED(recipient) || !recipient.client || recipient.stat == DEAD || recipient.mind?.current != recipient)
 			continue
-		if(!istype(A, /datum/antagonist/skeleton) && !istype(A, /datum/antagonist/lich))
+		if(recipient != user && (!(recipient.mob_biotypes & MOB_UNDEAD) || recipient.mind.lich_command_master?.resolve() != commander))
 			continue
-		var/datum/mind/skele = A.owner
-		log_game("LICH COMMAND: [user.real_name] ([user.ckey]) commanded their minions: \"[calltext]\"")
-		to_chat(skele.current, span_narsie("[span_purple(user.real_name)] shrieks out their commandment: <b>\"[calltext]\"</b>"))
-		skele.current.playsound_local(get_turf(A.owner), 'sound/misc/deadbell.ogg', 50, FALSE)
+		to_chat(recipient, span_narsie("[span_purple(user.real_name)] shrieks out their commandment: <b>\"[calltext]\"</b>"))
+		recipient.playsound_local(get_turf(recipient), 'sound/misc/deadbell.ogg', 50, FALSE, pressure_affected = FALSE) // TA EDIT END
 
 	..()
 

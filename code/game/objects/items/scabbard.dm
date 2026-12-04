@@ -93,7 +93,9 @@
 	return ..()
 
 /obj/item/rogueweapon/scabbard/MouseDrop(atom/over)
-	..()
+	. = ..() // TA EDIT START
+	if(!. || QDELETED(src))
+		return // TA EDIT END
 	var/mob/living/M = usr
 
 	if(!Adjacent(M))

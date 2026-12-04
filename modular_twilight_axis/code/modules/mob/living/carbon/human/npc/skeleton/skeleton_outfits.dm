@@ -14,11 +14,11 @@
 	H.STAINT = 1
 	name = "Skeleton"
 	if(prob(10))
-		head = /obj/item/clothing/head/roguetown/helmet/heavy/ancient/decrepit
+		head = /obj/item/clothing/head/roguetown/helmet/heavy/aalloy
 	if(prob(10))
-		armor = /obj/item/clothing/suit/roguetown/armor/plate/ancient/decrepit
+		armor = /obj/item/clothing/suit/roguetown/armor/plate/aalloy
 	if(prob(25))
-		shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/ancient/decrepit
+		shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/aalloy
 	if(prob(90))
 		wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
 	if(prob(90))
@@ -28,17 +28,17 @@
 	if(prob(70))
 		neck = /obj/item/clothing/neck/roguetown/coif
 	if(prob(70))
-		gloves = /obj/item/clothing/gloves/roguetown/chain/ancient/decrepit
+		gloves = /obj/item/clothing/gloves/roguetown/chain/aalloy
 	if(prob(20))
-		l_hand = /obj/item/rogueweapon/shield/tower/ancient/decrepit
+		l_hand = /obj/item/rogueweapon/shield/tower/metal/alloy
 	if(prob(25))
-		r_hand = /obj/item/rogueweapon/spear/ancient/decrepit
+		r_hand = /obj/item/rogueweapon/spear/aalloy
 	else if(prob(25))
-		r_hand = /obj/item/rogueweapon/mace/ancient/decrepit
+		r_hand = /obj/item/rogueweapon/mace/alloy
 	else if(prob(25))
-		r_hand = /obj/item/rogueweapon/sword/short/ancient/decrepit
+		r_hand = /obj/item/rogueweapon/sword/short/ashort
 	else
-		r_hand = /obj/item/rogueweapon/flail/ancient/decrepit
+		r_hand = /obj/item/rogueweapon/flail/aflail
 	if(prob(40))
 		belt = /obj/item/storage/belt/rogue/leather/rope
 		if(prob(50))
@@ -46,7 +46,7 @@
 		else
 			beltr = /obj/item/storage/belt/rogue/pouch/coins/poor/
 	if(prob(5))
-		id = /obj/item/clothing/ring/decrepit
+		id = /obj/item/clothing/ring/aalloy
 	H.adjust_skillrank(/datum/skill/combat/polearms, 3, TRUE)
 	H.adjust_skillrank(/datum/skill/combat/maces, 3, TRUE)
 	H.adjust_skillrank(/datum/skill/combat/axes, 3, TRUE)
@@ -92,15 +92,15 @@
 		else
 			beltr = /obj/item/storage/belt/rogue/pouch/coins/poor/
 	if(prob(5))
-		id = /obj/item/clothing/ring/decrepit
+		id = /obj/item/clothing/ring/aalloy
 	var/weapon_choice = rand(1, 4)
 	switch(weapon_choice)
 		if(1)
-			r_hand = /obj/item/rogueweapon/sickle/decrepit
+			r_hand = /obj/item/rogueweapon/sickle/aalloy
 		if(2)
 			r_hand = /obj/item/rogueweapon/woodstaff
 		if(3)
-			r_hand = /obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit
+			r_hand = /obj/item/rogueweapon/huntingknife/idagger/adagger
 		if(4)
 			r_hand = /obj/item/rogueweapon/mace/woodclub
 	H.adjust_skillrank(/datum/skill/combat/polearms, 3, TRUE)
@@ -134,9 +134,9 @@
 		/obj/item/clothing/neck/roguetown/skullamulet = 2,
 		/obj/item/clothing/ring/silver = 10,
 		/obj/item/clothing/ring/gold = 15,
-		/obj/item/clothing/ring/decrepit = 15,
+		/obj/item/clothing/ring/aalloy = 15,
 		/obj/item/clothing/ring/emerald = 1,
-		/obj/item/clothing/ring/decrepit = 15,
+		/obj/item/clothing/ring/aalloy = 15,
 		/obj/item/clothing/neck/roguetown/psicross = 2,
 		/obj/item/clothing/neck/roguetown/psicross/wood = 2,
 		/obj/item/clothing/neck/roguetown/psicross/shell = 6,

@@ -111,7 +111,7 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		var/weapons = list("Longsword","Sabre", "Mace")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Longsword")
@@ -123,7 +123,7 @@
 			if("Mace")
 				H.put_in_hands(new /obj/item/rogueweapon/mace)
 		var/retirement = list("Pursue Homesteading", "Dabble in Smithing", "Write an autobiography")
-		var/retirement_choice = input(H, "During your retirement, you decided to...", "PICK A HOBBY.") as anything in retirement
+		var/retirement_choice = tgui_input_list(H, "During your retirement, you decided to...", "PICK A HOBBY.", retirement)
 		switch(retirement_choice)
 			if("Pursue Homesteading")
 				ADD_TRAIT(H, TRAIT_HOMESTEAD_EXPERT, TRAIT_GENERIC)
@@ -196,7 +196,7 @@
 	beltl = /obj/item/rogueweapon/scabbard/sword
 	beltr = /obj/item/roguekey/veteran
 	backr = /obj/item/storage/backpack/rogue/satchel/black
-	backl = /obj/item/rogueweapon/shield/kite
+	backl = /obj/item/rogueweapon/shield/tower/metal
 	r_hand = /obj/item/rogueweapon/spear/billhook
 	belt = /obj/item/storage/belt/rogue/leather/black
 	cloak = /obj/item/clothing/cloak/half/duelcape
@@ -214,7 +214,7 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		var/retirement = list("Pursue Homesteading", "Dabble in Smithing", "Write an autobiography")
-		var/retirement_choice = input(H, "During your practice, you decided to...", "PICK A HOBBY.") as anything in retirement
+		var/retirement_choice = tgui_input_list(H, "During your practice, you decided to...", "PICK A HOBBY.", retirement)
 		switch(retirement_choice)
 			if("Pursue Homesteading")
 				ADD_TRAIT(H, TRAIT_HOMESTEAD_EXPERT, TRAIT_GENERIC)
@@ -247,7 +247,7 @@
 
 	category_tags = list(CTAG_VETERAN)
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_MEDIUMARMOR, TRAIT_STEELHEARTED, TRAIT_GOODTRAINER, TRAIT_NOBLE)
-	noble_income = 15
+	noble_rank = NOBLE_RANK_GENTRY
 	subclass_stats = list(
 		STATKEY_CON = 2,
 		STATKEY_WIL = 4,
@@ -300,17 +300,17 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		var/weapons = list("Longsword + Shield","Axe + Shield","Halberd", "Mace + Shield", "flail + Shield")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Longsword + Shield")
 				r_hand = /obj/item/rogueweapon/sword/long
 				beltr = /obj/item/rogueweapon/scabbard/sword
-				backl = /obj/item/rogueweapon/shield/kite
+				backl = /obj/item/rogueweapon/shield/tower/metal
 
 			if("Axe + Shield")
 				r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel
-				backl = /obj/item/rogueweapon/shield/kite
+				backl = /obj/item/rogueweapon/shield/tower/metal
 
 			if ("Halberd")
 				r_hand = /obj/item/rogueweapon/halberd
@@ -318,14 +318,14 @@
 
 			if ("Mace + Shield")
 				beltr = /obj/item/rogueweapon/mace/steel
-				backl = /obj/item/rogueweapon/shield/kite
+				backl = /obj/item/rogueweapon/shield/tower/metal
 
 			if("flail + Shield")
-				beltr = /obj/item/rogueweapon/flail/steel
-				backl = /obj/item/rogueweapon/shield/kite
+				beltr = /obj/item/rogueweapon/flail/sflail
+				backl = /obj/item/rogueweapon/shield/tower/metal
 
 		var/retirement = list("Pursue Homesteading", "Dabble in Smithing", "Write an autobiography")
-		var/retirement_choice = input(H, "During your retirement, you decided to...", "PICK A HOBBY.") as anything in retirement
+		var/retirement_choice = tgui_input_list(H, "During your retirement, you decided to...", "PICK A HOBBY.", retirement)
 		switch(retirement_choice)
 			if("Pursue Homesteading")
 				ADD_TRAIT(H, TRAIT_HOMESTEAD_EXPERT, TRAIT_GENERIC)
@@ -416,7 +416,7 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		var/weapons = list("Zweihander","Halberd")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Zweihander")
@@ -428,7 +428,7 @@
 				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 6, TRUE)
 				H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_L)
 		var/retirement = list("Pursue Homesteading", "Dabble in Smithing", "Write an autobiography")
-		var/retirement_choice = input(H, "During your retirement, you decided to...", "PICK A HOBBY.") as anything in retirement
+		var/retirement_choice = tgui_input_list(H, "During your retirement, you decided to...", "PICK A HOBBY.", retirement)
 		switch(retirement_choice)
 			if("Pursue Homesteading")
 				ADD_TRAIT(H, TRAIT_HOMESTEAD_EXPERT, TRAIT_GENERIC)
@@ -509,7 +509,7 @@
 	shoes = /obj/item/clothing/shoes/roguetown/footwraps/padded
 	saiga_shoes = /obj/item/clothing/shoes/roguetown/horseshoes
 	var/weapons = list("Long Bow", "Slurbow", "Crossbow")
-	var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 	H.set_blindness(0)
 	switch(weapon_choice)
 		if("Long Bow")
@@ -537,7 +537,7 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		var/retirement = list("Dabble in Smithing", "Write an autobiography")
-		var/retirement_choice = input(H, "During your retirement, you decided to...", "PICK A HOBBY.") as anything in retirement
+		var/retirement_choice = tgui_input_list(H, "During your retirement, you decided to...", "PICK A HOBBY.", retirement)
 		switch(retirement_choice)
 			if("Dabble in Smithing")
 				ADD_TRAIT(H, TRAIT_SMITHING_EXPERT, TRAIT_GENERIC)
@@ -626,7 +626,7 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		var/retirement = list("Pursue Homesteading", "Dabble in Smithing", "Write an autobiography")
-		var/retirement_choice = input(H, "During your retirement, you decided to...", "PICK A HOBBY.") as anything in retirement
+		var/retirement_choice = tgui_input_list(H, "During your retirement, you decided to...", "PICK A HOBBY.", retirement)
 		switch(retirement_choice)
 			if("Pursue Homesteading")
 				ADD_TRAIT(H, TRAIT_HOMESTEAD_EXPERT, TRAIT_GENERIC)
