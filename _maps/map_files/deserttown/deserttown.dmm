@@ -1129,7 +1129,7 @@
 "akZ" = (
 /obj/structure/mineral_door/bars{
 	locked = 1;
-	lockid = "priest";
+	lockid = "church";
 	name = "reliquary"
 	},
 /turf/open/floor/rogue/church,
@@ -4066,6 +4066,13 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/town/desert)
+"aLG" = (
+/obj/structure/mineral_door/wood/donjon/stone{
+	lockid = "church";
+	locked = 1
+	},
+/turf/open/floor/rogue/blocks/stonered,
+/area/rogue/indoors/town/church/basement)
 "aLJ" = (
 /obj/structure/table/wood{
 	icon_state = "tablewood1"
@@ -4256,6 +4263,13 @@
 "aNs" = (
 /obj/structure/fluff/railing/border/east,
 /obj/structure/closet/crate/chest/wicker,
+/obj/item/seeds,
+/obj/item/seeds,
+/obj/item/seeds,
+/obj/item/seeds,
+/obj/item/seeds,
+/obj/item/seeds,
+/obj/item/seeds,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/town/church/basement)
 "aNu" = (
@@ -28264,12 +28278,11 @@
 /turf/open/floor/rogue/deserttempletile,
 /area/rogue/outdoors/caves)
 "feD" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/fox{
-	aggressive = 0;
-	name = "Vasilisa"
+/obj/structure/hotspring{
+	icon_state = "lilypetals2"
 	},
-/turf/open/floor/rogue/desert_grass,
-/area/rogue/druidsgrove)
+/turf/open/water/cleanshallow,
+/area/rogue/indoors/town/grove)
 "feF" = (
 /obj/structure/fluff/railing/border{
 	dir = 1
@@ -35331,6 +35344,13 @@
 /obj/structure/fluff/templedebris/debris4,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/outdoors/desertdeepwest/above)
+"gvd" = (
+/obj/structure/flora/roguegrass,
+/mob/living/simple_animal/hostile/retaliate/rogue/fox/guildpet{
+	name = "Vasilisa"
+	},
+/turf/open/floor/rogue/desert_grass,
+/area/rogue/druidsgrove)
 "gvf" = (
 /obj/structure/table/church{
 	icon_state = "churchtable_end"
@@ -50736,6 +50756,9 @@
 	pixel_x = -32;
 	pixel_y = 0
 	},
+/obj/structure/bars/passage/shutter{
+	redstone_id = "keeperchurch"
+	},
 /turf/open/floor/rogue/metal/barograte,
 /area/rogue/indoors/town/church/basement)
 "jeQ" = (
@@ -66019,6 +66042,10 @@
 /obj/structure/chair/bench,
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/town/manor/desert/roofs)
+"lQu" = (
+/obj/structure/closet/dirthole/closed/loot,
+/turf/open/floor/rogue/dirt/road/desert,
+/area/rogue/outdoors/desert)
 "lQw" = (
 /obj/structure/roguerock{
 	pixel_x = -11;
@@ -66156,6 +66183,11 @@
 /obj/item/candle/yellow,
 /obj/item/candle/yellow,
 /obj/item/candle/yellow,
+/obj/item/rogueweapon/stoneaxe/bronze,
+/obj/item/rogueweapon/stoneaxe/bronze,
+/obj/item/rogueweapon/woodstaff/quarterstaff,
+/obj/item/rogueweapon/woodstaff/quarterstaff,
+/obj/item/rogueweapon/woodstaff/quarterstaff,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/indoors/town/church)
 "lRA" = (
@@ -72932,7 +72964,7 @@
 /area/rogue/under/cave/dwarffortress)
 "mZI" = (
 /obj/machinery/light/rogue/firebowl/standing/blue,
-/turf/open/water/bath,
+/turf/open/water/cleanshallow,
 /area/rogue/indoors/town/church/basement)
 "mZK" = (
 /obj/structure/fluff/railing/wood{
@@ -78636,7 +78668,10 @@
 /turf/open/floor/carpet/stellar,
 /area/rogue/indoors/town/magician/desert)
 "obP" = (
-/turf/open/water/bath,
+/obj/structure/bars/passage/shutter{
+	redstone_id = "keeperchurch"
+	},
+/turf/open/floor/rogue/metal/barograte,
 /area/rogue/indoors/town/church/basement)
 "oca" = (
 /obj/structure/mineral_door/wood/deadbolt{
@@ -84464,7 +84499,6 @@
 /turf/open/floor/rogue/ruinedwood/herringbone_clear,
 /area/rogue/outdoors/town/manor/desert/roofs)
 "pat" = (
-/obj/structure/fluff/railing/border/west,
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/town/church/basement)
@@ -101480,8 +101514,7 @@
 /turf/open/floor/rogue/ruinedwood/herringbone_clear,
 /area/rogue/indoors/town/manor/desert)
 "sbK" = (
-/obj/structure/gravemarker,
-/obj/structure/closet/dirthole/closed/loot,
+/obj/structure/closet/dirthole/grave,
 /turf/open/floor/rogue/dirt/road/desert,
 /area/rogue/outdoors/desert)
 "sbR" = (
@@ -125592,6 +125625,13 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/outdoors/desertdeepwest/above)
+"wmE" = (
+/obj/effect/decal/carpet/fur/small{
+	pixel_x = 1;
+	pixel_y = 20
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/indoors/town/grove)
 "wmJ" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /turf/open/floor/rogue/desert_grass,
@@ -220654,7 +220694,7 @@ pbN
 pbN
 bOV
 bOV
-ceQ
+feD
 ceQ
 ceQ
 ceQ
@@ -220968,7 +221008,7 @@ teL
 bOV
 ceQ
 ceQ
-ceQ
+feD
 ceQ
 ceQ
 ceQ
@@ -221283,7 +221323,7 @@ ceQ
 ceQ
 ceQ
 eqg
-ceQ
+feD
 ceQ
 pbN
 pbN
@@ -222219,7 +222259,7 @@ eqg
 bOV
 ceQ
 ceQ
-ceQ
+feD
 ceQ
 ceQ
 bjG
@@ -222527,7 +222567,7 @@ pbN
 pbN
 pbN
 ijR
-eqg
+wmE
 eqg
 bOV
 ceQ
@@ -222844,7 +222884,7 @@ eqg
 bOV
 ceQ
 ceQ
-ceQ
+feD
 ceQ
 bjG
 pbN
@@ -330978,7 +331018,7 @@ lEA
 lEA
 uCJ
 lEA
-obP
+ikY
 mZI
 lEA
 rMM
@@ -331291,7 +331331,7 @@ oxn
 uCJ
 sTu
 uCJ
-obP
+ikY
 lEA
 rMM
 rMM
@@ -333162,9 +333202,9 @@ uCJ
 uCJ
 uCJ
 sJt
-obP
-obP
-obP
+ikY
+ikY
+ikY
 rbZ
 lEA
 tfO
@@ -333477,7 +333517,7 @@ lEA
 lEA
 lEA
 lEA
-lEA
+aLG
 lEA
 gDC
 pnG
@@ -334721,7 +334761,7 @@ oBZ
 bin
 gzr
 bin
-gVT
+obP
 xAU
 oCJ
 xAU
@@ -335033,7 +335073,7 @@ lEA
 aqV
 bin
 bin
-gVT
+obP
 xAU
 xAU
 xAU
@@ -347028,7 +347068,7 @@ wdQ
 cdM
 cdM
 vUW
-feD
+vUW
 aOT
 pSG
 cdM
@@ -347339,7 +347379,7 @@ vUW
 vUW
 nNx
 vUW
-nNx
+gvd
 aOT
 aOT
 cdM
@@ -478021,7 +478061,7 @@ eMy
 cRY
 xdD
 bRL
-dQA
+enu
 eMy
 eMy
 eMy
@@ -483014,7 +483054,7 @@ eFt
 cRY
 adk
 cRY
-eFt
+eMy
 nrK
 nrK
 myT
@@ -483326,11 +483366,11 @@ eMy
 eMy
 eMy
 cRY
-adk
+hWH
 nrK
+lQu
 kCh
-kCh
-swC
+sbK
 kCh
 swC
 kCh
@@ -483950,9 +483990,9 @@ eMy
 eMy
 eMy
 eMy
-eMy
-kCh
-swC
+eFt
+nrK
+sbK
 kCh
 swC
 kCh
@@ -484262,17 +484302,17 @@ eMy
 eMy
 eMy
 eMy
-eFt
-nrK
-swC
-kCh
-kCh
-kCh
-swC
-kCh
-swC
-kCh
+eMy
 myT
+kCh
+kCh
+kCh
+kCh
+kCh
+kCh
+kCh
+kCh
+nrK
 xHv
 dQA
 dQA
@@ -484578,12 +484618,12 @@ eMy
 myT
 kCh
 kCh
-swC
-kCh
-kCh
-kCh
+sbK
 kCh
 swC
+kCh
+kCh
+kCh
 nrK
 dQA
 dQA
@@ -484888,15 +484928,15 @@ eMy
 eMy
 vAO
 nrK
-nrK
+swC
+kCh
+kCh
+kCh
+kCh
+kCh
+sbK
+kCh
 myT
-myT
-nrK
-dQA
-nrK
-myT
-myT
-nrK
 dQA
 dQA
 dQA
@@ -485199,16 +485239,16 @@ eMy
 eMy
 eMy
 eMy
-eMy
-dQA
-dQA
-dQA
-dQA
-dQA
-dQA
-dQA
-dQA
-dQA
+myT
+kCh
+kCh
+swC
+kCh
+sbK
+kCh
+kCh
+swC
+nrK
 dQA
 dQA
 dQA
@@ -485511,16 +485551,16 @@ eMy
 eMy
 eMy
 eMy
-eMy
-eMy
-dQA
-yaU
-dQA
-dQA
-dQA
-dQA
-dQA
-dQA
+nrK
+nrK
+myT
+myT
+nrK
+myT
+nrK
+myT
+myT
+nrK
 gCG
 dQA
 dQA
