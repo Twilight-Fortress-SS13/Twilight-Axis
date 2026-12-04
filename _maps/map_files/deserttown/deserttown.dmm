@@ -8848,8 +8848,20 @@
 	},
 /area/rogue/indoors/town/garrison/desert)
 "bFw" = (
-/turf/closed/wall/mineral/rogue/decostone/mossy/blue,
-/area/rogue)
+/obj/structure/deadbodyrandom/low{
+	pixel_x = 7;
+	pixel_y = -2
+	},
+/obj/item/roguekey{
+	icon_state = "rustkey";
+	lockid = "waterkey4";
+	pixel_x = -8;
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/metal{
+	icon_state = "plating2"
+	},
+/area/rogue/under/town/sewer/alashur)
 "bFy" = (
 /obj/structure/fermentation_keg/fancypot/water{
 	pixel_x = 0;
@@ -13255,7 +13267,7 @@
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/shelter/desertdeepfortnoc)
 "csz" = (
-/mob/living/carbon/human/species/npc/arcyne_invoker,
+/mob/living/carbon/human/species/skeleton/npc/hard,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/dungeon)
 "csF" = (
@@ -40509,9 +40521,9 @@
 /area/rogue/indoors/town/physician/desert)
 "hnI" = (
 /obj/structure/gate{
-	gid = "gatemanor2";
+	gid = "gatemanor";
 	name = "Throne Room Gate";
-	redstone_id = "gatemanor3"
+	redstone_id = "gatemanor"
 	},
 /turf/open/floor/rogue/concrete{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
@@ -48876,9 +48888,8 @@
 	redstone_id = "water1";
 	max_integrity = 20000
 	},
-/obj/structure/mineral_door/wood/donjon{
-	lockid = "waterkeyboss";
-	max_integrity = 20000
+/obj/structure/bars/passage/shutter{
+	redstone_id = "water1"
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/sewer/alashur)
@@ -51016,8 +51027,14 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/desertdark)
 "jhV" = (
-/turf/closed/wall/mineral/rogue/pipe/line/four,
-/area/rogue)
+/obj/machinery/gear_painter{
+	pixel_x = 8;
+	pixel_y = -4
+	},
+/turf/open/floor/rogue/tile/brownbrick{
+	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
+	},
+/area/rogue/indoors/town/garrison/desert)
 "jhW" = (
 /obj/structure/closet/crate/roguecloset/inn,
 /obj/item/burial_shroud,
@@ -60919,10 +60936,6 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/desertdark)
-"kXD" = (
-/obj/structure/fluff/walldeco/vinez/glow/blue,
-/turf/closed/wall/mineral/rogue/decostone/mossy/blue,
-/area/rogue)
 "kXG" = (
 /obj/effect/spawner/lootdrop/cheap_tableware_spawner,
 /obj/structure/table/wood{
@@ -78050,9 +78063,8 @@
 	redstone_id = "water1";
 	max_integrity = 20000
 	},
-/obj/structure/mineral_door/wood/donjon{
-	lockid = "waterkeyboss";
-	max_integrity = 20000
+/obj/structure/bars/passage/shutter{
+	redstone_id = "water1"
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/sewer/alashur)
@@ -98229,8 +98241,14 @@
 /turf/open/floor/rogue/cobble/mossy/winter,
 /area/rogue/outdoors/desertzoomerzone)
 "rym" = (
-/turf/open/water/cleanshallow/deep,
-/area/rogue)
+/obj/effect/decal/cleanable/blood{
+	icon_state = "floor6-old"
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/turf/open/floor/rogue/church,
+/area/rogue/under/town/sewer/alashur)
 "ryB" = (
 /obj/structure/drape/zybantine,
 /turf/closed/wall/mineral/rogue/sandbrick,
@@ -105385,9 +105403,9 @@
 "sME" = (
 /obj/structure/winch{
 	dir = 4;
-	gid = "gatemanor2";
+	gid = "gatemanor";
 	pixel_x = -6;
-	redstone_id = "gatemanor3"
+	redstone_id = "gatemanor"
 	},
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/town/manor/desert)
@@ -122560,13 +122578,13 @@
 /area/rogue/indoors/town/desert)
 "vLM" = (
 /obj/structure/table/finestone,
-/obj/item/roguekey{
-	icon_state = "rustkey";
-	lockid = "waterkeyboss"
-	},
 /obj/item/candle/gold/lit{
 	pixel_x = 12;
 	pixel_y = 3
+	},
+/obj/item/candle/gold/lit{
+	pixel_x = -7;
+	pixel_y = 8
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/sewer/alashur)
@@ -135278,11 +135296,6 @@
 /obj/structure/spider/stickyweb,
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/outdoors/mountains)
-"yaU" = (
-/turf/closed/wall/mineral/rogue/decostone/mossy/blue/end{
-	dir = 8
-	},
-/area/rogue)
 "ybb" = (
 /obj/structure/bars/pipe{
 	dir = 4
@@ -218177,7 +218190,7 @@ qAB
 rAT
 rAT
 jVw
-jhV
+vZr
 wwZ
 wwZ
 aQQ
@@ -219737,7 +219750,7 @@ eJJ
 sSw
 dDA
 dDA
-iFi
+bFw
 pDt
 cHS
 eSK
@@ -219751,7 +219764,7 @@ xON
 rAT
 vln
 aQQ
-wwZ
+kzy
 wwZ
 wwZ
 wwZ
@@ -220062,8 +220075,8 @@ fDT
 uUk
 bPg
 dKq
-lZu
-wwZ
+rkP
+kzy
 wwZ
 wwZ
 wwZ
@@ -220374,8 +220387,8 @@ fDT
 eNc
 bPg
 iDd
-kzy
-wwZ
+cHS
+sib
 wwZ
 wwZ
 wwZ
@@ -220687,7 +220700,7 @@ jTD
 rAT
 vln
 aQQ
-wwZ
+kzy
 wwZ
 wwZ
 wwZ
@@ -221610,8 +221623,8 @@ wwZ
 wwZ
 wwZ
 wwZ
-yaU
-rym
+kzy
+rAT
 rAT
 rAT
 rAT
@@ -221922,8 +221935,8 @@ wwZ
 wwZ
 wwZ
 wwZ
-bFw
-kXD
+aQQ
+fbd
 aQQ
 bDe
 rAT
@@ -222555,7 +222568,7 @@ wwZ
 wwZ
 wwZ
 wwZ
-wwZ
+rym
 wwZ
 wwZ
 wwZ
@@ -481167,7 +481180,7 @@ ruT
 cWO
 jyw
 jyw
-lhR
+jhV
 ruT
 bFt
 aBm
