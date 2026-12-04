@@ -6,7 +6,7 @@
 	outfit = /datum/outfit/job/roguetown/wretch/hereticmonk
 	class_select_category = CLASS_CAT_CLERIC
 	category_tags = list(CTAG_WRETCH)
-	traits_applied = list(TRAIT_RITUALIST, TRAIT_CRITICAL_RESISTANCE)
+	traits_applied = list(TRAIT_RITUALIST, TRAIT_CRITICAL_RESISTANCE, TRAIT_NOPAINSTUN)
 	maximum_possible_slots = 1
 	//+9 weighted stat total. Atgervi Shaman's stats 1:1.
 	subclass_stats = list(
