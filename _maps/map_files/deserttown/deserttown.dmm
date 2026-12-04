@@ -41569,6 +41569,12 @@
 /obj/structure/rack/rogue/shelf/biggest,
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/town/desert)
+"hyE" = (
+/turf/closed/wall/mineral/rogue/sandstone{
+	color = "#545454";
+	climbdiff = 2
+	},
+/area/rogue/outdoors/caves)
 "hyH" = (
 /obj/structure/fluff/railing/border,
 /obj/structure/fermentation_keg,
@@ -96886,6 +96892,22 @@
 	lockid = "merc"
 	},
 /obj/item/storage/belt/rogue/pouch,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
 /turf/open/floor/rogue/tile/brownbrick{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
@@ -265046,9 +265068,9 @@ wPj
 jpC
 jpC
 jpC
-jpC
+hyE
 sSl
-jpC
+hyE
 jpC
 jpC
 jpC
