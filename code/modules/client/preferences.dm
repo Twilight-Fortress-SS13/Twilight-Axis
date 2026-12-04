@@ -549,6 +549,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 		if(!key_bindings[key])
 			key_bindings[key] = oldkeys[key]
 	parent?.ensure_keys_set(src)
+	parent?.mob?.update_action_buttons() // TA EDIT
 
 /datum/preferences/proc/is_active_migrant()
 	if(!migrant)

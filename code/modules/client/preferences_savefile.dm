@@ -202,6 +202,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	//Sanitize
 	sanitize_preferences()
+	load_hotbar_keybindings(S) // TA EDIT
 	if(!(action_wheel_modifier in list("ctrl", "shift", "alt", "none"))) // TA EDIT START
 		action_wheel_modifier = "ctrl" // TA EDIT END
 	action_button_positions = sanitize_islist(action_button_positions, list()) // TA EDIT START
@@ -416,6 +417,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["preferred_map"], preferred_map)
 	WRITE_FILE(S["menuoptions"], menuoptions)
 	WRITE_FILE(S["key_bindings"], key_bindings)
+	save_hotbar_keybindings(S) // TA EDIT
 	WRITE_FILE(S["action_button_positions"], action_button_positions) // TA EDIT
 	WRITE_FILE(S["action_wheel_modifier"], action_wheel_modifier) // TA EDIT
 	WRITE_FILE(S["attack_blip_frequency"] , attack_blip_frequency)

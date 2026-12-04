@@ -1,13 +1,14 @@
 import { LabeledGridList } from 'pm/components';
 import type { KeyBind } from 'pm/data';
+import { useState } from 'react';
 import { useBackendStrict } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
-import { Box, Button, Divider, Section } from 'tgui-core/components';
+import { Box, Button, Section, Tabs } from 'tgui-core/components';
 
 export type HotbarKeyBind = KeyBind & {
   description?: string;
-  hotbar_index?: number;
-  slot_index?: number;
+  action_name?: string | null;
+  conflicts?: string[];
 };
 
 export type HotbarKeybindGroup = {
@@ -19,7 +20,6 @@ export type HotbarKeybindGroup = {
 export type HotbarEditData = {
   max_keys_per_keybind?: number;
   hotbars?: HotbarKeybindGroup[];
-  keybindings?: HotbarKeyBind[];
 };
 
 const DEFAULT_MAX_KEYS_PER_KEYBIND = 3;
@@ -46,41 +46,49 @@ export const HotbarEditContent = () => {
   const maxKeysPerKeybind =
     data.max_keys_per_keybind || DEFAULT_MAX_KEYS_PER_KEYBIND;
 
-  const hotbarGroups: HotbarKeybindGroup[] = data.hotbars?.length
-    ? data.hotbars
-    : groupKeybindingsByHotbar(data.keybindings || []);
+  const [selectedBar, setSelectedBar] = useState(1);
+  const hotbarGroups = data.hotbars || [];
+  const selectedGroup =
+    hotbarGroups.find((group) => group.hotbar_index === selectedBar) ||
+    hotbarGroups[0];
 
   return (
-    <Section fill scrollable title="Hotbar Keybinds (Auto-Saves on Change)">
-      {hotbarGroups.map((group, groupIndex) => (
-        <Box
-          key={group.hotbar_index}
-          pt={1.5}
-          pb={1.5}
-          pl={1}
-          pr={1}
-          mt={groupIndex === 0 ? 0.5 : 1.5}
-          mb={1.5}
-        >
-          <LabeledGridList>
-            {group.keybindings.map((kb) => (
-              <HotbarKeybindRow
-                key={kb.name}
-                kb={kb}
-                maxKeysPerKeybind={maxKeysPerKeybind}
-              />
-            ))}
-          </LabeledGridList>
-          {groupIndex < hotbarGroups.length - 1 ? (
-            <Box mt={1.5}>
-              <Divider />
-            </Box>
-          ) : null}
-        </Box>
-      ))}
-      <Button inline color="bad" onClick={() => act('keybindings_reset')}>
-        [Reset to default]
-      </Button>
+    <Section
+      fill
+      scrollable
+      title="Hotbar Keybinds (Auto-Saves on Change)"
+      buttons={
+        <Button color="bad" onClick={() => act('keybindings_reset')}>
+          Reset all hotbars
+        </Button>
+      }
+    >
+      <Tabs>
+        {hotbarGroups.map((group) => (
+          <Tabs.Tab
+            key={group.hotbar_index}
+            selected={group.hotbar_index === selectedGroup?.hotbar_index}
+            onClick={() => setSelectedBar(group.hotbar_index)}
+          >
+            {group.title}
+          </Tabs.Tab>
+        ))}
+      </Tabs>
+      <Box color="label" mb={1}>
+        Slots follow the current action order. Shared keys with regular
+        keybindings are shown below.
+      </Box>
+      {selectedGroup && (
+        <LabeledGridList>
+          {selectedGroup.keybindings.map((kb) => (
+            <HotbarKeybindRow
+              key={kb.name}
+              kb={kb}
+              maxKeysPerKeybind={maxKeysPerKeybind}
+            />
+          ))}
+        </LabeledGridList>
+      )}
     </Section>
   );
 };
@@ -94,10 +102,13 @@ const HotbarKeybindRow = (props: {
 
   return (
     <LabeledGridList.Item label={kb.full_name} tooltip={kb.description}>
+      <Box bold={!!kb.action_name} color={kb.action_name ? undefined : 'label'}>
+        {kb.action_name || 'Empty slot'}
+      </Box>
       {kb.user_binds?.length ? (
-        kb.user_binds.map((binding, idx) => (
+        kb.user_binds.map((binding) => (
           <Button
-            key={idx}
+            key={binding}
             inline
             onClick={() =>
               act('keybindings_capture', {
@@ -122,7 +133,6 @@ const HotbarKeybindRow = (props: {
           Unbound
         </Button>
       )}
-      {/* only show if it's not unbound */}
       {(kb.user_binds?.length || maxKeysPerKeybind) < maxKeysPerKeybind ? (
         <Button
           inline
@@ -136,6 +146,9 @@ const HotbarKeybindRow = (props: {
           Add Secondary
         </Button>
       ) : null}
+      {!!kb.conflicts?.length && (
+        <Box color="average">Shared: {kb.conflicts.join('; ')}</Box>
+      )}
       {kb.default_keys?.length ? (
         <Box inline>
           Default:&nbsp;
@@ -145,28 +158,3 @@ const HotbarKeybindRow = (props: {
     </LabeledGridList.Item>
   );
 };
-
-function groupKeybindingsByHotbar(
-  keybindings: HotbarKeyBind[],
-): HotbarKeybindGroup[] {
-  const map = new Map<number, HotbarKeyBind[]>();
-
-  for (const kb of keybindings) {
-    let barIdx = kb.hotbar_index;
-    if (!barIdx) {
-      const match = kb.name.match(/^hotbar_(\d+)_slot_(\d+)$/);
-      barIdx = match ? Number(match[1]) : 1;
-    }
-    const list = map.get(barIdx) || [];
-    list.push(kb);
-    map.set(barIdx, list);
-  }
-
-  return Array.from(map.entries())
-    .sort((a, b) => a[0] - b[0])
-    .map(([hotbar_index, list]) => ({
-      hotbar_index,
-      title: `Hotbar ${hotbar_index}`,
-      keybindings: list,
-    }));
-}

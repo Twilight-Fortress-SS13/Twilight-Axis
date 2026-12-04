@@ -2,6 +2,9 @@
 	var/mob/user = ui.user
 
 	switch(action)
+		if("open_hotbar_edit") // TA EDIT START
+			open_hotbar_edit(user)
+			return TRUE // TA EDIT END
 		if("keybindings_capture")
 			var/datum/keybinding/kb = GLOB.keybindings_by_name[params["keybinding"]]
 			if(!kb)
@@ -26,10 +29,9 @@
 
 		if("keybindings_reset")
 			var/choice = tgalert(user, "Do you really want to reset your keybindings?", "Setup keybindings", "Do It", "Cancel")
-			if(choice == "Cancel")
+			if(choice != "Do It" || QDELETED(src) || !user?.client || user.client != parent) // TA EDIT START
 				return TRUE
-			key_bindings = deepCopyList(GLOB.hotkey_keybinding_list_by_key)
-			user.client.update_movement_keys()
+			reset_keybindings_group(FALSE) // TA EDIT END
 			return TRUE
 
 /datum/preferences/proc/CaptureKeybinding(mob/user, datum/keybinding/kb, old_key)
@@ -59,6 +61,9 @@
 	onclose(user, "capturekeypress", src)
 
 /datum/preferences/proc/KeybindingSet(mob/user, kb_name, clear_key, old_key, new_key, alt_mod, ctrl_mod, shift_mod, numpad)
+	if(istext(kb_name) && is_hotbar_keybinding(GLOB.keybindings_by_name[kb_name])) // TA EDIT START
+		set_hotbar_keybinding(user, kb_name, clear_key, old_key, new_key, alt_mod, ctrl_mod, shift_mod, numpad)
+		return // TA EDIT END
 	// no matter what we gotta kill the window because it only fires once ever
 	user << browse(null, "window=capturekeypress")
 
