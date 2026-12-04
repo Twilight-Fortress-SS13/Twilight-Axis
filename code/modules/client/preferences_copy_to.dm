@@ -57,6 +57,7 @@
 	character.political_faction = faction?.allows_patron(selected_patron) ? faction.id : POLITICAL_FACTION_NEUTRAL
 
 	character.defiant = defiant
+	character.enslavement_preference = dt_enslavement_preference_enabled() ? enslavement_preference : null // TA EDIT
 	character.check_manor_pref = have_manor
 	// done in two loops just in case it matters
 	character.charflaws.Cut()

@@ -33,6 +33,9 @@
 	)
 	extra_context = "Can set traps."
 
+/datum/outfit/job/roguetown/janissary/zephyr
+	parent_type = /datum/outfit/job/roguetown/janissary/armed
+
 /datum/outfit/job/roguetown/janissary/zephyr/pre_equip(mob/living/carbon/human/H)
 	..()
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle

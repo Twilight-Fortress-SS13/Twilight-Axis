@@ -831,6 +831,9 @@
 			lines = build_cool_description_unknown(get_mob_descriptors_unknown(obscure_name, user), src)
 		else
 			lines = build_cool_description(get_mob_descriptors(obscure_name, user), src)
+		var/enslavement_line = enslavement_preference_description() // TA EDIT START
+		if(enslavement_line)
+			lines += enslavement_line // TA EDIT END
 
 		var/app_str
 		if(!(user.client?.prefs?.full_examine))

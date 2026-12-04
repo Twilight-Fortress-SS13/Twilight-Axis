@@ -29,6 +29,16 @@
 		/datum/skill/misc/tracking = SKILL_LEVEL_JOURNEYMAN
 	)
 
+/datum/outfit/job/roguetown/janissary/sihrbaz
+	parent_type = /datum/outfit/job/roguetown/janissary/armed
+	backpack_contents = list(
+		/obj/item/rope/chain = 1,
+		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
+		/obj/item/storage/keyring/manatarms = 1,
+		/obj/item/rogueweapon/spellbook = 1,
+		/obj/item/chalk = 1,
+		)
+
 /datum/outfit/job/roguetown/janissary/sihrbaz/pre_equip(mob/living/carbon/human/H)
 	..()
 	neck = /obj/item/clothing/neck/roguetown/psicross/noc
@@ -40,13 +50,6 @@
 	l_hand = /obj/item/rogueweapon/woodstaff/implement/grand
 	beltl = /obj/item/rogueweapon/scabbard/sword
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/special
-	backpack_contents = list(
-		/obj/item/rope/chain = 1,
-		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
-		/obj/item/storage/keyring/manatarms,
-		/obj/item/rogueweapon/spellbook = 1,
-		/obj/item/chalk = 1,
-		)
 	H.adjust_blindness(-3)
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/ballistic_mortar)

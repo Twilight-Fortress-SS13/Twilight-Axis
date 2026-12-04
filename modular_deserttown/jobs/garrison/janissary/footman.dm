@@ -31,6 +31,9 @@
 		/datum/skill/misc/tracking = SKILL_LEVEL_NOVICE,
 	)
 
+/datum/outfit/job/roguetown/janissary/footman
+	parent_type = /datum/outfit/job/roguetown/janissary/armed
+
 /datum/outfit/job/roguetown/janissary/footman/pre_equip(mob/living/carbon/human/H)
 	..()
 

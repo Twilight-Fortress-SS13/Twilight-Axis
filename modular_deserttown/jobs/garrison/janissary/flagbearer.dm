@@ -21,6 +21,9 @@
 	)
 	maximum_possible_slots = 1
 
+/datum/outfit/job/roguetown/janissary/flagbearer
+	parent_type = /datum/outfit/job/roguetown/janissary/armed
+
 /datum/outfit/job/roguetown/janissary/flagbearer/pre_equip(mob/living/carbon/human/H)
 	..()
 	H.adjust_blindness(-3)

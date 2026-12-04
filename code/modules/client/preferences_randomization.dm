@@ -75,6 +75,7 @@
 // Only run this for "new character" style randomization
 // new characters get all texts merked and a random species assigned
 /datum/preferences/proc/randomize_new_character()
+	enslavement_preference = initial(enslavement_preference) // TA EDIT
 	ooze_color_shifting = initial(ooze_color_shifting)
 	// assign new species
 	var/random_species_type = GLOB.species_list[pick(get_selectable_species())]
