@@ -3,7 +3,6 @@
 	name = "Heretic Monk"
 	tutorial = "Strong in body and spirit, you spread the truth through violence and word in equal measures. You eschew burdening armor in favor of physical prowess."
 	allowed_sexes = list(MALE, FEMALE)
-	allowed_races = RACES_ALL_KINDS
 	outfit = /datum/outfit/job/roguetown/wretch/hereticmonk
 	class_select_category = CLASS_CAT_CLERIC
 	category_tags = list(CTAG_WRETCH)
@@ -66,7 +65,7 @@
 			monkstyles += list("Eastern Custodian")
 		if(!istype(player.prefs.virtue_origin, /datum/virtue/origin/gronn))
 			monkstyles += list("Atgervi Shaman")
-		if(istype(H.virtues, /datum/patron/old_god))
+		if(istype(H.patron, /datum/patron/old_god))
 			monkstyles += list("Disgraced Disciple (Natural Armor)")
 		var/style_choice = input(H, "Choose your equipment.", "YOU MIGHT JUST BE A PRETENDER") as anything in monkstyles
 		switch(style_choice)
@@ -93,11 +92,11 @@
 				to_chat(H, span_warning("Unlike your more opportunistic fellows who bend their knees and betray their beast-gods for a coin, you haven't strayed from your path. Why grovel, when you can take what you want with unrestrained brutality?"))
 				head = /obj/item/clothing/head/roguetown/helmet/leather/shaman_hood
 				gloves = /obj/item/clothing/gloves/roguetown/angle/gronnfur
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/atgervi
+				armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/atgervi
 				shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt
 				pants = /obj/item/clothing/under/roguetown/trou/leather/atgervi
 				wrists = /obj/item/clothing/wrists/roguetown/bracers
-				shoes = /obj/item/clothing/shoes/roguetown/boots/leather/atgervi
+				shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/atgervi
 			if("Disgraced Disciple (Natural Armor)") //Orthodoxist Disciple. You get Disciple's Natural Armor.
 				to_chat(H, span_warning("Once you served mortal men and their books. Today and from now on, you serve HIM and HIM alone."))
 				head = /obj/item/clothing/head/roguetown/roguehood/psydon
@@ -107,7 +106,7 @@
 				pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan
 				wrists = /obj/item/clothing/wrists/roguetown/bracers/psythorns
 				shoes = /obj/item/clothing/shoes/roguetown/boots/psydonboots
-				cloak = /obj/item/clothing/cloak/psydontabard/alt
+				cloak = /obj/item/clothing/cloak/tabard/psydontabard/alt
 		var/monkweapons = list("Unarmed", "Glaive", "Quarterstaff", "Sword", "Faith")
 		var/monkweapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in monkweapons
 		switch(monkweapon_choice)
@@ -118,9 +117,9 @@
 					if("Atgervi Shaman")
 						beltr = /obj/item/rogueweapon/handclaw/gronn
 					if("Disgraced Disciple (Natural Armor)")
-						beltr = /obj/item/rogueweapon/knuckles/psydon/old //Worse than steel or bronze knuckledusters, that's the price you pay for the drip and the natural armor.
+						beltr = /obj/item/clothing/gloves/roguetown/knuckles/silver/psy //Worse than steel or bronze knuckledusters, that's the price you pay for the drip and the natural armor.
 					else
-						beltr = /obj/item/rogueweapon/knuckles
+						beltr = /obj/item/clothing/gloves/roguetown/knuckles
 			if("Glaive")
 				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 4, TRUE)
 				backr = /obj/item/rogueweapon/scabbard/gwstrap
@@ -166,8 +165,6 @@
 	H.mind?.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
 	if(istype (H.patron, /datum/patron/inhumen/zizo))
 		if(H.mind)
-			H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/minion_order)
-			H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/gravemark)
 			H.mind.current.faction += "[H.name]_faction"
 		ADD_TRAIT(H, TRAIT_GRAVEROBBER, TRAIT_GENERIC)
 
