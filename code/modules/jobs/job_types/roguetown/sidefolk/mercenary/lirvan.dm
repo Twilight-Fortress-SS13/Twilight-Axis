@@ -288,7 +288,7 @@ third; SUNSET, little neat ability. it may be buggy. don't quote me on that. it 
 	desc = "WEALTH TO POWER; the drakkyr's maw opens. Turn thy gluttony to wrath. Damage scales with wealth."
 	antimagic_allowed = TRUE
 	clothes_req = FALSE
-	recharge_time = 120 SECONDS
+	recharge_time = 10 SECONDS // TA EDIT
 	ignore_armor_penalty = TRUE
 	invocations = list("draws 'pon DRAKKYRMAW.")
 	invocation_type = "emote"
