@@ -6514,6 +6514,10 @@
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/under/desertdark)
+"bjg" = (
+/obj/structure/fluff/pillow/red,
+/turf/open/floor/carpet/inn,
+/area/rogue/indoors/town/tavern/desert)
 "bjt" = (
 /obj/structure/roguewindow/harem3,
 /obj/structure/drape/desert{
@@ -20089,7 +20093,9 @@
 /turf/open/water/cleanshallow,
 /area/rogue/outdoors/desertdeepwest/above)
 "dEt" = (
-/obj/item/cushion/zybantine,
+/obj/structure/fluff/pillow/black{
+	dir = 8
+	},
 /turf/open/floor/carpet/inn,
 /area/rogue/indoors/town/tavern/desert)
 "dEv" = (
@@ -27517,6 +27523,7 @@
 	icon_state = "borderfall";
 	pixel_x = 8
 	},
+/obj/structure/fluff/pillow/black,
 /turf/open/floor/carpet/inn,
 /area/rogue/indoors/town/tavern/desert)
 "eXP" = (
@@ -30676,6 +30683,15 @@
 /mob/living/carbon/human/species/human/northern/dunewell_raider/better_gear,
 /turf/open/floor/rogue/twig,
 /area/rogue/under/cave)
+"fCs" = (
+/obj/effect/decal/cobbleedge{
+	icon_state = "borderfall";
+	pixel_x = 0;
+	pixel_y = -10
+	},
+/obj/structure/giantfur/small,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/indoors/town/tavern/desert)
 "fCt" = (
 /obj/structure/drape/zybantine{
 	opacity = 1;
@@ -54329,7 +54345,10 @@
 	icon_state = "borderfall";
 	pixel_x = 8
 	},
-/obj/item/cushion/desert1,
+/obj/structure/fluff/pillow/blue{
+	pixel_x = -3;
+	pixel_y = 0
+	},
 /turf/open/floor/carpet/inn,
 /area/rogue/indoors/town/tavern/desert)
 "jKM" = (
@@ -63729,7 +63748,10 @@
 	pixel_x = -10;
 	pixel_y = 0
 	},
-/obj/item/cushion/desert2,
+/obj/structure/fluff/pillow/red{
+	dir = 8;
+	pixel_x = -2
+	},
 /turf/open/floor/carpet/inn,
 /area/rogue/indoors/town/tavern/desert)
 "lvK" = (
@@ -90904,6 +90926,14 @@
 	},
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/indoors/town/desert/warden)
+"qhz" = (
+/obj/structure/fluff/pillow/blue{
+	dir = 1;
+	pixel_y = -5;
+	pixel_x = -5
+	},
+/turf/open/floor/carpet/inn,
+/area/rogue/indoors/town/tavern/desert)
 "qhA" = (
 /obj/structure/fluff/railing/border/west{
 	dir = 4
@@ -127377,6 +127407,10 @@
 /obj/effect/decal/remains/direwolf,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/desertdark/north)
+"wFs" = (
+/obj/structure/foxpelt,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/indoors/town/tavern/desert)
 "wFx" = (
 /obj/structure/table/wood{
 	icon_state = "tablewood1"
@@ -599004,11 +599038,11 @@ kJh
 qyL
 qyL
 hHU
-neL
+fCs
 ttU
 uzg
 gzJ
-qyL
+wFs
 gzJ
 hHU
 trD
@@ -599326,7 +599360,7 @@ qyL
 uEo
 ttU
 oOV
-qyL
+wFs
 dzU
 dzU
 lvI
@@ -599631,7 +599665,7 @@ qyL
 aPV
 ttU
 jiY
-pYF
+qhz
 aDp
 aDp
 aDp
@@ -599641,7 +599675,7 @@ nJE
 ctJ
 iMs
 qyL
-pYF
+bjg
 ieD
 pmN
 kdC
@@ -717892,7 +717926,7 @@ sjF
 sjF
 sjF
 bCO
-kdC
+bCO
 kdC
 kdC
 vBS
@@ -718204,7 +718238,7 @@ sjF
 sjF
 sjF
 bCO
-kdC
+bCO
 kdC
 kdC
 rtn
@@ -718516,7 +718550,7 @@ sjF
 sjF
 sjF
 bCO
-kdC
+bCO
 kdC
 kdC
 vBS
@@ -718828,7 +718862,7 @@ bCO
 bCO
 bCO
 bCO
-kdC
+bCO
 kdC
 kdC
 vBS
@@ -719136,11 +719170,11 @@ daL
 daL
 daL
 bCO
-kdC
-kdC
-kdC
-kdC
-kdC
+daL
+daL
+daL
+daL
+bCO
 kdC
 kdC
 vBS
@@ -719448,11 +719482,11 @@ daL
 daL
 daL
 bCO
-kdC
-kdC
-kdC
-kdC
-kdC
+daL
+daL
+daL
+daL
+bCO
 kdC
 kdC
 vBS
@@ -719760,11 +719794,11 @@ daL
 daL
 daL
 bCO
-kdC
-kdC
-kdC
-kdC
-kdC
+daL
+daL
+daL
+daL
+bCO
 kdC
 kdC
 vBS
@@ -720072,11 +720106,11 @@ daL
 daL
 daL
 bCO
-kdC
-kdC
-kdC
-kdC
-kdC
+daL
+daL
+daL
+daL
+bCO
 kdC
 kdC
 vBS
@@ -720384,11 +720418,11 @@ daL
 daL
 daL
 bCO
-kdC
-kdC
-kdC
-kdC
-kdC
+daL
+daL
+daL
+daL
+bCO
 kdC
 kdC
 vBS
@@ -720696,11 +720730,11 @@ bCO
 bCO
 bCO
 bCO
-kdC
-kdC
-kdC
-kdC
-kdC
+bCO
+bCO
+bCO
+bCO
+bCO
 kdC
 kdC
 rtn
