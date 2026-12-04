@@ -6,7 +6,7 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/lirvanmerc
 	class_select_category = CLASS_CAT_RACIAL
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
-	traits_applied = list(TRAIT_SEEPRICES, TRAIT_MEDIUMARMOR)
+	traits_applied = list(TRAIT_SEEPRICES) // TA EDIT
 	cmode_music = sound("sound/music/combat_matthios.ogg")
 	maximum_possible_slots = 2
 
@@ -63,6 +63,7 @@
 	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapon_choices)
 	switch(weapon_choice)
 		if("Staff")
+			ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC) // TA EDIT
 			gloves = /obj/item/clothing/gloves/roguetown/angle
 			shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/gold
 			l_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/gold
@@ -71,8 +72,14 @@
 			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
 			H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/saxtonhale)
 		if("Unarmed")
+			// TA EDIT START
+			armor = /obj/item/clothing/suit/roguetown/armor/regenerating/skin/disciple/lirvas/unarmed
+			shirt = /obj/item/clothing/suit/roguetown/armor/regenerating/skin/disciple/lirvas/unarmed/chest
+			pants = /obj/item/clothing/under/roguetown/chainlegs/skirt/gold
 			if(H.gender == FEMALE)
-				shirt = /obj/item/clothing/suit/roguetown/shirt/desertbra
+				l_hand = /obj/item/clothing/suit/roguetown/shirt/desertbra
+			ADD_TRAIT(H, TRAIT_CRITICAL_RESISTANCE, TRAIT_GENERIC)
+			// TA EDIT END
 			gloves = /obj/item/clothing/gloves/roguetown/bandages/pugilist
 			ADD_TRAIT(H, TRAIT_CIVILIZEDBARBARIAN, TRAIT_GENERIC)
 			ADD_TRAIT(H, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_GENERIC)
@@ -111,6 +118,9 @@ third; SUNSET, little neat ability. it may be buggy. don't quote me on that. it 
 /obj/item/clothing/under/roguetown/chainlegs/kilt/gold
 	color = "#f9a602"
 
+/obj/item/clothing/under/roguetown/chainlegs/skirt/gold // TA EDIT
+	color = "#f9a602" // TA EDIT
+
 /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/gold
 	color = "#f9a602"
 
@@ -126,6 +136,20 @@ third; SUNSET, little neat ability. it may be buggy. don't quote me on that. it 
 	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET | HANDS | FEET | COVERAGE_HEAD //all but eyes/nose, seems fair.
 	blocking_behavior = null
 
+// TA EDIT START
+/obj/item/clothing/suit/roguetown/armor/regenerating/skin/disciple/lirvas/unarmed
+	blocking_behavior = SAMEWEAR
+
+/obj/item/clothing/suit/roguetown/armor/regenerating/skin/disciple/lirvas/unarmed/chest
+	name = "hardened chest scales"
+	desc = "An inner layer of scales hardened by Lirvan rituo."
+	body_parts_covered = COVERAGE_VEST
+	body_parts_inherent = COVERAGE_VEST
+	armor = ARMOR_BRIGANDINE
+	blocksound = SOFTHIT
+	max_integrity = ARMOR_INT_CHEST_PLATE_BRIGANDINE - ARMOR_INT_CHEST_PLATE_BRIGANDINE_WEIGHT_MODIFIER
+	sellprice = 0
+// TA EDIT END
 
 #define LIRVAN_BLING_FILTER "lirvan_titheaura"
 
@@ -134,7 +158,7 @@ third; SUNSET, little neat ability. it may be buggy. don't quote me on that. it 
 	if(istype(movable, /obj/item/roguecoin))
 		var/obj/item/roguecoin/coin = movable
 		wealth += coin.quantity * coin.sellprice
-	else if(istype(movable, /obj/item))
+	else if(istype(movable, /obj/item) && !istype(movable, /obj/item/clothing/suit/roguetown/armor/regenerating/skin/disciple/lirvas/unarmed/chest)) // TA EDIT
 		var/obj/item/item = movable
 		var/item_value = item.get_real_price()
 		if(item_value)
