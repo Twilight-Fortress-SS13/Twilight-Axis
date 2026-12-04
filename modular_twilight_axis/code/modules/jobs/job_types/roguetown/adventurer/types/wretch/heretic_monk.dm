@@ -7,7 +7,7 @@
 	class_select_category = CLASS_CAT_CLERIC
 	category_tags = list(CTAG_WRETCH)
 	traits_applied = list(TRAIT_RITUALIST, TRAIT_CRITICAL_RESISTANCE, TRAIT_NOPAINSTUN)
-	maximum_possible_slots = 1
+	maximum_possible_slots = 2
 	//+9 weighted stat total. Atgervi Shaman's stats 1:1.
 	subclass_stats = list(
 		STATKEY_STR = 3,
