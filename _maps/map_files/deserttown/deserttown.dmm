@@ -19099,8 +19099,11 @@
 /turf/open/floor/rogue/dirt/road/desert,
 /area/rogue/under/town/sewer/alashur)
 "dva" = (
-/obj/structure/roguemachine/mossmother/travel,
-/turf/open/floor/rogue/dirt/desert,
+/obj/structure/roguemachine/mossmother/travel{
+	pixel_x = -36;
+	pixel_y = -30
+	},
+/turf/closed/mineral/rogue/sandstone,
 /area/rogue/outdoors/desertzoomerzone)
 "dve" = (
 /obj/effect/spawner/lootdrop/ancient_equipment_spawner,
@@ -34977,6 +34980,12 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/under/cave/skeletoncrypt)
+"gsw" = (
+/turf/closed/wall/mineral/rogue/sandstone{
+	color = "#545454";
+	climbdiff = 2
+	},
+/area/rogue/outdoors/caves)
 "gsx" = (
 /obj/item/chair/stool/bar/rogue/crafted,
 /turf/open/floor/rogue/blocks,
@@ -54201,7 +54210,10 @@
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/cave)
 "jKr" = (
-/obj/structure/roguemachine/mossmother/travel,
+/obj/structure/roguemachine/mossmother/travel{
+	pixel_x = -38;
+	pixel_y = -30
+	},
 /turf/open/floor/rogue/darkpath{
 	color = "#c4abff"
 	},
@@ -86619,6 +86631,14 @@
 	},
 /turf/open/floor/carpet/royalblack,
 /area/rogue/under/dungeon/desert_pyramid)
+"pvH" = (
+/obj/structure/flora/roguegrass,
+/obj/structure/roguemachine/mossmother/travel{
+	pixel_x = -19;
+	pixel_y = -29
+	},
+/turf/open/floor/rogue/dirt/desert,
+/area/rogue/outdoors/desertdeep)
 "pvI" = (
 /obj/structure/closet/crate/chest/wicker,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
@@ -96431,7 +96451,7 @@
 /area/rogue/under/town/sewer/alashur)
 "rha" = (
 /obj/structure/fluff/traveltile/magicportal{
-	aportalgoesto = "time5";
+	aportalgoesto = "time7";
 	aportalid = "time4"
 	},
 /turf/open/floor/rogue/lightpath,
@@ -96886,6 +96906,22 @@
 	lockid = "merc"
 	},
 /obj/item/storage/belt/rogue/pouch,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/needle/thorn,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
+/obj/item/natural/bundle/cloth/bandage/full,
 /turf/open/floor/rogue/tile/brownbrick{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
@@ -119068,7 +119104,7 @@
 "vda" = (
 /obj/structure/fluff/traveltile/magicportal{
 	aportalgoesto = "time5";
-	aportalid = "time5"
+	aportalid = "time7"
 	},
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/desertdeepwest/above)
@@ -265046,9 +265082,9 @@ wPj
 jpC
 jpC
 jpC
-jpC
+gsw
 sSl
-jpC
+gsw
 jpC
 jpC
 jpC
@@ -266967,7 +267003,7 @@ kvr
 kvr
 ydN
 ydN
-axQ
+pvH
 scE
 eWR
 eWR
@@ -493624,8 +493660,8 @@ jdJ
 jdJ
 jdJ
 xQC
-xQC
 jKr
+xQC
 xCy
 uiX
 uiX
@@ -498213,7 +498249,7 @@ boO
 jdJ
 jdJ
 xCy
-dva
+xCy
 xCy
 xCy
 xCy
@@ -498524,7 +498560,7 @@ gkz
 boO
 jdJ
 jdJ
-jdJ
+dva
 dwe
 dwe
 dwe
@@ -514078,9 +514114,9 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -514388,13 +514424,13 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -514700,13 +514736,13 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -515011,15 +515047,15 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -515323,15 +515359,15 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -515635,15 +515671,15 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -515948,13 +515984,13 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -516260,13 +516296,13 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
@@ -516574,9 +516610,9 @@ ujh
 ujh
 ujh
 ujh
-ujh
-ujh
-ujh
+nJv
+nJv
+nJv
 ujh
 ujh
 ujh
