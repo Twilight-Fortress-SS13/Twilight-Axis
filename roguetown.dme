@@ -4685,6 +4685,7 @@
 #include "modular_deserttown\desertstuff.dm"
 #include "modular_deserttown\desertwalls.dm"
 #include "modular_deserttown\desertweapons.dm"
+#include "modular_deserttown\enslavement_preference.dm"
 #include "modular_deserttown\hyena.dm"
 #include "modular_deserttown\political_factions.dm"
 #include "modular_twilight_axis\code\controllers\subsystem\rogue\regional_threat\deserttown.dm"
