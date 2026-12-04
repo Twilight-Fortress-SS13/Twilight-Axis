@@ -97,7 +97,7 @@
 	subclass_virtues = list(/datum/virtue/utility/riding)
 
 	category_tags = list(CTAG_CATAPHRACT)
-	traits_applied = list(TRAIT_HEAVYARMOR)
+	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_GOODTRAINER)
 	subclass_stats = list(
 		STATKEY_STR = 3,
 		STATKEY_INT = 1,
@@ -183,7 +183,7 @@
 	subclass_virtues = list(/datum/virtue/utility/riding)
 
 	category_tags = list(CTAG_CATAPHRACT)
-	traits_applied = list(TRAIT_HEAVYARMOR)
+	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_GOODTRAINER)
 	subclass_stats = list(
 		STATKEY_STR = 1,
 		STATKEY_INT = 1,
@@ -250,7 +250,7 @@
 
 	subclass_virtues = list(/datum/virtue/utility/riding)
 
-	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_DODGEEXPERT)
+	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_DODGEEXPERT, TRAIT_GOODTRAINER)
 	category_tags = list(CTAG_CATAPHRACT)
 	subclass_stats = list(
 		STATKEY_STR = 2,
