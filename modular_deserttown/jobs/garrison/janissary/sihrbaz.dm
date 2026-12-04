@@ -35,14 +35,14 @@
 	shirt = /obj/item/clothing/suit/roguetown/shirt/robe/bisht/red
 	head = /obj/item/clothing/head/roguetown/turban/red
 	r_hand = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine
-	choose_staff(H, /obj/item/roguegem/diamond, SLOT_BACK_L) // TA EDIT (Реворк магических имплементов)
+	choose_staff(H, /obj/item/roguegem/ruby, SLOT_BACK_L)
 	beltl = /obj/item/rogueweapon/scabbard/sword
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/special
 	backpack_contents = list(
 		/obj/item/rope/chain = 1,
 		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
 		/obj/item/storage/keyring/manatarms,
-		/obj/item/rogueweapon/spellbook/grand = 1,
+		/obj/item/rogueweapon/spellbook/ruby = 1,
 		/obj/item/chalk = 1,
 		)
 	H.adjust_blindness(-3)

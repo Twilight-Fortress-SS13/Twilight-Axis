@@ -49,7 +49,7 @@
 					/obj/item/needle/thorn = 1,
 					/obj/item/natural/cloth = 1,
 					/obj/item/flashlight/flare/torch = 1,
-					/obj/item/rogueweapon/spellbook/ruby = 1, // TA EDIT (Реворк магических имплементов)
+					/obj/item/rogueweapon/spellbook/ruby = 1,
 					/obj/item/chalk = 1,
 					)
 	mask = /obj/item/clothing/mask/rogue/ragmask/red
@@ -57,7 +57,7 @@
 	head = /obj/item/clothing/head/roguetown/turban/tan
 	id = /obj/item/mattcoin
 
-	choose_staff(H, /obj/item/roguegem/ruby, SLOT_HANDS) // TA EDIT (Реворк магических имплементов)
+	choose_staff(H, /obj/item/roguegem/ruby, SLOT_HANDS)
 	if(H.age == AGE_OLD)
 		head = /obj/item/clothing/head/roguetown/turban/fancypurple
 	if(H.mind)

@@ -2,7 +2,7 @@
 	name = "Lost Gefechtsgelehrter"
 	tutorial = "Когда-то вы гордо называли себя магом. Теперь же вы ещё более жалки чем местные пустынные крысы - единственное, что вас отличает от них - это язык и остатки гордости выпускника Имперской Академии."
 	allowed_sexes = list(MALE, FEMALE)
-	
+
 	outfit = /datum/outfit/job/roguetown/lost_grenzel/lost_mage
 	category_tags = list(CTAG_LOSTGRENZEL)
 	subclass_languages = list(/datum/language/grenzelhoftian)
