@@ -4127,12 +4127,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/outdoors/town/manor/desert)
-"aMv" = (
-/turf/closed/wall/mineral/rogue/sandstone{
-	color = "#545454";
-	climbdiff = 2
-	},
-/area/rogue/outdoors/caves)
 "aMx" = (
 /obj/structure/closet/crate/roguecloset,
 /turf/open/floor/rogue/deserttile{
@@ -19105,8 +19099,11 @@
 /turf/open/floor/rogue/dirt/road/desert,
 /area/rogue/under/town/sewer/alashur)
 "dva" = (
-/obj/structure/roguemachine/mossmother/travel,
-/turf/open/floor/rogue/dirt/desert,
+/obj/structure/roguemachine/mossmother/travel{
+	pixel_x = -36;
+	pixel_y = -30
+	},
+/turf/closed/mineral/rogue/sandstone,
 /area/rogue/outdoors/desertzoomerzone)
 "dve" = (
 /obj/effect/spawner/lootdrop/ancient_equipment_spawner,
@@ -34983,6 +34980,12 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/under/cave/skeletoncrypt)
+"gsw" = (
+/turf/closed/wall/mineral/rogue/sandstone{
+	color = "#545454";
+	climbdiff = 2
+	},
+/area/rogue/outdoors/caves)
 "gsx" = (
 /obj/item/chair/stool/bar/rogue/crafted,
 /turf/open/floor/rogue/blocks,
@@ -43783,15 +43786,6 @@
 	},
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/town/bath/desert)
-"hSY" = (
-/obj/structure/roguemachine/mossmother/travel{
-	pixel_x = -38;
-	pixel_y = -30
-	},
-/turf/open/floor/rogue/darkpath{
-	color = "#c4abff"
-	},
-/area/rogue/outdoors/desertzoomerzone)
 "hTa" = (
 /obj/effect/decal/remains/wolf,
 /turf/open/floor/rogue/cobble,
@@ -54216,13 +54210,14 @@
 /turf/open/floor/rogue/lightpath,
 /area/rogue/under/cave)
 "jKr" = (
-/obj/structure/flora/roguegrass,
 /obj/structure/roguemachine/mossmother/travel{
-	pixel_x = -19;
-	pixel_y = -29
+	pixel_x = -38;
+	pixel_y = -30
 	},
-/turf/open/floor/rogue/dirt/desert,
-/area/rogue/outdoors/desertdeep)
+/turf/open/floor/rogue/darkpath{
+	color = "#c4abff"
+	},
+/area/rogue/outdoors/desertzoomerzone)
 "jKs" = (
 /obj/structure/fluff/pillow/black{
 	dir = 8
@@ -86636,6 +86631,14 @@
 	},
 /turf/open/floor/carpet/royalblack,
 /area/rogue/under/dungeon/desert_pyramid)
+"pvH" = (
+/obj/structure/flora/roguegrass,
+/obj/structure/roguemachine/mossmother/travel{
+	pixel_x = -19;
+	pixel_y = -29
+	},
+/turf/open/floor/rogue/dirt/desert,
+/area/rogue/outdoors/desertdeep)
 "pvI" = (
 /obj/structure/closet/crate/chest/wicker,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
@@ -96448,7 +96451,7 @@
 /area/rogue/under/town/sewer/alashur)
 "rha" = (
 /obj/structure/fluff/traveltile/magicportal{
-	aportalgoesto = "time5";
+	aportalgoesto = "time7";
 	aportalid = "time4"
 	},
 /turf/open/floor/rogue/lightpath,
@@ -119101,7 +119104,7 @@
 "vda" = (
 /obj/structure/fluff/traveltile/magicportal{
 	aportalgoesto = "time5";
-	aportalid = "time5"
+	aportalid = "time7"
 	},
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/desertdeepwest/above)
@@ -265079,9 +265082,9 @@ wPj
 jpC
 jpC
 jpC
-aMv
+gsw
 sSl
-aMv
+gsw
 jpC
 jpC
 jpC
@@ -267000,7 +267003,7 @@ kvr
 kvr
 ydN
 ydN
-jKr
+pvH
 scE
 eWR
 eWR
@@ -493657,7 +493660,7 @@ jdJ
 jdJ
 jdJ
 xQC
-hSY
+jKr
 xQC
 xCy
 uiX
@@ -498245,7 +498248,7 @@ gkz
 boO
 jdJ
 jdJ
-dva
+xCy
 xCy
 xCy
 xCy
@@ -498557,7 +498560,7 @@ gkz
 boO
 jdJ
 jdJ
-jdJ
+dva
 dwe
 dwe
 dwe
