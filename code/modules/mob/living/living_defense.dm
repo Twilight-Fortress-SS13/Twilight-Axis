@@ -474,7 +474,14 @@
 	var/clickcd = CLICK_CD_MELEE
 	if(src != user && !isanimal(src))
 		clickcd = CLICK_CD_WRESTLING
-	user.changeNext_move(clickcd)
+	// TA EDIT START
+	var/skip_clickcd = FALSE
+	if(iscarbon(src) && !HAS_TRAIT(src, TRAIT_NOPAIN))
+		var/mob/living/carbon/pain_src = src
+		skip_clickcd = pain_threshold > 0 && pain_src.get_complex_pain() >= pain_threshold
+	if(!skip_clickcd)
+		user.changeNext_move(clickcd)
+	// TA EDIT END
 	var/skill_diff = 0
 	var/combat_modifier = 1
 	skill_diff += (user.get_skill_level(/datum/skill/combat/wrestling))
