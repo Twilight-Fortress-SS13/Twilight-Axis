@@ -4066,13 +4066,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/town/desert)
-"aLG" = (
-/obj/structure/mineral_door/wood/donjon/stone{
-	lockid = "church";
-	locked = 1
-	},
-/turf/open/floor/rogue/blocks/stonered,
-/area/rogue/indoors/town/church/basement)
 "aLJ" = (
 /obj/structure/table/wood{
 	icon_state = "tablewood1"
@@ -28278,11 +28271,12 @@
 /turf/open/floor/rogue/deserttempletile,
 /area/rogue/outdoors/caves)
 "feD" = (
-/obj/structure/hotspring{
-	icon_state = "lilypetals2"
+/obj/structure/flora/roguegrass,
+/mob/living/simple_animal/hostile/retaliate/rogue/fox/guildpet{
+	name = "Vasilisa"
 	},
-/turf/open/water/cleanshallow,
-/area/rogue/indoors/town/grove)
+/turf/open/floor/rogue/desert_grass,
+/area/rogue/druidsgrove)
 "feF" = (
 /obj/structure/fluff/railing/border{
 	dir = 1
@@ -35344,13 +35338,6 @@
 /obj/structure/fluff/templedebris/debris4,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/outdoors/desertdeepwest/above)
-"gvd" = (
-/obj/structure/flora/roguegrass,
-/mob/living/simple_animal/hostile/retaliate/rogue/fox/guildpet{
-	name = "Vasilisa"
-	},
-/turf/open/floor/rogue/desert_grass,
-/area/rogue/druidsgrove)
 "gvf" = (
 /obj/structure/table/church{
 	icon_state = "churchtable_end"
@@ -41314,6 +41301,12 @@
 	},
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/dungeon/alLuqmani)
+"huZ" = (
+/obj/structure/bars/passage/shutter{
+	redstone_id = "keeperchurch"
+	},
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/indoors/town/church/basement)
 "hvn" = (
 /obj/structure/bed/rogue/shit,
 /turf/open/floor/rogue/cobble,
@@ -53360,6 +53353,10 @@
 /obj/structure/closet/crate/roguecloset,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/indoors/town/desert/warden)
+"jCh" = (
+/obj/structure/closet/dirthole/closed/loot,
+/turf/open/floor/rogue/dirt/road/desert,
+/area/rogue/outdoors/desert)
 "jCi" = (
 /obj/effect/decal/duneedge{
 	dir = 1
@@ -66042,10 +66039,6 @@
 /obj/structure/chair/bench,
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/town/manor/desert/roofs)
-"lQu" = (
-/obj/structure/closet/dirthole/closed/loot,
-/turf/open/floor/rogue/dirt/road/desert,
-/area/rogue/outdoors/desert)
 "lQw" = (
 /obj/structure/roguerock{
 	pixel_x = -11;
@@ -78668,11 +78661,11 @@
 /turf/open/floor/carpet/stellar,
 /area/rogue/indoors/town/magician/desert)
 "obP" = (
-/obj/structure/bars/passage/shutter{
-	redstone_id = "keeperchurch"
+/obj/structure/hotspring{
+	icon_state = "lilypetals2"
 	},
-/turf/open/floor/rogue/metal/barograte,
-/area/rogue/indoors/town/church/basement)
+/turf/open/water/cleanshallow,
+/area/rogue/indoors/town/grove)
 "oca" = (
 /obj/structure/mineral_door/wood/deadbolt{
 	dir = 4
@@ -84500,6 +84493,12 @@
 /area/rogue/outdoors/town/manor/desert/roofs)
 "pat" = (
 /obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/corner,
+/obj/structure/fluff/railing/corner{
+	dir = 6;
+	pixel_x = -24;
+	pixel_y = 0
+	},
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/town/church/basement)
 "pav" = (
@@ -104559,6 +104558,13 @@
 	},
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town/manor/desert)
+"sCG" = (
+/obj/structure/mineral_door/wood/donjon/stone{
+	lockid = "church";
+	locked = 1
+	},
+/turf/open/floor/rogue/blocks/stonered,
+/area/rogue/indoors/town/church/basement)
 "sCH" = (
 /obj/effect/decal/edge_corner/desert_gray{
 	icon_state = "border"
@@ -125625,13 +125631,6 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/outdoors/desertdeepwest/above)
-"wmE" = (
-/obj/effect/decal/carpet/fur/small{
-	pixel_x = 1;
-	pixel_y = 20
-	},
-/turf/open/floor/rogue/naturalstone/sandstone,
-/area/rogue/indoors/town/grove)
 "wmJ" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /turf/open/floor/rogue/desert_grass,
@@ -129337,6 +129336,13 @@
 	},
 /turf/open/floor/rogue/woodturned,
 /area/rogue/indoors/town/tavern/desert)
+"wWI" = (
+/obj/effect/decal/carpet/fur/small{
+	pixel_x = 1;
+	pixel_y = 20
+	},
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/indoors/town/grove)
 "wWN" = (
 /obj/structure/spider/stickyweb,
 /obj/structure/spider/stickyweb{
@@ -220694,7 +220700,7 @@ pbN
 pbN
 bOV
 bOV
-feD
+obP
 ceQ
 ceQ
 ceQ
@@ -221008,7 +221014,7 @@ teL
 bOV
 ceQ
 ceQ
-feD
+obP
 ceQ
 ceQ
 ceQ
@@ -221323,7 +221329,7 @@ ceQ
 ceQ
 ceQ
 eqg
-feD
+obP
 ceQ
 pbN
 pbN
@@ -222259,7 +222265,7 @@ eqg
 bOV
 ceQ
 ceQ
-feD
+obP
 ceQ
 ceQ
 bjG
@@ -222567,7 +222573,7 @@ pbN
 pbN
 pbN
 ijR
-wmE
+wWI
 eqg
 bOV
 ceQ
@@ -222884,7 +222890,7 @@ eqg
 bOV
 ceQ
 ceQ
-feD
+obP
 ceQ
 bjG
 pbN
@@ -333517,7 +333523,7 @@ lEA
 lEA
 lEA
 lEA
-aLG
+sCG
 lEA
 gDC
 pnG
@@ -334761,7 +334767,7 @@ oBZ
 bin
 gzr
 bin
-obP
+huZ
 xAU
 oCJ
 xAU
@@ -335073,7 +335079,7 @@ lEA
 aqV
 bin
 bin
-obP
+huZ
 xAU
 xAU
 xAU
@@ -347379,7 +347385,7 @@ vUW
 vUW
 nNx
 vUW
-gvd
+feD
 aOT
 aOT
 cdM
@@ -483061,7 +483067,7 @@ myT
 myT
 nrK
 nrK
-kCh
+eQK
 kCh
 kCh
 nrK
@@ -483368,13 +483374,13 @@ eMy
 cRY
 hWH
 nrK
-lQu
+jCh
 kCh
 sbK
 kCh
 swC
 kCh
-kCh
+eQK
 swC
 nrK
 dQA
@@ -483681,14 +483687,14 @@ adk
 kCh
 kCh
 kCh
+eQK
 kCh
 kCh
+eQK
+eQK
 kCh
 kCh
-kCh
-kCh
-kCh
-kCh
+eQK
 dQA
 dQA
 dQA
@@ -484304,11 +484310,11 @@ eMy
 eMy
 eMy
 myT
+eQK
 kCh
+eQK
 kCh
-kCh
-kCh
-kCh
+fLz
 kCh
 kCh
 kCh
@@ -484619,11 +484625,11 @@ myT
 kCh
 kCh
 sbK
-kCh
+eQK
 swC
+eQK
 kCh
-kCh
-kCh
+eQK
 nrK
 dQA
 dQA
@@ -484929,13 +484935,13 @@ eMy
 vAO
 nrK
 swC
+eQK
 kCh
 kCh
 kCh
-kCh
-kCh
+eQK
 sbK
-kCh
+eQK
 myT
 dQA
 dQA
@@ -485245,7 +485251,7 @@ kCh
 swC
 kCh
 sbK
-kCh
+eQK
 kCh
 swC
 nrK
