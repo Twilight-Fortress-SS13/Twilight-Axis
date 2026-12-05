@@ -12,6 +12,25 @@
 	display_category = ITEM_CAT_DECORATION
 	craftdiff = SKILL_LEVEL_EXPERT
 
+/datum/anvil_recipe/valuables/tennite_censer
+	name = "Censer of the Ten"
+	category = "Gold"
+	req_bar = /obj/item/ingot/gold
+	additional_items = list(
+		/obj/item/ingot/gold,
+		/obj/item/ingot/gold,
+		/obj/item/ingot/gold,
+		/obj/item/ingot/steelholy,
+		/obj/item/roguegem/blue,
+		/obj/item/natural/silk,
+		/obj/item/natural/silk
+	)
+	created_item = /obj/item/flashlight/flare/torch/lantern/tennite_censer
+	display_category = ITEM_CAT_VALUABLES_HOLY
+	craftdiff = SKILL_LEVEL_LEGENDARY
+	required_patron = /datum/patron/divine/malum
+	required_skill_level = SKILL_LEVEL_LEGENDARY
+
 /datum/anvil_recipe/valuables/silver
 	name = "Statue, Silver"
 	category = "Silver"
