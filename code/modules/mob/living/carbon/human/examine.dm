@@ -930,12 +930,18 @@
 		if(fake_title) // TA EDIT START
 			used_title = fake_title
 			display_as_wanderer = FALSE // TA EDIT END
+		var/pq_sapling_html = "" // TA EDIT START
+		if(can_show_pq_sapling(user) && user.client)
+			var/datum/asset/badge = get_asset_datum(/datum/asset/simple/pq_sapling)
+			badge.send(user.client)
+			var/sapling_asset = SSassets.transport.get_asset_url("pq-sapling.png")
+			pq_sapling_html = {" <img src="[sapling_asset]" width="12" height="12" style="vertical-align:middle" title="They're new to these lands." alt="They're new to these lands.">"} // TA EDIT END
 		if(display_as_wanderer)
-			. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the wandering [race_name]."))
+			. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the wandering [race_name].[pq_sapling_html]"))
 		else if(used_title)
-			. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the [race_name] [used_title]."))
+			. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the [race_name] [used_title].[pq_sapling_html]"))
 		else
-			. += (span_info("ø ------------ ø\nThis is the <EM>[used_name]</EM>, the [race_name]."))
+			. += (span_info("ø ------------ ø\nThis is the <EM>[used_name]</EM>, the [race_name].[pq_sapling_html]"))
 
 		if(HN && HN.identity.name == "Unknown")
 			. += (span_redtext("Surely they must have a name, but... I can't seem to recall it?")) // freaky
