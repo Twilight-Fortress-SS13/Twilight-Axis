@@ -88,3 +88,9 @@
 				choice_count_visual--
 				spells.Remove(choice)
 
+/datum/action/cooldown/spell/undivided/undivided_battlecry
+	cooldown_time = 6 MINUTES
+	charge_required = FALSE
+	charge_time = 0
+	charge_slowdown = 0
+	charge_swingdelay_type = 1
