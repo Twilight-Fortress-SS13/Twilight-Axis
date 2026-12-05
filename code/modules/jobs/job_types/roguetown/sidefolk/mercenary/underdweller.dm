@@ -13,7 +13,7 @@
 		STATKEY_WIL = 2,
 		STATKEY_SPD = 1,
 		STATKEY_STR = 1,
-		STATKEY_LCK = 1
+		STATKEY_LCK = 3
 	)
 	subclass_skills = list(
 		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
@@ -23,7 +23,7 @@
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/alchemy = SKILL_LEVEL_APPRENTICE,	//Gets this for bomb making.
 		/datum/skill/craft/engineering = SKILL_LEVEL_NOVICE,
@@ -44,13 +44,13 @@
 	gloves = /obj/item/clothing/gloves/roguetown/chain
 	mask = /obj/item/clothing/mask/rogue/ragmask
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/lord/light
-	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
-	belt = /obj/item/storage/belt/rogue/leather/black		//Should give these guys a unique miners belt at some point..
-	neck = /obj/item/clothing/neck/roguetown/chaincoif
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
+	belt = /obj/item/storage/backpack/rogue/satchel/beltpack		//Should give these guys a unique miners belt at some point..
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
 	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/pick
 	beltr = /obj/item/rogueweapon/huntingknife
 	backl = /obj/item/storage/backpack/rogue/backpack
-	backr = /obj/item/rogueweapon/shield/wood
+	backr = /obj/item/rogueweapon/shield/iron
 	backpack_contents = list(
 		/obj/item/roguekey/mercenary,
 		/obj/item/storage/belt/rogue/pouch/coins/poor,

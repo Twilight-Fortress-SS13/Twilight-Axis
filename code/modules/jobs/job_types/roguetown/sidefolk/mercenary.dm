@@ -51,7 +51,7 @@
 		/datum/advclass/mercenary/rumaclan,
 		/datum/advclass/mercenary/rumaclan_sasu,
 		/datum/advclass/mercenary/hangyaku,
-		/datum/advclass/mercenary/chonin,
+//		/datum/advclass/mercenary/chonin,
 		/datum/advclass/mercenary/steppesman,
 		/datum/advclass/mercenary/warscholar,
 		/datum/advclass/mercenary/warscholar_pontifex,
@@ -140,7 +140,7 @@
 	var/player_count = length(GLOB.joined_player_list)
 	var/ready_player_count = length(GLOB.ready_player_list)
 	var/slots = 4
-	
+
 	var/current_players = (SSticker.current_state == GAME_STATE_PREGAME) ? ready_player_count : player_count
 	if(current_players > 50)
 		var/extra = floor((current_players - 50) / 10)

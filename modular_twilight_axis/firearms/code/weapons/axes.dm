@@ -5,6 +5,7 @@
 	icon = 'modular_twilight_axis/firearms/icons/axes32.dmi'
 	wbalance = WBALANCE_SWIFT
 	gripped_intents = null
+	wlength = WLENGTH_SHORT
 	detail_color = "#FFFFFF"
 	var/picked = FALSE
 
