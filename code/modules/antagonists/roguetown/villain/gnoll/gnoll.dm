@@ -44,6 +44,7 @@
 
 /obj/item/rogueweapon/werewolf_claw/gnoll
 	name = "Gnoll Claw"
+	wbalance = WBALANCE_SWIFT // TA EDIT
 	// We are smarter, we can use our solid, steel-like claws to defend ourselves.
 	wdefense = 5 // TA EDIT - ORIGINAL: 6
 	force = 30 // TA EDIT - ORIGINAL: 27
