@@ -4184,6 +4184,7 @@
 #include "modular_twilight_axis\code\modules\roguetown\roguejobs\blacksmith\auto\auto_sawmill.dm"
 #include "modular_twilight_axis\code\modules\roguetown\roguejobs\blacksmith\auto\auto_stonecutter.dm"
 #include "modular_twilight_axis\code\modules\roguetown\roguemachine\scomm.dm"
+#include "modular_twilight_axis\code\modules\roguetown\roguemachine\inqports\inqshop.dm"
 #include "modular_twilight_axis\code\modules\spell\spell_types\wizard\aspects\minor\traps.dm"
 #include "modular_twilight_axis\code\modules\spell\spell_types\wizard\aspects\minor\greater_kinesis.dm"
 #include "modular_twilight_axis\code\modules\client\client_procs.dm"
