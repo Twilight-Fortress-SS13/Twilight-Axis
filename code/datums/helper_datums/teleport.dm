@@ -51,6 +51,8 @@
 
 	if(!destturf || !curturf || destturf.is_transition_turf())
 		return FALSE
+	if((!forced || channel == TELEPORT_CHANNEL_MAGIC) && ta_oneway_blocks_magic(curturf, destturf)) // TA EDIT
+		return FALSE // TA EDIT
 
 	var/area/A = get_area(curturf)
 	var/area/B = get_area(destturf)

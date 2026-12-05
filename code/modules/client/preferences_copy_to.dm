@@ -25,6 +25,8 @@
 	var/obj/item/organ/breasts/breast_organ = character.getorganslot(ORGAN_SLOT_BREASTS)
 	if(breast_organ)
 		breast_organ.lactating = lactating
+		var/datum/erp_sex_organ/breasts/sex_breasts = breast_organ.sex_organ
+		sex_breasts?.refresh_from_organ(breast_organ)
 	if(roundstart_checks)
 		if(CONFIG_GET(flag/humans_need_surnames) && ((pref_species.id == "human") || (pref_species.id == "humen")))
 			var/firstspace = findtext(real_name, " ")
@@ -53,7 +55,11 @@
 	character.vampire_hair = vampire_hair
 	character.vampire_ears = vampire_ears
 	character.set_patron(selected_patron)
+	var/datum/political_faction/faction = get_active_political_faction(political_faction) // TA EDIT
+	character.political_faction = faction?.allows_patron(selected_patron) ? faction.id : POLITICAL_FACTION_NEUTRAL
+
 	character.defiant = defiant
+	character.enslavement_preference = dt_enslavement_preference_enabled() ? enslavement_preference : null // TA EDIT
 	character.check_manor_pref = have_manor
 	// done in two loops just in case it matters
 	character.charflaws.Cut()

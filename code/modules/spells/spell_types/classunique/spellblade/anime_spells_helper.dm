@@ -114,7 +114,7 @@ without going through the click pipeline, so spells can deliver weapon-style str
 					if(dismember_chance && prob(dismember_chance))
 						affecting.dismember(damage_type, blade_class, user, def_zone)
 			else
-				target.simple_woundcritroll(blade_class, wound_damage, user, def_zone, crit_message = TRUE, ranged = TRUE)
+				target.simple_woundcritroll(blade_class, wound_damage, user, def_zone, crit_message = TRUE)
 
 	var/attack_verb = "strikes"
 	var/hit_sound
@@ -193,6 +193,8 @@ Returns null on success, or an error string describing the failure. */
 Excludes dest turf from wall checks (you're landing there, not passing through).
 Returns null on success, or an error string. */
 /proc/arcyne_validate_blink_path(turf/start, turf/dest)
+	if(ta_oneway_blocks_magic(start, dest)) // TA EDIT
+		return "I cannot teleport through the magical barrier!" // TA EDIT
 	var/list/turf_list = getline(start, dest)
 	if(length(turf_list) > 0)
 		turf_list.len--

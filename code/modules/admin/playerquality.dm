@@ -110,6 +110,9 @@ GLOBAL_LIST_EMPTY(playerquality_cache)
 			return "<span style='color: #ff00ff;'>Shitter</span>"
 		return "Normal"
 
+/proc/qualifies_for_pq_sapling(pq) //TA EDIT
+	return isnum(pq) && pq <= 5 //TA EDIT
+
 /proc/adjust_playerquality(amt, key, admin, reason)
 	var/client/admin_client = playerquality_admin_client(admin)
 	if(admin_client && !can_adjust_playerquality(admin_client, TRUE))
@@ -127,6 +130,9 @@ GLOBAL_LIST_EMPTY(playerquality_cache)
 	fdel(json_file)
 	WRITE_FILE(json_file, json_encode(json))
 	GLOB.playerquality_cache -= key
+	var/client/pq_client = GLOB.directory[key] //TA EDIT START
+	if(pq_client)
+		pq_client.has_pq_sapling = qualifies_for_pq_sapling(curpq) //TA EDIT END
 
 	if(reason || admin)
 		var/thing = ""
@@ -214,6 +220,7 @@ GLOBAL_LIST_EMPTY(playerquality_cache)
 	if(!fexists(full_path))
 		to_chat(usr, span_boldwarning("User does not exist."))
 		return
+	log_admin_view(GLOB.directory[canonical_ckey] || canonical_ckey, "had their PQ history viewed")
 	var/popup_window_data = "<center>[canonical_ckey]</center>" // TA EDIT
 	popup_window_data += "<center>PQ: [get_playerquality(canonical_ckey, TRUE)] ([get_playerquality(canonical_ckey, FALSE)])</center>" // TA EDIT
 	popup_window_data += "<center><a href='?_src_=holder;[HrefToken()];cursemenu=[canonical_ckey]'>CURSES</a></center>" // TA EDIT

@@ -18,7 +18,6 @@
 	advclass_cat_rolls = list(CTAG_ROYALKNIGHT = 20)
 	job_traits = list(TRAIT_NOBLE, TRAIT_STEELHEARTED, TRAIT_EXPERT_HUNTER)
 	give_bank_account = TRUE
-	noble_income = 10
 	min_pq = 10
 	max_pq = null
 	round_contrib_points = 2
@@ -128,7 +127,7 @@
 				r_hand = /obj/item/rogueweapon/mace/goden/steel
 			if("Battle Axe & Shield")
 				r_hand = /obj/item/rogueweapon/stoneaxe/battle
-				backl = /obj/item/rogueweapon/shield/kite
+				backl = /obj/item/rogueweapon/shield/tower/metal
 			if("Poleaxe")
 				r_hand = /obj/item/rogueweapon/greataxe/steel/knight
 				backl = /obj/item/rogueweapon/scabbard/gwstrap
@@ -144,17 +143,17 @@
 			if("Longsword & Shield")
 				beltl = /obj/item/rogueweapon/scabbard/sword/noble
 				r_hand = /obj/item/rogueweapon/sword/long
-				backl = /obj/item/rogueweapon/shield/kite
+				backl = /obj/item/rogueweapon/shield/tower/metal
 			if("Flail & Shield")
-				beltr = /obj/item/rogueweapon/flail/steel
-				backl = /obj/item/rogueweapon/shield/kite
+				beltr = /obj/item/rogueweapon/flail/sflail
+				backl = /obj/item/rogueweapon/shield/tower/metal
 			if("Warhammer & Shield")
 				beltr = /obj/item/rogueweapon/mace/warhammer/steel
-				backl = /obj/item/rogueweapon/shield/kite
+				backl = /obj/item/rogueweapon/shield/tower/metal
 			if("Sabre & Shield")
 				beltl = /obj/item/rogueweapon/scabbard/sword/noble
 				r_hand = /obj/item/rogueweapon/sword/sabre
-				backl = /obj/item/rogueweapon/shield/kite
+				backl = /obj/item/rogueweapon/shield/tower/metal
 
 	if(H.mind)
 		var/helmets = list(

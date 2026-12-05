@@ -54,6 +54,7 @@
 	panel = "Spells"
 	click_to_activate = TRUE
 	unset_after_click = FALSE
+	selectable_on_cooldown = TRUE
 
 	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION
 	var/primary_resource_type = SPELL_COST_STAMINA
@@ -825,7 +826,7 @@
 	var/turf/epicenter = get_turf(center)
 	if(!epicenter || isnull(impact_radius))
 		return
-	for(var/turf/affected in range(impact_radius, epicenter))
+	for(var/turf/affected in ta_oneway_magic_range(impact_radius, epicenter)) // TA EDIT
 		. += affected
 
 /proc/get_visible_area_turfs(turf/center, radius)
@@ -834,7 +835,7 @@
 		return
 	var/list/visible = get_hear(radius, center)
 	for(var/turf/T in range(radius, center))
-		if(T in visible)
+		if((T in visible) && !ta_oneway_blocks_magic(center, T)) // TA EDIT
 			. += T
 
 /**
@@ -862,11 +863,21 @@
 // Defer to any of the cast chain procs instead.
 /datum/action/cooldown/spell/Activate(atom/target)
 	SHOULD_NOT_OVERRIDE(TRUE)
+	// TA EDIT START
+	if(ta_oneway_blocks_magic(owner, target))
+		owner.balloon_alert(owner, "blocked by a magical barrier!")
+		if(charge_required)
+			cancel_casting()
+		return FALSE // TA EDIT END
 
 	// Pre-casting of the spell
 	// Pre-cast is the very last chance for a spell to cancel
 	// Stuff like target input can go here.
 	var/precast_result = before_cast(target)
+	// TA EDIT START
+	if(ta_oneway_blocks_magic(owner, target))
+		owner.balloon_alert(owner, "blocked by a magical barrier!")
+		precast_result |= SPELL_CANCEL_CAST // TA EDIT END
 	if(precast_result & SPELL_CANCEL_CAST)
 		if(charge_required)
 			cancel_casting()
@@ -1373,6 +1384,11 @@
 			SW = living_owner.has_status_effect(/datum/status_effect/swingdelay/disrupt)
 	if(SW && SW.duration != -1)
 		SW.duration = max(SW.duration, world.time + (charge_swingdelay_duration || 20))
+
+/datum/action/cooldown/spell/proc/is_committed_channel()
+	if(charge_swingdelay_type == SWINGDELAY_NORMAL)
+		return FALSE
+	return currently_charging || charged
 
 /// Bypass the straining / mouse hold mechanics for NPC
 /datum/action/cooldown/spell/proc/is_held_ready()
@@ -2148,6 +2164,8 @@
 			continue
 		if(!shares_fellowship(clicker, candidate))
 			continue
+		if(ta_oneway_blocks_magic(clicker, candidate)) // TA EDIT
+			continue // TA EDIT
 		var/dist = get_dist(clicker, candidate)
 		if(dist < nearest_dist)
 			nearest_dist = dist

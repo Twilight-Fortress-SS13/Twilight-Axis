@@ -323,7 +323,7 @@
 	switch(L.incorporeal_move)
 		if(INCORPOREAL_MOVE_BASIC)
 			var/T = get_step(L,direct)
-			if(T)
+			if(T && !ta_oneway_blocks_magic(L, T)) // TA EDIT
 				L.forceMove(T)
 			L.setDir(direct)
 		if(INCORPOREAL_MOVE_SHADOW)
@@ -354,7 +354,7 @@
 					else
 						return
 				var/target = locate(locx,locy,mobloc.z)
-				if(target)
+				if(target && !ta_oneway_blocks_magic(L, target)) // TA EDIT
 					L.loc = target
 					var/limit = 2//For only two trailing shadows.
 					for(var/turf/T in getline(mobloc, L.loc))
@@ -365,12 +365,16 @@
 			else
 				new /obj/effect/temp_visual/dir_setting/ninja/shadow(mobloc, L.dir)
 				var/T = get_step(L,direct)
-				if(T)
+				if(T && !ta_oneway_blocks_magic(L, T)) // TA EDIT
 					L.forceMove(T)
 			L.setDir(direct)
 		if(INCORPOREAL_MOVE_JAUNT) //Incorporeal move, but blocked by holy-watered tiles and salt piles.
 			var/turf/open/floor/stepTurf = get_step(L, direct)
 			if(stepTurf)
+				// TA EDIT START
+				if(ta_oneway_blocks_magic(L, stepTurf))
+					to_chat(L, span_warning("A magical barrier blocks my path!"))
+					return // TA EDIT END
 				for(var/obj/effect/decal/cleanable/food/salt/S in stepTurf)
 					to_chat(L, "<span class='warning'>[S] bars your passage!</span>")
 					return

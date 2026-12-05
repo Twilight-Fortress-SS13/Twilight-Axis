@@ -365,13 +365,11 @@
 	miracle = TRUE
 	devotion_cost = 100
 
-GLOBAL_LIST_EMPTY(TAarenafolks) // we're just going to use a list and add to it. Since /entered doesnt work on teleported mobs.
-
 /obj/effect/proc_holder/spell/invoked/TAchallenge/cast(list/targets, mob/living/user)
 	var/area/rogue/indoors/ravoxarena/thearena = GLOB.areas_by_type[/area/rogue/indoors/ravoxarena]
 	var/turf/challengerspawnpoint
 	var/turf/challengedspawnpoint
-	var/arenacount = GLOB.TAarenafolks.len
+	var/arenacount = GLOB.arenafolks.len
 	if(arenacount >= 2)
 		to_chat(user, span_italics("The arena is not yet ready for the next trial! Wait your turn!"))
 		revert_cast()
@@ -416,8 +414,8 @@ GLOBAL_LIST_EMPTY(TAarenafolks) // we're just going to use a list and add to it.
 
 	do_teleport(user, challengerspawnpoint)
 	do_teleport(target, challengedspawnpoint)
-	GLOB.TAarenafolks += user
-	GLOB.TAarenafolks += target
+	GLOB.arenafolks += user
+	GLOB.arenafolks += target
 	storedchallengerturf.visible_message((span_cult("[user] calls upon the Ravoxian rite of Trial! [target] and [user] are brought to Trial!")))
 
 	new /obj/structure/fluff/ravox/challenger/recall(storedchallengerturf)

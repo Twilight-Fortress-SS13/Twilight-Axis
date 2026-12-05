@@ -34,6 +34,7 @@
 		revert_cast()
 		return FALSE
 
+	var/datum/mind/lich_mind = user.mind // TA EDIT
 	var/list/candidates = pollGhostCandidates("Do you want to play as a Lich's skeleton?", ROLE_LICH_SKELETON, null, null, 10 SECONDS, POLL_IGNORE_LICH_SKELETON)
 	if(!LAZYLEN(candidates))
 		var/message = "The depths are hollow."
@@ -56,12 +57,15 @@
 
 	var/mob/living/carbon/human/species/skeleton/no_equipment/target = new /mob/living/carbon/human/species/skeleton/no_equipment(T)
 	target.key = C.key
+	if(target.mind && lich_mind) // TA EDIT
+		target.mind.lich_command_master = WEAKREF(lich_mind) // TA EDIT
 	SSjob.EquipRank(target, "Fortified Skeleton", TRUE)
 	target.copy_known_languages_from(user, TRUE)
 	target.visible_message(span_warning("[target]'s eyes light up with an eerie glow!"))
+	record_round_statistic(STATS_DEADITES_WOKEN_UP)
 	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living/carbon/human, choose_name_popup), "FORTIFIED SKELETON"), 3 SECONDS)
-	//TA_EDIT addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living/carbon/human, choose_pronouns_and_body)), 7 SECONDS)
-	//TA_EDIT addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living/carbon/human, select_skeleton_features)), 7 SECONDS)
+	add_verb(target, /mob/living/carbon/human/verb/choose_pronoun_body_verb)
+	add_verb(target, /mob/living/carbon/human/verb/select_skeleton_features_verb)
 	target.mind.AddSpell(new /obj/effect/proc_holder/spell/self/suicidebomb/lesser)
 	return TRUE
 
