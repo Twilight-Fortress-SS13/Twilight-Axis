@@ -9,6 +9,7 @@
 	background_icon = 'icons/mob/actions/eoramiracles.dmi'
 	button_icon = 'icons/mob/actions/eoramiracles.dmi'
 	button_icon_state = "curse2"
+	charge_time = 0.5 SECONDS
 	cast_range = 5
 	cooldown_time = 45 SECONDS
 	spell_color = "#b74ae2"
