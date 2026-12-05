@@ -143,7 +143,7 @@
 		Fail("Grip changes modified original intents", __FILE__, __LINE__)
 	user.dropItemToGround(weapon, TRUE)
 
-	var/obj/item/rogueweapon/sword/rapier/foldsword/folding = allocate(/obj/item/rogueweapon/sword/rapier/foldsword)
+	var/obj/item/rogueweapon/sword/rapier/folding/folding = allocate(/obj/item/rogueweapon/sword/rapier/folding)
 	if(!user.put_in_hands(folding, forced = TRUE))
 		return Fail("Could not equip folding sword", __FILE__, __LINE__)
 	folding.extended = FALSE
