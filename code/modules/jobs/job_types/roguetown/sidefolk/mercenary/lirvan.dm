@@ -12,7 +12,7 @@
 
 	subclass_stats = list(
 		STATKEY_STR = 2, //stats roughly equiv to adv, give or take one. when buff is active, they will have more than merc; when inactive, less
-		STATKEY_CON = 2,
+		STATKEY_CON = 1,
 		STATKEY_WIL = 1,
 		STATKEY_PER = 1,
 	)
@@ -264,7 +264,7 @@ third; SUNSET, little neat ability. it may be buggy. don't quote me on that. it 
 	desc = "WEALTH TO POWER; the drakkyr's maw opens. Turn thy gluttony to wrath. Damage scales with wealth."
 	antimagic_allowed = TRUE
 	clothes_req = FALSE
-	recharge_time = 120 SECONDS
+	recharge_time = 10 SECONDS
 	ignore_armor_penalty = TRUE
 	invocations = list("draws 'pon DRAKKYRMAW.")
 	invocation_type = "emote"
