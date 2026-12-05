@@ -503,3 +503,98 @@
 		head = /obj/item/clothing/head/roguetown/helmet/heavy/knight/raneshi_hmamluk
 		r_hand = /obj/item/clothing/head/roguetown/turban/mushir
 		cloak = /obj/item/clothing/cloak/dunestalker
+
+#define DT_RESIDENT_MAP_NAME "Desert Town"
+#define DT_RESIDENT_PROFILE_ID "commoner_al_ashur"
+#define DT_RESIDENT_SEAL_DIWAN "al_ashur_diwan"
+
+/proc/dt_resident_is_desert_town()
+	return SSmapping?.config?.map_name == DT_RESIDENT_MAP_NAME
+
+/proc/dt_resident_is_in_scope(mob/living/carbon/human/user)
+	if(!ishuman(user) || !user.mind)
+		return FALSE
+	var/datum/job/job = SSjob.GetJob(user.job || user.mind.assigned_role)
+	if(!job)
+		return FALSE
+	return job.type == /datum/job/roguetown/villager || job.type == /datum/job/roguetown/adventurer
+
+/proc/dt_resident_should_receive_manuscript(mob/living/carbon/human/user)
+	if(!dt_resident_is_in_scope(user))
+		return FALSE
+	var/datum/job/job = SSjob.GetJob(user.job || user.mind.assigned_role)
+	if(job.type == /datum/job/roguetown/villager)
+		return TRUE
+	return HAS_TRAIT(user, TRAIT_RESIDENT)
+
+/datum/resident_manuscript_map_profile/desert_town/New()
+	. = ..()
+	enabled = TRUE
+	issued_place = "Султанат Аль-Ашур"
+
+/datum/resident_document_role_rule/desert_town_no_manuscript
+	document_type = null
+	priority = 1000
+
+/datum/resident_document_role_rule/desert_town_no_manuscript/matches(mob/living/carbon/human/user)
+	if(!dt_resident_is_desert_town())
+		return FALSE
+	if(!ishuman(user) || !user.mind)
+		return FALSE
+	return !dt_resident_should_receive_manuscript(user)
+
+/datum/resident_document_role_rule/desert_town_towner
+	document_type = /obj/item/book/granter/resident_manuscript/commoner
+	priority = 900
+
+/datum/resident_document_role_rule/desert_town_towner/matches(mob/living/carbon/human/user)
+	if(!dt_resident_is_desert_town())
+		return FALSE
+	if(!ishuman(user) || !user.mind)
+		return FALSE
+	return dt_resident_should_receive_manuscript(user)
+
+/datum/resident_manuscript_seal_rule/al_ashur_diwan
+	key = DT_RESIDENT_SEAL_DIWAN
+	title = "Диван Аль-Ашура"
+	stamper = "Диван Аль-Ашура"
+	priority = RESIDENT_SEAL_PRIORITY_CHANCELLOR
+
+/datum/resident_document_profile/commoner/al_ashur
+	id = DT_RESIDENT_PROFILE_ID
+	display_name = "Подорожная грамота Аль-Ашура"
+	subtitle = "Под печатью старейшины и дивана"
+	description = "Да будет ведомо: предъявитель записан в учётную книгу города Аль-Ашур как простолюдин. Ему дозволено жить среди законного люда Султаната, проходить через городские ворота и вести торг на базарах до истечения срока грамоты. Привилегий хассы и права на дворянский суд эта грамота не даёт."
+	allowed_seals = list("elder", DT_RESIDENT_SEAL_DIWAN)
+	default_commoner_seal_keys = list("elder", DT_RESIDENT_SEAL_DIWAN)
+	default_noble_seal_keys = list(DT_RESIDENT_SEAL_DIWAN)
+
+/obj/item/book/granter/resident_manuscript/proc/dt_apply_al_ashur_profile(new_desc)
+	if(!dt_resident_is_desert_town())
+		return
+	var/datum/resident_document_profile/al_ashur = get_resident_document_profile(DT_RESIDENT_PROFILE_ID)
+	if(!istype(al_ashur, /datum/resident_document_profile/commoner/al_ashur))
+		return
+	document_profile = al_ashur
+	name = al_ashur.display_name
+	if(new_desc)
+		desc = new_desc
+	initialize_seals()
+	if(auto_stamp_seals && is_bound)
+		stamp_default_seals()
+
+/obj/item/book/granter/resident_manuscript/commoner/Initialize()
+	. = ..()
+	if(. == INITIALIZE_HINT_QDEL)
+		return .
+	dt_apply_al_ashur_profile("Потёртая подорожная грамота на дешёвой бумаге с оттиском печати старейшины. Её хватает лишь для простого положения, но стража у ворот Аль-Ашура всё же требует её показать.")
+
+/obj/item/book/granter/resident_manuscript/blank/commoner/Initialize()
+	. = ..()
+	if(. == INITIALIZE_HINT_QDEL)
+		return .
+	dt_apply_al_ashur_profile("Чистый бланк подорожной грамоты Аль-Ашура на дешёвой шершавой бумаге. Впишите имя пером, и старейшина скрепит его своей печатью.")
+
+#undef DT_RESIDENT_MAP_NAME
+#undef DT_RESIDENT_PROFILE_ID
+#undef DT_RESIDENT_SEAL_DIWAN
