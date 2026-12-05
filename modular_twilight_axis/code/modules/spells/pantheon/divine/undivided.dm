@@ -1,0 +1,90 @@
+/datum/action/cooldown/spell/undivided/TAundivided_spellpack
+	name = "Divine Inspiration"
+	desc = "Allows you to pick out 3 miracles from other Divine Gods"
+	fluff_desc = "They protect against the encroaching darkness, when He abandoned us we wept a thousand tears in His name. They liberated us from the sorrow, gave us a path to absolution denied to us - for this we will be grateful and obedient to Their machinations."
+	button_icon_state = "inspiration"
+	sound = 'sound/magic/undivided_bless.ogg'
+	glow_intensity = 0
+
+	click_to_activate = FALSE
+	primary_resource_cost = SPELLCOST_MIRACLE
+	secondary_resource_cost = SPELLCOST_UTILITY_BUFF
+	invocation_type = INVOCATION_NONE
+	charge_required = FALSE
+	cooldown_time = 5 SECONDS
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
+	var/list/undivided_spell_choice = list(
+		// Noc
+		/datum/action/cooldown/spell/darkvision/undivided::name		=/datum/action/cooldown/spell/darkvision/undivided,
+		/datum/action/cooldown/spell/noc/TAenlightenment::name		=/datum/action/cooldown/spell/noc/TAenlightenment,
+		/datum/action/cooldown/spell/noc/TAblindness::name			=/datum/action/cooldown/spell/noc/TAblindness,
+		/datum/action/cooldown/spell/noc/invisibility::name			=/datum/action/cooldown/spell/noc/invisibility,
+		/datum/action/cooldown/spell/noc/TAhidden_rune::name		=/datum/action/cooldown/spell/noc/TAhidden_rune,
+		/datum/action/cooldown/spell/projectile/nite_owl::name		=/datum/action/cooldown/spell/projectile/nite_owl,
+		// Eora
+		/obj/effect/proc_holder/spell/invoked/heartweave::name		=/obj/effect/proc_holder/spell/invoked/heartweave,
+		/datum/action/cooldown/spell/summon_bed/eora::name			=/datum/action/cooldown/spell/summon_bed/eora,
+		/obj/effect/proc_holder/spell/invoked/bless_food::name		=/obj/effect/proc_holder/spell/invoked/bless_food,
+		/obj/effect/proc_holder/spell/invoked/eora_blessing::name	=/obj/effect/proc_holder/spell/invoked/eora_blessing,
+		// Abyssor
+		/obj/effect/proc_holder/spell/invoked/abyssheal::name		=/obj/effect/proc_holder/spell/invoked/abyssheal,
+		/obj/effect/proc_holder/spell/self/abyssor_wind::name		=/obj/effect/proc_holder/spell/self/abyssor_wind,
+		/obj/effect/proc_holder/spell/invoked/abyssor_bends::name	=/obj/effect/proc_holder/spell/invoked/abyssor_bends,
+		/obj/effect/proc_holder/spell/invoked/abyssor_undertow::name 	=/obj/effect/proc_holder/spell/invoked/abyssor_undertow,
+		/datum/action/cooldown/spell/ink_presence::name				=/datum/action/cooldown/spell/ink_presence,
+		// Malum
+		/datum/action/cooldown/spell/malum/hammerfall::name			=/datum/action/cooldown/spell/malum/hammerfall,
+		/datum/action/cooldown/spell/arcyne_forge/miracle::name		=/datum/action/cooldown/spell/arcyne_forge/miracle,
+		// Dendor
+		/obj/effect/proc_holder/spell/targeted/beasttame::name		=/obj/effect/proc_holder/spell/targeted/beasttame,
+		/obj/effect/proc_holder/spell/targeted/blesscrop::name		=/obj/effect/proc_holder/spell/targeted/blesscrop,
+		/datum/action/cooldown/spell/wood_emergence::name	=/datum/action/cooldown/spell/wood_emergence,
+		// Pestra
+		/obj/effect/proc_holder/spell/invoked/attach_bodypart::name	=/obj/effect/proc_holder/spell/invoked/attach_bodypart,
+		/obj/effect/proc_holder/spell/invoked/pestilent_blade::name	=/obj/effect/proc_holder/spell/invoked/pestilent_blade,
+		/obj/effect/proc_holder/spell/invoked/infestation::name		=/obj/effect/proc_holder/spell/invoked/infestation,
+		/obj/effect/proc_holder/spell/invoked/diagnose::name		=/obj/effect/proc_holder/spell/invoked/diagnose,
+		// Ravox
+		/obj/effect/proc_holder/spell/self/TAbalance_immune::name	=/obj/effect/proc_holder/spell/self/TAbalance_immune,
+		/obj/effect/proc_holder/spell/invoked/vendetta::name		=/obj/effect/proc_holder/spell/invoked/vendetta,
+		/obj/effect/proc_holder/spell/self/TAprovocation::name		=/obj/effect/proc_holder/spell/self/TAprovocation,
+		/obj/effect/proc_holder/spell/self/TAbalance_immune::name	=/obj/effect/proc_holder/spell/self/TAbalance_immune,
+		/obj/effect/proc_holder/spell/self/TAdivine_strike::name		=/obj/effect/proc_holder/spell/self/TAdivine_strike,
+		// Necra
+		/obj/effect/proc_holder/spell/self/locate_dead::name			=/obj/effect/proc_holder/spell/self/locate_dead,
+		/obj/effect/proc_holder/spell/invoked/avert::name				=/obj/effect/proc_holder/spell/invoked/avert,
+		/obj/effect/proc_holder/spell/invoked/raise_spirits_vengeance::name		= /obj/effect/proc_holder/spell/invoked/raise_spirits_vengeance,
+		// Xylix
+		/obj/effect/proc_holder/spell/invoked/xylixlian_luck::name	=/obj/effect/proc_holder/spell/invoked/xylixlian_luck,
+		// Astrata
+		/datum/action/cooldown/spell/projectile/sacred_flame::name	=/datum/action/cooldown/spell/projectile/sacred_flame,
+		/obj/effect/proc_holder/spell/self/TAastrata_fireresist::name	= /obj/effect/proc_holder/spell/self/TAastrata_fireresist,
+	)
+
+/datum/action/cooldown/spell/undivided/TAundivided_spellpack/cast(atom/cast_on)
+	. = ..()
+	add_spells(owner, undivided_spell_choice, choice_count = 3)
+	owner.mind?.RemoveSpell(src.type)
+	return TRUE
+
+/datum/action/cooldown/spell/undivided/TAundivided_spellpack/proc/add_spells(mob/owner, list/spells, choice_count = 1)
+	var/mob/living/carbon/human/H = owner
+	for(var/spell_type in spells)
+		if(H?.mind.has_spell(spells[spell_type]))
+			spells.Remove(spell_type)
+	var/choice_count_visual = choice_count
+	for(var/i in 1 to choice_count)
+		var/choice = tgui_input_list(H, "Choose a spell! Choices remaining: [choice_count_visual]", "make your choice", spells)
+		if(!isnull(choice))
+			var/picked_spell = spells[choice]
+			if(ispath(picked_spell, /obj/effect/proc_holder/spell))
+				var/obj/effect/proc_holder/spell/new_spell = picked_spell
+				H?.AddSpell(new new_spell)
+				choice_count_visual--
+				spells.Remove(choice)
+			else if(ispath(picked_spell, /datum/action/cooldown/spell))
+				var/datum/action/cooldown/spell/new_spell = picked_spell
+				H?.mind.AddSpell(new new_spell)
+				choice_count_visual--
+				spells.Remove(choice)
+
