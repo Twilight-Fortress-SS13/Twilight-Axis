@@ -373,8 +373,9 @@
 	var/list/confessions = list()
 	switch(confession_type)
 		if("patron")
-			if(length(patron?.confess_lines))
-				confessions += patron.confess_lines
+			var/datum/patron/display_patron = get_display_patron() // TA EDIT START
+			if(length(display_patron?.confess_lines))
+				confessions += display_patron.confess_lines // TA EDIT END
 		if("antag")
 			for(var/datum/antagonist/antag in mind?.antag_datums)
 				if(!length(antag.confess_lines))

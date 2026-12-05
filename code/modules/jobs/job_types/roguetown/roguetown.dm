@@ -149,7 +149,7 @@
 		if(/datum/patron/divine/xylix)
 			amulet = /obj/item/clothing/neck/roguetown/psicross/xylix
 			H.cmode_music = sound("sound/music/combat_jester.ogg")
-	return amulet
+	return H.get_gronn_amulet() || amulet // TA EDIT
 
 /datum/outfit/job/roguetown/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()

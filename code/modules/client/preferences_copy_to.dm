@@ -54,8 +54,11 @@
 	character.vampire_eyes = vampire_eyes
 	character.vampire_hair = vampire_hair
 	character.vampire_ears = vampire_ears
+	validate_regional_patron() // TA EDIT START
+	character.patron_culture = regional_patron ? virtue_origin?.type : null
+	character.regional_patron = regional_patron
 	character.set_patron(selected_patron)
-	var/datum/political_faction/faction = get_active_political_faction(political_faction) // TA EDIT
+	var/datum/political_faction/faction = get_active_political_faction(political_faction) // TA EDIT END
 	character.political_faction = faction?.allows_patron(selected_patron) ? faction.id : POLITICAL_FACTION_NEUTRAL
 
 	character.defiant = defiant
