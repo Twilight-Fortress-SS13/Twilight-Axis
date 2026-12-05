@@ -1,4 +1,4 @@
-/datum/advclass/chasseur
+/datum/advclass/inq/chasseur
 	name = "Chasseur"
 	tutorial = "Psydonite skirmishers, clad in fluted steel and armed with the crossbow. A unique set of specialists, \
 	considering their origins in the bowels of the militari-du-país' karst regiments."
@@ -66,7 +66,7 @@
 		/obj/item/clothing/ring/signet/psy = 1
 		)
 
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
+	//change_origin(H, /datum/virtue/origin/otava, "Holy order") // TA EDIT
 
 /datum/outfit/job/roguetown/chasseur/choose_loadout(mob/living/carbon/human/H)
 	. = ..()

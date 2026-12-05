@@ -14,6 +14,7 @@ import {
   usePopupBackend,
 } from 'pm/popups';
 import { useEffect, useState } from 'react';
+import { sanitizeHTML } from 'tgui/sanitize';
 import {
   Box,
   Button,
@@ -71,6 +72,8 @@ const getGodheadIcon = (patron: ConstantPatron) => {
       return '\u16BC';
     case 'Zizo':
       return '\u16E3';
+    case 'Baotha': //TA EDIT
+      return '\uD83D\uDD77';
     default:
       return '?';
   }
@@ -206,6 +209,13 @@ const PopupPatronSelectInner = (props: { constantData: ConstantData }) => {
   );
 };
 
+const PatronMarkup = ({ text }: { text: string | TrustedHTML }) => (
+  <Box
+    // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
+    dangerouslySetInnerHTML={{ __html: String(sanitizeHTML(String(text))) }}
+  />
+);
+
 const RightPane = (props: {
   faiths: EnhancedFaith[];
   patrons: EnhancedPatron[];
@@ -250,11 +260,10 @@ const RightPane = (props: {
               {godhead?.name || 'None'}
             </LabeledGridList.Item>
             <LabeledGridList.Item label="Likely Worshippers">
-              {faith.worshippers}
+              <PatronMarkup text={faith.worshippers} />
             </LabeledGridList.Item>
             <LabeledGridList.Item>
-              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
-              <Box dangerouslySetInnerHTML={{ __html: faith.desc }} />
+              <PatronMarkup text={faith.desc} />
             </LabeledGridList.Item>
           </LabeledGridList>
         </Section>
@@ -295,11 +304,10 @@ const RightPane = (props: {
               {patron.domain}
             </LabeledGridList.Item>
             <LabeledGridList.Item label="Likely Worshippers">
-              {patron.worshippers}
+              <PatronMarkup text={patron.worshippers} />
             </LabeledGridList.Item>
             <LabeledGridList.Item>
-              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
-              <Box dangerouslySetInnerHTML={{ __html: patron.desc }} />
+              <PatronMarkup text={patron.desc} />
             </LabeledGridList.Item>
           </LabeledGridList>
         </Section>

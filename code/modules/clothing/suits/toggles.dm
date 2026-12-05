@@ -127,6 +127,9 @@
 			attachments.remove_from_storage(attachment, drop_turf)
 			attachment.item_flags &= ~IN_STORAGE
 	if(connected_cloak)
+		var/list/stored_items = contents.Copy() // TA EDIT START
+		for(var/obj/item/I in stored_items)
+			I.forceMove(connected_cloak) // TA EDIT END
 		connected_cloak.RemoveHood() // Notify the linked cloak.
 		connected_cloak = null
 	return ..()

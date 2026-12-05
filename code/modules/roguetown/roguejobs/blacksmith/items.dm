@@ -3,6 +3,7 @@
 	icon = 'icons/roguetown/items/valuable.dmi'
 	name = "statue"
 	icon_state = ""
+	obj_flags = CAN_BE_HIT
 	w_class = WEIGHT_CLASS_NORMAL
 	experimental_inhand = TRUE
 	smeltresult = null
@@ -333,3 +334,12 @@
 /datum/component/metal_glint/proc/stop_process()
 	STOP_PROCESSING(SSobj, src)
 
+/obj/item/roguestatue/paalloy
+	name = "ancient statue"
+	desc = "There were no gods in their legends; only heroes."
+	icon_state = "astatue1"
+	smeltresult = /obj/item/ingot/purifiedaalloy
+
+/obj/item/roguestatue/paalloy/Initialize(mapload)
+	. = ..()
+	icon_state = "astatue[pick(1,2)]"

@@ -18,6 +18,10 @@
 		added = round(-10 + (added * - 40))
 		if(src.climbing) // no stam regen while climbing guh
 			added = 0
+		if(ishuman(src)) // TA EDIT
+			var/mob/living/carbon/human/H = src // TA EDIT
+			if(H.bodytemperature > BODYTEMP_HEAT_LEVEL_ONE_MAX && !H.ta_climate_undead_temperature_immune()) // TA EDIT
+				added = round(added * 0.5, 1) // TA EDIT
 		if(HAS_TRAIT(src, TRAIT_MISSING_NOSE))
 			added = round(added * 0.5, 1)
 		if(HAS_TRAIT(src, TRAIT_MONK_ROBE))
@@ -88,6 +92,11 @@
 		if (amt == 2 && prob(STACON * 5)) // only sprinting knocks off 2 stamina at a time, so test this vs our con to see if we drop it
 			return 0
 
+	if(ishuman(src)) // TA EDIT
+		var/mob/living/carbon/human/H = src // TA EDIT
+		if(H.bodytemperature < BODYTEMP_NORMAL_MIN && !H.ta_climate_undead_temperature_immune()) // TA EDIT
+			nutrition_amount *= 1.3 // TA EDIT
+
 	var/tox_damage = getToxLoss()
 	if (tox_damage >= (maxHealth * 0.2)) // if we have over 20% of our health as toxin damage, add 10% of our toxin damage as base loss
 		nutrition_amount += (tox_damage * 0.1)
@@ -107,7 +116,7 @@
 
 	return nutrition_amount
 
-/mob/living/stamina_add(added as num, emote_override, force_emote = TRUE) //call update_stamina here and set last_fatigued, return false when not enough fatigue left
+/mob/living/stamina_add(added as num, emote_override, force_emote = TRUE, energy_loss_mult = 0.6) // TA EDIT
 	if(HAS_TRAIT(src, TRAIT_INFINITE_STAMINA))
 		return TRUE
 
@@ -116,10 +125,12 @@
 		if(HAS_TRAIT(src, TRAIT_MOMENTUM_RIDER))
 			added = added * 0.5
 		else if(HAS_TRAIT(src, TRAIT_FORTITUDE))
-			added = added * 0.85
+			added = added * 0.75 // TA EDIT
 
 	if(added < 0 && HAS_TRAIT(src, TRAIT_FROZEN_STAMINA))
 		added = 0
+	if(ishuman(src) && added > 0 && bodytemperature > BODYTEMP_HEAT_LEVEL_ONE_MAX) // TA EDIT
+		added = round(added * 1.5, 1) // TA EDIT
 
 	if(mind && true_added > 0)
 		// the amount of athletics skill gained is proportional to how much stamina is used
@@ -128,7 +139,7 @@
 
 	stamina = CLAMP(stamina+added, 0, max_stamina)
 	if(added > 0)
-		energy_add(added * -1)
+		energy_add(added * -energy_loss_mult) // TA EDIT
 		adjust_nutrition(-stamina_nutrition_mod(added))
 	if(added >= 5)
 		if(energy <= 0)
@@ -187,7 +198,7 @@
 		if(energy <= 0)
 			addtimer(CALLBACK(src, PROC_REF(Knockdown), 30), 1 SECONDS)
 			var/area/rogue/our_area = get_area(src)
-			if(our_area.necra_area)
+			if(our_area && our_area.necra_area) // TA EDIT
 				src.extract_from_deaths_edge()
 		addtimer(CALLBACK(src, PROC_REF(Immobilize), 30), 1 SECONDS)
 		if(iscarbon(src))

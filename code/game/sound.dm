@@ -2,7 +2,7 @@
 	var/list/played_loops = list() //uses dlink to link to the sound
 
 
-/proc/playsound(atom/source, soundin, vol as num, vary, extrarange as num, falloff, frequency = null, channel, pressure_affected = FALSE, ignore_walls = TRUE, soundping = FALSE, repeat, animal_pref = FALSE, quiet = FALSE, pref_toggle)
+/proc/playsound(atom/source, soundin, vol as num, vary, extrarange as num, falloff, frequency = null, channel, pressure_affected = FALSE, ignore_walls = TRUE, soundping = FALSE, repeat, animal_pref = FALSE, quiet = FALSE, pref_toggle, list/blocked_z_levels)
 	if(isarea(source))
 		CRASH("playsound(): source is an area")
 
@@ -49,22 +49,22 @@
 		listeners = get_hearers_in_view(maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS)
 	else
 		listeners = get_hearers_in_range(maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS)
-		if(above_turf)
+		if(above_turf && (!blocked_z_levels || !(above_turf.z in blocked_z_levels)))
 			var/list/above_hearers = get_hearers_in_range(maxdistance, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS)
 			listeners += above_hearers
 			muffled_listeners += above_hearers
-		if(below_turf)
+		if(below_turf && (!blocked_z_levels || !(below_turf.z in blocked_z_levels)))
 			var/list/below_hearers = get_hearers_in_range(maxdistance, below_turf, RECURSIVE_CONTENTS_CLIENT_MOBS)
 			listeners += below_hearers
 			muffled_listeners += below_hearers
 
 	listeners += SSmobs.dead_players_by_zlevel[source_z]
 	if(ignore_walls)
-		if(above_turf)
+		if(above_turf && (!blocked_z_levels || !(above_turf.z in blocked_z_levels)))
 			var/list/above_dead = SSmobs.dead_players_by_zlevel[above_turf.z]
 			listeners += above_dead
 			muffled_listeners += above_dead
-		if(below_turf)
+		if(below_turf && (!blocked_z_levels || !(below_turf.z in blocked_z_levels)))
 			var/list/below_dead = SSmobs.dead_players_by_zlevel[below_turf.z]
 			listeners += below_dead
 			muffled_listeners += below_dead
@@ -79,6 +79,11 @@
 			var/datum/species/dullahan/dullahan = human.dna.species
 			if(dullahan.headless)
 				turf_check = get_turf(dullahan.my_head)
+
+		if(!turf_check)
+			continue
+		if(blocked_z_levels && (turf_check.z in blocked_z_levels))
+			continue
 
 		if(quiet)
 			if(turf_check.z != turf_source.z)
@@ -221,7 +226,7 @@
 		if(!D.channel)
 			return FALSE
 		var/datum/weakref/our_ref = WEAKREF(src)
-		if(our_ref in D.thingshearing) //we are already hearing this loop
+		if((our_ref in D.thingshearing) && client.played_loops[D]?["SOUND"]) // TA EDIT
 			if(client.played_loops[D])
 				var/sound/DS = client.played_loops[D]["SOUND"]
 				if(DS)
@@ -237,7 +242,7 @@
 							client.played_loops[D]["MUTESTATUS"] = null
 			return TRUE
 		else
-			D.thingshearing += our_ref
+			D.thingshearing |= our_ref // TA EDIT
 			client.played_loops[D] = list()
 			client.played_loops[D]["SOUND"] = S
 			client.played_loops[D]["VOL"] = S.volume
@@ -257,6 +262,8 @@
 			M.playsound_local(M, null, volume, vary, frequency, falloff, channel, pressure_affected, S)
 
 /mob/proc/stop_sound_channel(chan)
+	if(!chan) // TA EDIT
+		return // TA EDIT
 	SEND_SOUND(src, sound(null, repeat = 0, wait = 0, channel = chan))
 
 /mob/proc/set_sound_channel_volume(channel, volume)
