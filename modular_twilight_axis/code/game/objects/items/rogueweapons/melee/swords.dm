@@ -310,3 +310,21 @@
 /obj/item/rogueweapon/sword/rapier/silver/psy/smallsword
 	sheathe = 'modular_twilight_axis/icons/obj/items/scabbard.dmi'
 	sheathe_icon = "psysmallsword"
+
+/obj/item/rogueweapon/greatsword/psygsword
+	wdefense_wbonus = 3
+	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
+	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
+	special = /datum/special_intent/wave_swing/greatsword
+
+/obj/item/rogueweapon/greatsword/bsword/psy/relic
+	wdefense_wbonus = 3
+	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
+	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
+	special = /datum/special_intent/wave_swing/greatsword
+
+/obj/item/rogueweapon/greatsword/bsword/psy/unforgotten
+	wdefense_wbonus = 3
+	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
+	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
+	special = /datum/special_intent/wave_swing/greatsword
