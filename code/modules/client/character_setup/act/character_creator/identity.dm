@@ -201,6 +201,14 @@
 				to_chat(user, span_boldwarning("You fully immerse yourself in the grim experience, waiving your resistance from people violating you, but letting you do the same unto other non-defiants"))
 			return CHARACTER_ACT_DATA_UPDATE
 
+		if("enslavement_preference") // TA EDIT START
+			if(!dt_enslavement_preference_enabled())
+				return CHARACTER_ACT_DATA_UPDATE
+			var/old_preference = enslavement_preference
+			enslavement_preference = !enslavement_preference
+			verbose_pref_log_change(user, "notice", "Enslavement Preference", old_preference ? "Be Slave" : "None", enslavement_preference ? "Be Slave" : "None")
+			return CHARACTER_ACT_DATA_UPDATE // TA EDIT END
+
 		if("set_culinary_axis")
 			set_culinary_axis(params["axis"], text2num(params["flag"]))
 			verbose_pref_log_notification(user, "notice", "Culinary axis [params["axis"]] changed")
