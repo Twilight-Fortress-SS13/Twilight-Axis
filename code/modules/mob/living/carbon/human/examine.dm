@@ -1321,22 +1321,57 @@
 				heretic_text += " To share with. To take with. For all, and us."
 		else if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
 			heretic_text += "Fellow Free Man!"
-	else if((HAS_TRAIT(src, TRAIT_CABAL)))
+
+	else if(HAS_TRAIT(src, TRAIT_CABAL))
 		if(seer)
 			heretic_text += "A member of Zizo's cabal."
 			if(HAS_TRAIT(examiner, TRAIT_CABAL))
 				heretic_text += " May their ambitions not interfere with mine."
-	else if((HAS_TRAIT(src, TRAIT_HORDE)))
+		else if(HAS_TRAIT(examiner, TRAIT_CABAL))
+			heretic_text += "<span style='color:#AB2F2F'>A Rival for the Faithful.</span>" // TA EDIT
+
+	else if(HAS_TRAIT(src, TRAIT_HORDE))
 		if(seer)
 			heretic_text += "Hardened by Graggar's Rituals."
 			if(HAS_TRAIT(examiner, TRAIT_HORDE))
 				heretic_text += " Mine were a glorious memory."
-	else if((HAS_TRAIT(src, TRAIT_DEPRAVED)))
+		else if(HAS_TRAIT(examiner, TRAIT_HORDE))
+			heretic_text += "<span style='color:#B30303'>A Rival for Dominion.</span>" // TA EDIT
+
+	else if(HAS_TRAIT(src, TRAIT_DEPRAVED))
 		if(seer)
 			heretic_text += "Baotha's Touched."
 			if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
 				heretic_text += " She leads us to the greatest ends."
-
+		else if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
+			heretic_text += "<span style='color:#E91E63'>A Devotee of Delight.</span>" // TA EDIT
+	// TA EDIT start
+	else if(HAS_TRAIT(src, TRAIT_XYLIX))
+		if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
+			if(seer)
+				heretic_text += "Matthiosian."
+				heretic_text += " To share with. To take with. For all, and us."
+			else
+				heretic_text += "Fellow Free Man!"
+		else if(HAS_TRAIT(examiner, TRAIT_CABAL))
+			if(seer)
+				heretic_text += "A member of Zizo's cabal."
+				heretic_text += " May their ambitions not interfere with mine."
+			else
+				heretic_text += "<span style='color:#AB2F2F'>A Rival for the Faithful.</span>"
+		else if(HAS_TRAIT(examiner, TRAIT_HORDE))
+			if(seer)
+				heretic_text += "Hardened by Graggar's Rituals."
+				heretic_text += " Mine were a glorious memory."
+			else
+				heretic_text += "<span style='color:#B30303'>A Rival for Dominion.</span>"
+		else if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
+			if(seer)
+				heretic_text += "Baotha's Touched."
+				heretic_text += " She leads us to the greatest ends."
+			else
+				heretic_text += "<span style='color:#E91E63'>A Devotee of Delight.</span>"
+	// TA EDIT END
 	return heretic_text
 
 /// Same as get_heretic_text, but returns a simple symbol depending on the type of heretic!
@@ -1344,14 +1379,13 @@
 	var/heretic_text
 	if(HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 		return
-	if(HAS_TRAIT(src, TRAIT_FREEMAN) && HAS_TRAIT(examiner, TRAIT_FREEMAN))
+	if((HAS_TRAIT(src, TRAIT_FREEMAN) || HAS_TRAIT(src, TRAIT_XYLIX)) && HAS_TRAIT(examiner, TRAIT_FREEMAN)) //TA EDIT
 		heretic_text += "⚖️" //♠ is the original
-	//Defunct as of *fsalute changes, leaving here as a symbol reference.
-	else if(HAS_TRAIT(src, TRAIT_CABAL) && HAS_TRAIT(examiner, TRAIT_CABAL))
+	else if((HAS_TRAIT(src, TRAIT_CABAL) || HAS_TRAIT(src, TRAIT_XYLIX)) && HAS_TRAIT(examiner, TRAIT_CABAL)) //TA EDIT
 		heretic_text += "♦"
-	else if(HAS_TRAIT(src, TRAIT_HORDE) && HAS_TRAIT(examiner, TRAIT_HORDE))
+	else if((HAS_TRAIT(src, TRAIT_HORDE) || HAS_TRAIT(src, TRAIT_XYLIX)) && HAS_TRAIT(examiner, TRAIT_HORDE)) //TA EDIT
 		heretic_text += "♠"
-	else if(HAS_TRAIT(src, TRAIT_DEPRAVED) && HAS_TRAIT(examiner, TRAIT_DEPRAVED))
+	else if((HAS_TRAIT(src, TRAIT_DEPRAVED) || HAS_TRAIT(src, TRAIT_XYLIX)) && HAS_TRAIT(examiner, TRAIT_DEPRAVED)) //TA EDIT
 		heretic_text += "♥"
 	if((HAS_TRAIT(src, TRAIT_FEYTOUCHED) || HAS_TRAIT(src, TRAIT_FEYBOUND)) && (HAS_TRAIT(examiner, TRAIT_ANCIENT_HAG) || HAS_TRAIT(examiner, TRAIT_FEYTOUCHED) || HAS_TRAIT(examiner, TRAIT_FEYBOUND)))
 		heretic_text += "🌿"
