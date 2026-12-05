@@ -18273,7 +18273,7 @@
 /obj/effect/wisp/prestidigitation{
 	color = "#FF2A55";
 	desc = "A small, fiery ball of light made up of mystical energy.";
-	light_color = ы;
+	light_color = "#FADADD";
 	name = "Will-o'-the-wisp";
 	pixel_x = 38;
 	pixel_y = -27
