@@ -48,7 +48,7 @@
 		return
 	var/obj/projectile/magic/ice_burst/burst = modes[current_mode]["proj"]
 	if(ispath(burst, /obj/projectile/magic/ice_burst))
-		for(var/turf/T in range(initial(burst.aoe_radius), epicenter))
+		for(var/turf/T in ta_oneway_magic_range(initial(burst.aoe_radius), epicenter)) // TA EDIT
 			. += T
 		return
 	epicenter = get_turf_in_angle(Get_Angle(start, epicenter), start, cast_range) || epicenter
@@ -155,7 +155,7 @@
 	if(aoe_radius > 0 && istype(firer, /mob/living/carbon/human))
 		var/mob/living/carbon/human/caster = firer
 		var/mob/living/direct_hit = M
-		for(var/turf/T in range(aoe_radius, epicenter))
+		for(var/turf/T in ta_oneway_magic_range(aoe_radius, epicenter)) // TA EDIT
 			new /obj/effect/temp_visual/snap_freeze(T)
 			// Extinguish burning objects and hotspots in the blast radius
 			for(var/obj/O in T)

@@ -52,7 +52,7 @@
 	..()
 	var/list/hit = list(target, get_turf(target))
 	if(arcshot)
-		for(var/turf/T in range(1, get_turf(target)))
+		for(var/turf/T in ta_oneway_magic_range(1, get_turf(target))) // TA EDIT
 			hit |= T
 			hit |= T.contents
 	for(var/atom/A as anything in hit)

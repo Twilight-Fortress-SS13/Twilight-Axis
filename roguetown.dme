@@ -4486,6 +4486,7 @@
 #include "modular_twilight_axis\code\modules\mob\living\simple_animal\rogue\creacher\honeyspider.dm"
 #include "modular_twilight_axis\code\modules\mob\living\simple_animal\rogue\dungeon\forgottenking.dm"
 #include "modular_twilight_axis\code\modules\mob\living\simple_animal\rogue\dungeon\kingguard.dm"
+#include "modular_twilight_axis\code\modules\mob\living\simple_animal\rogue\dungeon\oneway_magic.dm"
 #include "modular_twilight_axis\code\modules\mob\living\simple_animal\rogue\dungeon\spectral.dm"
 #include "modular_twilight_axis\code\modules\mount_safety\mount_safety.dm"
 #include "modular_twilight_axis\code\modules\pickpocketing\matthios_boon.dm"
