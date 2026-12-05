@@ -78,3 +78,4 @@
 				playsound(howner, 'sound/combat/flail_sweep_hit_major.ogg', 100, TRUE)
 			else
 				playsound(howner, 'sound/combat/flail_sweep_hit_minor.ogg', 100, TRUE)
+	..()
