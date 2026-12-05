@@ -2142,6 +2142,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 /datum/species/proc/apply_damage(damage, damagetype = BRUTE, def_zone = null, blocked, mob/living/carbon/human/H, forced = FALSE, spread_damage = FALSE)
 	SEND_SIGNAL(H, COMSIG_MOB_APPLY_DAMGE, damage, damagetype, def_zone)
+	SEND_SIGNAL(H, COMSIG_MOB_APPLY_DAMGE_BLOCKED, damage, damagetype, def_zone, blocked) // TA ADDITION
 	var/hit_percent = 1
 	damage = max(damage-blocked,0)
 	hit_percent = (hit_percent * (100-H.physiology.damage_resistance))/100

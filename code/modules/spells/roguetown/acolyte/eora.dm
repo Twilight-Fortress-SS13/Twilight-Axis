@@ -4,7 +4,7 @@
 
 /obj/effect/proc_holder/spell/invoked/eora_blessing
 	name = "Eora's Blessing"
-	desc = "Bestow a person with Eora's calm, if only for a little while. Restores their mood, as well as a tinge of hunger and thirst."
+	desc = "Bestow a person with Eora's calm, if only for a little while. Restores their mood, energy and purges toxins, as well as a tinge of hunger and thirst." // TA EDIT - ORIGINAL: "Bestow a person with Eora's calm, if only for a little while. Restores their mood, as well as a tinge of hunger and thirst."
 	action_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_icon = 'icons/mob/actions/eoramiracles.dmi'
 	sound = 'sound/magic/eora_bless.ogg'
@@ -59,6 +59,14 @@
 	// Same as above, but adjusts thirst.
 	H.adjust_hydration(100 + ((assocskill * assocskill)*2))
 
+	// TA ADDITION START
+	H.energy_add(100 + ((assocskill * assocskill)*2))
+	H.adjustToxLoss(-4 * assocskill)
+	var/datum/reagents/holder = H.reagents
+	for(var/datum/reagent/R in H.reagents.reagent_list)
+		if(R.harmful)
+			holder.remove_reagent(R.type, 1)
+	// TA ADDITION END
 
 	// Apply stress effects
 	if(assocskill > SKILL_LEVEL_APPRENTICE)
@@ -113,12 +121,15 @@
 	F.faretype = max(clamp(skill, 1, 5), quality)
 	if(skill < 5 || patron.type != /datum/patron/divine/eora)
 		F.add_filter(BLESSED_FOOD_FILTER, 1, list("type" = "outline", "color" = "#ff00ff", "size" = 1))
+		F.rotprocess *= 2 // TA ADDITION
 	else
 		F.add_filter(BLESSED_FOOD_FILTER, 1, list("type" = "outline", "color" = "#f0b000", "size" = 1))
+		F.rotprocess = FALSE // TA ADDITION
 	RegisterSignal(F, COMSIG_FOOD_EATEN, PROC_REF(on_food_eaten))
 
 /datum/component/blessed_food/proc/on_food_eaten(datum/source, mob/living/eater, mob/living/feeder)
 	SIGNAL_HANDLER
+
 	if(eater == caster)
 		eater.visible_message(span_notice("The divine energy fizzles harmlessly around [caster]."))
 		return
@@ -189,7 +200,7 @@
 	w_class = WEIGHT_CLASS_TINY
 	throw_speed = 1
 	throw_range = 3
-	equip_delay_other = 10 SECONDS
+	equip_delay_other = 5 SECONDS // TA EDIT - ORIGINAL: 10 SECONDS
 	// Pretty fragile
 	max_integrity = 150
 
@@ -199,10 +210,16 @@
 		ADD_TRAIT(user, TRAIT_PACIFISM, "peaceflower_[REF(src)]")
 		if(user.patron.type != /datum/patron/divine/eora)
 			user.AddComponent(/datum/component/peaceflower_tracker, src)
+		// TA ADDITION START
+		else
+			if(user.devotion?.level >= CLERIC_T1)
+				user.apply_status_effect(/datum/status_effect/buff/mass_eora_bond)
+		// TA ADDITION END
 
 /obj/item/clothing/head/peaceflower/dropped(mob/living/carbon/human/user)
 	..()
 	REMOVE_TRAIT(user, TRAIT_PACIFISM, "peaceflower_[REF(src)]")
+	user.remove_status_effect(/datum/status_effect/buff/mass_eora_bond) // TA ADDITION
 	var/datum/component/peaceflower_tracker/T = user.GetComponent(/datum/component/peaceflower_tracker)
 	if(T)
 		qdel(T)
