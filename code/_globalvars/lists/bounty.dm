@@ -48,17 +48,17 @@ GLOBAL_LIST_INIT(wretch_bounty_severities, list(
 		"max" = 250
 	),
 	"HARM" = list(
-		"name" = "Harm towards lyfe", //T2 Debuff
+		"name" = "Harm towards lyfe (+1 LCK)", // TA EDIT - ORIGINAL: "name" = "Harm towards lyfe", //T2 Debuff
 		"min" = 250,
 		"max" = 400
 	),
 	"ATROCITY" = list(
-		"name" = "Horrific atrocities", //T3 Debuff
+		"name" = "Horrific atrocities (+1 ALL STATS, BUT NOT STR AND SPD)", // TA EDIT - ORIGINAL: "name" = "Horrific atrocities", //T3 Debuff
 		"min" = 400,
 		"max" = 500
 	),
 	"UNFORGIVABLE" = list(
-		"name" = "Unforgivable sins against mankind", //Pacifism
+		"name" = "Unforgivable sins against mankind (+1 ALL STATS)", // TA EDIT - ORIGINAL: "name" = "Unforgivable sins against mankind", //Pacifism
 		"min" = 501,
 		"max" = 750
 	),
@@ -81,3 +81,29 @@ GLOBAL_LIST_INIT(bandit_bounty_severities, list(
 		"max" = 1000
 	)
 ))
+
+// TA ADDITION START
+GLOBAL_LIST_INIT(outlaw_bounty_severities, list(
+	"MISDEED" = list(
+		"name" = "Misdeed", //T1 Debuff
+		"min" = 100,
+		"max" = 250
+	),
+	"HARM" = list(
+		"name" = "Harm towards lyfe", //T2 Debuff
+		"min" = 250,
+		"max" = 400
+	),
+	"ATROCITY" = list(
+		"name" = "Horrific atrocities", //T3 Debuff
+		"min" = 400,
+		"max" = 500
+	),
+	"UNFORGIVABLE" = list(
+		"name" = "Unforgivable sins against mankind", //Pacifism
+		"min" = 501,
+		"max" = 750
+	),
+))
+
+// TA ADDITION END

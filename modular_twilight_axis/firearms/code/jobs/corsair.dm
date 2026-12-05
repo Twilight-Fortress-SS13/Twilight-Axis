@@ -61,8 +61,6 @@
 	H.adjust_blindness(-3)
 	var/classes = list("Kaper", "Wōkòu", "Reaver")
 	var/classchoice = input(H, "Choose your archetypes", "Available archetypes") as anything in classes
-	var/crimes = list("I'm nobody", "They fear me")
-	var/crimeschoice = input(H, "Who am I?", "How much have I done?") as anything in crimes
 	H.set_blindness(0)
 	switch(classchoice)
 		if("Kaper")
@@ -85,15 +83,9 @@
 			mask = /obj/item/clothing/mask/rogue/facemask/steel
 			backpack_contents = list(/obj/item/twilight_powderflask = 1, /obj/item/explosive/fused/bottle = 2, /obj/item/rogueweapon/huntingknife/idagger/steel/special = 1, /obj/item/rope/chain = 1, /obj/item/storage/belt/rogue/pouch/coins/poor = 1)
 			H.grant_language(/datum/language/grenzelhoftian)
-			switch(crimeschoice)
-				if("I'm nobody")
-					backr = /obj/item/gun/ballistic/twilight_firearm/flintgonne
-				if("They fear me")
-					wretch_select_bounty(H)
-					H.put_in_hands(new /obj/item/grapplinghook)
-					backr = /obj/item/gun/ballistic/twilight_firearm/arquebus
-					H.change_stat(STATKEY_PER, 1)
-					H.change_stat(STATKEY_SPD, 1)
+			wretch_select_bounty(H)
+			H.put_in_hands(new /obj/item/grapplinghook)
+			backr = /obj/item/gun/ballistic/twilight_firearm/arquebus
 		if("Wōkòu")
 			ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
 			H.change_stat(STATKEY_SPD, 2)
@@ -114,14 +106,8 @@
 			backl = /obj/item/storage/backpack/rogue/satchel
 			backpack_contents = list(/obj/item/explosive/impact/smoke/bomb = 2, /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun = 1, /obj/item/twilight_powderflask = 1, /obj/item/rope/chain = 1)
 			H.grant_language(/datum/language/kazengunese)
-			switch(crimeschoice)
-				if("I'm nobody")
-					return
-				if("They fear me")
-					wretch_select_bounty(H)
-					H.put_in_hands(new /obj/item/grapplinghook)
-					H.change_stat(STATKEY_PER, 1)
-					H.change_stat(STATKEY_SPD, 1)
+			wretch_select_bounty(H)
+			H.put_in_hands(new /obj/item/grapplinghook)
 
 		if("Reaver")
 			ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
@@ -171,8 +157,4 @@
 					H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
 
 			backr = /obj/item/gun/ballistic/twilight_firearm/arquebus
-			if(crimeschoice == "They fear me")
-				wretch_select_bounty(H)
-				H.put_in_hands(new /obj/item/grapplinghook)
-				H.change_stat(STATKEY_PER, 1)
-				H.change_stat(STATKEY_CON, 1)
+			wretch_select_bounty(H)

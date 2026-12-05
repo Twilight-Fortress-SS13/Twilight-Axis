@@ -83,38 +83,68 @@
 		H.AddComponent(/datum/component/ore_sight) // controversial, and powerful, but it means you're spending less Wretch Time just mining.
 	var/weapons = list("Path of the Hammer - Steel Warhammer", "Path of the Crossbow - Crossbow and Bolts", "Path of the Pick - Pulaski Axe", "Path of Artifice - Steel Wrench and Engineering")
 	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "HOT IS THE ANVYL", weapons)
+	// TA EDIT START - ORIGINAL:
+	/*
 	var/crimes = list("I'm nobody", "They fear me")
 	var/crimeschoice = tgui_input_list(H, "Who is me", "How much have I done?", crimes)
 	if(crimeschoice == "I'm nobody")
 		GLOB.excommunicated_players += H.real_name
 	else if(crimeschoice == "They fear me")
 		wretch_select_bounty(H)
+	// ORIGINAL END
+	*/
+	wretch_select_bounty(H)
+	// TA EDIT END
 
 	switch(weapon_choice)
 		if("Path of the Hammer - Steel Warhammer")
 			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
+			// TA EDIT START - ORIGINAL:
+			/*
 			if(crimeschoice == "They fear me")
 				H.put_in_hands(new /obj/item/rogueweapon/mace/goden/steel)
 				H.change_stat(STATKEY_STR, 1)
 			else
 				H.put_in_hands(new /obj/item/rogueweapon/mace/warhammer/steel)
+			*/
+			// ORIGINAL END
+			H.put_in_hands(new /obj/item/rogueweapon/mace/goden/steel)
+			// TA EDIT END
+
 		if("Path of the Crossbow - Crossbow and Bolts")
 			H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE)
+			// TA EDIT START - ORIGINAL:
+			/*
 			if(crimeschoice == "They fear me")
 				H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy)
 				H.put_in_hands(new /obj/item/quiver/bolt/heavy/bronze)
 				H.change_stat(STATKEY_STR, 1)
+
 			else
 				H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow)
 				H.put_in_hands(new /obj/item/quiver/bolt/standard)
+			*/
+			// ORIGINAL END
+			H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy)
+			H.put_in_hands(new /obj/item/quiver/bolt/heavy/bronze)
+			// TA EDIT END
+
 		if("Path of the Pick - Pulaski Axe")
 			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
+			// TA EDIT START - ORIGINAL:
+			/*
 			if(crimeschoice == "They fear me")
 				H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/woodcut/pick)
 				H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/woodcut/pick)
 				ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
 			else
 				H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/woodcut/pick)
+			*/
+			// ORIGINAL END
+			H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/woodcut/pick)
+			H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/woodcut/pick)
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+			// TA EDIT END
 		if("Path of Artifice - Steel Wrench and Engineering") //they can level engineering already- the wrench is a downgrade from the warhammer, but someone picking this probably wants to be an engineer
 			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
 			H.adjust_skillrank_up_to(/datum/skill/craft/engineering, SKILL_LEVEL_EXPERT, TRUE)

@@ -11,109 +11,122 @@
 	)
 	. = ..()
 
-/proc/bountychoice_poacher(mob/living/carbon/human/H)
-	var/crimes = list("I'm nobody", "They fear me")
-	var/crimeschoice = input(H, "Who is me", "How much have I done?") as anything in crimes
-	switch(crimeschoice)
-		if("I'm nobody")
-			H.change_stat(STATKEY_CON, -1)
-		if("They fear me")
-			wretch_select_bounty(H)
-			H.change_stat(STATKEY_PER, 1)
-			H.change_stat(STATKEY_WIL, 1)
-			H.change_stat(STATKEY_CON, 1)
-
-/proc/bountychoice_spellblade(mob/living/carbon/human/H)
-	var/crimes = list("I'm nobody", "They fear me")
-	var/crimeschoice = input(H, "Who is me", "How much have I done?") as anything in crimes
-	switch(crimeschoice)
-		if("I'm nobody")
-			GLOB.excommunicated_players += H.real_name
-		if("They fear me")
-			wretch_select_bounty(H)
-			H.change_stat(STATKEY_STR, 1)
-			H.change_stat(STATKEY_CON, 1)
-
 /proc/bountychoice_heretic(mob/living/carbon/human/H)
-	var/crimes = list("I'm nobody", "They fear me")
-	var/crimeschoice = input(H, "Who is me", "How much have I done?") as anything in crimes
-	switch(crimeschoice)
-		if("I'm nobody")
-			GLOB.excommunicated_players += H.real_name
-		if("They fear me")
-			if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
-				H.put_in_hands(new /obj/item/clothing/head/roguetown/helmet/blacksteel/psythorns)
-			wretch_select_bounty(H)
-			H.change_stat(STATKEY_WIL, 2)
-			H.change_stat(STATKEY_CON, 1)
+	wretch_select_bounty(H)
+	if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
+		H.put_in_hands(new /obj/item/clothing/head/roguetown/helmet/blacksteel/psythorns)
 
 /proc/bountychoice_hereticspy(mob/living/carbon/human/H)
-	var/crimes = list("I'm nobody", "They fear me")
-	if(H.patron?.type == /datum/patron/inhumen/baotha)
-		var/crimeschoice_baotha = input(H, "Who is me", "How much have I done?") as anything in crimes
-		switch(crimeschoice_baotha)
-			if("I'm nobody")
-				to_chat(H, span_purple("Я хорошо скрывался, но и тренировался плохо..."))
-			if("They fear me")
-				if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
-					H.put_in_hands(new /obj/item/clothing/mask/rogue/spectacles/inq)
-					H.put_in_hands(new /obj/item/grapplinghook)
-				wretch_select_bounty(H)
-				H.change_stat(STATKEY_SPD, 1)
-				H.change_stat(STATKEY_INT, 1)
-	else
-		var/crimeschoice = input(H, "Who is me", "How much have I done?") as anything in crimes
-		switch(crimeschoice)
-			if("I'm nobody")
-				GLOB.excommunicated_players += H.real_name
-			if("They fear me")
-				if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
-					H.put_in_hands(new /obj/item/clothing/mask/rogue/spectacles/inq)
-					H.put_in_hands(new /obj/item/grapplinghook)
-				wretch_select_bounty(H)
-				H.change_stat(STATKEY_SPD, 1)
-				H.change_stat(STATKEY_INT, 1)
-
-/proc/bountychoice_vigilante(mob/living/carbon/human/H)
-	var/crimes = list("I'm nobody", "They fear me")
-	var/crimeschoice = input(H, "Who is me", "How much have I done?") as anything in crimes
-	switch(crimeschoice)
-		if("I'm nobody")
-			return
-		if("They fear me")
-			wretch_select_bounty(H)
+	wretch_select_bounty(H)
+	if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
+		H.put_in_hands(new /obj/item/clothing/mask/rogue/spectacles/inq)
+		H.put_in_hands(new /obj/item/grapplinghook)
 
 /proc/bountychoice_lunacy(mob/living/carbon/human/H)
-	var/crimes = list("I'm nobody", "They fear me")
-	var/crimeschoice = input(H, "Who is me", "How much have I done?") as anything in crimes
-	switch(crimeschoice)
-		if("I'm nobody")
-			GLOB.excommunicated_players += H.real_name
-		if("They fear me")
-			H.put_in_hands(new /obj/item/rogueweapon/handclaw(H))
-			wretch_select_bounty(H)
-			H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
-			H.adjust_skillrank(/datum/skill/misc/athletics, SKILL_LEVEL_NOVICE, TRUE)
+	wretch_select_bounty(H)
+	H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
+	H.adjust_skillrank(/datum/skill/misc/athletics, SKILL_LEVEL_NOVICE, TRUE)
+	H.put_in_hands(new /obj/item/rogueweapon/handclaw(H))
 
 /proc/bountychoice_blood_raider(mob/living/carbon/human/H)
-	var/crimes = list("I'm nobody", "They fear me")
-	var/crimeschoice = input(H, "Who is me", "How much have I done?") as anything in crimes
+	wretch_select_bounty(H)
 	if(istype(H.dna.species, /datum/species/elf/dark))
-		switch(crimeschoice)
-			if("I'm nobody")
-				to_chat(H, span_warning("Моя прошлая жизнь не даёт мне покоя по ночам. Кошмары заставляют меня оглядываться назад чаще..."))
-			if("They fear me")
-				wretch_select_bounty(H)
-				ADD_TRAIT(H, TRAIT_ANTHRAXI, TRAIT_GENERIC)
-				H.change_stat(STATKEY_SPD, 1)
-				H.change_stat(STATKEY_PER, 1)
-				to_chat(H, span_warning("Они боятся меня. Моя ловкость и зоркость не подводили ни разу на рейдах мерзких чужеземцев."))
+		ADD_TRAIT(H, TRAIT_ANTHRAXI, TRAIT_GENERIC)
+		to_chat(H, span_warning("Они боятся меня. Моя ловкость и зоркость не подводили ни разу на рейдах мерзких чужеземцев."))
 	else
-		switch(crimeschoice)
-			if("I'm nobody")
-				to_chat(H, span_warning("Антракс идут по мою душу, я не могу быть уверенным в завтрашнем дне..."))
-			if("They fear me")
-				wretch_select_bounty(H)
-				H.change_stat(STATKEY_WIL, 1)
-				H.change_stat(STATKEY_CON, 1)
-				to_chat(H, span_warning("Приспособившись к новому оружию, мне стало легче избегать охотников за головой."))
+		to_chat(H, span_warning("Приспособившись к новому оружию, мне стало легче избегать охотников за головой."))
+
+/proc/bountychoice_profane_champion(mob/living/carbon/human/H)
+	wretch_select_bounty(H)
+	H.adjust_skillrank_up_to(/datum/skill/magic/holy, SKILL_LEVEL_MASTER, TRUE)
+
+/proc/bountychoice_pariah(mob/living/carbon/human/H)
+	H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 0))
+	wretch_select_bounty(H)
+
+/proc/bountychoice_pyromaniac(mob/living/carbon/human/H)
+	wretch_select_bounty(H)
+	H.adjust_skillrank_up_to(/datum/skill/craft/alchemy, SKILL_LEVEL_EXPERT, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/craft/engineering, SKILL_LEVEL_MASTER, TRUE)
+
+/proc/bountychoice_outlaw(mob/living/carbon/human/H)
+	wretch_select_bounty(H)
+	H.adjust_skillrank_up_to(/datum/skill/misc/lockpicking, SKILL_LEVEL_LEGENDARY, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/misc/sneaking, SKILL_LEVEL_LEGENDARY, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/misc/stealing, SKILL_LEVEL_LEGENDARY, TRUE)
+
+/proc/bountychoice_necromancer(mob/living/carbon/human/H)
+	wretch_select_bounty(H)
+	H.mind.mage_aspect_config["minor"] += 1
+	H.mind.mage_aspect_config["utilities"] += 3
+	H.mind.check_learnspell()
+
+/proc/bountychoice_roguemage(mob/living/carbon/human/H)
+	wretch_select_bounty(H)
+	H.mind.mage_aspect_config["minor"] += 1
+	H.mind.mage_aspect_config["utilities"] += 3
+	H.mind.check_learnspell()
+
+
+/proc/outlaw_select_bounty(mob/living/carbon/human/H)
+	var/datum/preferences/P = H?.client?.prefs
+	var/list/roleprefs = P?.job_subprefs?["Wretch"]
+	var/bounty_poster_key = roleprefs?["bounty_poster_key"]
+	var/bounty_severity_key = roleprefs?["bounty_severity_key"]
+	var/my_crime = roleprefs?["my_crime"]
+	if(P?.preset_bounty_enabled)
+		bounty_poster_key ||= P.preset_bounty_poster_key
+		bounty_severity_key ||= P.preset_bounty_severity_key
+		my_crime ||= P.preset_bounty_crime
+
+	if(bounty_poster_key && !GLOB.bounty_posters[bounty_poster_key])
+		bounty_poster_key = null
+
+	if(bounty_severity_key && !GLOB.outlaw_bounty_severities[bounty_severity_key])
+		bounty_severity_key = null
+
+	if(!bounty_poster_key)
+		var/list/poster_choices = list()
+		for(var/key in GLOB.bounty_posters)
+			poster_choices[GLOB.bounty_posters[key]] = key
+		var/choice = input(H, "Who placed a bounty on you?", "Bounty Poster") as anything in poster_choices
+		bounty_poster_key = poster_choices[choice]
+
+	if(!bounty_severity_key)
+		var/list/sev_choices = list()
+		for(var/key in GLOB.outlaw_bounty_severities)
+			sev_choices[GLOB.outlaw_bounty_severities[key]["name"]] = key
+		var/choice = input(H, "How severe are your crimes?", "Bounty Amount") as anything in sev_choices
+		bounty_severity_key = sev_choices[choice]
+	var/bounty_poster = GLOB.bounty_posters[bounty_poster_key]
+
+	var/list/sev_data = GLOB.outlaw_bounty_severities[bounty_severity_key]
+	var/bounty_total = rand(sev_data["min"], sev_data["max"])
+	if(bounty_severity_key == "ATROCITY" || bounty_severity_key == "UNFORGIVABLE")
+		if(bounty_poster_key == "AZURIA")
+			GLOB.outlawed_players += H.real_name
+		else
+			GLOB.excommunicated_players += H.real_name
+	if(!my_crime)
+		my_crime = input(H, "What is your crime?", "Crime") as text|null
+	if(!my_crime)
+		my_crime = "crimes against the Crown"
+
+	var/race = H.dna.species
+	var/gender = H.gender
+	var/list/d_list = H.get_mob_descriptors()
+
+	var/descriptor_height = build_coalesce_description_nofluff(
+		d_list, H, list(MOB_DESCRIPTOR_SLOT_HEIGHT), "%DESC1%"
+	)
+	var/descriptor_body = build_coalesce_description_nofluff(
+		d_list, H, list(MOB_DESCRIPTOR_SLOT_BODY), "%DESC1%"
+	)
+	var/descriptor_voice = build_coalesce_description_nofluff(
+		d_list, H, list(MOB_DESCRIPTOR_SLOT_VOICE), "%DESC1%"
+	)
+	add_bounty(H.real_name, race, gender, descriptor_height, descriptor_body, descriptor_voice, bounty_total, my_crime, bounty_poster, null, TRUE)
+	if(H.has_flaw(/datum/charflaw/wanted))
+		to_chat(H, span_danger("You are wanted; you have a price on your head. Expect conflict to find you whether you seek it or not."))
+	else
+		to_chat(H, span_danger("You are playing an Antagonist role. By choosing to spawn as a Wretch, you are expected to actively create conflict with other players. Failing to play this role with the appropriate gravitas may result in punishment for Low Roleplay standards."))

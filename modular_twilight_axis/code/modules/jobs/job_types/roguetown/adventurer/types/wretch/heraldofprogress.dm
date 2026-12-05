@@ -28,7 +28,7 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_JOURNEYMAN,
 	)
 	subclass_stats = list(
-		STATKEY_WIL = 4,
+		STATKEY_WIL = 3, // TA EDIT - ORIGINAL: 4
 		STATKEY_CON = 2,
 		STATKEY_SPD = 2,
 	)
