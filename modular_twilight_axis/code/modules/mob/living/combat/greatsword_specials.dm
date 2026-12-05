@@ -465,6 +465,46 @@
 	var/datum/ta_following_sword_attack/attack = new(src, list(delay), list(list(0, 1)))
 	attack.start()
 
+/datum/special_intent/ta_greatsword/execution
+	name = "Execution"
+	desc = "После продолжительного замаха наносит тяжелый рубящий удар по голове противников в клетке прямо перед собой. Область удара следует за направлением взгляда и перемещением владельца. Позволяет свободно перемещаться во время замаха."
+	tile_coordinates = list(list(0,0))
+	delay = 1.2 SECONDS
+	cooldown = 30 SECONDS
+	stamcost = 30
+	dam = 60
+	allowed_movement = null
+
+/datum/special_intent/ta_greatsword/execution/on_create()
+	. = ..()
+	howner.apply_status_effect(/datum/status_effect/debuff/clickcd, 1.3 SECONDS)
+
+/datum/special_intent/ta_greatsword/execution/_manage_grid()
+	var/datum/ta_following_sword_attack/attack = new(src, list(delay), list(list(0, 1)))
+	attack.start()
+
+/datum/special_intent/ta_greatsword/execution/hit_target(mob/living/target)
+	apply_generic_weapon_damage(target, dam, "slash", BODY_ZONE_HEAD, BCLASS_CHOP)
+
+/datum/special_intent/ta_greatsword/last_judgment
+	name = "Last Judgment"
+	desc = "Два сокрушительных рубящих удара по груди. Первый поражает три клетки перед собой, второй шесть клеток на расстоянии до двух шагов. Второй удар обладает более высоким бронепробитием и наносит на 50% больше урона прочности доспехов. Во время приема владелец обездвижен."
+	tile_coordinates = list(list(-1,0), list(0,0), list(1,0), list(-1,0, 0.8 SECONDS), list(0,0, 0.8 SECONDS), list(1,0, 0.8 SECONDS), list(-1,1, 0.8 SECONDS), list(0,1, 0.8 SECONDS), list(1,1, 0.8 SECONDS))
+	delay = 0.8 SECONDS
+	cooldown = 45 SECONDS
+	stamcost = 45
+	dam = 55
+	special_armor_penetration = PEN_MEDIUM
+	commit_time = 1.8 SECONDS
+
+/datum/special_intent/ta_greatsword/last_judgment/post_delay(list/turfs)
+	special_armor_penetration = wave_number ? PEN_HEAVY : PEN_MEDIUM
+	special_integrity_factor = wave_number ? 1.5 : 1
+	. = ..()
+
+/datum/special_intent/ta_greatsword/last_judgment/hit_target(mob/living/target)
+	apply_generic_weapon_damage(target, wave_number == 1 ? dam : 85, "slash", BODY_ZONE_CHEST, BCLASS_CUT)
+
 /datum/special_intent/ta_greatsword/serpents_bind
 	name = "Serpent's Bind"
 	desc = "Принимает заметную защитную стойку на 3 секунды. Первое успешное парирование этим мечом позволяет контратаковать противника в пределах двух клеток, нарушая его защиту на 2 секунды. Собственная атака, смена хвата или выход из режима парирования прерывают стойку. Не гарантирует парирование."
