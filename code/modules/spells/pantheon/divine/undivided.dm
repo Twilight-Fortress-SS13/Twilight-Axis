@@ -551,7 +551,7 @@
 		// TA ADDITION END
 		// TA REMOVAL: else
 
-			continue
+			// TA REMOVAL: continue
 	return TRUE
 
 /datum/status_effect/buff/ten_united
