@@ -19,6 +19,8 @@
 		"domhand" = domhand,
 		"combat_music" = (combat_music.shortname ? combat_music.shortname : combat_music.name),
 		"defiant" = defiant,
+		"show_enslavement_preference" = dt_enslavement_preference_enabled(), // TA EDIT
+		"enslavement_preference" = dt_enslavement_preference_enabled() && enslavement_preference, // TA EDIT
 
 		"favorite_cuisine" = favorite_cuisine,
 		"favorite_dish" = favorite_dish,

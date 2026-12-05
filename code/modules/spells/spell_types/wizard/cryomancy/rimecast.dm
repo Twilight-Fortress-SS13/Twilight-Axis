@@ -95,6 +95,7 @@
 				L.adjust_fire_stacks(-1)
 				L.visible_message(span_warning("The frost dampens the flames on [L]!"))
 			apply_frost_stack(L, 2)
+			ta_climate_apply_spell_temperature(L, -35) // TA EDIT
 			playsound(get_turf(L), pick('sound/combat/fracture/fracturedry (1).ogg', 'sound/combat/fracture/fracturedry (2).ogg', 'sound/combat/fracture/fracturedry (3).ogg'), 80, TRUE)
 			new /obj/effect/temp_visual/snap_freeze(get_turf(L))
 		hits++
@@ -102,14 +103,12 @@
 			qdel(src)
 			return . || BULLET_ACT_HIT
 		return BULLET_ACT_FORCE_PIERCE
-	else if(isobj(target))
-		var/obj/O = target
-		O.extinguish()
+	else
+		if(isobj(target))
+			var/obj/O = target
+			O.extinguish()
 		var/turf/target_turf = get_turf(target)
-		var/obj/effect/hotspot/hotspot = (locate(/obj/effect/hotspot) in target_turf)
-		if(hotspot)
-			new /obj/effect/temp_visual/small_smoke(target_turf)
-			qdel(hotspot)
+		target_turf.quench()
 	qdel(src)
 	return . || BULLET_ACT_HIT
 
@@ -161,10 +160,7 @@
 			// Extinguish burning objects and hotspots in the blast radius
 			for(var/obj/O in T)
 				O.extinguish()
-			var/obj/effect/hotspot/hotspot = (locate(/obj/effect/hotspot) in T)
-			if(hotspot)
-				new /obj/effect/temp_visual/small_smoke(T)
-				qdel(hotspot)
+			T.quench()
 			for(var/mob/living/L in T)
 				if(L == direct_hit || L.stat == DEAD)
 					continue
@@ -178,6 +174,7 @@
 					skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 				apply_frost_stack(L, 1)
+				ta_climate_apply_spell_temperature(L, -35) // TA EDIT
 				new /obj/effect/temp_visual/spell_impact(get_turf(L), GLOW_COLOR_ICE, SPELL_IMPACT_MEDIUM)
 
 	// Apply frost to direct hit target (AOE loop skips them)
@@ -187,6 +184,7 @@
 			L.adjust_fire_stacks(-1)
 			L.visible_message(span_warning("The frost dampens the flames on [L]!"))
 		apply_frost_stack(L, 1)
+		ta_climate_apply_spell_temperature(L, -35) // TA EDIT
 
 	qdel(src)
 	return TRUE

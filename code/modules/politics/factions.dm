@@ -95,7 +95,7 @@ GLOBAL_LIST_INIT(political_factions, init_political_factions())
 /mob/living/carbon/human/proc/political_faction_seen_by(mob/viewer)
 	if(HAS_TRAIT(src, TRAIT_OUTLAW))
 		return null
-	var/datum/political_faction/faction = GLOB.political_factions[political_faction]
+	var/datum/political_faction/faction = get_active_political_faction(political_faction) // TA EDIT
 	if(!faction)
 		return null
 	if(faction.id == POLITICAL_FACTION_NEUTRAL && is_political_noble(src))
@@ -119,7 +119,7 @@ GLOBAL_LIST_INIT(political_factions, init_political_factions())
 /proc/announce_ruling_faction(mob/living/carbon/human/ruler)
 	if(!istype(ruler) || HAS_TRAIT(ruler, TRAIT_OUTLAW))
 		return
-	var/datum/political_faction/faction = GLOB.political_factions[ruler.political_faction]
+	var/datum/political_faction/faction = get_active_political_faction(ruler.political_faction) // TA EDIT
 	if(!faction || faction.id == POLITICAL_FACTION_NEUTRAL)
 		return
 	to_world("<b><span class='notice'>The [faction.name] faction is ascendant.</span></b>")

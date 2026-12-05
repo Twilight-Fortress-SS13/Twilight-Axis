@@ -22,9 +22,9 @@
 	var/list/traits_applied
 	var/cmode_music
 
-	var/noble_income = FALSE //Passive income every day from noble estate
+	//var/noble_income = FALSE //Passive income every day from noble estate //TA EDIT
 	var/noble_rank = NOBLE_RANK_NONE
-	var/estate_pay_rank = NOBLE_RANK_NONE
+	//var/estate_pay_rank = NOBLE_RANK_NONE //TA EDIT
 
 	/// This class is immune to species-based swapped gender locks
 	var/immune_to_genderswap = FALSE
@@ -114,8 +114,8 @@
 	for(var/trait in traits_applied)
 		ADD_TRAIT(H, trait, JOB_TRAIT)
 
-	if(noble_rank || noble_income)
-		SSeconomy.register_estate(H, noble_rank, noble_income, pay_rank = estate_pay_rank)
+	if(noble_rank) //TA EDIT
+		SSeconomy.register_estate(H, noble_rank) //TA EDIT
 
 	if(adaptive_name)
 		H.adaptive_name = TRUE

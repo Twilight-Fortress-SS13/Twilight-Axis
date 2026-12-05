@@ -261,6 +261,8 @@ export const SubtabIdentityCardGameplay = () => {
     birthday, // TA EDIT
     combat_music,
     defiant,
+    enslavement_preference, // TA EDIT
+    show_enslavement_preference, // TA EDIT
     domhand,
     free_language,
     char_accent,
@@ -349,6 +351,19 @@ export const SubtabIdentityCardGameplay = () => {
                 {defiant ? 'Yes' : 'No'}
               </Button>
             </LabeledGridList.Item>
+            {/* TA EDIT START */}
+            {!!show_enslavement_preference && (
+              <LabeledGridList.Item label="Enslavement Preference">
+                <Button
+                  fluid
+                  tooltip="Настройка предназначена в первую очередь для роли Slavemaster. Be Slave - допускает захват вашего персонажа и обращение в рабство без особых ролевых оснований. None - захват с целью обращения в рабство допускается только при наличии достаточных ролевых оснований, например при нарушении законов или деятельности в качестве антагониста. Выбор None не дает иммунитета к рабству."
+                  onClick={() => act('enslavement_preference')}
+                >
+                  {enslavement_preference ? 'Be Slave' : 'None'}
+                </Button>
+              </LabeledGridList.Item>
+            )}
+            {/* TA EDIT END */}
             <SubtabIdentityCardGameplayCardCulinary />
           </LabeledGridList>
         </Stack.Item>

@@ -2013,7 +2013,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 
 /datum/loadout_item/donator/koruu_etrusc
 	name = "Donator Kit - Colada - Required: Longsword Or Judgement"
-	path = /obj/item/enchantingkit/weapon/koruu_etrusc
+	path = /obj/item/enchantingkit/weapon/koruu_etrusca
 	category = list("Оружие", "Донат")
 	donatitem = TRUE
 	donat_tier = 2
@@ -6210,3 +6210,45 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	name = "Donator Item - Forgefiend Hood"
 	category = list("Головные уборы", "Донат")
 	path = /obj/item/clothing/head/roguetown/roguehood/forgefiend
+
+/datum/loadout_item/donator/trueterrydactyl_rapier
+	name = "Donator Kit - Fatalis"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/terry_rapier
+	ckeywhitelist = list("trueterrydactyl")
+
+/datum/loadout_item/donator/norgi_leaf_cloak
+	name = "Donator Item - Leafed Cloak"
+	category = list("Плащи", "Донат")
+	path = /obj/item/clothing/cloak/raincloak/leaf
+	ckeywhitelist = list("nooriginality", "zoetheorc", "bungofungo", "koruu") // Originally made with assets from ZoeTheOrc's cloak (with their permission).
+
+/datum/loadout_item/donator/norgi_deccrossbow
+	name = "Donator Kit - Decorated Crossbow"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/donator_norgi_deccrossbow
+	ckeywhitelist = list("nooriginality")
+
+/datum/loadout_item/donator/norgi_burgeonet
+	name = "Donator Kit, Visored Burgeonet"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/donator_norgi_burgeonet
+	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
+
+/datum/loadout_item/donator/norgi_burgeonetdec
+	name = "Donator Kit, Decorated Burgeonet"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/donator_norgi_burgeonetdec
+	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
+
+/datum/loadout_item/donator/norgi_radiantmask
+	name = "Donator Item - Radiant Naledian Mask"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/clothing/mask/rogue/lordmask/naledi/radiant
+	ckeywhitelist = list("mystoganzi", "nooriginality")
+
+/datum/loadout_item/donator/norgi_radiantmask_kit
+	name = "Donator Kit - Radiant Naledian Mask"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/donator_norgi_mask
+	ckeywhitelist = list("nooriginality")

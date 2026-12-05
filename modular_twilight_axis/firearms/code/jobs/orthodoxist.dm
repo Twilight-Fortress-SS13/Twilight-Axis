@@ -98,7 +98,7 @@
 	subclass_stashed_items = list(
 		"Tome of Psydon" = /obj/item/book/rogue/bibble/psy
 	)
-	extra_context = "This subclass can choose between two Disciplines; the Legionnaire and Rune Volf. Legionnaires may choose between light or medium armor, gaining either the 'Dodge Expert' or 'Maille Training' trait, alongside a selection of powerful blackpowder weapons. Rune Volfs instead specialize in stealth, rune magic and silent firearms."
+	extra_context = "Legionnaires may choose between light or medium armor, gaining either the 'Dodge Expert' or 'Maille Training' trait, alongside a selection of powerful blackpowder weapons."
 
 /datum/outfit/job/roguetown/blackpowder_legionnaire
 	job_bitflag = BITFLAG_HOLY_WARRIOR
@@ -106,9 +106,10 @@
 /datum/outfit/job/roguetown/blackpowder_legionnaire/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
 	if(H.mind)
-		var/disciplines = list("Blackpowder Legionnaire - Heavy Firearms, Medium or Light Armor (+I CON / +I INT)", "Rune Volf - Stealth, Rune Magic & Silent Firearms (+I SPD)"
-		)
-		var/discipline_choice = input(H, "Choose your DISCIPLINE.", "TAKE UP PSYDON'S PATH.") as anything in disciplines
+		// var/disciplines = list("Blackpowder Legionnaire - Heavy Firearms, Medium or Light Armor (+I CON / +I INT)", "Rune Volf - Stealth, Rune Magic & Silent Firearms (+I SPD)"
+		// )
+		// var/discipline_choice = input(H, "Choose your DISCIPLINE.", "TAKE UP PSYDON'S PATH.") as anything in disciplines
+		var/discipline_choice = "Blackpowder Legionnaire - Heavy Firearms, Medium or Light Armor (+I CON / +I INT)"
 		switch(discipline_choice)
 			if("Blackpowder Legionnaire - Heavy Firearms, Medium or Light Armor (+I CON / +I INT)")
 				head = /obj/item/clothing/head/roguetown/helmet/kettle
@@ -160,6 +161,7 @@
 					if("Runelock Pistol - Rapid Reload, Runic Ammunition")
 						belt = /obj/item/storage/belt/rogue/leather/twilight_holsterbelt/blackpowder/runelock
 						beltr = /obj/item/quiver/twilight_bullet/runicbag/runed
+			/*
 			if("Rune Volf - Stealth, Rune Magic & Silent Firearms (+I SPD)")
 				head = /obj/item/clothing/head/roguetown/roguehood/psydon/confessor
 				armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/confessor
@@ -207,6 +209,7 @@
 				H.mind?.AddSpell(new /datum/action/cooldown/spell/blink/shadowstep/runed)
 				H.mind?.AddSpell(new /obj/effect/proc_holder/spell/invoked/shadowstep/runed)
 				H.mind?.RemoveSpell(H.mind.get_spell(/datum/action/cooldown/spell/touch/prestidigitation))
+			*/
 
 	beltl =/obj/item/storage/belt/rogue/pouch/coins/mid
 	backr = /obj/item/storage/backpack/rogue/satchel/otavan
@@ -220,5 +223,3 @@
 	id = /obj/item/clothing/ring/signet/psy
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
-
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
