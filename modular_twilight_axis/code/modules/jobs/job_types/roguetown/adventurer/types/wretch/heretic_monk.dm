@@ -129,7 +129,7 @@
 					else
 						l_hand = /obj/item/rogueweapon/halberd/glaive
 			if("Quarterstaff")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 4, TRUE)
+				H.adjust_skillrank_up_to(/datum/skill/combat/staves, 4, TRUE)
 				backr = /obj/item/rogueweapon/woodstaff/quarterstaff/steel
 			if("Sword") //Gimmicky choice. Heretic Spy called, they want their sword back.
 				H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
