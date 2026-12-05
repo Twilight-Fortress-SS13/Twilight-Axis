@@ -6,6 +6,7 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/gronn
 	class_select_category = CLASS_CAT_GRONN
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
+	traits_applied = list(TRAIT_HAROFENGI, TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN) // TA EDIT
 	cmode_music = sound("sound/music/combat_vagarian.ogg")
 	subclass_languages = list(/datum/language/gronnic)
 	extra_context = "This subclass has 2 loadouts with various stats, skills & equipment."
@@ -124,15 +125,16 @@
 				var/weapons = list("Handclaws","Dual Handaxes")
 				var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 				if(H.mind)
-					switch(weapon_choice)
+					switch(weapon_choice) // TA EDIT START
 						if("Handclaws")
 							H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
 							l_hand = /obj/item/rogueweapon/handclaw //You dont get the insane fucking steel or the special Iskarn ones
+							r_hand = /obj/item/rogueweapon/handclaw
 						if("Dual Handaxes")
 							H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
 							r_hand = /obj/item/rogueweapon/stoneaxe/handaxe
 							l_hand = /obj/item/rogueweapon/stoneaxe/handaxe
-							ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+					ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC) // TA EDIT END
 	H.merctype = 1
 
 /datum/advclass/mercenary/gronn_heavy
@@ -148,12 +150,11 @@
 	cmode_music = sound("sound/music/combat_vagarian.ogg")
 	subclass_languages = list(/datum/language/gronnic)
 	subclass_stats = list(
-		STATKEY_WIL = 3, //People see big numbers and start shitting their pants, but their weighted stats are 7 and it's limited to one, singular slot. This is fine.
-		STATKEY_STR = 3, //TO WIELD THE MAUL. THEY CAN'T USE ANY OTHER WEAPON TYPE BUT MACES ANYWAY.
-		STATKEY_INT = 2,
+		STATKEY_WIL = 3, //People see big numbers and start shitting their pants, but their weighted stats are 11 and it's limited to one, singular slot. This is fine. //TA EDIT
+		STATKEY_STR = 3, //TO WIELD THE MAUL OR THE GREATAXE. //TA EDIT
+		STATKEY_INT = 3, //TA EDIT
 		STATKEY_CON = 3,
-		STATKEY_PER = -1, //CAN'T SEE SHIT OUTTA THIS THING!!
-		STATKEY_SPD = -3 //SLOW AND UNWIELDY
+		STATKEY_SPD = -2 //SLOW AND UNWIELDY //TA EDIT
 	)
 	subclass_skills = list(
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
@@ -164,7 +165,7 @@
 		/datum/skill/misc/swimming = SKILL_LEVEL_EXPERT, //All of you can suck my dick they're SEAMEN
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
-		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
+		//TA EDIT
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
@@ -182,10 +183,21 @@
 	gloves = /obj/item/clothing/gloves/roguetown/plate/iron/gronn
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/iron/gronn
 	cloak = /obj/item/clothing/cloak/volfmantle			//Aura farming.
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron //Weakspot.
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron/gronn //Weakspot. //TA EDIT
 	pants = /obj/item/clothing/under/roguetown/platelegs/iron/gronn
-	r_hand = /obj/item/rogueweapon/mace/maul //this is literally the only weapon type they'll get to use. No alternatives.
-	neck = /obj/item/clothing/neck/roguetown/bevor/iron //Their weakspot. Go replace it if you're a chud I guess
+	if(H.mind) //TA EDIT START
+		var/weapons = list("Maul", "Minotaur Greataxe (+1 STR, -1 SPD)")
+		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		switch(weapon_choice)
+			if("Maul")
+				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
+				r_hand = /obj/item/rogueweapon/mace/maul
+			if("Minotaur Greataxe (+1 STR, -1 SPD)")
+				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
+				H.change_stat(STATKEY_STR, 1)
+				H.change_stat(STATKEY_SPD, -1)
+				r_hand = /obj/item/rogueweapon/greataxe/steel/doublehead/minotaur
+	neck = /obj/item/clothing/neck/roguetown/bevor/iron/gronn //Their weakspot. Go replace it if you're a chud I guess //TA EDIT END
 	backl = /obj/item/storage/backpack/rogue/satchel/black
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
 	belt = /obj/item/storage/belt/rogue/leather
