@@ -210,6 +210,7 @@
 			H.adjust_skillrank_up_to(/datum/skill/misc/medicine, 4, TRUE)
 			H.adjust_skillrank_up_to(/datum/skill/craft/alchemy, 3, TRUE)
 			H.adjust_skillrank(/datum/skill/labor/farming, 2, TRUE)
+			H.put_in_hand(/obj/item/reagent_containers/eoran_seed)
 		if(/datum/patron/divine/noc)
 			H.equip_to_slot_or_del(new /obj/item/clothing/neck/roguetown/psicross/noc, SLOT_RING, TRUE)
 			H.adjust_skillrank(/datum/skill/misc/reading, 3, TRUE)
