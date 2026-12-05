@@ -1046,7 +1046,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 /datum/special_intent/zizo_ruinous_verdict/check_reqs(mob/living/carbon/human/user, obj/item/I)
 	if(!..())
 		return FALSE
-	if(!ta_greatsword_ready(user, I))
+	if(!ta_melee_ready(user, I))
 		to_chat(user, span_warning("I need to use the standard two-handed grip!"))
 		return FALSE
 	return TRUE
@@ -1057,16 +1057,16 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	howner.apply_status_effect(/datum/status_effect/debuff/clickcd, delay)
 
 /datum/special_intent/zizo_ruinous_verdict/_manage_grid()
-	var/datum/ta_following_sword_attack/attack = new(src, list(delay))
+	var/datum/ta_following_melee_attack/attack = new(src, list(delay))
 	attack.start()
 
 /datum/special_intent/zizo_ruinous_verdict/apply_hit(turf/T)
 	var/obj/item/rogueweapon/W = iparent
-	if(has_hit || cancelled || !ta_greatsword_ready(howner, W))
+	if(has_hit || cancelled || !ta_melee_ready(howner, W))
 		return ..()
 	var/dam = W.force_dynamic * 1.6 * max(howner.STASTR / 10, 0.5)
 	for(var/mob/living/L in T)
-		if(!ta_greatsword_valid_target(L) || !ta_greatsword_reachable(T))
+		if(!ta_melee_valid_target(L) || !ta_melee_reachable(T))
 			continue
 		if(apply_generic_weapon_damage(L, dam, "slash", get_aimed_zone(L), bclass = BCLASS_CUT))
 			has_hit = TRUE

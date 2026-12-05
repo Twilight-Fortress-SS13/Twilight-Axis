@@ -52,7 +52,7 @@
 /obj/item/rogueweapon/greatsword/elfgsword
 	name = "elven kriegsmesser"
 	wdefense_wbonus = 3 // TA EDIT
-	special = /datum/special_intent/ta_greatsword/sundering_strike // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/sundering_strike // TA EDIT
 	desc = "An elegant greatsword, crested with a glistening blade that - in spite of its intimidating length - is mysteriously light. Unlike most elven masterworks, the grip is dressed in rosaleather; a foreboding symbol, christening it as a weapon of war against those who'd threaten elvekind."
 	icon_state = "elfkriegmesser"
 	item_state = "elfkriegmesser"
@@ -109,7 +109,7 @@
 /obj/item/rogueweapon/greatsword/zwei
 	name = "claymore"
 	wdefense_wbonus = 5 // TA EDIT
-	special = /datum/special_intent/ta_greatsword/highland_onslaught // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/highland_onslaught // TA EDIT
 	desc = "This is much longer than a common greatsword, and well balanced too!"
 	icon_state = "claymore"
 	smeltresult = /obj/item/ingot/iron
@@ -122,7 +122,7 @@
 /obj/item/rogueweapon/greatsword/grenz
 	name = "zweihander"
 	wdefense_wbonus = 5 // TA EDIT
-	special = /datum/special_intent/ta_greatsword/sweeping_guard // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/sweeping_guard // TA EDIT
 	icon_state = "steelzwei"
 	smeltresult = /obj/item/ingot/steel
 	smelt_bar_num = 3
@@ -134,7 +134,7 @@
 /obj/item/rogueweapon/greatsword/nodachi
 	name = "nodachi"
 	wdefense_wbonus = 5 // TA EDIT
-	special = /datum/special_intent/ta_greatsword/crescent_cut // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/crescent_cut // TA EDIT
 	desc = "A single-edged blade of great length, from the overseas land of Kazengun. Known as the bane of cavalry, to use this weapon in pitched combat takes immense skill."
 	icon_state = "nodachisteel"
 	smeltresult = /obj/item/ingot/steel
@@ -179,7 +179,7 @@
 /obj/item/rogueweapon/greatsword/grenz/flamberge
 	name = "flamberge"
 	wdefense_wbonus = 3 // TA EDIT
-	special = /datum/special_intent/ta_greatsword/serpents_bind // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/serpents_bind // TA EDIT
 	desc = "A close relative of the Grenzelhoftian \"zweihander\", favored by Otavan nobility. The name comes from its unique, flame-shaped blade; a labor only surmountable by Psydonia's finest weaponsmiths."
 	icon_state = "steelflamberge"
 	max_blade_int = 250 // TA EDIT
@@ -228,7 +228,7 @@
 	smelt_bar_num = 2 // Okay you CAN get a refund on the blacksteel
 	special_picks = list(
 		/datum/special_intent/wave_swing/greatsword/ta, // TA EDIT
-		/datum/special_intent/ta_greatsword/serpents_bind, // TA EDIT
+		/datum/special_intent/ta_melee/greatsword/serpents_bind, // TA EDIT
 		/datum/special_intent/wave_swing/vicious,
 		/datum/special_intent/side_sweep,
 		/datum/special_intent/limbguard
@@ -373,7 +373,7 @@
 /obj/item/rogueweapon/greatsword/elvish
 	possible_item_intents = list(/datum/intent/sword/chop,/datum/intent/sword/strike) //bash is for nonlethal takedowns, only targets limbs
 	wdefense_wbonus = 3 // TA EDIT
-	special = /datum/special_intent/ta_greatsword/dancing_edge // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/dancing_edge // TA EDIT
 	// Design Intent: It is pretty purely a two-handed weapon. In one hand it's a bit clumsy.
 	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/rend, /datum/intent/sword/thrust/zwei, /datum/intent/sword/strike/bad)
 	alt_grips = null // can't be alt-gripped
@@ -390,7 +390,7 @@
 /obj/item/rogueweapon/greatsword/zhanmadao
 	possible_item_intents = list(/datum/intent/sword/chop,/datum/intent/sword/strike)
 	wdefense_wbonus = 3 // TA EDIT
-	special = /datum/special_intent/ta_greatsword/reaping_sweep // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/reaping_sweep // TA EDIT
 	gripped_intents = list(/datum/intent/sword/cut/zhanmadao, /datum/intent/rend, /datum/intent/sword/thrust/zhanmadao, /datum/intent/sword/cut/zhanmadao/sweep)
 	alt_grips = null // can't be alt-gripped
 	name = "Zhanmadao"
