@@ -241,3 +241,33 @@
 /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_effect
 	name = "Eora's Aura Effect"
 	desc = "I'm protected by her love..."
+
+/datum/component/eora_bond/on_damage(datum/source, damage, damagetype, def_zone, blocked)
+	if( !isliving(partner) || !ispartner)
+		return
+
+	if(blocked >= 100)
+		return
+
+	var/mob/living/carbon/L = caster
+	var/shared_damage = damage * damage_share
+
+	if(damagetype == BRUTE)
+		//Heal our buddy <3
+		var/list/wCount = partner.get_wounds()
+		if(wCount.len > 0)
+			partner.heal_wounds(shared_damage)
+			partner.update_damage_overlays()
+		partner.adjustBruteLoss(-shared_damage, 0)
+
+		var/obj/item/bodypart/BP = null
+		BP = L.get_bodypart(check_zone(def_zone))
+		if(!BP)
+			BP = L.get_bodypart(BODY_ZONE_CHEST)
+		BP.receive_damage(shared_damage, 0)
+		L.update_damage_overlays()
+		//Potentially bite ourselves :(
+		if(prob(wound_chance))
+			L.visible_message(span_danger("[L]'s wounds bleed profusely!"))
+			BP.add_wound(/datum/wound/bite/small)
+
