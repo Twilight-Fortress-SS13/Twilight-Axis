@@ -15,7 +15,6 @@
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 	var/list/undivided_spell_choice = list(
 		// Noc
-		/datum/action/cooldown/spell/darkvision/undivided::name		=/datum/action/cooldown/spell/darkvision/undivided,
 		/datum/action/cooldown/spell/noc/TAenlightenment::name		=/datum/action/cooldown/spell/noc/TAenlightenment,
 		/datum/action/cooldown/spell/noc/TAblindness::name			=/datum/action/cooldown/spell/noc/TAblindness,
 		/datum/action/cooldown/spell/noc/invisibility::name			=/datum/action/cooldown/spell/noc/invisibility,
@@ -46,7 +45,6 @@
 		/obj/effect/proc_holder/spell/invoked/diagnose::name		=/obj/effect/proc_holder/spell/invoked/diagnose,
 		// Ravox
 		/obj/effect/proc_holder/spell/self/TAbalance_immune::name	=/obj/effect/proc_holder/spell/self/TAbalance_immune,
-		/obj/effect/proc_holder/spell/invoked/vendetta::name		=/obj/effect/proc_holder/spell/invoked/vendetta,
 		/obj/effect/proc_holder/spell/self/TAprovocation::name		=/obj/effect/proc_holder/spell/self/TAprovocation,
 		/obj/effect/proc_holder/spell/self/TAbalance_immune::name	=/obj/effect/proc_holder/spell/self/TAbalance_immune,
 		/obj/effect/proc_holder/spell/self/TAdivine_strike::name		=/obj/effect/proc_holder/spell/self/TAdivine_strike,
@@ -56,6 +54,12 @@
 		/obj/effect/proc_holder/spell/invoked/raise_spirits_vengeance::name		= /obj/effect/proc_holder/spell/invoked/raise_spirits_vengeance,
 		// Xylix
 		/obj/effect/proc_holder/spell/invoked/xylixlian_luck::name	=/obj/effect/proc_holder/spell/invoked/xylixlian_luck,
+		/obj/effect/proc_holder/spell/invoked/mimicry::name			=/obj/effect/proc_holder/spell/invoked/mimicry,
+		/obj/effect/proc_holder/spell/invoked/ventriloquism::name	=/obj/effect/proc_holder/spell/invoked/ventriloquism,
+		/obj/effect/proc_holder/spell/self/xylixslip::name			=/obj/effect/proc_holder/spell/self/xylixslip,
+		/obj/effect/proc_holder/spell/invoked/tipscales::name		=/obj/effect/proc_holder/spell/invoked/tipscales,
+		/obj/effect/proc_holder/spell/invoked/mastersillusion::name	=/obj/effect/proc_holder/spell/invoked/mastersillusion,
+		/obj/effect/proc_holder/spell/invoked/vendetta::name		=/obj/effect/proc_holder/spell/invoked/vendetta,
 		// Astrata
 		/datum/action/cooldown/spell/projectile/sacred_flame::name	=/datum/action/cooldown/spell/projectile/sacred_flame,
 		/obj/effect/proc_holder/spell/self/TAastrata_fireresist::name	= /obj/effect/proc_holder/spell/self/TAastrata_fireresist,
