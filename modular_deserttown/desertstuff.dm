@@ -1243,9 +1243,14 @@
 	effectedstats = list(STATKEY_STR = 3, STATKEY_PER = 3, STATKEY_INT = 3, STATKEY_CON = 3, STATKEY_WIL = 3, STATKEY_SPD = 3)
 	duration = 3 MINUTES
 	tick_interval = 2 SECONDS
+	/// Предупреждение о скором крахе показываем один раз
+	var/warned = FALSE
+	/// TRUE = эффект снят смертью цели; крах не сработает, ресс будет чистым
+	var/cancelled = FALSE
 
 /datum/status_effect/buff/desert_spice/on_apply()
 	. = ..()
+	RegisterSignal(owner, COMSIG_MOB_DEATH, PROC_REF(on_owner_death))
 	if(owner?.client)
 		owner.overlay_fullscreen("druqk", /atom/movable/screen/fullscreen/druqks)
 		owner.set_drugginess(35)
@@ -1262,8 +1267,14 @@
 		to_chat(owner, span_notice("A rush of scorching energy courses through your veins! Your senses and strength soar to unnatural heights!"))
 	owner.sate_addiction(/datum/charflaw/addiction/junkie)
 
+/// Цель умерла от чего угодно: снимаем эффект без краха
+/datum/status_effect/buff/desert_spice/proc/on_owner_death(datum/source, gibbed)
+	SIGNAL_HANDLER
+	cancelled = TRUE
+	qdel(src)
+
 /datum/status_effect/buff/desert_spice/tick(wait)
-	if(!owner)
+	if(!owner || owner.stat == DEAD)
 		return
 	owner.set_drugginess(35)
 	if(prob(5))
@@ -1271,12 +1282,13 @@
 			owner.emote(pick("twitch_s", "giggle"))
 		else
 			owner.emote(pick("twitch_s", "chuckle"))
-	if(duration != -1)
-		var/time_left = duration - world.time
-		if(time_left <= 30 SECONDS && time_left > 26 SECONDS)
-			to_chat(owner, span_warning("Your body feels like a raging furnace on the brink of tearing itself apart!"))
+	if(!warned && duration != -1 && (duration - world.time) <= 30 SECONDS)
+		warned = TRUE
+		to_chat(owner, span_warning("Your body feels like a raging furnace on the brink of tearing itself apart!"))
 
 /datum/status_effect/buff/desert_spice/on_remove()
+	if(owner)
+		UnregisterSignal(owner, COMSIG_MOB_DEATH)
 	if(owner?.client)
 		owner.clear_fullscreen("druqk")
 		owner.set_drugginess(0)
@@ -1290,23 +1302,47 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM?.backdrop(owner)
 		owner.remove_stress(/datum/stressevent/high)
-	if(iscarbon(owner))
-		var/mob/living/carbon/C = owner
+	// Крах только при естественном истечении таймера и только у живой цели
+	var/expired = (duration != -1 && world.time >= duration)
+	if(expired && !cancelled && isliving(owner) && owner.stat != DEAD)
+		spice_crash()
+	. = ..()
+
+/datum/status_effect/buff/desert_spice/proc/spice_crash()
+	var/mob/living/L = owner
+	if(iscarbon(L))
+		var/mob/living/carbon/C = L
 		if(C.can_heartattack() && !C.undergoing_cardiac_arrest())
 			C.set_heartattack(TRUE)
+			// Остановка сердца переживает смерть: при ресе сердце нужно запустить заново
+			C.AddComponent(/datum/component/desert_spice_crash)
 			C.visible_message(span_danger("[C] clutches at [C.p_their()] chest as [C.p_their()] heart suddenly gives out!"), \
 				span_userdanger("An agonizing pang shoots through your chest! Your overworked heart violently stops beating!"))
 			C.adjustOxyLoss(25)
-		else
-			C.visible_message(span_danger("[C] violently spasms as the unrefined spice tears [C.p_them()] apart from within!"), \
-				span_userdanger("The sheer unnatural strain of the spice tears through your form, extinguishing your life!"))
-			C.death()
-	else if(isliving(owner))
-		var/mob/living/L = owner
-		L.visible_message(span_danger("[L] collapses lifelessly as the spice completely overwhelms [L.p_them()]!"))
-		L.death()
-	. = ..()
+			return
+		C.visible_message(span_danger("[C] violently spasms as the unrefined spice tears [C.p_them()] apart from within!"), \
+			span_userdanger("The sheer unnatural strain of the spice tears through your form, extinguishing your life!"))
+		C.death()
+		return
+	L.visible_message(span_danger("[L] collapses lifelessly as the spice completely overwhelms [L.p_them()]!"))
+	L.death()
 
+/// Висит на теле после сердечного приступа от спайса. При любом ресе заново запускает сердце.
+/datum/component/desert_spice_crash
+	dupe_mode = COMPONENT_DUPE_UNIQUE
+
+/datum/component/desert_spice_crash/Initialize()
+	if(!iscarbon(parent))
+		return COMPONENT_INCOMPATIBLE
+	RegisterSignal(parent, COMSIG_LIVING_REVIVE, PROC_REF(on_revive))
+
+/datum/component/desert_spice_crash/proc/on_revive(datum/source, full_heal, admin_revive)
+	SIGNAL_HANDLER
+	var/mob/living/carbon/C = parent
+	var/obj/item/organ/heart/heart = C.getorganslot(ORGAN_SLOT_HEART)
+	if(heart && !heart.beating)
+		heart.Restart()
+	qdel(src)
 
 //Throne
 /obj/structure/roguethrone/desert
