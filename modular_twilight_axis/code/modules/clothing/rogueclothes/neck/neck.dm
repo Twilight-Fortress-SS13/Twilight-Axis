@@ -74,17 +74,18 @@
 	icon_state = "gronnspider"
 	item_state = "gronnspider"
 
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/bloodraider
-	name = "raider's chain mantle"
-	desc = "A thicker and more durable piece of neck protection that also covers the mouth when pulled up."
+/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/darksteel
+	name = "darksteel chain mantle"
+	desc = "A heavy mantle of blackened darksteel rings that guards the neck and shoulders, and can be drawn up to cover the \
+	mouth. A raider's throat is the one place no hunter in the Underdark forgives leaving bare."
 	icon_state = "bloodchainmantle"
 	item_state = "bloodchainmantle"
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
 
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/bloodraider/Initialize(mapload)
+/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/darksteel/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/bloodraider/get_examine_highlight_status()
+/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/darksteel/get_examine_highlight_status()
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)

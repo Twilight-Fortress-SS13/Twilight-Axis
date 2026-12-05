@@ -131,22 +131,6 @@
 	user.update_a_intents()
 	update_icon()
 
-/obj/item/rogueweapon/sword/sabre/stalker/bloodraider
-	name = "raider's sabre"
-	desc = "A once-elegant drow sabre, taken up by hands that were never meant to hold it. Every cut is a small offering, and the \
-	edge has learned to prefer the taste. </br><font color='ff0000'>The hunger it feeds was never the blade's own.</font>"
-	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords32.dmi'
-	icon_state = "bloodsabre"
-	sheathe_icon = "zizoarming"
-	smeltresult = /obj/item/ingot/component/zizo
-
-/obj/item/rogueweapon/sword/sabre/stalker/bloodraider/zizo/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "SWORD")
-
-/obj/item/rogueweapon/sword/sabre/stalker/bloodraider/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
-
 /obj/item/rogueweapon/sword/long/oathbreaker_matthios
 	name = "\"Kingslayer\""
 	desc = "The blade seems to be forged of pure gold, yet it cuts and blocks just as well as any steel blade would. </br>'Rise, now, stand and fight! Take your freedom, claim your right!' </br>'Rise, now, stand and sing! Storm the castle, kill the king!'"
@@ -316,3 +300,38 @@
 /obj/item/rogueweapon/sword/rapier/silver/psy/smallsword
 	sheathe = 'modular_twilight_axis/icons/obj/items/scabbard.dmi'
 	sheathe_icon = "psysmallsword"
+
+/obj/item/rogueweapon/sword/sabre/stalker/darksteel
+	name = "darksteel sabre"
+	desc = "A once-elegant anthraxi sabre, its darksteel blade quenched in vitae rather than water. Taken up by hands that were never \
+	meant to hold it, every cut becomes a small offering to Her, and the edge has learned to prefer the taste."
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords32.dmi'
+	icon_state = "bloodsabre"
+	sheathe_icon = "zizoarming"
+	smeltresult = /obj/item/ingot/component/zizo
+
+/obj/item/rogueweapon/sword/sabre/stalker/darksteel/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "SWORD")
+
+/obj/item/rogueweapon/sword/sabre/stalker/darksteel/get_examine_highlight_status()
+	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+
+/obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel
+	name = "darksteel flamberge"
+	desc = "A greatblade of darksteel, its flame-shaped edge wrought in the deep forges of the Underdark. It is said to have been \
+	quenched in the blood of the Spider Queen's sacrifices, and it is swung only by those who have sworn a debt in vitae."
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords64.dmi'
+	icon_state = "bloodflamberge"
+	force = 20
+	force_wielded = 40
+	max_blade_int = 350
+	max_integrity = 400
+	smeltresult = /obj/item/ingot/component/zizo
+
+/obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "FLAMBERGE")
+
+/obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel/darksteel/get_examine_highlight_status()
+	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)

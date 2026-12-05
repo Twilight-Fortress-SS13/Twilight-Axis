@@ -4234,6 +4234,7 @@
 #include "modular_twilight_axis\code\game\objects\items\rogueitems\items.dm"
 #include "modular_twilight_axis\code\game\objects\items\rogueitems\metal_stuff.dm"
 #include "modular_twilight_axis\code\modules\clothing\rogueclothes\pants\cloth.dm"
+#include "modular_twilight_axis\code\modules\clothing\rogueclothes\pants\plate.dm"
 #include "modular_twilight_axis\code\modules\climate\alchemy_temperature.dm"
 #include "modular_twilight_axis\code\modules\climate\climate_interactions.dm"
 #include "modular_twilight_axis\code\modules\climate\clothing_profiles.dm"

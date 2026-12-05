@@ -79,7 +79,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 		if(show_special_messages)
 			to_chat(src, span_info("As an anointed noble, your steed can also come from pedigree stock."))
 		mount_choices += GLOB.virtue_mount_choices_noble
-	if(HAS_TRAIT(src, TRAIT_ANTHRAXI))
+	if(HAS_TRAIT(src, TRAIT_ANTHRAXI) || HAS_TRAIT(src, TRAIT_BLOODRAIDER)) // TA EDIT
 		if(show_special_messages)
 			to_chat(src, span_info("As a Drow, you are skilled in handling giant spiders of the Underdark."))
 		mount_choices += GLOB.virtue_mount_choices_anthrax

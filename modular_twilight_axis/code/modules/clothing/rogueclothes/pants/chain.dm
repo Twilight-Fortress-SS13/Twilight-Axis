@@ -58,19 +58,14 @@
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/pants.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/pants.dmi'
 
-/obj/item/clothing/under/roguetown/platelegs/zizo/bloodraider
-	name = "raider's splinted leggings"
-	desc = "Raider's best friend, designed to protect the legs while still providing almost complete free range of movement."
-	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
-	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
+/obj/item/clothing/under/roguetown/platelegs/zizo/darksteel/light
+	name = "darksteel splinted leggings"
+	desc = "Splints of darksteel riveted over a backing of spidersilk, built for scaling cavern walls and giving ground to no one. \
+	They are lighter than they look, as befits those who raid the surface and are gone before the alarm is raised."
 	icon_state = "bloodsplintlegs"
 	item_state = "bloodsplintlegs"
 	max_integrity = ARMOR_INT_CHEST_LIGHT_ANTAG
-	armor = ARMOR_BRIGANDINE
+	armor = ARMOR_MAILLE
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
 	resistance_flags = null
-
-/obj/item/clothing/under/roguetown/platelegs/zizo/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_PLATE_STEP, 8)

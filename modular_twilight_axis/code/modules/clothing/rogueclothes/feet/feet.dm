@@ -71,14 +71,22 @@
 	allowed_race = NON_DWARVEN_RACE_TYPES
 	smeltresult = /obj/item/ingot/drow
 
-/obj/item/clothing/shoes/roguetown/boots/armor/zizo/bloodraider
-	name = "raider's boots"
-	desc = "Custom-fitted sabatons, made from a series of interlinking darksteel plates."
+/obj/item/clothing/shoes/roguetown/boots/armor/zizo/darksteel
+	name = "darksteel sabatons"
+	desc = "Heavy sabatons of overlapping darksteel plates, forged in the deep forges of the Underdark for those who march in the \
+	Spider Queen's debt. Every step lands like a verdict, and the plates are edged to open whatever they tread upon."
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
+	icon_state = "bloodplateboots"
+	item_state = "bloodplateboots"
+	armor = ARMOR_PLATE
+
+/obj/item/clothing/shoes/roguetown/boots/armor/zizo/darksteel/light
+	name = "darksteel boots"
+	desc = "Boots of darksteel splints laced over spidersilk, jointed like a spider's legs and fitted to the long stride of the \
+	Underdark's hunters. They have climbed cavern walls that the sun has never touched."
 	icon_state = "bloodboots"
 	item_state = "bloodboots"
-	armor = ARMOR_PLATE
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
 

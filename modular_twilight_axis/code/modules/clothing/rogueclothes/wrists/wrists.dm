@@ -16,9 +16,10 @@
 	user.update_inv_armor()
 	user.update_inv_shirt()
 
-/obj/item/clothing/wrists/roguetown/bracers/zizo/bloodraider
-	name = "raider's bracers"
-	desc = "A pair of steel vambraces, protecting the arms from blows-most-foul. Painted in black and red"
+/obj/item/clothing/wrists/roguetown/bracers/zizo/darksteel
+	name = "darksteel bracers"
+	desc = "Darksteel vambraces lacquered in dark and blood steel. They guard the arms of those \
+	who would climb Her web up to the surface and bring back what it owes."
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
 	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'

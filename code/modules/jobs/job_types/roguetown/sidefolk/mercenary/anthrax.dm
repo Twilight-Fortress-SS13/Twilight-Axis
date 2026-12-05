@@ -277,6 +277,13 @@
 				ADD_TRAIT(H, TRAIT_SELF_SUSTENANCE, JOB_TRAIT)
 				H.mind.special_items["Hammer"] = /obj/item/rogueweapon/hammer/iron
 				to_chat(H, span_warning("Our fight grows more desperate. I must gather resources and allies, so that the Underdark can be free from the tyrant goddess."))
+		var/riding = list("Spidertamer (Tameable Spider Mount)", "Shroomwalker (+I to Athletics)")
+		var/ridingchoice = tgui_input_list(H, "Choose your TRAVELBOON.", "ROAM ABROAD AND ROAM FAR.", riding)
+		switch(ridingchoice)
+			if("Spidertamer (Tameable Spider Mount)")
+				apply_virtue(H, new /datum/virtue/utility/riding, VIRTUE_SOURCE_JOB)
+			if("Shroomwalker (+I to Athletics)")
+				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
 
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_2)	//Capped to T2 miracles.

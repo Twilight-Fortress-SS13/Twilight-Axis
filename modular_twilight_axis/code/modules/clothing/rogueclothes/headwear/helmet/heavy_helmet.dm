@@ -210,3 +210,15 @@
 	H.electrocute_act(30, src)
 	H.mob_timers["kneestinger"] = world.time
 	to_chat(H, span_warning("[name] rejects my grasp — only the Treefather's faithful may bear such a gift!"))
+
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/darksteel
+	name = "darksteel armet"
+	desc = "A darksteel armet that closes around the face like a spider's carapace, its crest swept back into a horned ridge. \
+	Those who have faced it in the Underdark remember only the eyes, and the faint hiss of the visor being lowered."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraiderhelmet.dmi'
+	bloody_icon = 'icons/effects/blood64.dmi'
+	worn_x_dimension = 64
+	worn_y_dimension = 64
+	icon_state = "bloodarmet"
+	item_state = "bloodarmet"
