@@ -34,15 +34,9 @@
 		return TRUE
 	if(istype(job, /datum/job/roguetown/sheikh))
 		return TRUE
-	if(istype(job, /datum/job/roguetown/seneschal))
-		return TRUE
 	if(istype(job, /datum/job/roguetown/councillor))
 		return TRUE
-	if(istype(job, /datum/job/roguetown/magician))
-		return TRUE
 	if(istype(job, /datum/job/roguetown/steward))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/archivist))
 		return TRUE
 	if(istype(job, /datum/job/roguetown/knight))
 		return TRUE
@@ -60,9 +54,30 @@
 		return TRUE
 
 	return estate_a == estate_b
+
 #define ROLE_TIER_NONE 0
 #define ROLE_TIER_HIGH 1
 #define ROLE_TIER_LOW 2
+
+/datum/controller/subsystem/familytree/proc/familytree_is_reserved_royal(mob/living/carbon/human/H)
+	if(!H)
+		return FALSE
+	if(ruling_family && H.family_datum == ruling_family)
+		return TRUE
+	var/datum/job/job = get_familytree_job(H)
+	return is_royal_monarch_job(job) || is_royal_consort_job(job) || is_royal_progeny_job(job) || is_royal_suitor_job(job)
+
+/proc/familytree_draft_estates_compatible(mob/living/carbon/human/A, mob/living/carbon/human/B)
+	if(!A || !B)
+		return FALSE
+	if(SSfamilytree.familytree_is_reserved_royal(A) || SSfamilytree.familytree_is_reserved_royal(B))
+		return FALSE
+	var/datum/job/job_a = SSfamilytree.get_familytree_job(A)
+	var/datum/job/job_b = SSfamilytree.get_familytree_job(B)
+	if(job_a?.department_flag == COURTIERS || job_b?.department_flag == COURTIERS)
+		if(familytree_get_role_tier(A) != ROLE_TIER_LOW && familytree_get_role_tier(B) != ROLE_TIER_LOW)
+			return TRUE
+	return familytree_estates_compatible(A, B)
 
 /datum/controller/subsystem/familytree
 	// Nobility and ducal family
