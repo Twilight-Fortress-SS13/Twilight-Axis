@@ -10671,9 +10671,8 @@
 /obj/effect/decal/wood/herringbone2{
 	dir = 1
 	},
-/obj/structure/fluff/walldeco/rpainting{
-	pixel_x = 0;
-	pixel_y = 32
+/obj/machinery/light/rogue/campfire/fireplace/desert{
+	pixel_y = 30
 	},
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/desert)
@@ -584405,7 +584404,7 @@ rMO
 vRn
 mYm
 jwN
-atX
+xXG
 kFh
 kFh
 sNM
@@ -584717,7 +584716,7 @@ gRY
 jrW
 gcI
 dyJ
-xXG
+atX
 kFh
 kFh
 kFh
@@ -585647,7 +585646,7 @@ kFh
 kFh
 kFh
 atX
-buR
+bSx
 kWE
 yge
 dGI
@@ -586271,12 +586270,12 @@ kFh
 kFh
 kFh
 atX
-bSx
+buR
 aIw
 bLr
 xoP
 dfS
-wfq
+suJ
 atX
 kFh
 kFh
