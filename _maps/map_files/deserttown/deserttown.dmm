@@ -5633,11 +5633,6 @@
 /obj/item/rope/chain,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cavewet)
-"aXG" = (
-/obj/structure/roguewindow/harem3,
-/obj/structure/curtain/red,
-/turf/closed/wall/mineral/rogue/sandbrick,
-/area/rogue/indoors/town/desert)
 "aXM" = (
 /obj/effect/decal/cleanable/debris/woody,
 /turf/open/floor/rogue/darkpath,
@@ -33329,13 +33324,13 @@
 /area/rogue/under/dungeon)
 "fMO" = (
 /obj/structure/closet/crate/chest,
+/obj/item/reagent_containers/food/snacks/grown/wheat,
+/obj/item/reagent_containers/food/snacks/grown/wheat,
+/obj/item/reagent_containers/food/snacks/butter,
+/obj/item/reagent_containers/food/snacks/rogue/meat/sausage,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
-/obj/item/reagent_containers/food/snacks/rogue/meat/steak,
-/obj/machinery/light/rogue/candle,
-/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
-/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
-/obj/item/reagent_containers/food/snacks/grown/rice,
-/obj/item/reagent_containers/food/snacks/grown/rice,
+/obj/item/reagent_containers/food/snacks/grown/cabbage/rogue,
+/obj/item/reagent_containers/food/snacks/grown/potato/rogue,
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/inq)
 "fMP" = (
@@ -43046,10 +43041,6 @@
 	},
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/outdoors/town/roofs/desert)
-"hsR" = (
-/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/caves)
 "hsV" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f"
@@ -98137,7 +98128,7 @@
 "qLp" = (
 /obj/structure/roguewindow/harem3,
 /obj/structure/curtain/blue,
-/turf/closed/wall/mineral/rogue/sandbrick,
+/turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/town/desert)
 "qLs" = (
 /turf/closed/wall/mineral/rogue/wooddark/horizontal,
@@ -112115,6 +112106,11 @@
 /obj/item/cooking/platter,
 /obj/item/cooking/platter,
 /obj/item/cooking/platter,
+/obj/item/reagent_containers/glass/bottle/waterskin,
+/obj/item/reagent_containers/glass/bottle/waterskin,
+/obj/item/reagent_containers/glass/bottle/waterskin,
+/obj/item/reagent_containers/glass/bottle/waterskin,
+/obj/item/reagent_containers/glass/bottle/waterskin,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/indoors/inq)
 "tex" = (
@@ -436378,7 +436374,7 @@ dEM
 nhz
 nhz
 bHP
-iXS
+ulK
 ulK
 apS
 nhz
@@ -439805,7 +439801,7 @@ vTa
 vTa
 vTa
 nhz
-hsR
+iXS
 ulK
 nhz
 ulK
@@ -693844,7 +693840,7 @@ vBS
 kOu
 kdC
 kdC
-aXG
+irI
 bNi
 kLd
 llM
@@ -694156,7 +694152,7 @@ vBS
 kOu
 kdC
 kdC
-aXG
+irI
 kLd
 xFn
 llM
@@ -694468,7 +694464,7 @@ vBS
 kOu
 kdC
 kdC
-aXG
+irI
 oCs
 tMo
 llM
@@ -695096,7 +695092,7 @@ kdC
 kdC
 kOu
 vBS
-aXG
+irI
 tbZ
 eiN
 qwh
@@ -695408,7 +695404,7 @@ kdC
 kdC
 kOu
 vBS
-aXG
+irI
 gNW
 lCD
 xcf
