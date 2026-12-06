@@ -31,6 +31,9 @@
 		/datum/skill/misc/tracking = SKILL_LEVEL_NOVICE,
 	)
 
+/datum/outfit/job/roguetown/janissary/footman
+	parent_type = /datum/outfit/job/roguetown/janissary/armed
+
 /datum/outfit/job/roguetown/janissary/footman/pre_equip(mob/living/carbon/human/H)
 	..()
 
@@ -42,13 +45,6 @@
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	pants = /obj/item/clothing/under/roguetown/chainlegs/kilt
 	beltl = /obj/item/rogueweapon/whip
-	backpack_contents = list(
-		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
-		/obj/item/rope/chain = 1,
-		/obj/item/storage/keyring/manatarms = 1,
-		/obj/item/rogueweapon/scabbard/sheath = 1,
-		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
-		)
 
 	H.adjust_blindness(-3)
 	if(H.mind)

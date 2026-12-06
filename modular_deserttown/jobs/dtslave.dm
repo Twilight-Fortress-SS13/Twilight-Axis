@@ -159,9 +159,9 @@
 	category_tags = list(CTAG_PSLAVE)
 	subclass_stats = list(
 		STATKEY_STR = 2,
-		STATKEY_END = 3,
+		STATKEY_WIL = 3,
 		STATKEY_CON = 1,
-		STATKEY_SPE = -1,
+		STATKEY_SPD = -1,
 		STATKEY_PER = -1,
 		STATKEY_INT = -1
 	)

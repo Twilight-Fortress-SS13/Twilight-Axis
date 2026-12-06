@@ -114,6 +114,17 @@
 
 /datum/outfit/job/roguetown/sultan/pre_equip(mob/living/carbon/human/H)
 	..()
+	if(H.mind)
+		var/weapons = list("Heavy Skimitar","Shamshir")
+		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		switch(weapon_choice)
+			if("Heavy Skimitar")
+				beltr = /obj/item/rogueweapon/scabbard/sword/royal
+				l_hand = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine/blacksteel/sultan
+			if("Shamshir")
+				beltr = /obj/item/rogueweapon/scabbard/sword/royal
+				l_hand = /obj/item/rogueweapon/sword/sabre/shamshir/blacksteel/sultan
+
 	if(SSroguemachine.crown == null || (QDELETED(SSroguemachine.crown)))
 		SSroguemachine.crown = null
 		head = /obj/item/clothing/head/roguetown/crown/serpcrown
@@ -182,6 +193,7 @@
 	..()
 	if(H.age == AGE_OLD)
 		H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
+	backr = /obj/item/storage/backpack/rogue/satchel/black
 
 /**
 	Merchant Lord subclass. Consider this an evolution from Sheltered Aristocrat.
@@ -222,6 +234,7 @@
 	..()
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/appraise/secular)
+	backr = /obj/item/storage/backpack/rogue/satchel/black
 
 /**
 	Wizard duke! We still want the court mage to be the most powerful wizard,
@@ -292,6 +305,7 @@
 	H.adjust_skillrank(/datum/skill/combat/crossbows, pick(0,1), TRUE)
 	H.adjust_skillrank(/datum/skill/misc/climbing, pick(0,0,1), TRUE)
 	H.adjust_skillrank(/datum/skill/misc/athletics, pick(0,1), TRUE)
+	backr = /obj/item/storage/backpack/rogue/satchel/black
 
 /datum/outfit/job/roguetown/sultan/visuals/pre_equip(mob/living/carbon/human/H)
 	..()
