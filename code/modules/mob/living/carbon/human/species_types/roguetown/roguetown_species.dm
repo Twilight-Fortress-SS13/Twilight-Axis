@@ -29,7 +29,8 @@
 	//	"Feline accent" = "feline_replacement.json",
 	//	"Slopes accent" = "welsh_replacement.json",
 	//	"Axian accent" = "welsh_replacement.json",
-		"Abyssal accent" = "abyssal_accent.json"
+		"Abyssal accent" = "abyssal_accent.json",
+		"Gyedzenese Accent" = "chinece_replacement.json" // TA ADDITION
 	)
 
 	var/filename = accents[H.char_accent]
@@ -71,7 +72,8 @@
 	//	"Feline accent"						= list(/datum/language/feline),
 	//	"Slopes accent"						= list(/datum/language/slopes),
 	//	"Axian accent"						= list(/datum/language/axian)
-		"Abyssal accent"					= list(/datum/language/abyssal)
+		"Abyssal accent"					= list(/datum/language/abyssal),
+		"Gyedzenese accent"					= list(/datum/language/lingyuese)
 	)
 
 	var/list/native_languages = accent_native_languages[H.char_accent]
