@@ -92,6 +92,7 @@
 
 //Combat Buff Conditionals
 #define TRAIT_JOURNEYS_END "Journey's End"
+#define TRAIT_HAROFENGI "Harðfengi" // TA EDIT
 #define TRAIT_RAGE "Rage"
 
 //Health Related
@@ -609,6 +610,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_TOUGH_COOKIE = span_info("Maneaters struggle to bite through my natural armor."),
 	TRAIT_BLOOD_RESISTANCE = span_info("My body is taut, and my blood runs slower. I bleed far less than others."),
 	TRAIT_JOURNEYS_END = span_info ("As the lyfe ebbs from my veins, my resolve hardens to push through. Do not go quietly into that good nite."),
+	TRAIT_HAROFENGI = span_info ("The more they try to kill me, the more my grit grows."), // TA EDIT
 	TRAIT_RAGE = span_info ("PAIN AND INJURY FUELS MY BATTLERAGE!"),
 	TRAIT_CRITICAL_WEAKNESS = span_danger("I am weak to wounds that others could survive."),
 	TRAIT_SHATTER_KILL = span_danger("My form is vulnerable to chest fractures and paralysis, I will be crippled if my ribs shatter or die if I am paralysed."),
