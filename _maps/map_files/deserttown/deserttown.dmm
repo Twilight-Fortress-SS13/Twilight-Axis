@@ -36476,6 +36476,7 @@
 /obj/item/cannon_fuse/parchment,
 /obj/item/cannon_fuse/fiber,
 /obj/item/cannon_fuse/fiber,
+/obj/item/twilight_ramrod,
 /turf/open/floor/rogue/tile/brownbrick{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
