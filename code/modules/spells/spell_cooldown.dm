@@ -1201,6 +1201,8 @@
 	SEND_SIGNAL(invoker, COMSIG_MOB_PRE_INVOCATION, src, invocation_list)
 	var/used_invocation_message = invocation_list[INVOCATION_MESSAGE]
 	var/used_invocation_type = invocation_list[INVOCATION_TYPE]
+	if((used_invocation_type == INVOCATION_SHOUT || used_invocation_type == INVOCATION_WHISPER) && (associated_skill == /datum/skill/magic/holy || primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION || devotion_cost > 0 || !isnull(get_miracle_tier(type)))) // TA EDIT
+		used_invocation_message = invoker.regionalize_miracle_invocation(used_invocation_message) // TA EDIT
 
 	switch(used_invocation_type)
 		if(INVOCATION_SHOUT)

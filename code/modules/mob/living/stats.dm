@@ -36,7 +36,7 @@
 		"WIL: \Roman[STAWIL]",
 		"SPD: \Roman[STASPD]",
 		"FOR: \Roman[STALUC]",
-		"PATRON: [patron]",
+		"PATRON: [get_display_patron()?.name]", // TA EDIT
 	)
 
 /mob/living/carbon/human/get_stats_tab_items()
@@ -71,9 +71,21 @@
 	if(!new_patron)
 		return TRUE
 	if(ispath(new_patron))
-		new_patron = GLOB.patronlist[new_patron]
+		new_patron = GLOB.patronlist[new_patron] || GLOB.preference_patrons[new_patron] // TA EDIT
 	if(!istype(new_patron))
 		return TRUE
+	if(new_patron.mechanical_patron) // TA EDIT START
+		var/datum/patron/actual_patron = GLOB.patronlist[new_patron.mechanical_patron]
+		if(!actual_patron)
+			return FALSE
+		regional_patron = new_patron
+		var/datum/faith/faith = GLOB.preference_faiths[new_patron.associated_faith]
+		if(length(faith?.required_origins))
+			if(!(patron_culture in faith.required_origins))
+				patron_culture = faith.required_origins[1]
+		new_patron = actual_patron
+	else if(regional_patron?.mechanical_patron != new_patron.type)
+		regional_patron = get_regional_patron(new_patron.type, patron_culture) // TA EDIT END
 	if(istype(patron))
 		patron.on_loss(src)
 	patron = new_patron

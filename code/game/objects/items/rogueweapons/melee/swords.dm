@@ -776,6 +776,7 @@
 
 //Slightly more expensive than a longsword by 1 iron, so gets to be slightly better.
 /obj/item/rogueweapon/sword/long/exe
+	special = /datum/special_intent/ta_melee/greatsword/execution // TA EDIT
 	name = "executioners sword"
 	desc = "A heavy broadsword with a terrifyingly sharp edge, purpose-made to part heads from shoulders. Owing to its nature as a weapon of \
 	justice, it lacks the piercing tips that befit most battle-ready broadswords. If you're strong enough to wield such a weapon, however, \
@@ -886,6 +887,7 @@
 	max_blade_int = 400
 
 /obj/item/rogueweapon/sword/long/exe/berserk/dragonslayer
+	special = /datum/special_intent/ta_melee/greatsword/last_judgment // TA EDIT
 	name = "\"Daemonslayer\""
 	desc = "The ultimate triumph. </br>His despair, channeled through His children's hands into hope-made-manifest. </br>Her bane, silvered \
 	with the very same power that empowered Her ascension. </br>Your world's fate; not to be decided by neither Man nor God - only you."
