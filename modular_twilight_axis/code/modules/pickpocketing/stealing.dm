@@ -58,15 +58,15 @@
 		steal_timer += ((target_human.STAPER - user.STAPER) * 3)
 
 	if(target_human.cmode)
-		targetperception += 7
+		targetperception += 5
 		to_chat(user, span_notice("[target_human] is tense and is more likely to detect me."))
 
 	// A thief who was almost caught is shaky and easier to notice.
 	if(user.has_status_effect(/datum/status_effect/debuff/risk_low))
-		targetperception += 2
+		targetperception += 3
 		steal_timer += 0.5 SECONDS
 	if(user.has_status_effect(/datum/status_effect/debuff/risk_high))
-		targetperception += 4
+		targetperception += 5
 		steal_timer += 1 SECONDS
 
 	// Matthios devotees and lucky thieves roll with advantage.
@@ -119,7 +119,7 @@
 								if(badly_failed || user.has_status_effect(/datum/status_effect/debuff/risk_low) || user.has_status_effect(/datum/status_effect/debuff/risk_high))
 									to_chat(user, span_boldwarning("...oh, crap. They heard that."))
 									to_chat(target_human, span_boldwarning("[picked] rustles loudly as something behind you fiddles with it!"))
-									playsound(target_human, 'modular_twilight_axis/sound/foley/pickpocketing-storage-fail.ogg', 100)
+									playsound(target_human, 'modular_twilight_axis/sound/foley/pickpocketing_fail.ogg', 100)
 									user.apply_status_effect(/datum/status_effect/debuff/risk_high)
 								else
 									to_chat(user, span_warning("...gotta back off, they'll hear it rustle."))
