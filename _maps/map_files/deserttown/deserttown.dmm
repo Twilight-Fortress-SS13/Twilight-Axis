@@ -33399,6 +33399,13 @@
 /obj/machinery/light/rogue/candle/r,
 /turf/open/transparent/openspace,
 /area/rogue/indoors/town/desert)
+"fNV" = (
+/obj/structure/roguemachine/mossmother/travel{
+	pixel_x = -21;
+	pixel_y = -13
+	},
+/turf/open/floor/rogue/desert_grass,
+/area/rogue/druidsgrove)
 "fNX" = (
 /obj/structure/closet/crate/roguecloset,
 /obj/item/clothing/suit/roguetown/shirt/dress/gen/random,
@@ -347288,7 +347295,7 @@ cdM
 cdM
 wdQ
 vUW
-vUW
+nNx
 aOT
 aOT
 geJ
@@ -347598,7 +347605,7 @@ vDo
 cdM
 cdM
 cdM
-pLC
+fNV
 nNx
 vUW
 aOT
@@ -347911,7 +347918,7 @@ cdM
 cdM
 cdM
 vUW
-vUW
+nqb
 aOT
 aOT
 aOT
