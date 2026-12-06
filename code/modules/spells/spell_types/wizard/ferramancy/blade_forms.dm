@@ -24,6 +24,10 @@
 
 /obj/item/rogueweapon/greatsword/ferramancy
 	name = "arcyne greatsword"
+	wdefense_wbonus = 3 // TA EDIT START
+	special = /datum/special_intent/wave_swing/greatsword
+	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
+	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword) // TA EDIT END
 	desc = "A greatsword of condensed arcyne energy, conjured from raw mana by a Ferramancer's will."
 	color = "#3b5bdb"
 	minstr = 0

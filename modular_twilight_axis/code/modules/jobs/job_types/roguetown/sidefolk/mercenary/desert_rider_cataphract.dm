@@ -9,7 +9,6 @@
 	class_select_category = CLASS_CAT_RANESHENI
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_NOBLE)
-	noble_income = 15
 	cmode_music = 'sound/music/combat_desertrider.ogg'
 	subclass_stats = list(
 		STATKEY_CON = 2,
@@ -83,7 +82,7 @@
 		/obj/item/roguekey/mercenary = 1,
 		/obj/item/flashlight/flare/torch = 1,
 		)
-	H.merctype = 10
+	H.merctype = 4
 
 	if(H.mind)
 		var/helmets = list(

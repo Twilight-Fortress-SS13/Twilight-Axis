@@ -123,6 +123,7 @@
 #define INQUISITOR	(1<<0)
 #define ABSOLVER	(1<<1)
 #define ORTHODOXIST	(1<<2)
+#define ORDINATOR	(1<<3) // TA EDIT
 
 #define ANTAGONIST			(1<<12)
 
@@ -166,12 +167,12 @@
 #define JCOLOR_BY_DEPARTMENT list(\
 	"Noblemen" = JCOLOR_NOBLE,\
 	"Courtiers" = JCOLOR_COURTIER,\
-	"RETINUE" = JCOLOR_RETINUE, \
+	"Retinue" = JCOLOR_RETINUE,\
 	"Garrison" = JCOLOR_GARRISON,\
 	"City Watch" = JCOLOR_CITYWATCH,\
 	"Vanguard" = JCOLOR_VANGUARD,\
 	"Church" = JCOLOR_CHURCH,\
-	"Burghres" = JCOLOR_BURGHER,\
+	"Burghers" = JCOLOR_BURGHER,\
 	"Azurian Trading Company" = JCOLOR_ATC,\
 	"Peasants" = JCOLOR_PEASANT,\
 	"Inquisition" = JCOLOR_INQUISITION,\
@@ -268,6 +269,7 @@
 #define JDO_INQUISITOR 10
 #define JDO_ORTHODOXIST 10.1
 #define JDO_ABSOLVER 10.2
+#define JDO_ORDINATOR 10.3 // TA EDIT
 
 // Antagonists
 #define JDO_ASSASSIN 11

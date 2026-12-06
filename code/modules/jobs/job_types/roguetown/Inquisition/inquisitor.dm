@@ -1,5 +1,6 @@
 /datum/job/roguetown/inquisitor
 	title = "Inquisitor"
+	political_faction = POLITICAL_FACTION_BENEDICTUS
 	flag = INQUISITOR
 	department_flag = INQUISITION
 	faction = "Station"
@@ -17,17 +18,50 @@
 
 	outfit = /datum/outfit/job/roguetown/inquisitor
 	display_order = JDO_INQUISITOR
-	advclass_cat_rolls = list(CTAG_INQUSITOR = 20)
+	advclass_cat_rolls = list(CTAG_INQUSITOR = 20, CTAG_ORDINATOR = 1) // TA EDIT
 	give_bank_account = 30
 	min_pq = 18
 	max_pq = null
 	round_contrib_points = 2
+	quest_claim_barred = TRUE
 	vice_restrictions = list(/datum/charflaw/silverweakness, /datum/charflaw/wanted)
 	job_subclasses = list(
 		/datum/advclass/inquisitor/inspector,
 		/datum/advclass/inquisitor/ordinator
 	)
 	same_job_respawn_delay = 30 MINUTES
+
+/datum/job/roguetown/ordinator // TA EDIT START
+	title = "Ordinator"
+	flag = ORDINATOR
+	department_flag = INQUISITION
+	faction = "Station"
+	total_positions = 0
+	spawn_positions = 0
+	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED RACES_OOZE)
+	allowed_patrons = list(/datum/patron/old_god)
+	tutorial = "You are an Ordinator of the Holy Psydonic Orders, sworn to defend the Inquisition and destroy the enemies of Psydon. Serve under the Inquisitor and protect your brethren."
+	whitelist_req = TRUE
+	cmode_music = sound("sound/music/combat_inqordinator.ogg")
+	selection_color = JCOLOR_INQUISITION
+	outfit = /datum/outfit/job/roguetown/ordinator
+	display_order = JDO_ORDINATOR
+	advclass_cat_rolls = list(CTAG_ORDINATOR = 1)
+	give_bank_account = 15
+	min_pq = 18
+	max_pq = null
+	round_contrib_points = 2
+	quest_claim_barred = TRUE
+	vice_restrictions = list(/datum/charflaw/silverweakness, /datum/charflaw/wanted)
+	job_traits = list(TRAIT_OUTLANDER)
+	job_subclasses = list(/datum/advclass/inquisitor/ordinator)
+	has_subprefs = FALSE
+	same_job_respawn_delay = 30 MINUTES
+
+/datum/outfit/job/roguetown/ordinator
+	parent_type = /datum/outfit/job/roguetown/inquisitor
+	name = "Ordinator"
+	jobtype = /datum/job/roguetown/ordinator // TA EDIT END
 
 /datum/outfit/job/roguetown/inquisitor
 	name = "Inquisitor"
@@ -62,6 +96,9 @@
 		STATKEY_WIL = 2,
 		STATKEY_SPD = 2,
 	)
+
+	tempo_capable = TRUE
+
 	subclass_skills = list(
 		/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
@@ -78,14 +115,13 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/sewing = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/magic/holy = SKILL_LEVEL_NOVICE,
 	)
 	subclass_stashed_items = list(
 		"Tome of Psydon" = /obj/item/book/rogue/bibble/psy,
 		"Branding Letters" = /obj/item/branding_letters, //TA Branding
 		"Branding Iron" = /obj/item/branding_iron
 	)
-
-	tempo_capable = TRUE
 
 /datum/outfit/job/roguetown/inquisitor/inspector/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -124,12 +160,12 @@
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1) //Capped to T1 miracles.
 
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
+	//change_origin(H, /datum/virtue/origin/otava, "Holy order") // TA EDIT
 
 /datum/outfit/job/roguetown/inquisitor/inspector/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
 	var/weapons = list("Relic, 'Stigmata' (Halberd)", "Relic, 'Eucharist' (Rapier)", "Relic, 'Providence' (Siegebow)", "Relic, 'Marshal's Writ' (Runelock Pistol)", "Psydonic Tomahawk", "Psydonic Longsword", "Psydonic Rapier", "Psydonic Cudgel", "Psydonic Flanged Mace", "Your Faith (Expertise With Most Weapons)") //TA EDIT
-	var/weapon_choice = input(H,"FLOURISH YOUR SILVER.", "WIELD THEM IN HIS NAME.") as anything in weapons
+	var/weapon_choice = tgui_input_list(H,"FLOURISH YOUR SILVER.", "WIELD THEM IN HIS NAME.", weapons)
 	switch(weapon_choice)
 		if("Relic, 'Stigmata' (Halberd)")
 			H.put_in_hands(new /obj/item/rogueweapon/halberd/silver/psy/relic(H))
@@ -148,9 +184,10 @@
 			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/relic, SLOT_BACK_L, TRUE)
 			H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_MASTER, TRUE)
 		if("Relic, 'Marshal's Writ' (Runelock Pistol)") //TA EDIT START
-			H.put_in_hands(new /obj/item/storage/belt/rogue/leather/twilight_holsterbelt/black/runelock(H))
+			H.put_in_hands(new /obj/item/storage/belt/rogue/leather/twilight_holsterbelt/blackpowder(H))
+			H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock(H))
 			H.equip_to_slot_or_del(new /obj/item/quiver/twilight_bullet/runicbag/runed, SLOT_BELT_R, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/twilight_firearms, 3, TRUE)
+			H.adjust_skillrank_up_to(/datum/skill/combat/twilight_firearms, 4, TRUE)
 		if("Psydonic Longsword")
 			H.put_in_hands(new /obj/item/rogueweapon/sword/long/silver/psy(H))
 			H.put_in_hands(new /obj/item/rogueweapon/scabbard/sword/noble(H))
@@ -195,7 +232,7 @@
 	subclass_languages = list(/datum/language/otavan)
 	cmode_music = sound("sound/music/combat_inqordinator.ogg")
 
-	category_tags = list(CTAG_INQUSITOR)
+	category_tags = list(CTAG_ORDINATOR) // TA EDIT
 	traits_applied = list(
 		TRAIT_STEELHEARTED,
 		TRAIT_HEAVYARMOR,
@@ -212,6 +249,9 @@
 		STATKEY_PER = 1,
 		STATKEY_SPD = -3
 	)
+
+	tempo_capable = TRUE
+
 	subclass_skills = list(
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/athletics = SKILL_LEVEL_MASTER,
@@ -230,7 +270,6 @@
 		"Branding Letters" = /obj/item/branding_letters, // TA Branding
 		"Branding Iron" = /obj/item/branding_iron
 	)
-	tempo_capable = TRUE
 
 /datum/outfit/job/roguetown/inquisitor/ordinator/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -266,12 +305,12 @@
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1) //Capped to T2 miracles.
 
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
+	//change_origin(H, /datum/virtue/origin/otava, "Holy order") // TA EDIT
 
 /datum/outfit/job/roguetown/inquisitor/ordinator/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
 	var/weapons = list("Relic, 'Apocrypha' (Greatsword)", "Relic, 'Creed & Covenant' (Broadsword + Greatshield)", "Relic, 'Consecratia & Covenant' (Flail + Greatshield)", "Relic, 'Stigmata & Covenant' (Halberd + Greatshield)", "Relic, 'Covenant' (Greatshield) + Psydonic War Axe", "Psydonic Grand Mace", "Psydonic Broadsword", "Psydonic Poleaxe")
-	var/weapon_choice = input(H,"CHOOSE YOUR RELIQUARY PIECE.", "WIELD THEM IN HIS NAME.") as anything in weapons
+	var/weapon_choice = tgui_input_list(H,"CHOOSE YOUR RELIQUARY PIECE.", "WIELD THEM IN HIS NAME.", weapons)
 	switch(weapon_choice)
 		if("Relic, 'Apocrypha' (Greatsword)")
 			H.put_in_hands(new /obj/item/rogueweapon/greatsword/silver/psy/relic(H))
@@ -279,8 +318,8 @@
 			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
 		if("Relic, 'Creed & Covenant' (Broadsword + Greatshield)")
 			H.put_in_hands(new /obj/item/rogueweapon/sword/long/broadsword/silver/psy/forgotten/relic(H))
-			H.put_in_hands(new /obj/item/rogueweapon/shield/tower/metal/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
+			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/noble, SLOT_BELT_L, TRUE)
+			H.equip_to_slot_or_del(new /obj/item/rogueweapon/shield/tower/metal/psy, SLOT_BACK_R, TRUE)
 			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
 			H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
 		if("Relic, 'Consecratia & Covenant' (Flail + Greatshield)")
@@ -301,7 +340,7 @@
 			H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
 		if("Psydonic Broadsword")
 			H.put_in_hands(new /obj/item/rogueweapon/sword/long/broadsword/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/noble, SLOT_BACK_R, TRUE)
+			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/noble, SLOT_BELT_L, TRUE)
 			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
 		if("Psydonic Poleaxe")
 			H.put_in_hands(new /obj/item/rogueweapon/greataxe/steel/knight/silver/psy(H))
@@ -309,6 +348,7 @@
 			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_MASTER, TRUE)
 		if("Psydonic Grand Mace")
 			H.put_in_hands(new /obj/item/rogueweapon/mace/goden/psy(H))
+			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
 			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_MASTER, TRUE)
 
 /mob/living/carbon/human/proc/faith_test()
@@ -365,8 +405,9 @@
 	var/list/confessions = list()
 	switch(confession_type)
 		if("patron")
-			if(length(patron?.confess_lines))
-				confessions += patron.confess_lines
+			var/datum/patron/display_patron = get_display_patron() // TA EDIT START
+			if(length(display_patron?.confess_lines))
+				confessions += display_patron.confess_lines // TA EDIT END
 		if("antag")
 			for(var/datum/antagonist/antag in mind?.antag_datums)
 				if(!length(antag.confess_lines))

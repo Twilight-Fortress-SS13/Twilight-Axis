@@ -1579,3 +1579,21 @@ GLOBAL_LIST_INIT(duplicate_forbidden_vars,list(
 
 	return sorted_ckey_to_actor_data
 
+/proc/has_ghost_protection(atom/target)
+	if(!isliving(target))
+		return FALSE
+	var/mob/living/living_target = target
+	return !!(living_target.client?.prefs.ghost_toggles & TOGGLE_ANTIGHOST)
+
+/mob/dead/observer/proc/bypasses_ghost_protection()
+	return !!check_rights_for(client, R_ADMIN)
+
+/mob/dead/observer/eye/bypasses_ghost_protection()
+	return TRUE
+
+/proc/is_hidden_from_ghosts(atom/target, mob/dead/observer/viewer)
+	if(!isobserver(viewer))
+		return FALSE
+	if(viewer.bypasses_ghost_protection())
+		return FALSE
+	return has_ghost_protection(target)

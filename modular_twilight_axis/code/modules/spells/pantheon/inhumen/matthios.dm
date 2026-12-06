@@ -1,3 +1,22 @@
+GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
+	/obj/item/rope,
+	/obj/item/clothing/cloak/tabard/stabard/surcoat/guard,
+	/obj/item/clothing/cloak/tabard/stabard/guard,
+	/obj/item/clothing/cloak/tabard/knight,
+	/obj/item/clothing/cloak/tabard/stabard/surcoat/bailiff,
+	/obj/item/rogueweapon/mace/cudgel/flanged/justice,
+	/obj/item/clothing/suit/roguetown/armor/brigandine/retinue,
+	/obj/item/rogueweapon/lordscepter,
+	/obj/item/clothing/head/roguetown/crown,
+	/obj/item/clothing/head/roguetown/circlet,
+	/obj/item/clothing/ring/signet,
+	/obj/item/clothing/head/roguetown/priestmask,
+	/obj/item/clothing/neck/roguetown/ornateamulet/noble,
+	/obj/item/clothing/neck/roguetown/psicross/astrata,
+	/obj/item/clothing/neck/roguetown/psicross/silver/astrata,
+	/obj/item/rogueweapon/woodstaff/aries
+))
+
 #define EQUALIZED_GLOW "equalizer glow"
 #define CROWNFORTHEKING_GLOW "crown for the king glow"
 #define FREEDOM_FILTER "freedom glow"
@@ -257,12 +276,6 @@
 	H.apply_status_effect(/datum/status_effect/buff/twilight_freedom)
 	return TRUE
 
-/atom/movable/screen/alert/status_effect/buff/twilight_freedom
-	name = "FREEDOM"
-	desc = "Freed by the Father's grace, now run for it!"
-	icon_state = "shacklebreaker_buff"
-	icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
-
 /datum/status_effect/buff/twilight_freedom
 	id = "twilight_freedom"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/twilight_freedom
@@ -305,22 +318,6 @@
 	movement_interrupt = FALSE
 	recharge_time = 2 MINUTES
 	range = 4
-	var/list/symbols_of_authority = list(
-		/obj/item/rope,
-		/obj/item/clothing/cloak/tabard/stabard/surcoat/guard,
-		/obj/item/clothing/cloak/tabard/stabard/guard,
-		/obj/item/clothing/cloak/tabard/knight,
-		/obj/item/clothing/cloak/tabard/stabard/surcoat/bailiff,
-		/obj/item/rogueweapon/mace/cudgel/flanged/justice,
-		/obj/item/clothing/suit/roguetown/armor/brigandine/retinue,
-		/obj/item/rogueweapon/lordscepter,
-		/obj/item/clothing/head/roguetown/crown,
-		/obj/item/clothing/head/roguetown/circlet,
-		/obj/item/clothing/ring/signet,
-		/obj/item/clothing/head/roguetown/priestmask,
-		/obj/item/clothing/neck/roguetown/ornateamulet/noble,
-		/obj/item/rogueweapon/woodstaff/aries
-	)
 
 /obj/effect/proc_holder/spell/invoked/twilight_weightofchains/cast(list/targets, mob/living/user)
 	if(ishuman(targets[1]))
@@ -346,7 +343,7 @@
 /obj/effect/proc_holder/spell/invoked/twilight_weightofchains/proc/checksymbolsofauthority(atom/movable/target)
 	var/symbols = 0
 	for(var/obj/item/I in target.contents)
-		if(is_type_in_list(I, symbols_of_authority))
+		if(is_type_in_list(I, GLOB.ta_matthios_authority_symbols))
 			symbols++
 		if(I.contents)
 			symbols += checksymbolsofauthority(I)
@@ -362,12 +359,6 @@
 /datum/status_effect/debuff/twilight_weightofchains/on_creation(mob/living/new_owner, has_chains = 1)
 	src.effectedstats = list(STATKEY_SPD = -1 * (has_chains * 2))
 	return ..()
-
-/atom/movable/screen/alert/status_effect/debuff/twilight_weightofchains
-	name = "Weight of Chains"
-	desc = "I feel the symbols of my authority weight down on me!"
-	icon_state = "weightofchains_debuff"
-	icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
 
 /datum/status_effect/debuff/twilight_weightofchains/on_apply()
 	. = ..()
@@ -443,12 +434,6 @@
 	if(statchange != 0)
 		src.effectedstats = list("[stat_to_change]" = statchange)
 	return ..()
-
-/atom/movable/screen/alert/status_effect/buff/twilight_equalized
-	name = "Equalized"
-	desc = "Matthios grants you strength to face even the most wicked of tyrants."
-	icon_state = "equalize_buff"
-	icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
 
 /datum/status_effect/buff/twilight_equalizebuff/on_apply()
 	. = ..()
@@ -827,14 +812,6 @@
 		qdel(F)
 	owner.remove_overlay(FIRE_LAYER)
 
-/atom/movable/screen/alert/status_effect/debuff/twilight_crownfortheking
-	name = "Crown for the King"
-	desc = "There is molten gold all over me! It burns!!"
-	icon_state = "crownfortheking_debuff"
-	icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
-
-//T3
-
 /obj/effect/proc_holder/spell/invoked/twilight_commieflag
 	name = "The People's Banner"
 	desc = "Summon a Matthian banner and rally your comrades. So long as the banner is in your hands, you and your allies cannot be slowed down, and your will to fight strenghtens."
@@ -900,7 +877,7 @@
 	force_wielded = 0
 	wdefense = 1
 	possible_item_intents = list(/datum/intent/spear/thrust)
-	icon = 'modular_twilight_axis/icons/roguetown/weapons/64.dmi'
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/polearms64.dmi'
 	icon_state = "matthios_standard"
 	resistance_flags = FIRE_PROOF
 
@@ -916,12 +893,6 @@
 	to_chat(user, "<span class='notice'>You begin dispelling the [src.name]...</span>")
 	if(do_after(user, 3 SECONDS, src))
 		qdel(src)
-
-/atom/movable/screen/alert/status_effect/buff/twilight_peoplesbanner
-	name = "The People's Banner"
-	desc = "The sigil of Matthios inspires me to fight on!"
-	icon_state = "peoplesbanner_buff"
-	icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
 
 /datum/status_effect/buff/twilight_peoplesbanner
 	id = "twilight_peoplesbanner"
@@ -969,12 +940,6 @@
 				preserve = TRUE
 		if(!preserve)
 			owner.remove_status_effect(/datum/status_effect/debuff/twilight_peoplesbanner)
-
-/atom/movable/screen/alert/status_effect/debuff/twilight_peoplesbanner
-	name = "The People's Banner"
-	desc = "That horrid sigil! How dare they?!"
-	icon_state = "peoplesbanner_debuff"
-	icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
 
 /datum/status_effect/debuff/twilight_peoplesbanner/on_apply()
 	. = ..()
@@ -1215,7 +1180,7 @@
 	item_state = null
 	lefthand_file = null
 	righthand_file = null
-	icon = 'modular_twilight_axis/icons/roguetown/weapons/32.dmi'
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/unarmed32.dmi'
 	max_blade_int = 600
 	max_integrity = 600
 	force = 28
@@ -1291,12 +1256,6 @@
 	id = "twilight_dragon_form_short"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/twilight_dragon_form
 	duration = 30 SECONDS
-
-/atom/movable/screen/alert/status_effect/buff/twilight_dragon_form
-	name = "Dragon Form"
-	desc = "Burn them! Burn them all!"
-	icon_state = "wingsoffreedom_buff"
-	icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
 
 /datum/status_effect/buff/twilight_dragon_form/on_remove()
 	. = ..()
@@ -1500,11 +1459,6 @@
 		effectedstats = list()
 	return ..()
 
-/atom/movable/screen/alert/status_effect/debuff/twilight_matthios_revival
-	name = "Shackles of Necra"
-	desc = "Matthios has cleaved a way for your soul to escape Necra's unholy grasp. Hopefully, enough of your comrades were there to light the path."
-	icon_state = "pom_regret"
-
 /datum/status_effect/debuff/twilight_matthios_revival/on_apply()
 	. = ..()
 	owner.visible_message("<font size=9 color=9c830b>Некра не властна над моими детьми. Восстань, сын Свободы.</font><br>", "<font size=9 color=9c830b>Твои товарищи нуждаются в тебе. Восстань, сын Свободы.</font><br>")
@@ -1513,3 +1467,52 @@
 #undef FREEDOM_FILTER
 #undef CROWNFORTHEKING_GLOW
 #undef WEIGHTOFCHAINS_GLOW
+
+/atom/movable/screen/alert/status_effect/buff/twilight_freedom
+	name = "FREEDOM"
+	desc = "Freed by the Father's grace, now run for it!"
+	icon_state = "shacklebreaker_buff"
+	icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
+
+/atom/movable/screen/alert/status_effect/debuff/twilight_weightofchains
+	name = "Weight of Chains"
+	desc = "I feel the symbols of my authority weight down on me!"
+	icon_state = "weightofchains_debuff"
+	icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
+
+/atom/movable/screen/alert/status_effect/buff/twilight_equalized
+	name = "Equalized"
+	desc = "Matthios grants you strength to face even the most wicked of tyrants."
+	icon_state = "equalize_buff"
+	icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
+
+/atom/movable/screen/alert/status_effect/debuff/twilight_crownfortheking
+	name = "Crown for the King"
+	desc = "There is molten gold all over me! It burns!!"
+	icon_state = "crownfortheking_debuff"
+	icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
+
+//T3
+
+/atom/movable/screen/alert/status_effect/buff/twilight_peoplesbanner
+	name = "The People's Banner"
+	desc = "The sigil of Matthios inspires me to fight on!"
+	icon_state = "peoplesbanner_buff"
+	icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
+
+/atom/movable/screen/alert/status_effect/debuff/twilight_peoplesbanner
+	name = "The People's Banner"
+	desc = "That horrid sigil! How dare they?!"
+	icon_state = "peoplesbanner_debuff"
+	icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
+
+/atom/movable/screen/alert/status_effect/buff/twilight_dragon_form
+	name = "Dragon Form"
+	desc = "Burn them! Burn them all!"
+	icon_state = "wingsoffreedom_buff"
+	icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
+
+/atom/movable/screen/alert/status_effect/debuff/twilight_matthios_revival
+	name = "Shackles of Necra"
+	desc = "Matthios has cleaved a way for your soul to escape Necra's unholy grasp. Hopefully, enough of your comrades were there to light the path."
+	icon_state = "pom_regret"

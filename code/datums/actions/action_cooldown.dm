@@ -31,6 +31,8 @@
 	var/npc_max_range = 1
 	var/npc_requires_los = TRUE
 	var/self_targetable = FALSE
+	var/npc_escape = FALSE
+	var/npc_retry_at = 0
 	/// Anatomy gate - the ability is unavailable while any of these zones is broken.
 	var/list/required_zones
 	/// The cooldown added onto the user's next click.
@@ -39,6 +41,8 @@
 	var/unset_after_click = TRUE
 	/// If TRUE, after the cooldown finishes naturally we re trigger the spell if possible.
 	var/retrigger_after_cooldown = TRUE
+	var/selectable_on_cooldown = FALSE
+	var/selecting = FALSE
 	/// What icon to replace our mouse cursor with when active. Optional
 	var/ranged_mousepointer
 	/// The base icon_state of this action's background
@@ -114,7 +118,7 @@
 	return click_to_activate && current_button.our_hud?.mymob?.click_intercept == src
 
 /datum/action/cooldown/IsAvailable()
-	return ..() && (next_use_time <= world.time) && !crippled()
+	return ..() && (selecting || next_use_time <= world.time) && !crippled()
 
 /// TRUE when a body part this ability depends on has been broken off.
 /datum/action/cooldown/proc/crippled()
@@ -173,7 +177,7 @@
 	addtimer(CALLBACK(src, PROC_REF(CooldownEnded)), real_time)
 	if(retrigger_after_cooldown && click_to_activate)
 		if(real_time > 0)
-			RegisterSignal(owner, COMSIG_MOB_SPELL_ACTIVATED, PROC_REF(cancel_retrigger))
+			RegisterSignal(owner, COMSIG_MOB_SPELL_ACTIVATED, PROC_REF(cancel_retrigger), TRUE)
 			retrigger_timer = addtimer(CALLBACK(src, PROC_REF(retrigger)), real_time, TIMER_STOPPABLE)
 		else
 			retrigger()
@@ -238,6 +242,9 @@
 /datum/action/cooldown/proc/ai_commit_time()
 	return 0
 
+/datum/action/cooldown/proc/npc_cast_target(atom/target)
+	return target
+
 /datum/action/cooldown/proc/can_use(atom/target)
 	if(QDELETED(target))
 		return FALSE
@@ -251,7 +258,9 @@
 	return TRUE
 
 /datum/action/cooldown/Trigger(trigger_flags, atom/target)
+	selecting = selectable_on_cooldown && click_to_activate && isnull(target)
 	. = ..()
+	selecting = FALSE
 	if(!.)
 		return FALSE
 	if(!owner)

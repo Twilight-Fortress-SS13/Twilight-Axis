@@ -1,4 +1,4 @@
-/datum/advclass/brigand //Strength class, starts with axe or flails and medium armor training
+/datum/advclass/bandit/brigand //Strength class, starts with axe or flails and medium armor training
 	name = "Brigand"
 	tutorial = "Cast from society, you use your powerful physical might and endurance to take from those who are weaker from you."
 	allowed_sexes = list(MALE, FEMALE)
@@ -57,7 +57,7 @@
 	H.adjust_blindness(-3)
 	var/weapons = list("Battleaxe & Cudgel","Flail & Shield")
 	if(H.mind)
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Battleaxe & Cudgel") //one weapon to hurt people one weapon to kill people

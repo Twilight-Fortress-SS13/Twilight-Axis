@@ -22,6 +22,7 @@
 
 	click_to_activate = TRUE
 	cast_range = SPELL_RANGE_GROUND
+	impact_radius = 0
 
 	primary_resource_type = SPELL_COST_STAMINA
 	primary_resource_cost = SPELLCOST_MINOR_PROJECTILE
@@ -73,7 +74,7 @@
 	new /obj/effect/temp_visual/spell_impact(target_turf, spell_color, spell_impact_intensity)
 	new /obj/effect/temp_visual/dragonfire(target_turf)
 
-	target_turf.fire_act()
+	target_turf.fire_act(maxlevel = 1)
 	for(var/atom/A in target_turf)
 		if(ismob(A))
 			continue

@@ -1,5 +1,5 @@
 // Pontifex but inquisition. Same statblock - only differences being access to T1 miracles.
-/datum/advclass/sojourner
+/datum/advclass/inq/sojourner
 	name = "Sojourner"
 	tutorial = "Psydonite monks, trained in the Naledian discipline of Automagic - enhancement of one's own body through Arcyne Magick. \
 	Your fists and your will are the one thing that cannot be deprived from you, handy tools when Azuria is rife with monsters and heretics alike. \
@@ -118,7 +118,7 @@
 /datum/outfit/job/roguetown/sojourner/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
 	var/list/armor_choices = list("Light Armor", "Bare Skin (Sewing Repair)", "Bare Skin (Meditation Repair)")
-	var/armor_choice = input(H,"Choose your DEFENSE.", "HOW WILL YOU ENDURE?") as anything in armor_choices
+	var/armor_choice = tgui_input_list(H,"Choose your DEFENSE.", "HOW WILL YOU ENDURE?", armor_choices)
 	switch(armor_choice)
 		if("Light Armor")
 			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/pontifex, SLOT_ARMOR, TRUE)

@@ -9,235 +9,214 @@
 
 /proc/build_deserttown_economic_regions()
 	var/list/regions = list()
-
-	var/datum/economic_region/oasis = deserttown_make_economic_region(
-		TRADE_REGION_AL_ASHUR_OASIS,
-		"Al-Ashur Oasis",
-		"Sultan's granaries, city baths and palm-fed wards",
-		"The inner oasis feeds the court, the bazaar and the bathhouses. It exports staples, poultry and civic luxuries, but it constantly hungers for worked metal, cloth, lumber, fish and temple-grade reagents.",
-		THREAT_REGION_DESERT_NEAR,
-		list(
-			TRADE_GOOD_GRAIN = TG_SUPPLY_LOCAL_GRAIN,
-			TRADE_GOOD_RICE = TG_SUPPLY_FOREIGN_GRAIN,
-			TRADE_GOOD_OATS = TG_SUPPLY_FOREIGN_GRAIN,
-			TRADE_GOOD_POULTRY = TG_SUPPLY_MEAT_STAPLE,
-			TRADE_GOOD_RABBIT = TG_SUPPLY_MEAT_STAPLE,
-			TRADE_GOOD_EGG = TG_SUPPLY_MEAT_BULK,
-			TRADE_GOOD_BUTTER = TG_SUPPLY_MEAT_STAPLE,
-			TRADE_GOOD_CHEESE = TG_SUPPLY_MEAT_STAPLE,
-			TRADE_GOOD_ONION = TG_SUPPLY_COMMON_VEG,
-			TRADE_GOOD_CARROT = TG_SUPPLY_COMMON_VEG,
-			TRADE_GOOD_TURNIP = TG_SUPPLY_COMMON_VEG,
-		),
-		list(
-			TRADE_GOOD_STEEL_INGOT = TG_DEMAND_REFINED_INGOTS,
-			TRADE_GOOD_IRON_INGOT = TG_DEMAND_REFINED_INGOTS,
-			TRADE_GOOD_CLOTH = TG_DEMAND_CLOTH,
-			TRADE_GOOD_SILK = TG_DEMAND_SILK,
-			TRADE_GOOD_WOOD = TG_DEMAND_CHEAP_RAW_MAT * 2,
-			TRADE_GOOD_FISH_FILET = TG_DEMAND_FISH_BULK,
-			TRADE_GOOD_SALT = TG_DEMAND_SALT,
-			TRADE_GOOD_GLASS_BATCH = TG_DEMAND_GLASS,
-			TRADE_GOOD_CALENDULA = TG_DEMAND_SPECIALTY_HERB,
-			TRADE_GOOD_POPPY = TG_DEMAND_SPECIALTY_HERB,
-		),
-		list(
-			/datum/standing_order/demand_rations,
-			/datum/standing_order/demand_textile,
-			/datum/standing_order/demand_smithing,
-			/datum/standing_order/demand_alchemical,
-			/datum/standing_order/demand_equipment_armaments,
-			/datum/standing_order/demand_equipment_armor_light,
-			/datum/standing_order/demand_birthday_gift,
-			/datum/standing_order/demand_great_feast_proteins,
-			/datum/standing_order/demand_court_finery,
-			/datum/standing_order/demand_jewelry,
-			/datum/standing_order/demand_arcane_commission,
-		)
-	)
+	var/datum/economic_region/oasis = deserttown_make_economic_region(TRADE_REGION_AL_ASHUR_OASIS, "Al-Ashur Oasis", "The inner oasis feeds the court, the bazaar and the bathhouses. It exports staples, poultry and civic luxuries, but it constantly hungers for worked metal, cloth, lumber, fish and temple-grade reagents.", /datum/trade_subroute/al_ashur_oasis, /datum/region_type/al_ashur_oasis)
 	regions[oasis.region_id] = oasis
 
-	var/datum/economic_region/caravan = deserttown_make_economic_region(
-		TRADE_REGION_AL_ASHUR_CARAVAN_ROAD,
-		"Al-Ashur Caravan Road",
-		"Taxed wells, caravanserais and guarded trade roads",
-		"The road between the oasis, the western sea lanes and Zybantian hinterlands lives on guarded caravans. It exports salt, hides, pack goods and rough food, but blockades here bite the whole city.",
-		THREAT_REGION_DESERT_NEAR,
-		list(
-			TRADE_GOOD_SALT = TG_SUPPLY_SALT,
-			TRADE_GOOD_HIDE = TG_SUPPLY_LEATHER,
-			TRADE_GOOD_FUR = TG_SUPPLY_LEATHER,
-			TRADE_GOOD_CURED_LEATHER = TG_SUPPLY_LEATHER,
-			TRADE_GOOD_FIBERS = TG_SUPPLY_FIBERS,
-			TRADE_GOOD_WOOD = TG_SUPPLY_CHEAP_RAW_MAT,
-			TRADE_GOOD_MEAT = TG_SUPPLY_MEAT_BULK,
-			TRADE_GOOD_RABBIT = TG_SUPPLY_MEAT_STAPLE,
-		),
-		list(
-			TRADE_GOOD_IRON_INGOT = TG_DEMAND_REFINED_INGOTS,
-			TRADE_GOOD_STEEL_INGOT = TG_DEMAND_REFINED_INGOTS,
-			TRADE_GOOD_CLOTH = TG_DEMAND_CLOTH,
-			TRADE_GOOD_GRAIN = TG_DEMAND_LOCAL_GRAIN,
-			TRADE_GOOD_RICE = TG_DEMAND_LOCAL_GRAIN,
-			TRADE_GOOD_CALENDULA = TG_DEMAND_SPECIALTY_HERB,
-			TRADE_GOOD_FISH_FILET = TG_DEMAND_FISH_BULK,
-			TRADE_GOOD_GLASS_BATCH = TG_DEMAND_GLASS,
-		),
-		list(
-			/datum/standing_order/demand_rations,
-			/datum/standing_order/demand_armaments,
-			/datum/standing_order/demand_construction_bulk,
-			/datum/standing_order/demand_victualling_garrison,
-			/datum/standing_order/demand_alchemical,
-			/datum/standing_order/demand_equipment_armaments,
-			/datum/standing_order/demand_equipment_armor_light,
-			/datum/standing_order/demand_frontier_gear,
-			/datum/standing_order/demand_birthday_gift,
-		)
-	)
+	var/datum/economic_region/caravan = deserttown_make_economic_region(TRADE_REGION_AL_ASHUR_CARAVAN_ROAD, "Al-Ashur Caravan Road", "The road between the oasis, the western sea lanes and Zybantian hinterlands lives on guarded caravans. It exports salt, hides, pack goods and rough food, but blockades here bite the whole city.", /datum/trade_subroute/al_ashur_caravan, /datum/region_type/al_ashur_caravan)
 	regions[caravan.region_id] = caravan
 
-	var/datum/economic_region/spice = deserttown_make_economic_region(
-		TRADE_REGION_AL_ASHUR_SPICE_DUNES,
-		"Spice Dunes",
-		"Sheikh-held spice pans and perfumed desert estates",
-		"The spice dunes are the prize that set the Sultan against the sheikhs. Their plantations, drying tents and guarded wells send herbs, silk and glass into the bazaar, but demand food, armed protection and refined tools.",
-		THREAT_REGION_DESERT_NEAR,
-		list(
-			TRADE_GOOD_CALENDULA = TG_SUPPLY_SPECIALTY_HERB,
-			TRADE_GOOD_POPPY = TG_SUPPLY_SPECIALTY_HERB,
-			TRADE_GOOD_DENDOR_ESSENCE = TG_SUPPLY_SPECIALTY_HERB,
-			TRADE_GOOD_VISCERA = TG_SUPPLY_SPECIALTY_HERB,
-			TRADE_GOOD_SILK = TG_SUPPLY_SILK,
-			TRADE_GOOD_GLASS_BATCH = TG_SUPPLY_GLASS,
-			TRADE_GOOD_CLAY = TG_SUPPLY_CHEAP_RAW_MAT,
-		),
-		list(
-			TRADE_GOOD_GRAIN = TG_DEMAND_LOCAL_GRAIN,
-			TRADE_GOOD_RICE = TG_DEMAND_LOCAL_GRAIN,
-			TRADE_GOOD_MEAT = TG_DEMAND_MEAT_BULK,
-			TRADE_GOOD_CLOTH = TG_DEMAND_CLOTH,
-			TRADE_GOOD_IRON_INGOT = TG_DEMAND_REFINED_INGOTS,
-			TRADE_GOOD_STEEL_INGOT = TG_DEMAND_REFINED_INGOTS,
-			TRADE_GOOD_CURED_LEATHER = TG_DEMAND_LEATHER,
-			TRADE_GOOD_WOOD = TG_DEMAND_CHEAP_RAW_MAT * 2,
-		),
-		list(
-			/datum/standing_order/demand_exotic,
-			/datum/standing_order/demand_alchemical,
-			/datum/standing_order/demand_alchemical_warband,
-			/datum/standing_order/demand_birthday_gift,
-			/datum/standing_order/demand_court_finery,
-			/datum/standing_order/demand_jewelry,
-			/datum/standing_order/demand_artificery,
-			/datum/standing_order/demand_arcane_commission,
-		)
-	)
+	var/datum/economic_region/spice = deserttown_make_economic_region(TRADE_REGION_AL_ASHUR_SPICE_DUNES, "Spice Dunes", "The spice dunes are the prize that set the Sultan against the sheikhs. Their plantations, drying tents and guarded wells send herbs, silk and glass into the bazaar, but demand food, armed protection and refined tools.", /datum/trade_subroute/al_ashur_spice, /datum/region_type/al_ashur_spice)
 	regions[spice.region_id] = spice
 
-	var/datum/economic_region/giza = deserttown_make_economic_region(
-		TRADE_REGION_AL_ASHUR_GIZA_ROUTE,
-		"Giza Route",
-		"Southern grain roads and Zybantian caravan tolls",
-		"The southern road binds Al-Ashur to Giza, the Zybantian fields and the imperial coast. It keeps the city fed, but relies on Ashurian salt, leather, glass and escorts.",
-		THREAT_REGION_DESERT_NEAR,
-		list(
-			TRADE_GOOD_GRAIN = TG_SUPPLY_LOCAL_GRAIN,
-			TRADE_GOOD_RICE = TG_SUPPLY_FOREIGN_GRAIN,
-			TRADE_GOOD_OATS = TG_SUPPLY_FOREIGN_GRAIN,
-			TRADE_GOOD_CABBAGE = TG_SUPPLY_COMMON_VEG,
-			TRADE_GOOD_ONION = TG_SUPPLY_COMMON_VEG,
-			TRADE_GOOD_CARROT = TG_SUPPLY_COMMON_VEG,
-			TRADE_GOOD_TURNIP = TG_SUPPLY_COMMON_VEG,
-			TRADE_GOOD_CLOTH = TG_SUPPLY_FIBERS,
-			TRADE_GOOD_FIBERS = TG_SUPPLY_FIBERS,
-		),
-		list(
-			TRADE_GOOD_SALT = TG_DEMAND_SALT,
-			TRADE_GOOD_HIDE = TG_DEMAND_LEATHER,
-			TRADE_GOOD_CURED_LEATHER = TG_DEMAND_LEATHER,
-			TRADE_GOOD_IRON_INGOT = TG_DEMAND_REFINED_INGOTS,
-			TRADE_GOOD_GLASS_BATCH = TG_DEMAND_GLASS,
-			TRADE_GOOD_FISH_FILET = TG_DEMAND_FISH_BULK,
-			TRADE_GOOD_CALENDULA = TG_DEMAND_SPECIALTY_HERB,
-		),
-		list(
-			/datum/standing_order/demand_rations,
-			/datum/standing_order/demand_textile,
-			/datum/standing_order/demand_great_feast_proteins,
-			/datum/standing_order/demand_construction_bulk,
-			/datum/standing_order/demand_victualling_garrison,
-			/datum/standing_order/demand_fine_joinery,
-			/datum/standing_order/demand_birthday_gift,
-		)
-	)
+	var/datum/economic_region/giza = deserttown_make_economic_region(TRADE_REGION_AL_ASHUR_GIZA_ROUTE, "Giza Route", "The southern road binds Al-Ashur to Giza, the Zybantian fields and the imperial coast. It keeps the city fed, but relies on Ashurian salt, leather, glass and escorts.", /datum/trade_subroute/al_ashur_giza, /datum/region_type/al_ashur_giza)
 	regions[giza.region_id] = giza
 
-	var/datum/economic_region/ruins = deserttown_make_economic_region(
-		TRADE_REGION_AL_ASHUR_SUNKEN_RUINS,
-		"Sunken Ashurian Ruins",
-		"Buried quarries, dead cities and cursed dig sites",
-		"Old Ashurian ruins and desert mines yield stone, ores, coal, clay and relic metals. Their camps consume food, cloth and medicine, and their roads are easiest for raiders and dead things to sever.",
-		THREAT_REGION_DESERT_DEEP,
-		list(
-			TRADE_GOOD_IRON_ORE = TG_SUPPLY_IRON,
-			TRADE_GOOD_COPPER_ORE = TG_SUPPLY_TIN_BRONZE,
-			TRADE_GOOD_TIN_ORE = TG_SUPPLY_TIN_BRONZE,
-			TRADE_GOOD_COAL = TG_SUPPLY_IRON,
-			TRADE_GOOD_STONE = TG_SUPPLY_CHEAP_RAW_MAT,
-			TRADE_GOOD_CLAY = TG_SUPPLY_CHEAP_RAW_MAT,
-			TRADE_GOOD_CINNABAR = TG_SUPPLY_PRECIOUS_METAL,
-			TRADE_GOOD_GOLD_ORE = TG_SUPPLY_PRECIOUS_METAL,
-			TRADE_GOOD_SILVER_ORE = TG_SUPPLY_PRECIOUS_METAL,
-			TRADE_GOOD_GLASS_BATCH = TG_SUPPLY_GLASS,
-		),
-		list(
-			TRADE_GOOD_GRAIN = TG_DEMAND_LOCAL_GRAIN,
-			TRADE_GOOD_RICE = TG_DEMAND_LOCAL_GRAIN,
-			TRADE_GOOD_MEAT = TG_DEMAND_MEAT_BULK,
-			TRADE_GOOD_CLOTH = TG_DEMAND_CLOTH,
-			TRADE_GOOD_CURED_LEATHER = TG_DEMAND_LEATHER,
-			TRADE_GOOD_SALT = TG_DEMAND_SALT,
-			TRADE_GOOD_CALENDULA = TG_DEMAND_SPECIALTY_HERB,
-			TRADE_GOOD_POPPY = TG_DEMAND_SPECIALTY_HERB,
-		),
-		list(
-			/datum/standing_order/demand_smithing,
-			/datum/standing_order/demand_construction_bulk,
-			/datum/standing_order/demand_victualling_mines,
-			/datum/standing_order/demand_artificery,
-			/datum/standing_order/demand_artificed_panoply,
-			/datum/standing_order/demand_prosthetic_run,
-			/datum/standing_order/demand_trophy_heads,
-			/datum/standing_order/demand_arcane_commission,
-		)
-	)
+	var/datum/economic_region/ruins = deserttown_make_economic_region(TRADE_REGION_AL_ASHUR_SUNKEN_RUINS, "Sunken Ashurian Ruins", "Old Ashurian ruins and desert mines yield stone, ores, coal, clay and relic metals. Their camps consume food, cloth and medicine, and their roads are easiest for raiders and dead things to sever.", /datum/trade_subroute/al_ashur_ruins, /datum/region_type/al_ashur_ruins)
 	regions[ruins.region_id] = ruins
-
 	return regions
 
-/proc/deserttown_make_economic_region(region_id, name, subtitle, description, threat_region_id, list/produces, list/demands, list/standing_order_templates)
+/proc/deserttown_make_economic_region(region_id, name, description, subroute, region_type)
 	var/datum/economic_region/region = new /datum/economic_region()
 	region.region_id = region_id
 	region.name = name
-	region.subtitle = subtitle
 	region.description = description
-	region.threat_region_id = threat_region_id
+	region.subroute = subroute
+	region.threat_region_id = get_subroute_threat_region(subroute)
 	region.associated_marker_id = "[region_id]_blockade"
-	region.produces = produces
-	region.demands = demands
-	region.produces_today = produces.Copy()
-	region.demands_today = demands.Copy()
-	region.possible_standing_order_types = deserttown_weight_standing_orders(standing_order_templates)
+	region.region_types = list(region_type = REGION_SIZE_MEDIUM)
+	region.build_trade_lists()
 	return region
 
-/proc/deserttown_weight_standing_orders(list/templates)
-	var/list/weighted = list()
-	for(var/datum/standing_order/template as anything in templates)
-		var/datum/standing_order/probe = new template()
-		weighted[template] = probe.roll_weight
-		qdel(probe)
-	return weighted
+/datum/trade_route/al_ashur_near
+	name = "Al-Ashur Dunes"
+	threat_region_id = THREAT_REGION_DESERT_NEAR
+
+/datum/trade_route/al_ashur_deep
+	name = "The Deep Dunes"
+	threat_region_id = THREAT_REGION_DESERT_DEEP
+
+/datum/trade_subroute/al_ashur_oasis
+	name = "Al-Ashur Oasis"
+	route = /datum/trade_route/al_ashur_near
+
+/datum/region_type/al_ashur_oasis
+	name = "Al-Ashur Oasis"
+	description = "Sultan's granaries, city baths and palm-fed wards"
+	produces = list(
+		TRADE_GOOD_GRAIN = TG_VOLUME_MASS,
+		TRADE_GOOD_RICE = TG_VOLUME_STANDARD,
+		TRADE_GOOD_OATS = TG_VOLUME_STANDARD,
+		TRADE_GOOD_POULTRY = TG_VOLUME_STANDARD,
+		TRADE_GOOD_RABBIT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_EGG = TG_VOLUME_BULK,
+		TRADE_GOOD_BUTTER = TG_VOLUME_STANDARD,
+		TRADE_GOOD_CHEESE = TG_VOLUME_STANDARD,
+		TRADE_GOOD_ONION = TG_VOLUME_STANDARD,
+		TRADE_GOOD_CARROT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_TURNIP = TG_VOLUME_STANDARD,
+	)
+	demands = list(
+		TRADE_GOOD_STEEL_INGOT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_IRON_INGOT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_CLOTH = TG_VOLUME_BULK,
+		TRADE_GOOD_SILK = TG_VOLUME_MODEST,
+		TRADE_GOOD_WOOD = TG_VOLUME_MASS,
+		TRADE_GOOD_FISH_FILET = TG_VOLUME_HEAVY,
+		TRADE_GOOD_SALT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_GLASS_BATCH = TG_VOLUME_LOW,
+		TRADE_GOOD_CALENDULA = TG_VOLUME_MODEST,
+		TRADE_GOOD_POPPY = TG_VOLUME_MODEST,
+	)
+	request_kinds = list(
+		/datum/request_kind/potions,
+		/datum/request_kind/arms,
+		/datum/request_kind/light_armor,
+		/datum/request_kind/finery,
+		/datum/request_kind/jewelry,
+		/datum/request_kind/enchantment_scrolls,
+	)
+
+/datum/trade_subroute/al_ashur_caravan
+	name = "Al-Ashur Caravan Road"
+	route = /datum/trade_route/al_ashur_near
+
+/datum/region_type/al_ashur_caravan
+	name = "Al-Ashur Caravan Road"
+	description = "Taxed wells, caravanserais and guarded trade roads"
+	produces = list(
+		TRADE_GOOD_SALT = TG_VOLUME_BULK,
+		TRADE_GOOD_HIDE = TG_VOLUME_STANDARD,
+		TRADE_GOOD_FUR = TG_VOLUME_STANDARD,
+		TRADE_GOOD_CURED_LEATHER = TG_VOLUME_STANDARD,
+		TRADE_GOOD_FIBERS = TG_VOLUME_HEAVY,
+		TRADE_GOOD_WOOD = TG_VOLUME_STAPLE,
+		TRADE_GOOD_MEAT = TG_VOLUME_BULK,
+		TRADE_GOOD_RABBIT = TG_VOLUME_STANDARD,
+	)
+	demands = list(
+		TRADE_GOOD_IRON_INGOT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_STEEL_INGOT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_CLOTH = TG_VOLUME_BULK,
+		TRADE_GOOD_GRAIN = TG_VOLUME_BULK,
+		TRADE_GOOD_RICE = TG_VOLUME_BULK,
+		TRADE_GOOD_CALENDULA = TG_VOLUME_MODEST,
+		TRADE_GOOD_FISH_FILET = TG_VOLUME_HEAVY,
+		TRADE_GOOD_GLASS_BATCH = TG_VOLUME_LOW,
+	)
+	request_kinds = list(
+		/datum/request_kind/potions,
+		/datum/request_kind/arms,
+		/datum/request_kind/light_armor,
+	)
+
+/datum/trade_subroute/al_ashur_spice
+	name = "Spice Dunes"
+	route = /datum/trade_route/al_ashur_near
+
+/datum/region_type/al_ashur_spice
+	name = "Spice Dunes"
+	description = "Sheikh-held spice pans and perfumed desert estates"
+	produces = list(
+		TRADE_GOOD_CALENDULA = TG_VOLUME_MODEST,
+		TRADE_GOOD_POPPY = TG_VOLUME_MODEST,
+		TRADE_GOOD_DENDOR_ESSENCE = TG_VOLUME_MODEST,
+		TRADE_GOOD_VISCERA = TG_VOLUME_MODEST,
+		TRADE_GOOD_SILK = TG_VOLUME_MODEST,
+		TRADE_GOOD_GLASS_BATCH = TG_VOLUME_MODEST,
+		TRADE_GOOD_CLAY = TG_VOLUME_STAPLE,
+	)
+	demands = list(
+		TRADE_GOOD_GRAIN = TG_VOLUME_BULK,
+		TRADE_GOOD_RICE = TG_VOLUME_BULK,
+		TRADE_GOOD_MEAT = TG_VOLUME_BULK,
+		TRADE_GOOD_CLOTH = TG_VOLUME_BULK,
+		TRADE_GOOD_IRON_INGOT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_STEEL_INGOT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_CURED_LEATHER = TG_VOLUME_MODEST,
+		TRADE_GOOD_WOOD = TG_VOLUME_MASS,
+	)
+	request_kinds = list(
+		/datum/request_kind/potions,
+		/datum/request_kind/finery,
+		/datum/request_kind/jewelry,
+		/datum/request_kind/artificery,
+		/datum/request_kind/enchantment_scrolls,
+	)
+
+/datum/trade_subroute/al_ashur_giza
+	name = "Giza Route"
+	route = /datum/trade_route/al_ashur_near
+
+/datum/region_type/al_ashur_giza
+	name = "Giza Route"
+	description = "Southern grain roads and Zybantian caravan tolls"
+	produces = list(
+		TRADE_GOOD_GRAIN = TG_VOLUME_MASS,
+		TRADE_GOOD_RICE = TG_VOLUME_STANDARD,
+		TRADE_GOOD_OATS = TG_VOLUME_STANDARD,
+		TRADE_GOOD_CABBAGE = TG_VOLUME_STANDARD,
+		TRADE_GOOD_ONION = TG_VOLUME_STANDARD,
+		TRADE_GOOD_CARROT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_TURNIP = TG_VOLUME_STANDARD,
+		TRADE_GOOD_CLOTH = TG_VOLUME_HEAVY,
+		TRADE_GOOD_FIBERS = TG_VOLUME_HEAVY,
+	)
+	demands = list(
+		TRADE_GOOD_SALT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_HIDE = TG_VOLUME_MODEST,
+		TRADE_GOOD_CURED_LEATHER = TG_VOLUME_MODEST,
+		TRADE_GOOD_IRON_INGOT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_GLASS_BATCH = TG_VOLUME_LOW,
+		TRADE_GOOD_FISH_FILET = TG_VOLUME_HEAVY,
+		TRADE_GOOD_CALENDULA = TG_VOLUME_MODEST,
+	)
+
+/datum/trade_subroute/al_ashur_ruins
+	name = "Sunken Ashurian Ruins"
+	route = /datum/trade_route/al_ashur_deep
+
+/datum/region_type/al_ashur_ruins
+	name = "Sunken Ashurian Ruins"
+	description = "Buried quarries, dead cities and cursed dig sites"
+	produces = list(
+		TRADE_GOOD_IRON_ORE = TG_VOLUME_HEAVY,
+		TRADE_GOOD_COPPER_ORE = TG_VOLUME_BULK,
+		TRADE_GOOD_TIN_ORE = TG_VOLUME_BULK,
+		TRADE_GOOD_COAL = TG_VOLUME_HEAVY,
+		TRADE_GOOD_STONE = TG_VOLUME_STAPLE,
+		TRADE_GOOD_CLAY = TG_VOLUME_STAPLE,
+		TRADE_GOOD_CINNABAR = TG_VOLUME_STANDARD,
+		TRADE_GOOD_GOLD_ORE = TG_VOLUME_STANDARD,
+		TRADE_GOOD_SILVER_ORE = TG_VOLUME_STANDARD,
+		TRADE_GOOD_GLASS_BATCH = TG_VOLUME_MODEST,
+	)
+	demands = list(
+		TRADE_GOOD_GRAIN = TG_VOLUME_BULK,
+		TRADE_GOOD_RICE = TG_VOLUME_BULK,
+		TRADE_GOOD_MEAT = TG_VOLUME_BULK,
+		TRADE_GOOD_CLOTH = TG_VOLUME_BULK,
+		TRADE_GOOD_CURED_LEATHER = TG_VOLUME_MODEST,
+		TRADE_GOOD_SALT = TG_VOLUME_STANDARD,
+		TRADE_GOOD_CALENDULA = TG_VOLUME_MODEST,
+		TRADE_GOOD_POPPY = TG_VOLUME_MODEST,
+	)
+	request_kinds = list(
+		/datum/request_kind/artificery,
+		/datum/request_kind/artificed_panoply,
+		/datum/request_kind/prosthetics,
+		/datum/request_kind/hunt_trophies,
+		/datum/request_kind/enchantment_scrolls,
+	)
 
 /datum/threat_region/al_ashur_oasis
 	region_name = THREAT_REGION_AL_ASHUR_OASIS

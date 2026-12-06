@@ -229,7 +229,7 @@
 	charge_time = CHARGETIME_POKE
 	charge_slowdown = CHARGING_SLOWDOWN_NONE
 	charge_sound = 'sound/magic/chargingold.ogg'
-	cooldown_time = 1 MINUTES
+	cooldown_time = 45 SECONDS
 
 	associated_stat = null
 	associated_skill = /datum/skill/magic/holy
@@ -268,8 +268,12 @@
 		return
 	if(out_of_effective_range())
 		return
+	// TA REMOVAL START
+	/*
 	if(blocked >= 100)
 		return
+	*/
+	// TA REMOVAL END
 	if(target)
 		ensnare(target)
 
@@ -495,6 +499,6 @@
 	owner.OffBalance(3 SECONDS)
 	owner.remove_filter(BLOODRAGE_FILTER)
 	owner.emote("breathgasp", forced = TRUE)
-	owner.Slowdown(3)
+	owner.apply_slowdown(3 SECONDS)
 
 #undef BLOODRAGE_FILTER

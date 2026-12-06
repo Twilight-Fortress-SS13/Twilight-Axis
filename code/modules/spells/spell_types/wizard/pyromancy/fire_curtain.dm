@@ -64,7 +64,7 @@
 	if(!center)
 		return FALSE
 
-	var/list/affected_turfs = get_curtain_turfs(center, H.dir)
+	var/list/affected_turfs = get_impact_turfs(center)
 
 	for(var/turf/T in affected_turfs)
 		new /obj/effect/temp_visual/telegraph/wall/fire(T)
@@ -74,6 +74,10 @@
 
 	addtimer(CALLBACK(src, PROC_REF(spawn_curtain), affected_turfs, H, H.zone_selected), telegraph_time)
 	return TRUE
+
+/datum/action/cooldown/spell/fire_curtain/get_impact_turfs(atom/center)
+	var/turf/epicenter = get_turf(center)
+	return epicenter ? get_curtain_turfs(epicenter, owner.dir) : list()
 
 /datum/action/cooldown/spell/fire_curtain/proc/get_curtain_turfs(turf/center, facing)
 	var/list/row_turfs = list(center)
@@ -114,7 +118,7 @@
 	if(QDELETED(src) || QDELETED(owner))
 		return
 	for(var/turf/T in turfs)
-		new /obj/effect/curtain_fire(T, curtain_life, caster, aim_zone)
+		new /obj/effect/curtain_fire(T, curtain_life, caster, aim_zone, 1)
 	playsound(turfs[1], pick('sound/misc/explode/incendiary (1).ogg', 'sound/misc/explode/incendiary (2).ogg'), 120, TRUE, 6)
 
 /obj/effect/temp_visual/telegraph/wall/fire
@@ -141,13 +145,17 @@
 	var/datum/weakref/caster_ref
 	var/aim_zone
 
-/obj/effect/curtain_fire/Initialize(mapload, life, mob/living/new_caster, aimed_zone)
+/obj/effect/curtain_fire/Initialize(mapload, life, mob/living/new_caster, aimed_zone, maxlevel)
 	. = ..()
 	if(life)
 		lifetime = life
 	if(new_caster)
 		caster_ref = WEAKREF(new_caster)
 	aim_zone = aimed_zone
+	var/turf/T = loc
+	T.fire_act(maxlevel = maxlevel)
+	if(new_caster)
+		T.active_hotspot?.arsonist ||= key_name(new_caster)
 	START_PROCESSING(SSobj, src)
 	QDEL_IN(src, lifetime)
 

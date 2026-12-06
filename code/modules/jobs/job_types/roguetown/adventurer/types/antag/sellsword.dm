@@ -1,4 +1,4 @@
-/datum/advclass/sellsword //Hybrid STR / SPD class with specialized weapon options
+/datum/advclass/bandit/sellsword //Hybrid STR / SPD class with specialized weapon options
 	name = "Sellsword"
 	tutorial = "Anything for coin rings true for many, but only you pushed it to its ultimate conclusion, a band of merrymen at your back and any morals left behind - you will retire in wealth or die as a mere footnote in history."
 	allowed_sexes = list(MALE, FEMALE)
@@ -57,7 +57,7 @@
 	H.adjust_blindness(-3)
 	var/weapons = list("Kriegmesser & Buckler","Falchion & Kite Shield","Sword & Crossbow")
 	if(H.mind)
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Kriegmesser & Buckler") //Grenzel
