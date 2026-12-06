@@ -131,12 +131,21 @@
 			var/chance = min(workstation.workers_employed * MANOR_SHIPMENT_CHANCE_PER_WORKER, MANOR_SHIPMENT_CHANCE_MAX)
 			if(!prob(chance))
 				continue
-			var/item_type = pickweight(shipment_options)
-			manor.pending_shipments[item_type] = (manor.pending_shipments[item_type] || 0) + 1
+			//TA EDIT START
+			var/items_per_shipment = rand(1, min(2, length(shipment_options)))
+			for(var/i in 1 to items_per_shipment)
+				var/item_type = pickweight(shipment_options)
+				manor.pending_shipments[item_type] = (manor.pending_shipments[item_type] || 0) + 1
+				shipment_options -= item_type
+			//TA EDIT END
 
 		var/datum/economic_region/region = manor.get_economic_region(H)
 		if(!region?.is_region_blockaded)
 			ship_manor_shipments(H, manor)
+		//TA EDIT START
+		else if(prob(manor.get_outpost_delivery_chance()))
+			ship_manor_shipments(H, manor)
+		//TA EDIT END
 
 /datum/controller/subsystem/economy/proc/release_manor_backlogs()
 	for(var/mob/living/carbon/human/H as anything in get_manor_owners())

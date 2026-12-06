@@ -16,3 +16,14 @@
 	if(manor_note)
 		manor_note.forceMove(user.loc)
 	qdel(src)
+
+/obj/item/natural/cloth/bandage/lyfeblood
+	name = "lyfeblood-soaked bandage"
+	desc = "A bandage soaked in lyfeblood, ready to be applied to a wound."
+	medicine_quality = 1
+	medicine_amount = 10
+	detail_color = "#ff0000"
+
+/obj/item/natural/cloth/bandage/lyfeblood/Initialize(mapload)
+	. = ..()
+	update_icon()

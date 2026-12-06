@@ -32,6 +32,7 @@
 		"mage_tower_icon.png" = 'modular_twilight_axis/manors/icons/mage_tower_icon.png',
 		"cathedral_icon.png" = 'modular_twilight_axis/manors/icons/cathedral_icon.png',
 		"outpost_icon.png" = 'modular_twilight_axis/manors/icons/outpost_icon.png',
+		"hospital_icon.png" = 'modular_twilight_axis/manors/icons/hospital_icon.png'
 	)
 
 /datum/manor_panel/ui_assets(mob/user)
@@ -195,6 +196,14 @@
 			continue
 		already_added += stock_name
 		produce_names += stock_name
+	for(var/shipment_type in workstation.shipment_items)
+		if(!ispath(shipment_type, /obj/item))
+			continue
+		var/shipment_name = get_readable_type_name(shipment_type, "Предмет")
+		if(shipment_name in already_added)
+			continue
+		already_added += shipment_name
+		produce_names += shipment_name
 
 	return list(
 		"id" = index,
