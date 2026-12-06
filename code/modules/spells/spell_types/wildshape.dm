@@ -6,7 +6,7 @@
 	human_req = FALSE
 	chargedrain = 0
 	chargetime = 0
-	recharge_time = 30 SECONDS
+	recharge_time = 3 MINUTES // TA EDIT
 	cooldown_min = 50
 	invocations = list("Treefather grant me your form!")
 	invocation_type = "shout"
@@ -27,6 +27,7 @@
 	)
 	var/list/disallowed_equipment_type = list(/obj/item/storage, /obj/item/rogueweapon)
 	var/list/allowed_equipment_type = list(/obj/item/rogueweapon/woodstaff, /obj/item/storage/belt)
+	var/last_transform_time = 0 // TA EDIT
 
 /obj/effect/proc_holder/spell/self/wildshape/cast(list/targets, mob/living/carbon/human/user = usr)
 	. = ..()
@@ -41,8 +42,9 @@
 		return FALSE
 
 	if(istype(user, /mob/living/carbon/human/species/wildshape))
-		user.wildshape_untransform()
-		return FALSE
+		user.wildshape_untransform() // TA EDIT START
+		charge_counter = recharge_time - max((last_transform_time + recharge_time) - world.time, 30 SECONDS)
+		return FALSE // TA EDIT END
 
 	var/list/choices = list()
 
@@ -63,13 +65,17 @@
 
 	if(!new_wildshape_type)
 		revert_cast()
-		return FALSE
+		return FALSE // TA EDIT START
 
-	user.Stun(30)
-	user.Knockdown(30)
-	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob/living/carbon/human, wildshape_transformation), GLOB.wildshapes[new_wildshape_type], allowed_equipment_type, disallowed_equipment_type, TRUE) // TA EDIT
+	last_transform_time = world.time
+	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob/living/carbon/human, wildshape_transformation), GLOB.wildshapes[new_wildshape_type], allowed_equipment_type, disallowed_equipment_type, TRUE) // TA EDIT END
 
 	return TRUE
+
+/obj/effect/proc_holder/spell/self/wildshape/charge_check(mob/user, feedback = TRUE) // TA EDIT START
+	if(istype(user, /mob/living/carbon/human/species/wildshape))
+		return TRUE
+	return ..() // TA EDIT END
 
 // Mob itself
 /mob/living/carbon/human/species/wildshape
@@ -77,6 +83,7 @@
 	var/list/stored_skills
 	var/list/stored_experience
 	var/list/stored_spells
+	var/list/stored_wounds // TA EDIT
 
 	var/wildshape_icon
 	var/wildshape_icon_state

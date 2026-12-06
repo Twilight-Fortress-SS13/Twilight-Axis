@@ -113,9 +113,8 @@
 
 	H.ambushable = FALSE
 
-	H.AddComponent(/datum/component/wise_tree_alert)
-	H.mind.AddSpell(new /datum/action/cooldown/spell/conjure_arcyne_ward/druid)
-	H.AddSpell(new /obj/effect/proc_holder/spell/self/beast_claws)
+	H.AddComponent(/datum/component/wise_tree_alert) // TA EDIT START
+	H.AddSpell(new /obj/effect/proc_holder/spell/self/beast_claws) // TA EDIT END
 	H.AddSpell(new /obj/effect/proc_holder/spell/self/beast_rage)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)	//Starts off maxed out.
