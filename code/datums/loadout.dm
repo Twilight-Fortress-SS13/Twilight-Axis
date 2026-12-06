@@ -6246,13 +6246,13 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	ckeywhitelist = list("nooriginality")
 
 /datum/loadout_item/donator/norgi_burgeonet
-	name = "Gift - Kit, Visored Burgeonet"
+	name = "Donator Kit, Visored Burgeonet"
 	category = list("Головные уборы", "Донат")
 	path = /obj/item/enchantingkit/donator_norgi_burgeonet
 	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
 
 /datum/loadout_item/donator/norgi_burgeonetdec
-	name = "Gift - Kit, Decorated Burgeonet"
+	name = "Donator Kit, Decorated Burgeonet"
 	category = list("Головные уборы", "Донат")
 	path = /obj/item/enchantingkit/donator_norgi_burgeonetdec
 	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")

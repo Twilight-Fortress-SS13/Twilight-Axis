@@ -1634,8 +1634,8 @@
 /obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow
 	name = "scourge barbute"
 	desc = "This helmet is a reluctant concession to the reality of modern warfare. No self-respecting Dark Elf would ever wear this into battle unless absolutely necessary. Naturally, it is usually donned by Drow males."
-	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/anthrax.dmi'
-	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/anthrax.dmi'
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "shadowbarbute"
 	item_state = "shadowbarbute"
 	smeltresult = /obj/item/ingot/drow
@@ -1655,8 +1655,8 @@
 	item_state = "shadowvolf"
 
 /obj/item/rogueweapon/greatsword/grenz/flamberge/relevement
-	name = "relevement"
+	name = "\"Relevement\""
 	desc = "A flame-bladed sword of the Underdark, carried on both sides of its feud wars."
-	icon = 'modular_twilight_axis/icons/roguetown/weapons/anthrax64.dmi'
+	icon = 'modular_twilight_axis/icons/obj/items/donor_weapons_64.dmi'
 	icon_state = "drowflamberge"
 	item_state = "drowflamberge"

@@ -867,6 +867,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	var/saved_lactating
 	S["lactating"] >> saved_lactating
 	lactating = isnull(saved_lactating) ? initial(lactating) : !!saved_lactating
+	enslavement_preference = initial(enslavement_preference) // TA EDIT
+	S["enslavement_preference"] >> enslavement_preference // TA EDIT
 	//Jobs
 	S["joblessrole"] >> joblessrole
 	//Load prefs
@@ -1058,6 +1060,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	update_mutant_colors = sanitize_bool(update_mutant_colors, initial(update_mutant_colors))
 	ooze_color_shifting = sanitize_bool(ooze_color_shifting, initial(ooze_color_shifting))
 	lactating = sanitize_bool(lactating, initial(lactating))
+	enslavement_preference = sanitize_bool(enslavement_preference, initial(enslavement_preference)) // TA EDIT
 
 	body_markings = SANITIZE_LIST(body_markings)
 	validate_body_markings()
@@ -1315,6 +1318,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["manor_type"]		, manor_type) //TA EDIT
 	WRITE_FILE(S["char_accent"]		, char_accent)
 	WRITE_FILE(S["lactating"]			, lactating)
+	WRITE_FILE(S["enslavement_preference"], enslavement_preference) // TA EDIT
 	WRITE_FILE(S["highlight_color"]		, highlight_color)
 	WRITE_FILE(S["taur_type"]			, taur_type)
 	WRITE_FILE(S["taur_color"]			, taur_color)

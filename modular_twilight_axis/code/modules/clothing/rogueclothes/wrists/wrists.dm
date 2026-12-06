@@ -93,3 +93,12 @@
 	obj_integrity = min(obj_integrity + repair_amount, max_integrity)
 	if(obj_broken)
 		obj_fix(full_repair = FALSE)
+
+/obj/item/clothing/wrists/roguetown/bracers/shadowbracers
+	name = "darkplate bracers"
+	desc = "Bracers of darkened steel, etched with a pattern of webbing. Each strand is said to represent a debt owed."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/wrists.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/wrists.dmi'
+	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/onmob/wrists.dmi'
+	icon_state = "shadowbracers"
+	smeltresult = /obj/item/ingot/drow

@@ -58,14 +58,10 @@
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/pants.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/pants.dmi'
 
-/obj/item/clothing/under/roguetown/platelegs/zizo/darksteel/light
-	name = "darksteel splinted leggings"
-	desc = "Splints of darksteel riveted over a backing of spidersilk, built for scaling cavern walls and giving ground to no one. \
-	They are lighter than they look, as befits those who raid the surface and are gone before the alarm is raised."
-	icon_state = "bloodsplintlegs"
-	item_state = "bloodsplintlegs"
-	max_integrity = ARMOR_INT_CHEST_LIGHT_ANTAG
+/obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants/shadowskirt
+	name = "silk vestments"
+	desc = "Form-fitting vestments, marked with the symbols of the Underdark."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/pants.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/pants.dmi'
+	icon_state = "shadowskirt"
 	armor = ARMOR_MAILLE
-	armor_class = ARMOR_CLASS_LIGHT
-	unenchantable = FALSE
-	resistance_flags = null
