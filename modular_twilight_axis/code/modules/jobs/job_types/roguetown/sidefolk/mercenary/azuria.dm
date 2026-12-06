@@ -10,6 +10,12 @@
 	cmode_music = 'sound/music/combat_blackoak.ogg'
 	subclass_languages = list(/datum/language/oldazurian)
 	traits_applied = list(TRAIT_AZURENATIVE, TRAIT_OUTDOORSMAN)
+	subclass_spells = list(
+		/datum/action/cooldown/spell/weapon_technique/spear_sweep,
+		/datum/action/cooldown/spell/weapon_technique/spear_charge,
+		/datum/action/cooldown/spell/weapon_technique/knife_feint,
+		/datum/action/cooldown/spell/weapon_technique/dagger_boost
+	)
 	subclass_stats = list(
 		STATKEY_STR = 1,
 		STATKEY_SPD = 1,
@@ -35,14 +41,11 @@
 /datum/outfit/job/roguetown/mercenary/speardancer/pre_equip(mob/living/carbon/human/H)
 	..()
 	H.adjust_blindness(-3)
-	has_loadout = TRUE
 	head = /obj/item/clothing/head/roguetown/helmet/kettle/azure
-	armor = /obj/item/clothing/suit/roguetown/armor/plate
 	neck = /obj/item/clothing/neck/roguetown/chaincoif
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/rondel/azure
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying/azure
 	shoes = /obj/item/clothing/shoes/roguetown/boots/maille/azure
-	cloak = /obj/item/clothing/cloak/forrestercloak
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	gloves = /obj/item/clothing/gloves/roguetown/angle/azure
 	belt = /obj/item/storage/belt/rogue/leather/black
@@ -57,17 +60,16 @@
 		)
 	H.merctype = 2
 
-/datum/outfit/job/roguetown/mercenary/speardancer/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/armor = list("Medium armor", "Dodge Expert")
-	var/armor_choice = tgui_input_list(H, "Choose your DANCE.", armor)
-	switch(armor_choice)
-		if("Medium armor")
-			ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/plate, SLOT_ARMOR, TRUE)
-		if("Dodge Expert")
-			ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/brigandine/azure, SLOT_ARMOR, TRUE)
+	if(H.mind)
+		var/armors = list("Medium armor", "Dodge Expert")
+		var/armor_choice = input(H, "Choose your DANCE.", "AZURIA DANCES.") as anything in armors
+		switch(armor_choice)
+			if("Medium armor")
+				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
+				armor = /obj/item/clothing/suit/roguetown/armor/plate
+			if("Dodge Expert")
+				ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
+				armor = /obj/item/clothing/suit/roguetown/armor/brigandine/azure
 
 /datum/advclass/mercenary/blackbow
 	name = "Blackbow"
@@ -79,6 +81,13 @@
 	class_select_category = CLASS_CAT_AZURIA
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_MARKSMAN)
 	cmode_music = sound("sound/music/combat_blackoak.ogg")
+	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8, "ward" = TRUE)
+	subclass_spells = list(
+		/datum/action/cooldown/spell/arrowrain,
+		/datum/action/cooldown/spell/arcane_quiver_fill,
+		/datum/action/cooldown/spell/arcane_arrow_summon/piercing,
+		/datum/action/cooldown/spell/arcane_arrow_summon/slowing
+	)
 	subclass_languages = list(/datum/language/oldazurian)
 	traits_applied = list(TRAIT_AZURENATIVE, TRAIT_OUTDOORSMAN, TRAIT_DODGEEXPERT)
 	subclass_stats = list(
@@ -92,7 +101,7 @@
 	)
 	subclass_skills = list(
 		/datum/skill/combat/bows = SKILL_LEVEL_MASTER,
-		/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/tracking = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT,
@@ -156,7 +165,7 @@
 	force_wielded = 30
 	possible_item_intents = list(/datum/intent/sword/thrust/long, /datum/intent/sword/cut/long, /datum/intent/sword/strike, /datum/intent/sword/thrust/heavy)
 	gripped_intents = list(SPEAR_THRUST, /datum/intent/spear/cut, PARTIZAN_REND, /datum/intent/spear/cut/glaive/sweep)
-	icon_state = "azurepick"
+	icon_state = "azurepeek"
 	icon = 'modular_twilight_axis/icons/roguetown/weapons/64.dmi'
 	parrysound = list(
 	'sound/combat/parry/bladed/bladedmedium (1).ogg',
