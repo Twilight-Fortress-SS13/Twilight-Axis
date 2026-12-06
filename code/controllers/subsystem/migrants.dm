@@ -312,6 +312,12 @@ SUBSYSTEM_DEF(migrants)
 
 	var/mob/living/character = newplayer.create_character(TRUE)	//creates the human and transfers vars and mind
 
+	if(role.political_faction && ishuman(character))
+		var/mob/living/carbon/human/faction_human = character
+		var/datum/political_faction/faction = get_forced_political_faction(role.political_faction) // TA EDIT START
+		if(faction?.allows_patron(faction_human.patron))
+			faction_human.political_faction = faction.id // TA EDIT END
+
 	character.islatejoin = TRUE
 	SSjob.EquipRank(character, rank, TRUE)
 	// We don't want latejoiner to get hit by poll levies when they haven't participated in the round, which feels unfair
@@ -332,8 +338,7 @@ SUBSYSTEM_DEF(migrants)
 
 	SSticker.minds += character.mind
 	GLOB.joined_player_list += character.ckey
-	update_wretch_slots()
-	update_mercenary_slots()
+	update_dynamic_job_slots() // TA EDIT
 	update_adventurer_slots()
 	if(character.client)
 		character.client.update_ooc_verb_visibility()

@@ -17,6 +17,11 @@
 	var/realm_type = "Grand Duchy"
 	/// Short form for casual references (e.g. "Duchy", "Republic"). Changed by usurpation rites.)
 	var/realm_type_short = "Duchy" // TA EDIT END
+	var/ruler_domain
+	var/list/ruler_styles
+	var/list/ruler_old_styles
+	var/political_faction_set // TA EDIT
+	var/list/political_faction_overrides // TA EDIT
 	/// Jobs that this map won't use
 	var/list/blacklist
 	/// Jobs that have slots changed /datum/job = num
