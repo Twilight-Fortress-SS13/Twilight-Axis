@@ -122,6 +122,7 @@
 
 	///these persist between logins/logouts during the same round.
 	var/datum/player_details/player_details
+	var/has_pq_sapling = FALSE //TA EDIT
 
 	/**
 	 * Assoc list with all the active maps - when a screen obj is added to
