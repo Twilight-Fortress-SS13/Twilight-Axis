@@ -255,6 +255,7 @@
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/armor.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/armor.dmi'
 	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/onmob/helpers/sleeves_armor.dmi'
+	armor_class = ARMOR_CLASS_LIGHT
 	icon_state = "bowcoat"
 	item_state = "bowcoat"
 
@@ -266,7 +267,6 @@
 	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/onmob/helpers/sleeves_armor.dmi'
 	icon_state = "mantle"
 	item_state = "mantle"
-	armor_class = ARMOR_CLASS_LIGHT
 	shiftable = FALSE
 
 /obj/item/clothing/gloves/roguetown/angle/azure
