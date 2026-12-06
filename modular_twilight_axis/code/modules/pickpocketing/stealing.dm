@@ -79,6 +79,11 @@
 		if(do_after(user, steal_timer, target = target_human, progress = 0))
 			if(!user.Adjacent(target))
 				return to_chat(user, span_warning("They moved away!"))
+
+			if(user.mob_timers[MT_INVISIBILITY] > world.time)
+				user.mob_timers[MT_INVISIBILITY] = world.time
+				user.update_sneak_invis(reset = TRUE)
+
 			if(HAS_TRAIT(user, TRAIT_FREEMAN) && initial_steal_roll < targetperception && advantage_roll >= targetperception)
 				to_chat(user, span_green("Matthios tips fate in my favor..."))
 			if(stealroll >= targetperception)
