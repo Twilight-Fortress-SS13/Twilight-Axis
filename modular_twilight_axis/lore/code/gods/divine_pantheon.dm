@@ -349,7 +349,18 @@
 		"Цветущая", "Цветущей", "Цветущей", "Цветущую",
 		"Цветущей", "Цветущей"
 	)
-
+	miracles = list(/datum/action/cooldown/spell/touch/orison					= CLERIC_ORI,
+					/obj/effect/proc_holder/spell/invoked/eora_blessing			= CLERIC_T0,
+					/datum/action/cooldown/spell/miracle/heal					= CLERIC_T1,
+					/datum/action/cooldown/spell/miracle/bloodmiracle			= CLERIC_T1,
+					/obj/effect/proc_holder/spell/invoked/bless_food			= CLERIC_T1,
+					/obj/effect/proc_holder/spell/invoked/bud					= CLERIC_T1,
+					/datum/action/cooldown/spell/summon_bed/eora				= CLERIC_T1,
+					/obj/effect/proc_holder/spell/invoked/heartweave			= CLERIC_T2,
+					/datum/action/cooldown/spell/miracle/eoran_curse			= CLERIC_T3,
+					/obj/effect/proc_holder/spell/invoked/pomegranate			= CLERIC_T4,
+					/obj/effect/proc_holder/spell/invoked/resurrect/eora		= CLERIC_T4,
+	)
 	domain = "Жизнь, семья, мир, красота, сострадание."
 	desc = "Самая младшая из богов, та что принесла конец распрям между богами и между смертными, объединив их под знаком любви."
 	worshippers = "Художники, скульпторы, писатели, дипломаты, ораторы, супруги и любовники."
