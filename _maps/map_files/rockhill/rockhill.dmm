@@ -64551,7 +64551,7 @@
 /area/rogue/under/town/basement/rh_bog_basement)
 "jza" = (
 /obj/structure/table/wood/fancy/red,
-/obj/item/rogueweapon/huntingknife/idagger/silver/elvish,
+/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /turf/open/floor/rogue/ruinedwood{
 	icon_state = "horzw"
@@ -95067,7 +95067,7 @@
 	pixel_y = 33
 	},
 /obj/structure/ritualcircle/zizo,
-/obj/item/rogueweapon/huntingknife/idagger/silver/elvish,
+/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish,
 /turf/open/floor/rogue/wood/herringbone,
 /area/rogue/outdoors/mountains/decap/somewhere)
 "nZn" = (
@@ -131913,7 +131913,7 @@
 /area/rogue/indoors/inq/basement/shipshold)
 "tBH" = (
 /obj/structure/table/wood/folding,
-/obj/item/rogueweapon/huntingknife/idagger/silver/elvish,
+/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish,
 /obj/item/roguegem/random,
 /obj/item/deck/tarot,
 /obj/item/roguegem/random,
@@ -140169,7 +140169,7 @@
 	desc = "A wearable skull, that seemingly belonged to a giant rous. Suspiciously enough, this one seemed to had pair of horns. On the other hand, those could have been attached later. That's what a reasonable person would think."
 	},
 /obj/item/rogueweapon/woodstaff/implement/greater,
-/obj/item/rogueweapon/huntingknife/idagger/silver/elvish,
+/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/kingtomb/rh_kingtomb)
 "uNF" = (
