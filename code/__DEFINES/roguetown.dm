@@ -616,6 +616,7 @@ GLOBAL_LIST_EMPTY(round_join_times)
 
 //Mercenary categories
 #define CLASS_CAT_HEARTFELT "Heartfelt" //TA EDIT
+#define CLASS_CAT_AZURIA "Azuria" //TA EDIT
 #define CLASS_CAT_ETRUSCA "Etrusca"
 #define CLASS_CAT_GRENZELHOFT "Grenzelhoft"
 #define CLASS_CAT_NALEDI "Naledi"
