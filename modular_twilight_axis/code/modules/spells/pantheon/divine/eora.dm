@@ -72,6 +72,7 @@
 
 	hit_amount += 1
 	to_chat(owner, span_eora("EORA is WATCHING over YOU... the MORE YOU ATTACK, the HEAVIER WEIGHT!"))
+	playsound(owner, 'sound/magic/baotha_blessdrink.ogg', 100, FALSE, -1)
 
 /datum/status_effect/debuff/eoran_curse/proc/on_hand_attack(mob/living/carbon/human/source, mob/living/carbon/human/attacker, mob/living/carbon/human/target, datum/martial_art/attacker_style)
 	SIGNAL_HANDLER
@@ -80,6 +81,7 @@
 
 	hit_amount += 1
 	to_chat(owner, span_eora("EORA is WATCHING over YOU... the MORE YOU ATTACK, the HEAVIER WEIGHT!"))
+	playsound(owner, 'sound/magic/baotha_blessdrink.ogg', 100, FALSE, -1)
 
 /atom/movable/screen/alert/status_effect/debuff/eoran_curse
 	name = "Eora's Curse"
