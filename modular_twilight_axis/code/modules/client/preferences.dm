@@ -213,6 +213,7 @@
 				return FALSE
 
 			preferences.virtue_origin = chosen_origin
+			preferences.validate_regional_patron(user) // TA EDIT
 			to_chat(user, preferences.process_virtue_text(chosen_origin))
 			if(user)
 				preferences.ShowChoices(user)
