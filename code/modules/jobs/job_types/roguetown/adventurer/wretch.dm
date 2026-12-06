@@ -215,7 +215,7 @@
 
 	var/player_count
 	if(isnull(override_player_count))
-		player_count = length(GLOB.joined_player_list)
+		player_count = get_dynamic_job_population() // TA EDIT
 	else
 		player_count = override_player_count
 
@@ -312,16 +312,16 @@
 
 	return result
 
-/proc/update_wretch_slots()
+/proc/update_wretch_slots(override_player_count = null) // TA EDIT
 	var/datum/job/wretch_job = SSjob.GetJob("Wretch")
 	if(!wretch_job)
 		return
 	if(wretch_job.admin_slot_override)
 		return
 
-	var/override_player_count = null
-	if(SSticker.current_state == GAME_STATE_PREGAME)
-		override_player_count = length(GLOB.ready_player_list)
+	if(isnull(override_player_count) && SSticker.IsRoundInProgress()) // TA EDIT START
+		SSgamemode.update_crew_infos()
+		return // TA EDIT END
 
 	// Admin fine-tuning (the Wretch slot as a scaling cap) is handled inside calculate_wretch_scaling().
 	var/list/scaling = calculate_wretch_scaling(override_player_count)

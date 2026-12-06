@@ -103,6 +103,8 @@
 
 /obj/item/rogueweapon/greatsword/bsword/dreamscape
 	name = "otherworldly sword"
+	wdefense_wbonus = 3 // TA EDIT
+	special = /datum/special_intent/wave_swing/greatsword // TA EDIT
 	desc = "A strange sword made out of a strange reflective metal."
 	icon_state = "dreamsword"
 	force = 25

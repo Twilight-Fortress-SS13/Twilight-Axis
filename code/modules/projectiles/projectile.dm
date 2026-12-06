@@ -705,6 +705,10 @@
 			qdel(src)
 			return
 		if(T.z != loc.z)
+			// TA EDIT START
+			if(istype(src, /obj/projectile/magic) && ta_oneway_blocks_magic(src, T))
+				qdel(src)
+				return // TA EDIT END
 			var/old = loc
 			before_z_change(loc, T)
 			trajectory_ignore_forcemove = TRUE
@@ -878,6 +882,10 @@
 			Bump(AM)
 
 /obj/projectile/Move(atom/newloc, dir = NONE)
+	// TA EDIT START
+	if(istype(src, /obj/projectile/magic) && ta_oneway_blocks_magic(src, newloc))
+		qdel(src)
+		return FALSE // TA EDIT END
 	. = ..()
 	if(.)
 		if(temporary_unstoppable_movement)
