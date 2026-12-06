@@ -177,6 +177,14 @@
 		return fallback
 	return capitalize(as_text)
 
+/datum/manor_panel/proc/get_readable_item_name(item_path, fallback = "Предмет")
+	if(!ispath(item_path, /obj/item))
+		return fallback
+	var/item_name = initial(item_path:name)
+	if(!istext(item_name) || !length(item_name))
+		return fallback
+	return capitalize(item_name)
+
 /datum/manor_panel/proc/get_patron_key(patron_value)
 	var/as_text = lowertext("[patron_value]")
 	var/last_slash = findlasttext(as_text, "/")
@@ -199,7 +207,7 @@
 	for(var/shipment_type in workstation.shipment_items)
 		if(!ispath(shipment_type, /obj/item))
 			continue
-		var/shipment_name = get_readable_type_name(shipment_type, "Предмет")
+		var/shipment_name = get_readable_item_name(shipment_type)
 		if(shipment_name in already_added)
 			continue
 		already_added += shipment_name

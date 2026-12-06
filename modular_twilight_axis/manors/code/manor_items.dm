@@ -27,3 +27,12 @@
 /obj/item/natural/cloth/bandage/lyfeblood/Initialize(mapload)
 	. = ..()
 	update_icon()
+
+/obj/item/reagent_containers/glass/bottle/rogue/healthpot/manor
+	name = "bottle of lyfeblood"
+
+/obj/item/reagent_containers/glass/bottle/rogue/healthpot/zarum/manor
+	name = "bottle of zarum"
+
+/obj/item/reagent_containers/glass/bottle/rogue/antidote/manor
+	name = "antidote"

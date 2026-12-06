@@ -115,12 +115,12 @@
 	shipment_items = list(
 		/obj/item/natural/bundle/cloth/bandage/full = 4,
 		/obj/item/natural/cloth/bandage/lyfeblood = 2,
-		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 2,
-		/obj/item/reagent_containers/glass/bottle/rogue/healthpot/zarum = 1,
-		/obj/item/reagent_containers/glass/bottle/rogue/antidote = 2,
+		/obj/item/reagent_containers/glass/bottle/rogue/healthpot/manor = 2,
+		/obj/item/reagent_containers/glass/bottle/rogue/healthpot/zarum/manor = 1,
+		/obj/item/reagent_containers/glass/bottle/rogue/antidote/manor = 2,
 	)
 	workstation_size = 5
-	production_increase_per_job = 0.025
+	production_increase_per_job = 0.02
 	type_of_produce = "Boost"
 
 /datum/workstation/trade
