@@ -2368,6 +2368,10 @@
 /obj/effect/decal/wood/herringbone2{
 	dir = 8
 	},
+/obj/machinery/light/rogue/candle/l{
+	pixel_x = 0;
+	pixel_y = -32
+	},
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/desert)
 "avy" = (
@@ -10643,10 +10647,6 @@
 	icon_state = "largetable";
 	pixel_y = -4
 	},
-/obj/structure/rack/rogue/shelf/clutter_sewing{
-	pixel_x = 4;
-	pixel_y = 1
-	},
 /obj/machinery/light/rogue/candle/l{
 	pixel_x = 0;
 	pixel_y = -32
@@ -10654,6 +10654,10 @@
 /obj/effect/decal/wood/herringbone2,
 /obj/effect/decal/wood/herringbone2{
 	dir = 4
+	},
+/obj/item/clothing/head/roguetown/decoration/gazelleskull{
+	pixel_x = 10;
+	pixel_y = 2
 	},
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/desert)
@@ -16259,6 +16263,7 @@
 /obj/item/storage/belt/rogue/pouch,
 /obj/item/natural/feather,
 /obj/item/rope/chain,
+/obj/item/reagent_containers/glass/bottle/waterskin,
 /turf/open/floor/rogue/wood/herringbone,
 /area/rogue/indoors/town/desert)
 "cNP" = (
@@ -33629,6 +33634,7 @@
 /obj/item/rope/chain,
 /obj/item/natural/feather,
 /obj/item/storage/belt/rogue/pouch,
+/obj/item/reagent_containers/glass/bottle/waterskin,
 /turf/open/floor/carpet/purple,
 /area/rogue/indoors/town/desert)
 "fQl" = (
@@ -42892,6 +42898,7 @@
 	pixel_x = -32;
 	pixel_y = 0
 	},
+/obj/item/reagent_containers/glass/bottle/waterskin,
 /turf/open/floor/carpet/red,
 /area/rogue/indoors/town/desert)
 "hrG" = (
@@ -43228,6 +43235,10 @@
 	icon_state = "largetable";
 	pixel_x = 0;
 	pixel_y = -4
+	},
+/obj/structure/rack/rogue/shelf/clutter_sewing{
+	pixel_x = 4;
+	pixel_y = -11
 	},
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/desert)
@@ -43584,6 +43595,10 @@
 	},
 /obj/effect/decal/wood/herringbone2,
 /obj/item/natural/feather,
+/obj/machinery/light/rogue/candle/l{
+	pixel_x = 0;
+	pixel_y = -32
+	},
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/desert)
 "hyz" = (
@@ -49102,6 +49117,7 @@
 /obj/effect/decal/wood/herringbone{
 	dir = 1
 	},
+/obj/item/reagent_containers/glass/bottle/waterskin,
 /turf/open/floor/rogue/wood/herringbone,
 /area/rogue/indoors/town/desert)
 "itD" = (
@@ -49111,6 +49127,7 @@
 /obj/item/storage/belt/rogue/pouch,
 /obj/item/natural/feather,
 /obj/item/rope/chain,
+/obj/item/reagent_containers/glass/bottle/waterskin,
 /turf/open/floor/rogue/wood/herringbone,
 /area/rogue/indoors/town/desert)
 "itE" = (
@@ -55012,12 +55029,14 @@
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/dungeon/psydon_ages/age_500)
 "jvr" = (
-/obj/structure/haybale{
-	pixel_x = -33;
-	pixel_y = -2
+/obj/structure/fluff/walldeco/painting/skull{
+	pixel_x = 0;
+	pixel_y = 32
 	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert)
+/turf/open/floor/rogue/tile/brownbrick{
+	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
+	},
+/area/rogue/indoors/town/desert)
 "jvu" = (
 /obj/structure/closet/crate/chest/crate{
 	pixel_x = 0;
@@ -79102,6 +79121,10 @@
 /area/rogue/indoors/town/manor/desert)
 "nAS" = (
 /obj/structure/stairs,
+/obj/structure/fluff/walldeco/rpainting/forest{
+	pixel_x = 32;
+	pixel_y = 0
+	},
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/indoors/town/desert)
 "nAT" = (
@@ -91284,6 +91307,7 @@
 /obj/item/storage/belt/rogue/pouch,
 /obj/item/natural/feather,
 /obj/item/rope/chain,
+/obj/item/reagent_containers/glass/bottle/waterskin,
 /turf/open/floor/carpet/red,
 /area/rogue/indoors/town/desert)
 "pCI" = (
@@ -111749,14 +111773,6 @@
 /obj/structure/fluff/railing/corner/south_east,
 /turf/open/floor/rogue/tile/harem1,
 /area/rogue/indoors/town/manor/desert)
-"tbh" = (
-/obj/machinery/light/rogue/candle/l{
-	pixel_x = 0;
-	pixel_y = -32
-	},
-/obj/effect/decal/wood/herringbone2,
-/turf/open/floor/rogue/ruinedwood/herringbone,
-/area/rogue/indoors/town/desert)
 "tbi" = (
 /obj/structure/closet/crate/chest/crate,
 /turf/open/floor/rogue/darkpath,
@@ -123209,9 +123225,7 @@
 /area/rogue/outdoors/town/manor/desert)
 "uUx" = (
 /obj/structure/closet/crate/roguecloset,
-/obj/item/reagent_containers/glass/bottle/waterskin,
-/obj/item/reagent_containers/glass/bottle/waterskin,
-/obj/item/reagent_containers/glass/bottle/waterskin,
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
@@ -466765,7 +466779,7 @@ ujb
 dzj
 sxs
 jFZ
-tbh
+lCJ
 atX
 eMy
 eMy
@@ -467389,7 +467403,7 @@ ujb
 dzj
 xbO
 jFZ
-tbh
+lCJ
 atX
 xMc
 xHv
@@ -468632,9 +468646,9 @@ kxE
 hVX
 atX
 ama
+jvr
 qGE
-qGE
-qGE
+gIj
 uAZ
 gIj
 bsh
@@ -474533,7 +474547,7 @@ eMy
 eMy
 eMy
 eMy
-jvr
+eMy
 eMy
 cRY
 cRY
