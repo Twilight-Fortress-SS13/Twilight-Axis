@@ -261,6 +261,7 @@
 	density = TRUE
 	anchored = FALSE
 	max_integrity = 2000
+	drag_slowdown = 1.5
 
 	pixel_x = -16
 	pixel_y = -16
@@ -548,6 +549,7 @@
 	barrel_integrity = 30
 	cooldown = 10 SECONDS
 	color = "#978A62"
+	drag_slowdown = 2
 
 /obj/structure/cannon/basilika/Initialize(mapload)
 	. = ..()
