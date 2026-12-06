@@ -545,6 +545,12 @@ SUSTAINED_TD_DURATION 200
 ## Minimum gap (in deciseconds) between sustained-TD profile dumps. Set long to avoid the dump itself worsening the stall.
 SUSTAINED_TD_DELAY 1200
 
+## Uncomment to POST server metrics as JSON to METRICS_ENDPOINT every 5 seconds.
+## Sent with the header "Authorization: Bearer <METRICS_AUTH_TOKEN>".
+#METRICS_ENABLED
+#METRICS_ENDPOINT http://127.0.0.1:3001/api/metrics
+#METRICS_AUTH_TOKEN KEY_HERE
+
 
 ##Default view size, in tiles.
 ##	By default, this is 15x15, which gets simplified to 7 by byond
