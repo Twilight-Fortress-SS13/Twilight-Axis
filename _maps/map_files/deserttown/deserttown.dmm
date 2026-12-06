@@ -84595,7 +84595,7 @@
 /obj/structure/floordoor{
 	redstone_id = "castle_bridge"
 	},
-/turf/open/transparent/openspace,
+/turf/open/floor/rogue/metal,
 /area/rogue/outdoors/town/desert)
 "ovL" = (
 /obj/structure/stairs/desert{
@@ -96566,7 +96566,7 @@
 /obj/structure/floordoor{
 	redstone_id = "castle_bridge"
 	},
-/turf/open/transparent/openspace,
+/turf/open/floor/rogue/metal,
 /area/rogue/outdoors/town/desert)
 "qxC" = (
 /obj/structure/table/wood{
