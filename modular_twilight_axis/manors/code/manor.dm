@@ -415,13 +415,18 @@
 	if(region?.is_region_blockaded)
 		var/outpost_chance = get_outpost_delivery_chance()
 		if(outpost_chance && prob(outpost_chance))
+			if(owner.client)
+				to_chat(owner, span_notice("Ополчение поместья успешно сопроводило доход через блокаду."))
 			return produce_resources_cycle(owner, is_dawn, is_dusk)
 		if(is_dawn)
 			undelivered_dawn_cycles++
 		else if(is_dusk)
 			undelivered_dusk_cycles++
 		if(owner.client)
-			to_chat(owner, span_notice("Ваше имение не отчиталось о доходах - блокада региона не позволяет выполнить поставку."))
+			if(outpost_chance)
+				to_chat(owner, span_warning("Ополчению поместья не удалось сопроводить доход через блокаду; поставка задержана."))
+			else
+				to_chat(owner, span_notice("Ваше имение не отчиталось о доходах - блокада региона не позволяет выполнить поставку."))
 		return null
 	process_blocked_production(owner)
 	return produce_resources_cycle(owner, is_dawn, is_dusk)
@@ -658,11 +663,17 @@
 	if(!length(spawn_turfs))
 		to_chat(user, span_warning("There is no room for the levy to assemble."))
 		return FALSE
+	var/faction_tag = "[user.mind.current.real_name]_faction"
+	if(!(faction_tag in user.faction))
+		user.faction |= faction_tag
 	var/spawned = 0
 	while(spawned < summon_count && length(spawn_turfs))
 		var/turf/spawn_turf = pick(spawn_turfs)
 		spawn_turfs -= spawn_turf
-		new /mob/living/carbon/human/species/human/northern/highwayman/estate_levy(spawn_turf)
+		var/mob/living/carbon/human/species/human/northern/highwayman/estate_levy/levy = new(spawn_turf)
+		levy.faction |= faction_tag
+		if(levy.ai_controller)
+			levy.ai_controller.set_blackboard_key(BB_FOLLOW_TARGET, user)
 		spawned++
 	if(!spawned)
 		return FALSE
