@@ -33399,13 +33399,6 @@
 /obj/machinery/light/rogue/candle/r,
 /turf/open/transparent/openspace,
 /area/rogue/indoors/town/desert)
-"fNV" = (
-/obj/structure/roguemachine/mossmother/travel{
-	pixel_x = -29;
-	pixel_y = -2
-	},
-/turf/open/floor/rogue/grass/desert,
-/area/rogue/outdoors/rtfield/eora)
 "fNX" = (
 /obj/structure/closet/crate/roguecloset,
 /obj/item/clothing/suit/roguetown/shirt/dress/gen/random,
@@ -84595,7 +84588,7 @@
 /obj/structure/floordoor{
 	redstone_id = "castle_bridge"
 	},
-/turf/open/floor/rogue/metal,
+/turf/open/transparent/openspace,
 /area/rogue/outdoors/town/desert)
 "ovL" = (
 /obj/structure/stairs/desert{
@@ -96566,7 +96559,7 @@
 /obj/structure/floordoor{
 	redstone_id = "castle_bridge"
 	},
-/turf/open/floor/rogue/metal,
+/turf/open/transparent/openspace,
 /area/rogue/outdoors/town/desert)
 "qxC" = (
 /obj/structure/table/wood{
@@ -456722,7 +456715,7 @@ uuX
 atX
 icQ
 icQ
-aXG
+irI
 jvu
 ygT
 tiM
@@ -457346,7 +457339,7 @@ osu
 atX
 wCZ
 cGg
-aXG
+irI
 uCC
 lCD
 hZM
@@ -457659,8 +457652,8 @@ atX
 wCZ
 cGg
 atX
-aXG
-aXG
+irI
+irI
 atX
 atX
 atX
@@ -457974,7 +457967,7 @@ fuL
 osY
 lTd
 nkU
-aXG
+irI
 jeJ
 oky
 qwh
@@ -459222,7 +459215,7 @@ fuL
 nkU
 swM
 jZa
-aXG
+irI
 wMS
 gfo
 fgZ
@@ -459535,9 +459528,9 @@ xXU
 oqm
 xXU
 atX
-aXG
+irI
 atX
-aXG
+irI
 atX
 bYu
 rDB
@@ -545243,7 +545236,7 @@ rbK
 rbK
 rbK
 rBB
-fNV
+hEK
 tXb
 rsN
 rsN
