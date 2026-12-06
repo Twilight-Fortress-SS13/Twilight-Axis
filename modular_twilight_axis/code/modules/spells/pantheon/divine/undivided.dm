@@ -98,3 +98,23 @@
 	charge_time = 0
 	charge_slowdown = 0
 	charge_swingdelay_type = 1
+
+/datum/action/cooldown/spell/projectile/gallows_humor
+	name = "Gallows Humor"
+	cooldown_time = 45 SECONDS
+	projectile_type = /obj/projectile/magic/gallows
+
+/obj/projectile/magic/gallows
+	damage = 30
+	nodamage = FALSE
+
+/datum/status_effect/debuff/gallowshumor
+	effectedstats = list(STATKEY_WIL = -2, STATKEY_INT = -2)
+
+/datum/status_effect/debuff/gallowshumor/on_apply()
+	. = ..()
+	ADD_TRAIT(owner, TRAIT_PSYCHOSIS, TRAIT_MIRACLE)
+
+/datum/status_effect/debuff/gallowshumor/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_PSYCHOSIS, TRAIT_MIRACLE)
+	return ..()
