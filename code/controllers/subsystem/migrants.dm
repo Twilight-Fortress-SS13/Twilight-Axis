@@ -338,8 +338,7 @@ SUBSYSTEM_DEF(migrants)
 
 	SSticker.minds += character.mind
 	GLOB.joined_player_list += character.ckey
-	update_wretch_slots()
-	update_mercenary_slots()
+	update_dynamic_job_slots() // TA EDIT
 	update_adventurer_slots()
 	if(character.client)
 		character.client.update_ooc_verb_visibility()
