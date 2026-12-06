@@ -4,8 +4,8 @@
 	var/datum/economic_region/region = GLOB.economic_regions[estate_id]
 	if(region)
 		return region.name
-	var/datum/estate_realm/realm = GLOB.estate_realms[estate_id]
-	return realm?.name
+	//var/datum/estate_realm/realm = GLOB.estate_realms[estate_id] //TA EDIT
+	return "Landless" //TA EDIT
 
 /proc/estate_good_names(list/estate_goods, weight)
 	var/list/good_ids = list()
@@ -52,7 +52,7 @@
 	return parcels*/ //TA EDIT
 
 /datum/noble_estate/proc/get_region()
-	if(rank == NOBLE_RANK_NONE || region_id == ESTATE_LANDLESS || GLOB.estate_realms[region_id]) //TA EDIT
+	if(rank == NOBLE_RANK_NONE || region_id == ESTATE_LANDLESS) //TA EDIT
 		return null
 	return GLOB.economic_regions[region_id] || GLOB.economic_regions[TRADE_REGION_KINGSFIELD]
 

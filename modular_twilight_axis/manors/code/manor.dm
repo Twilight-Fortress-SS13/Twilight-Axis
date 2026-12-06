@@ -672,8 +672,10 @@
 		spawn_turfs -= spawn_turf
 		var/mob/living/carbon/human/species/human/northern/highwayman/estate_levy/levy = new(spawn_turf)
 		levy.faction |= faction_tag
+		levy.pet_passive = FALSE
 		if(levy.ai_controller)
 			levy.ai_controller.set_blackboard_key(BB_FOLLOW_TARGET, user)
+			levy.ai_controller.nudge_target_scan()
 		spawned++
 	if(!spawned)
 		return FALSE
