@@ -52,6 +52,19 @@
 		"Я СЛУЖУ БОЖЕСТВЕННОМУ ПАНТЕОНУ!",
 		"ДЕСЯТЬ ВЕЧНЫХ, ВО ВЕКИ ВЕЧНЫЕ!",
 	)
+	miracles = list(/datum/action/cooldown/spell/touch/orison					= CLERIC_ORI,
+					/datum/action/cooldown/spell/miracle/ignition/undivided		= CLERIC_T0,
+					/datum/action/cooldown/spell/undivided/recuperation			= CLERIC_T0,
+					/datum/action/cooldown/spell/miracle/heal					= CLERIC_T1,
+					/datum/action/cooldown/spell/miracle/bloodmiracle			= CLERIC_T1,
+					/datum/action/cooldown/spell/darkvision/undivided			= CLERIC_T1,
+					/datum/action/cooldown/spell/undivided/twinned_gaze			= CLERIC_T1,
+					/datum/action/cooldown/spell/undivided/TAundivided_spellpack= CLERIC_T2,
+					/datum/action/cooldown/spell/undivided/perseverance			= CLERIC_T3,
+					/datum/action/cooldown/spell/projectile/gallows_humor		= CLERIC_T3,
+					/datum/action/cooldown/spell/undivided/undivided_battlecry	= CLERIC_T4,
+					/datum/action/cooldown/spell/miracle/anastasis/undivided	= CLERIC_T4
+	)
 
 /datum/patron/divine/astrata
 	name = "Astrata"
