@@ -243,3 +243,20 @@
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/towner
 	name = "hunting longbow"
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/hankyu
+	name = "hankyu bow"
+	desc = "A smaller version of the asymmetrical bow named Yumi. It must be shot overhead, and it is perfect for horseback use."
+	icon_state = "hankyu_bow"
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/yumi
+	name = "yumi bow"
+	desc = "The asymmetrical and elegant relic from Kazengun, hard-hitting and powerful, bringing fear to orcish hordes and demons on a whim."
+	icon_state = "yumi_bow"
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/azure
+	name = "Black Horn"
+	desc = "A bow crafted from the horn of a black goat that lives on the slopes of Decapitated Mountain."
+	icon_state = "azurebow"
+	damfactor = 1.2
+	accfactor = 1.1
