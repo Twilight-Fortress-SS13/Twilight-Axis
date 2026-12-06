@@ -9,7 +9,7 @@
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
 	cmode_music = 'sound/music/combat_blackoak.ogg'
 	subclass_languages = list(/datum/language/oldazurian)
-	traits_applied = list(TRAIT_AZURENATIVE, TRAIT_OUTDOORSMAN)
+	traits_applied = list(TRAIT_AZURENATIVE, TRAIT_OUTDOORSMAN, TRAIT_DUALWIELDER)
 	subclass_spells = list(
 		/datum/action/cooldown/spell/weapon_technique/spear_sweep,
 		/datum/action/cooldown/spell/weapon_technique/spear_charge,
@@ -35,6 +35,7 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE,
 	)
 
@@ -43,8 +44,10 @@
 	H.adjust_blindness(-3)
 	head = /obj/item/clothing/head/roguetown/helmet/kettle/azure
 	neck = /obj/item/clothing/neck/roguetown/chaincoif
-	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/rondel/azure
-	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying/azure
+	l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/rondel/azure
+	r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying/azure
+	beltl = /obj/item/rogueweapon/scabbard/sheath
+	beltr = /obj/item/rogueweapon/scabbard/sheath
 	shoes = /obj/item/clothing/shoes/roguetown/boots/maille/azure
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	gloves = /obj/item/clothing/gloves/roguetown/angle/azure
@@ -81,7 +84,7 @@
 	class_select_category = CLASS_CAT_AZURIA
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_MARKSMAN)
 	cmode_music = sound("sound/music/combat_blackoak.ogg")
-	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8, "ward" = TRUE)
+	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 6, "ward" = TRUE)
 	subclass_spells = list(
 		/datum/action/cooldown/spell/arrowrain,
 		/datum/action/cooldown/spell/arcane_quiver_fill,
