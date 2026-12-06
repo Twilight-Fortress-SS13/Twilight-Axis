@@ -20,7 +20,7 @@
 
 	if(thing.wlength > WLENGTH_NORMAL)
 		return FALSE
-	if(thing.w_class > WEIGHT_CLASS_NORMAL)
+	if(thing.w_class > WEIGHT_CLASS_BULKY)
 		return FALSE
 
 	return TRUE
