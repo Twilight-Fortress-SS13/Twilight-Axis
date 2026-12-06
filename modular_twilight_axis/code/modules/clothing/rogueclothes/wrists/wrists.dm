@@ -16,12 +16,13 @@
 	user.update_inv_armor()
 	user.update_inv_shirt()
 
-/obj/item/clothing/wrists/roguetown/bracers/zizo/bloodraider
-	name = "raider's bracers"
-	desc = "A pair of steel vambraces, protecting the arms from blows-most-foul. Painted in black and red"
-	icon = 'modular_twilight_axis/icons/clothing/bloodraider.dmi'
-	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/bloodraider.dmi'
-	sleeved = 'modular_twilight_axis/icons/clothing/onmob/bloodraider.dmi'
+/obj/item/clothing/wrists/roguetown/bracers/zizo/darksteel
+	name = "darksteel bracers"
+	desc = "Darksteel vambraces lacquered in dark and blood steel. They guard the arms of those \
+	who would climb Her web up to the surface and bring back what it owes."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
+	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
 	icon_state = "bloodbracers"
 	item_state = "bloodbracers"
 	allowed_race = NON_DWARVEN_RACE_TYPES
@@ -92,3 +93,12 @@
 	obj_integrity = min(obj_integrity + repair_amount, max_integrity)
 	if(obj_broken)
 		obj_fix(full_repair = FALSE)
+
+/obj/item/clothing/wrists/roguetown/bracers/shadowbracers
+	name = "darkplate bracers"
+	desc = "Bracers of darkened steel, etched with a pattern of webbing. Each strand is said to represent a debt owed."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/wrists.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/wrists.dmi'
+	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/onmob/wrists.dmi'
+	icon_state = "shadowbracers"
+	smeltresult = /obj/item/ingot/drow

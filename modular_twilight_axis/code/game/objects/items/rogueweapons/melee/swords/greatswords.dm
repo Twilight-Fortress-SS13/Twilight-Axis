@@ -1,12 +1,20 @@
-/obj/item/rogueweapon/greatsword/grenz/flamberge/relevement
-	name = "\"Relevement\""
-	desc = "The grave wounds caused by flame-bladed swords make them a highly sought-after weapon among the Dark Elves - the charges of dishonorable warfare notwithstanding. Consequentially, these weapons are often wielded by both sides of the Underdark Feud Wars."
-	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords64.dmi'
-	icon_state = "drowflamberge"
-	item_state = "drowflamberge"
-	max_integrity = 240
-	max_blade_int = 240
-	smeltresult = /obj/item/ingot/drow
+/obj/item/rogueweapon/greatsword/psygsword
+	wdefense_wbonus = 3
+	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
+	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
+	special = /datum/special_intent/wave_swing/greatsword
+
+/obj/item/rogueweapon/greatsword/bsword/psy/relic
+	wdefense_wbonus = 3
+	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
+	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
+	special = /datum/special_intent/wave_swing/greatsword
+
+/obj/item/rogueweapon/greatsword/bsword/psy/unforgotten
+	wdefense_wbonus = 3
+	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
+	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
+	special = /datum/special_intent/wave_swing/greatsword
 
 /obj/item/rogueweapon/greatsword/miaodao
 	name = "miaodao"
@@ -81,20 +89,31 @@
 			if("onback")
 				return list("shrink" = 0.5, "sx" = -1, "sy" = 2, "nx" = 0, "ny" = 2, "wx" = 2, "wy" = 1, "ex" = 0, "ey" = 1, "nturn" = 0, "sturn" = 0, "wturn" = 70, "eturn" = 15, "nflip" = 1, "sflip" = 1, "wflip" = 1, "eflip" = 1, "northabove" = 1, "southabove" = 0, "eastabove" = 0, "westabove" = 0)
 
-/obj/item/rogueweapon/greatsword/psygsword
-	wdefense_wbonus = 3
-	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
-	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
-	special = /datum/special_intent/wave_swing/greatsword
+/obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel
+	name = "darksteel flamberge"
+	desc = "A greatblade of darksteel, its flame-shaped edge wrought in the deep forges of the Underdark. It is said to have been \
+	quenched in the blood of the Spider Queen's sacrifices, and it is swung only by those who have sworn a debt in vitae."
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords64.dmi'
+	icon_state = "bloodflamberge"
+	force = 20
+	force_wielded = 40
+	max_blade_int = 350
+	max_integrity = 400
+	smeltresult = /obj/item/ingot/component/zizo
 
-/obj/item/rogueweapon/greatsword/bsword/psy/relic
-	wdefense_wbonus = 3
-	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
-	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
-	special = /datum/special_intent/wave_swing/greatsword
+/obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "FLAMBERGE")
 
-/obj/item/rogueweapon/greatsword/bsword/psy/unforgotten
-	wdefense_wbonus = 3
-	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
-	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
-	special = /datum/special_intent/wave_swing/greatsword
+/obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel/darksteel/get_examine_highlight_status()
+	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+
+/obj/item/rogueweapon/greatsword/grenz/flamberge/spiderflamberge
+	name = "spider flamberge"
+	desc = "The grave wounds caused by flame-bladed swords make them a highly sought-after weapon among the Drow - the charges of dishonorable warfare notwithstanding. \
+	Consequentially, these weapons are often wielded by both sides of the Underdark Feud Wars."
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords64.dmi'
+	icon_state = "spiderflamberge"
+	wdefense_wbonus = 4
+	max_blade_int = 350
+	smeltresult = /obj/item/ingot/drow

@@ -5,7 +5,7 @@
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock
 	name = "bloodlock rifle"
-	desc = "Оружие скованное тёмными эльфами, глубоко во тьме Подземий. Выглядит..</br><font color='FF0000'>..живым?</font>"
+	desc = "Странное ружьё, выкованное тёмными эльфами в глубинных горнах Подземий из тёмной стали. Выглядит..</br><font color='FF0000'>..живым?</font>"
 	icon = 'modular_twilight_axis/firearms/icons/bloodlock.dmi'
 	icon_state = "bloodlock"
 	icon_state_ready = "bloodlock_r"

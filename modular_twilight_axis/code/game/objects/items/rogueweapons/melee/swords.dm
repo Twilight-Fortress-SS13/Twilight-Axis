@@ -374,3 +374,32 @@
 	icon_state = "ast_kriegmesser"
 	sheathe = 'modular_twilight_axis/icons/obj/items/scabbard.dmi'
 	sheathe_icon = "ast_kriegmesser"
+
+/obj/item/rogueweapon/sword/sabre/stalker/darksteel
+	name = "darksteel sabre"
+	desc = "A once-elegant anthraxi sabre, its darksteel blade quenched in vitae rather than water. Taken up by hands that were never \
+	meant to hold it, every cut becomes a small offering to Her, and the edge has learned to prefer the taste."
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords32.dmi'
+	icon_state = "bloodsabre"
+	sheathe_icon = "zizoarming"
+	smeltresult = /obj/item/ingot/component/zizo
+
+/obj/item/rogueweapon/sword/sabre/stalker/darksteel/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "SWORD")
+
+/obj/item/rogueweapon/sword/sabre/stalker/darksteel/get_examine_highlight_status()
+	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+
+/obj/item/rogueweapon/sword/rapier/stalker
+	name = "stalker smallsword"
+	desc = "A slender, needle-pointed blade, made to find the gaps between plate and rib. Elegant in the hand, and more so in the deed."
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords32.dmi'
+	icon_state = "spidersmallsword"
+	sheathe = 'modular_twilight_axis/icons/obj/items/scabbard.dmi'
+	sheathe_icon = "spidersmallsword"
+	grid_width = 32
+	grid_height = 64
+	dropshrink = 0
+	bigboy = FALSE
+	smeltresult = /obj/item/ingot/drow
