@@ -154,6 +154,7 @@
 	icon_dead = "hatchling-dead"
 	health = 65
 	maxHealth = 65
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1)
 	melee_damage_lower = 8
 	melee_damage_upper = 14
 	move_base_delay = MOVEMENT_DELAY_SPD_17
@@ -176,6 +177,7 @@
 	icon_dead = "juvenile-dead"
 	health = 400
 	maxHealth = 400
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 3)
 	melee_damage_lower = 22
 	melee_damage_upper = 32
 	move_base_delay = MOVEMENT_DELAY_SPD_10
@@ -201,6 +203,7 @@
 	icon = 'modular_deserttown/icons/mob/monster/adultsandworm.dmi'
 	health = 620
 	maxHealth = 620
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 5)
 	melee_damage_lower = 35
 	melee_damage_upper = 55
 	move_base_delay = MOVEMENT_DELAY_SLOW

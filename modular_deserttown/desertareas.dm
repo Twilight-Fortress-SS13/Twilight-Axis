@@ -762,3 +762,16 @@
 	droning_sound_night = null
 	ambush_mobs = null
 	ceiling_protected = TRUE
+
+/area/rogue/under/cavewet/ancientlibrary
+	name = "Ancient library"
+	first_time_text = "Ancient library"
+	spookysounds = SPOOKY_MYSTICAL
+	spookynight = SPOOKY_MYSTICAL
+	droning_sound = 'modular_twilight_axis/sound/music/area/abandonedwizartorium.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	loot_budget = LOOT_BUDGET_RH_WIZARD_DUNGEON
+	loot_pool_key = "rh_wizard_dungeon"
+	ambush_mobs = null
+	ceiling_protected = TRUE

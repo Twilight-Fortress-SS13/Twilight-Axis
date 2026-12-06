@@ -196,6 +196,7 @@
 	dodgetime = 30
 	aggressive = 1
 	eat_forever = TRUE
+	butcher_results = list(/obj/item/alch/firedust = 3)
 
 	ai_controller = /datum/ai_controller/ifrit
 	move_base_delay = MOVEMENT_DELAY_SPD_3
