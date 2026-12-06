@@ -193,6 +193,7 @@
 	..()
 	if(H.age == AGE_OLD)
 		H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
+	backr = /obj/item/storage/backpack/rogue/satchel/black
 
 /**
 	Merchant Lord subclass. Consider this an evolution from Sheltered Aristocrat.
@@ -233,6 +234,7 @@
 	..()
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/appraise/secular)
+	backr = /obj/item/storage/backpack/rogue/satchel/black
 
 /**
 	Wizard duke! We still want the court mage to be the most powerful wizard,
@@ -303,6 +305,7 @@
 	H.adjust_skillrank(/datum/skill/combat/crossbows, pick(0,1), TRUE)
 	H.adjust_skillrank(/datum/skill/misc/climbing, pick(0,0,1), TRUE)
 	H.adjust_skillrank(/datum/skill/misc/athletics, pick(0,1), TRUE)
+	backr = /obj/item/storage/backpack/rogue/satchel/black
 
 /datum/outfit/job/roguetown/sultan/visuals/pre_equip(mob/living/carbon/human/H)
 	..()
