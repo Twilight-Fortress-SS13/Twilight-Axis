@@ -157,6 +157,8 @@ GLOBAL_LIST_EMPTY(displaced_souls)
 	var/mob/living/carbon/human/possessor		// original body of the player possessing us
 	var/datum/hag_identity/original_identity	// we use this to store voice color and descriptor, nothing more
 	var/datum/devotion/vessel_devotion			// storing this, because the possessor can have devotion and in that case we transfer it over
+	var/datum/patron/vessel_regional_patron // TA EDIT
+	var/vessel_patron_culture // TA EDIT
 	var/datum/patron/vessel_patron				// ditto
 	var/datum/skill_holder/archived_skills		// why are minds like this
 	var/vessel_skills							// tells us whose skills these actually are

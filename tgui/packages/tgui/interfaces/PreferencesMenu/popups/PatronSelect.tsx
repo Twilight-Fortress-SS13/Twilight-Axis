@@ -28,6 +28,7 @@ import { classes } from 'tgui-core/react';
 
 export type PopupPatronSelectData = {
   selected_patron: Path;
+  available_patrons: Path[]; // TA EDIT
 } & PopupData;
 
 const PopupPatronSelect = () => {
@@ -62,7 +63,17 @@ type EnhancedPatron = ConstantPatron & {
 
 type EnhancedFaith = ConstantFaith & {
   type: Path;
+  colorClass: string; // TA EDIT
 };
+
+// TA EDIT START
+const isPsydon = (patron: EnhancedPatron) =>
+  patron.type === '/datum/patron/old_god' ||
+  patron.type.startsWith('/datum/patron/old_god/');
+
+const getPatronColorClass = (patron: EnhancedPatron, faith: EnhancedFaith) =>
+  isPsydon(patron) ? 'Genesism' : faith.colorClass;
+// TA EDIT END
 
 const getGodheadIcon = (patron: ConstantPatron) => {
   switch (patron.name) {
@@ -72,6 +83,18 @@ const getGodheadIcon = (patron: ConstantPatron) => {
       return '\u16BC';
     case 'Zizo':
       return '\u16E3';
+    case 'Grinning Moose': // TA EDIT START
+      return '\uD800\uDC82';
+    case 'Al-Psilla':
+    case 'Saidon':
+      return '\u16C9';
+    case 'Noc':
+      return '\u263E';
+    case 'Aisata':
+      return '\u16BC';
+    case 'Zimiko':
+    case 'Iblis':
+      return '\u16E3'; // TA EDIT END
     case 'Baotha': //TA EDIT
       return '\uD83D\uDD77';
     default:
@@ -79,20 +102,38 @@ const getGodheadIcon = (patron: ConstantPatron) => {
   }
 };
 
+// TA EDIT START
+const PatronIcon = (props: { patron: EnhancedPatron; faith: EnhancedFaith }) => {
+  const { patron, faith } = props;
+  if (patron.type === '/datum/patron/old_god/kazengun_saidon') return null;
+  const isHead = faith.godhead === patron.type;
+  if (!isHead && !isPsydon(patron)) return null;
+  return (
+    <Tooltip
+      content={
+        isHead ? 'This patron is considered the head of their faith.' : patron.name
+      }
+    >
+      <Stack.Item fontSize={1.2}>{getGodheadIcon(patron)}</Stack.Item>
+    </Tooltip>
+  );
+};
+// TA EDIT END
+
 const PopupPatronSelectInner = (props: { constantData: ConstantData }) => {
   const { constantData } = props;
   const { data } = usePopupBackend<PopupPatronSelectData>();
   const { faiths, patrons } = constantData;
-  const { selected_patron } = data;
+  const { selected_patron, available_patrons } = data; // TA EDIT
   const [viewing, setViewing] = useState(selected_patron);
 
   // Transform { [type]: ConstantPatron } to { type: [type], ...ConstantPatron }
-  const enhancedPatrons: EnhancedPatron[] = Object.entries(patrons).map(
-    ([k, v]) => ({
+  const enhancedPatrons: EnhancedPatron[] = Object.entries(patrons) // TA EDIT START
+    .filter(([k]) => available_patrons?.includes(k))
+    .map(([k, v]) => ({
       type: k,
       ...v,
-    }),
-  );
+    })); // TA EDIT END
   // Transform { associated_faith: Path, ...enhancedPatron }[] to { [associated_faith]: ...enhancedPatron[] }
   const patronsByFaith = Object.fromEntries(
     Object.entries(groupBy(enhancedPatrons, (p) => p.associated_faith)).map(
@@ -100,7 +141,16 @@ const PopupPatronSelectInner = (props: { constantData: ConstantData }) => {
         f,
         sortBy(v, [
           // If they're the head of this faith, they go at the top
-          (vS) => (faiths[f].godhead === vS.type ? 0 : 1),
+          (vS) => { // TA EDIT START
+            if (faiths[f].godhead === vS.type) return 0;
+            if (
+              faiths[f].name === 'Church of Eleven' &&
+              vS.name === 'Astrata'
+            ) {
+              return 1;
+            }
+            return 2;
+          }, // TA EDIT END
           // otherwise sort alphabetically
           'name',
         ]),
@@ -108,16 +158,57 @@ const PopupPatronSelectInner = (props: { constantData: ConstantData }) => {
     ),
   );
   // Transform { [associated_faith]: ...enhancedPatron } into [{ type: associated_faith, ...faiths[associated_faith] }, ...]
+  const isNaledi = enhancedPatrons.some( // TA EDIT START
+    (p) => p.associated_faith === '/datum/faith/naledi',
+  ); // TA EDIT END
   const enhancedFaiths: EnhancedFaith[] = Object.keys(patronsByFaith).map(
     (f) => ({
       type: f,
       ...faiths[f],
+      colorClass: // TA EDIT START
+        isNaledi && f === '/datum/faith/divine'
+          ? 'Genesism'
+          : faiths[f].name, // TA EDIT END
     }),
   );
+  // TA EDIT START
+  const faithOrder = [
+    [
+      '/datum/faith/zybantian',
+      '/datum/faith/old_god',
+      '/datum/faith/cult_of_salvation',
+      '/datum/faith/inhumen',
+    ],
+    [
+      '/datum/faith/grenzelhoft',
+      '/datum/faith/cult_of_salvation',
+      '/datum/faith/inhumen',
+    ],
+    [
+      '/datum/faith/naledi',
+      '/datum/faith/naledi_heresy',
+      '/datum/faith/divine',
+    ],
+    ['/datum/faith/gronn', '/datum/faith/old_god', '/datum/faith/divine'],
+  ].find(([first]) => first in patronsByFaith);
+  if (faithOrder) {
+    const rank = (faith: EnhancedFaith) => {
+      const index = faithOrder.indexOf(faith.type);
+      return index === -1 ? faithOrder.length : index;
+    };
+    enhancedFaiths.sort((a, b) => rank(a) - rank(b));
+  }
+  // TA EDIT END
   // Finally, just for keyboard scrolling, get a flat list of patrons in the vertical layout order
   const flatPatronList = enhancedFaiths.flatMap((f) =>
     patronsByFaith[f.type].map((v) => v.type),
   );
+
+  useEffect(() => { // TA EDIT START
+    if (!available_patrons?.includes(viewing)) {
+      setViewing(selected_patron);
+    }
+  }, [available_patrons, selected_patron, viewing]); // TA EDIT END
 
   useKeyscrollEffect({
     list: flatPatronList,
@@ -142,7 +233,7 @@ const PopupPatronSelectInner = (props: { constantData: ConstantData }) => {
                 title={faith.name}
                 className={classes([
                   'PreferencesMenu__PatronSelection',
-                  faith.name,
+                  faith.colorClass, // TA EDIT
                 ])}
                 forceOpen={
                   patronsByFaith[faith.type].find((p) => p.type === viewing)
@@ -163,18 +254,12 @@ const PopupPatronSelectInner = (props: { constantData: ConstantData }) => {
                     ml={2}
                     className={classes([
                       'PreferencesMenu__PatronSelection',
-                      faith.name,
+                      getPatronColorClass(patron, faith), // TA EDIT
                     ])}
                     id={`PreferencesMenuPopupPatronSelectorTab_${patron.type}`}
                     leftSlot={
                       <Stack align="center" justify="center">
-                        {faith.godhead === patron.type ? (
-                          <Tooltip content="This patron is considered the head of their faith.">
-                            <Stack.Item fontSize={1.2}>
-                              {getGodheadIcon(patron)}
-                            </Stack.Item>
-                          </Tooltip>
-                        ) : null}
+                        <PatronIcon patron={patron} faith={faith} /> {/* TA EDIT */}
                       </Stack>
                     }
                     rightSlot={
@@ -252,7 +337,7 @@ const RightPane = (props: {
             'PreferencesMenu__Section',
             'PreferencesMenu__Section__MaxHeight',
             'PreferencesMenu__PatronSelection',
-            faith.name,
+            faith.colorClass, // TA EDIT
           ])}
         >
           <LabeledGridList>
@@ -272,16 +357,13 @@ const RightPane = (props: {
         <Section
           fill
           scrollable
-          className={classes(['PreferencesMenu__PatronSelection', faith.name])}
+          className={classes([ // TA EDIT START
+            'PreferencesMenu__PatronSelection',
+            getPatronColorClass(patron, faith),
+          ])} // TA EDIT END
           title={
             <Stack align="center">
-              {faith.godhead === patron.type ? (
-                <Tooltip content="This patron is considered the head of their faith.">
-                  <Stack.Item fontSize={1.2}>
-                    {getGodheadIcon(patron)}
-                  </Stack.Item>
-                </Tooltip>
-              ) : undefined}
+              <PatronIcon patron={patron} faith={faith} /> {/* TA EDIT */}
               <Stack.Item>{patron.name}</Stack.Item>
             </Stack>
           }

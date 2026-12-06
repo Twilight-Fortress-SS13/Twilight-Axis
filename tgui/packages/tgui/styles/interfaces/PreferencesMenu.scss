@@ -162,6 +162,8 @@
     --color-faith-used-light: var(--color-faith-light);
     --color-faith-used-dark: var(--color-faith-dark);
 
+    &.Enemies.of.Fate, // TA EDIT
+    &.Enemies.of.the.Order, // TA EDIT
     &.Ascendents {
       --color-faith-used: var(--color-faith-ascendent);
       --color-faith-used-light: var(--color-faith-ascendent-light);
@@ -174,6 +176,13 @@
       --color-faith-used-dark: var(--color-faith-geneism-dark);
     }
 
+    &.Ecumenical.Patriarchate { // TA EDIT START
+      --color-faith-used: #729fca;
+      --color-faith-used-light: #9dc5e5;
+      --color-faith-used-dark: #4c7090;
+    } // TA EDIT END
+
+    &.Great.Beasts, // TA EDIT
     &.The.Cult.of.Salvation { //TA EDIT START
       --color-faith-used: var(--color-faith-cult);
       --color-faith-used-light: var(--color-faith-cult-light);
