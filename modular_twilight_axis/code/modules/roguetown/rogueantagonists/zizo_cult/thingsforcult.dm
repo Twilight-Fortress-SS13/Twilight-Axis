@@ -432,8 +432,8 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	name = "cursed glaive"
 	desc = "A polearm reforged with cursed steel in the name of Zizo."
 	force = 20
-	force_wielded = 35
-	wdefense = 7
+	force_wielded = 30
+	wdefense = 5
 	max_blade_int = 400
 	smeltresult = /obj/item/ingot/steel/zizo
 	icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi'
@@ -456,7 +456,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	sfx_post_delay = 'sound/combat/parry/bladed/bladedsmall (3).ogg'
 	respect_adjacency = FALSE
 	delay = 0.5 SECONDS
-	cooldown = 45 SECONDS
+	cooldown = 20 SECONDS
 	stamcost = 15
 	var/dam
 
@@ -483,7 +483,8 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 			continue
 		apply_generic_weapon_damage(L, dam, "stab", get_aimed_zone(L), bclass = BCLASS_STAB, no_pen = TRUE)
 		if(!QDELETED(L))
-			L.apply_slowdown(2 SECONDS)
+			L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 2 SECONDS)
+			L.apply_slowdown(3 SECONDS)
 	..()
 
 /datum/special_intent/zizo_reaping_crescent

@@ -1358,6 +1358,11 @@
 	snd_range = -4
 	show_runechat = FALSE
 
+/datum/emote/living/snore/can_run_emote(mob/user, status_check = TRUE, intentional = FALSE) // TA EDIT START
+	if(HAS_TRAIT(user, TRAIT_NOBREATH))
+		return FALSE
+	return ..() // TA EDIT END
+
 /mob/living/carbon/human/verb/emote_snore()
 	set name = TA_EMOTE_NAME_EMOTE_SNORE
 	set category = "Emotes.Noises"
