@@ -146,8 +146,17 @@
 	var/obj/item/rogueweapon/sword/rapier/folding/folding = allocate(/obj/item/rogueweapon/sword/rapier/folding)
 	if(!user.put_in_hands(folding, forced = TRUE))
 		return Fail("Could not equip folding sword", __FILE__, __LINE__)
-	folding.extended = FALSE
+	var/original_force = folding.force
+	var/original_defense = folding.wdefense
+	var/original_throwforce = folding.throwforce
+	if(!folding.extended)
+		Fail("Folding sword did not spawn extended", __FILE__, __LINE__)
 	folding.attack_self(user)
+	if(folding.extended)
+		Fail("Folding sword did not fold", __FILE__, __LINE__)
+	folding.attack_self(user)
+	if(!folding.extended || folding.force != original_force || folding.wdefense != original_defense || folding.throwforce != original_throwforce)
+		Fail("Folding changed the original weapon statistics", __FILE__, __LINE__)
 	if(!(/datum/intent/sword/thrust/rapier/lunge in folding.possible_item_intents) || (/datum/intent/sword/thrust/rapier/lunge in folding.ta_get_current_weapon_intents()))
 		Fail("Unfolding did not preserve and filter deep lunge", __FILE__, __LINE__)
 	folding.attack_self(user)

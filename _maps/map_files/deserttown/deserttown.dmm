@@ -15429,7 +15429,7 @@
 	pixel_x = -3;
 	pixel_y = 1
 	},
-/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish,
+/obj/item/rogueweapon/huntingknife/idagger/steel/stalker,
 /obj/item/roguegem/random,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/under/desertdark)

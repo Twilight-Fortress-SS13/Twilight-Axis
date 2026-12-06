@@ -31,8 +31,52 @@
 	if(tag)
 		switch(tag)
 			if("gen")
-				return list("shrink" = 0.5, "sx" = -14, "sy" = -8, "nx" = 15, "ny" = -7, "wx" = -10, "wy" = -5, "ex" = 7, "ey" = -6, "northabove" = 0, "southabove" = 1, "eastabove" = 1, "westabove" = 0, "nturn" = -13, "sturn" = 110, "wturn" = -60, "eturn" = -30, "nflip" = 1, "sflip" = 1, "wflip" = 8, "eflip" = 1)
+				return list(
+					"shrink" = 0.55,
+					"sx" = 7,
+					"sy" = -8,
+					"nx" = -7,
+					"ny" = -9,
+					"wx" = -16,
+					"wy" = -9,
+					"ex" = 10,
+					"ey" = -8,
+					"northabove" = 0,
+					"southabove" = 1,
+					"eastabove" = 1,
+					"westabove" = 0,
+					"nturn" = -70,
+					"sturn" = 65,
+					"wturn" = -68,
+					"eturn" = 66,
+					"nflip" = 8,
+					"sflip" = 0,
+					"wflip" = 8,
+					"eflip" = 0,
+				)
 			if("wielded")
-				return list("shrink" = 0.6,"sx" = 9,"sy" = 3,"nx" = -7,"ny" = 3,"wx" = -9,"wy" = 2,"ex" = 10,"ey" = 2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 5,"sturn" = -10,"wturn" = -170,"eturn" = -10,"nflip" = 8,"sflip" = 0,"wflip" = 1,"eflip" = 0)
+				return list(
+					"shrink" = 0.65,
+					"sx" = 10,
+					"sy" = 0,
+					"nx" = -12,
+					"ny" = 2,
+					"wx" = -10,
+					"wy" = 8,
+					"ex" = 14,
+					"ey" = 4,
+					"northabove" = 0,
+					"southabove" = 1,
+					"eastabove" = 1,
+					"westabove" = 0,
+					"nturn" = 27,
+					"sturn" = -21,
+					"wturn" = 46,
+					"eturn" = -46,
+					"nflip" = 8,
+					"sflip" = 0,
+					"wflip" = 8,
+					"eflip" = 0,
+				)
 			if("onback")
 				return list("shrink" = 0.5, "sx" = -1, "sy" = 2, "nx" = 0, "ny" = 2, "wx" = 2, "wy" = 1, "ex" = 0, "ey" = 1, "nturn" = 0, "sturn" = 0, "wturn" = 70, "eturn" = 15, "nflip" = 1, "sflip" = 1, "wflip" = 1, "eflip" = 1, "northabove" = 1, "southabove" = 0, "eastabove" = 0, "westabove" = 0)

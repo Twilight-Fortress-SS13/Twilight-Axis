@@ -198,60 +198,6 @@
 		if("Kitsune")
 			H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full/yohei/kitsune, SLOT_WEAR_MASK, TRUE)
 
-/obj/item/rogueweapon/greatsword/miaodao/getonmobprop(tag)
-	. = ..()
-	if(tag)
-		switch(tag)
-			if("gen")
-				return list(
-					"shrink" = 0.55,
-					"sx" = 7,
-					"sy" = -8,
-					"nx" = -7,
-					"ny" = -9,
-					"wx" = -16,
-					"wy" = -9,
-					"ex" = 10,
-					"ey" = -8,
-					"northabove" = 0,
-					"southabove" = 1,
-					"eastabove" = 1,
-					"westabove" = 0,
-					"nturn" = -70,
-					"sturn" = 65,
-					"wturn" = -68,
-					"eturn" = 66,
-					"nflip" = 8,
-					"sflip" = 0,
-					"wflip" = 8,
-					"eflip" = 0,
-				)
-			if("wielded")
-				return list(
-					"shrink" = 0.65,
-					"sx" = 10,
-					"sy" = 0,
-					"nx" = -12,
-					"ny" = 2,
-					"wx" = -10,
-					"wy" = 8,
-					"ex" = 14,
-					"ey" = 4,
-					"northabove" = 0,
-					"southabove" = 1,
-					"eastabove" = 1,
-					"westabove" = 0,
-					"nturn" = 27,
-					"sturn" = -21,
-					"wturn" = 46,
-					"eturn" = -46,
-					"nflip" = 8,
-					"sflip" = 0,
-					"wflip" = 8,
-					"eflip" = 0,
-				)
-
-
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/yohei
 	name = "shadowed hood"
 	item_state = "hijab"

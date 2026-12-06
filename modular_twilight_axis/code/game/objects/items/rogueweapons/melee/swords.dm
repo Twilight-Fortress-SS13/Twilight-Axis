@@ -62,11 +62,8 @@
 			/datum/intent/sword/cut/rapier,
 			/datum/intent/sword/thrust/rapier/lunge,
 		)
-		force = 22
-		wdefense = 7
 		wlength = WLENGTH_NORMAL
 		w_class = WEIGHT_CLASS_BULKY
-		throwforce = 10
 		icon_state = open_icon
 		attack_verb = list(
 			"slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut",
@@ -79,11 +76,8 @@
 		playsound(user, 'sound/items/knife_open.ogg', 100, TRUE)
 	else
 		possible_item_intents = list(/datum/intent/sword/strike)
-		force = 5
-		wdefense = 2
 		wlength = WLENGTH_SHORT
 		w_class = WEIGHT_CLASS_SMALL
-		throwforce = 5
 		icon_state = closed_icon
 		attack_verb = list("stubbed", "poked")
 		sharpness = IS_BLUNT
@@ -91,12 +85,11 @@
 		equip_delay_self = 0
 		unequip_delay_self = 0
 		inv_storage_delay = 0
-	update_force_dynamic()
-	update_wdefense_dynamic()
 	var/datum/intent/intent = user.a_intent
 	if(istype(intent))
 		intent.afterchange()
 	user.update_a_intents()
+	update_icon()
 	user.update_inv_hands()
 
 /obj/item/rogueweapon/sword/rapier/folding
@@ -237,7 +230,8 @@
 	icon_state = "psysmallsword"
 	sheathe = 'modular_twilight_axis/icons/obj/items/scabbard.dmi'
 	sheathe_icon = "psysmallsword"
-	max_blade_int = 200
+	max_integrity = 175
+	max_blade_int = 175
 	grid_width = 32
 	grid_height = 64
 	dropshrink = 0
