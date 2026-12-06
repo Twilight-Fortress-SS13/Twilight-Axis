@@ -79637,11 +79637,6 @@
 	},
 /turf/open/floor/rogue/blocks/flipped,
 /area/rogue/under/town/sewer/alashur)
-"nGM" = (
-/obj/structure/roguewindow/harem3,
-/obj/structure/curtain/magenta,
-/turf/open/floor/rogue/wood/herringbone,
-/area/rogue/indoors/town/desert)
 "nGO" = (
 /obj/structure/flora/roguegrass/swampweed,
 /turf/open/floor/rogue/desert_grass,
@@ -118248,11 +118243,6 @@
 /obj/structure/fluff/railing/corner/north_east,
 /turf/open/water/river/flow/east,
 /area/rogue/under/cave/bizbaz)
-"ueh" = (
-/obj/structure/roguewindow/harem3,
-/obj/structure/curtain/magenta,
-/turf/closed/wall/mineral/rogue/sandbrick,
-/area/rogue/indoors/town/desert)
 "uei" = (
 /obj/structure/stairs/desert{
 	dir = 1;
@@ -131629,11 +131619,6 @@
 	},
 /turf/open/floor/rogue/blocks/flipped,
 /area/rogue/under/town/sewer/alashur)
-"wuP" = (
-/obj/structure/roguewindow/harem3,
-/obj/structure/curtain/magenta,
-/turf/closed/basic,
-/area/rogue/indoors/town/desert)
 "wuQ" = (
 /obj/structure/flora/roguegrass/thorn_bush,
 /turf/open/floor/rogue/darkpath{
@@ -480081,10 +480066,10 @@ pwd
 tpG
 wCZ
 atX
-ueh
-wuP
-wuP
-ueh
+ukI
+ukI
+ukI
+ukI
 atX
 olL
 olL
@@ -481024,7 +481009,7 @@ aCK
 atX
 atX
 ufO
-ueh
+ukI
 atX
 bYu
 icQ
@@ -481337,7 +481322,7 @@ atX
 pqe
 fzr
 agi
-ueh
+ukI
 icQ
 icQ
 bep
@@ -598642,13 +598627,13 @@ tiY
 kdC
 kdC
 atX
-nGM
-nGM
-nGM
+ukI
+ukI
+ukI
 atX
 atX
-nGM
-nGM
+ukI
+ukI
 atX
 atX
 kdC
@@ -599274,7 +599259,7 @@ nyA
 dZy
 nyA
 nyA
-nGM
+ukI
 kdC
 kdC
 kdC
@@ -599586,7 +599571,7 @@ nyA
 dGS
 hnM
 ugo
-nGM
+ukI
 kdC
 kdC
 kdC
