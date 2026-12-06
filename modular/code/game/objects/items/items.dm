@@ -28,10 +28,10 @@
 	return ..()
 
 /obj/item/MouseDrop(atom/over)
-	if(!(loc == usr))
-		return ..()
+	if(!usr || !over) // TA EDIT
+		return FALSE // TA EDIT
 
-	if(ishuman(usr))
+	if(loc == usr && ishuman(usr)) // TA EDIT
 		var/mob/living/carbon/human/C = usr
 
 		if(!(src in C.held_items) && (!allow_self_unequip || HAS_TRAIT(C, TRAIT_CHUNKYFINGERS))) //Zombie fingers don't take things off.
@@ -41,17 +41,16 @@
 		if(!(src in C.held_items) && unequip_delay_self)
 			if(unequip_delay_self >= 10)
 				C.visible_message(span_smallnotice("[C] starts taking off [src]..."), span_smallnotice("I start taking off [src]..."))
+			var/completed // TA EDIT START
 			if(edelay_type)
-				if(move_after(C, minone(unequip_delay_self-C.STASPD), target = C))
-					return ..()
-				else
-					to_chat(C, span_warning("I'm struggling to take it off."))
-					return FALSE
+				completed = move_after(C, minone(unequip_delay_self-C.STASPD), target = C)
 			else
-				if(do_after(C, minone(unequip_delay_self-C.STASPD), target = C))
-					return ..()
-				else
-					to_chat(C, span_warning("I'm struggling to take it off."))
-					return FALSE
+				completed = do_after(C, minone(unequip_delay_self-C.STASPD), target = C)
+			if(!completed)
+				to_chat(C, span_warning("I'm struggling to take it off."))
+				return FALSE
+			if(QDELETED(src) || QDELETED(C) || loc != C || C.incapacitated() || !allow_self_unequip || HAS_TRAIT(C, TRAIT_CHUNKYFINGERS))
+				return FALSE // TA EDIT END
 
-	return ..()
+	..() // TA EDIT
+	return TRUE // TA EDIT

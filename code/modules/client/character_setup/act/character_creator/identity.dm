@@ -46,12 +46,12 @@
 		if("nickname")
 			var/new_name = tgui_input_text(user, "Choose your character's nickname (For Highlighting):", "NICKNAME", nickname, encode = FALSE)
 			if(new_name)
-				new_name = reject_bad_name(new_name)
+				new_name = reject_bad_name(new_name, allow_cyrillic = TRUE) // TA EDIT
 				if(new_name)
 					verbose_pref_log_change(user, "notice", "Nickname", nickname, new_name)
 					nickname = new_name
 				else
-					to_chat(user, span_warning("Invalid name. Your name should be at least 2 and at most [MAX_NAME_LEN] characters long. It may only contain the characters A-Z, a-z, -, ', . and ,."))
+					to_chat(user, span_warning("Invalid nickname. It should be at least 2 and at most [MAX_NAME_LEN] characters long. It may contain Latin and Cyrillic letters, as well as -, ', . and ,.")) // TA EDIT
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("pen_name")
@@ -201,6 +201,14 @@
 				to_chat(user, span_boldwarning("You fully immerse yourself in the grim experience, waiving your resistance from people violating you, but letting you do the same unto other non-defiants"))
 			return CHARACTER_ACT_DATA_UPDATE
 
+		if("enslavement_preference") // TA EDIT START
+			if(!dt_enslavement_preference_enabled())
+				return CHARACTER_ACT_DATA_UPDATE
+			var/old_preference = enslavement_preference
+			enslavement_preference = !enslavement_preference
+			verbose_pref_log_change(user, "notice", "Enslavement Preference", old_preference ? "Be Slave" : "None", enslavement_preference ? "Be Slave" : "None")
+			return CHARACTER_ACT_DATA_UPDATE // TA EDIT END
+
 		if("set_culinary_axis")
 			set_culinary_axis(params["axis"], text2num(params["flag"]))
 			verbose_pref_log_notification(user, "notice", "Culinary axis [params["axis"]] changed")
@@ -283,51 +291,6 @@
 		if("open_loadout")
 			var/datum/loadout_panel/LM = new(user)
 			LM.ui_interact(user)
-			return CHARACTER_ACT_DATA_UPDATE
-
-		if("open_manor_preferences")
-			var/list/manor_type_choices = list(
-				"Manor" = "manor",
-				"Hunter Mansion" = "hunter_mansion",
-				"Village" = "village",
-				"Fisher Hamlet" = "fisher_hamlet",
-				"Mining Settlement" = "mining_settlement",
-			)
-			while(TRUE)
-				var/current_manor_type = "Manor"
-				for(var/type_name in manor_type_choices)
-					if(manor_type_choices[type_name] == manor_type)
-						current_manor_type = type_name
-						break
-				var/manor_enabled_text = have_manor ? "Enabled" : "Disabled"
-				var/manor_display_name = manor_name ? manor_name : "Unknown Manor"
-				var/choice = tgui_input_list(user, "Estate: [manor_enabled_text]\nName: [manor_display_name]\nType: [current_manor_type]", "MANOR SETTINGS", list("Toggle Estate", "Change Estate Name", "Change Estate Type", "Done"))
-				if(!choice || choice == "Done")
-					break
-				switch(choice)
-					if("Toggle Estate")
-						var/old_have_manor = have_manor
-						have_manor = !have_manor
-						verbose_pref_log_change(user, "notice", "Estate", old_have_manor ? "Enabled" : "Disabled", have_manor ? "Enabled" : "Disabled")
-						if(have_manor)
-							to_chat(user, span_notice("При наличии дворянства, вы сможете управлять имением, которое будет приносить вам доход и предоставлять различные бонусы. Для того, чтобы связаться с имением, используйте ГЕРМЕС."))
-						else
-							to_chat(user, span_notice("При наличии дворянства ваш персонаж будет считаться безземельным дворянином, не получая доступ к имению."))
-					if("Change Estate Name")
-						var/new_name = tgui_input_text(user, "Choose a name for your manor:", "MANOR NAME", manor_name, encode = FALSE)
-						if(new_name)
-							new_name = reject_bad_name(new_name)
-							if(new_name)
-								verbose_pref_log_change(user, "notice", "Estate Name", manor_name, new_name)
-								manor_name = new_name
-							else
-								to_chat(user, "<font color='red'>Invalid manor name. It should be at least 2 and at most [MAX_NAME_LEN] characters long. It may only contain the characters A-Z, a-z, -, ', . and ,.</font>")
-					if("Change Estate Type")
-						var/new_manor_type = tgui_input_list(user, "Choose the type of manor you'd like to manage:", "MANOR TYPE", manor_type_choices, current_manor_type)
-						if(new_manor_type)
-							var/old_manor_type = manor_type
-							manor_type = manor_type_choices[new_manor_type]
-							verbose_pref_log_change(user, "notice", "Estate Type", old_manor_type, manor_type)
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("open_ccg_preferences")

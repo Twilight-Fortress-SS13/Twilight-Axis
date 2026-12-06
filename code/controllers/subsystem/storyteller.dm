@@ -18,6 +18,28 @@
 /proc/active_preset()
 	return SSgamemode?.get_storyteller(TRUE)
 
+/proc/get_dynamic_job_population() // TA EDIT START
+	var/player_count = 0
+	if(!SSticker.HasRoundStarted())
+		for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
+			if(player.client && player.ready == PLAYER_READY_TO_PLAY)
+				player_count++
+		return player_count
+	for(var/mob/player_mob as anything in GLOB.player_list)
+		if(!player_mob.client || player_mob.stat || player_mob.client.is_afk() || !ishuman(player_mob))
+			continue
+		player_count++
+	return player_count
+
+/proc/update_dynamic_job_slots(player_count = null)
+	if(isnull(player_count))
+		if(SSticker.IsRoundInProgress())
+			SSgamemode.update_crew_infos()
+			return
+		player_count = get_dynamic_job_population()
+	update_wretch_slots(player_count)
+	update_mercenary_slots(player_count) // TA EDIT END
+
 /proc/is_storyteller_villain_blocked()
 	var/datum/storyteller/preset = active_preset()
 	return preset?.block_hard
@@ -82,6 +104,7 @@ SUBSYSTEM_DEF(gamemode)
 	var/last_storyteller_vote_pop = 0
 	/// Next process for our storyteller. The wait time is STORYTELLER_WAIT_TIME
 	var/next_storyteller_process = 0
+	var/next_halted_job_slot_refresh = 0 // TA EDIT
 	/// Associative list of even track points.
 	var/list/event_track_points = list(
 		EVENT_TRACK_MUNDANE = 0,
@@ -353,6 +376,9 @@ SUBSYSTEM_DEF(gamemode)
 		update_crew_infos()
 		next_storyteller_process = world.time + STORYTELLER_WAIT_TIME
 		current_storyteller.process(STORYTELLER_WAIT_TIME * 0.1)
+	else if(halted_storyteller && next_halted_job_slot_refresh <= world.time && SSticker.IsRoundInProgress()) // TA EDIT START
+		next_halted_job_slot_refresh = world.time + STORYTELLER_WAIT_TIME
+		update_crew_infos() // TA EDIT END
 
 /// Gets the number of antagonists the antagonist injection events will stop rolling after.
 /datum/controller/subsystem/gamemode/proc/get_antag_cap()
@@ -630,6 +656,11 @@ SUBSYSTEM_DEF(gamemode)
 	for(var/datum/round_event_control/antagonist/solo/ec in event_pools[EVENT_TRACK_CHARACTER_INJECTION])
 		if(!ec.roundstart || ec.occurrences)
 			continue
+		if(istype(ec, /datum/round_event_control/antagonist/solo/renegade)) // TA EDIT START
+			if(can_run_roundstart && ec.wizardevent == SSevents.wizardmode && ec.max_occurrences > 0 && pop >= ec.min_players && ec.get_antag_amount() > 0 && length(ec.get_candidates()))
+				log_storyteller("Spawning roundstart Renegades independently of the main roll.")
+				TriggerEvent(ec, TRUE)
+			continue // TA EDIT END
 		if((ec.storyteller_antag_flags & STORYTELLER_ANTAG_VILLAIN) && ec.consumes_hard_antag_slot)
 			continue	// hard villains are handled by the main roundstart roll
 		var/spawn_it = FALSE
@@ -697,11 +728,11 @@ SUBSYSTEM_DEF(gamemode)
 //TA EDIT BEGIN
 		var/list/combat_positions = list()
 		combat_positions += GLOB.retinue_positions + GLOB.garrison_positions + GLOB.citywatch_positions + GLOB.vanguard_positions
-		if(player_mob.mind.assigned_role in combat_positions)
+		if(player_mob.mind?.assigned_role in combat_positions)
 			combat_positions_alive++
 
 	if(SSticker.IsRoundInProgress())
-		update_wretch_slots()
+		update_dynamic_job_slots(active_players)
 		update_bandits_slots(active_players) // TA EDIT
 //TA EDIT END
 
@@ -782,8 +813,8 @@ SUBSYSTEM_DEF(gamemode)
 
 	refresh_alive_stats()
 	handle_post_setup_roundstart_events()
+	update_crew_infos() // TA EDIT
 	enforce_storyteller_soft_antag_slots()
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(renegade_midround)), RENEGADE_MIDROUND_DELAY)
 	roundstart_event_view = FALSE
 	return TRUE
 
@@ -1027,7 +1058,7 @@ SUBSYSTEM_DEF(gamemode)
 				continue
 			if((ec.storyteller_antag_flags & STORYTELLER_ANTAG_LITE) && !preset.lite_antags?[ec.type])
 				continue
-			if(preset.starting_point_multipliers[EVENT_TRACK_CHARACTER_INJECTION] <= 0 && !preset.guaranteed_hard)
+			if(preset.starting_point_multipliers[EVENT_TRACK_CHARACTER_INJECTION] <= 0 && !preset.guaranteed_hard && !istype(ec, /datum/round_event_control/antagonist/solo/renegade)) // TA EDIT
 				continue
 			if(istype(ec, /datum/round_event_control/antagonist/solo/dreamwalker) && !preset.allow_dreamwalker)
 				continue
@@ -1195,6 +1226,8 @@ SUBSYSTEM_DEF(gamemode)
 /datum/controller/subsystem/gamemode/proc/storyteller_event_weight(datum/round_event_control/event, base_weight, storyteller_type = null)
 	if(!event)
 		return 0
+	if(istype(event, /datum/round_event_control/antagonist/solo/renegade)) // TA EDIT
+		return 0 // TA EDIT
 	base_weight = max(0, round(base_weight))
 	// Roundstart antag events must declare a storyteller classification (VILLAIN/SOFT) to be rolled by the
 	// gamemode. Unclassified ones (rebellion, aspirants, etc.) are driven by their own systems, never the preset
@@ -1445,7 +1478,7 @@ SUBSYSTEM_DEF(gamemode)
 	var/list/opened = list()
 	if(allow_vote)
 		return opened
-	for(var/key in list("Lich", "VL", "Werewolf", "Rebel", "Renegade")) // TA EDIT
+	for(var/key in list("Lich", "VL", "Werewolf", "Rebel")) // TA EDIT
 		if((admin_slots[key] || 0) > 0)
 			opened += key
 	return opened
@@ -1518,6 +1551,7 @@ SUBSYSTEM_DEF(gamemode)
 	if(SSjob?.occupations?.len)
 		gnollslot_update()
 		update_bandits_slots()
+		update_dynamic_job_slots() // TA EDIT
 //		update_scaling_slots()
 		enforce_storyteller_soft_antag_slots()
 		enforce_hag_slots()
@@ -1538,6 +1572,8 @@ SUBSYSTEM_DEF(gamemode)
 			return "auto: [gs["final_slots"]]"
 		if("Hag")
 			return "auto: [current_storyteller?.hag_slots || 0]"
+		if("Renegade") // TA EDIT
+			return "auto: [story_antag_slot_cap(/datum/antagonist/renegade, roundstart = TRUE)]" // TA EDIT
 	// Hard antags + assassin roll via the injection system; the sandbox rolls nothing unless opened.
 	return (current_storyteller?.type == /datum/storyteller/gamemode/admin) ? "auto: 0" : "auto"
 
@@ -1607,9 +1643,17 @@ SUBSYSTEM_DEF(gamemode)
 	dat += "<BR><b>--- Job Scaling ---</b>"
 	var/list/wretch_scaling = calculate_wretch_scaling()
 	var/datum/job/wretch_job = SSjob.GetJob("Wretch")
-	var/wretch_cap = wretch_scaling["cap"] || 10
+	var/wretch_cap = wretch_scaling["cap"] // TA EDIT
 	dat += "<BR>Wretch Slots: [wretch_job?.current_positions]/[wretch_job?.total_positions] - T1: [wretch_scaling["tier1_slots"]]/[wretch_cap], T2: +[wretch_scaling["tier2_extra"]] / 5 = [wretch_scaling["final_slots"]] final (cap [wretch_cap])"
 	dat += "<BR>&nbsp;&nbsp;Garrison: [wretch_scaling["garrison"]], Holy Warriors: [wretch_scaling["holy_warrior"]], Acolytes: [wretch_scaling["acolyte"]] (half weight), Combat Total: [wretch_scaling["combat_total"]] (T2 inactive while cap <= 10)"
+	var/datum/job/mercenary_job = SSjob.GetJob("Mercenary") // TA EDIT START
+	var/mercenary_slots = calculate_mercenary_slots(wretch_scaling["player_count"])
+	dat += "<BR>Scaling population: [wretch_scaling["player_count"]]"
+	dat += "<BR>Mercenary Slots: [mercenary_job?.current_positions]/[mercenary_job?.total_positions] (Calculated: [mercenary_slots])"
+	if(wretch_job?.admin_slot_override)
+		dat += "<BR>Wretch: manual slot override"
+	if(mercenary_job?.admin_slot_override)
+		dat += "<BR>Mercenary: manual slot override" // TA EDIT END
 	if(wretch_scaling["major_antag_active"])
 		dat += "<BR>&nbsp;&nbsp;<font color='red'>MAJOR ANTAG ACTIVE (VL/LICH) — Tier 2 locked, max 10</font>"
 /*
@@ -2054,6 +2098,7 @@ SUBSYSTEM_DEF(gamemode)
 	var/list/statistics_to_clear = list(
 		STATS_TOTAL_POPULATION,
 		STATS_PSYCROSS_USERS,
+		STATS_ZCROSS_USERS,
 		STATS_ALIVE_NOBLES,
 		STATS_ALIVE_GARRISON,
 		STATS_ALIVE_CLERGY,
@@ -2064,11 +2109,17 @@ SUBSYSTEM_DEF(gamemode)
 		STATS_DEADITES_ALIVE,
 		STATS_CLINGY_PEOPLE,
 		STATS_BEAUTIFUL_PEOPLE,
+		STATS_PACIFIED_PEOPLE,
+		STATS_MAGES,
+		STATS_DNR_TOTAL,
 		STATS_MARRIAGES_MADE,
 		STATS_ALCOHOLICS,
 		STATS_JUNKIES,
 		STATS_VOYEURS,
 		STATS_NYMPHOMANIACS,
+		STATS_SADISTS,
+		STATS_MASOCHISTS,
+		STATS_ASUNDERED_MINDS,
 		STATS_INDEBTED,
 		STATS_THRILLSEEKERS,
 		STATS_GREEDY_PEOPLE,
@@ -2146,8 +2197,12 @@ SUBSYSTEM_DEF(gamemode)
 			var/mob/living/carbon/human/human_mob = client.mob
 			record_round_statistic(STATS_TOTAL_POPULATION)
 			for(var/obj/item/clothing/neck/current_item in human_mob.get_equipped_items(TRUE))
-				if(current_item.type in list(/obj/item/clothing/neck/roguetown/psicross, /obj/item/clothing/neck/roguetown/psicross/wood, /obj/item/clothing/neck/roguetown/psicross/aalloy, /obj/item/clothing/neck/roguetown/psicross/silver,	/obj/item/clothing/neck/roguetown/psicross/g))
+				if(current_item.type in list(/obj/item/clothing/neck/roguetown/psicross, /obj/item/clothing/neck/roguetown/psicross/wood, /obj/item/clothing/neck/roguetown/psicross/aalloy, /obj/item/clothing/neck/roguetown/psicross/paalloy, /obj/item/clothing/neck/roguetown/psicross/silver, /obj/item/clothing/neck/roguetown/psicross/silver/naledi, /obj/item/clothing/neck/roguetown/psicross/g))
 					record_round_statistic(STATS_PSYCROSS_USERS)
+					break
+			for(var/obj/item/clothing/neck/current_item in human_mob.get_equipped_items(TRUE))
+				if(current_item.type in list(/obj/item/clothing/neck/roguetown/psicross/inhumen, /obj/item/clothing/neck/roguetown/psicross/inhumen/wood, /obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy, /obj/item/clothing/neck/roguetown/psicross/inhumen/paalloy, /obj/item/clothing/neck/roguetown/psicross/inhumen/g))
+					record_round_statistic(STATS_ZCROSS_USERS)
 					break
 			switch(human_mob.pronouns)
 				if(HE_HIM)
@@ -2167,6 +2222,8 @@ SUBSYSTEM_DEF(gamemode)
 				record_round_statistic(STATS_ALIVE_NOBLES)
 			if((human_mob.mind.assigned_role in GLOB.garrison_positions) || (human_mob.mind.assigned_role in GLOB.retinue_positions) || (human_mob.mind.assigned_role in GLOB.citywatch_positions) || (human_mob.mind.assigned_role in GLOB.vanguard_positions))
 				record_round_statistic(STATS_ALIVE_GARRISON)
+			if((human_mob.mind.assigned_role in GLOB.inquisition_positions))
+				record_round_statistic(STATS_ALIVE_INQUIS)
 			if(human_mob.mind.assigned_role in GLOB.church_positions)
 				record_round_statistic(STATS_ALIVE_CLERGY)
 			if((human_mob.mind.assigned_role in GLOB.burgher_positions) || (human_mob.mind.assigned_role in GLOB.atc_positions) || (human_mob.mind.assigned_role in GLOB.peasant_positions))
@@ -2177,6 +2234,10 @@ SUBSYSTEM_DEF(gamemode)
 				record_round_statistic(STATS_JUNKIES)
 			if(human_mob.has_flaw(/datum/charflaw/addiction/lovefiend))
 				record_round_statistic(STATS_NYMPHOMANIACS)
+			if(human_mob.has_flaw(/datum/charflaw/addiction/sadist))
+				record_round_statistic(STATS_SADISTS)
+			if(human_mob.has_flaw(/datum/charflaw/addiction/masochist))
+				record_round_statistic(STATS_MASOCHISTS)
 			if(human_mob.has_flaw(/datum/charflaw/indebted))
 				record_round_statistic(STATS_INDEBTED)
 			if(human_mob.has_flaw(/datum/charflaw/greedy))
@@ -2185,10 +2246,18 @@ SUBSYSTEM_DEF(gamemode)
 				record_round_statistic(STATS_CLINGY_PEOPLE)
 			if(human_mob.has_flaw(/datum/charflaw/addiction/thrillseeker))
 				record_round_statistic(STATS_THRILLSEEKERS)
+			if(human_mob.has_flaw(/datum/charflaw/mind_broken))
+				record_round_statistic(STATS_ASUNDERED_MINDS)
 			if(human_mob.has_flaw(/datum/charflaw/addiction/voyeur))
 				record_round_statistic(STATS_VOYEURS)
 			if(HAS_TRAIT(human_mob, TRAIT_BEAUTIFUL))
 				record_round_statistic(STATS_BEAUTIFUL_PEOPLE)
+			if(HAS_TRAIT(human_mob, TRAIT_DNR))
+				record_round_statistic(STATS_DNR_TOTAL)
+			if(HAS_TRAIT(human_mob, TRAIT_ARCYNE))
+				record_round_statistic(STATS_MAGES)
+			if(HAS_TRAIT(human_mob, TRAIT_PACIFISM))
+				record_round_statistic(STATS_PACIFIED_PEOPLE)
 
 			// Races - proper alive checking (We have so fucking many, kill me..)
 			if(ishumannorthern(human_mob))

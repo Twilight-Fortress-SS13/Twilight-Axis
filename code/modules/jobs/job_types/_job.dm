@@ -102,7 +102,10 @@
 	var/show_in_credits = TRUE
 	var/announce_latejoin = TRUE
 	var/give_bank_account = FALSE
-	var/noble_income = FALSE //Passive income every day from noble estate
+	//var/noble_income = FALSE //Passive income every day from noble estate //TA EDIT
+	var/noble_rank = NOBLE_RANK_NONE
+	//var/estate_pay_rank = NOBLE_RANK_NONE //TA EDIT
+	var/political_faction
 
 	var/can_random = TRUE
 
@@ -274,7 +277,10 @@
 			forbidden_races = list()
 		forbidden_races |= (ALL_RACES_TYPES - allowed_races) // TA EDIT END
 
-/proc/is_quest_claim_barred(mob/user, datum/quest/Q)
+/proc/is_quest_claim_barred(mob/user, towner_posting = FALSE)
+	if(istype(towner_posting, /datum/quest)) // TA EDIT START
+		var/datum/quest/Q = towner_posting
+		towner_posting = Q.source == QUEST_SOURCE_TOWNER // TA EDIT END
 	if(!user?.mind)
 		return FALSE
 	var/datum/job/J = user.job ? SSjob.GetJob(user.job) : null
@@ -284,7 +290,7 @@
 		return FALSE
 	if(J.quest_claim_lowpop_allowed && quest_claim_lowpop_active())
 		return FALSE
-	if(J.quest_claim_towner_allowed && Q?.source == QUEST_SOURCE_TOWNER)
+	if(J.quest_claim_towner_allowed && towner_posting)
 		return FALSE
 	return TRUE
 
@@ -294,18 +300,21 @@
 	var/datum/job/J = user.job ? SSjob.GetJob(user.job) : null
 	return J?.quest_claim_barred && J.quest_claim_solo_allowed
 
-/proc/quest_claim_uses_solo_allowance(mob/user, datum/quest/Q)
+/proc/quest_claim_uses_solo_allowance(mob/user, towner_posting = FALSE)
+	if(istype(towner_posting, /datum/quest)) // TA EDIT START
+		var/datum/quest/Q = towner_posting
+		towner_posting = Q.source == QUEST_SOURCE_TOWNER // TA EDIT END
 	if(!user?.mind)
-		return FALSE
-	if(quest_claim_lowpop_active())
 		return FALSE
 	var/datum/job/J = user.job ? SSjob.GetJob(user.job) : null
 	if(!J?.quest_claim_barred || !J.quest_claim_solo_allowed)
 		return FALSE
-	return !(J.quest_claim_towner_allowed && Q?.source == QUEST_SOURCE_TOWNER)
+	if(quest_claim_lowpop_active())
+		return FALSE
+	return !(J.quest_claim_towner_allowed && towner_posting)
 
-/proc/is_quest_solo_limited(mob/user, datum/quest/Q)
-	return quest_claim_uses_solo_allowance(user, Q) && !SSquestpool.is_solo_sign_ready(user)
+/proc/is_quest_solo_limited(mob/user, towner_posting = FALSE)
+	return quest_claim_uses_solo_allowance(user, towner_posting) && !SSquestpool.is_solo_sign_ready(user)
 
 /proc/quest_solo_limit_reason(mob/user)
 	var/still_open = "Towner postings are still open to you, or you can hire yourself out."
@@ -430,8 +439,11 @@
 			H.mind.AddSpell(new S)
 
 	if(length(job_stats))
+		var/mob/living/carbon/human/tracked = H
+		var/list/snapshot = tracked.snapshot_build()
 		for(var/stat in job_stats)
 			H.change_stat(stat, job_stats[stat])
+		tracked.record_build_changes(BUILD_SOURCE_JOB, snapshot)
 
 	for(var/X in peopleknowme)
 		for(var/datum/mind/MF in get_minds(X))
@@ -450,10 +462,6 @@
 				H.mind.i_know_person(MF)
 
 	// Ready up bonus
-	if(H.mind)
-		if (HAS_TRAIT(H, TRAIT_EXPLOSIVE_SUPPLY))
-			H.mind.has_bomb = TRUE
-
 	if(!H.islatejoin)
 		H.adjust_triumphs(1)
 		H.apply_status_effect(/datum/status_effect/buff/mealbuff)
@@ -480,9 +488,19 @@
 		else
 			SStreasury.create_bank_account(H)
 
-		if(noble_income)
-			SStreasury.noble_incomes[H] = noble_income
-			SStreasury.grant_estate_income(H, noble_income, TRUE)
+		if(noble_rank) //TA EDIT
+			SSeconomy.register_estate(H, noble_rank, M?.client) //TA EDIT
+
+	if(ishuman(H))
+		var/mob/living/carbon/human/human = H
+		var/datum/political_faction/faction = get_forced_political_faction(political_faction) // TA EDIT START
+		if(!faction || !faction.allows_patron(human.patron))
+			faction = get_active_political_faction(human.political_faction)
+		if(!faction || !faction.allows_patron(human.patron))
+			faction = get_active_political_faction(POLITICAL_FACTION_NEUTRAL)
+		human.political_faction = faction.id // TA EDIT END
+		if(faction && faction.id != POLITICAL_FACTION_NEUTRAL && !HAS_TRAIT(human, TRAIT_OUTLAW))
+			record_featured_object_stat(FEATURED_STATS_POLITICAL_FACTIONS, faction.name)
 
 	if(show_in_credits && H.ckey && isnull(SScrediticons.processing[H.ckey]))
 		SScrediticons.processing[H.ckey] = FALSE
@@ -680,10 +698,12 @@
 		statcl = advclass.adv_stat_ceiling
 
 	if(length(statcl))
+		var/list/snapshot = H.snapshot_build()
 		for(var/stat in statcl)
 			if(statcl[stat] < H.get_true_stat(stat))
 				H.change_stat(stat, (statcl[stat] - H.get_true_stat(stat)))
 				to_chat(H, "Your [stat] was reduced to \Roman[statcl[stat]] due to class limits.")
+		H.record_build_changes(BUILD_SOURCE_JOB, snapshot)
 
 // LETHALSTONE EDIT: Helper functions for pronoun-based clothing selection
 /proc/should_wear_masc_clothes(mob/living/carbon/human/H)

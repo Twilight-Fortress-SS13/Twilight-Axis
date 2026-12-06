@@ -1,10 +1,11 @@
 /obj/item/rogueweapon/greatsword
 	force = 12
+	wdefense_wbonus = 4 // TA EDIT
 	force_wielded = 30
 	possible_item_intents = list(/datum/intent/sword/chop, /datum/intent/sword/strike) //bash is for nonlethal takedowns, only targets limbs
 	// Design Intent: I have a big fucking sword and I want to cut everything in sight.
-	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
-	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
+	gripped_intents = list(/datum/intent/sword/cut/zwei/greatsword, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave/greatsword, /datum/intent/sword/cut/zwei/sweep/greatsword) // TA EDIT
+	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword/ta) // TA EDIT
 	name = "greatsword"
 	desc = "Might be able to chop anything in half!"
 	icon_state = "gsw"
@@ -29,7 +30,7 @@
 	max_blade_int = 300
 	wdefense = 5
 	smelt_bar_num = 3
-	special = /datum/special_intent/wave_swing/greatsword
+	special = /datum/special_intent/wave_swing/greatsword/ta // TA EDIT
 
 /obj/item/rogueweapon/greatsword/getonmobprop(tag)
 	. = ..()
@@ -50,6 +51,8 @@
 
 /obj/item/rogueweapon/greatsword/elfgsword
 	name = "elven kriegsmesser"
+	wdefense_wbonus = 3 // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/sundering_strike // TA EDIT
 	desc = "An elegant greatsword, crested with a glistening blade that - in spite of its intimidating length - is mysteriously light. Unlike most elven masterworks, the grip is dressed in rosaleather; a foreboding symbol, christening it as a weapon of war against those who'd threaten elvekind."
 	icon_state = "elfkriegmesser"
 	item_state = "elfkriegmesser"
@@ -74,6 +77,7 @@
 
 /obj/item/rogueweapon/greatsword/iron
 	name = "iron greatsword"
+	wdefense_wbonus = 3 // TA EDIT
 	desc = "A massive sword of iron, requiring both hands to properly wield. Heftier and less sturdier than its steel equivalent - but it still does the job."
 	icon_state = "igsw"
 	max_blade_int = 200
@@ -104,32 +108,38 @@
 // - ZWEIHANDER LIKE SWORDS START
 /obj/item/rogueweapon/greatsword/zwei
 	name = "claymore"
+	wdefense_wbonus = 5 // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/highland_onslaught // TA EDIT
 	desc = "This is much longer than a common greatsword, and well balanced too!"
 	icon_state = "claymore"
 	smeltresult = /obj/item/ingot/iron
 	smelt_bar_num = 3
-	max_blade_int = 220
+	max_blade_int = 250 // TA EDIT
 	wdefense = 4
 	force = 14
 	force_wielded = 35
 
 /obj/item/rogueweapon/greatsword/grenz
 	name = "zweihander"
+	wdefense_wbonus = 5 // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/sweeping_guard // TA EDIT
 	icon_state = "steelzwei"
 	smeltresult = /obj/item/ingot/steel
 	smelt_bar_num = 3
-	max_blade_int = 240
+	max_blade_int = 300 // TA EDIT
 	wdefense = 4
 	force = 14
 	force_wielded = 35
 
 /obj/item/rogueweapon/greatsword/nodachi
 	name = "nodachi"
+	wdefense_wbonus = 5 // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/crescent_cut // TA EDIT
 	desc = "A single-edged blade of great length, from the overseas land of Kazengun. Known as the bane of cavalry, to use this weapon in pitched combat takes immense skill."
 	icon_state = "nodachisteel"
 	smeltresult = /obj/item/ingot/steel
 	smelt_bar_num = 3
-	max_blade_int = 240
+	max_blade_int = 300 // TA EDIT
 	wdefense = 4
 	force = 14
 	force_wielded = 35
@@ -156,6 +166,7 @@
 // Iron GS stats
 /obj/item/rogueweapon/greatsword/nodachi/iron
 	name = "chipped nodachi"
+	wdefense_wbonus = 3 // TA EDIT
 	desc = "A single-edged blade of great length, from the overseas land of Kazengun that has seen better days... It may take two swings to properly cut down an enemy."
 	icon_state = "nodachi"
 	smeltresult = /obj/item/ingot/iron
@@ -167,9 +178,11 @@
 
 /obj/item/rogueweapon/greatsword/grenz/flamberge
 	name = "flamberge"
+	wdefense_wbonus = 3 // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/serpents_bind // TA EDIT
 	desc = "A close relative of the Grenzelhoftian \"zweihander\", favored by Otavan nobility. The name comes from its unique, flame-shaped blade; a labor only surmountable by Psydonia's finest weaponsmiths."
 	icon_state = "steelflamberge"
-	max_blade_int = 180
+	max_blade_int = 250 // TA EDIT
 	max_integrity = 130
 	wdefense = 6
 
@@ -192,6 +205,7 @@
 	max_blade_int = 200
 
 /obj/item/rogueweapon/greatsword/grenz/flamberge/ravox
+	wdefense_wbonus = 3 // TA EDIT
 	name = "\"Censure\""
 	desc = "A blade that invites imagery of hope. Of men clad in shattered plate and bearing blackened pauldrons, \
 	standing at His side. To correct Her wrongs, as they sought the censure of divine tyranny. \
@@ -209,11 +223,12 @@
 	icon_state = "blackflamb"
 	force = 25
 	force_wielded = 40
-	max_blade_int = 200
+	max_blade_int = 400 // TA EDIT
 	smeltresult = /obj/item/ingot/blacksteel
 	smelt_bar_num = 2 // Okay you CAN get a refund on the blacksteel
 	special_picks = list(
-		/datum/special_intent/wave_swing/greatsword,
+		/datum/special_intent/wave_swing/greatsword/ta, // TA EDIT
+		/datum/special_intent/ta_melee/greatsword/serpents_bind, // TA EDIT
 		/datum/special_intent/wave_swing/vicious,
 		/datum/special_intent/side_sweep,
 		/datum/special_intent/limbguard
@@ -251,6 +266,9 @@
 
 /obj/item/rogueweapon/greatsword/silver/psy/relic
 	name = "\"Apocrypha\""
+	wdefense_wbonus = 3 // TA EDIT START
+	special = /datum/special_intent/wave_swing/greatsword
+	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword) // TA EDIT END
 	desc = "In Otava's grandest mosaics, Saint Ravox - bare in all but a beaked helmet and loincloth - is depicted wielding such an imposing \
 	greatweapon against the Sinistar, Graggar. Regardless of whether this relic was actually wielded by divinity-or-not, its unparallel strength \
 	will nevertheless command even the greatest foes to fall. Stand fast, childe o' God, and drive the unforgivable back to Hell."
@@ -288,6 +306,9 @@
 
 /obj/item/rogueweapon/greatsword/avantyne
 	name = "avantyne-threaded greatsword"
+	wdefense_wbonus = 3 // TA EDIT START
+	special = /datum/special_intent/wave_swing/greatsword
+	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword) // TA EDIT END
 	desc = "Malediction made manifest; the greatweapon of an otherworldly champion, unfazed by the thickest plates and the toughest flesh. Let no one stop the \
 	march of Her disciples, towards the filament's sputtering wound. Take thine birthright and ascend to the heavens beyond, or die trying."
 	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/estoc, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
@@ -351,6 +372,8 @@
 //Elven weapons originally sprited and added by Jamdrawers.
 /obj/item/rogueweapon/greatsword/elvish
 	possible_item_intents = list(/datum/intent/sword/chop,/datum/intent/sword/strike) //bash is for nonlethal takedowns, only targets limbs
+	wdefense_wbonus = 3 // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/dancing_edge // TA EDIT
 	// Design Intent: It is pretty purely a two-handed weapon. In one hand it's a bit clumsy.
 	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/rend, /datum/intent/sword/thrust/zwei, /datum/intent/sword/strike/bad)
 	alt_grips = null // can't be alt-gripped
@@ -366,6 +389,8 @@
 // With really shitty stab
 /obj/item/rogueweapon/greatsword/zhanmadao
 	possible_item_intents = list(/datum/intent/sword/chop,/datum/intent/sword/strike)
+	wdefense_wbonus = 3 // TA EDIT
+	special = /datum/special_intent/ta_melee/greatsword/reaping_sweep // TA EDIT
 	gripped_intents = list(/datum/intent/sword/cut/zhanmadao, /datum/intent/rend, /datum/intent/sword/thrust/zhanmadao, /datum/intent/sword/cut/zhanmadao/sweep)
 	alt_grips = null // can't be alt-gripped
 	name = "Zhanmadao"

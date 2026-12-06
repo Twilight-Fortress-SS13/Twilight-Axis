@@ -527,6 +527,9 @@ drinksomeblood()
 /mob/living/carbon/human/proc/finish_vampire_conversion(mob/living/carbon/human/sire, datum/antagonist/vampire/VDrinker, voluntary = FALSE)
 	if(!istype(sire) || !istype(VDrinker))
 		return FALSE
+	if(ta_vampire_species_blocked(src))
+		vampire_conversion_prompt_active = FALSE
+		return FALSE
 
 	// Force convert costs resources; offer convert is free
 	if(!voluntary)
@@ -577,6 +580,8 @@ drinksomeblood()
 /mob/living/carbon/human/proc/get_siring_block_reason(mob/living/carbon/victim, allow_stabilized_drain = FALSE)
 	if(!ishuman(victim))
 		return "Только живых людей можно обратить в порождение."
+	if(ta_vampire_species_blocked(victim))
+		return "Конструкта нельзя обратить в вампира."
 	if(victim.clan)
 		return "Эта цель уже принадлежит вампирскому клану."
 	if(HAS_TRAIT(victim, TRAIT_PALLID) || HAS_TRAIT(victim, TA_TRAIT_PALLID_DRAINED_ONCE))

@@ -1,5 +1,5 @@
-#define TUMULT_MODE_ERUPT "erupt"
-#define TUMULT_MODE_CHARGE "charge"
+#define TUMULT_MODE_ERUPT 1
+#define TUMULT_MODE_CHARGE 2
 
 /datum/action/cooldown/spell/tumult
 	button_icon = 'icons/mob/actions/mage_geomancy.dmi'
@@ -42,8 +42,8 @@
 	displayed_damage = SPELL_DMG(40)
 
 	impact_radius = 1
-	var/geo_mode = TUMULT_MODE_ERUPT
-	var/static/list/mode_labels = list(TUMULT_MODE_ERUPT = "CAIRN", TUMULT_MODE_CHARGE = "RAMSTAM")
+	default_maptext_x = 5
+	modes = list(list("tag" = "CAIRN", "name" = "Cairn", "invocation" = "Surge, Terra!"), list("tag" = "RAMSTAM", "name" = "Ramstam", "invocation" = "Volve!"))
 	var/erupt_cooldown = 10 SECONDS
 	var/charge_cooldown = 12 SECONDS
 
@@ -71,41 +71,21 @@
 /datum/action/cooldown/spell/tumult/toggle_alt_mode(mob/user)
 	if(rolling)
 		return FALSE
-	geo_mode = (geo_mode == TUMULT_MODE_ERUPT) ? TUMULT_MODE_CHARGE : TUMULT_MODE_ERUPT
-	cooldown_time = (geo_mode == TUMULT_MODE_CHARGE) ? charge_cooldown : erupt_cooldown
-	invocations = list(geo_mode == TUMULT_MODE_ERUPT ? "Surge, Terra!" : "Volve!")
-	to_chat(user, span_notice("Tumult set to: [mode_labels[geo_mode]]."))
-	update_mode_maptext()
-	build_all_button_icons()
-	return TRUE
-
-/datum/action/cooldown/spell/tumult/proc/update_mode_maptext()
-	var/label = mode_labels[geo_mode]
-	for(var/datum/hud/hud as anything in viewers)
-		var/atom/movable/screen/movable/action_button/B = viewers[hud]
-		var/atom/movable/screen/arc_maptext_holder/holder
-		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
-			holder = existing
-			break
-		if(!holder)
-			holder = new(B)
-			B.vis_contents.Add(holder)
-		holder.maptext = MAPTEXT(label)
-		holder.maptext_x = 5
-		holder.color = GLOW_COLOR_EARTHEN
+	cooldown_time = (current_mode == TUMULT_MODE_CHARGE) ? charge_cooldown : erupt_cooldown
+	return ..()
 
 /datum/action/cooldown/spell/tumult/cast(atom/cast_on)
-	cooldown_time = (geo_mode == TUMULT_MODE_CHARGE) ? charge_cooldown : erupt_cooldown
+	cooldown_time = (current_mode == TUMULT_MODE_CHARGE) ? charge_cooldown : erupt_cooldown
 	. = ..()
 	var/mob/living/carbon/human/H = owner
 	if(!istype(H))
 		return FALSE
-	if(geo_mode == TUMULT_MODE_CHARGE)
+	if(current_mode == TUMULT_MODE_CHARGE)
 		return cast_charge(H, cast_on)
 	return cast_erupt(H, cast_on)
 
 /datum/action/cooldown/spell/tumult/proc/is_erupt_mode()
-	return geo_mode == TUMULT_MODE_ERUPT
+	return current_mode == TUMULT_MODE_ERUPT
 
 /datum/action/cooldown/spell/tumult/proc/cairn_turfs(turf/center)
 	. = list()
@@ -253,6 +233,10 @@
 		if(QDELETED(H) || H.stat != CONSCIOUS)
 			break
 		var/turf/next = get_step(H, dir)
+		// TA EDIT START
+		if(ta_oneway_blocks_magic(H, next))
+			stopped = TRUE
+			break // TA EDIT END
 		if(!next || next.density)
 			roll_crash(H, next)
 			hit_wall = TRUE
@@ -306,7 +290,7 @@
 		if(QDELETED(H) || H.stat != CONSCIOUS)
 			return
 		var/turf/next = get_step(H, return_dir)
-		if(!next || next.density)
+		if(!next || next.density || ta_oneway_blocks_magic(H, next)) // TA EDIT
 			return
 		var/blocked = FALSE
 		for(var/obj/structure/S in next)

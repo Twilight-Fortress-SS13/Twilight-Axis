@@ -7,7 +7,7 @@
 	glow_color = PATRON_COLOR_GRAGGAR
 	glow_intensity = GLOW_INTENSITY_LOW
 	xp_gain = TRUE
-	releasedrain = 30
+	releasedrain = 15
 	range = 0
 	recharge_time = 1 MINUTES
 	warnie = "spellwarning"
@@ -35,6 +35,7 @@
 	playsound(user, 'sound/magic/repulse.ogg', 80, TRUE)
 	if(!do_after(user, 1 SECONDS, user))
 		to_chat(user, "<span class='danger'>You're concentration breaks!</span>")
+		revert_cast(user) // TA ADDITION
 		return
 	for(var/turf/T in get_hear(push_range, user))
 		new /obj/effect/temp_visual/kinetic_blast(T)
@@ -87,7 +88,7 @@
 						M.apply_status_effect(/datum/status_effect/debuff/clickcd, max(1.5 SECONDS + 2, 2.5 SECONDS))
 						M.Immobilize(0.5 SECONDS)
 						M.stamina_add(M.stamina * 0.1)
-						M.Slowdown(2)
+						M.apply_status_effect(/datum/status_effect/debuff/slowed, 2)
 					if(skill_level >= 5)
 						M.apply_status_effect(/datum/status_effect/debuff/heavy_stomp/ii)
 					if(skill_level >= 6)
@@ -135,14 +136,25 @@
 		user.emote("warcry")
 		var/perc = (user.STASTR - target.STASTR)
 		var/effect_to_apply = (user.mind ? /datum/status_effect/debuff/vulnerable : /datum/status_effect/debuff/exposed)
+		// TA REMOVAL START
+		/*
 		user.apply_status_effect(effect_to_apply, 3 SECONDS)
 		user.apply_status_effect(/datum/status_effect/debuff/clickcd, max(1.5 SECONDS + 2, 2.5 SECONDS))
 		user.Immobilize(0.5 SECONDS)
 		user.stamina_add(user.stamina * 0.1)
-		user.Slowdown(2)
+		user.apply_status_effect(/datum/status_effect/debuff/slowed, 2)
+		*/
+		// TA REMOVAL END
 		if(HAS_TRAIT(target, TRAIT_STEELHEARTED)) //all combat roles
 			perc -= 1
 		if(perc < 0)
+			// TA ADDITION START
+			user.apply_status_effect(effect_to_apply, 3 SECONDS)
+			user.apply_status_effect(/datum/status_effect/debuff/clickcd, max(1.5 SECONDS + 2, 2.5 SECONDS))
+			user.Immobilize(0.5 SECONDS)
+			user.stamina_add(user.stamina * 0.1)
+			user.apply_status_effect(/datum/status_effect/debuff/slowed, 2)
+			// TA ADDITION END
 			return
 		if(perc >= 0)
 			if(perc == 1)
@@ -150,7 +162,7 @@
 				target.apply_status_effect(/datum/status_effect/debuff/clickcd, max(1.5 SECONDS + 2, 2.5 SECONDS))
 				target.Immobilize(0.5 SECONDS)
 				target.stamina_add(user.stamina * 0.1)
-				target.Slowdown(2)
+				target.apply_status_effect(/datum/status_effect/debuff/slowed, 2)
 			if(perc == 2)
 				target.apply_status_effect(/datum/status_effect/debuff/blood_call, skill_level)
 			if(perc == 3)
@@ -197,6 +209,13 @@
 		user.apply_status_effect(/datum/status_effect/buff/graggar_regenerate)
 		recharge_time = 0
 	return TRUE
+
+/obj/effect/proc_holder/spell/self/graggar_regenerate/charge_check(mob/user, feedback = TRUE)
+	if(ishuman(user))
+		var/mob/living/carbon/human/H = user
+		if(H.has_status_effect(/datum/status_effect/buff/graggar_regenerate))
+			return TRUE
+	return ..()
 
 /atom/movable/screen/alert/status_effect/buff/graggar_regenerate
 	name = "REGENERATE"

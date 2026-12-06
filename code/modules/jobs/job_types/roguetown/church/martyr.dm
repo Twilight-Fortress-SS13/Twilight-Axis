@@ -7,7 +7,7 @@
 	var/list/allowed_patrons = list()
 	var/cooldown = 30 MINUTES
 	var/last_activation = 0
-	var/next_activation = 0
+	var/static/next_activation = 0 // TA EDIT
 	var/end_activation = 0
 	var/ignite_chance = 2
 	var/traits_applied = list(TRAIT_NOPAIN, TRAIT_NOPAINSTUN, TRAIT_NOMOOD, TRAIT_NOHUNGER, TRAIT_NOBREATH, TRAIT_DEATHLESS, TRAIT_BLOODLOSS_IMMUNE, TRAIT_LONGSTRIDER, TRAIT_STRONGBITE, TRAIT_STRENGTH_UNCAPPED, TRAIT_GRABIMMUNE, TRAIT_TEMPO, TRAIT_STUNIMMUNE)
@@ -592,7 +592,7 @@
 	H.AddComponent(/datum/component/wise_tree_alert)
 	if(H.mind)
 		var/helmets = list("Holy Silver Bascinet","Holy Silver Armet")
-		var/helmets_choice = input(H, "Choose your helmet.", "TAKE UP ARMS") as anything in helmets
+		var/helmets_choice = tgui_input_list(H, "Choose your helmet.", "TAKE UP ARMS", helmets)
 		H.set_blindness(0)
 		switch(helmets_choice)
 			if("Holy Silver Bascinet")
@@ -854,7 +854,7 @@
 	force_wielded = 30
 	wdefense = 6
 	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/bash/ranged) // TA EDIT
-	gripped_intents = list(/datum/intent/mace/strike/grand, /datum/intent/mace/smash/grand, /datum/intent/mace/rangedthrust/short, /datum/intent/effect/daze, /datum/intent/effect/hobble) // TA EDIT
+	gripped_intents = list(/datum/intent/mace/strike/grand, /datum/intent/mace/smash/grand, /datum/intent/mace/thrust, /datum/intent/effect/daze, /datum/intent/effect/hobble) // TA EDIT
 	icon_state = "martyrmace"
 	icon = 'icons/roguetown/weapons/blunt64.dmi'
 	item_state = "martyrmace"
@@ -897,7 +897,7 @@
 	item_d_type = "fire"
 	blade_class = BCLASS_SMASH // TA EDIT END
 
-/datum/intent/mace/rangedthrust/short/martyr // TA EDIT START
+/datum/intent/mace/thrust/martyr // TA EDIT START
 	item_d_type = "fire"
 	blade_class = BCLASS_STAB // TA EDIT END
 
@@ -919,7 +919,7 @@
 		SSroguemachine.martyrweapon = src
 	if(!gc_destroyed)
 		var/list/active_intents = list(/datum/intent/mace/strike/martyr, /datum/intent/mace/bash/ranged/martyr) // TA EDIT
-		var/list/active_intents_wielded = list(/datum/intent/mace/strike/grand/martyr, /datum/intent/mace/smash/grand/martyr, /datum/intent/mace/rangedthrust/short/martyr, /datum/intent/effect/daze/martyr, /datum/intent/effect/hobble/martyr) // TA EDIT
+		var/list/active_intents_wielded = list(/datum/intent/mace/strike/grand/martyr, /datum/intent/mace/smash/grand/martyr, /datum/intent/mace/thrust/martyr, /datum/intent/effect/daze/martyr, /datum/intent/effect/hobble/martyr) // TA EDIT
 		var/safe_damage = 20
 		var/safe_damage_wielded = 30
 		AddComponent(/datum/component/martyrweapon, active_intents, active_intents_wielded, safe_damage, safe_damage_wielded)
@@ -1346,7 +1346,6 @@
 	boobed = TRUE
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK
 	flags_inv = HIDECROTCH|HIDEBOOB
-	storage = TRUE
 	sellprice = 300
 
 // Helpers

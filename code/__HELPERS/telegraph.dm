@@ -43,6 +43,8 @@
 		var/turf/T = locate(origin.x + r[1], origin.y + r[2], origin.z)
 		if(!T || T.density)
 			continue
+		if(ta_oneway_blocks_magic(origin, T)) // TA EDIT
+			continue // TA EDIT
 		if(stop_at_dense && telegraph_path_blocked(origin, T))
 			continue
 		wanted |= T

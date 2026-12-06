@@ -97,7 +97,8 @@
 				dreamfiend.blink_to_target(main_target)
 			controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, main_target)
 		else
-			dreamfiend.return_to_abyssor() // TA EDIT END
+			spawn(0)
+				dreamfiend.return_to_abyssor() // TA EDIT END
 
 /datum/ai_planning_subtree/blink_if_far
 
@@ -258,7 +259,8 @@
 				dreamfiend.blink_to_target(main_target)
 			controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, main_target)
 		else
-			dreamfiend.return_to_abyssor() // TA EDIT END
+			spawn(0)
+				dreamfiend.return_to_abyssor() // TA EDIT END
 
 /datum/ai_controller/dreamfiend_unbound
 	ai_movement = /datum/ai_movement/hybrid_pathing

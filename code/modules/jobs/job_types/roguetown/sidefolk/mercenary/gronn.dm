@@ -40,7 +40,9 @@
 
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
-			if(H.mind) //TA EDIT START
+			if(H.get_gronn_amulet()) // TA EDIT START
+				id = H.get_gronn_amulet() // TA EDIT END
+			else if(H.mind) //TA EDIT START
 				var/talismans = list("The Wolf, Plotting", "The Spider, Rising")
 				var/talismanschoice = input(H, "Choose your path", "Beasts of the North") as anything in talismans
 				switch(talismanschoice)
@@ -67,7 +69,7 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		var/classes = list("Leðurháls - Byrine Grunt", "Skemmdarvargur - Ravager")
-		var/classchoice = input(H, "Choose your archetypes", "Available archetypes") as anything in classes
+		var/classchoice = tgui_input_list(H, "Choose your archetypes", "Available archetypes", classes)
 
 		switch(classchoice)
 			if("Leðurháls - Byrine Grunt")	//Medium armor, pick between swords or axes. Boots-on-the-ground for hire.
@@ -122,7 +124,7 @@
 				ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
 				H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/evil] //Dodge builds are evil
 				var/weapons = list("Handclaws","Dual Handaxes")
-				var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+				var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 				if(H.mind)
 					switch(weapon_choice)
 						if("Handclaws")
@@ -194,7 +196,9 @@
 
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
-			if(H.mind) //TA EDIT START
+			if(H.get_gronn_amulet()) // TA EDIT START
+				id = H.get_gronn_amulet() // TA EDIT END
+			else if(H.mind) //TA EDIT START
 				var/talismans = list("The Wolf, Plotting", "The Spider, Rising")
 				var/talismanschoice = input(H, "Choose your path", "Beasts of the North") as anything in talismans
 				switch(talismanschoice)

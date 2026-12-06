@@ -34,7 +34,7 @@
 		return
 	adjust_skillrank_up_to(/datum/skill/combat/unarmed, level, TRUE)
 
-/mob/living/proc/register_part_damage(zone, damage, mob/living/user, obj/item/weapon, ranged = FALSE, bclass, penfactor = PEN_NONE, part_mult = 1)
+/mob/living/proc/register_part_damage(zone, damage, mob/living/user, obj/item/weapon, bclass, penfactor = PEN_NONE, part_mult = 1)
 	return
 
 // For applying monster hunter trait. Does not care about clients, to keep PVP and PVE symmetrical. If you're a good monster hunter, you are a good monster hunter.
@@ -110,7 +110,7 @@
 		bonus += MONSTER_HUNTER_ACCURACY_BONUS
 	return bonus
 
-/mob/living/simple_animal/register_part_damage(zone, damage, mob/living/user, obj/item/weapon, ranged = FALSE, bclass, penfactor = PEN_NONE, part_mult = 1)
+/mob/living/simple_animal/register_part_damage(zone, damage, mob/living/user, obj/item/weapon, bclass, penfactor = PEN_NONE, part_mult = 1)
 	if(damage <= 0 || !HAS_TRAIT(src, TRAIT_SIMPLE_WOUNDS))
 		return
 	var/datum/anatomy/profile = get_anatomy()
@@ -132,7 +132,7 @@
 	if(user?.is_monster_hunting(src))
 		part_mult *= MONSTER_HUNTER_PART_DAMAGE_MULT
 	var/pen_mult = profile.get_pen_part_mult(penfactor, bclass)
-	part_damage[norm_zone] += damage * part_mult * (ranged ? RANGED_PART_CONTRIBUTION : 1) * profile.get_part_damage_mult(bclass) * pen_mult
+	part_damage[norm_zone] += damage * part_mult * profile.get_part_damage_mult(bclass) * pen_mult
 	if(pen_mult > 1)
 		announce_penetration(pen_mult, profile.pen_flavor)
 	var/part_health = max(hit_zone.part_health_minimum, round(maxHealth * hit_zone.part_health_fraction, 1))
@@ -145,6 +145,8 @@
 	if(!simple_add_wound(new_break, crit_message = TRUE) && !has_wound(break_path))
 		return
 	LAZYADD(broken_parts, norm_zone)
+	if(mount_fear_enabled) // TA EDIT
+		mount_on_crippled(norm_zone, user) // TA EDIT
 	if(user?.client)
 		record_round_statistic(STATS_CRITS_MADE)
 	announce_newly_exposed(profile)
@@ -186,6 +188,8 @@
 	if(part_damage)
 		part_damage[zone] = 0
 	LAZYREMOVE(broken_parts, zone)
+	if(mount_initialized) // TA EDIT
+		update_move_intent_slowdown() // TA EDIT
 
 /mob/living/simple_animal/proc/reset_part_damage()
 	for(var/datum/wound/cripple/crippled in simple_wounds?.Copy())
@@ -193,6 +197,8 @@
 	part_damage = null
 	broken_parts = null
 	announced_exposed = null
+	if(mount_initialized) // TA EDIT
+		update_move_intent_slowdown() // TA EDIT
 
 /mob/living/simple_animal/proc/topple(duration = 3 SECONDS)
 	Knockdown(duration, ignore_canstun = TRUE)
