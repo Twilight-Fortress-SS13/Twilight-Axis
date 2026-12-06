@@ -1399,6 +1399,7 @@
 #include "code\game\objects\items\rogueitems\gems.dm"
 #include "code\game\objects\items\rogueitems\hair_dye.dm"
 #include "code\game\objects\items\rogueitems\inquisitionrelics.dm"
+#include "code\game\objects\items\rogueitems\churchrelics.dm"
 #include "code\game\objects\items\rogueitems\instruments.dm"
 #include "code\game\objects\items\rogueitems\keyrings.dm"
 #include "code\game\objects\items\rogueitems\keys.dm"
