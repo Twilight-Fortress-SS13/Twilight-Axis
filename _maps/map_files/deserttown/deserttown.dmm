@@ -19264,6 +19264,10 @@
 /obj/item/kitchen/rollingpin,
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/inq)
+"dkm" = (
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/outdoors/town/desert)
 "dkn" = (
 /obj/effect/decal/carpet/kover_purple{
 	pixel_y = 21
@@ -20030,6 +20034,14 @@
 /obj/effect/landmark/start/sexton,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel)
+"dra" = (
+/obj/structure/bed/rogue/shit,
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/turf/open/floor/rogue/cobble/mossy{
+	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
+	},
+/area/rogue/under/cave)
 "drg" = (
 /obj/structure/chair/wood/zybantine,
 /turf/open/floor/rogue/tile/harem,
@@ -32685,6 +32697,7 @@
 /area/rogue/indoors/town/physician/desert)
 "fAR" = (
 /obj/structure/closet/crate/chest/wicker,
+/obj/effect/spawner/lootdrop/general_loot_low,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave)
 "fAU" = (
@@ -51157,6 +51170,7 @@
 /obj/item/reagent_containers/powder/moondust,
 /obj/item/reagent_containers/powder/moondust,
 /obj/item/reagent_containers/powder/moondust,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave)
 "iAU" = (
@@ -56445,6 +56459,7 @@
 	pixel_y = -21;
 	plane = -7
 	},
+/obj/effect/spawner/lootdrop/general_loot_hi,
 /turf/open/floor/rogue/cobble/mossy{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
@@ -68687,10 +68702,6 @@
 /obj/effect/decal/cleanable/dirt/cobweb,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/indoors/inq/basement)
-"lzJ" = (
-/obj/machinery/light/rogue/torchholder/l,
-/turf/open/floor/rogue/citybrick/citybrick1,
-/area/rogue/outdoors/town/desert)
 "lzK" = (
 /obj/structure/rack/rogue,
 /obj/item/reagent_containers/glass/bottle/rogue/healthpot,
@@ -82375,6 +82386,13 @@
 	},
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/indoors/town/manor/desert)
+"nNa" = (
+/obj/effect/decal/duneedge{
+	dir = 8
+	},
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/outdoors/town/desert)
 "nNb" = (
 /obj/structure/table/wood/tablewood_beige,
 /turf/open/floor/rogue/ruinedwood/herringbone_clear,
@@ -90563,6 +90581,12 @@
 /obj/effect/decal/desertgrassedge,
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/town/roofs/desert)
+"pcw" = (
+/obj/structure/closet/crate/chest/wicker,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/obj/effect/spawner/lootdrop/general_loot_low,
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/under/cave)
 "pcz" = (
 /obj/structure/fluff/railing/border/east,
 /obj/structure/chair/wood/rogue/chair3{
@@ -96953,6 +96977,7 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /obj/item/reagent_containers/powder/moondust,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave)
 "qeh" = (
@@ -97345,6 +97370,7 @@
 	pixel_x = -16
 	},
 /obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave)
 "qhQ" = (
@@ -110648,6 +110674,7 @@
 	mailtag = "Bog - Mountain Fortress"
 	},
 /obj/structure/rack/rogue/shelf/big,
+/obj/effect/spawner/lootdrop/general_loot_hi,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave)
 "ssR" = (
@@ -116677,13 +116704,6 @@
 /obj/structure/bookcase/random,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/dtsanctum)
-"trq" = (
-/obj/effect/decal/duneedge{
-	dir = 8
-	},
-/obj/machinery/light/rogue/torchholder/l,
-/turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/town/desert)
 "trr" = (
 /obj/structure/bars{
 	color = "#755f48";
@@ -124003,12 +124023,6 @@
 /obj/effect/decal/edge/desert_gray,
 /turf/open/floor/rogue/tile/harem1,
 /area/rogue/indoors/town/manor/desert)
-"uzI" = (
-/obj/machinery/light/rogue/torchholder{
-	dir = 1
-	},
-/turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/town/desert)
 "uzQ" = (
 /obj/structure/fluff/railing/border{
 	dir = 5
@@ -126242,6 +126256,12 @@
 /obj/item/rogueweapon/pick,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/rhgoblinencampment)
+"uSC" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 1
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/outdoors/town/desert)
 "uSF" = (
 /obj/effect/landmark/events/haunts,
 /turf/open/floor/rogue/dunes,
@@ -130448,6 +130468,12 @@
 "vEf" = (
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/outdoors/desertdeepwest/above)
+"vEj" = (
+/obj/structure/closet/crate/chest/wicker,
+/obj/effect/spawner/lootdrop/cheap_tableware_spawner,
+/obj/effect/spawner/lootdrop/general_loot_low,
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/under/cave)
 "vEl" = (
 /obj/structure/fluff/pillow/magenta{
 	dir = 1
@@ -455541,7 +455567,7 @@ icQ
 icQ
 icQ
 icQ
-lzJ
+dkm
 icQ
 fUV
 fUV
@@ -476480,7 +476506,7 @@ bep
 bep
 dUX
 pAf
-trq
+nNa
 pAf
 pAf
 icQ
@@ -479286,7 +479312,7 @@ fUV
 kIf
 wCZ
 cGg
-uzI
+uSC
 nwM
 ePP
 wUz
@@ -482720,7 +482746,7 @@ fUV
 icQ
 icQ
 icQ
-uzI
+uSC
 nwM
 oKd
 oKd
@@ -483344,7 +483370,7 @@ wCZ
 qOh
 wCZ
 cGg
-uzI
+uSC
 nwM
 djn
 cSe
@@ -546225,7 +546251,7 @@ gox
 uBv
 nSa
 uBv
-fAR
+vEj
 uBv
 uBv
 irv
@@ -548414,7 +548440,7 @@ nSa
 nSa
 uBv
 uBv
-fAR
+pcw
 rRb
 rRb
 pqR
@@ -663843,7 +663869,7 @@ mQK
 mQK
 wPj
 faZ
-cbi
+dra
 wPj
 nSa
 nSa
