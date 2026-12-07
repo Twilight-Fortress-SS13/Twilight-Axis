@@ -68687,6 +68687,10 @@
 /obj/effect/decal/cleanable/dirt/cobweb,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/indoors/inq/basement)
+"lzJ" = (
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/outdoors/town/desert)
 "lzK" = (
 /obj/structure/rack/rogue,
 /obj/item/reagent_containers/glass/bottle/rogue/healthpot,
@@ -116673,6 +116677,13 @@
 /obj/structure/bookcase/random,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/dtsanctum)
+"trq" = (
+/obj/effect/decal/duneedge{
+	dir = 8
+	},
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/outdoors/town/desert)
 "trr" = (
 /obj/structure/bars{
 	color = "#755f48";
@@ -123992,6 +124003,12 @@
 /obj/effect/decal/edge/desert_gray,
 /turf/open/floor/rogue/tile/harem1,
 /area/rogue/indoors/town/manor/desert)
+"uzI" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 1
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/outdoors/town/desert)
 "uzQ" = (
 /obj/structure/fluff/railing/border{
 	dir = 5
@@ -455524,11 +455541,11 @@ icQ
 icQ
 icQ
 icQ
-icQ
+lzJ
 icQ
 fUV
 fUV
-bep
+gyM
 pAf
 pAf
 bep
@@ -458346,7 +458363,7 @@ exC
 ctR
 otO
 hBd
-iZc
+mUl
 roc
 pkf
 icQ
@@ -459913,7 +459930,7 @@ imz
 rJC
 rJC
 bvz
-iZc
+mUl
 iZc
 neK
 oqm
@@ -476463,7 +476480,7 @@ bep
 bep
 dUX
 pAf
-pAf
+trq
 pAf
 pAf
 icQ
@@ -479269,7 +479286,7 @@ fUV
 kIf
 wCZ
 cGg
-bep
+uzI
 nwM
 ePP
 wUz
@@ -482703,7 +482720,7 @@ fUV
 icQ
 icQ
 icQ
-bep
+uzI
 nwM
 oKd
 oKd
@@ -483327,7 +483344,7 @@ wCZ
 qOh
 wCZ
 cGg
-bep
+uzI
 nwM
 djn
 cSe
