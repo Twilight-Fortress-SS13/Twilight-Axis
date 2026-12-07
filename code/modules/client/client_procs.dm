@@ -389,6 +389,7 @@ GLOBAL_VAR(build_rsc_url) // TA EDIT
 
 	GLOB.clients += src
 	GLOB.directory[ckey] = src
+	has_pq_sapling = qualifies_for_pq_sapling(get_playerquality(ckey)) //TA EDIT
 
 	stat_panel = new(src, "statbrowser")
 	stat_panel.subscribe(src, PROC_REF(on_stat_panel_message))

@@ -129,6 +129,14 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["statbrowser_theme"]	>> statbrowser_theme
 	S["vv_dark_mode"]		>> vv_dark_mode
 	S["preferred_ui_language"] >> preferred_ui_language
+	var/legacy_climate_palette // TA EDIT
+	S["ta_rw_temperature_palette"] >> legacy_climate_palette // TA EDIT
+	var/saved_climate_palette // TA EDIT
+	S["ta_climate_temperature_palette"] >> saved_climate_palette // TA EDIT
+	if(!isnull(saved_climate_palette)) // TA EDIT
+		ta_climate_temperature_palette = saved_climate_palette // TA EDIT
+	else if(!isnull(legacy_climate_palette)) // TA EDIT
+		ta_climate_temperature_palette = legacy_climate_palette // TA EDIT
 	S["windowflash"]		>> windowflashing
 	S["be_special"]		>> be_special
 	S["no_storyteller_events"] >> no_storyteller_events
@@ -202,6 +210,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	//Sanitize
 	sanitize_preferences()
+	load_hotbar_keybindings(S) // TA EDIT
 	if(!(action_wheel_modifier in list("ctrl", "shift", "alt", "none"))) // TA EDIT START
 		action_wheel_modifier = "ctrl" // TA EDIT END
 	action_button_positions = sanitize_islist(action_button_positions, list()) // TA EDIT START
@@ -234,6 +243,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	return TRUE
 
 /datum/preferences/proc/sanitize_preferences()
+	if(!(ta_climate_temperature_palette in list("none", "deuten", "protan", "tritan"))) // TA EDIT
+		ta_climate_temperature_palette = "none" // TA EDIT
 	// bools
 	chat_on_map			= sanitize_bool(chat_on_map, initial(chat_on_map))
 	showrolls			= sanitize_bool(showrolls, initial(showrolls))
@@ -414,8 +425,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["ambientocclusion"], ambientocclusion)
 	WRITE_FILE(S["auto_fit_viewport"], auto_fit_viewport)
 	WRITE_FILE(S["preferred_map"], preferred_map)
+	WRITE_FILE(S["ta_climate_temperature_palette"], ta_climate_temperature_palette) // TA EDIT
 	WRITE_FILE(S["menuoptions"], menuoptions)
 	WRITE_FILE(S["key_bindings"], key_bindings)
+	save_hotbar_keybindings(S) // TA EDIT
 	WRITE_FILE(S["action_button_positions"], action_button_positions) // TA EDIT
 	WRITE_FILE(S["action_wheel_modifier"], action_wheel_modifier) // TA EDIT
 	WRITE_FILE(S["attack_blip_frequency"] , attack_blip_frequency)
@@ -836,12 +849,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	var/patron_typepath
 	S["selected_patron"]	>> patron_typepath
-	if(patron_typepath && GLOB.patronlist[patron_typepath]) // TA EDIT START
-		selected_patron = GLOB.patronlist[patron_typepath]
-	else
-		selected_patron = GLOB.patronlist[default_patron]
-		if(selected_patron)
-			WRITE_FILE(S["selected_patron"], selected_patron.type) // TA EDIT END
+	set_selected_patron(patron_typepath ? (GLOB.preference_patrons[patron_typepath] || GLOB.patronlist[patron_typepath]) : null) // TA EDIT START
+	validate_regional_patron()
+	if(get_display_patron()?.type != patron_typepath && get_display_patron())
+		WRITE_FILE(S["selected_patron"], get_display_patron()?.type) // TA EDIT END
 
 	var/list/tat_character_data
 	S["tat_build"] >> tat_character_data
@@ -856,6 +867,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	var/saved_lactating
 	S["lactating"] >> saved_lactating
 	lactating = isnull(saved_lactating) ? initial(lactating) : !!saved_lactating
+	enslavement_preference = initial(enslavement_preference) // TA EDIT
+	S["enslavement_preference"] >> enslavement_preference // TA EDIT
 	//Jobs
 	S["joblessrole"] >> joblessrole
 	//Load prefs
@@ -1047,6 +1060,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	update_mutant_colors = sanitize_bool(update_mutant_colors, initial(update_mutant_colors))
 	ooze_color_shifting = sanitize_bool(ooze_color_shifting, initial(ooze_color_shifting))
 	lactating = sanitize_bool(lactating, initial(lactating))
+	enslavement_preference = sanitize_bool(enslavement_preference, initial(enslavement_preference)) // TA EDIT
 
 	body_markings = SANITIZE_LIST(body_markings)
 	validate_body_markings()
@@ -1224,10 +1238,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	var/patron_typepath
 	S["selected_patron"] >> patron_typepath
-	if(patron_typepath && GLOB.patronlist[patron_typepath])
-		selected_patron = GLOB.patronlist[patron_typepath]
-	else
-		selected_patron = GLOB.patronlist[default_patron]
+	set_selected_patron(patron_typepath ? (GLOB.preference_patrons[patron_typepath] || GLOB.patronlist[patron_typepath]) : null) // TA EDIT
 
 
 	var/saved_virtue_type
@@ -1254,7 +1265,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	virtuetwo = load_clean_virtue(virtuetwo_data[1], virtuetwo_data[2])
 	virtue_origin = load_clean_virtue(origin_data[1], origin_data[2])
 	migrate_forgotten_empires_origin() // TA EDIT
-
+	validate_regional_patron() // TA EDIT
 
 	charflaws = list()
 	var/list/loaded_flaws
@@ -1304,6 +1315,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["manor_type"]		, manor_type) //TA EDIT
 	WRITE_FILE(S["char_accent"]		, char_accent)
 	WRITE_FILE(S["lactating"]			, lactating)
+	WRITE_FILE(S["enslavement_preference"], enslavement_preference) // TA EDIT
 	WRITE_FILE(S["highlight_color"]		, highlight_color)
 	WRITE_FILE(S["taur_type"]			, taur_type)
 	WRITE_FILE(S["taur_color"]			, taur_color)
@@ -1322,7 +1334,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["job_subclass_preferences"], job_subclass_preferences) // TA EDIT START
 	WRITE_FILE(S["job_subclass_strict"], job_subclass_strict) // TA EDIT END
 	//Patron
-	WRITE_FILE(S["selected_patron"]		, selected_patron.type)
+	validate_regional_patron() // TA EDIT
+	WRITE_FILE(S["selected_patron"]		, get_display_patron()?.type) // TA EDIT
 
 	// Organs
 	var/list/packed_hair = list()

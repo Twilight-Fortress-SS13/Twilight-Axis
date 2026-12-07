@@ -2,19 +2,7 @@
 	name = "Сonquistador Adelantado"
 	tutorial = "A fallen etruscan grandee and a hardened veteran of the Lirvas colonization. Tempered by the deadly wilds and terrors of the eastern jungles, he reclaims his lost glory through rapier and pistol, forging a path for the crown amidst gunpowder and cold steel."
 	allowed_sexes = list(MALE, FEMALE)
-	var/list/allowed_races = list(\
-	/datum/species/human/northern,\
-	/datum/species/aasimar,\
-	/datum/species/anthromorph,\
-	/datum/species/demihuman,\
-	/datum/species/aura,\
-	/datum/species/tieberian,\
-	/datum/species/human/halfelf,\
-	/datum/species/elf/dark,\
-	/datum/species/elf/dark/raider,\
-	/datum/species/elf/wood,\
-	/datum/species/elf/sun,\
-)
+	/var/list/allowed_races = list(RACES_LIRVAS) // RACES_LIRVAS - все, кроме dragon-kin
 	outfit = /datum/outfit/job/roguetown/mercenary/twilight_conquistador
 	maximum_possible_slots = 2
 	min_pq = 25 // Все мерки в данный момент с 25 открываются
@@ -43,7 +31,7 @@
 
 /datum/advclass/mercenary/twilight_conquistador/New()
 	..()
-	forbidden_races = ALL_RACES_TYPES - allowed_races
+	forbidden_races = ALL_RACES_TYPES - allowed_races - list(/datum/species/aura)
 
 /datum/outfit/job/roguetown/mercenary/twilight_conquistador/pre_equip(mob/living/carbon/human/H)
 	..()

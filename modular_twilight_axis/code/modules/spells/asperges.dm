@@ -272,7 +272,7 @@
 
 	var/datum/patron/old_patron = new_convert.patron
 
-	caster.say("Embrace the truth; PSYDON lyves!!")
+	caster.say(caster.regionalize_miracle_invocation("Embrace the truth; PSYDON lyves!!"))
 
 	if(istype(old_patron, /datum/patron/inhumen))
 		REMOVE_TRAIT(new_convert, TRAIT_HERESIARCH, TRAIT_GENERIC)

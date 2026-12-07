@@ -432,8 +432,8 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	name = "cursed glaive"
 	desc = "A polearm reforged with cursed steel in the name of Zizo."
 	force = 20
-	force_wielded = 35
-	wdefense = 7
+	force_wielded = 30
+	wdefense = 5
 	max_blade_int = 400
 	smeltresult = /obj/item/ingot/steel/zizo
 	icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi'
@@ -456,7 +456,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	sfx_post_delay = 'sound/combat/parry/bladed/bladedsmall (3).ogg'
 	respect_adjacency = FALSE
 	delay = 0.5 SECONDS
-	cooldown = 45 SECONDS
+	cooldown = 20 SECONDS
 	stamcost = 15
 	var/dam
 
@@ -483,7 +483,8 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 			continue
 		apply_generic_weapon_damage(L, dam, "stab", get_aimed_zone(L), bclass = BCLASS_STAB, no_pen = TRUE)
 		if(!QDELETED(L))
-			L.apply_slowdown(2 SECONDS)
+			L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 2 SECONDS)
+			L.apply_slowdown(3 SECONDS)
 	..()
 
 /datum/special_intent/zizo_reaping_crescent
@@ -1046,7 +1047,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 /datum/special_intent/zizo_ruinous_verdict/check_reqs(mob/living/carbon/human/user, obj/item/I)
 	if(!..())
 		return FALSE
-	if(!ta_greatsword_ready(user, I))
+	if(!ta_melee_ready(user, I))
 		to_chat(user, span_warning("I need to use the standard two-handed grip!"))
 		return FALSE
 	return TRUE
@@ -1057,16 +1058,16 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	howner.apply_status_effect(/datum/status_effect/debuff/clickcd, delay)
 
 /datum/special_intent/zizo_ruinous_verdict/_manage_grid()
-	var/datum/ta_following_sword_attack/attack = new(src, list(delay))
+	var/datum/ta_following_melee_attack/attack = new(src, list(delay))
 	attack.start()
 
 /datum/special_intent/zizo_ruinous_verdict/apply_hit(turf/T)
 	var/obj/item/rogueweapon/W = iparent
-	if(has_hit || cancelled || !ta_greatsword_ready(howner, W))
+	if(has_hit || cancelled || !ta_melee_ready(howner, W))
 		return ..()
 	var/dam = W.force_dynamic * 1.6 * max(howner.STASTR / 10, 0.5)
 	for(var/mob/living/L in T)
-		if(!ta_greatsword_valid_target(L) || !ta_greatsword_reachable(T))
+		if(!ta_melee_valid_target(L) || !ta_melee_reachable(T))
 			continue
 		if(apply_generic_weapon_damage(L, dam, "slash", get_aimed_zone(L), bclass = BCLASS_CUT))
 			has_hit = TRUE

@@ -367,6 +367,7 @@
 	)
 	subclass_skills = list(
 		/datum/skill/combat/maces = SKILL_LEVEL_APPRENTICE, // Still can have a cudgel.
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN, //TA edit добавляем жорнимена, чтобы можно было юзать спешл меча
 		/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,//Primary way they are meant to dispose of ppl
 		/datum/skill/combat/wrestling = SKILL_LEVEL_MASTER, //hilarious
 		/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,

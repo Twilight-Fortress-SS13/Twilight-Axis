@@ -212,13 +212,11 @@
 			break
 		indicators += new /obj/effect/temp_visual/telegraph/geomancy(cur)
 	playsound(H, 'sound/foley/stone_scrape.ogg', 60, TRUE)
-	start_windup(H)
 	sleep(telegraph_time)
-	end_windup(H)
 	for(var/obj/effect/E in indicators)
 		qdel(E)
 
-	if(QDELETED(H) || H.stat != CONSCIOUS || windup_broken)
+	if(QDELETED(H) || H.stat != CONSCIOUS)
 		end_ramstam(H, null, initial(H.alpha))
 		return
 
@@ -235,6 +233,10 @@
 		if(QDELETED(H) || H.stat != CONSCIOUS)
 			break
 		var/turf/next = get_step(H, dir)
+		// TA EDIT START
+		if(ta_oneway_blocks_magic(H, next))
+			stopped = TRUE
+			break // TA EDIT END
 		if(!next || next.density)
 			roll_crash(H, next)
 			hit_wall = TRUE
@@ -288,7 +290,7 @@
 		if(QDELETED(H) || H.stat != CONSCIOUS)
 			return
 		var/turf/next = get_step(H, return_dir)
-		if(!next || next.density)
+		if(!next || next.density || ta_oneway_blocks_magic(H, next)) // TA EDIT
 			return
 		var/blocked = FALSE
 		for(var/obj/structure/S in next)

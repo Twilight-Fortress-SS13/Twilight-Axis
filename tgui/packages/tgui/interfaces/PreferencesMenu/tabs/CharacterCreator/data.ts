@@ -263,6 +263,8 @@ export type IdentityData = {
   domhand: number;
   combat_music: string;
   defiant: BooleanLike;
+  show_enslavement_preference: BooleanLike; // TA EDIT
+  enslavement_preference: BooleanLike; // TA EDIT
 
   favorite_cuisine: number; // bitflag
   favorite_dish: number; // bitflag
@@ -336,6 +338,9 @@ export type CharFlaw = {
 
 // --------------- PoliticsData ---------------
 export type PoliticsData = {
+  have_manor: BooleanLike;
+  manor_name: string;
+  manor_type: string;
   political_faction: string;
   estate_region: string;
   psydonite: BooleanLike;

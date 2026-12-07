@@ -264,6 +264,52 @@
 
 	FT_ASSERT(body.familytree_module_signal_bound, "COMSIG_GLOB_MOB_CREATED fires as the first line of /mob/Initialize(), so ckey/client/mind/job are all null for every player character; gating registration on them drops every single player and nothing rebinds them later")
 
+/datum/unit_test/familytree/courtier_draft_estates/Run()
+	var/mob/living/carbon/human/mage = ft_spawn_player()
+	var/mob/living/carbon/human/commoner = ft_spawn_player()
+	var/mob/living/carbon/human/noble = ft_spawn_player()
+	var/mob/living/carbon/human/knight = ft_spawn_player()
+	var/mob/living/carbon/human/outlaw = ft_spawn_player()
+	mage.mind.assigned_role = allocate(/datum/job/roguetown/magician)
+	commoner.mind.assigned_role = allocate(/datum/job/roguetown/servant)
+	noble.mind.assigned_role = allocate(/datum/job/roguetown/councillor)
+	knight.mind.assigned_role = allocate(/datum/job/roguetown/knight)
+	outlaw.mind.assigned_role = allocate(/datum/job/roguetown/wretch)
+
+	FT_ASSERT_EQUAL(familytree_get_estate(mage), ESTATE_COMMONER, "court magician must not be classified as noble")
+	FT_ASSERT_EQUAL(familytree_get_estate(noble), ESTATE_NOBLE, "councillor must remain noble")
+	FT_ASSERT(familytree_draft_estates_compatible(mage, commoner), "court magician must match ordinary players")
+	FT_ASSERT(familytree_draft_estates_compatible(commoner, mage), "courtier matching must be symmetric")
+	FT_ASSERT(familytree_draft_estates_compatible(noble, commoner), "noble courtiers must be eligible for ordinary draft")
+	FT_ASSERT(!familytree_estates_compatible(noble, commoner), "ordinary estate rules must remain intact outside the draft")
+	FT_ASSERT(!familytree_draft_estates_compatible(knight, commoner), "non-court estate rules must remain intact")
+	FT_ASSERT(!familytree_role_tiers_compatible(mage, outlaw), "high and low status roles must remain incompatible")
+	FT_ASSERT(!familytree_draft_estates_compatible(noble, outlaw), "courtier exception must not bypass low status restrictions")
+
+	mage.mind.assigned_role = allocate(/datum/job/roguetown/seneschal)
+	FT_ASSERT_EQUAL(familytree_get_estate(mage), ESTATE_COMMONER, "seneschal must not be classified as noble")
+	mage.mind.assigned_role = allocate(/datum/job/roguetown/archivist)
+	FT_ASSERT_EQUAL(familytree_get_estate(mage), ESTATE_COMMONER, "archivist must not be classified as noble")
+
+/datum/unit_test/familytree/royal_draft_exclusion/Run()
+	var/mob/living/carbon/human/courtier = ft_spawn_player(FAMILY_PARTIAL, RELATIVE_SIBLING)
+	var/mob/living/carbon/human/royal = ft_spawn_player(FAMILY_PARTIAL, RELATIVE_SIBLING)
+	courtier.mind.assigned_role = allocate(/datum/job/roguetown/magician)
+	courtier.allow_relatives_in_family = TRUE
+	royal.allow_relatives_in_family = TRUE
+
+	for(var/job_type in list(/datum/job/roguetown/lord, /datum/job/roguetown/lady, /datum/job/roguetown/prince, /datum/job/roguetown/suitor, /datum/job/roguetown/sultan, /datum/job/roguetown/harem))
+		royal.mind.assigned_role = allocate(job_type)
+		FT_ASSERT(SSfamilytree.familytree_is_reserved_royal(royal), "royal job must be reserved for royal flow")
+		FT_ASSERT(!SSfamilytree.familytree_is_new_family_candidate(royal), "royal job must not be a new local family candidate")
+		FT_ASSERT(!familytree_draft_estates_compatible(courtier, royal), "courtier exception must not include royal jobs")
+		FT_ASSERT(!SSfamilytree.familytree_new_family_relation_valid(courtier, royal, "sibling"), "royal job must not enter local sibling flow")
+
+	royal.mind.assigned_role = allocate(/datum/job/roguetown/hand)
+	FT_ASSERT(!SSfamilytree.familytree_is_reserved_royal(royal), "hand must remain eligible for local fallback after declining royal offer")
+	FT_ASSERT(SSfamilytree.familytree_is_new_family_candidate(royal), "hand must retain local fallback")
+	FT_ASSERT(!SSfamilytree.house_allows_relatives(SSfamilytree.ruling_family, courtier), "ruling family must not be available in ordinary draft")
+
 #undef FT_SOURCE
 #undef FT_ASSERT
 #undef FT_ASSERT_EQUAL

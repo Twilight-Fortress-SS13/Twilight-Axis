@@ -16,9 +16,9 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 	var/mob/living/howner
 	var/atom/movable/iparent
 
-	var/special_armor_penetration = null // TA EDIT
-	var/special_standard_penetration = FALSE // TA EDIT
-	var/special_integrity_factor = 1 // TA EDIT
+	var/special_armor_penetration = null // TA EDIT START
+	var/special_standard_penetration = FALSE
+	var/special_integrity_factor = 1 // TA EDIT END
 
 	/// The main place where we can draw out the pattern. Every tile entry is a list with two numbers.
 	/// The origin (0,0) is one step forward from the dir the owner is facing.
@@ -194,14 +194,14 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 			click_loc = get_turf(target)
 		if(!click_loc)
 			CRASH("Special intent with clickloc called on something that has no valid turf. Potentially used at the map's edge?")
-	process_attack()
+	return process_attack() // TA EDIT
 
 ///Main pipeline. Note that _delay() calls post_delay() after a timer.
 /datum/special_intent/proc/process_attack()
 	SHOULD_CALL_PARENT(TRUE)
 
 	if(!_do_after()) // TA EDIT
-		return // TA EDIT
+		return FALSE // TA EDIT
 	_add_log()
 	_reset()
 	affected_turfs = alist()
@@ -209,6 +209,7 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 	on_create()
 	_manage_grid()
 	apply_cooldown(cooldown)
+	return TRUE // TA EDIT
 
 /// Completely indulgent proc cus I just want to see default process_attack() have no custom code
 /datum/special_intent/proc/_add_log()
@@ -234,6 +235,8 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 	return TRUE
 
 /datum/special_intent/proc/check_reqs(mob/living/carbon/human/user, obj/item/I)
+	if(user && (user.stat || !(user.mobility_flags & MOBILITY_STAND) || !(user.mobility_flags & MOBILITY_MOVE))) // TA EDIT
+		return FALSE // TA EDIT
 	if(requires_wielding)
 		if(!length(I.gripped_intents) || !I.gripped_intents)	// We have no gripped intents at all
 			to_chat(user, span_warning("This weapon cannot use this Special at all. I should probably tell the Gods (coders)"))
@@ -402,16 +405,14 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 	if(!istype(iparent, /obj/item/rogueweapon))
 		return
 	var/obj/item/rogueweapon/W = iparent
-	// TA EDIT START
-	if(armor_only)
-		if(special_standard_penetration && (cancelled || !ta_greatsword_ready(howner, W)))
+	if(armor_only) // TA EDIT START
+		if(special_standard_penetration && (cancelled || !ta_melee_ready(howner, W)))
 			return
 		if(!QDELETED(target) && !HAS_TRAIT(target, "ethereal"))
 			target.run_armor_check(zone, d_type, damage = dam, used_weapon = W, armor_penetration = PEN_NONE, blade_dulling = bclass, intdamfactor = 1, no_debuff = TRUE)
 		return
 	if(special_standard_penetration)
-		return ta_greatsword_damage(target, W, dam, d_type, zone, bclass, no_pen, full_pen)
-	// TA EDIT END
+		return ta_melee_damage(target, W, dam, d_type, zone, bclass, no_pen, full_pen) // TA EDIT END
 	var/msg = ("<font color = '#c2663c'>[name] strikes [target] in the [span_combatsecondarybp(parse_zone(zone))]!")
 	if(ishuman(target))
 		var/mob/living/carbon/human/HT = target
@@ -956,14 +957,12 @@ SPECIALS START HERE
 /datum/special_intent/wave_swing/apply_hit(turf/T)
 	for(var/mob/living/L in T)
 		if(L != howner)
-			// TA EDIT START
-			if(special_standard_penetration)
-				if(cancelled || !ta_greatsword_ready(howner, iparent))
+			if(special_standard_penetration) // TA EDIT START
+				if(cancelled || !ta_melee_ready(howner, iparent))
 					break
-				if(!ta_greatsword_valid_target(L) || ta_wave_targets[L])
+				if(!ta_melee_valid_target(L) || ta_wave_targets[L])
 					continue
-				ta_wave_targets[L] = TRUE
-			// TA EDIT END
+				ta_wave_targets[L] = TRUE // TA EDIT END
 
 			L.apply_slowdown(slow_dur)
 			if(L.mobility_flags & MOBILITY_STAND)
