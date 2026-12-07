@@ -186,17 +186,15 @@
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron/gronn //Weakspot. //TA EDIT
 	pants = /obj/item/clothing/under/roguetown/platelegs/iron/gronn
 	if(H.mind) //TA EDIT START
-		var/weapons = list("Maul", "Minotaur Greataxe (+1 STR, -1 SPD)")
+		var/weapons = list("Maul", "Oath")
 		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
 		switch(weapon_choice)
 			if("Maul")
 				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
 				r_hand = /obj/item/rogueweapon/mace/maul
-			if("Minotaur Greataxe (+1 STR, -1 SPD)")
+			if("Oath")
 				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				H.change_stat(STATKEY_STR, 1)
-				H.change_stat(STATKEY_SPD, -1)
-				r_hand = /obj/item/rogueweapon/greataxe/steel/doublehead/minotaur
+				r_hand = /obj/item/rogueweapon/stoneaxe/oath
 	neck = /obj/item/clothing/neck/roguetown/bevor/iron/gronn //Their weakspot. Go replace it if you're a chud I guess //TA EDIT END
 	backl = /obj/item/storage/backpack/rogue/satchel/black
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
