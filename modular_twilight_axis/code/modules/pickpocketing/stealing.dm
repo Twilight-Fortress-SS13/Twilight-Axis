@@ -1,22 +1,37 @@
+#define STEAL_NOISY_ITEM_VALUE 10
+#define STEAL_NOISE_PER_ITEM 0.5
+#define STEAL_NOISE_MAX 5
+
 /proc/getSellpriceInAtom(atom/movable/movable)
 	var/sellprice_total = movable.sellprice
 	for(var/atom/movable/content in movable.contents)
 		sellprice_total += getSellpriceInAtom(content)
 	return sellprice_total
 
+/proc/getStealNoisePenalty(obj/item/container)
+	var/noisy_items = 0
+	for(var/obj/item/stored in container.get_all_contents() - container)
+		var/stored_value = stored.sellprice
+		if(istype(stored, /obj/item/roguecoin))
+			var/obj/item/roguecoin/coin = stored
+			stored_value = coin.quantity * coin.sellprice
+		if(stored_value >= STEAL_NOISY_ITEM_VALUE)
+			noisy_items++
+	return min(noisy_items * STEAL_NOISE_PER_ITEM, STEAL_NOISE_MAX)
+
 /mob/living/carbon/human/proc/canStealItem(obj/item/thing, mob/living/carbon/human/target)
 	if(!thing)
 		return FALSE
 
-	if(target.IsUnconscious() || !(target.mobility_flags & MOBILITY_STAND))
-		return TRUE
-
-	if(isclothing(thing) && target.cmode)
+	if(isclothing(thing))
 		var/obj/item/clothing/thing_clothing = thing
 		if(thing_clothing.armor)
 			for(var/armor_type in thing_clothing.armor.getList())
 				if(thing_clothing.armor.getRating(armor_type) > 0)
 					return FALSE
+
+	if(target.IsUnconscious() || !(target.mobility_flags & MOBILITY_STAND))
+		return TRUE
 
 	if(thing.wlength > WLENGTH_NORMAL)
 		return FALSE
@@ -115,9 +130,9 @@
 					if(length(stealpos) > 0)
 						var/obj/item/picked = pick(stealpos)
 
-						var/list/picked_contents = picked.get_all_contents() - picked
-						if(!target_human.IsUnconscious() && length(picked_contents) > 0)
-							stealroll -= length(picked_contents) * 0.5
+						var/noise_penalty = getStealNoisePenalty(picked)
+						if(!target_human.IsUnconscious() && noise_penalty > 0)
+							stealroll -= noise_penalty
 							to_chat(user, span_notice("My fingers find [picked], heavy with the promise of loot..."))
 							if(stealroll < targetperception)
 								var/badly_failed = stealroll < (targetperception * 0.66)
