@@ -19,9 +19,9 @@
 	subclass_stats = list(
 		STATKEY_STR = 1,
 		STATKEY_SPD = 1,
-		STATKEY_WIL = 2,
-		STATKEY_CON = 1,
-		STATKEY_INT = 2
+		STATKEY_WIL = 3,
+		STATKEY_CON = 2,
+		STATKEY_INT = -1
 	)
 	subclass_skills = list(
 		/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE,
@@ -163,7 +163,7 @@
 
 /obj/item/rogueweapon/spear/partizan/azurepick
 	name = "\"Azure Peak\""
-	desc = "Keep her at arm's length, lest you're burdened with the pain of her earnestness and her joy. That would be a final, unbearable cut."
+	desc = "A folding spear made from two daggers, capable of piercing not only steel but even a mountain."
 	force = 25
 	force_wielded = 30
 	possible_item_intents = list(/datum/intent/sword/thrust/long, /datum/intent/sword/cut/long, /datum/intent/sword/strike, /datum/intent/sword/thrust/heavy)

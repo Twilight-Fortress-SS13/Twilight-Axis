@@ -1,30 +1,14 @@
 //скелет стрелы
 /obj/item/ammo_casing/caseless/rogue/arrow/arcane
 	name = "arcane arrow"
-	desc = "An arrow woven from raw arcyne energy. It crumbles once pulled from a wound."
+	desc = "An arrow woven from raw arcyne energy. It crumbles the moment it strikes."
 	icon_state = "bronzearrow"
 	projectile_type = /obj/projectile/bullet/reusable/arrow/arcane
 	max_integrity = 8
-	var/was_embedded = FALSE
 
 /obj/item/ammo_casing/caseless/rogue/arrow/arcane/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/conjured_item, null, FALSE, null, null)
-
-/obj/item/ammo_casing/caseless/rogue/arrow/arcane/Moved()
-	. = ..()
-	if(QDELETED(src))
-		return
-	if(is_embedded)
-		was_embedded = TRUE
-	else if(was_embedded)
-		crumble()
-
-/obj/item/ammo_casing/caseless/rogue/arrow/arcane/proc/crumble()
-	if(QDELETED(src))
-		return
-	visible_message(span_warning("[src] crumbles into arcyne dust!"))
-	qdel(src)
 
 /obj/projectile/bullet/reusable/arrow/arcane
 	name = "arcane arrow"
@@ -32,14 +16,21 @@
 	icon_state = "arrow_proj"
 	damage = 50
 	armor_penetration = PEN_NONE
-	embedchance = 70
+	embedchance = 0
 	speed = 0.15
+
+/obj/projectile/bullet/reusable/arrow/arcane/handle_drop()
+	return
+
+/obj/projectile/bullet/reusable/arrow/arcane/on_hit(atom/target, blocked = FALSE)
+	. = ..()
+	QDEL_NULL(dropped)
 
 //пробивная
 /obj/item/ammo_casing/caseless/rogue/arrow/arcane/piercing
 	name = "arcane arrow of true piercing"
 	icon_state = "blacksteelarrow"
-	desc = "An arrow of arcyne energy that ignores armor entirely and always lodges in the flesh."
+	desc = "An arrow of arcyne energy that ignores armor entirely."
 	projectile_type = /obj/projectile/bullet/reusable/arrow/arcane/piercing
 
 /obj/projectile/bullet/reusable/arrow/arcane/piercing
@@ -48,7 +39,6 @@
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/arcane/piercing
 	damage = 40
 	nodamage = TRUE
-	embedchance = 0
 
 /obj/projectile/bullet/reusable/arrow/arcane/piercing/on_hit(atom/target, blocked = FALSE)
 	. = ..()
@@ -58,22 +48,14 @@
 	if(L.anti_magic_check())
 		visible_message(span_warning("[src] shatters harmlessly against [target]!"))
 		playsound(get_turf(target), 'sound/magic/magic_nulled.ogg', 100)
-		QDEL_NULL(dropped)
 		return BULLET_ACT_BLOCK
 
 	L.apply_damage(damage, BRUTE, def_zone, 0)
-
-	var/embedded = FALSE
 	if(iscarbon(L))
 		var/mob/living/carbon/C = L
 		var/obj/item/bodypart/BP = C.get_bodypart(check_zone(def_zone))
 		if(BP)
 			BP.bodypart_attacked_by(woundclass, damage, zone_precise = def_zone, crit_message = TRUE, weapon = src)
-			if(dropped && BP.add_embedded_object(dropped, FALSE, TRUE, TRUE))
-				embedded = TRUE
-				dropped = null
-	if(!embedded)
-		QDEL_NULL(dropped)
 
 //бола
 /obj/item/ammo_casing/caseless/rogue/arrow/arcane/slowing
@@ -88,15 +70,10 @@
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/arcane/slowing
 	damage = 0
 	nodamage = TRUE
-	embedchance = 0
 	trains_ranged_skill = FALSE
-
-/obj/projectile/bullet/reusable/arrow/arcane/slowing/handle_drop()
-	return
 
 /obj/projectile/bullet/reusable/arrow/arcane/slowing/on_hit(atom/target, blocked = FALSE)
 	. = ..()
-	QDEL_NULL(dropped)
 	if(!isliving(target))
 		return
 	var/mob/living/L = target
@@ -110,14 +87,12 @@
 /atom/movable/screen/alert/status_effect/debuff/arcane_snare
 	name = "Arcane Snare"
 	desc = "Arcyne bindings hold my legs. I am slower and cannot run."
-	icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
-	icon_state = "bola"
 
 /datum/status_effect/debuff/arcane_snare
 	id = "arcane_snare"
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/arcane_snare
 	effectedstats = list(STATKEY_SPD = -3)
-	duration = 30 SECONDS
+	duration = 10 SECONDS
 
 /datum/status_effect/debuff/arcane_snare/on_apply()
 	. = ..()
@@ -171,7 +146,7 @@
 
 /datum/action/cooldown/spell/arcane_arrow_summon/piercing
 	name = "Conjure Arrow of True Piercing"
-	desc = "Conjure an arrow that ignores armor entirely and always lodges in the target."
+	desc = "Conjure an arrow that ignores armor entirely."
 	arrow_type = /obj/item/ammo_casing/caseless/rogue/arrow/arcane/piercing
 	button_icon_state = "pierc"
 
@@ -255,9 +230,6 @@
 	cooldown_time = 240 SECONDS
 	associated_skill = /datum/skill/magic/arcane
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
-	button_icon_state = "arrowrain"
-	button_icon = 'modular_twilight_axis/icons/mob/actions/classuniquespells/azuremekr.dmi'
-	background_icon = 'modular_twilight_axis/icons/mob/actions/classuniquespells/azuremekr.dmi'
 
 /datum/action/cooldown/spell/arrowrain/cast(atom/cast_on)
 	. = ..()
@@ -278,7 +250,7 @@
 	id = "arrowrain"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/arrowrain
 	duration = 30 SECONDS
-	var/spread_angle = 5
+	var/spread_angle = 12
 
 /datum/status_effect/buff/arrowrain/on_apply()
 	. = ..()
@@ -452,7 +424,7 @@
 	cooldown_time = 90 SECONDS
 
 /datum/status_effect/debuff/slip_recovery/short
-	duration = 3 SECONDS
+	duration = 10 SECONDS
 
 /datum/action/cooldown/spell/weapon_technique/dagger_boost/can_cast_spell(feedback = TRUE)
 	. = ..()
