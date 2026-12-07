@@ -128,10 +128,10 @@
 	npc_min_range = 0
 	npc_max_range = 8
 	self_targetable = TRUE
-	use_chance = 50
+	use_chance = 40
 
 	var/sectors = 8
-	var/breath_delay = 1.5 SECONDS
+	var/breath_delay = 4.5 SECONDS
 	var/total_spins = 2
 
 /datum/action/cooldown/mob_cooldown/fire_breath/mass_fire/Activate(atom/target_atom)
