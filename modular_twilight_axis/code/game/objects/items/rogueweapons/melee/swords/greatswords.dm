@@ -105,7 +105,7 @@
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "FLAMBERGE")
 
-/obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel/darksteel/get_examine_highlight_status()
+/obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel/get_examine_highlight_status()
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
 
 /obj/item/rogueweapon/greatsword/grenz/flamberge/spiderflamberge
