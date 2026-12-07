@@ -9,7 +9,7 @@
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
 	cmode_music = 'sound/music/combat_blackoak.ogg'
 	subclass_languages = list(/datum/language/oldazurian)
-	traits_applied = list(TRAIT_AZURENATIVE, TRAIT_OUTDOORSMAN, TRAIT_DUALWIELDER)
+	traits_applied = list(TRAIT_OUTDOORSMAN, TRAIT_DUALWIELDER)
 	subclass_spells = list(
 		/datum/action/cooldown/spell/weapon_technique/spear_sweep,
 		/datum/action/cooldown/spell/weapon_technique/spear_charge,
@@ -92,7 +92,7 @@
 		/datum/action/cooldown/spell/arcane_arrow_summon/slowing
 	)
 	subclass_languages = list(/datum/language/oldazurian)
-	traits_applied = list(TRAIT_AZURENATIVE, TRAIT_OUTDOORSMAN, TRAIT_DODGEEXPERT)
+	traits_applied = list(TRAIT_OUTDOORSMAN, TRAIT_DODGEEXPERT)
 	subclass_stats = list(
 		STATKEY_SPD = 2,
 		STATKEY_WIL = 1,
