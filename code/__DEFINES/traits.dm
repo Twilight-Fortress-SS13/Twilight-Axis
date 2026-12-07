@@ -525,7 +525,7 @@
 #define TRAIT_NO_RUNECHAT_ANIMATION "No Runechat Animation"
 #define TRAIT_OATHBREAKER "Oathbreaker"
 #define TRAIT_MAGIC_SHIELD "Projectile Reflection"
-#define TRAIT_BLOODRAIDER "Bloodraider"
+#define TRAIT_BLOODRAIDER "Blood Raider"
 // If you want description to show up you gotta have the trait name defined BEFORE this lol
 
 GLOBAL_LIST_INIT(roguetraits, list(
