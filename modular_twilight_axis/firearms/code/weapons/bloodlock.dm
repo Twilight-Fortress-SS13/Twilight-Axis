@@ -31,6 +31,8 @@
 	var/bloodlock_loss_timer
 	var/previous_maxbloodpool = 0
 	var/last_slot
+	var/next_bloodmark = 0
+	var/bloodmark_cooldown = 30 SECONDS
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock/shoot_live_shot(mob/living/user as mob|obj, pointblank = 0, mob/pbtarget = null, message = 1)
 	fire_sound = pickweight(weighted_fire_sound)
@@ -39,7 +41,34 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "GUN")
+	RegisterSignal(src, COMSIG_PROJECTILE_ON_HIT, PROC_REF(onBloodlockHit))
 	addtimer(CALLBACK(src, PROC_REF(bloodlock_random_phrase)), BLOODLOCK_PHRASE_TIME)
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock/proc/onBloodlockHit(datum/source, atom/movable/firer, atom/target, angle)
+	SIGNAL_HANDLER
+	if(!isliving(firer) || !isliving(target) || firer == target)
+		return
+	if(!HAS_TRAIT(firer, TRAIT_BLOODRAIDER))
+		return
+
+	var/mob/living/victim = target
+	if(victim.stat == DEAD || HAS_TRAIT(victim, TRAIT_BLOODRAIDER))
+		return
+
+	if(world.time < next_bloodmark)
+		firer.balloon_alert(firer, "mark recharging")
+		return
+
+	next_bloodmark = world.time + bloodmark_cooldown
+	victim.apply_status_effect(/datum/status_effect/debuff/bloodmark, firer)
+	addtimer(CALLBACK(src, PROC_REF(onBloodmarkReady), WEAKREF(firer)), bloodmark_cooldown)
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock/proc/onBloodmarkReady(datum/weakref/shooter_ref)
+	var/mob/living/shooter = shooter_ref?.resolve()
+	if(!shooter || QDELETED(shooter) || shooter.stat == DEAD)
+		return
+
+	shooter.balloon_alert(shooter, "<font color='#ac0000'>mark ready</font>")
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock/get_examine_highlight_status()
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)

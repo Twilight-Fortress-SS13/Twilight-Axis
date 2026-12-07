@@ -2,14 +2,14 @@
 
 /datum/advclass/wretch/twilight_bloodraider
 	name = "\"Bloodlock\" Raider"
-	tutorial = "Not every loyal daughter of the Spider Queen is sent to the surface with a banner. Some are sent with a gift. Her blessing runs in your veins, thirsting, and in your hands lies a bloodlock rifle, a weapon forged in the deep forges of the Underdark that will not fire without the vitae you feed it. You hunt for Her above the sun-drenched lands, and the surface-dwellers call you a monster. For now, that is a fair price."
+	tutorial = "Not every loyal daughter of the Spider Queen is sent to the surface for coin. Some are sent with a gift. Her blessing runs in your veins, thirsting, and in your hands lies a bloodlock rifle, a weapon forged in the deep forges of the Underdark that will not fire without the vitae you feed it. You hunt for Her above the sun-drenched lands, and the surface-dwellers call you a monster. For now, that is a fair price. Let your sworn blade cut that thread, and the blood it spills will come back to you."
 	forbidden_races = list(RACES_ANTHRAX)
 	outfit = /datum/outfit/job/roguetown/wretch/twilight_bloodraider
 	cmode_music = sound("modular_twilight_axis/firearms/sound/music/combat_bloodraider.ogg")
 	maximum_possible_slots = 1
 	class_select_category = CLASS_CAT_RACIAL
 	category_tags = list(CTAG_WRETCH)
-	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_ARCYNE, TRAIT_BLOODRAIDER)
+	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_ARCYNE, TRAIT_DARKVISION, TRAIT_NOHUNGER, TRAIT_NOBREATH, TRAIT_NASTY_EATER, TRAIT_NOSLEEP, TRAIT_UNLYCKERABLE, TRAIT_VAMPBITE, TRAIT_BLOODRAIDER)
 	subclass_stats = list(
 		STATKEY_WIL = 2,
 		STATKEY_SPD = 2,
@@ -63,14 +63,6 @@
 
 	H.set_patron(/datum/patron/inhumen/zizo)
 
-	ADD_TRAIT(H, TRAIT_NOHUNGER, "bloodraider")
-	ADD_TRAIT(H, TRAIT_NOBREATH, "bloodraider")
-	ADD_TRAIT(H, TRAIT_VAMPBITE, "bloodraider")
-	ADD_TRAIT(H, TRAIT_NASTY_EATER, "bloodraider")
-	ADD_TRAIT(H, TRAIT_DARKVISION, "bloodraider")
-	ADD_TRAIT(H, TRAIT_NOSLEEP, "bloodraider")
-	ADD_TRAIT(H, TRAIT_UNLYCKERABLE, "bloodraider")
-
 	H.maxbloodpool = 3500
 	H.hud_used?.shutdown_bloodpool()
 	H.hud_used?.initialize_bloodpool()
@@ -85,11 +77,9 @@
 	SIGNAL_HANDLER
 	drinker.adjust_bloodpool(VITAE_PER_DRINK)
 
-#undef VITAE_PER_DRINK
-
 /datum/advclass/wretch/twilight_bloodraider_paladin
 	name = "\"Webbound\" Baneblade"
-	tutorial = "Where common Baneblades swear by coin, you swore by blood. The Queen's priestesses bound a gift into your veins and a great spider to your saddle, and in exchange you march wherever Her will points. The surface knows you as a warrior who will not tire and does not bleed as it should. Her enemies know you as a debt collector."
+	tutorial = "Where common Baneblades swear by coin, you swore by blood. The Queen's priestesses bound a gift into your veins and a great spider to your saddle, and in exchange you march wherever Her will points. The surface knows you as a warrior who will not tire and does not bleed as it should. Her enemies know you as a debt collector. Your blade drinks, and the raider who marked it feeds on what you spill."
 	forbidden_races = list(RACES_ANTHRAX)
 	outfit = /datum/outfit/job/roguetown/wretch/twilight_bloodraider_paladin
 	cmode_music = sound("modular_twilight_axis/firearms/sound/music/combat_bloodraider.ogg")
@@ -122,7 +112,7 @@
 		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 		/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN,
 	)
-	extra_context = "This subclass is race-restricted to the Dark Elf species."
+	extra_context = "This subclass is race-restricted to the Dark Elf species, and can pick between two bonuses; an extra level to Athletics, or a rideable mount."
 
 /datum/outfit/job/roguetown/wretch/twilight_bloodraider_paladin/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -144,10 +134,10 @@
 		/obj/item/roguekey/mercenary = 1,
 		/obj/item/rope/chain = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
-		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
 		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
 		/obj/item/rogueweapon/scabbard/sheath)
 	if(H.mind)
+		H.set_patron(/datum/patron/inhumen/zizo)
 		var/riding = list("Spidertamer (Tameable Spider Mount)", "Shroomwalker (+I to Athletics)")
 		var/ridingchoice = tgui_input_list(H, "Choose your TRAVELBOON.", "ROAM ABROAD AND ROAM FAR.", riding)
 		switch(ridingchoice)
@@ -156,9 +146,9 @@
 			if("Shroomwalker (+I to Athletics)")
 				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
 
-	H.set_patron(/datum/patron/inhumen/zizo)
-
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_2)	//Capped to T2 miracles.
 
 	bountychoice_bloodraider_paladin(H)
+
+#undef VITAE_PER_DRINK
