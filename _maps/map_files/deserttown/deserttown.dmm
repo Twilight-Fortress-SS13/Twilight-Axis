@@ -30924,6 +30924,14 @@
 	pixel_x = 0;
 	pixel_y = 4
 	},
+/obj/item/carvedwood/figurine{
+	pixel_x = 11;
+	pixel_y = 2
+	},
+/obj/item/carvedwood/figurineelf{
+	pixel_x = -8;
+	pixel_y = 13
+	},
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/town/roofs/desert)
 "fkI" = (
@@ -40929,6 +40937,10 @@
 	},
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/town/bath/desert)
+"gSq" = (
+/obj/structure/flora/roguegrass/desertgrass,
+/turf/open/floor/rogue/lightpath,
+/area/rogue/outdoors/desertdeep)
 "gSr" = (
 /turf/open/floor/rogue/deserttile{
 	icon_state = "tilewhitebluespecial";
@@ -51989,6 +52001,10 @@
 	},
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/town/manor/desert)
+"iJC" = (
+/obj/structure/flora/junglebush/desertbush,
+/turf/open/floor/rogue/dunes,
+/area/rogue/outdoors/desertdeepwest/above)
 "iJF" = (
 /obj/structure/table/wood/large_table/north_east,
 /obj/item/reagent_containers/glass/bucket,
@@ -56489,6 +56505,10 @@
 	},
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/shop/desert)
+"jwG" = (
+/mob/living/simple_animal/pet/cat,
+/turf/open/floor/rogue/desert_grass,
+/area/rogue/outdoors/town/desert)
 "jwH" = (
 /obj/effect/decal/cobbleedge{
 	icon_state = "borderfall";
@@ -63028,6 +63048,10 @@
 	},
 /turf/open/floor/rogue/greenstone/runed,
 /area/rogue/indoors/town/magician/desert)
+"kCu" = (
+/obj/structure/flora/junglebush/desertbush,
+/turf/open/floor/rogue/dunes,
+/area/rogue/outdoors/desertdeep)
 "kCA" = (
 /obj/item/natural/rock,
 /turf/open/floor/rogue/darkpath,
@@ -63671,6 +63695,7 @@
 	pixel_y = 10
 	},
 /obj/machinery/light/rogue/candle,
+/obj/item/carvedwood/ashtray,
 /turf/open/floor/rogue/ruinedwood/spiral{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
@@ -71009,6 +71034,11 @@
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/desertdark)
+"lUx" = (
+/obj/structure/closet/crate/chest/wicker,
+/obj/item/carvedwood/beaver,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/outdoors/town/desert)
 "lUz" = (
 /obj/machinery/light/rogue/firebowl/church,
 /turf/open/floor/rogue/concrete,
@@ -81815,6 +81845,10 @@
 	},
 /turf/open/lava/nosmooth,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
+"nJH" = (
+/mob/living/simple_animal/pet/cat,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/outdoors/town/desert)
 "nJI" = (
 /obj/structure/chair/stool/rogue{
 	pixel_x = -2;
@@ -86888,6 +86922,10 @@
 	},
 /turf/open/floor/rogue/AzureSand,
 /area/rogue/outdoors/rtfield/eora)
+"oxA" = (
+/mob/living/simple_animal/pet/cat,
+/turf/open/floor/rogue/dunes,
+/area/rogue/outdoors/desert)
 "oxB" = (
 /obj/structure/flora/ausbushes/lavendergrass,
 /turf/open/floor/rogue/desert_grass,
@@ -104270,6 +104308,13 @@
 	},
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/outdoors/caves)
+"rqY" = (
+/obj/structure/flora/roguegrass/water/reeds{
+	pixel_x = -1;
+	pixel_y = 3
+	},
+/turf/open/water/pond,
+/area/rogue/outdoors/desertdeep)
 "rrc" = (
 /obj/structure/fluff/statue/knight/interior,
 /turf/open/floor/rogue/church,
@@ -105887,6 +105932,13 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/inq/basement)
+"rEF" = (
+/obj/structure/flora/roguegrass/water/reeds{
+	pixel_x = 5;
+	pixel_y = 7
+	},
+/turf/open/water/pond,
+/area/rogue/outdoors/desertdeep)
 "rEG" = (
 /obj/structure/bed/rogue/shit,
 /mob/living/carbon/human/species/human/northern/bum/ambush,
@@ -109448,6 +109500,13 @@
 /obj/item/roguegem/random,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/licharena/bossroom)
+"skA" = (
+/obj/structure/flora/roguetree/palm{
+	pixel_x = -33;
+	pixel_y = 10
+	},
+/turf/open/floor/rogue/desert_grass,
+/area/rogue/outdoors/desertdeep)
 "skC" = (
 /obj/machinery/light/rogue/candle/blue{
 	pixel_y = -30;
@@ -123495,6 +123554,13 @@
 	icon_state = "tiledrab2"
 	},
 /area/rogue/indoors/town/desert/warden)
+"uwk" = (
+/obj/structure/flora/roguetree/palm{
+	icon_state = "palm2"
+	},
+/obj/structure/flora/roguegrass,
+/turf/open/floor/rogue/desert_grass,
+/area/rogue/outdoors/desertdeep)
 "uwm" = (
 /obj/effect/landmark/start/villager,
 /turf/open/floor/rogue/lightpath,
@@ -127878,6 +127944,10 @@
 	dir = 1;
 	pixel_y = 5
 	},
+/obj/item/carvedwood/ashtray{
+	pixel_x = 10;
+	pixel_y = 6
+	},
 /turf/open/floor/carpet/red,
 /area/rogue/indoors/town/desert)
 "vhu" = (
@@ -129192,6 +129262,9 @@
 /obj/item/rogueweapon/shield/tower/raneshen,
 /turf/open/floor/rogue/woodturned,
 /area/rogue/indoors/town/garrison/desert)
+"vuo" = (
+/turf/open/water/pond,
+/area/rogue/outdoors/desertdeep)
 "vus" = (
 /obj/structure/flora/ausbushes/fullgrass,
 /turf/open/floor/rogue/desert_grass,
@@ -418026,7 +418099,7 @@ xUA
 kab
 lxM
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -418351,7 +418424,7 @@ xUA
 xUA
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -418653,14 +418726,14 @@ xUA
 toA
 xUA
 xUA
+qKl
 xUA
 xUA
 xUA
-xUA
-xUA
+qKl
 toA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -418974,12 +419047,12 @@ kab
 wGe
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xSf
 xUA
-xUA
+qKl
 xUA
 mvp
 xUA
@@ -419272,14 +419345,14 @@ xUA
 toA
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 kab
 wGe
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -419593,7 +419666,7 @@ lxM
 xUA
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 kab
@@ -420214,18 +420287,18 @@ xUA
 xUA
 xUA
 xUA
-xUA
+qKl
 xUA
 kab
 wGe
 xUA
 xUA
 xUA
+qKl
 xUA
 xUA
-xUA
-xUA
-xUA
+qKl
+qKl
 xUA
 xUA
 lak
@@ -420866,7 +420939,7 @@ xUA
 jNF
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 hdV
@@ -421176,7 +421249,7 @@ aDO
 xUA
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -421807,7 +421880,7 @@ xUA
 xUA
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -422105,10 +422178,10 @@ xUA
 xUA
 toA
 xUA
+qKl
+qKl
 xUA
-xUA
-xUA
-xUA
+iJC
 xUA
 xUA
 xUA
@@ -422422,7 +422495,7 @@ xUA
 xUA
 xUA
 xUA
-xUA
+qKl
 lak
 xUA
 xUA
@@ -422715,7 +422788,7 @@ xUA
 hxe
 aDO
 xUA
-xUA
+qKl
 xUA
 xUA
 npq
@@ -423053,7 +423126,7 @@ xUA
 xUA
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -423338,7 +423411,7 @@ xUA
 xUA
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -423352,7 +423425,7 @@ lak
 nuO
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -423366,7 +423439,7 @@ xUA
 xUA
 qWW
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -423663,10 +423736,10 @@ lak
 lak
 lak
 lak
+qKl
 xUA
 xUA
-xUA
-xUA
+qKl
 toA
 xUA
 xUA
@@ -423966,7 +424039,7 @@ xUA
 xSf
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -423982,7 +424055,7 @@ xUA
 kab
 wGe
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -424297,7 +424370,7 @@ lxM
 xUA
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -424600,7 +424673,7 @@ nuO
 nuO
 lak
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -424612,7 +424685,7 @@ xUA
 toA
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 kab
@@ -424915,11 +424988,11 @@ xUA
 xUA
 xUA
 xUA
+qKl
 xUA
 xUA
 xUA
-xUA
-lak
+alF
 xUA
 kab
 wGe
@@ -424929,7 +425002,7 @@ xUA
 xUA
 xUA
 xUA
-xUA
+qKl
 xUA
 qWW
 xUA
@@ -425229,7 +425302,7 @@ xUA
 xUA
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -425237,7 +425310,7 @@ xUA
 kab
 lxM
 xUA
-xUA
+iJC
 xUA
 xUA
 xUA
@@ -425265,7 +425338,7 @@ xUA
 xUA
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -425539,7 +425612,7 @@ lak
 nuO
 nuO
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -425550,11 +425623,11 @@ xUA
 xUA
 xUA
 xUA
+qKl
 xUA
 xUA
 xUA
-xUA
-xUA
+qKl
 xUA
 qWW
 xUA
@@ -425852,7 +425925,7 @@ xUA
 nuO
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -425884,7 +425957,7 @@ xUA
 hxe
 aDO
 xUA
-xUA
+qKl
 xUA
 hxe
 aDO
@@ -425896,7 +425969,7 @@ lak
 nuO
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 xUA
@@ -426168,7 +426241,7 @@ xUA
 lak
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 arw
@@ -426180,7 +426253,7 @@ arw
 xUA
 xUA
 xUA
-xUA
+qKl
 xUA
 xUA
 mQK
@@ -426201,7 +426274,7 @@ tIg
 aDO
 xUA
 xUA
-xUA
+qKl
 nuO
 lak
 lak
@@ -426807,7 +426880,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -426818,7 +426891,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -426829,13 +426902,13 @@ ezD
 vmB
 hke
 mVA
-mVA
+iaB
 mVA
 mVA
 mZz
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -427105,7 +427178,7 @@ lak
 xUA
 xUA
 xUA
-xUA
+qKl
 arw
 ipd
 ipd
@@ -427115,7 +427188,7 @@ iHE
 iHE
 ipd
 vUf
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -427430,7 +427503,7 @@ iKu
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -427444,7 +427517,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -427747,13 +427820,13 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 uuA
 wNL
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -428061,7 +428134,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -428708,7 +428781,7 @@ mVA
 mVA
 rBK
 mVA
-mVA
+iaB
 mVA
 mVA
 ydN
@@ -429008,7 +429081,7 @@ mVA
 mVA
 mVA
 mVA
-vmB
+gSq
 vmB
 kin
 wSV
@@ -429635,11 +429708,11 @@ eLk
 mVA
 mVA
 mVA
-mVA
+iaB
 bfN
 wAE
 mVA
-mVA
+iaB
 mVA
 mVA
 tFu
@@ -429944,7 +430017,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -430546,7 +430619,7 @@ ezD
 ezD
 vmB
 mVA
-mVA
+kCu
 mVA
 vmB
 mVA
@@ -430877,13 +430950,13 @@ mVA
 qsg
 crT
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
 mWe
 mVA
-mVA
+iaB
 mVA
 vmB
 mVA
@@ -431191,7 +431264,7 @@ mWe
 mVA
 qKy
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -431199,7 +431272,7 @@ mVA
 mVA
 vmB
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -431827,7 +431900,7 @@ mVA
 xRZ
 wNL
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -432143,7 +432216,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -432451,7 +432524,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -432761,7 +432834,7 @@ mVA
 vmB
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -433378,7 +433451,7 @@ isT
 isT
 isT
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -433698,7 +433771,7 @@ mVA
 vmB
 mVA
 mVA
-mVA
+iaB
 mVA
 kin
 wAE
@@ -434016,7 +434089,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -434636,7 +434709,7 @@ mVA
 kin
 wSV
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -434950,7 +435023,7 @@ kin
 wAE
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -436159,7 +436232,7 @@ iaB
 mVA
 mVA
 mVA
-mVA
+kCu
 mVA
 mVA
 mVA
@@ -436514,7 +436587,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -436751,7 +436824,7 @@ mVA
 xRZ
 wNL
 mVA
-mVA
+kCu
 mVA
 mVA
 mVA
@@ -437383,7 +437456,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+kCu
 mVA
 mVA
 mVA
@@ -437711,7 +437784,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+kCu
 mVA
 uuA
 wNL
@@ -438653,7 +438726,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+kCu
 mVA
 mVA
 mVA
@@ -442391,17 +442464,17 @@ mVA
 mVA
 mVA
 mVA
+kCu
+mVA
+isT
+isT
+isT
+isT
+isT
+isT
 mVA
 mVA
-isT
-isT
-isT
-isT
-isT
-isT
-mVA
-mVA
-mVA
+kCu
 mVA
 mVA
 mVA
@@ -443634,7 +443707,7 @@ ezD
 mVA
 mVA
 mVA
-mVA
+kCu
 mVA
 mVA
 mVA
@@ -444551,7 +444624,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+kCu
 iaB
 mVA
 mVA
@@ -444591,7 +444664,7 @@ mVA
 mWe
 mVA
 mVA
-mVA
+kCu
 mVA
 mVA
 bWH
@@ -445492,10 +445565,10 @@ uuA
 wNL
 mVA
 mVA
+kCu
 mVA
 mVA
-mVA
-mVA
+kCu
 mVA
 vmB
 ezD
@@ -446447,7 +446520,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+kCu
 mVA
 mVA
 mVA
@@ -448333,7 +448406,7 @@ isT
 isT
 mVA
 mVA
-mVA
+kCu
 mVA
 mVA
 mVA
@@ -449541,7 +449614,7 @@ mVA
 mVA
 iaB
 mVA
-mVA
+kCu
 mVA
 ydN
 ydN
@@ -449751,7 +449824,7 @@ qBA
 rcP
 eMy
 eMy
-eMy
+oxA
 eMy
 eMy
 eMy
@@ -451348,9 +451421,9 @@ eMy
 eMy
 eMy
 eMy
+jZt
 eMy
-eMy
-eMy
+jZt
 eMy
 vld
 eMy
@@ -451970,11 +452043,11 @@ eMy
 eMy
 lyB
 qZO
+jZt
 eMy
 eMy
 eMy
-eMy
-eMy
+jZt
 eMy
 eMy
 eMy
@@ -452300,7 +452373,7 @@ eMy
 dQA
 eMy
 eMy
-eMy
+jZt
 eMy
 qBB
 cRY
@@ -452910,7 +452983,7 @@ eMy
 eMy
 eMy
 eMy
-eMy
+jZt
 eMy
 eMy
 eMy
@@ -453548,7 +453621,7 @@ iVe
 dQA
 aDz
 aDz
-eMy
+jZt
 eMy
 eMy
 fDF
@@ -454162,7 +454235,7 @@ eMy
 eMy
 eMy
 eMy
-eMy
+jZt
 eMy
 gCG
 gCG
@@ -454796,7 +454869,7 @@ eMy
 eMy
 eMy
 eMy
-eMy
+jZt
 eMy
 eMy
 dQA
@@ -455738,7 +455811,7 @@ dyK
 xHv
 eMy
 eMy
-eMy
+jZt
 eMy
 eMy
 nGY
@@ -456984,7 +457057,7 @@ dyK
 dQA
 dQA
 eMy
-eMy
+jZt
 eMy
 eMy
 eMy
@@ -457298,8 +457371,8 @@ qgO
 dQA
 eMy
 eMy
-eMy
-eMy
+jZt
+jZt
 eMy
 eMy
 eMy
@@ -458228,7 +458301,7 @@ aEJ
 xZv
 eMy
 dQA
-eMy
+jZt
 dQA
 dQA
 dyK
@@ -459480,7 +459553,7 @@ dQA
 dyK
 dQA
 eMy
-eMy
+jZt
 eMy
 nwM
 atX
@@ -459793,7 +459866,7 @@ hys
 dQA
 eMy
 eMy
-eMy
+jZt
 atX
 pSl
 nph
@@ -460415,7 +460488,7 @@ dyK
 dyK
 eMy
 eMy
-eMy
+jZt
 eMy
 dQA
 atX
@@ -460720,7 +460793,7 @@ eMy
 eMy
 eMy
 eMy
-eMy
+jZt
 eMy
 dQA
 dQA
@@ -461034,10 +461107,10 @@ eMy
 eMy
 eMy
 eMy
+jZt
 eMy
 eMy
-eMy
-eMy
+jZt
 eMy
 eMy
 dQA
@@ -461341,14 +461414,14 @@ eMy
 eMy
 eMy
 eMy
-eMy
+jZt
 eMy
 eMy
 dQA
 dQA
 eMy
 eMy
-eMy
+jZt
 eMy
 eMy
 dQA
@@ -461650,7 +461723,7 @@ eMy
 vah
 qZO
 eMy
-eMy
+jZt
 eMy
 eMy
 eMy
@@ -461661,7 +461734,7 @@ dQA
 dQA
 eMy
 eMy
-eMy
+jZt
 eMy
 eMy
 dQA
@@ -462540,8 +462613,8 @@ atX
 atX
 atX
 icQ
+lUx
 bep
-ntY
 atX
 hdv
 nUW
@@ -462584,7 +462657,7 @@ eMy
 eMy
 eMy
 eMy
-eMy
+jZt
 eMy
 dyK
 dQA
@@ -462595,7 +462668,7 @@ dyK
 dQA
 eMy
 eMy
-eMy
+jZt
 eMy
 eMy
 eMy
@@ -462893,7 +462966,7 @@ eMy
 eMy
 eMy
 eMy
-eMy
+jZt
 eMy
 eMy
 eMy
@@ -463198,7 +463271,7 @@ eMy
 eMy
 eMy
 eMy
-eMy
+jZt
 eMy
 eMy
 eMy
@@ -463217,9 +463290,9 @@ eMy
 eMy
 eMy
 eMy
+jZt
 eMy
-eMy
-eMy
+jZt
 eMy
 eMy
 eMy
@@ -463506,6 +463579,9 @@ qBA
 rcP
 eMy
 eMy
+jZt
+eMy
+jZt
 eMy
 eMy
 eMy
@@ -463513,10 +463589,7 @@ eMy
 eMy
 eMy
 eMy
-eMy
-eMy
-eMy
-eMy
+jZt
 eMy
 dQA
 dQA
@@ -463525,7 +463598,7 @@ wPa
 dQA
 eMy
 eMy
-eMy
+jZt
 eMy
 eFt
 eMy
@@ -464128,7 +464201,7 @@ eMy
 eMy
 eMy
 eMy
-eMy
+jZt
 eMy
 eMy
 eMy
@@ -464136,7 +464209,7 @@ dQA
 dQA
 dyK
 eMy
-eMy
+jZt
 cRY
 eMy
 cRY
@@ -464147,12 +464220,12 @@ eMy
 eMy
 eMy
 eMy
+jZt
 eMy
 eMy
 eMy
 eMy
-eMy
-eMy
+jZt
 eMy
 eMy
 eMy
@@ -465377,7 +465450,7 @@ rcP
 eMy
 eMy
 eMy
-eMy
+jZt
 eMy
 dyK
 dyK
@@ -465691,9 +465764,9 @@ eMy
 eMy
 eMy
 eMy
+jZt
 eMy
-eMy
-cRY
+svm
 eMy
 atX
 fqb
@@ -466000,7 +466073,7 @@ eMy
 eMy
 eMy
 eMy
-eMy
+jZt
 eMy
 eMy
 eMy
@@ -468790,7 +468863,7 @@ tsQ
 mRT
 atX
 bKs
-bep
+nJH
 ljE
 bep
 icQ
@@ -476578,7 +476651,7 @@ aQR
 iZc
 rrW
 mlr
-uYq
+jwG
 uYq
 jUo
 bep
@@ -482020,7 +482093,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 ydN
@@ -482329,7 +482402,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -482635,11 +482708,11 @@ wNL
 mVA
 mVA
 mVA
+iaB
 mVA
 mVA
 mVA
-mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -482949,7 +483022,7 @@ mVA
 mVA
 sIJ
 mVA
-mVA
+iaB
 mVA
 mVA
 rBK
@@ -482957,7 +483030,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -483255,7 +483328,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 xRZ
@@ -483268,7 +483341,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+kCu
 mVA
 mVA
 mVA
@@ -483573,9 +483646,9 @@ uuA
 wNL
 mVA
 mVA
+iaB
 mVA
-mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -483883,14 +483956,14 @@ mVA
 mVA
 mVA
 mVA
+iaB
 mVA
 mVA
 mVA
 mVA
 mVA
-mVA
-mVA
-mVA
+iaB
+iaB
 mVA
 mVA
 mVA
@@ -484197,12 +484270,12 @@ mVA
 mVA
 mVA
 mVA
+eWR
+uwk
+eWR
+iaB
 mVA
-mVA
-mVA
-mVA
-mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -484506,17 +484579,17 @@ xRZ
 wNL
 mVA
 mVA
+iaB
+mVA
+eWR
+gro
+vuo
+rEF
+mzU
 mVA
 mVA
 mVA
-mVA
-mVA
-mVA
-mVA
-mVA
-mVA
-mVA
-mVA
+iaB
 mVA
 isT
 isT
@@ -484818,17 +484891,17 @@ wNL
 mVA
 mVA
 mVA
+kCu
 mVA
+mzU
+mzU
+rqY
+vuo
+vuo
+mzU
 mVA
-mVA
-mVA
-mVA
-mVA
-mVA
-mVA
-mVA
-mVA
-mVA
+iaB
+iaB
 mVA
 mVA
 mVA
@@ -485133,13 +485206,13 @@ sIJ
 mVA
 mVA
 mVA
+skA
+eWR
+gro
+mzU
 mVA
 mVA
-mVA
-mVA
-mVA
-mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -485447,10 +485520,10 @@ mVA
 mVA
 mVA
 mVA
+mzU
+vry
 mVA
-mVA
-mVA
-mVA
+kCu
 mVA
 mVA
 mVA
@@ -485757,12 +485830,12 @@ mVA
 mVA
 mVA
 mVA
+iaB
+mVA
+iaB
 mVA
 mVA
-mVA
-mVA
-mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -486067,17 +486140,17 @@ mVA
 mVA
 mVA
 mVA
+iaB
 mVA
 mVA
 mVA
-mVA
-mVA
+iaB
 mVA
 mVA
 mVA
 mVA
 fsq
-mVA
+iaB
 mVA
 ydN
 ydN
@@ -486693,10 +486766,10 @@ mVA
 mVA
 mVA
 mVA
+iaB
 mVA
 mVA
-mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -487013,7 +487086,7 @@ mVA
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
@@ -487634,7 +487707,7 @@ wSV
 mVA
 mVA
 mVA
-mVA
+iaB
 mVA
 mVA
 mVA
