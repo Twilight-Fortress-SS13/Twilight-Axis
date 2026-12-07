@@ -6,7 +6,7 @@
 	density = FALSE
 	opacity = TRUE
 	mouse_opacity = 0
-	max_integrity = 10
+	max_integrity = 10000
 	layer = 4.1
 	plane = FLOOR_PLANE
 	blade_dulling = DULLING_CUT
