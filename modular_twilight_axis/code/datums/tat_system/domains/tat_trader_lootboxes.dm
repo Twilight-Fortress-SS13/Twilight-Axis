@@ -200,7 +200,6 @@ GLOBAL_LIST_INIT(tat_trader_lootbox_medium_base_pool, list(
 	/obj/item/rogueweapon/spear/psyspear/old = 6,
 	/obj/item/rogueweapon/stoneaxe/battle = 6,
 	/obj/item/rogueweapon/stoneaxe/battle/steppesman/chupa = 3,
-	/obj/item/rogueweapon/stoneaxe/oath = 1,
 	/obj/item/rogueweapon/stoneaxe/woodcut/troll = 6,
 	/obj/item/rogueweapon/sword/cutlass = 6,
 	/obj/item/rogueweapon/sword/falx = 6,
