@@ -11,9 +11,9 @@
 	traits_applied = list(TRAIT_HEAVYARMOR)
 	subclass_stats = list(
 		STATKEY_CON = 3,
-		STATKEY_WIL = 3,
-		STATKEY_STR = 2, //Should give minimum required stats to use Zweihander
-		STATKEY_PER = 1,
+		STATKEY_WIL = 1, //2
+		STATKEY_STR = 2, //(4) Should give minimum required stats to use Zweihander
+		STATKEY_PER = 1, //2
 		STATKEY_SPD = -1 //They get heavy armor now + sword option; so lower speed.
 	)
 	subclass_skills = list(
@@ -39,6 +39,7 @@
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
 	if(H.mind)
+		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/grenzel_discipline) //TA Addition
 		var/weapons = list("Zweihander", "Kriegmesser & Buckler")
 		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		switch(weapon_choice)

@@ -250,6 +250,10 @@ GLOBAL_LIST_INIT(npc_skipped_spells, list(
 /datum/magic_aspect/pseudo/desertrider
 	name = "Desert Rider"
 
+//TA addition
+/datum/magic_aspect/pseudo/grenzel/doppelsoldner
+	name = "Doppelsoldner"
+
 /datum/magic_aspect/pseudo/berserker
 	name = "Berserker"
 
