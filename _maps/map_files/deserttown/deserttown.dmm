@@ -10829,14 +10829,6 @@
 "bRL" = (
 /turf/closed/wall/mineral/rogue/sandbrick,
 /area/rogue/outdoors/desert)
-"bRO" = (
-/obj/structure/bed/rogue/shit,
-/obj/effect/spawner/lootdrop/general_loot_mid,
-/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
-/turf/open/floor/rogue/cobble/mossy{
-	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
-	},
-/area/rogue/under/cave)
 "bRQ" = (
 /obj/structure/mineral_door/wood/deadbolt{
 	dir = 1;
@@ -20453,6 +20445,15 @@
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/tile/bath,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
+"dux" = (
+/obj/structure/winch{
+	gid = "Kost1";
+	redstone_id = "Kost1"
+	},
+/turf/open/floor/rogue/concrete{
+	color = "#d4ffcf"
+	},
+/area/rogue/under/cave/dwarffortress)
 "duz" = (
 /obj/item/reagent_containers/glass/bucket/pot/copper,
 /obj/effect/decal/cobbleedge{
@@ -20771,6 +20772,12 @@
 /obj/structure/flora/roguegrass,
 /obj/structure/flora/ausbushes/ywflowers,
 /turf/open/floor/rogue/desert_grass,
+/area/rogue/outdoors/town/desert)
+"dxN" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 1
+	},
+/turf/open/floor/rogue/darkpath,
 /area/rogue/outdoors/town/desert)
 "dxQ" = (
 /obj/structure/flora/ausbushes/fullgrass,
@@ -23376,6 +23383,14 @@
 /obj/machinery/light/rogue/firebowl/church,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/desertdark/north)
+"dUc" = (
+/obj/structure/bed/rogue/shit,
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/turf/open/floor/rogue/cobble/mossy{
+	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
+	},
+/area/rogue/under/cave)
 "dUd" = (
 /obj/item/natural/rock/desert{
 	pixel_x = 6;
@@ -31963,8 +31978,8 @@
 /area/rogue/outdoors/town/desert)
 "ftU" = (
 /obj/structure/gate/bars{
-	gid = "keepin1";
-	redstone_id = "keepindesert2"
+	gid = "Kost1";
+	redstone_id = "Kost1"
 	},
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/dwarffortress)
@@ -32693,7 +32708,6 @@
 /area/rogue/indoors/town/physician/desert)
 "fAR" = (
 /obj/structure/closet/crate/chest/wicker,
-/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /obj/effect/spawner/lootdrop/general_loot_low,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave)
@@ -33520,6 +33534,13 @@
 	},
 /turf/closed/wall/mineral/rogue/sandstone,
 /area/rogue/indoors/town/magician/desert)
+"fHS" = (
+/obj/effect/decal/duneedge{
+	dir = 8
+	},
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/outdoors/town/desert)
 "fHT" = (
 /obj/structure/table/wood/poor/alt,
 /obj/effect/spawner/lootdrop/general_loot_low,
@@ -39526,10 +39547,6 @@
 /mob/living/carbon/human/species/human/northern/bog_deserters/tosser,
 /turf/open/floor/rogue/citybrick,
 /area/rogue/under/cave/bizbaz)
-"gGA" = (
-/obj/machinery/light/rogue/torchholder/l,
-/turf/open/floor/rogue/citybrick/citybrick1,
-/area/rogue/outdoors/town/desert)
 "gGG" = (
 /obj/item/cushion/desert1{
 	pixel_x = 3;
@@ -41297,6 +41314,12 @@
 	},
 /turf/open/floor/rogue/dirt/road/desert,
 /area/rogue/indoors/shelter/desertdeep)
+"gUJ" = (
+/obj/structure/closet/crate/chest/wicker,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/obj/effect/spawner/lootdrop/general_loot_low,
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/under/cave)
 "gUN" = (
 /obj/structure/fluff/walldeco/chains{
 	icon_state = "chains4"
@@ -71961,14 +71984,6 @@
 	icon_state = "tiledrab2"
 	},
 /area/rogue/outdoors/desertdeep)
-"mbk" = (
-/obj/structure/closet/crate/chest/old_crate,
-/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
-/obj/effect/spawner/lootdrop/general_loot_hi,
-/turf/open/floor/rogue/metal{
-	icon_state = "plating2"
-	},
-/area/rogue/under/cave/dwarffortress)
 "mbm" = (
 /obj/structure/fluff/statue/gargoyle/moss/candles,
 /turf/closed/wall/mineral/rogue/decostone/mossy/end,
@@ -78056,12 +78071,6 @@
 /obj/item/clothing/under/roguetown/tights/random,
 /turf/open/floor/rogue/woodturned,
 /area/rogue/indoors/town/desert)
-"naz" = (
-/obj/structure/closet/crate/chest/wicker,
-/obj/effect/spawner/lootdrop/cheap_tableware_spawner,
-/obj/effect/spawner/lootdrop/general_loot_low,
-/turf/open/floor/rogue/naturalstone/sandstone,
-/area/rogue/under/cave)
 "naB" = (
 /mob/living/simple_animal/hostile/rogue/deepone,
 /turf/open/floor/rogue/blocks/stonered/tiny,
@@ -82139,6 +82148,14 @@
 	},
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desertdeepwest/above)
+"nKU" = (
+/obj/structure/closet/crate/chest/old_crate,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/effect/spawner/lootdrop/general_loot_hi,
+/turf/open/floor/rogue/metal{
+	icon_state = "plating2"
+	},
+/area/rogue/under/cave/dwarffortress)
 "nLa" = (
 /obj/effect/decal/desertgrassedge{
 	dir = 1
@@ -105228,6 +105245,12 @@
 /mob/living/carbon/human/species/skeleton/npc/mediumspread,
 /turf/open/floor/rogue/deserttile,
 /area/rogue/under/dungeon)
+"rxD" = (
+/obj/structure/closet/crate/chest/wicker,
+/obj/effect/spawner/lootdrop/cheap_tableware_spawner,
+/obj/effect/spawner/lootdrop/general_loot_low,
+/turf/open/floor/rogue/naturalstone/sandstone,
+/area/rogue/under/cave)
 "rxF" = (
 /obj/structure/lever/wall{
 	pixel_x = 10;
@@ -114680,12 +114703,6 @@
 	},
 /turf/open/transparent/openspace,
 /area/rogue/indoors/town/shop/desert)
-"tau" = (
-/obj/machinery/light/rogue/torchholder{
-	dir = 1
-	},
-/turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/town/desert)
 "tav" = (
 /obj/machinery/light/rogue/torchholder/c,
 /turf/open/floor/rogue/ruinedwood,
@@ -119096,13 +119113,6 @@
 /obj/structure/table/wood/map,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cavewet/ancientlibrary)
-"tKG" = (
-/obj/effect/decal/duneedge{
-	dir = 8
-	},
-/obj/machinery/light/rogue/torchholder/l,
-/turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/town/desert)
 "tKI" = (
 /obj/structure/bars/passage{
 	max_integrity = 800
@@ -124954,11 +124964,6 @@
 	},
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desertdeepwest/above)
-"uHH" = (
-/obj/structure/closet/crate/chest/wicker,
-/obj/effect/spawner/lootdrop/general_loot_low,
-/turf/open/floor/rogue/naturalstone/sandstone,
-/area/rogue/under/cave)
 "uHI" = (
 /obj/structure/fluff/templedebris/debris3,
 /turf/open/floor/rogue/sandbrick,
@@ -136225,6 +136230,10 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/sewer/alashur)
+"wEC" = (
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/outdoors/town/desert)
 "wEL" = (
 /obj/machinery/light/rogue/candle/l,
 /turf/open/floor/rogue/wood,
@@ -180086,7 +180095,7 @@ czA
 qIy
 bid
 fHX
-mbk
+nKU
 ryI
 lMx
 ohq
@@ -188835,9 +188844,9 @@ qKw
 qKw
 qKw
 qKw
-qKw
-qKw
-qKw
+mgd
+mgd
+mgd
 nVw
 ehn
 sdM
@@ -306135,7 +306144,7 @@ fBH
 cBy
 tDb
 aem
-ery
+dux
 gEz
 aem
 aem
@@ -455579,7 +455588,7 @@ icQ
 icQ
 icQ
 icQ
-gGA
+wEC
 icQ
 fUV
 fUV
@@ -476518,7 +476527,7 @@ bep
 bep
 dUX
 pAf
-tKG
+fHS
 pAf
 pAf
 icQ
@@ -479324,7 +479333,7 @@ fUV
 kIf
 wCZ
 cGg
-tau
+dxN
 nwM
 ePP
 wUz
@@ -482758,7 +482767,7 @@ fUV
 icQ
 icQ
 icQ
-tau
+dxN
 nwM
 oKd
 oKd
@@ -483382,7 +483391,7 @@ wCZ
 qOh
 wCZ
 cGg
-tau
+dxN
 nwM
 djn
 cSe
@@ -546263,7 +546272,7 @@ gox
 uBv
 nSa
 uBv
-naz
+rxD
 uBv
 uBv
 irv
@@ -548452,7 +548461,7 @@ nSa
 nSa
 uBv
 uBv
-fAR
+gUJ
 rRb
 rRb
 pqR
@@ -548756,7 +548765,7 @@ faZ
 wPj
 rRb
 rRb
-uHH
+fAR
 uBv
 nSa
 idk
@@ -663881,7 +663890,7 @@ mQK
 mQK
 wPj
 faZ
-bRO
+dUc
 wPj
 nSa
 nSa
