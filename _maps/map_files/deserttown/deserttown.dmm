@@ -10336,6 +10336,10 @@
 /obj/item/herbseed/calendula,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town/magician/desert)
+"bNy" = (
+/obj/structure/roguemachine/potionseller/university,
+/turf/closed/wall/mineral/rogue/sandbrick,
+/area/rogue/indoors/town/academy/desert)
 "bNz" = (
 /obj/structure/mineral_door/wood/red{
 	lockid = "farm";
@@ -15178,6 +15182,14 @@
 /obj/structure/table/wood{
 	dir = 1;
 	icon_state = "longtable"
+	},
+/obj/item/kitchen/rollingpin{
+	pixel_x = -8;
+	pixel_y = 11
+	},
+/obj/item/millstone{
+	pixel_x = 8;
+	pixel_y = 12
 	},
 /turf/open/floor/rogue/ruinedwood/spiral{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
@@ -22771,12 +22783,12 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/desert)
 "dPq" = (
-/obj/structure/fermentation_keg/sandpot,
 /obj/item/millstone{
 	pixel_x = 6;
 	pixel_y = 42
 	},
 /obj/structure/rack/rogue/shelf,
+/obj/structure/fermentation_keg/sandpot/random/water,
 /turf/open/floor/rogue/tile/brownbrick{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
@@ -28722,6 +28734,9 @@
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/dirt/road/desert,
 /area/rogue/outdoors/desert)
+"eQP" = (
+/turf/open/floor/rogue/greenstone/glyph6,
+/area/rogue/indoors/town/magician/desert)
 "eQQ" = (
 /obj/effect/decal/duneedge{
 	dir = 8
@@ -29642,6 +29657,16 @@
 /obj/machinery/light/rogue/candle/blue,
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/indoors/town/shop/desert)
+"eZB" = (
+/obj/structure/mineral_door/wood/deadbolt/shutter{
+	dir = 4
+	},
+/obj/structure/bars/shoptwo,
+/obj/structure/table/wood/poor,
+/turf/open/floor/rogue/deserttile{
+	icon_state = "tilegreeny"
+	},
+/area/rogue/indoors/town/magician/desert)
 "eZC" = (
 /obj/item/natural/stone,
 /turf/open/floor/rogue/naturalstone/sandstone,
@@ -30966,10 +30991,10 @@
 /turf/open/floor/rogue/tile/harem1,
 /area/rogue/under/dungeon/desert_pyramid)
 "fkB" = (
-/obj/structure/fermentation_keg/sandpot,
 /obj/structure/rack/rogue/shelf/biggest{
 	pixel_y = 21
 	},
+/obj/structure/fermentation_keg/sandpot/random/water,
 /turf/open/floor/rogue/tile/brownbrick{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
@@ -32669,9 +32694,7 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/tavern/desert)
 "fAV" = (
-/obj/structure/roguemachine/vendor{
-	keycontrol = "university_secure"
-	},
+/obj/structure/roguemachine/potionseller/university,
 /turf/closed/wall/mineral/rogue/sandbrick,
 /area/rogue/indoors/town/magician/desert)
 "fAY" = (
@@ -65412,6 +65435,13 @@
 /obj/item/reagent_containers/glass/bucket,
 /turf/open/floor/rogue/tile/bath,
 /area/rogue/indoors/town/manor/desert)
+"kXO" = (
+/obj/structure/fluff/traveltile/magicportal{
+	aportalgoesto = "mage1";
+	aportalid = "mage2"
+	},
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/indoors/town/academy/desert)
 "kXQ" = (
 /turf/closed/mineral/rogue/sandstone,
 /area/rogue/under/dungeon/psydon_ages/age_1526)
@@ -89291,7 +89321,10 @@
 /turf/open/transparent/openspace,
 /area/rogue/indoors/town/tavern/desert)
 "oRi" = (
-/obj/structure/table/wood,
+/obj/machinery/light/rogue/firebowl/standing/blue{
+	pixel_x = 1;
+	pixel_y = 10
+	},
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/indoors/town/academy/desert)
 "oRm" = (
@@ -136687,7 +136720,7 @@
 	},
 /area/rogue/outdoors/desertzoomerzone)
 "wJM" = (
-/obj/structure/fermentation_keg/sandpot,
+/obj/structure/fermentation_keg/sandpot/water,
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/town/desert)
 "wJN" = (
@@ -144168,6 +144201,15 @@
 	},
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/dtsanctum)
+"xWl" = (
+/obj/structure/fluff/traveltile/magicportal{
+	pixel_x = 16;
+	pixel_y = 2;
+	aportalgoesto = "mage2";
+	aportalid = "mage1"
+	},
+/turf/open/floor/rogue/greenstone/glyph4,
+/area/rogue/indoors/town/magician/desert)
 "xWo" = (
 /obj/structure/fluff/railing/border{
 	dir = 4
@@ -146127,6 +146169,10 @@
 	},
 /turf/open/floor/rogue/herringbone,
 /area/rogue/indoors/shelter/desertdeepwest/deserterfort)
+"ylH" = (
+/obj/machinery/light/rogue/firebowl/standing/blue,
+/turf/open/floor/rogue/greenstone/runed,
+/area/rogue/indoors/town/magician/desert)
 "ylJ" = (
 /obj/structure/roguemachine/atm{
 	location_tag = "Merchant Lounge";
@@ -255129,7 +255175,7 @@ nXE
 nXE
 kSq
 vmz
-eBY
+rRb
 pbN
 pbN
 eBY
@@ -255440,8 +255486,8 @@ nXE
 nXE
 nXE
 kSq
-vmz
-eBY
+ylH
+rRb
 pbN
 pbN
 eBY
@@ -255752,8 +255798,8 @@ nXE
 nXE
 nXE
 kSq
-vmz
-eBY
+xWl
+rRb
 pbN
 pbN
 eBY
@@ -256064,8 +256110,8 @@ nXE
 nXE
 nXE
 kSq
-vmz
-eBY
+eQP
+rRb
 pbN
 pbN
 eBY
@@ -256376,8 +256422,8 @@ nXE
 nXE
 nXE
 kSq
-vmz
-eBY
+ylH
+rRb
 pbN
 pbN
 eBY
@@ -256689,7 +256735,7 @@ nXE
 nXE
 kSq
 vmz
-eBY
+rRb
 pbN
 pbN
 eBY
@@ -459226,7 +459272,7 @@ bep
 icQ
 icQ
 bep
-exC
+bNy
 aZA
 xpt
 xpt
@@ -463044,7 +463090,7 @@ cRY
 atX
 hpT
 qGE
-pBn
+pSs
 atX
 atX
 atX
@@ -463992,7 +464038,7 @@ cRY
 adk
 dyK
 atX
-pBn
+pSs
 cRl
 ubp
 qGE
@@ -472690,7 +472736,7 @@ atX
 atX
 foR
 cIy
-pBn
+pSs
 atX
 atX
 adk
@@ -484139,8 +484185,8 @@ bIa
 bIa
 bIa
 bIa
-bIa
 hhu
+bIa
 bIa
 hhu
 bIa
@@ -484450,9 +484496,9 @@ sRe
 sRe
 hZy
 hZy
-jvb
-fAV
 vIl
+fAV
+eZB
 dwh
 jvb
 jvb
@@ -576852,7 +576898,7 @@ kdC
 kdC
 kdC
 exC
-soH
+kXO
 avo
 avo
 dQl
