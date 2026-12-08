@@ -137,6 +137,7 @@
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
 		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
 		/obj/item/rogueweapon/scabbard/sheath)
+
 	if(H.mind)
 		H.set_patron(/datum/patron/inhumen/zizo)
 		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/blood_raider_paladin(H)
