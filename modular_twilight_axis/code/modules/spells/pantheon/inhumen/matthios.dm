@@ -1,3 +1,22 @@
+GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
+	/obj/item/rope,
+	/obj/item/clothing/cloak/tabard/stabard/surcoat/guard,
+	/obj/item/clothing/cloak/tabard/stabard/guard,
+	/obj/item/clothing/cloak/tabard/knight,
+	/obj/item/clothing/cloak/tabard/stabard/surcoat/bailiff,
+	/obj/item/rogueweapon/mace/cudgel/flanged/justice,
+	/obj/item/clothing/suit/roguetown/armor/brigandine/retinue,
+	/obj/item/rogueweapon/lordscepter,
+	/obj/item/clothing/head/roguetown/crown,
+	/obj/item/clothing/head/roguetown/circlet,
+	/obj/item/clothing/ring/signet,
+	/obj/item/clothing/head/roguetown/priestmask,
+	/obj/item/clothing/neck/roguetown/ornateamulet/noble,
+	/obj/item/clothing/neck/roguetown/psicross/astrata,
+	/obj/item/clothing/neck/roguetown/psicross/silver/astrata,
+	/obj/item/rogueweapon/woodstaff/aries
+))
+
 #define EQUALIZED_GLOW "equalizer glow"
 #define CROWNFORTHEKING_GLOW "crown for the king glow"
 #define FREEDOM_FILTER "freedom glow"
@@ -299,22 +318,6 @@
 	movement_interrupt = FALSE
 	recharge_time = 2 MINUTES
 	range = 4
-	var/list/symbols_of_authority = list(
-		/obj/item/rope,
-		/obj/item/clothing/cloak/tabard/stabard/surcoat/guard,
-		/obj/item/clothing/cloak/tabard/stabard/guard,
-		/obj/item/clothing/cloak/tabard/knight,
-		/obj/item/clothing/cloak/tabard/stabard/surcoat/bailiff,
-		/obj/item/rogueweapon/mace/cudgel/flanged/justice,
-		/obj/item/clothing/suit/roguetown/armor/brigandine/retinue,
-		/obj/item/rogueweapon/lordscepter,
-		/obj/item/clothing/head/roguetown/crown,
-		/obj/item/clothing/head/roguetown/circlet,
-		/obj/item/clothing/ring/signet,
-		/obj/item/clothing/head/roguetown/priestmask,
-		/obj/item/clothing/neck/roguetown/ornateamulet/noble,
-		/obj/item/rogueweapon/woodstaff/aries
-	)
 
 /obj/effect/proc_holder/spell/invoked/twilight_weightofchains/cast(list/targets, mob/living/user)
 	if(ishuman(targets[1]))
@@ -340,7 +343,7 @@
 /obj/effect/proc_holder/spell/invoked/twilight_weightofchains/proc/checksymbolsofauthority(atom/movable/target)
 	var/symbols = 0
 	for(var/obj/item/I in target.contents)
-		if(is_type_in_list(I, symbols_of_authority))
+		if(is_type_in_list(I, GLOB.ta_matthios_authority_symbols))
 			symbols++
 		if(I.contents)
 			symbols += checksymbolsofauthority(I)
@@ -874,7 +877,7 @@
 	force_wielded = 0
 	wdefense = 1
 	possible_item_intents = list(/datum/intent/spear/thrust)
-	icon = 'modular_twilight_axis/icons/roguetown/weapons/64.dmi'
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/polearms64.dmi'
 	icon_state = "matthios_standard"
 	resistance_flags = FIRE_PROOF
 
@@ -1177,7 +1180,7 @@
 	item_state = null
 	lefthand_file = null
 	righthand_file = null
-	icon = 'modular_twilight_axis/icons/roguetown/weapons/32.dmi'
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/unarmed32.dmi'
 	max_blade_int = 600
 	max_integrity = 600
 	force = 28

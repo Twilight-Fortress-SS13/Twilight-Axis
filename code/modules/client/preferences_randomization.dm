@@ -36,6 +36,7 @@
 	virtue = new /datum/virtue/none
 	virtuetwo = new /datum/virtue/none
 	virtue_origin = new pref_species.origin_default
+	validate_regional_patron() // TA EDIT
 	charflaws = list(/datum/charflaw/noflaw)
 	// Randomize features & markings!
 	taur_type = null
@@ -57,7 +58,8 @@
 	taur_color = "#[random_color()]"
 	// Random gameplay stuff!
 	extra_language = pick(list("None") + GLOB.languages_character_selection)
-	selected_patron = pick_assoc(GLOB.preference_patrons)
+	var/list/available_patrons = get_available_patron_types() // TA EDIT
+	set_selected_patron(length(available_patrons) ? GLOB.preference_patrons[pick(available_patrons)] : null) // TA EDIT
 	domhand = pick(1, 2)
 	voice_pitch = rand(MIN_VOICE_PITCH * 100, MAX_VOICE_PITCH * 100) / 100
 	// Default a bunch of stuff
@@ -75,6 +77,7 @@
 // Only run this for "new character" style randomization
 // new characters get all texts merked and a random species assigned
 /datum/preferences/proc/randomize_new_character()
+	enslavement_preference = initial(enslavement_preference) // TA EDIT
 	ooze_color_shifting = initial(ooze_color_shifting)
 	// assign new species
 	var/random_species_type = GLOB.species_list[pick(get_selectable_species())]

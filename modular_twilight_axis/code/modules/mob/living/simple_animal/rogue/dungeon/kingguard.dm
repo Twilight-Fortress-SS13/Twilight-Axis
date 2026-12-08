@@ -1,12 +1,18 @@
-GLOBAL_LIST_INIT(kingguard_aggro, list(
-	"Убить...",
-	"Сражаться...",
-	"В атаку...",
-	"За Короля...",
-	"Держать строй...",
-	"Приказ...",
-	"Обезглавить...",
-))
+/datum/npc_voice/ta_kingguard
+	death_chance = 0
+	engage = list(
+		"Убить...",
+		"Сражаться...",
+		"В атаку...",
+		"За Короля...",
+		"Держать строй...",
+		"Приказ...",
+		"Обезглавить...",
+	)
+
+/datum/npc_voice/ta_kingguard/New()
+	. = ..()
+	taunt = engage
 
 
 /mob/living/carbon/human/species/kingguard
@@ -34,7 +40,7 @@ GLOBAL_LIST_INIT(kingguard_aggro, list(
 /mob/living/carbon/human/species/kingguard/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.kingguard_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/ta_kingguard)
 	if(src.dna && src.dna.species)
 		src.dna.species.species_traits |= NOBLOOD
 		src.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/skeleton]

@@ -5,6 +5,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 	//subclass_mage_aspects = list("mastery" = TRUE, "major" = 1, "minor" = 3, "utilities" = 9, "ward" = TRUE)
 	outfit = /datum/outfit/job/roguetown/bandit/hedgemage
+	subclass_choices = list(/datum/class_choice/ta_hedgemage_path) // TA EDIT
 	category_tags = list(CTAG_BANDIT)
 	cmode_music = sound("sound/music/cmode/antag/combat_timestopper.ogg")
 	maximum_possible_slots = 1 //Shadow wizard money gang
@@ -64,13 +65,21 @@
 		head = /obj/item/clothing/head/roguetown/wizhat/gen
 		armor = /obj/item/clothing/suit/roguetown/shirt/robe
 
-	if(H.mind) //TA EDIT START
-		var/list/subtype = list("Specialist", "Jack of 2 Trades")
-		var/subtype_choice = input(H, "Choose your path.", "TAKE UP ARCANA") as anything in subtype
-		H.set_blindness(0)
-		switch(subtype_choice)
-			if("Specialist") //Rogue
-				H.mind.setup_mage_aspects(list("mastery" = TRUE, "major" = 1, "minor" = 3, "utilities" = 9, "ward" = TRUE))
-			if("Jack of 2 Trades") //Poacher
-				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 2, "minor" = 3, "utilities" = 9, "ward" = TRUE)) //TA EDIT END
+// TA EDIT START
 
+/datum/class_choice/ta_hedgemage_path
+	name = "Arcane path"
+	options = list(
+		"Specialist" = list("desc" = "Mastery, one major aspect"),
+		"Jack of 2 Trades" = list("desc" = "Two major aspects"),
+	)
+
+/datum/class_choice/ta_hedgemage_path/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	if(!H.mind)
+		return
+	switch(option)
+		if("Specialist")
+			H.mind.setup_mage_aspects(list("mastery" = TRUE, "major" = 1, "minor" = 3, "utilities" = 9, "ward" = TRUE))
+		if("Jack of 2 Trades")
+			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 2, "minor" = 3, "utilities" = 9, "ward" = TRUE))
+// TA EDIT END

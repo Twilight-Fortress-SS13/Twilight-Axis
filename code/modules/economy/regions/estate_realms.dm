@@ -6,7 +6,7 @@ GLOBAL_LIST_INIT(estate_realms, init_estate_realms())
 		var/datum/estate_realm/realm = new path()
 		result[realm.id] = realm
 	return result*/ //TA EDIT
-	return null //TA EDIT
+	return list() //TA EDIT
 
 /datum/estate_realm
 	var/id

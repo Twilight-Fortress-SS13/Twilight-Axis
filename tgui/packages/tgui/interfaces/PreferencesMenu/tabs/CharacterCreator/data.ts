@@ -263,6 +263,8 @@ export type IdentityData = {
   domhand: number;
   combat_music: string;
   defiant: BooleanLike;
+  show_enslavement_preference: BooleanLike; // TA EDIT
+  enslavement_preference: BooleanLike; // TA EDIT
 
   favorite_cuisine: number; // bitflag
   favorite_dish: number; // bitflag
