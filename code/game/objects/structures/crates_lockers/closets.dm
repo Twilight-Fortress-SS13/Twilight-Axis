@@ -328,6 +328,8 @@
 		to_chat(user, "<span class='warning'>The lock is obj_broken.</span>")
 		return
 	else
+		if(ta_is_lockpick(I) && ta_lockpick_start(I, user, src, ta_lockpick_difficulty)) //TA EDIT for better lockpicking
+			return //TA EDIT
 		var/lockprogress = 0
 		var/locktreshold = lock_strength
 
