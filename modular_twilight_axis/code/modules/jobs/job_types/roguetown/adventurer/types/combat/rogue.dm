@@ -2,6 +2,7 @@
 	name = "Soundbreaker"
 	tutorial = "You are a brawling bard who turns rhythm and motion into weapons. Your fists, feet, and music break bones and shatter morale."
 	outfit = /datum/outfit/job/roguetown/adventurer/soundbreaker
+	subclass_choices = list(/datum/class_choice/ta_adventurer_soundbreaker_instrument)
 	cmode_music = sound("sound/music/cmode/adventurer/combat_outlander3.ogg")
 	traits_applied = list(
 		TRAIT_GOODLOVER, TRAIT_EMPATH, TRAIT_NOPAINSTUN, TRAIT_CIVILIZEDBARBARIAN
@@ -49,15 +50,13 @@
 
 	if(H.mind)
 		H.AddComponent(/datum/component/combo_core/soundbreaker, SB_COMBO_WINDOW, SB_MAX_HISTORY, SB_MAX_VISIBLE_NOTES)
-		var/weapons = list("Lute","Guitar","Hurdy-Gurdy")
-		var/weapon_choice = tgui_input_list(H, "Choose your instrument.", "TAKE UP ARMS", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Lute")
-				backr = /obj/item/rogue/instrument/lute
-			if("Guitar")
-				backr = /obj/item/rogue/instrument/guitar
-			if("Hurdy-Gurdy")
-				backr = /obj/item/rogue/instrument/hurdygurdy
-
 		to_chat(H, span_notice("You feel a fighting rhythm pulsing in your veins. Your music belongs in a brawl."))
+
+
+/datum/class_choice/ta_adventurer_soundbreaker_instrument
+	name = "Instrument"
+	options = list(
+		"Lute" = list("backr" = /obj/item/rogue/instrument/lute),
+		"Guitar" = list("backr" = /obj/item/rogue/instrument/guitar),
+		"Hurdy-Gurdy" = list("backr" = /obj/item/rogue/instrument/hurdygurdy),
+	)

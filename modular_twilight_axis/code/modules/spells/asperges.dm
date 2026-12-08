@@ -296,11 +296,11 @@
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/gravemark)
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_order)
 
-		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_blast))
-			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast)
+		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_bolt))
+			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt)
 
-		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_blast/inhumen))
-			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast/inhumen)
+		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen))
+			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 
 		new_convert.devotion.Destroy()
 

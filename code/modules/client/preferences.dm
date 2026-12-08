@@ -278,7 +278,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	tat_build = new(src)
 
 	if(istype(C))
-		if(!IsGuestKey(C.key))
+		if(!IsGuestKey(C.key) || C.testing_bypass(TESTING_BYPASS_GUEST_SAVES))
 			load_path(C.ckey)
 			var/patreon_level = check_patreon_lvl(C.ckey)
 			switch(patreon_level)
