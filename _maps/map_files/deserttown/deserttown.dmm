@@ -35985,8 +35985,8 @@
 /area/rogue/under/dungeon/buried_galleon)
 "gam" = (
 /obj/structure/rack/rogue,
-/obj/item/clothing/head/roguetown/helmet/heavy/cataphract,
-/obj/item/clothing/head/roguetown/helmet/heavy/cataphract,
+/obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen,
+/obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen,
 /turf/open/floor/rogue/deserttile{
 	icon_state = "tiledrab2"
 	},
@@ -108783,8 +108783,8 @@
 /area/rogue/outdoors/mountains)
 "rVN" = (
 /obj/structure/rack/rogue,
-/obj/item/clothing/suit/roguetown/armor/plate/cataphract,
-/obj/item/clothing/suit/roguetown/armor/plate/cataphract,
+/obj/item/clothing/suit/roguetown/armor/chainmail,
+/obj/item/clothing/suit/roguetown/armor/chainmail,
 /turf/open/floor/rogue/deserttile{
 	icon_state = "tiledrab2"
 	},

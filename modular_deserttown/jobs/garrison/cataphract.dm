@@ -32,6 +32,19 @@
 
 /datum/outfit/job/roguetown/cataphract
 	job_bitflag = BITFLAG_GARRISON
+	belt = /obj/item/storage/belt/rogue/leather/steel
+	backr = /obj/item/storage/backpack/rogue/satchel
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/cataphract
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/shalal
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
+		/obj/item/rope/chain = 1,
+		/obj/item/rogueweapon/scabbard/sheath/noble = 1,
+		/obj/item/storage/keyring/cataphract = 1
+	)
 
 /datum/job/roguetown/cataphract/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
 	..()
@@ -73,21 +86,6 @@
 					var/datum/virtue/origin/applied_origin = new new_origin()
 					player.prefs.virtue_origin = applied_origin
 
-/datum/outfit/job/roguetown/cataphract
-	belt = /obj/item/storage/belt/rogue/leather/steel
-	backr = /obj/item/storage/backpack/rogue/satchel
-	gloves = /obj/item/clothing/gloves/roguetown/plate
-	wrists = /obj/item/clothing/wrists/roguetown/bracers
-	head = /obj/item/clothing/head/roguetown/helmet/heavy/cataphract
-	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/shalal
-	backpack_contents = list(
-		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
-		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
-		/obj/item/rope/chain = 1,
-		/obj/item/rogueweapon/scabbard/sheath/noble = 1,
-		/obj/item/storage/keyring/cataphract = 1
-	)
-
 /datum/advclass/cataphract/greatweapon
 	name = "Greatweapon Warrior"
 	tutorial = "Твои тренировки были суровы, а удары твои сокрушают врагов с силой самой пустынной бури. \
@@ -121,6 +119,9 @@
 		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
 	)
+
+/datum/outfit/job/roguetown/cataphract/greatweapon
+	backpack_contents = null
 
 /datum/outfit/job/roguetown/cataphract/greatweapon/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -164,12 +165,15 @@
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 
-		/datum/skill/misc/riding = SKILL_EXP_EXPERT,
+		/datum/skill/misc/riding = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
 	)
+
+/datum/outfit/job/roguetown/cataphract/shieldmaster
+	backpack_contents = null
 
 /datum/outfit/job/roguetown/cataphract/shieldmaster/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -222,6 +226,9 @@
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
 	)
+
+/datum/outfit/job/roguetown/cataphract/dervish
+	backpack_contents = null
 
 /datum/outfit/job/roguetown/cataphract/dervish/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -276,6 +283,9 @@
 		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
 	)
+
+/datum/outfit/job/roguetown/cataphract/rais_cataphract
+	backpack_contents = null
 
 /datum/outfit/job/roguetown/cataphract/rais_cataphract/pre_equip(mob/living/carbon/human/H)
 	..()
