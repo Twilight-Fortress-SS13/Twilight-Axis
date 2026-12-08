@@ -474,7 +474,10 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 	var/prized_skill_level = skill_level
 	if(fisherman && HAS_TRAIT(fisherman, TRAIT_EXPERT_FISHER))
 		prized_skill_level += EXPERT_FISHER_PRIZED_LEVEL_BONUS
-	var/skill_prized_multiplier = fishing_skill_prized_mult(prized_skill_level)
+	var/fisher_prized_multiplier = fishing_skill_prized_mult(prized_skill_level)
+	if(isliving(fisherman))
+		var/mob/living/living_fisher = fisherman
+		fisher_prized_multiplier *= fishing_fortune_prized_mult(living_fisher.STALUC)
 
 	var/list/base_table = get_fish_table(location)
 	var/list/final_table = list()
@@ -521,7 +524,7 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 			else
 				weight = round(weight * FISH_WEIGHT_MULT_WITHOUT_BAIT, 1) //Fishing without bait is not going to be easy
 			if(is_limited(result))
-				weight = round(weight * skill_prized_multiplier, 1)
+				weight = round(weight * fisher_prized_multiplier, 1)
 
 			// Apply fish trait modifiers using the actual fish instance
 			weight = get_fish_trait_catch_mods(weight, fish, rod, fisherman, location)
@@ -580,7 +583,7 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 
 ///returns true if this fishing spot has fish that are shown in the catalog.
 /datum/fish_source/proc/has_known_fishes(atom/location)
-	for(var/reward in get_fish_table(location))
+	for(var/reward in fish_table)
 		if(!ispath(reward, /obj/item/reagent_containers/food/snacks/fish))
 			continue
 		var/obj/item/reagent_containers/food/snacks/fish/prototype = reward
@@ -647,9 +650,28 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 			if(isfish(candidate))
 				release_generated_fish(candidate)
 
-	if(!length(known_fishes))
+	var/list/gone_fishes = list()
+	for(var/reward in fish_table)
+		if(!ispath(reward, /obj/item/reagent_containers/food/snacks/fish) || !is_exhausted(reward))
+			continue
+		var/obj/item/reagent_containers/food/snacks/fish/prototype = reward
+		if(initial(prototype.fish_flags) & FISH_FLAG_SHOW_IN_CATALOG)
+			gone_fishes += capitalize(initial(prototype.name))
+
+	if(!length(known_fishes) && !length(gone_fishes))
 		return
 
-	examine_text += span_info("Fish in these waters: [english_list(known_fishes)].")
-	if(rod)
+	if(length(known_fishes))
+		examine_text += span_info("Fish in these waters: [english_list(known_fishes)].")
+	if(length(gone_fishes))
+		examine_text += span_smallred("Depleted: [english_list(gone_fishes)].")
+	if(HAS_TRAIT(user, TRAIT_EXPERT_FISHER))
+		for(var/reward in fish_table)
+			if(!ispath(reward, /obj/item/reagent_containers/food/snacks/fish) || !is_limited(reward))
+				continue
+			var/obj/item/reagent_containers/food/snacks/fish/prototype = reward
+			if(!(initial(prototype.fish_flags) & FISH_FLAG_SHOW_IN_CATALOG))
+				continue
+			examine_text += span_tinynoticeital("A new [initial(prototype.name)] tends to migrate in every [station_duration_text(fish_count_regen[reward])] (\"[DisplayTimeText(fish_count_regen[reward])]\").")
+	if(rod && length(known_fishes))
 		examine_text += span_tinynoticeital("Bolded are likelier to catch with my current setup, underlined far likelier, italics unlikely.")

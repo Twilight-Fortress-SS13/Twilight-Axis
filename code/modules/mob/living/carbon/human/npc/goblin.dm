@@ -1,14 +1,3 @@
-GLOBAL_LIST_INIT(goblin_aggro, world.file2list("strings/rt/goblinaggrolines.txt"))
-
-GLOBAL_LIST_INIT(goblin_pyromancer_aggro, list(
-	"SFERA IGNA!",
-	"EVOMOO FLAMAS!",
-	"IGNA EERAY!",
-	"VELUM... VELAM... FIRE CURTAIN THING!",
-	"MAYA SFERA IGNA!",
-	"IGNA SFERA BOMBADA!",
-))
-
 /mob/living/carbon/human/species/goblin
 	name = "goblin"
 	npc_archetype = /datum/npc_archetype/goblin/warrior
@@ -64,9 +53,11 @@ GLOBAL_LIST_INIT(goblin_pyromancer_aggro, list(
 	ambush_faction = "goblins"
 
 /mob/living/carbon/human/species/goblin/npc/archer
+	threat_point = THREAT_LOW
 	npc_archetype = /datum/npc_archetype/goblin/archer
 
 /mob/living/carbon/human/species/goblin/npc/slinger
+	threat_point = THREAT_LOW
 	npc_archetype = /datum/npc_archetype/goblin/slinger
 
 /mob/living/carbon/human/species/goblin/npc/archer/cave
@@ -297,7 +288,7 @@ GLOBAL_LIST_INIT(goblin_pyromancer_aggro, list(
 	..()
 	// Goblins shrug off their own bottle bombs
 	ADD_TRAIT(src, TRAIT_HARDSOLE, INNATE_TRAIT)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.goblin_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin)
 	gender = MALE
 	if(src.dna && src.dna.species)
 		src.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/other/goblin]
@@ -339,7 +330,6 @@ GLOBAL_LIST_INIT(goblin_pyromancer_aggro, list(
 	if(is_species(src, /datum/species/goblin/sea))
 		ADD_TRAIT(src, TRAIT_NOBREATH, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_TOXIMMUNE, TRAIT_GENERIC)
-	AddComponent(/datum/component/npc_death_line, GLOB.npc_death_lines_goblin, 25)
 
 /datum/component/rot/corpse/goblin/process()
 	var/amt2add = 10 //1 second
@@ -373,12 +363,14 @@ GLOBAL_LIST_INIT(goblin_pyromancer_aggro, list(
 				if(istype(T))
 					T.pollute_turf(/datum/pollutant/rot, 1)
 	if(should_update)
-		if(amount > 20 MINUTES)
-			C.update_body()
+		C.update_body()
+	if(amount > 20 MINUTES)
+		if(C.mind || C.last_mind || C.ckey)
 			qdel(src)
 			return
-		else if(amount > 12 MINUTES)
-			C.update_body()
+		if(amount > 25 MINUTES)
+			qdel(src)
+			C.dust(drop_items = FALSE)
 
 
 //////////////////	OUTFITS	//////////////////
@@ -396,7 +388,7 @@ GLOBAL_LIST_INIT(goblin_pyromancer_aggro, list(
 			armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
 			H.name = "goblin pyromancer"
 			H.real_name = "goblin pyromancer"
-			SEND_SIGNAL(H, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.goblin_pyromancer_aggro, TRUE)
+			H.AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin/pyromancer)
 	else
 		H.STACON = 4
 	H.STAWIL = 4
@@ -461,13 +453,80 @@ GLOBAL_LIST_INIT(goblin_pyromancer_aggro, list(
 
 /mob/living/carbon/human/species/goblin/npc/bomber
 	name = "goblin pyromancer"
+	threat_point = THREAT_MODERATE
 	npc_archetype = /datum/npc_archetype/goblin/bomber
 
 /mob/living/carbon/human/species/goblin/npc/bomber/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.goblin_pyromancer_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin/pyromancer)
 	name = "goblin pyromancer"
 	real_name = "goblin pyromancer"
+
+/mob/living/carbon/human/species/goblin/npc/brickomancer
+	name = "goblin brickomancer"
+	threat_point = THREAT_LOW
+	npc_archetype = /datum/npc_archetype/goblin/brickomancer
+
+/mob/living/carbon/human/species/goblin/npc/brickomancer/after_creation()
+	..()
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin/brickomancer)
+	name = "goblin brickomancer"
+	real_name = "goblin brickomancer"
+
+/mob/living/carbon/human/species/goblin/npc/brickomancer/cave
+	race = /datum/species/goblin/cave
+/mob/living/carbon/human/species/goblin/npc/brickomancer/sea
+	race = /datum/species/goblin/sea
+/mob/living/carbon/human/species/goblin/npc/brickomancer/moon
+	npc_archetype = /datum/npc_archetype/goblin/brickomancer/moon
+	race = /datum/species/goblin/moon
+/mob/living/carbon/human/species/goblin/npc/brickomancer/hell
+	npc_archetype = /datum/npc_archetype/goblin/brickomancer/hell
+	race = /datum/species/goblin/hell
+
+/mob/living/carbon/human/species/goblin/npc/knifomancer
+	name = "goblin knifomancer"
+	threat_point = THREAT_LOW
+	npc_archetype = /datum/npc_archetype/goblin/knifomancer
+
+/mob/living/carbon/human/species/goblin/npc/knifomancer/after_creation()
+	..()
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin/knifomancer)
+	name = "goblin knifomancer"
+	real_name = "goblin knifomancer"
+
+/mob/living/carbon/human/species/goblin/npc/knifomancer/cave
+	race = /datum/species/goblin/cave
+/mob/living/carbon/human/species/goblin/npc/knifomancer/sea
+	race = /datum/species/goblin/sea
+/mob/living/carbon/human/species/goblin/npc/knifomancer/moon
+	npc_archetype = /datum/npc_archetype/goblin/knifomancer/moon
+	race = /datum/species/goblin/moon
+/mob/living/carbon/human/species/goblin/npc/knifomancer/hell
+	npc_archetype = /datum/npc_archetype/goblin/knifomancer/hell
+	race = /datum/species/goblin/hell
+
+/mob/living/carbon/human/species/goblin/npc/magos
+	name = "goblin magos"
+	threat_point = THREAT_MODERATE
+	npc_archetype = /datum/npc_archetype/goblin/magos
+
+/mob/living/carbon/human/species/goblin/npc/magos/after_creation()
+	..()
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin/magos)
+	name = "goblin magos"
+	real_name = "goblin magos"
+
+/mob/living/carbon/human/species/goblin/npc/magos/cave
+	race = /datum/species/goblin/cave
+/mob/living/carbon/human/species/goblin/npc/magos/sea
+	race = /datum/species/goblin/sea
+/mob/living/carbon/human/species/goblin/npc/magos/moon
+	npc_archetype = /datum/npc_archetype/goblin/magos/moon
+	race = /datum/species/goblin/moon
+/mob/living/carbon/human/species/goblin/npc/magos/hell
+	npc_archetype = /datum/npc_archetype/goblin/magos/hell
+	race = /datum/species/goblin/hell
 
 ////////////////// NAME SELF SPELL /////////////////
 //Designed so that you don't get spammed w/ this during spawning in

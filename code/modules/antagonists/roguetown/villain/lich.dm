@@ -55,7 +55,8 @@
 		TRAIT_SILVER_WEAK,
 		TRAIT_UNCONVERTIBLE,
 		TRAIT_NOWW,
-		TRAIT_BADTRAINER
+		TRAIT_BADTRAINER,
+		TRAIT_NONAMESTEAL
 		)
 
 /datum/antagonist/lich/get_antag_cap_weight()
@@ -75,6 +76,7 @@
 	SSmapping.retainer.liches |= owner
 	. = ..()
 	owner.special_role = name
+	leave_class_selection()
 	skele_look()
 	equip_lich()
 	save_stats()
@@ -87,6 +89,23 @@
 	owner.announce_objectives()
 	owner.current.playsound_local(get_turf(owner.current), 'sound/villain/lichintro.ogg', 80, FALSE, pressure_affected = FALSE)
 	..()
+
+/datum/antagonist/lich/proc/leave_class_selection()
+	var/mob/living/carbon/human/L = owner.current
+	QDEL_NULL(L.devotion)
+	owner.RemoveAllSpells()
+	if(!L.client)
+		return
+	var/datum/class_select_handler/stale = SSrole_class_handler.class_select_handlers[L.client.ckey]
+	if(!stale)
+		return
+	SSrole_class_handler.class_select_handlers.Remove(L.client.ckey)
+	qdel(stale)
+	SSjob.AssignRole(L, "Migrant")
+	L.job = "Migrant"
+	SSrole_class_handler.setup_class_handler(L, list(CTAG_NO_OUTFIT = 20))
+	L.set_advsetup(FALSE)
+	L.hud_used?.set_advclass()
 
 /datum/antagonist/lich/proc/save_stats()
 	STASTR = owner.current.STASTR
@@ -233,8 +252,6 @@
 	H.ambushable = FALSE
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/other/lich]
 
-	addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, choose_name_popup), "LICH"), 5 SECONDS)
-
 /datum/antagonist/lich/proc/replace_eyes(mob/living/carbon/human/L)
 	var/obj/item/organ/eyes/eyes = L.getorganslot(ORGAN_SLOT_EYES)
 	if (eyes)
@@ -262,7 +279,7 @@
 	lichman.phylacteries += new_phylactery
 	new_phylactery.possessor = lichman
 	H.equip_to_slot_or_del(new_phylactery,SLOT_IN_BACKPACK, TRUE)
-	H.select_skeleton_features()
+	INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/carbon/human, select_skeleton_features), FALSE, list(), "LICH")
 
 /datum/antagonist/lich/proc/consume_phylactery(timer = 10 SECONDS)
 	if(phylacteries.len)
@@ -421,22 +438,22 @@
 	recharge_time = 20 SECONDS
 
 /obj/effect/proc_holder/spell/self/lich_announce/cast(list/targets, mob/user)
-	if(user.stat)
+	if(user.stat || !user.mind) // TA EDIT
 		return FALSE
 
+	var/datum/mind/commander = user.mind // TA EDIT
 	var/calltext = sanitize(input(user, "Send Your Will To Your Undead", "UNDEAD ANNOUNCE") as text|null)
-	if(!calltext)
+	if(!calltext || QDELETED(src) || QDELETED(user) || user.stat || user.mind != commander || commander.current != user) // TA EDIT
 		return FALSE
 
-	for(var/datum/antagonist/A in GLOB.antagonists)
-		if(!A.owner)
+	log_game("LICH COMMAND: [user.real_name] ([user.ckey]) commanded their minions: \"[calltext]\"") // TA EDIT START
+	for(var/mob/living/recipient in GLOB.player_list)
+		if(QDELETED(recipient) || !recipient.client || recipient.stat == DEAD || recipient.mind?.current != recipient)
 			continue
-		if(!istype(A, /datum/antagonist/skeleton) && !istype(A, /datum/antagonist/lich))
+		if(recipient != user && (!(recipient.mob_biotypes & MOB_UNDEAD) || recipient.mind.lich_command_master?.resolve() != commander))
 			continue
-		var/datum/mind/skele = A.owner
-		log_game("LICH COMMAND: [user.real_name] ([user.ckey]) commanded their minions: \"[calltext]\"")
-		to_chat(skele.current, span_narsie("[span_purple(user.real_name)] shrieks out their commandment: <b>\"[calltext]\"</b>"))
-		skele.current.playsound_local(get_turf(A.owner), 'sound/misc/deadbell.ogg', 50, FALSE)
+		to_chat(recipient, span_narsie("[span_purple(user.real_name)] shrieks out their commandment: <b>\"[calltext]\"</b>"))
+		recipient.playsound_local(get_turf(recipient), 'sound/misc/deadbell.ogg', 50, FALSE, pressure_affected = FALSE) // TA EDIT END
 
 	..()
 
@@ -521,7 +538,7 @@
 	. = ..()
 	assigned_beast_name = incoming_name
 	linked_rune = source_rune
-	var/mob/living/path_cast = /mob/living/carbon/human/species/wildshape/terrorhog
+	var/mob/living/path_cast = /mob/living/simple_animal/hostile/retaliate/rogue/terrorhog
 	src.icon = initial(path_cast.icon)
 	src.icon_state = initial(path_cast.icon_state)
 	src.pixel_x = initial(path_cast.pixel_x)
@@ -534,19 +551,13 @@
 /obj/effect/temp_visual/hunting_phantom/terrorhog_bound/proc/finalize_spawn_terrorhog()
 	var/turf/spawn_tile = get_turf(src)
 	if(spawn_tile)
-		var/mob/living/carbon/human/species/wildshape/terrorhog/H = new(spawn_tile)
-		if(istype(H))
-			if(assigned_beast_name != "")
-				addtimer(CALLBACK(src, PROC_REF(apply_name_async), H, assigned_beast_name), 11)
-			H.faction |= FACTION_UNDEAD
+		var/mob/living/simple_animal/hostile/retaliate/rogue/terrorhog/H = new(spawn_tile)
+		if(assigned_beast_name != "")
+			H.real_name = assigned_beast_name
+			H.name = assigned_beast_name
+		H.faction |= FACTION_UNDEAD
 		spawn_tile.visible_message(span_boldwarning("With a horrid squeal, the [H.name] lunges out from the shadows!"))
 		playsound(spawn_tile, 'sound/items/seedextract.ogg', 100, TRUE)
 	if(linked_rune)
 		qdel(linked_rune)
-
-/obj/effect/temp_visual/hunting_phantom/terrorhog_bound/proc/apply_name_async(mob/living/carbon/human/species/wildshape/terrorhog/H, name_to_set)
-	if(QDELETED(H))
-		return
-	H.real_name = name_to_set
-	H.name = name_to_set
 	qdel(src)

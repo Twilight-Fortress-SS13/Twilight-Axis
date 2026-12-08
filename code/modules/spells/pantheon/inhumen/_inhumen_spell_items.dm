@@ -615,11 +615,11 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		to_chat(user, span_warning("The vial contains no transactable value."))
 		return
 
-	var/choice = input(user, "How shall the First Law resolve?", "First Law") as null|anything in list(
+	var/choice = tgui_input_list(user, "How shall the First Law resolve?", "First Law", null|list(
 		"Coin begets Coin!",
 		"Return as Stones",
 		"Cancel"
-	)
+	))
 
 	if(!choice || choice == "Cancel")
 		return
@@ -802,7 +802,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		"Meat Handpie" = /obj/item/reagent_containers/food/snacks/rogue/handpie/meat,
 	)
 
-	var/choice = input(user, "What form shall your feast take?", "Feast of the Free") as null|anything in options  //TA EDIT
+	var/choice = tgui_input_list(user, "What form shall your feast take?", "Feast of the Free", null|options)
 	if(!choice)
 		return
 
@@ -826,7 +826,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 
 	if(ishungry && prob(25))
 		to_chat(user, span_notice("Matthios takes pity on your mortal limitations. You compulsively shout in gratitude!"))
-		user.say(pick("PRAISE YOU, O' GENEROUS MATTHIOS!!","AT LAST, THE TRUE GOLD OF CULINARY ALCHEMY!!","BLESSED BE THY HANDS WHICH GRANT ME SUSTENANCE, MATTHIOS!!","I SHALL GIVE ALL FOR THY SMILE, LORD OF NO REALM!!"), language = /datum/language/common) //TA EDIT
+		user.say(user.regionalize_miracle_invocation(pick("PRAISE YOU, O' GENEROUS MATTHIOS!!","AT LAST, THE TRUE GOLD OF CULINARY ALCHEMY!!","BLESSED BE THY HANDS WHICH GRANT ME SUSTENANCE, MATTHIOS!!","I SHALL GIVE ALL FOR THY SMILE, LORD OF NO REALM!!")), language = /datum/language/common) //TA EDIT
 
 	to_chat(user, span_notice("The mixture responds to your needs, shaping and taking the desired form. It feels warm and tasty!")) //TA EDIT
 
@@ -1617,7 +1617,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	is_important = TRUE
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/astrata/get_examine_highlight_status()
-	return null
+	return list(null, null)
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/equipped(mob/living/carbon/human/user, slot)
 	. = ..()

@@ -35,11 +35,6 @@
 /datum/outfit/job/roguetown/royal_guard
 	job_bitflag = BITFLAG_GARRISON
 
-/datum/job/roguetown/royal_guard/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
-	. = ..()
-	if(ishuman(L))
-		addtimer(CALLBACK(L, TYPE_PROC_REF(/mob, cloak_and_title_setup)), 50)
-
 /datum/outfit/job/roguetown/royal_guard
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	saiga_shoes = /obj/item/clothing/shoes/roguetown/horseshoes
@@ -50,6 +45,7 @@
 
 // Melee goon
 /datum/advclass/royal_guard/footsman
+	subclass_choices = list(/datum/class_choice/garrison_cloak/royal_guard, /datum/class_choice/ta_royal_guard_footsman_weapon, /datum/class_choice/ta_royal_guard_footsman_travel_boon, /datum/class_choice/ta_royal_guard_footsman_helmet)
 	name = "Retinue Footman"
 	tutorial = "Вы - член королевской дружины. Обеспечьте безопасность Короля и его жителей, защитите власть предержащих от ужасов внешнего мира и сохраните Королевству Энигму."
 	outfit = /datum/outfit/job/roguetown/royal_guard/footsman
@@ -100,59 +96,14 @@
 /datum/outfit/job/roguetown/royal_guard/footsman/pre_equip(mob/living/carbon/human/H)
 	..()
 
-	H.adjust_blindness(-3)
-	if(H.mind)
-		var/weapons = list("Warhammer & Shield","Axe & Shield","Sword & Shield","Halberd & Sword","Greataxe & Sword")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Warhammer & Shield")
-				beltr = /obj/item/rogueweapon/mace/warhammer/steel
-				backl = /obj/item/rogueweapon/shield/iron
-			if("Axe & Shield")
-				beltr = /obj/item/rogueweapon/stoneaxe/battle
-				backl = /obj/item/rogueweapon/shield/iron
-			if("Sword & Shield")
-				l_hand = /obj/item/rogueweapon/sword/long
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				backl = /obj/item/rogueweapon/shield/iron
-			if("Halberd & Sword")
-				l_hand = /obj/item/rogueweapon/sword
-				r_hand = /obj/item/rogueweapon/halberd
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Greataxe & Sword")
-				l_hand = /obj/item/rogueweapon/sword
-				r_hand = /obj/item/rogueweapon/greataxe/steel
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/rogueweapon/scabbard/sword
-		var/riding = list("Saddleborn (Tameable Animal Mount)", "I walk on my legs (+I to Athletics)")
-		var/ridingchoice = input(H, "Choose your TRAVELBOON.", "ROAM ABROAD AND ROAM FAR.") as anything in riding
-		switch(ridingchoice)
-			if("Saddleborn (Tameable Animal Mount)")
-				apply_virtue(H, new /datum/virtue/utility/riding)
-			if("I walk on my legs (+I to Athletics)")
-				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_EXPERT, TRUE)
 	H.verbs |= /mob/proc/haltyell
 
-	if(H.mind)
 
-		var/helmets = list(
-		"Simple Helmet" 	= /obj/item/clothing/head/roguetown/helmet,
-		"Kettle Helmet" 	= /obj/item/clothing/head/roguetown/helmet/kettle,
-		"Bascinet Helmet"	= /obj/item/clothing/head/roguetown/helmet/bascinet,
-		"Sallet Helmet"		= /obj/item/clothing/head/roguetown/helmet/sallet,
-		"Winged Helmet" 	= /obj/item/clothing/head/roguetown/helmet/winged,
-		"Skull Cap"			= /obj/item/clothing/head/roguetown/helmet/skullcap,
-		"None"
-		)
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_LOWER_MIDDLE_CLASS, H, "Savings.")
 
 /datum/advclass/royal_guard/skirmisher
+	subclass_choices = list(/datum/class_choice/garrison_cloak/royal_guard, /datum/class_choice/ta_royal_guard_skirmisher_weapon, /datum/class_choice/ta_royal_guard_skirmisher_armor)
 	name = "Retinue Skirmisher"
 	tutorial = "Вы - член королевской дружины. Обеспечьте безопасность Короля и его жителей, защитите власть предержащих от ужасов внешнего мира и сохраните Королевству Энигму."
 	outfit = /datum/outfit/job/roguetown/royal_guard/skirmisher
@@ -199,51 +150,14 @@
 /datum/outfit/job/roguetown/royal_guard/skirmisher/pre_equip(mob/living/carbon/human/H)
 	..()
 
-	H.adjust_blindness(-3)
 	if(H.mind)
-		var/weapons = list("Crossbow", "Bow", "Sling", "Arquebus Pistol", "Arquebus Rifle")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		var/armor_options = list("Maille Set (Medium Armor)", "Brigandine Armor (Expert Dodger)")
-		var/armor_choice = input(H, "Choose your armor.", "TAKE UP ARMS") as anything in armor_options
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Crossbow")
-				beltr = /obj/item/quiver/bolt/standard
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-			if("Bow")
-				beltr = /obj/item/quiver/arrows
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/watchman
-			if("Sling")
-				beltr = /obj/item/quiver/sling/iron
-				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
-			if("Arquebus Pistol")
-				beltr = /obj/item/quiver/twilight_bullet/lead
-				r_hand = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol
-				l_hand = /obj/item/twilight_powderflask
-			if("Arquebus Rifle")
-				beltr = /obj/item/quiver/twilight_bullet/lead
-				r_hand = /obj/item/gun/ballistic/twilight_firearm/arquebus/bayonet
-				l_hand = /obj/item/twilight_powderflask
-		switch(armor_choice)
-			if("Maille Set (Medium Armor)")
-				armor = /obj/item/clothing/suit/roguetown/armor/plate/scale
-				shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/iron
-				wrists = /obj/item/clothing/wrists/roguetown/bracers
-				pants = /obj/item/clothing/under/roguetown/chainlegs
-				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-			if("Brigandine Armor (Expert Dodger)")
-				head = /obj/item/clothing/head/roguetown/helmet/kettle
-				armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light/retinue
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/brigandine
-				pants = /obj/item/clothing/under/roguetown/brigandinelegs
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-
 		H.verbs |= /mob/proc/haltyell
 
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_LOWER_MIDDLE_CLASS, H, "Savings.")
 
 /datum/advclass/royal_guard/standard_bearer
+	subclass_choices = list(/datum/class_choice/garrison_cloak/royal_guard)
 	name = "Retinue Standard Bearer"
 	tutorial = "Ты тот, кому была удостоена честь нести знамя Королества. \
 	Вдохновляй своих товарищей на подвиги во имя Короля."
@@ -291,3 +205,67 @@
 	..()
 	H.adjust_blindness(-3)
 	H.verbs |= /mob/proc/haltyell
+
+/datum/class_choice/garrison_cloak/royal_guard
+	parent_type = /datum/class_choice/garrison_cloak/manatarms
+	owner_label = "royal guard"
+
+
+/datum/class_choice/ta_royal_guard_footsman_weapon
+	name = "Weapon"
+	options = list(
+		"Warhammer & Shield" = list("beltr" = /obj/item/rogueweapon/mace/warhammer/steel, "backl" = /obj/item/rogueweapon/shield/iron),
+		"Axe & Shield" = list("beltr" = /obj/item/rogueweapon/stoneaxe/battle, "backl" = /obj/item/rogueweapon/shield/iron),
+		"Sword & Shield" = list("l_hand" = /obj/item/rogueweapon/sword/long, "beltr" = /obj/item/rogueweapon/scabbard/sword, "backl" = /obj/item/rogueweapon/shield/iron),
+		"Halberd & Sword" = list("l_hand" = /obj/item/rogueweapon/sword, "r_hand" = /obj/item/rogueweapon/halberd, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "beltr" = /obj/item/rogueweapon/scabbard/sword),
+		"Greataxe & Sword" = list("l_hand" = /obj/item/rogueweapon/sword, "r_hand" = /obj/item/rogueweapon/greataxe/steel, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "beltr" = /obj/item/rogueweapon/scabbard/sword),
+	)
+
+/datum/class_choice/ta_royal_guard_footsman_travel_boon
+	name = "Travel boon"
+	options = list(
+		"Saddleborn (Tameable Animal Mount)" = list("desc" = "Tameable animal mount"),
+		"I walk on my legs (+I to Athletics)" = list("skills" = list(/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT)),
+	)
+
+/datum/class_choice/ta_royal_guard_footsman_travel_boon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	if(option == "Saddleborn (Tameable Animal Mount)")
+		apply_virtue(H, new /datum/virtue/utility/riding)
+
+/datum/class_choice/ta_royal_guard_footsman_helmet
+	name = "Helmet"
+	options = list(
+		"Simple Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet),
+		"Kettle Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/kettle),
+		"Bascinet Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/bascinet),
+		"Sallet Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/sallet),
+		"Winged Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/winged),
+		"Skull Cap" = list("head" = /obj/item/clothing/head/roguetown/helmet/skullcap),
+		"None" = list(),
+	)
+
+/datum/class_choice/ta_royal_guard_skirmisher_weapon
+	name = "Weapon"
+	options = list(
+		"Crossbow" = list("beltr" = /obj/item/quiver/bolt/standard, "backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow),
+		"Bow" = list("beltr" = /obj/item/quiver/arrows, "backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/watchman),
+		"Sling" = list("beltr" = /obj/item/quiver/sling/iron, "r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling),
+		"Arquebus Pistol" = list("beltr" = /obj/item/quiver/twilight_bullet/lead, "r_hand" = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol, "l_hand" = /obj/item/twilight_powderflask),
+		"Arquebus Rifle" = list("beltr" = /obj/item/quiver/twilight_bullet/lead, "r_hand" = /obj/item/gun/ballistic/twilight_firearm/arquebus/bayonet, "l_hand" = /obj/item/twilight_powderflask),
+	)
+
+/datum/class_choice/ta_royal_guard_skirmisher_armor
+	name = "Armor"
+	options = list(
+		"Maille Set (Medium Armor)" = list("armor" = /obj/item/clothing/suit/roguetown/armor/plate/scale, "shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/iron, "wrists" = /obj/item/clothing/wrists/roguetown/bracers, "pants" = /obj/item/clothing/under/roguetown/chainlegs),
+		"Brigandine Armor (Expert Dodger)" = list("head" = /obj/item/clothing/head/roguetown/helmet/kettle, "armor" = /obj/item/clothing/suit/roguetown/armor/brigandine/light/retinue, "wrists" = /obj/item/clothing/wrists/roguetown/bracers/brigandine, "pants" = /obj/item/clothing/under/roguetown/brigandinelegs),
+	)
+
+/datum/class_choice/ta_royal_guard_skirmisher_armor/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Maille Set (Medium Armor)")
+			ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
+		if("Brigandine Armor (Expert Dodger)")
+			ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)

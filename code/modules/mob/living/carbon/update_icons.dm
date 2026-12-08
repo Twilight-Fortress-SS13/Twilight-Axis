@@ -1,52 +1,54 @@
 //IMPORTANT: Multiple animate() calls do not stack well, so try to do them all at once if you can.
-/mob/living/carbon/update_transform(forcepixel)
-	var/matrix/ntransform = matrix(transform) //aka transform.Copy()
-	var/final_pixel_y = pixel_y
-	var/final_dir = dir
-	var/changed = 0
-	if(lying != lying_prev && rotate_on_lying)
-		changed++
-		if(src.dna?.species?.custom_rotation_icon)
-			var/mob/living/carbon/human/H = src
-			if(!(src.mobility_flags & MOBILITY_STAND))
-				src.icon_state = "[src.dna?.species?.custom_base_icon]_down"
-				H.update_inv_armor_special()
+/mob/living/carbon/update_transform(forcepixel, animate_offsets = FALSE, offset_time)
+	var/matrix/new_transform = matrix(transform)
+	var/posture_changed = lying != lying_prev && rotate_on_lying
+	var/animate_posture = posture_changed && (!lying || !lying_prev)
+	if(posture_changed)
+		if(dna?.species?.custom_rotation_icon)
+			var/mob/living/carbon/human/human = src
+			if(mobility_flags & MOBILITY_STAND)
+				icon_state = dna.species.custom_base_icon
 			else
-				src.icon_state = src.dna?.species?.custom_base_icon
-				H.update_inv_armor_special()
+				icon_state = "[dna.species.custom_base_icon]_down"
+			human.update_inv_armor_special()
+			animate_posture = FALSE
 		else
-			ntransform.TurnTo(lying_prev , lying)
-		lying_prev = lying
-		if(!lying) //Lying to standing
-			final_pixel_y = get_standard_pixel_y_offset()
-		else //if(lying != 0)
-			if(lying_prev == 0) //Standing to lying
-				pixel_y = get_standard_pixel_y_offset()
-				final_pixel_y = get_standard_pixel_y_offset(lying)
-				if(dir & (EAST|WEST)) //Facing east or west
-//					final_dir = pick(NORTH, SOUTH) //So you fall on your side rather than your face or ass
-					final_dir = SOUTH
-	if(resize != RESIZE_DEFAULT_SIZE)
-		changed++
-		ntransform.Scale(resize)
+			new_transform.TurnTo(lying_prev, lying)
+
+	var/size_changed = resize != RESIZE_DEFAULT_SIZE
+	if(size_changed)
+		new_transform.Scale(resize)
 		resize = RESIZE_DEFAULT_SIZE
 
-	if(changed)
-//		animate(src, transform = ntransform, time = (lying_prev == 0 || !lying) ? 2 : 0, pixel_y = final_pixel_y, dir = final_dir, easing = (EASE_IN|EASE_OUT))
-		transform = ntransform
-		// Only reset pixel_x if we're not in a custom pixel shift
-		if(!is_shifted)
-			pixel_x = get_standard_pixel_x_offset()
-			pixel_y = final_pixel_y
-		dir = final_dir
-		setMovetype(movement_type & ~FLOATING)	// If we were without gravity, the bouncing animation got stopped, so we make sure we restart it in next life().
+	var/target_x = pixel_x
+	var/target_y = pixel_y
+	if(!is_shifted)
+		target_x = get_standard_pixel_x_offset(lying)
+		if(posture_changed || size_changed || !(movement_type & FLOATING))
+			target_y = get_standard_pixel_y_offset(lying)
+
+	if(animate_posture)
+		pixel_x = target_x
+		pixel_y = target_y
+		animate(src, transform = new_transform, pixel_y = target_y, time = 0.2 SECONDS, easing = EASE_IN | EASE_OUT, tag = "posture")
+	else if(posture_changed || size_changed)
+		animate(src, tag = "posture")
+		transform = new_transform
+		pixel_x = target_x
+		pixel_y = target_y
+	else if(pixel_x != target_x || pixel_y != target_y)
+		if(animate_offsets && !(movement_type & FLOATING))
+			var/offset_easing = offset_time ? LINEAR_EASING : SINE_EASING | EASE_OUT
+			animate(src, pixel_x = target_x, pixel_y = target_y, time = offset_time || 0.2 SECONDS, easing = offset_easing, tag = "grab_offset")
+		else
+			pixel_x = target_x
+			pixel_y = target_y
+
+	if(posture_changed)
+		lying_prev = lying
+	if(posture_changed || size_changed)
+		setMovetype(movement_type & ~FLOATING)
 		update_vision_cone()
-	else
-		// Only reset pixel_x if we're not in a custom pixel shift
-		if(!is_shifted)
-			pixel_x = get_standard_pixel_x_offset()
-			if(!(movement_type & FLOATING))
-				pixel_y = get_standard_pixel_y_offset(lying)
 
 /mob/living
 	var/list/overlays_standing[TOTAL_LAYERS]
@@ -453,22 +455,23 @@
 	update_body_parts()
 
 /mob/living/carbon/proc/update_body_parts()
-	var/list/new_limbs = list()
-	var/changed = FALSE
+	var/list/part_keys = list()
 	for(var/obj/item/bodypart/BP as anything in bodyparts)
 		BP.update_limb()
-		var/new_key = BP.get_cache_key()
-		if(new_key == icon_render_keys[BP.body_zone] && limb_icon_cache[new_key])
-			new_limbs += limb_icon_cache[new_key]
-			continue
-		changed = TRUE
-		var/list/limb_overlays = limb_icon_cache[new_key] || BP.get_limb_icon()
-		new_limbs += limb_overlays
-		limb_icon_cache[new_key] = limb_overlays
-		icon_render_keys[BP.body_zone] = new_key
-
-	if(!changed)
+		part_keys += BP.get_cache_key()
+	var/new_key = jointext(part_keys, "|")
+	if(new_key == icon_render_key)
 		return
+	icon_render_key = new_key
+
+	var/list/new_limbs = list()
+	for(var/i in 1 to length(bodyparts))
+		var/obj/item/bodypart/BP = bodyparts[i]
+		var/list/limb_overlays = limb_icon_cache[part_keys[i]]
+		if(!limb_overlays)
+			limb_overlays = BP.get_limb_icon()
+			limb_icon_cache[part_keys[i]] = limb_overlays
+		new_limbs += limb_overlays
 
 	remove_overlay(BODYPARTS_LAYER)
 	if(length(new_limbs))

@@ -21,7 +21,6 @@
 	reqs = list(/obj/item/natural/cloth = 1)
 	craftdiff = 0
 
-
 /datum/crafting_recipe/roguetown/sewing/torsosash
 	name = "sash"
 	category = "Robes"
@@ -690,7 +689,7 @@
 /datum/crafting_recipe/roguetown/sewing/stabardheavy
 	name = "surcoat, overvestments"
 	category = "Tabards"
-	result = list(/obj/item/clothing/cloak/tabard/stabard/crusader/heavy)
+	result = list(/obj/item/clothing/cloak/tabard/stabard/overvestments)
 	reqs = list(/obj/item/natural/cloth = 3,
 				/obj/item/natural/fibers = 2)
 	craftdiff = 3
@@ -1450,22 +1449,6 @@
 				/obj/item/natural/fibers = 2)
 	craftdiff = 3
 
-/datum/crafting_recipe/roguetown/sewing/cape/goldenorder
-	name = "cape, golden order"
-	category = "Cloaks"
-	result = list(/obj/item/clothing/cloak/cape/inquisitorgold)
-	reqs = list(/obj/item/natural/cloth = 4,
-				/obj/item/natural/fibers = 2)
-	craftdiff = 3
-
-/datum/crafting_recipe/roguetown/sewing/cape/silverorder
-	name = "cape, silver order"
-	category = "Cloaks"
-	result = list(/obj/item/clothing/cloak/cape/inquisitorsilver)
-	reqs = list(/obj/item/natural/cloth = 4,
-				/obj/item/natural/fibers = 2)
-	craftdiff = 3
-
 /datum/crafting_recipe/roguetown/sewing/cape/rider
 	name = "rider cloak"
 	category = "Cloaks"
@@ -2150,7 +2133,7 @@
 /datum/crafting_recipe/roguetown/sewing/standardcarpet
 	name = "Standard Carpet (6 use)"
 	category = "Misc"
-	display_category = ITEM_CAT_DECORATION
+	display_category = ITEM_CAT_TAILOR_MISC
 	result = list(/obj/item/carpet/standard)
 	reqs = list(
 		/obj/item/natural/cloth = 2,
@@ -2162,7 +2145,7 @@
 /datum/crafting_recipe/roguetown/sewing/exoticcarpet
 	name = "Exotic Carpet (1 use)"
 	category = "Misc"
-	display_category = ITEM_CAT_DECORATION
+	display_category = ITEM_CAT_TAILOR_MISC
 	result = list(/obj/item/carpet/exotic)
 	reqs = list(/obj/item/natural/silk = 4)
 	skillcraft = /datum/skill/craft/sewing

@@ -3,7 +3,7 @@
 ///////////// OVERLAY EFFECTS /////////////
 
 /atom/movable // TA EDIT
-	var/tmp/water_dragged = FALSE // TA EDIT
+	var/tmp/mob/living/water_dragged_by // TA EDIT
 
 /obj/effect/overlay/water
 	icon = 'icons/turf/newwater.dmi'
@@ -59,13 +59,14 @@
 	var/freeze_type = /turf/open/floor/rogue/frozen_water
 	/// Fishing element for this specific water tile
 	var/datum/fish_source/fishing_datum = /datum/fish_source/water
+	var/fishable_in_town = FALSE
 
 /turf/open/water/Initialize(mapload)
 	.	= ..()
 	water_overlay = new(src)
 	water_top_overlay = new(src)
 	update_icon()
-	if(!isnull(fishing_datum))
+	if(!isnull(fishing_datum) && is_fishable())
 		add_lazy_fishing(fishing_datum)
 	if(freeze_type)
 		// Deliberately no runtime catch-up here, unlike /turf/open/floor/rogue/grass. Most
@@ -76,23 +77,51 @@
 
 /turf/open/water/examine(mob/user)
 	. = ..()
-	if(isnull(fishing_datum))
+	var/datum/fish_source/source = get_fish_source()
+	if(isnull(source))
 		return
 	var/datum/fish_source/preset = GLOB.preset_fish_sources[fishing_datum]
+	var/area/region = get_area(src)
 	if(preset.catalog_description)
-		. += span_info("This looks like [LOWER_TEXT(preset.catalog_description)].")
-	if(HAS_TRAIT(user, TRAIT_EXPERT_FISHER))
-		var/datum/fish_source/source = get_fish_source()
-		. += span_info(source.stock_description())
-		if(source.has_known_fishes(src))
-			. += span_tinynoticeital("This is a fishing spot. You can look again to list its fishes...")
+		. += span_info("This looks like [LOWER_TEXT(preset.catalog_description)], in the waters of [region.name].")
+	else
+		. += span_info("These are the waters of [region.name].")
+	. += span_info("[source.stock_description()] [span_tooltip("Fishing stock is tracked per type of water and region. For example, fishes taken from murky waters in Region A will not affect one in freshwater in Region A, nor murky water in Region B.", "(?)")]")
+	if(can_list_fishes(user) && source.has_known_fishes(src))
+		. += span_tinynoticeital("This is a fishing spot. You can look again to see what fish are in it.")
 
 /turf/open/water/examine_more(mob/user)
 	. = ..()
-	if(isnull(fishing_datum) || !HAS_TRAIT(user, TRAIT_EXPERT_FISHER))
+	if(!can_list_fishes(user))
 		return
 	var/datum/fish_source/source = get_fish_source()
+	if(isnull(source))
+		return
 	source.get_catchable_fish_names(user, src, .)
+
+/turf/open/water/proc/can_list_fishes(mob/user)
+	return HAS_TRAIT(user, TRAIT_EXPERT_FISHER) || user.get_skill_level(/datum/skill/labor/fishing) >= FISHING_FISH_LIST_SKILL
+
+/turf/open/water/proc/is_fishable()
+	if(!fishable_in_town && is_town_water())
+		return FALSE
+	for(var/direction in GLOB.cardinals)
+		var/turf/neighbor = get_step(src, direction)
+		if(istype(neighbor, /turf/open/water) || istype(neighbor, /turf/open/floor/rogue/frozen_water))
+			return TRUE
+	return FALSE
+
+/turf/open/water/proc/is_town_water()
+	var/area/rogue/region = get_area(src)
+	if(istype(region) && (region.town_area || region.town_waters))
+		return TRUE
+	var/turf/above = GET_TURF_ABOVE(src)
+	while(isopenspace(above))
+		region = get_area(above)
+		if(istype(region) && region.town_area)
+			return TRUE
+		above = GET_TURF_ABOVE(above)
+	return FALSE
 
 /// Lays this turf's ice on top, pushing our own type onto baseturfs so thaw() (a ScrapeAway())
 /// can restore the exact subtype (swamp vs swamp/deep, pond vs cleanshallow) without a lookup
@@ -134,14 +163,19 @@
 						if(!locate(/mob/living) in src)
 							water_overlay.layer = BELOW_MOB_LAYER
 							water_overlay.plane = GAME_PLANE
-			if(user.water_dragged) // TA EDIT
-				return // TA EDIT
-			var/drained = get_stamina_drain(user, get_dir(src, newloc))
-			if(drained && !user.stamina_add(drained))
-				user.Immobilize(30)
-				addtimer(CALLBACK(user, TYPE_PROC_REF(/mob/living, Knockdown), 30), 1 SECONDS)
+			var/mob/living/swimmer = user // TA EDIT START
+			var/drag_only = FALSE
+			if(user.water_dragged_by && !QDELETED(user.water_dragged_by))
+				swimmer = user.water_dragged_by
+				drag_only = TRUE
+			else if(user.moving_from_pull)
+				return
+			var/drained = get_stamina_drain(swimmer, get_dir(src, newloc), drag_only)
+			if(drained && !swimmer.stamina_add(drained))
+				swimmer.Immobilize(30)
+				addtimer(CALLBACK(swimmer, TYPE_PROC_REF(/mob/living, Knockdown), 30), 1 SECONDS) // TA EDIT END
 
-/turf/open/water/proc/get_stamina_drain(mob/living/swimmer, travel_dir)
+/turf/open/water/proc/get_stamina_drain(mob/living/swimmer, travel_dir, drag_only = FALSE) // TA EDIT
 	var/const/BASE_STAM_DRAIN = 15
 	var/const/MIN_STAM_DRAIN = 2
 	var/const/STAM_PER_LEVEL = 5
@@ -153,12 +187,14 @@
 	var/const/MEDIUM_XP_GAIN = 0.05
 	if(!isliving(swimmer))
 		return 0
-	if(!swim_skill)
-		return 0 // no stam cost
+	var/dragging = drag_only || (!swimmer.moving_from_pull && isliving(swimmer.pulling) && swimmer.pulling != swimmer) // TA EDIT START
+	var/free_swim = !swim_skill || (swimdir && travel_dir && travel_dir == dir)
+	if(!swim_skill && water_level < 2)
+		return 0
+	if(free_swim && !dragging)
+		return 0 // TA EDIT END
 	if(swimmer.is_floor_hazard_immune())
 		return 0 // floating!
-	if(swimdir && travel_dir && travel_dir == dir)
-		return 0 // going with the flow
 	if(swimmer.buckled)
 		return 0
 	if(!ishuman(swimmer))
@@ -179,7 +215,7 @@
 	var/abyssor_swim_bonus = HAS_TRAIT(swimmer, TRAIT_ABYSSOR_SWIM) ? 5 : 0
 	var/swimming_skill_level = swimmer.get_skill_level(/datum/skill/misc/swimming)
 	. = max(base_drain - (swimming_skill_level * STAM_PER_LEVEL) - abyssor_swim_bonus, MIN_STAM_DRAIN)
-	if(swimmer.mind)
+	if(swimmer.mind && !free_swim && !drag_only) // TA EDIT
 		swimmer.mind.add_sleep_experience(/datum/skill/misc/swimming, swimmer.STAINT * xpmod)
 //	. += (swimmer.checkwornweight()*2)
 	if(!swimmer.check_armor_skill())
@@ -187,13 +223,15 @@
 	if(.) // this check is expensive so we only run it if we do expect to use stamina
 		if(platform_atom_count > 0)
 			return 0
-		for(var/D in GLOB.cardinals) //adjacent to a floor to hold onto
-			if(istype(get_step(src, D), /turf/open/floor))
-				return 0
-	if(.)
-		var/atom/movable/pulled = swimmer.pulling
-		if(!swimmer.moving_from_pull && pulled && pulled != swimmer && isliving(pulled))
-			. *= WATER_PULLING_STAMINA_MULTIPLIER
+		if(!free_swim && !drag_only) // TA EDIT START
+			for(var/D in GLOB.cardinals)
+				if(istype(get_step(src, D), /turf/open/floor))
+					free_swim = TRUE
+					break
+	if(free_swim || drag_only)
+		return dragging ? . * (WATER_PULLING_STAMINA_MULTIPLIER - 1) : 0
+	if(dragging)
+		. *= WATER_PULLING_STAMINA_MULTIPLIER // TA EDIT END
 
 // Mobs won't try to path through water if low on stamina,
 // and will take advantage of water flow to move faster.
@@ -255,7 +293,7 @@
 			if(water_level == 2)
 				L.SoakMob(BELOW_CHEST)
 		if(water_overlay)
-			if(water_level > 1 && !istype(oldLoc, type))
+			if(water_level > 1 && !istype(oldLoc, /turf/open/water))
 				playsound(AM, 'sound/foley/waterenter.ogg', 100, FALSE)
 			else
 				playsound(AM, pick('sound/foley/watermove (1).ogg','sound/foley/watermove (2).ogg'), 100, FALSE)
@@ -267,6 +305,8 @@
 					if(AM.loc == src)
 						water_overlay.layer = ABOVE_MOB_LAYER
 						water_overlay.plane = GAME_PLANE_HIGHEST
+		if(temperature <= 250 && L.bodytemperature > BODYTEMP_COLD_LEVEL_ONE_MAX + 10) // TA EDIT
+			L.adjust_bodytemperature(-5) // TA EDIT
 		if(!istype(L, /mob/living/carbon/human/species/skeleton))
 			return
 		if(!istype(src, /turf/open/water/sewer))
@@ -314,6 +354,12 @@
 					user.remove_stress(/datum/stressevent/sewertouched)
 					user.remove_stress(/datum/stressevent/unlanded_noble_bloody_equipment)
 				playsound(user, pick(wash), 100, FALSE)
+				if(temperature < 250 && L.bodytemperature > BODYTEMP_COLD_LEVEL_ONE_MAX + 75) // TA EDIT
+					L.adjust_bodytemperature(-75) // TA EDIT
+				else if(temperature >= 300 && L.bodytemperature < BODYTEMP_NORMAL_MIN) // TA EDIT
+					L.adjust_bodytemperature(75) // TA EDIT
+				else if(temperature >= 300 && L.bodytemperature > BODYTEMP_NORMAL_MAX) // TA EDIT
+					L.adjust_bodytemperature(-75) // TA EDIT
 				if(istype(src,/turf/open/water/sewer) || istype(src,/turf/open/water/swamp))
 					if (istype(src, /turf/open/water/sewer) || (istype(src, /turf/open/water/swamp) && HAS_TRAIT(user, TRAIT_NOBLE_UNLANDED)))
 						user.add_stress(/datum/stressevent/sewertouched)
@@ -420,6 +466,9 @@
 //	. = ..()
 
 
+/turf/open/water/nofish
+	fishing_datum = null
+
 /turf/open/water/bath
 	name = "water"
 	desc = "Soothing water, with soapy bubbles on the surface."
@@ -486,6 +535,9 @@
 	water_color = pick("#705a43")
 	.	= ..()
 
+/turf/open/water/swamp/nofish
+	fishing_datum = null
+
 /turf/open/water/bloody/Initialize(mapload)
 	icon_state = "dirt"
 	dir = pick(GLOB.cardinals)
@@ -550,6 +602,9 @@
 	swim_skill = TRUE
 	freeze_type = /turf/open/floor/rogue/frozen_water/mire/deep
 	fishing_datum = /datum/fish_source/swamp/deep
+
+/turf/open/water/swamp/deep/nofish
+	fishing_datum = null
 
 /turf/open/water/swamp/deep/Entered(atom/movable/AM, atom/oldLoc)
 	. = ..()
@@ -616,6 +671,9 @@
 	dir = pick(GLOB.cardinals)
 	.	= ..()
 
+/turf/open/water/cleanshallow/nofish
+	fishing_datum = null
+
 /turf/open/water/cleanshallow/deep
 	name = "deep water"
 	desc = "Clear and deep water, beautiful but dangerous should you not know how to swim."
@@ -631,6 +689,9 @@
 	icon_state = "rock"
 	water_color = "#5d7e84"
 	update_icon()
+
+/turf/open/water/cleanshallow/deep/nofish
+	fishing_datum = null
 
 /turf/open/water/river
 	name = "river"
@@ -810,6 +871,9 @@
 	freeze_type = null // salt water, and tidal - subtypes inherit the exemption
 	fishing_datum = /datum/fish_source/ocean
 
+/turf/open/water/ocean/nofish
+	fishing_datum = null
+
 /turf/open/water/ocean/deep
 	name = "salt water"
 	desc = "Deceptively deep, be careful not to find yourself this far out."
@@ -822,8 +886,12 @@
 	wash_in = TRUE
 	fishing_datum = /datum/fish_source/ocean/deep
 
+/turf/open/water/ocean/deep/nofish
+	fishing_datum = null
+
 /turf/open/water/ocean/deep/dark
 	water_color = "#000211"
+	fishable_in_town = TRUE
 
 /turf/open/water/ocean/abyssal
 	name = "darkwater"
@@ -836,6 +904,7 @@
 	swim_skill = TRUE
 	wash_in = FALSE
 	fishing_datum = /datum/fish_source/ocean/abyssal
+	fishable_in_town = TRUE
 
 /turf/open/water/pond
 	name = "pond"
@@ -850,6 +919,9 @@
 	water_reagent = /datum/reagent/water/gross
 	freeze_type = /turf/open/floor/rogue/frozen_water/deep
 	fishing_datum = /datum/fish_source/pond
+
+/turf/open/water/pond/nofish
+	fishing_datum = null
 
 /turf/open/water/river/flow/murk/deep
 	name = "deep murk river"

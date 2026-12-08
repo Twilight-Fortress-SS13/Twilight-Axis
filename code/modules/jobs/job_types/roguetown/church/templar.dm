@@ -13,6 +13,7 @@
 	min_pq = 6 //Deus vult, but only according to the proper escalation rules
 	max_pq = null
 	round_contrib_points = 2
+	quest_claim_barred = TRUE
 	total_positions = 4
 	spawn_positions = 4
 	advclass_cat_rolls = list(CTAG_TEMPLAR = 20)
@@ -41,6 +42,7 @@
 	name = "Templar"
 	tutorial = "You are a templar of the Church, trained in heavy weaponry and zealous warfare. You are the instrument of your God's wrath, clad in steel and faith."
 	outfit = /datum/outfit/job/roguetown/templar/crusader
+	subclass_choices = list(/datum/class_choice/ta_crusader_undivided_cloak, /datum/class_choice/ta_crusader_undivided_helmet, /datum/class_choice/ta_templar_crusader_noc_style, /datum/class_choice/ta_templar_crusader_weapon) // TA EDIT
 	category_tags = list(CTAG_TEMPLAR)
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	traits_applied = list(TRAIT_MEDIUMARMOR)
@@ -96,21 +98,7 @@
 	switch(H.patron?.type)
 		if(/datum/patron/divine/undivided)
 			beltr = /obj/item/clothing/neck/roguetown/psicross/undivided
-			if(H.mind)
-				var/cloaks = list("Cloak", "Tabard")
-				var/cloakchoice = input(H,"Choose your covering", "TAKE UP FASHION") as anything in cloaks
-				switch(cloakchoice)
-					if("Cloak")
-						cloak = /obj/item/clothing/cloak/undivided
-					if("Tabard")
-						cloak = /obj/item/clothing/cloak/templar/undivided_alt
-				var/helms = list("Sallet", "Barbute")
-				var/helmchoice = input(H, "Choose your headwear", "TAKE UP NOGGIN PROTECTION") as anything in helms
-				switch(helmchoice)
-					if("Sallet")
-						head = /obj/item/clothing/head/roguetown/helmet/heavy/undivided
-					if("Barbute")
-						head = /obj/item/clothing/head/roguetown/helmet/heavy/holyseebarbute
+
 		if(/datum/patron/divine/astrata)
 			beltr = /obj/item/clothing/neck/roguetown/psicross/astrata
 			head = /obj/item/clothing/head/roguetown/helmet/heavy/astratan
@@ -170,134 +158,6 @@
 
 /datum/outfit/job/roguetown/templar/crusader/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
-	var/weapons = list("Arming Sword","Longsword","Flail","Mace","Battle Axe","Spear")
-	switch(H.patron?.type)
-		if(/datum/patron/divine/astrata) //Unique patron weapons, more can be added here if wanted.
-			weapons += "Solar Judgement"
-			weapons += "Absolutio"
-			weapons += "Sunburst"
-		if(/datum/patron/divine/undivided)
-			weapons += "Decaritterschwerte"
-			weapons += "Decablade"
-		if(/datum/patron/divine/noc)
-			weapons += "Moonlight Khopesh"
-			weapons += "Moonlight Kriegmesser"
-		if(/datum/patron/divine/necra)
-			weapons += "Swift End"
-		if(/datum/patron/divine/pestra)
-			weapons += "Plaguebringer Sickles"
-			weapons += "Lance of Boils"
-			weapons += "Cleansing Edge"
-		if(/datum/patron/divine/malum)
-			weapons += "Forgefiend"
-			weapons += "Kargrund Maul"
-		if(/datum/patron/divine/dendor)
-			weapons += "Summer Scythe"
-		if(/datum/patron/divine/xylix)
-			weapons += "Cackle Lash"
-		if(/datum/patron/divine/ravox)
-			weapons += "Duel Settler"
-			weapons += "Censure"
-		if(/datum/patron/divine/eora)
-			weapons += "The Heartstring"
-		if(/datum/patron/divine/abyssor)
-			weapons += "Tidecleaver"
-	var/weapon_choice = input(H,"Choose your WEAPON.", "TAKE UP YOUR GOD'S ARMS") as anything in weapons
-	switch(weapon_choice)
-		if("Arming Sword")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/church(H))
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
-		if("Longsword")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/church(H))
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
-		if("Spear")
-			H.put_in_hands(new /obj/item/rogueweapon/spear/holysee(H))
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/gwstrap(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-		if("Flail")
-			H.put_in_hands(new /obj/item/rogueweapon/flail/sflail/holysee(H))
-			H.adjust_skillrank(/datum/skill/combat/whipsflails, SKILL_LEVEL_NOVICE, TRUE)
-		if("Mace")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/steel/holyseemace(H))
-			H.adjust_skillrank(/datum/skill/combat/maces, SKILL_LEVEL_NOVICE, TRUE)
-		if("Battle Axe")
-			H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/battle/holyseeaxe(H))
-			H.adjust_skillrank(/datum/skill/combat/axes, SKILL_LEVEL_NOVICE, TRUE)
-		if("Decaritterschwerte")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/undivided(H))
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
-		if("Decablade")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/undivided(H))
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
-		if("Solar Judgement")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/exe/astrata(H))
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
-		if("Moonlight Khopesh")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/sabre/nockhopesh(H))
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
-		if("Moonlight Kriegmesser")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/kriegmesser/noc(H))
-			H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
-		if("Swift End")
-			H.put_in_hands(new /obj/item/rogueweapon/flail/sflail/necraflail(H))
-			H.adjust_skillrank(/datum/skill/combat/whipsflails, SKILL_LEVEL_NOVICE, TRUE)
-		if("Plaguebringer Sickles")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle(H))
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE) // actually makes them usable for the templar.
-		if("Lance of Boils")
-			H.put_in_hands(new /obj/item/rogueweapon/halberd/pestran(H))
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/gwstrap(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-		if("Cleansing Edge")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/kriegmesser/pestran(H))
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
-		if("Forgefiend")
-			H.put_in_hands(new /obj/item/rogueweapon/greatsword/grenz/flamberge/malum(H))
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/gwstrap(H), FALSE)
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-		if("Kargrund Maul")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/maul/grand/malum(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/gwstrap(H), FALSE)
-			H.adjust_skillrank(/datum/skill/combat/maces, SKILL_LEVEL_NOVICE, TRUE)
-		if("Summer Scythe")
-			H.put_in_hands(new /obj/item/rogueweapon/halberd/bardiche/scythe(H))
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/gwstrap(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE) // again, needs skill to actually use the weapon
-		if("Cackle Lash")
-			H.put_in_hands(new /obj/item/rogueweapon/whip/xylix(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-		if("Duel Settler")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/goden/steel/ravox(H))
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/gwstrap(H), FALSE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-		if("Censure")
-			H.put_in_hands(new /obj/item/rogueweapon/greatsword/grenz/flamberge/ravox(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/gwstrap(H), FALSE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-		if("The Heartstring")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/rapier/eora(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
-		if("Tidecleaver")
-			H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/battle/abyssoraxe(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-		if("Absolutio")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/undivided/absolutio(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-		if("Sunburst")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/steel/holyseemace/sunburst(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-
 	// -- Start of section for god specific bonuses --
 	if(H.patron?.type == /datum/patron/divine/undivided)
 		H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
@@ -318,8 +178,8 @@
 		ADD_TRAIT(H, TRAIT_WATERBREATHING, TRAIT_GENERIC)
 		H.grant_language(/datum/language/abyssal)
 	if(H.patron?.type == /datum/patron/divine/necra)
-		ADD_TRAIT(H, TRAIT_NOSTINK, TRAIT_GENERIC)
-		ADD_TRAIT(H, TRAIT_SOUL_EXAMINE, TRAIT_GENERIC)
+		ADD_TRAIT(H, TRAIT_GRAVEROBBER, TRAIT_GENERIC)
+		H.adjust_skillrank(/datum/skill/misc/medicine, SKILL_LEVEL_NOVICE, TRUE) //Enough to cure rot
 		H.cmode_music = sound("sound/music/cmode/church/combat_necra.ogg")
 	if(H.patron?.type == /datum/patron/divine/pestra)
 		H.adjust_skillrank(/datum/skill/misc/medicine, SKILL_LEVEL_NOVICE, TRUE)
@@ -344,3 +204,84 @@
 		H.adjust_skillrank(/datum/skill/misc/music, SKILL_LEVEL_NOVICE, TRUE)
 	// -- End of section for god specific bonuses --
 */
+
+// TA EDIT START
+
+/datum/class_choice/ta_templar_crusader_weapon
+	name = "Weapon"
+	options = list(
+		"Arming Sword" = list("r_hand" = /obj/item/rogueweapon/sword/church, "beltl" = /obj/item/rogueweapon/scabbard/sword),
+		"Longsword" = list("r_hand" = /obj/item/rogueweapon/sword/long/church, "beltl" = /obj/item/rogueweapon/scabbard/sword),
+		"Flail" = list("r_hand" = /obj/item/rogueweapon/flail/sflail/holysee),
+		"Mace" = list("r_hand" = /obj/item/rogueweapon/mace/steel/holyseemace),
+		"Battle Axe" = list("r_hand" = /obj/item/rogueweapon/stoneaxe/battle/holyseeaxe),
+		"Spear" = list("r_hand" = /obj/item/rogueweapon/spear/holysee, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)),
+		"Solar Judgement" = list("patron" = /datum/patron/divine/astrata, "r_hand" = /obj/item/rogueweapon/sword/long/exe/astrata, "beltl" = /obj/item/rogueweapon/scabbard/sword),
+		"Absolutio" = list("patron" = /datum/patron/divine/astrata, "r_hand" = /obj/item/rogueweapon/sword/long/undivided/absolutio, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
+		"Sunburst" = list("patron" = /datum/patron/divine/astrata, "r_hand" = /obj/item/rogueweapon/mace/steel/holyseemace/sunburst, "skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)),
+		"Decaritterschwerte" = list("patron" = /datum/patron/divine/undivided, "r_hand" = /obj/item/rogueweapon/sword/undivided, "beltl" = /obj/item/rogueweapon/scabbard/sword),
+		"Decablade" = list("patron" = /datum/patron/divine/undivided, "r_hand" = /obj/item/rogueweapon/sword/long/undivided, "beltl" = /obj/item/rogueweapon/scabbard/sword),
+		"Moonlight Khopesh" = list("patron" = /datum/patron/divine/noc, "r_hand" = /obj/item/rogueweapon/sword/sabre/nockhopesh, "beltl" = /obj/item/rogueweapon/scabbard/sword),
+		"Moonlight Kriegmesser" = list("patron" = /datum/patron/divine/noc, "r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/noc, "beltl" = /obj/item/rogueweapon/scabbard/sword),
+		"Swift End" = list("patron" = /datum/patron/divine/necra, "r_hand" = /obj/item/rogueweapon/flail/sflail/necraflail),
+		"Plaguebringer Sickles" = list("patron" = /datum/patron/divine/pestra, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT)),
+		"Lance of Boils" = list("patron" = /datum/patron/divine/pestra, "r_hand" = /obj/item/rogueweapon/halberd/pestran, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)),
+		"Cleansing Edge" = list("patron" = /datum/patron/divine/pestra, "r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/pestran, "beltl" = /obj/item/rogueweapon/scabbard/sword),
+		"Forgefiend" = list("patron" = /datum/patron/divine/malum, "r_hand" = /obj/item/rogueweapon/greatsword/grenz/flamberge/malum, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Kargrund Maul" = list("patron" = /datum/patron/divine/malum, "r_hand" = /obj/item/rogueweapon/mace/maul/grand/malum, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Summer Scythe" = list("patron" = /datum/patron/divine/dendor, "r_hand" = /obj/item/rogueweapon/halberd/bardiche/scythe, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)),
+		"Cackle Lash" = list("patron" = /datum/patron/divine/xylix, "r_hand" = /obj/item/rogueweapon/whip/xylix, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)),
+		"Duel Settler" = list("patron" = /datum/patron/divine/ravox, "r_hand" = /obj/item/rogueweapon/mace/goden/steel/ravox, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)),
+		"Censure" = list("patron" = /datum/patron/divine/ravox, "r_hand" = /obj/item/rogueweapon/greatsword/grenz/flamberge/ravox, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
+		"The Heartstring" = list("patron" = /datum/patron/divine/eora, "r_hand" = /obj/item/rogueweapon/sword/rapier/eora, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT), "beltl" = /obj/item/rogueweapon/scabbard/sword),
+		"Tidecleaver" = list("patron" = /datum/patron/divine/abyssor, "r_hand" = /obj/item/rogueweapon/stoneaxe/battle/abyssoraxe, "skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)),
+	)
+
+/datum/class_choice/ta_templar_crusader_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Arming Sword")
+			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
+		if("Longsword")
+			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
+		if("Flail")
+			H.adjust_skillrank(/datum/skill/combat/whipsflails, SKILL_LEVEL_NOVICE, TRUE)
+		if("Mace")
+			H.adjust_skillrank(/datum/skill/combat/maces, SKILL_LEVEL_NOVICE, TRUE)
+		if("Battle Axe")
+			H.adjust_skillrank(/datum/skill/combat/axes, SKILL_LEVEL_NOVICE, TRUE)
+		if("Solar Judgement")
+			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
+		if("Decaritterschwerte")
+			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
+		if("Decablade")
+			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
+		if("Moonlight Khopesh")
+			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
+		if("Moonlight Kriegmesser")
+			H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
+		if("Swift End")
+			H.adjust_skillrank(/datum/skill/combat/whipsflails, SKILL_LEVEL_NOVICE, TRUE)
+		if("Cleansing Edge")
+			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
+		if("Forgefiend")
+			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
+		if("Kargrund Maul")
+			H.adjust_skillrank(/datum/skill/combat/maces, SKILL_LEVEL_NOVICE, TRUE)
+// TA EDIT END
+
+// TA EDIT START
+/datum/class_choice/ta_crusader_undivided_cloak
+	name = "Covering"
+	options = list(
+		"Cloak" = list("cloak" = /obj/item/clothing/cloak/undivided, "patron" = /datum/patron/divine/undivided),
+		"Tabard" = list("cloak" = /obj/item/clothing/cloak/templar/undivided_alt, "patron" = /datum/patron/divine/undivided),
+	)
+
+/datum/class_choice/ta_crusader_undivided_helmet
+	name = "Helmet"
+	options = list(
+		"Sallet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/undivided, "patron" = /datum/patron/divine/undivided),
+		"Barbute" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/holyseebarbute, "patron" = /datum/patron/divine/undivided),
+	)
+// TA EDIT END

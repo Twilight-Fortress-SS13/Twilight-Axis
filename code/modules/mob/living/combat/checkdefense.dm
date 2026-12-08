@@ -14,6 +14,7 @@
 	return next_shot && world.time < next_shot
 
 /mob/living/proc/checkdefense(datum/intent/attack_intent, mob/living/user)
+	SEND_SIGNAL(src, COMSIG_MOB_CHECKDEFENSE, attack_intent, user)
 
 	// We check for a disruptable swingdelay first.
 	var/datum/status_effect/swingdelay/disrupt/SW = has_status_effect(/datum/status_effect/swingdelay/disrupt)
@@ -37,9 +38,9 @@
 		return FALSE
 	if(user == src)
 		return FALSE
-	if(!(mobility_flags & MOBILITY_MOVE))
+	var/mounted = ismob(buckled) && buckled.buckle_lying <= 0
+	if(mounted ? incapacitated() : !(mobility_flags & MOBILITY_MOVE))
 		return FALSE
-
 
 	if(is_drawing_ranged())
 		return FALSE
@@ -75,10 +76,13 @@
 			if(success)
 				ronin_on_parry_success(src, user)
 		if(INTENT_DODGE)
-			success = attempt_dodge(attack_intent, user)
+			if(!mounted) // TA EDIT
+				success = attempt_dodge(attack_intent, user)
 
 	if(success)
 		soundbreaker_riff_defense_success(src)
+		SEND_SIGNAL(src, COMSIG_LIVING_DEFENDED, user)
+		SEND_SIGNAL(user, COMSIG_LIVING_ATTACK_DEFENDED, src)
 
 	return success
 	// TA Edit end - SOUNDBREAKER

@@ -27,6 +27,10 @@
 		/datum/advclass/jester
 	)
 
+/datum/job/roguetown/jester/get_preview_data()
+	. = ..()
+	.["obscured"] = "Come one, come all, where Psydon Lies!\nLet Xylix roll the dice,\nunto our untimely demise!\nAhahaha!"
+
 /datum/advclass/jester
 	name = "Jester"
 	tutorial = "The Grenzelhofts were known for their Jesters, wisemen with a tongue just as sharp as their wit. \
@@ -35,6 +39,9 @@
 		and someday you'll find yourself at the end of something sharper than you."
 	outfit = /datum/outfit/job/roguetown/jester/basic
 	category_tags = list(CTAG_JESTER)
+
+	tempo_capable = TRUE
+
 
 /datum/outfit/job/roguetown/jester/basic/pre_equip(mob/living/carbon/human/H)
 	..()

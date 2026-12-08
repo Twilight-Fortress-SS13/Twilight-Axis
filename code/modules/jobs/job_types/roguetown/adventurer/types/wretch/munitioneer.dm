@@ -46,6 +46,9 @@
 		"Sewing Kit" =	/obj/item/repair_kit,
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/munitioneerpile, //uniquely gets 75 vs 50 starting funds
 	)
+	subclass_choices = list(
+		/datum/class_choice/munitioneer_weapon,
+	)
 /datum/outfit/job/roguetown/wretch/munitioneer/pre_equip(mob/living/carbon/human/H)
 	to_chat(H, span_warning("You are a passable warrior- though weak- but your true strength lies in your ability to bend the resources of Azuria to your will."))
 	has_loadout = TRUE
@@ -75,49 +78,22 @@
 		/obj/item/rogueweapon/hammer/bronze = 2, //so you can split efforts if you get several in on a fort.
 		/obj/item/dye_brush = 1
 		)
+	if(H.mind)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/munitioneer(H, src) // TA EDIT
 
 /datum/outfit/job/roguetown/wretch/munitioneer/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
 	if(H.mind)
 		H.set_patron(/datum/patron/divine/malum)
 		H.AddComponent(/datum/component/ore_sight) // controversial, and powerful, but it means you're spending less Wretch Time just mining.
-	var/weapons = list("Path of the Hammer - Steel Warhammer", "Path of the Crossbow - Crossbow and Bolts", "Path of the Pick - Pulaski Axe", "Path of Artifice - Steel Wrench and Engineering")
-	var/weapon_choice = input(H, "Choose your weapon.", "HOT IS THE ANVYL") as anything in weapons
-	var/crimes = list("I'm nobody", "They fear me")
-	var/crimeschoice = input(H, "Who is me", "How much have I done?") as anything in crimes
-	if(crimeschoice == "I'm nobody")
-		GLOB.excommunicated_players += H.real_name
-	else if(crimeschoice == "They fear me")
-		wretch_select_bounty(H)
-
-	switch(weapon_choice)
-		if("Path of the Hammer - Steel Warhammer")
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-			if(crimeschoice == "They fear me")
-				H.put_in_hands(new /obj/item/rogueweapon/mace/goden/steel)
-				H.change_stat(STATKEY_STR, 1)
-			else
-				H.put_in_hands(new /obj/item/rogueweapon/mace/warhammer/steel)
-		if("Path of the Crossbow - Crossbow and Bolts")
-			H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE)
-			if(crimeschoice == "They fear me")
-				H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy)
-				H.put_in_hands(new /obj/item/quiver/bolt/heavy/bronze)
-				H.change_stat(STATKEY_STR, 1)
-			else
-				H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow)
-				H.put_in_hands(new /obj/item/quiver/bolt/standard)
-		if("Path of the Pick - Pulaski Axe")
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-			if(crimeschoice == "They fear me")
-				H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/woodcut/pick)
-				H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/woodcut/pick)
-				ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-			else
-				H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/woodcut/pick)
-		if("Path of Artifice - Steel Wrench and Engineering") //they can level engineering already- the wrench is a downgrade from the warhammer, but someone picking this probably wants to be an engineer
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/engineering, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/contraption/linker/mace/big/steel/precharged)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_4)	//Minor regen, is pre-emptively leveled up to T4 to avoid grind and support.
+
+/datum/class_choice/munitioneer_weapon
+	name = "Weapon"
+	options = list(
+		"Path of the Hammer - Steel Warhammer" = list("skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/rogueweapon/mace/warhammer/steel),
+		"Path of the Crossbow - Crossbow and Bolts" = list("skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, "l_hand" = /obj/item/quiver/bolt/standard),
+		"Path of the Pick - Pulaski Axe" = list("skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/rogueweapon/stoneaxe/woodcut/pick),
+		"Path of Artifice - Steel Wrench and Engineering" = list("skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT, /datum/skill/craft/engineering = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/rogueweapon/contraption/linker/mace/big/steel/precharged), //they can level engineering already- the wrench is a downgrade from the warhammer, but someone picking this probably wants to be an engineer
+	)

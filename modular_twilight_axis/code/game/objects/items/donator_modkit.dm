@@ -1,3 +1,11 @@
+/obj/item/enchantingkit/rosy/rosecollar
+	name = "'Rosestone Clasped Collar' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of an Amulet of Eora."
+	target_items = list(
+		/obj/item/clothing/neck/roguetown/psicross/eora
+	)
+	result_item = /obj/item/clothing/neck/roguetown/psicross/eora/rosecollar
+
 /obj/item/enchantingkit/kumie_boots
 	name = "'Aristocratic boots' morphing elixer'"
 	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Heavy Leather Boots"
@@ -508,3 +516,85 @@
 
 /obj/item/enchantingkit/triumph_armorkini_iron
 	icon_loadout = /obj/item/clothing/suit/roguetown/armor/plate/full/iron/corslet
+
+/obj/item/enchantingkit/morto_staff
+	name = "'Frozen Vow' morphing elixir"
+	target_items = list(
+		/obj/item/rogueweapon/woodstaff/implement/grand/magos		=	/obj/item/rogueweapon/woodstaff/implement/grand/magos/morto,
+		/obj/item/rogueweapon/woodstaff/implement/					=	/obj/item/rogueweapon/woodstaff/implement/morto
+	)
+	result_item = null
+	icon_loadout = /obj/item/rogueweapon/woodstaff/implement/grand/magos/morto
+
+/obj/item/enchantingkit/morto_crown
+	name = "'Sun Crown' morphing elixir"
+	target_items = list(
+		/obj/item/clothing/head/roguetown/crown/serpcrown
+	)
+	result_item = /obj/item/clothing/head/roguetown/crown/serpcrown/mortosuncrown
+
+/obj/item/enchantingkit/white_knight_armour
+	name = "white-armored knight armor morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. Required: Plate armor"
+	target_items = list(/obj/item/clothing/suit/roguetown/armor/plate)
+	result_item = /obj/item/clothing/suit/roguetown/armor/plate/white_knight
+
+/obj/item/enchantingkit/white_knight_helmet
+	name = "white-armored knight helmet morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. Required: Barbute"
+	target_items = list(/obj/item/clothing/head/roguetown/helmet/heavy)
+	result_item = /obj/item/clothing/head/roguetown/helmet/heavy/white_knight
+
+/obj/item/enchantingkit/white_knight_gloves
+	name = "white-armored knight gauntlets morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. Required: Plate Gauntlets"
+	target_items = list(/obj/item/clothing/gloves/roguetown/plate)
+	result_item = /obj/item/clothing/gloves/roguetown/plate/white_knight
+
+/obj/item/enchantingkit/white_knight_greaves
+	name = "white-armored knight greaves morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. Required: Plated Boots"
+	target_items = list(/obj/item/clothing/shoes/roguetown/boots/armor)
+	result_item = /obj/item/clothing/shoes/roguetown/boots/armor/white_knight
+
+/obj/item/enchantingkit/white_knight_cape
+	name = "white-armored knight cape morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. Required: Cape"
+	target_items = list(/obj/item/clothing/cloak/cape)
+	result_item = /obj/item/clothing/cloak/cape/white_knight
+
+/obj/item/enchantingkit/weapon/eiren
+	name = "'Regret' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Zweihander"
+	target_items = list(
+		/obj/item/rogueweapon/greatsword/grenz/flamberge,
+		/obj/item/rogueweapon/greatsword/zwei,
+		/obj/item/rogueweapon/greatsword
+	)
+	result_item = /obj/item/rogueweapon/example/eiren_greatsword
+	icon_loadout = /obj/item/rogueweapon/example/eiren_greatsword
+
+/obj/item/enchantingkit/weapon/eirensabre
+	name = "'Lunae' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Sabre"
+	target_items = list(/obj/item/rogueweapon/sword/sabre)
+	result_item = /obj/item/rogueweapon/example/eiren_sabre
+
+/obj/item/enchantingkit/weapon/eirensabre2
+	name = "'Cinis' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Sabre"
+	target_items = list(/obj/item/rogueweapon/sword/sabre)
+	result_item = /obj/item/rogueweapon/example/eiren_sabre_alt
+
+/obj/item/enchantingkit/weapon/eirensword
+	name = "'stygian longsword' morphing elixir"
+	target_items = list(
+		/obj/item/rogueweapon/sword/long
+	)
+	result_item = /obj/item/rogueweapon/eirenxiv/eirensword
+
+/obj/item/enchantingkit/aisuwand
+	name = "Crystalline Rapier morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Rapier"
+	target_items = list(/obj/item/rogueweapon/sword/rapier)
+	result_item = /obj/item/rogueweapon/sword/rapier/aisu

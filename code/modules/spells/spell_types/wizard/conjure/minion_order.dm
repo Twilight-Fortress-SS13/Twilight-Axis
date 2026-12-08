@@ -69,23 +69,19 @@
 				target.mind.current.faction -= faction_tag
 				marked_allies -= WEAKREF(target.mind.current)
 				user.say("Hostis declaratus es.", language = /datum/language/common)
-				target.notify_faction_change()
 			else
 				target.mind.current.faction += faction_tag
 				marked_allies |= WEAKREF(target.mind.current)
 				user.say("Amicus declaratus es.", language = /datum/language/common)
-				target.notify_faction_change()
 		else if(istype(target, /mob/living/simple_animal))
 			if(faction_tag in target.faction)
 				target.faction -= faction_tag
 				marked_allies -= WEAKREF(target)
 				user.say("Hostis declaratus es.", language = /datum/language/common)
-				target.notify_faction_change()
 			else
 				target.faction |= faction_tag
 				marked_allies |= WEAKREF(target)
 				user.say("Amicus declaratus es.", language = /datum/language/common)
-				target.notify_faction_change()
 		return TRUE
 	return FALSE
 
@@ -132,7 +128,7 @@
 	if(!center)
 		return FALSE
 	var/list/landing_turfs = list()
-	for(var/turf/T in range(2, center))
+	for(var/turf/T in ta_oneway_magic_range(2, center)) // TA EDIT
 		if(!isopenturf(T) || istype(T, /turf/open/transparent/openspace))
 			continue
 		if(T.is_transition_turf() || T.is_blocked_turf(exclude_mobs = TRUE))

@@ -45,6 +45,7 @@
 	var/playing = FALSE
 	grid_height = 64
 	grid_width = 32
+	obj_flags = UNIQUE_RENAME
 
 /obj/item/rogue/instrument/equipped(mob/living/user, slot)
 	. = ..()
@@ -154,6 +155,12 @@
 	name = "guitar"
 	desc = "This is a guitar, chosen instrument of wanderers and the heartbroken."
 	icon_state = "guitar"
+	experimental_onhip = TRUE //TA EDIT
+	experimental_onback = TRUE
+	associated_skill = /datum/skill/misc/music
+	twirly = SKILL_LEVEL_JOURNEYMAN
+	twirl_verb = "flip"
+	twirl_sound = 'sound/combat/sidesweep_hit.ogg'
 	song_list = list(
 		"Fire-Cast Shadows" = sound("sound/music/instruments/guitar (1).ogg"),
 		"The Forced Hand" = sound("sound/music/instruments/guitar (2).ogg"),

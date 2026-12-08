@@ -328,7 +328,7 @@
 	. = ..()
 	var/turf/center = user.loc
 	for(var/turf/T in range(2, center))
-		new /obj/effect/hotspot(T, null, null, 10)
+		new /obj/effect/hotspot(T, 10)
 		new /obj/effect/temp_visual/fire(T)
 
 /datum/action/cooldown/spell/magicians_stone/elemental
@@ -676,13 +676,16 @@
 		QDEL_NULL(target)
 		return TRUE
 
-/obj/effect/proc_holder/spell/invoked/fire_obelisk_beam/drakeling
+/obj/effect/proc_holder/spell/invoked/drakeling_beam
 	name = "Aberrant Beam"
 	desc = "Show these fools the power of the void!"
 	recharge_time = 30 SECONDS
+	overlay_state = "regression"
 	overlay_icon = 'icons/mob/actions/mage_shared.dmi'
 	overlay_icon_state = "soulshot"
+	chargetime = 0
 	range = 4
+	antimagic_allowed = TRUE
 
 /obj/effect/obeliskbeam/drakeling
 	name = "drakeling beam"
@@ -695,7 +698,7 @@
 		hit_mob.apply_damage(damage = SPELL_DMG_VS(hit_mob, SPELL_DMG(3)), damagetype = BURN)
 	to_chat(hit_mob, span_danger("You're damaged by [src]!"))
 
-/obj/effect/proc_holder/spell/invoked/fire_obelisk_beam/drakeling/cast(list/targets, mob/living/carbon/human/species/familiar/void/user)
+/obj/effect/proc_holder/spell/invoked/drakeling_beam/cast(list/targets, mob/living/carbon/human/species/familiar/void/user)
 	user.face_atom(targets[1])
 	user.move_resist = MOVE_FORCE_VERY_STRONG
 	if(do_after(user,1 SECONDS, target=user))

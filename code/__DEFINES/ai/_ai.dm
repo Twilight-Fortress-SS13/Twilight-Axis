@@ -6,6 +6,7 @@
 
 /// INT baseline at which NPC tactical chances are at 100%. Below scales down, above stays capped.
 #define AI_INT_BASELINE 10
+#define AI_PER_BASELINE 10
 /// Scales a probability by the pawn's INT relative to baseline. INT 4 = 40%, INT 10 = 100%. Capped at 100%.
 #define AI_INT_SCALE_PROB(pawn, chance) prob(min(chance, chance * pawn.STAINT / AI_INT_BASELINE))
 
@@ -81,6 +82,7 @@
 
 #define BB_FUTURE_MOVEMENT_PATH "BB_future_path"
 #define BB_RESISTING "BB_resisting"
+#define BB_RESISTING_GRAB "BB_resisting_grab"
 
 #define BB_MOB_AGGRO_TABLE "aggro_table" // Associative list of [mob] -> threat_level
 #define BB_AGGRO_DECAY_TIMER "aggro_decay_timer"
@@ -88,6 +90,13 @@
 #define BB_THREAT_THRESHOLD "threat_threshold" // Minimum threat to be considered hostile
 #define BB_AGGRO_RANGE "aggro_range" // Range at which mobs can detect and add threats
 #define BB_AGGRO_MAINTAIN_RANGE "aggro_maintain_range" // Range at which target is dropped if exceeded
+
+#define BB_TARGET_LAST_SEEN			"target_last_seen"
+#define BB_TARGET_LAST_SEEN_TURF	"target_last_seen_turf"
+#define BB_TARGET_LAST_SEEN_TIME	"target_last_seen_time"
+#define BB_TARGET_SEARCH_TURF		"target_search_turf"
+#define AI_TARGET_SIGHT_MEMORY		(5 SECONDS)
+#define AI_HOT_PURSUIT_GRACE		(15 SECONDS)
 
 ///time until we should next eat, set by the generic hunger subtree
 #define BB_NEXT_HUNGRY "BB_NEXT_HUNGRY"
@@ -126,6 +135,20 @@
 #define BB_HUMAN_BEG_TARGET "human_beg_target"
 #define BB_HUMAN_NPC_SWINGS_TAKEN		"human_npc_swings_taken"
 #define BB_ABILITY_COMMITTED_UNTIL		"ability_committed_until"
+#define BB_CASTER_NEXT_CAST				"caster_next_cast"
+#define BB_CASTER_RESERVE				"caster_stamina_reserve"
+#define BB_CASTER_SPELL_TARGET			"caster_spell_target"
+#define BB_CASTER_BIG_READY_AT			"caster_big_ready_at"
+#define BB_CASTER_HOLD_UNTIL			"caster_hold_until"
+#define BB_CASTER_MELEE					"caster_melee"
+#define BB_MELEE_CLOSE_IN_UNTIL			"melee_close_in_until"
+#define BB_NPC_WINDED					"npc_winded"
+#define BB_NPC_WINDED_AT				"npc_winded_at"
+#define BB_SPRINT_READY_AT				"sprint_ready_at"
+#define BB_STRAFE_SIDE					"strafe_side"
+#define BB_STRAFE_KEEP_DISTANCE			"strafe_keep_distance"
+#define BB_STRAFE_STEPS_LEFT			"strafe_steps_left"
+#define BB_STRAFE_RESUME_AT				"strafe_resume_at"
 /// Last time anything landed a hit on us, melee included. Written by on_pawn_attacked.
 #define BB_LAST_HIT_TIME					"bb_last_hit_time"
 /// Swings thrown since we last repositioned.
@@ -141,6 +164,11 @@
 #define BB_HUMAN_NPC_FEINT_COOLDOWN		"human_npc_feint_cooldown"
 #define BB_HUMAN_NPC_TECHNIQUE_CD		"human_npc_technique_cd"
 #define BB_HUMAN_NPC_SPECIAL_EVAL_AT		"human_npc_special_eval_at"
+#define BB_HUMAN_NPC_STAND_UP_AT			"human_npc_stand_up_at"
+#define BB_HUMAN_NPC_ATTACK_INTENT_SWINGS_LEFT	"human_npc_attack_intent_swings_left"
+#define BB_NPC_INPUT_FREE_AT				"npc_input_free_at"
+#define NPC_STAND_UP_DELAY_MIN			(2 SECONDS)
+#define NPC_STAND_UP_DELAY_MAX			(4 SECONDS)
 #define BB_AI_ALERT_MODE_UNTIL			"ai_alert_mode_until"
 #define AI_ALERT_MODE_DURATION			(30 SECONDS)
 #define BB_HUMAN_NPC_CURRENT_INTENT_ATTACKS_LEFT "human_npc_intent_attacks"
@@ -156,6 +184,8 @@
 #define BB_ARCHER_NPC_AIM_LOCK_TURF		"archer_aim_lock_turf"	// Where the target was when the shot is fired
 #define BB_ARCHER_NPC_AIM_RELEASE		"archer_aim_release"		// The time where it was actually shot
 #define BB_ARCHER_NPC_HOLD_UNTIL		"archer_hold_until"
+#define BB_ARCHER_NPC_MELEE_UNTIL		"archer_melee_until"
+#define BB_ARCHER_NPC_DISENGAGE_UNTIL	"archer_disengage_until"
 #define BB_INVENTORY_MAP		"inventory_map"		// list(category = list(item_ref = slot_name))
 #define BB_CONTAINER_REFS		"container_refs"		// list(slot_name = item_ref)
 #define BB_INVENTORY_DIRTY		"inventory_dirty"		// bool, triggers reappraisal
@@ -181,12 +211,15 @@
 // actual mechanical limiter
 #define ARCHER_NPC_NOCK_TIME			(1.5 SECONDS)
 #define ARCHER_NPC_MIN_AIM_TIME			(0.4 SECONDS)
-#define ARCHER_NPC_ROF_PENALTY			1.3
+#define ARCHER_NPC_ROF_PENALTY			1
 #define ARCHER_NPC_RETREAT_PROJECT		4
 #define ARCHER_NPC_JUKE_MIN_DIST		4
 #define ARCHER_NPC_REPOSITION_TIME		(0.6 SECONDS) // how long a post-shot random juke commits before the straight retreat resumes
 #define ARCHER_NPC_BURST_PER_TILE		(0.6 SECONDS)
 #define ARCHER_NPC_PLANT_TIME			(1 SECONDS)
+#define ARCHER_NPC_MELEE_COMMIT_MIN		(4 SECONDS)
+#define ARCHER_NPC_MELEE_COMMIT_MAX		(7 SECONDS)
+#define ARCHER_NPC_DISENGAGE_TIME		(2 SECONDS)
 #define ARCHER_NPC_ARROW_SEARCH_RANGE	9
 #define ARCHER_NPC_SIMULATED_CHARGETIME 1.5 SECONDS // fallback bow charge time
 #define ARCHER_NPC_AIM_BASELINE			10
@@ -202,6 +235,7 @@
 #define ARCHER_NPC_LEAD_ERROR_PER_POOR	5
 #define ARCHER_NPC_LEAD_ERROR_FLOOR		5
 #define ARCHER_NPC_LEAD_ERROR_CEILING	85
+#define CASTER_NPC_LEAD_ERROR_BONUS		20
 #define ARCHER_NPC_MISS_OFFSET_TILES	1
 #define ARCHER_NPC_BASE_SPREAD			30
 #define ARCHER_NPC_SPREAD_BASELINE		15
@@ -218,7 +252,48 @@
 #define MELEE_NPC_REACTION_PER_STAT_POINT 12
 #define MELEE_NPC_WHIFF_FLOOR_CHANCE		8
 #define MELEE_NPC_TRACK_CEILING_CHANCE	40
+
+#define BB_EVADE_SHOOTER				"evade_shooter"
+#define BB_EVADE_UNTIL					"evade_until"
+#define BB_EVADE_ESCAPING				"evade_escaping"
+#define BB_EVADE_COMMIT_UNTIL			"evade_commit_until"
+#define RANGED_NPC_REACTION_TIME_BASE	5
+#define RANGED_NPC_REACTION_TIME_MIN	3
+#define RANGED_NPC_REACTION_PER_STAT_POINT 12
+#define RANGED_NPC_REACTION_JITTER		5
+#define RANGED_EVADE_SIDESTEP_COOLDOWN			(3 SECONDS)
+#define RANGED_EVADE_NOTICE_RANGE		10
+#define RANGED_EVADE_WINDOW_MARGIN		(2 SECONDS)
+#define RANGED_EVADE_NOTICE_BASE		60
+#define RANGED_EVADE_NOTICE_PER_STAT_POINT		5
+#define RANGED_EVADE_NOTICE_PERIPHERAL	20
+#define RANGED_EVADE_NOTICE_PER_ENEMY	10
+#define RANGED_EVADE_NOTICE_MIN			10
+#define RANGED_EVADE_NOTICE_MAX			95
+#define RANGED_EVADE_NOTICE_UNWATCHED_MULT 0.5
+#define RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS 3
+#define RANGED_EVADE_TELEGRAPH_MIN_INT	8
+#define RANGED_EVADE_TELEGRAPH_RENOTICE	(1 SECONDS)
+#define RANGED_EVADE_BOW_REACTION_MULT	3
+#define RANGED_EVADE_JUKE_CHANCE		50
+#define RANGED_EVADE_TELEGRAPH_COMMIT_CHANCE	30
+#define RANGED_EVADE_TELEGRAPH_COMMIT_MELEE	25
+#define RANGED_EVADE_JUKE_TIMING_ERROR	3
+#define RANGED_EVADE_MISTAKE_BASE		30
+#define RANGED_EVADE_MISTAKE_PER_STAT_POINT	3
+#define RANGED_EVADE_MISTAKE_PER_ENEMY	10
+#define RANGED_EVADE_MISTAKE_MELEE		20
+#define RANGED_EVADE_MISTAKE_MIN		10
+#define RANGED_EVADE_MISTAKE_MAX		80
+#define RANGED_EVADE_MISTAKE_HESITATE_SHARE	50
+#define RANGED_EVADE_HESITATION			(0.5 SECONDS)
+
 #define PACK_SWING_SPACING				(0.6 SECONDS)
+
+#define THROW_NPC_REACTION_MIN			4
+#define THROW_NPC_REACTION_MAX			8
+#define THROW_NPC_REACTION_STALE		(1 SECONDS)
+#define THROW_NPC_TRACK_CHANCE			40
 
 #define AGGRO_PICK_WEIGHT_BASE		100
 #define AGGRO_PICK_WEIGHT_MIN		15
@@ -226,6 +301,7 @@
 #define AGGRO_CROWD_PENALTY_BASE		1
 #define AGGRO_CROWD_PENALTY_WARBAND	2.5
 #define AGGRO_CALL_FOR_HELP_THREAT	12
+#define AGGRO_THREAT_FOCUS_CALL		100
 
 #define AGGRO_THREAT_CAP				300
 #define AGGRO_THREAT_DECAY_MULT		0.75

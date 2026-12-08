@@ -44,10 +44,13 @@
 		/datum/advclass/gnoll/templar,
 		/datum/advclass/gnoll/shaman,
 	)
-	vice_restrictions = list(/datum/charflaw/hunted, /datum/charflaw/targeted, /datum/charflaw/forlorne)
+	vice_restrictions = list(/datum/charflaw/hunted, /datum/charflaw/targeted)
 
 /datum/advclass/gnoll
-	tempo_capable = TRUE
+	tempo_capable = TRUE // TA EDIT
+	subclass_choices = list(
+		/datum/class_choice/gnoll_pelt,
+	)
 
 /datum/job/roguetown/gnoll/special_job_check(mob/dead/new_player/player)
 	if(is_storyteller_soft_antag_blocked())
@@ -72,17 +75,12 @@
 			var/datum/antagonist/new_antag = new /datum/antagonist/gnoll()
 			H.mind.add_antag_datum(new_antag)
 			add_verb(H, /mob/living/carbon/human/proc/gnoll_inspect_skin)
-			add_verb(H, /mob/living/carbon/human/proc/gnoll_toggle_pelt_repair)
+			// TA REMOVAL: add_verb(H, /mob/living/carbon/human/proc/gnoll_toggle_pelt_repair)
 
 /datum/outfit/job/roguetown/gnoll/proc/don_pelt(mob/living/carbon/human/H)
 	if(H.mind)
-		var/pelts = list("firepelt", "rotpelt", "whitepelt", "bloodpelt", "nightpelt", "darkpelt")
-		var/pelt_choice = input(H, "Choose your pelt.", "SPILL THEIR ENTRAILS.") as anything in pelts
 		H.set_blindness(0)
-		H.icon_state = "[pelt_choice]"
-		H.dna?.species?.custom_base_icon = "[pelt_choice]"
-		H.regenerate_icons()
-		H.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll)
+		H.AddSpell(new gnoll_claw) // TA EDIT - ORIGINAL: H.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll)
 		H.AddSpell(new /obj/effect/proc_holder/spell/self/howl/gnoll)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/gnoll/consume)
 		H.AddComponent(/datum/component/gnoll_combat_tracker)
@@ -103,6 +101,26 @@
 		else
 			to_chat(H, span_bignotice("Isolated from my pack, I am likely a lone soul this week. I should especially avoid getting killed, and look for my pack next week."))
 		to_chat(H, span_bignotice("Graggar is patient, and values good strategy. I mustn't be hasty, especially if my marks prove difficult to isolate.\n Perhaps there is merit in forging alliances, or setting up camp."))
+
+/datum/class_choice/gnoll_pelt
+	name = "Pelt"
+	desc = "SPILL THEIR ENTRAILS."
+	options = list(
+		"Fire Pelt" = "firepelt",
+		"Rot Pelt" = "rotpelt",
+		"White Pelt" = "whitepelt",
+		"Blood Pelt" = "bloodpelt",
+		"Night Pelt" = "nightpelt",
+		"Dark Pelt" = "darkpelt",
+	)
+
+/datum/class_choice/gnoll_pelt/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	if(!isgnoll(H))
+		return
+	var/pelt = options[option]
+	H.icon_state = pelt
+	H.dna.species.custom_base_icon = pelt
+	H.regenerate_icons()
 
 /// Population-scaled gnoll count for a scaling mode, capped at the mode's maximum (DYNAMIC 3, FLAT 2, SINGLE 1,
 /// NONE 0). Scales with population like wretch slots (+1 per 10 players above 40), just clamped lower.
@@ -154,10 +172,10 @@
 	set name = "Inspect Pelt"
 	set category = "RoleUnique.Gnoll"
 	set desc = "Examine your gnoll skin armor"
-	if(!istype(skin_armor, /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll))
+	if(!istype(skin_armor, /obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll_armor)) // TA EDIT - ORIGINAL: if(!istype(skin_armor, /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll))
 		to_chat(src, span_warning("You don't have any gnoll skin armor to inspect!"))
 		return
-	var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/GA = skin_armor
+	var/obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll_armor/GA = skin_armor // TA EDIT - ORIGINAL: var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/GA = skin_armor
 	GA.Topic(null, list("inspect" = "1"), src)
 
 /mob/living/carbon/human/proc/gnoll_toggle_pelt_repair()

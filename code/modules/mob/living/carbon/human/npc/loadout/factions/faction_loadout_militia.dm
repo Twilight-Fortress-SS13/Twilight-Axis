@@ -26,8 +26,7 @@
 //** BODY **//
 
 /datum/npc_body/northern_commoner/soldier/militia
-	aggro_lines_file = "strings/rt/highwaymanaggrolines.txt"
-	death_line_chance = 25
+	voice = /datum/npc_voice/bandit
 
 /datum/npc_body/northern_commoner/soldier/militia/deserter/get_head_sellprice()
 	return HEAD_BOUNTY_GOBLIN
@@ -42,7 +41,7 @@
 	)
 	belt = list(
 		/obj/item/storage/belt/rogue/leather = 90,
-		/obj/item/storage/belt/rogue/leather/knifebelt/iron = 10,
+		/obj/item/storage/belt/rogue/leather/tossbelt/blade/iron = 10,
 	)
 	neck = list(
 		/obj/item/clothing/neck/roguetown/leather = 19,
@@ -53,6 +52,7 @@
 		/obj/item/clothing/gloves/roguetown/fingerless_leather = 65,
 		/obj/item/clothing/gloves/roguetown/angle = 35,
 	)
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/visor/flimsy
 
 //** WEAPONS **//
 

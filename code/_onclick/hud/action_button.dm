@@ -266,7 +266,10 @@
 			if(reload_screen)
 				client.screen += B
 	else
+		var/list/hotbar_labels = isliving(src) ? client.prefs?.get_hotbar_key_labels() : null // TA EDIT START
+		var/action_index = 0
 		for(var/datum/action/A as anything in actions)
+			action_index++ // TA EDIT END
 			A.build_all_button_icons()
 			var/atom/movable/screen/movable/action_button/B = A.viewers[hud_used]
 			if(!B)
@@ -282,7 +285,8 @@
 					B.moved = saved_loc // TA EDIT END
 			button_number++
 			B.screen_loc = B.moved ? B.moved : hud_used.ButtonNumberToScreenCoords(button_number) // TA EDIT
-			B.set_hotkey_label(button_number <= 9 ? button_number : null)
+			var/kb_name = get_hotbar_keybind_name_for_index(action_index) // TA EDIT START
+			B.set_hotkey_label(A.owner == src && kb_name && hotbar_labels ? hotbar_labels[kb_name] : null) // TA EDIT END
 			B.set_wheel_selected(A == hud_used.wheel_selected_action) // TA EDIT
 			if(reload_screen)
 				client.screen += B
@@ -414,15 +418,15 @@
 
 	maptext_holder.update_maptext(cd_time_deciseconds, color_cd, color_neutral)
 
-/atom/movable/screen/movable/action_button/proc/set_hotkey_label(number)
-	if(isnull(number))
+/atom/movable/screen/movable/action_button/proc/set_hotkey_label(label) // TA EDIT
+	if(isnull(label)) // TA EDIT
 		if(hotkey_label_holder)
 			hotkey_label_holder.maptext = null
 		return
 	if(!istype(hotkey_label_holder))
 		hotkey_label_holder = new(src)
 		vis_contents.Add(hotkey_label_holder)
-	hotkey_label_holder.maptext = MAPTEXT("<span style='color: #ffe14d; -dm-text-outline: 1 #000000; font-weight: bold;'>[number]</span>")
+	hotkey_label_holder.maptext = MAPTEXT("<span style='color: #ffe14d; -dm-text-outline: 1 #000000; font-weight: bold;'>[html_encode(label)]</span>") // TA EDIT
 
 /atom/movable/screen/movable/action_button/proc/set_wheel_selected(selected) // TA EDIT START
 	if(!selected)
@@ -446,9 +450,9 @@
 	layer = ABOVE_HUD_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	maptext_x = 1
-	maptext_y = 20
-	maptext_width = 12
-	maptext_height = 11
+	maptext_y = 17 // TA EDIT START
+	maptext_width = 31
+	maptext_height = 14 // TA EDIT END
 
 /atom/movable/screen/maptext_holder
 	layer = ABOVE_HUD_LAYER
@@ -482,3 +486,4 @@
 #undef AB_MAX_COLUMNS
 #undef AB_REARRANGE_TINT
 #undef AB_DROP_TINT
+#undef AB_POSITION_TINT // TA EDIT

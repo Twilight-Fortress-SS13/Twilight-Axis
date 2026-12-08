@@ -277,9 +277,28 @@ GLOBAL_LIST_EMPTY(respawncounts)
 
 	..()	//redirect to hsrc.Topic()
 
-/client/proc/is_localhost()
+/proc/is_localhost_address(address)
 	var/static/list/localhost_addresses = list("127.0.0.1", "::1")
 	return isnull(address) || (address in localhost_addresses)
+
+/client/proc/is_localhost()
+	return is_localhost_address(address)
+
+/client/proc/testing_bypass(skipped)
+	if(!testing_bypass_enabled() || !is_localhost())
+		return FALSE
+	if(skipped && !(skipped in testing_bypass_notified))
+		LAZYADD(testing_bypass_notified, skipped)
+		to_chat(src, span_notice("Testing bypass is on. Skipped: [skipped]. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
+	return TRUE
+
+/client/proc/announce_testing_bypass()
+	if(!is_localhost())
+		return
+	if(testing_bypass_enabled())
+		to_chat(src, span_notice("Testing bypass is on. Local clients will skip guest ban, PQ requirements, triumph costs and same job respawn delays. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
+	else
+		to_chat(src, span_notice("Testing bypass is off. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
 
 /client/proc/view_stats()
 	set name = "View Chronicle"
@@ -377,6 +396,7 @@ GLOBAL_LIST_EMPTY(respawncounts)
 
 #if (PRELOAD_RSC == 0)
 GLOBAL_LIST_EMPTY(external_rsc_urls)
+GLOBAL_VAR(build_rsc_url) // TA EDIT
 #endif
 
 /client/New(TopicData)
@@ -388,6 +408,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 
 	GLOB.clients += src
 	GLOB.directory[ckey] = src
+	has_pq_sapling = qualifies_for_pq_sapling(get_playerquality(ckey)) //TA EDIT
 
 	stat_panel = new(src, "statbrowser")
 	stat_panel.subscribe(src, PROC_REF(on_stat_panel_message))
@@ -423,6 +444,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 			var/datum/admin_rank/localhost_rank = new("!localhost!", R_EVERYTHING, R_DBRANKS, R_EVERYTHING) //+EVERYTHING -DBRANKS *EVERYTHING
 			new /datum/admins(localhost_rank, ckey, 1, 1)
 	check_localhost_command_bar()
+	announce_testing_bypass()
 
 	//preferences datum - also holds some persistent data for the client (because we may as well keep these datums to a minimum)
 	prefs = GLOB.preferences_datums[ckey]
@@ -647,7 +669,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 		convert_notes_sql(ckey)
 
 	add_patreon_verbs()
-	is_donator = is_donator(ckey)
+	is_donator = is_donator(ckey) // TA EDIT
 	to_chat(src, get_message_output("message", ckey))
 
 	if(!winexists(src, "asset_cache_browser")) // The client is using a custom skin, tell them.
@@ -728,6 +750,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 
 /client/Destroy()
 	SSmouse_entered.hovers -= src
+	SSmouse_entered.hover_params -= src // TA EDIT
 	QDEL_NULL(game_master_menu)
 	. = ..() //Even though we're going to be hard deleted there are still some things that want to know the destroy is happening
 	STOP_PROCESSING(SSmousecharge, src)
@@ -1234,11 +1257,15 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 /// Sends both game resources and browser assets.
 /client/proc/send_resources()
 #if (PRELOAD_RSC == 0)
-	var/static/next_external_rsc = 0
-	var/list/external_rsc_urls = CONFIG_GET(keyed_list/external_rsc_urls)
-	if(length(external_rsc_urls))
-		next_external_rsc = WRAP(next_external_rsc+1, 1, external_rsc_urls.len+1)
-		preload_rsc = external_rsc_urls[next_external_rsc]
+	if(CONFIG_GET(flag/build_rsc_preload)) // TA EDIT START
+		if(GLOB.build_rsc_url)
+			preload_rsc = GLOB.build_rsc_url
+	else
+		var/static/next_external_rsc = 0
+		var/list/external_rsc_urls = CONFIG_GET(keyed_list/external_rsc_urls)
+		if(length(external_rsc_urls))
+			next_external_rsc = WRAP(next_external_rsc+1, 1, external_rsc_urls.len+1)
+			preload_rsc = external_rsc_urls[next_external_rsc] // TA EDIT END
 #endif
 
 	spawn (10) //removing this spawn causes all clients to not get verbs. (this can't be addtimer because these assets may be needed before the mc inits)
@@ -1451,6 +1478,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 		panel_tabs |= verb_to_init.category
 		verblist[++verblist.len] = list(verb_to_init.category, verb_to_init.name)
 	stat_panel.send_message("init_verbs", list(panel_tabs = panel_tabs, verblist = verblist))
+	send_emote_panel_data() // TA EDIT
 
 /client/verb/fix_stat_panel()
 	set name = "Fix Stat Panel"
@@ -1461,6 +1489,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
  * Handles incoming messages from the stat-panel TGUI.
  */
 /client/proc/on_stat_panel_message(type, payload)
+	handle_emote_panel_message(type, payload) // TA EDIT
 	switch(type)
 		if("Update-Verbs")
 			init_verbs()
@@ -1473,6 +1502,10 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 		if("Set-Tab")
 			stat_tab = payload["tab"]
 			SSstatpanels.immediate_send_stat_data(src)
+		if("Stat-Help")
+			var/stat_text = stat_help_text(payload["stat"])
+			if(stat_text)
+				to_chat(src, "<span class='notice stathelp'>[stat_text]</span>")
 
 /// Attempts to make the client orbit the given object, for administrative purposes.
 /// If they are not an observer, will try to aghost them.

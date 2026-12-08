@@ -200,7 +200,6 @@ GLOBAL_LIST_INIT(tat_trader_lootbox_medium_base_pool, list(
 	/obj/item/rogueweapon/spear/psyspear/old = 6,
 	/obj/item/rogueweapon/stoneaxe/battle = 6,
 	/obj/item/rogueweapon/stoneaxe/battle/steppesman/chupa = 3,
-	/obj/item/rogueweapon/stoneaxe/oath = 1,
 	/obj/item/rogueweapon/stoneaxe/woodcut/troll = 6,
 	/obj/item/rogueweapon/sword/cutlass = 6,
 	/obj/item/rogueweapon/sword/falx = 6,
@@ -217,8 +216,8 @@ GLOBAL_LIST_INIT(tat_trader_lootbox_medium_base_pool, list(
 	/obj/item/rogueweapon/sword/short/messer = 9,
 	/obj/item/rogueweapon/sword/short/messer/alt = 9,
 	/obj/item/rogueweapon/woodstaff/quarterstaff/steel = 6,
-	/obj/item/storage/belt/rogue/leather/knifebelt/black/kazengun = 9,
-	/obj/item/storage/belt/rogue/leather/knifebelt/black/steel = 9,
+	/obj/item/storage/belt/rogue/leather/tossbelt/blade/black/kazengun = 9,
+	/obj/item/storage/belt/rogue/leather/tossbelt/blade/black/steel = 9,
 ))
 
 GLOBAL_LIST_INIT(tat_trader_lootbox_expensive_base_pool, list(
@@ -258,7 +257,7 @@ GLOBAL_LIST_INIT(tat_trader_lootbox_expensive_base_pool, list(
 	/obj/item/rogueweapon/greatsword/bsword/psy = 5,
 	/obj/item/rogueweapon/greatsword/silver = 3,
 	/obj/item/rogueweapon/handclaw/gronn/silver = 3,
-	/obj/item/rogueweapon/huntingknife/idagger/silver = 5,
+	/obj/item/rogueweapon/huntingknife/idagger/steel/silver = 5,
 	/obj/item/rogueweapon/huntingknife/idagger/steel/silver/stake = 8,
 	/obj/item/rogueweapon/katar/silver = 5,
 	/obj/item/rogueweapon/mace/cudgel/flanged/silver = 3,
@@ -279,7 +278,7 @@ GLOBAL_LIST_INIT(tat_trader_lootbox_expensive_base_pool, list(
 	/obj/item/rogueweapon/whip/silver/psy = 5,
 	/obj/item/rogueweapon/whip/silver = 5,
 	/obj/item/rogueweapon/woodstaff/quarterstaff/steel/silver = 5,
-	/obj/item/storage/belt/rogue/leather/knifebelt/black/silver = 5,
+	/obj/item/storage/belt/rogue/leather/tossbelt/blade/black/silver = 5,
 	/obj/item/clothing/ring/statamythortz = 2,
 	/obj/item/clothing/ring/statgemerald = 2,
 	/obj/item/clothing/ring/statonyx = 2,

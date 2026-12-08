@@ -282,7 +282,7 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 	if(job.plevel_req > client.patreonlevel())
 		return JOB_UNAVAILABLE_GENERIC
 	#ifdef USES_PQ
-	if(!isnull(job.min_pq) && (get_playerquality(ckey) < job.min_pq))
+	if(job.below_min_pq(ckey))
 		return JOB_UNAVAILABLE_PQ
 	if(!isnull(job.max_pq) && (get_playerquality(ckey) > job.max_pq))
 		return JOB_UNAVAILABLE_PQ
@@ -308,7 +308,7 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 		return JOB_UNAVAILABLE_PATRON
 	// Check if the player is on cooldown for the hiv+ role
 	if((job.same_job_respawn_delay) && (ckey in GLOB.job_respawn_delays))
-		if(world.time < GLOB.job_respawn_delays[ckey])
+		if(world.time < GLOB.job_respawn_delays[ckey] && !client.testing_bypass(TESTING_BYPASS_RESPAWN_DELAY))
 			return JOB_UNAVAILABLE_JOB_COOLDOWN
 	if((job.current_positions >= job.total_positions) && job.total_positions != -1)
 		if(job.title == "Assistant")
@@ -319,15 +319,16 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 					return JOB_UNAVAILABLE_SLOTFULL
 		else
 			return JOB_UNAVAILABLE_SLOTFULL
-	if(length(job.vice_restrictions) || length(job.quirk_restrictions) || length(job.virtue_restrictions))
-		var/has_restricted_virtue = (client.prefs.virtue?.type in job.virtue_restrictions) || (client.prefs.virtuetwo?.type in job.virtue_restrictions)
+	if(length(job.get_restricted_virtue_names(client.prefs)))
+		return JOB_UNAVAILABLE_VIRTUESVICE
+	if(length(job.vice_restrictions) || length(job.quirk_restrictions))
 		var/has_restricted_quirk = (client.prefs.quirklesser?.type in job.quirk_restrictions) || (client.prefs.quirkgreater?.type in job.quirk_restrictions)
 		var/has_restricted_vice = FALSE
 		for(var/cf_type in client.prefs.charflaws)
 			if(cf_type in job.vice_restrictions)
 				has_restricted_vice = TRUE
 				break
-		if(has_restricted_virtue || has_restricted_quirk || has_restricted_vice)
+		if(has_restricted_quirk || has_restricted_vice)
 			return JOB_UNAVAILABLE_VIRTUESVICE
 	if(length(job.get_quirk_job_lock_names(client.prefs)))
 		return JOB_UNAVAILABLE_VIRTUESVICE
@@ -338,6 +339,8 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 	return JOB_AVAILABLE
 
 /mob/dead/new_player/proc/AttemptLateSpawn(rank)
+	if(SSticker.IsRoundInProgress() && (rank == "Wretch" || rank == "Mercenary")) // TA EDIT
+		update_dynamic_job_slots() // TA EDIT
 	var/datum/job/selected_job = SSjob.GetJob(rank)
 	// TA EDIT: only force latejoin-specific checks for familytree-controlled royal partner jobs.
 	var/familytree_force_latejoin_check = istype(selected_job, /datum/job/roguetown/lady) || istype(selected_job, /datum/job/roguetown/suitor)
@@ -359,17 +362,9 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 	var/mob/living/character = create_character(TRUE)	//creates the human and transfers vars and mind
 
 	character.islatejoin = TRUE
-	var/equip = SSjob.EquipRank(character, rank, TRUE)
 
-
-	if(isliving(equip))	//Borgs get borged in the equip, so we need to make sure we handle the new mob.
-		character = equip
-
-	SStreasury.waive_past_poll_levies(character)
-
+	// Place them before equipping, like roundstart, so relocations during equip (e.g. Forlorne) aren't undone
 	var/datum/job/job = SSjob.GetJob(rank)
-
-
 	if(job && !job.override_latejoin_spawn(character))
 
 		SSjob.SendToLateJoin(character)
@@ -377,6 +372,13 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 		var/atom/movable/screen/splash/Spl = new(character.client, TRUE)
 		Spl.Fade(TRUE)
 
+	var/equip = SSjob.EquipRank(character, rank, TRUE)
+
+
+	if(isliving(equip))	//Borgs get borged in the equip, so we need to make sure we handle the new mob.
+		character = equip
+
+	SStreasury.waive_past_poll_levies(character)
 
 	SSticker.minds += character.mind
 
@@ -405,10 +407,14 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 		SSrole_class_handler.setup_class_handler(humanc)
 		try_apply_character_post_equipment(humanc)
 	log_manifest(character.mind.key,character.mind,character,latejoin = TRUE)
+	if(SSticker.IsRoundInProgress()) // TA EDIT
+		update_dynamic_job_slots() // TA EDIT
 	if(character.client)
 		character.client.update_ooc_verb_visibility()
 
 /mob/dead/new_player/proc/LateChoices()
+	if(SSticker.IsRoundInProgress()) // TA EDIT
+		update_dynamic_job_slots() // TA EDIT
 	if(SSticker?.HasRoundStarted() && SSgamemode?.current_storyteller)
 		gnollslot_update()
 //		update_scaling_slots()

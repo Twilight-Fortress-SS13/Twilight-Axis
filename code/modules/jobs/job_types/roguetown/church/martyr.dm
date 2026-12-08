@@ -7,7 +7,7 @@
 	var/list/allowed_patrons = list()
 	var/cooldown = 30 MINUTES
 	var/last_activation = 0
-	var/next_activation = 0
+	var/static/next_activation = 0 // TA EDIT
 	var/end_activation = 0
 	var/ignite_chance = 2
 	var/traits_applied = list(TRAIT_NOPAIN, TRAIT_NOPAINSTUN, TRAIT_NOMOOD, TRAIT_NOHUNGER, TRAIT_NOBREATH, TRAIT_DEATHLESS, TRAIT_BLOODLOSS_IMMUNE, TRAIT_LONGSTRIDER, TRAIT_STRONGBITE, TRAIT_STRENGTH_UNCAPPED, TRAIT_GRABIMMUNE, TRAIT_TEMPO, TRAIT_STUNIMMUNE)
@@ -500,6 +500,7 @@
 	min_pq = 15 //Cus it's a Martyr of the Ten. Get it.
 	max_pq = null
 	round_contrib_points = 4
+	quest_claim_barred = TRUE
 	total_positions = 1
 	spawn_positions = 1
 	display_order = JDO_MARTYR
@@ -512,7 +513,7 @@
 	//No undeath-adjacent virtues for a role that can sacrifice itself. The Ten like their sacrifices 'pure'. (I actually didn't want to code returning those virtue traits post-sword use)
 	//They get those traits during sword activation, anyway.
 	//Dual wielder is there to stand-in for ambidextrous in case they activate their sword in their off-hand.
-	virtue_restrictions = list(/datum/virtue/utility/noble, /datum/virtue/combat/second_chance, /datum/virtue/utility/hollow, /datum/virtue/combat/dualwielder, /datum/virtue/heretic/zchurch_keyholder)
+	virtue_restrictions = list(/datum/virtue/utility/noble, /datum/virtue/combat/second_chance, /datum/virtue/utility/hollow, /datum/virtue/combat/dualwielder, /datum/virtue/utility/zchurch_keyholder)
 	quirk_restrictions = list(/datum/quirk/noble)
 	vice_restrictions = list(/datum/charflaw/silverweakness, /datum/charflaw/wanted)
 
@@ -526,6 +527,7 @@
 	name = "Martyr"
 	tutorial = "Martyrs are hand-picked among the most devout of the Holy See. They are given one of the See's cherished relics to protect the Church, and to inspire hope and lead by example of grace, kindness and vicious intolerance to any who do not share the belief of the Ten. They have sworn an Oath in the sight of the gods, and will fulfill it to the bitter end."
 	outfit = /datum/outfit/job/roguetown/martyr/basic
+	subclass_choices = list(/datum/class_choice/ta_martyr_basic_helmet) // TA EDIT
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	category_tags = list(CTAG_MARTYR)
 	subclass_stats = list(
@@ -535,6 +537,9 @@
 		STATKEY_PER = 1,
 		STATKEY_INT = 1
 	)
+
+	tempo_capable = TRUE
+
 	subclass_skills = list(
 	//No, they don't get any miracles. Their miracle is being able to use their weapon at all.
 		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
@@ -563,7 +568,6 @@
 
 /datum/outfit/job/roguetown/martyr/basic/pre_equip(mob/living/carbon/human/H)
 	..()
-	H.adjust_blindness(-3)
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/holysee
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold
 	beltr = /obj/item/storage/keyring/church
@@ -586,15 +590,6 @@
 		)
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/knight]
 	H.AddComponent(/datum/component/wise_tree_alert)
-	if(H.mind)
-		var/helmets = list("Holy Silver Bascinet","Holy Silver Armet")
-		var/helmets_choice = input(H, "Choose your helmet.", "TAKE UP ARMS") as anything in helmets
-		H.set_blindness(0)
-		switch(helmets_choice)
-			if("Holy Silver Bascinet")
-				head = /obj/item/clothing/head/roguetown/helmet/heavy/holysee
-			if("Holy Silver Armet")
-				head = /obj/item/clothing/head/roguetown/helmet/heavy/holysee/alt
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_UPPER_CLASS, H)
 		var/obj/effect/proc_holder/spell/targeted/martyr_select_weapon/sel = new
@@ -648,15 +643,31 @@
 /datum/intent/sword/cut/martyr
 		item_d_type = "fire"
 		blade_class = BCLASS_CUT
+
+/datum/intent/sword/cut/long/martyr // TA EDIT START
+	item_d_type = "fire"
+	blade_class = BCLASS_CUT // TA EDIT END
 /datum/intent/sword/thrust/martyr
 		item_d_type = "fire"
 		blade_class = BCLASS_PICK // so our armor-piercing attacks in ult mode can do crits(against most armors, not having crit)
+
+/datum/intent/sword/thrust/long/martyr // TA EDIT START
+	item_d_type = "fire"
+	blade_class = BCLASS_PICK // TA EDIT END
+
+/datum/intent/sword/thrust/long/deep/martyr // TA EDIT START
+	item_d_type = "fire"
+	blade_class = BCLASS_PICK // TA EDIT END
 /datum/intent/sword/strike/martyr
 		item_d_type = "fire"
 		blade_class = BCLASS_SMASH
 /datum/intent/sword/chop/martyr
 		item_d_type = "fire"
 		blade_class = BCLASS_CHOP
+
+/datum/intent/sword/chop/long/martyr // TA EDIT START
+	item_d_type = "fire"
+	blade_class = BCLASS_CHOP // TA EDIT END
 
 
 /obj/item/rogueweapon/sword/long/martyr/Initialize(mapload)
@@ -666,8 +677,8 @@
 	else
 		SSroguemachine.martyrweapon = src
 	if(!gc_destroyed)
-		var/list/active_intents = list(/datum/intent/sword/cut/martyr, /datum/intent/sword/thrust/martyr, /datum/intent/sword/strike/martyr)
-		var/list/active_intents_wielded = list(/datum/intent/sword/cut/martyr, /datum/intent/sword/thrust/martyr, /datum/intent/sword/strike/martyr, /datum/intent/sword/chop/martyr)
+		var/list/active_intents = list(/datum/intent/sword/cut/martyr, /datum/intent/sword/thrust/long/martyr, /datum/intent/sword/strike/martyr) // TA EDIT
+		var/list/active_intents_wielded = list(/datum/intent/sword/cut/long/martyr, /datum/intent/sword/thrust/long/martyr, /datum/intent/sword/chop/long/martyr, /datum/intent/sword/thrust/long/deep/martyr) // TA EDIT
 		var/safe_damage = 20
 		var/safe_damage_wielded = 25
 		AddComponent(/datum/component/martyrweapon, active_intents, active_intents_wielded, safe_damage, safe_damage_wielded)
@@ -725,8 +736,8 @@
 /obj/item/rogueweapon/greataxe/steel/doublehead/martyr
 	force = 20
 	force_wielded = 35
-	possible_item_intents = list(/datum/intent/axe/cut, /datum/intent/axe/chop, /datum/intent/axe/bash)
-	gripped_intents = list(/datum/intent/axe/cut/long, /datum/intent/axe/chop/long, /datum/intent/axe/bash)
+	possible_item_intents = list(/datum/intent/axe/cut, /datum/intent/axe/chop, SPEAR_BASH) // TA EDIT
+	gripped_intents = list(/datum/intent/axe/cut/long, /datum/intent/axe/chop/long, /datum/intent/axe/sweep) // TA EDIT
 	icon_state = "martyraxe"
 	icon = 'icons/roguetown/weapons/axes64.dmi'
 	item_state = "martyraxe"
@@ -773,6 +784,10 @@
 		item_d_type = "fire"
 		blade_class = BCLASS_SMASH
 
+/datum/intent/axe/sweep/martyr // TA EDIT START
+	item_d_type = "fire"
+	blade_class = BCLASS_CUT // TA EDIT END
+
 /obj/item/rogueweapon/greataxe/steel/doublehead/martyr/Initialize(mapload)
 	. = ..()
 	if(SSroguemachine.martyrweapon)
@@ -780,8 +795,8 @@
 	else
 		SSroguemachine.martyrweapon = src
 	if(!gc_destroyed)
-		var/list/active_intents = list(/datum/intent/axe/cut/martyr, /datum/intent/axe/chop/martyr, /datum/intent/axe/bash/martyr)
-		var/list/active_intents_wielded = list(/datum/intent/axe/cut/long/martyr, /datum/intent/axe/chop/long/martyr, /datum/intent/axe/bash/martyr)
+		var/list/active_intents = list(/datum/intent/axe/cut/martyr, /datum/intent/axe/chop/martyr, /datum/intent/spear/bash/martyr) // TA EDIT
+		var/list/active_intents_wielded = list(/datum/intent/axe/cut/long/martyr, /datum/intent/axe/chop/long/martyr, /datum/intent/axe/sweep/martyr) // TA EDIT
 		var/safe_damage = 15
 		var/safe_damage_wielded = 35
 		AddComponent(/datum/component/martyrweapon, active_intents, active_intents_wielded, safe_damage, safe_damage_wielded)
@@ -829,8 +844,8 @@
 	force = 20
 	force_wielded = 30
 	wdefense = 6
-	possible_item_intents = list(/datum/intent/mace/strike)
-	gripped_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash, /datum/intent/effect/daze, /datum/intent/effect/hobble)
+	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/bash/ranged) // TA EDIT
+	gripped_intents = list(/datum/intent/mace/strike/grand, /datum/intent/mace/smash/grand, /datum/intent/mace/thrust, /datum/intent/effect/daze, /datum/intent/effect/hobble) // TA EDIT
 	icon_state = "martyrmace"
 	icon = 'icons/roguetown/weapons/blunt64.dmi'
 	item_state = "martyrmace"
@@ -857,9 +872,25 @@
 		item_d_type = "fire"
 		blade_class = BCLASS_BLUNT
 
+/datum/intent/mace/strike/grand/martyr // TA EDIT START
+	item_d_type = "fire"
+	blade_class = BCLASS_BLUNT // TA EDIT END
+
+/datum/intent/mace/bash/ranged/martyr // TA EDIT START
+	item_d_type = "fire"
+	blade_class = BCLASS_BLUNT // TA EDIT END
+
 /datum/intent/mace/smash/martyr
 		item_d_type = "fire"
 		blade_class = BCLASS_SMASH
+
+/datum/intent/mace/smash/grand/martyr // TA EDIT START
+	item_d_type = "fire"
+	blade_class = BCLASS_SMASH // TA EDIT END
+
+/datum/intent/mace/thrust/martyr // TA EDIT START
+	item_d_type = "fire"
+	blade_class = BCLASS_STAB // TA EDIT END
 
 /datum/intent/effect/daze/martyr
 		item_d_type = "fire"
@@ -878,8 +909,8 @@
 	else
 		SSroguemachine.martyrweapon = src
 	if(!gc_destroyed)
-		var/list/active_intents = list(/datum/intent/mace/strike/martyr)
-		var/list/active_intents_wielded = list(/datum/intent/mace/strike/martyr, /datum/intent/mace/smash/martyr, /datum/intent/effect/daze/martyr, /datum/intent/effect/hobble/martyr)
+		var/list/active_intents = list(/datum/intent/mace/strike/martyr, /datum/intent/mace/bash/ranged/martyr) // TA EDIT
+		var/list/active_intents_wielded = list(/datum/intent/mace/strike/grand/martyr, /datum/intent/mace/smash/grand/martyr, /datum/intent/mace/thrust/martyr, /datum/intent/effect/daze/martyr, /datum/intent/effect/hobble/martyr) // TA EDIT
 		var/safe_damage = 20
 		var/safe_damage_wielded = 30
 		AddComponent(/datum/component/martyrweapon, active_intents, active_intents_wielded, safe_damage, safe_damage_wielded)
@@ -1306,7 +1337,6 @@
 	boobed = TRUE
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK
 	flags_inv = HIDECROTCH|HIDEBOOB
-	storage = TRUE
 	sellprice = 300
 
 // Helpers
@@ -1337,3 +1367,13 @@
 #undef STATE_SAFE
 #undef STATE_MARTYR
 #undef STATE_MARTYRULT
+
+// TA EDIT START
+
+/datum/class_choice/ta_martyr_basic_helmet
+	name = "Helmet"
+	options = list(
+		"Holy Silver Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/holysee),
+		"Holy Silver Armet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/holysee/alt),
+	)
+// TA EDIT END

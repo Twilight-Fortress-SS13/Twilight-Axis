@@ -314,6 +314,7 @@
 	name = "Gronnian Thrall"
 	tutorial = "An unlucky soul. Perhaps caught in a pillaging raid, or alone in the wilderness, you have been enslaved by the Gronnian warband. Work hard to appease your new masters."
 	outfit = /datum/outfit/job/roguetown/gronn/thrall
+	subclass_choices = list(/datum/class_choice/ta_gronn_thrall_archetype)
 	class_select_category = CLASS_CAT_NOMAD
 	cmode_music = sound("sound/music/combat_vagarian.ogg")
 	category_tags = list(CTAG_GRONN_THRALL)
@@ -345,87 +346,6 @@
 	shoes = /obj/item/clothing/shoes/roguetown/shortboots
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	H.set_blindness(0)
-	if(H.mind)
-		var/classes = list("Captured Worker", "Captured Artisan", "Captured Noble", "Captured Bard")
-		var/classchoice = tgui_input_list(H, "Choose your archetype.", "Available archetypes", classes)
-		if(!classchoice)
-			classchoice = "Captured Worker"
-		switch(classchoice)
-			if("Captured Worker")
-				shirt = /obj/item/clothing/suit/roguetown/shirt/tunic/blue
-				pants = /obj/item/clothing/under/roguetown/trou
-				backl = /obj/item/storage/backpack/rogue/satchel
-				r_hand = /obj/item/rogueweapon/pitchfork
-				l_hand = /obj/item/rogueweapon/pick
-				backpack_contents = list(
-					/obj/item/flashlight/flare/torch = 1,
-				)
-				H.adjust_skillrank_up_to(/datum/skill/labor/farming, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/labor/mining, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/labor/butchering, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/carpentry, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/masonry, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/crafting, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			if("Captured Artisan")
-				beltr = /obj/item/rogueweapon/hammer/iron
-				beltl = /obj/item/rogueweapon/tongs
-				gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves/blacksmith
-				cloak = /obj/item/clothing/cloak/apron/blacksmith
-				shirt = /obj/item/clothing/suit/roguetown/shirt/tunic/blue
-				pants = /obj/item/clothing/under/roguetown/trou
-				backl = /obj/item/storage/backpack/rogue/backpack
-				backr = /obj/item/rogueweapon/scabbard/sheath
-				backpack_contents = list(
-					/obj/item/flint = 1,
-					/obj/item/rogueore/coal = 4,
-					/obj/item/rogueore/iron = 5,
-					/obj/item/flashlight/flare/torch = 1,
-					/obj/item/recipe_book/blacksmithing = 1,
-					/obj/item/recipe_book/survival = 1,
-					/obj/item/armor_brush = 1,
-					/obj/item/polishing_cream = 1,
-				)
-				H.adjust_skillrank_up_to(/datum/skill/craft/crafting, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/smelting, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/blacksmithing, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/armorsmithing, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/weaponsmithing, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/engineering, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/ceramics, SKILL_LEVEL_APPRENTICE, TRUE)
-			if("Captured Noble")
-				id = /obj/item/clothing/ring/silver
-				if(should_wear_masc_clothes(H))
-					cloak = /obj/item/clothing/cloak/half/red
-					shirt = /obj/item/clothing/suit/roguetown/shirt/tunic/red
-					pants = /obj/item/clothing/under/roguetown/tights/black
-				if(should_wear_femme_clothes(H))
-					shirt = /obj/item/clothing/suit/roguetown/shirt/dress/gen/purple
-					cloak = /obj/item/clothing/cloak/raincloak/purple
-				H.adjust_skillrank_up_to(/datum/skill/craft/crafting, SKILL_LEVEL_NOVICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/sewing, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/cooking, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/misc/reading, SKILL_LEVEL_EXPERT, TRUE)
-				ADD_TRAIT(H, TRAIT_GOODLOVER, TRAIT_GENERIC)
-			if("Captured Bard")
-				cloak = /obj/item/clothing/cloak/half
-				shirt = /obj/item/clothing/suit/roguetown/shirt/tunic/blue
-				pants = /obj/item/clothing/under/roguetown/tights/random
-				backl = /obj/item/storage/backpack/rogue/satchel
-				backpack_contents = list(
-					/obj/item/rogue/instrument/lute = 1,
-					/obj/item/rogue/instrument/flute = 1,
-					/obj/item/rogue/instrument/drum = 1,
-					/obj/item/flashlight/flare/torch = 1,
-					/obj/item/rogueweapon/scabbard/sheath = 1,
-				)
-				H.adjust_skillrank_up_to(/datum/skill/misc/music, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/misc/reading, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/misc/sneaking, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/misc/stealing, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/crafting, SKILL_LEVEL_NOVICE, TRUE)
-				ADD_TRAIT(H, TRAIT_GOODLOVER, TRAIT_GENERIC)
-				var/datum/inspiration/I = new /datum/inspiration(H)
-				I.grant_inspiration(H, bard_tier = BARD_T2)
 	var/datum/language_holder/language_holder = H.get_language_holder()
 	language_holder.selected_default_language = /datum/language/gronnic
 
@@ -434,3 +354,51 @@
 #undef CTAG_GRONN_VOLFSKIN
 #undef CTAG_GRONN_HUSCARL
 #undef CTAG_GRONN_THRALL
+
+/datum/class_choice/ta_gronn_thrall_archetype
+	name = "Archetype"
+	options = list(
+		"Captured Worker" = list("shirt" = /obj/item/clothing/suit/roguetown/shirt/tunic/blue, "pants" = /obj/item/clothing/under/roguetown/trou, "backl" = /obj/item/storage/backpack/rogue/satchel, "r_hand" = /obj/item/rogueweapon/pitchfork, "l_hand" = /obj/item/rogueweapon/pick, "skills" = list(/datum/skill/labor/farming = SKILL_LEVEL_JOURNEYMAN, /datum/skill/labor/mining = SKILL_LEVEL_APPRENTICE, /datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE, /datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE, /datum/skill/craft/masonry = SKILL_LEVEL_APPRENTICE, /datum/skill/craft/crafting = SKILL_LEVEL_JOURNEYMAN)),
+		"Captured Artisan" = list("beltr" = /obj/item/rogueweapon/hammer/iron, "beltl" = /obj/item/rogueweapon/tongs, "gloves" = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves/blacksmith, "cloak" = /obj/item/clothing/cloak/apron/blacksmith, "shirt" = /obj/item/clothing/suit/roguetown/shirt/tunic/blue, "pants" = /obj/item/clothing/under/roguetown/trou, "backl" = /obj/item/storage/backpack/rogue/backpack, "backr" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE, /datum/skill/craft/smelting = SKILL_LEVEL_APPRENTICE, /datum/skill/craft/blacksmithing = SKILL_LEVEL_APPRENTICE, /datum/skill/craft/armorsmithing = SKILL_LEVEL_APPRENTICE, /datum/skill/craft/weaponsmithing = SKILL_LEVEL_APPRENTICE, /datum/skill/craft/engineering = SKILL_LEVEL_APPRENTICE, /datum/skill/craft/ceramics = SKILL_LEVEL_APPRENTICE)),
+		"Captured Noble" = list("id" = /obj/item/clothing/ring/silver, "skills" = list(/datum/skill/craft/crafting = SKILL_LEVEL_NOVICE, /datum/skill/craft/sewing = SKILL_LEVEL_JOURNEYMAN, /datum/skill/craft/cooking = SKILL_LEVEL_JOURNEYMAN, /datum/skill/misc/reading = SKILL_LEVEL_EXPERT)),
+		"Captured Bard" = list("cloak" = /obj/item/clothing/cloak/half, "shirt" = /obj/item/clothing/suit/roguetown/shirt/tunic/blue, "pants" = /obj/item/clothing/under/roguetown/tights/random, "backl" = /obj/item/storage/backpack/rogue/satchel, "skills" = list(/datum/skill/misc/music = SKILL_LEVEL_EXPERT, /datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE, /datum/skill/misc/sneaking = SKILL_LEVEL_APPRENTICE, /datum/skill/misc/stealing = SKILL_LEVEL_APPRENTICE, /datum/skill/craft/crafting = SKILL_LEVEL_NOVICE)),
+	)
+
+/datum/class_choice/ta_gronn_thrall_archetype/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Captured Worker")
+			outfit.backpack_contents = list(
+				/obj/item/flashlight/flare/torch = 1,
+			)
+		if("Captured Artisan")
+			outfit.backpack_contents = list(
+				/obj/item/flint = 1,
+				/obj/item/rogueore/coal = 4,
+				/obj/item/rogueore/iron = 5,
+				/obj/item/flashlight/flare/torch = 1,
+				/obj/item/recipe_book/blacksmithing = 1,
+				/obj/item/recipe_book/survival = 1,
+				/obj/item/armor_brush = 1,
+				/obj/item/polishing_cream = 1,
+			)
+		if("Captured Noble")
+			if(should_wear_masc_clothes(H))
+				outfit.cloak = /obj/item/clothing/cloak/half/red
+				outfit.shirt = /obj/item/clothing/suit/roguetown/shirt/tunic/red
+				outfit.pants = /obj/item/clothing/under/roguetown/tights/black
+			if(should_wear_femme_clothes(H))
+				outfit.shirt = /obj/item/clothing/suit/roguetown/shirt/dress/gen/purple
+				outfit.cloak = /obj/item/clothing/cloak/raincloak/purple
+			ADD_TRAIT(H, TRAIT_GOODLOVER, TRAIT_GENERIC)
+		if("Captured Bard")
+			outfit.backpack_contents = list(
+				/obj/item/rogue/instrument/lute = 1,
+				/obj/item/rogue/instrument/flute = 1,
+				/obj/item/rogue/instrument/drum = 1,
+				/obj/item/flashlight/flare/torch = 1,
+				/obj/item/rogueweapon/scabbard/sheath = 1,
+			)
+			ADD_TRAIT(H, TRAIT_GOODLOVER, TRAIT_GENERIC)
+			var/datum/inspiration/I = new /datum/inspiration(H)
+			I.grant_inspiration(H, bard_tier = BARD_T2)

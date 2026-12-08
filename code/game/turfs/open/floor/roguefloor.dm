@@ -2,9 +2,7 @@
 	desc = ""
 	canSmoothWith = null
 	smooth = SMOOTH_FALSE
-	// roguesmooth() only ever reads cardinal adjacency bits, so this skips calculate_adjacencies()
-	// computing 4 unused diagonal ones - inherited by the whole grass/dirt/snow/cobble family.
-	smooth_diag = FALSE
+	// TA EDIT - Corner smoothing needs diagonals; cardinal-only floor types opt out below.
 	var/smooth_icon = null
 	var/prettifyturf = FALSE
 	icon = 'icons/turf/roguefloor.dmi'
@@ -74,6 +72,9 @@
 //	smooth = SMOOTH_MORE
 //	canSmoothWith = list(/turf/closed/mineral/rogue, /turf/closed/mineral, /turf/closed/wall/mineral/rogue/stonebrick, /turf/closed/wall/mineral/rogue/wood, /turf/closed/wall/mineral/rogue/wooddark, /turf/closed/wall/mineral/rogue/decowood, /turf/closed/wall/mineral/rogue/decostone, /turf/closed/wall/mineral/rogue/stone, /turf/closed/wall/mineral/rogue/stone/moss, /turf/open/floor/rogue/cobble, /turf/open/floor/rogue/dirt, /turf/open/floor/rogue/grass)
 	neighborlay = "dirtedge"
+	burn_power = 30
+	spread_chance = 2
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/ruinedwood/Initialize(mapload)
 	dir = pick(GLOB.cardinals)
@@ -112,6 +113,9 @@
 	tiled_dirt = FALSE
 	landsound = 'sound/foley/jumpland/grassland.wav'
 	slowdown = 0
+	burn_power = 16
+	spread_chance = 10
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/twig
 	name = "twig flooring"
@@ -123,6 +127,9 @@
 	tiled_dirt = FALSE
 	landsound = 'sound/foley/jumpland/grassland.wav'
 	slowdown = 0
+	burn_power = 16
+	spread_chance = 6
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/twig/Initialize(mapload)
 	dir = pick(GLOB.cardinals)
@@ -151,6 +158,9 @@
 	smooth = SMOOTH_MORE
 	landsound = 'sound/foley/jumpland/woodland.wav'
 	canSmoothWith = list(/turf/open/floor/rogue/wood,/turf/open/floor/carpet)
+	burn_power = 30
+	spread_chance = 2
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/wood/nosmooth //these are here so we can put wood floors next to each other but not have them smooth
 	name = "wooden floorboards"
@@ -168,6 +178,9 @@
 	barefootstep = FOOTSTEP_HARD_BAREFOOT
 	clawfootstep = FOOTSTEP_WOOD_CLAW
 	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	burn_power = 30
+	spread_chance = 2
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/woodturned/nosmooth
 	name = "wooden floorboards"
@@ -185,6 +198,9 @@
 	clawfootstep = FOOTSTEP_WOOD_CLAW
 	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
 	tiled_dirt = FALSE
+	burn_power = 30
+	spread_chance = 2
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/rooftop/north
 	dir = 1
@@ -249,6 +265,7 @@
 
 
 /turf/open/floor/rogue/AzureSand
+	smooth_diag = FALSE
 	name = "sand"
 	desc = "Warm sand that, sadly, has been mixed with dirt."
 	icon_state = "grimshart"
@@ -271,6 +288,7 @@
 	roguesmooth(adjacencies)
 
 /turf/open/floor/rogue/snow
+	smooth_diag = FALSE
 	name = "snow"
 	desc = "A gentle blanket of snow."
 	icon_state = "snow"
@@ -285,7 +303,6 @@
 	canSmoothWith = list(/turf/open/floor/rogue/snow,
 						/turf/open/floor/rogue/frozen_water,)
 	neighborlay = "snowedge"
-	spread_chance = 0
 	snowy = TRUE
 
 /turf/open/floor/rogue/snow/Initialize(mapload)
@@ -318,6 +335,7 @@
 		START_PROCESSING(SSwaterlevel, src)
 
 /turf/open/floor/rogue/snowrough
+	smooth_diag = FALSE
 	name = "rough snow"
 	desc = "A rugged blanket of snow."
 	icon_state = "snowrough"
@@ -332,7 +350,6 @@
 	canSmoothWith = list(/turf/open/floor/rogue/snowrough,
 						/turf/open/floor/rogue/frozen_water,)
 	neighborlay = "snowroughedge"
-	spread_chance = 0
 
 /turf/open/floor/rogue/snowrough/Initialize(mapload)
 	dir = pick(GLOB.cardinals)
@@ -342,6 +359,7 @@
 	roguesmooth(adjacencies)
 
 /turf/open/floor/rogue/snowpatchy
+	smooth_diag = FALSE
 	name = "patchy snow"
 	desc = "Half-melted snow revealing the hardy grass underneath."
 	icon_state = "snowpatchy_grass"
@@ -362,6 +380,7 @@
 	roguesmooth(adjacencies)
 
 /turf/open/floor/rogue/grasscold
+	smooth_diag = FALSE
 	name = "tundra grass"
 	desc = "Grass, frigid and touched by winter."
 	icon_state = "grass_cold"
@@ -399,6 +418,7 @@
 	snowy = TRUE
 
 /turf/open/floor/rogue/grassred
+	smooth_diag = FALSE
 	name = "red grass"
 	desc = "Grass, ripe with Dendor's blood."
 	icon_state = "grass_red"
@@ -435,6 +455,7 @@
 	snowy = TRUE
 
 /turf/open/floor/rogue/grassyel
+	smooth_diag = FALSE
 	name = "yellow grass"
 	desc = "Grass, blessed by Astrata's light."
 	icon_state = "grass_yel"
@@ -470,6 +491,7 @@
 	snowy = TRUE
 
 /turf/open/floor/rogue/grass
+	smooth_diag = FALSE
 	name = "grass"
 	desc = "Grass, sodden with mud and bogwater."
 	icon_state = "grass"
@@ -491,9 +513,8 @@
 						/turf/open/floor/rogue/snowrough,
 						/turf/open/floor/rogue/frozen_water) // one-sided, see dirt/winter
 	neighborlay = "grassedge"
-
-	spread_chance = 15
 	burn_power = 6
+	spread_chance = 5
 
 /turf/open/floor/rogue/grass/Initialize(mapload)
 	dir = pick(GLOB.cardinals)
@@ -536,6 +557,7 @@
 	spread_chance = 8
 
 /turf/open/floor/rogue/dirt
+	smooth_diag = FALSE
 	name = "dirt"
 	desc = "The dirt is pocked with the scars of countless wars."
 	icon_state = "dirt"
@@ -1005,6 +1027,7 @@
 	icon_state = "glyph6"
 
 /turf/open/floor/rogue/hexstone
+	smooth_diag = FALSE
 	icon_state = "hexstone"
 	footstep = FOOTSTEP_STONE
 	barefootstep = FOOTSTEP_HARD_BAREFOOT
@@ -1040,6 +1063,7 @@
 //Church floors
 
 /turf/open/floor/rogue/churchmarble
+	smooth_diag = FALSE
 	icon_state = "church_marble"
 	name = "marble flooring"
 	desc = "Polished marble tiling clacks softly with every footstep. A prized material for vaunted halls."
@@ -1075,6 +1099,7 @@
 	dir = pick(GLOB.cardinals)
 
 /turf/open/floor/rogue/church
+	smooth_diag = FALSE
 	icon_state = "church"
 	name = "polished tile floor"
 	desc = "Glazed tiling that has withstood the decades with barely a scratch despite the steady accumulation of dirt and grime."
@@ -1110,6 +1135,7 @@
 	dir = pick(GLOB.cardinals)
 
 /turf/open/floor/rogue/churchbrick
+	smooth_diag = FALSE
 	icon_state = "church_brick"
 	footstep = FOOTSTEP_STONE
 	barefootstep = FOOTSTEP_HARD_BAREFOOT
@@ -1143,6 +1169,7 @@
 	dir = pick(GLOB.cardinals)
 
 /turf/open/floor/rogue/churchrough
+	smooth_diag = FALSE
 	icon_state = "church_rough"
 	footstep = FOOTSTEP_STONE
 	barefootstep = FOOTSTEP_HARD_BAREFOOT
@@ -1176,6 +1203,7 @@
 	dir = pick(GLOB.cardinals)
 //
 /turf/open/floor/rogue/herringbone
+	smooth_diag = FALSE
 	icon_state = "herringbone"
 	name = "stone herringbone flooring"
 	desc = "These stone bricks have been carefully arranged in a rather pleasing pattern."
@@ -1260,6 +1288,7 @@
 	icon_state = "herringbonewood2"
 
 /turf/open/floor/rogue/cobble
+	smooth_diag = FALSE
 	icon_state = "cobblestone1"
 	name = "cobblestone"
 	desc = "Stone bricks carefully inlaid upon the ground for a more refined and resilient path."
@@ -1386,6 +1415,7 @@
 	bake_to_loc = TRUE
 
 /turf/open/floor/rogue/cobblerock
+	smooth_diag = FALSE
 	icon_state = "cobblerock"
 	name = "cobbled rock path"
 	desc = "A crude path of lumpy rocks that allows feet and cart wheels alike to escape the treacherous mud."
@@ -1726,6 +1756,7 @@
 	dir = pick(GLOB.cardinals)
 
 /turf/open/floor/rogue/naturalstone
+	smooth_diag = FALSE
 	name = "rough stone ground"
 	desc = "Rough stone that's been exposed to the air either through erosion or the swing of a pickaxe. A few patchy lichens eke out a living between the cracks."
 	icon_state = "digstone"
@@ -1743,6 +1774,7 @@
 	roguesmooth(adjacencies)
 
 /turf/open/floor/rogue/dark_ice
+	smooth_diag = FALSE
 	name = "black ice"
 	desc = "A deep black rock glazed over with unnaturally cold ice."
 	icon_state = "blackice"
@@ -1803,6 +1835,7 @@
 // bogice), water_level 3 freezes thin (darkice / dark brownice). Darker and more saturated
 // means more water underneath, means it can give way.
 /turf/open/floor/rogue/frozen_water
+	smooth_diag = FALSE
 	name = "ice"
 	desc = "The shallows have frozen over, milky and clouded with trapped air."
 	icon_state = "ice"
@@ -1936,3 +1969,15 @@
 	icon_state = "brownice"
 	neighborlay = "brownice"
 	thin_ice = TRUE
+
+/turf/open/floor/rogue/tile/masonic/moondark
+	icon_state = "moontile_dark"
+	smooth = SMOOTH_FALSE
+
+/turf/open/floor/rogue/tile/masonic/moonbw
+	icon_state = "moontile_bw"
+	smooth = SMOOTH_FALSE
+
+/turf/open/floor/rogue/tile/masonic/sun
+	icon_state = "suntile"
+	smooth = SMOOTH_FALSE

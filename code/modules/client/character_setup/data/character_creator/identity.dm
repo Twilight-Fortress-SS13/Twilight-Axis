@@ -9,6 +9,7 @@
 		"pen_name" = pen_name,
 		"highlight_color" = highlight_color,
 		"age" = age,
+		"birthday" = format_birthday(birthday_month, birthday_day) || "Not set", // TA EDIT
 
 		"pronouns" = pronouns,
 		"titles_pref" = titles_pref,
@@ -18,6 +19,8 @@
 		"domhand" = domhand,
 		"combat_music" = (combat_music.shortname ? combat_music.shortname : combat_music.name),
 		"defiant" = defiant,
+		"show_enslavement_preference" = dt_enslavement_preference_enabled(), // TA EDIT
+		"enslavement_preference" = dt_enslavement_preference_enabled() && enslavement_preference, // TA EDIT
 
 		"favorite_cuisine" = favorite_cuisine,
 		"favorite_dish" = favorite_dish,
@@ -79,10 +82,12 @@
 		selected_patron = GLOB.patronlist[default_patron]
 
 	if(selected_patron)
-		var/datum/faith/selected_faith = GLOB.faithlist[selected_patron.associated_faith]
+		validate_regional_patron()
+		var/datum/patron/display_patron = get_display_patron()
+		var/datum/faith/selected_faith = GLOB.preference_faiths[display_patron.associated_faith] || GLOB.faithlist[display_patron.associated_faith]
 		if(selected_faith)
 			data["selected_faith"] = selected_faith.name
-		data["selected_patron"] = selected_patron.name // TA EDIT END
+		data["selected_patron"] = display_patron.name // TA EDIT END
 
 
 	var/list/toggles_data = list()
@@ -158,10 +163,7 @@
 		if(!statpack.virtuous)
 			return "This virtue slot will only be used with virtuous stat packs."
 
-	var/heretic = FALSE
-	if(istype(selected_patron, /datum/patron/inhumen))
-		heretic = TRUE
-	if(!virtue_check(V, heretic, pref_species))
+	if(!virtue_check(V, pref_species))
 		return "Incorrect virtue parameters."
 
 	return null

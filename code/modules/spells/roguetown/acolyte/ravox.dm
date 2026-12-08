@@ -268,7 +268,8 @@
 
 	caught.throw_at(firer, pull_distance, 1, caught, FALSE)
 	caught.OffBalance(2 SECONDS)
-	caught.Stun(1 SECONDS)
+	caught.Immobilize(1 SECONDS)
+	caught.changeNext_move(1 SECONDS)
 	caught.visible_message(span_warning("The chain snaps taut and hauls [caught] in!"), span_userdanger("The chain bites into me and drags me forward!"))
 
 /datum/action/cooldown/spell/ravox/trial
@@ -854,7 +855,15 @@ GLOBAL_LIST_EMPTY(arenafolks) // we're just going to use a list and add to it. S
  * Justicar's Spirit
 */
 
-GLOBAL_LIST_INIT(ravox_aggro, world.file2list("strings/rt/ravoxspiritlines.txt"))
+// TA EDIT START
+/datum/npc_voice/ta_ravox_spirit
+	death_chance = 0
+
+/datum/npc_voice/ta_ravox_spirit/New()
+	. = ..()
+	engage = world.file2list("strings/rt/ravoxspiritlines.txt")
+	taunt = engage
+// TA EDIT END
 
 /datum/ai_controller/human_npc/melee/ravox_spirit // TA EDIT
 	parent_type = /datum/ai_controller/human_npc/melee/summoned_skeleton // TA EDIT
@@ -900,7 +909,7 @@ GLOBAL_LIST_INIT(ravox_aggro, world.file2list("strings/rt/ravoxspiritlines.txt")
 /mob/living/carbon/human/species/human/northern/ravox_spirit/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.ravox_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/ta_ravox_spirit) // TA EDIT
 	job = "Ravoxian Spirit"
 	patron = /datum/patron/divine/ravox
 	gender = MALE
