@@ -132,7 +132,6 @@
 	l_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/stalker/darksteel
 	backpack_contents = list(
-		/obj/item/roguekey/mercenary = 1,
 		/obj/item/rope/chain = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
 		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
