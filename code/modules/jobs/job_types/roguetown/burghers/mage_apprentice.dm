@@ -77,12 +77,10 @@
 		/datum/skill/magic/arcane = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 	)
-
-/datum/outfit/job/roguetown/wapprentice/associate
-	var/starting_implement_tier = "greater"
-
-/datum/outfit/job/roguetown/wapprentice/associate/apprentice
-	starting_implement_tier = "lesser"
+	subclass_choices = list(
+		/datum/class_choice/implement/greater,
+		/datum/class_choice/wapprentice_specialty,
+	)
 
 /datum/outfit/job/roguetown/wapprentice/associate/pre_equip(mob/living/carbon/human/H)
 	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt
@@ -101,36 +99,31 @@
 		if(/datum/patron/inhumen/zizo)
 			H.cmode_music = sound("sound/music/combat_heretic.ogg")
 	if(H.mind)
-		backr = choose_implement(H, starting_implement_tier)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
 	if(SSmapping.config.map_name == "Rockhill") //TA_EDIT
 		beltr = /obj/item/storage/keyring/apprenticeenigma
 	else
 		beltr = /obj/item/storage/keyring/apprentice
 
-/datum/outfit/job/roguetown/wapprentice/associate/post_equip(mob/living/carbon/human/H, visualsOnly)
-	. = ..() 			// small bonus picks to get you into your field of study - also a good character-building tool. Not impactful enough to
-	var/list/choices = list( // be their own subclasses, by design; your choice will not lock you into anything it just gives you a headstart
-		"Arcyne Mastery",
-		"Alchemical Artistry",
+// small bonus picks to get you into your field of study - also a good character-building tool. Not impactful enough to
+// be their own subclasses, by design; your choice will not lock you into anything it just gives you a headstart
+/datum/class_choice/wapprentice_specialty
+	name = "Specialty"
+	desc = "Which path have your studies followed thus far?"
+	options = list(
+		"Arcyne Mastery" = list(
+			"traits" = list(TRAIT_LEYLINE_EXPERTISE),
+			"desc" = "Grants additional summoning charges, allowing you to fuel your various experiments more quickly.",
+		),
+		"Alchemical Artistry" = list(
+			"skills" = list(/datum/skill/craft/alchemy = SKILL_LEVEL_EXPERT),
+			"desc" = "Grants an extra level in alchemy skill, giving you a small head-start in such pursuits. Does not affect skill caps.",
+		),
 		// "Artificed Luxury" disabled until mgl3pt2 brings artificing to mage proper - also needs a better name
-		)
-	var/list/choice_descs = list(
-		"Arcyne Mastery" = "Grants additional summoning charges, allowing you to fuel your various experiments more quickly.",
-		"Alchemical Artistry" = "Grants an extra level in alchemy skill, giving you a small head-start in such pursuits. Does not affect skill caps.",
-		// "Artificed Luxury" = "Grants a bonus to engineering, giving you a head start in the study of artificery. Does not affect skill caps." disabled until mgl3pt2 brings artificing to mage proper
-		)
-	var/choice = tgui_input_list(H, "Which path have your studies followed thus far?", "CHOOSE YOUR SPECIALTY", choices, "Arcyne Mastery", descriptions = choice_descs)
-	switch(choice)
-		if("Arcyne Mastery")
-			ADD_TRAIT(H, TRAIT_LEYLINE_EXPERTISE, JOB_TRAIT)
-		if("Alchemical Artistry")
-			spawn(3 SECONDS) H.adjust_skillrank(/datum/skill/craft/alchemy, 1, TRUE) // otherwise this applies before advclass skills and does nothing
-		// if("Artificed Luxury") todo in part 2
+	)
 
 /datum/advclass/wapprentice/associate/apprentice // this has been maid less impactful on purpose - you lose a lot of combat power, but not skills/stats, so that you can actually be trained in the new gameplay loops
 	name = "Magician's Apprentice"
-	outfit = /datum/outfit/job/roguetown/wapprentice/associate/apprentice
 	tutorial = "The road to arcyne mastery is long and treacherous. Books, scrolls, gems, studies, \
 	singed hair, and summoning gone wrong. Expenses and death abound; it is not a path for the pauper \
 	or the coward. You, however, were given a place as an apprentice in the University of Azuria. \
@@ -138,6 +131,10 @@
 	to become a master of the arcyne arts. And even in the most rote of chores, there is knowledge to be found..."
 	subclass_mage_aspects = list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 8, "ward" = TRUE) // lose arcyne power...
 	traits_applied = list(TRAIT_ARCYNE, TRAIT_SELF_RELIANCE) // ...but the rote tasks you've been doing add to your mundane skills, or at least your potential
+	subclass_choices = list(
+		/datum/class_choice/implement,
+		/datum/class_choice/wapprentice_specialty,
+	)
 
 // Here lies the grave of Azurcaephon Associate, removed because a good portion of mage players are using it as a validhunting class
 // And unlike adventurer, the University being technically keep aligned means they can jump in and gank antags and there's less admins can do about it.
@@ -145,6 +142,13 @@
 
 
 /datum/advclass/wapprentice/spellblade
+	// TA EDIT START
+	subclass_choices = list(
+		/datum/class_choice/ta_wapprentice_blade_weapon,
+		/datum/class_choice/ta_wapprentice_phalangite_weapon,
+		/datum/class_choice/ta_wapprentice_macebearer_weapon,
+	)
+	// TA EDIT END
 	name = "Magician's Practice"
 	maximum_possible_slots = 2
 	tutorial = "You are an Magician Practice — a Spellblade, carrier of the five hundred yils tradition \
@@ -192,7 +196,7 @@
 	backr = null
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
 
-/datum/outfit/job/roguetown/wapprentice/spellblade/pre_equip(mob/living/carbon/human/H)
+/datum/outfit/job/roguetown/wapprentice/spellblade/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE) // TA EDIT
 	head = /obj/item/clothing/head/roguetown/bucklehat
 	shoes = /obj/item/clothing/shoes/roguetown/boots
 	pants = /obj/item/clothing/under/roguetown/trou/leather
@@ -212,9 +216,13 @@
 
 	to_chat(H, span_warning("You start with Bind Weapon. Remember to Bind your weapon so you can use your abilities and build up Arcyne Momentum."))
 
-	var/spellblade_chant_selected = prompt_spellblade_choice(H, get_spellblade_chant_html(src, H, "conventional")) // TA EDIT START
-	if(spellblade_chant_selected)
-		equip_spellblade_chant(H, spellblade_chant_selected) // TA EDIT END
+	// TA EDIT START
+	if(!visualsOnly)
+		var/spellblade_chant_selected = H.client ? prompt_spellblade_choice(H, get_spellblade_chant_html(src, H, "conventional")) : "blade"
+		if(!(spellblade_chant_selected in list("blade", "phalangite", "macebearer")))
+			spellblade_chant_selected = "blade"
+		equip_spellblade_chant(H, spellblade_chant_selected)
+	// TA EDIT END
 
 /datum/outfit/job/roguetown/wapprentice/spellblade/equip_spellblade_chant(mob/living/carbon/human/H, spellblade_chant_selected = "blade")
 	H << browse(null, "window=spellblade_chant")
@@ -228,54 +236,42 @@
 
 		H.mind.AddSpell(new /datum/action/cooldown/spell/touch/prestidigitation)
 
-	switch(spellblade_chant_selected)
-		if("blade")
-			var/weapons = list("Longsword", "Rapier", "Sabre", "Arming Sword", "Shortsword", "Hwando", "Steel Dagger")
-			var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-			beltr = /obj/item/rogueweapon/scabbard/sword
-			switch(weapon_choice)
-				if("Longsword")
-					r_hand = /obj/item/rogueweapon/sword/long
-				if("Rapier")
-					r_hand = /obj/item/rogueweapon/sword/rapier
-				if("Sabre")
-					r_hand = /obj/item/rogueweapon/sword/sabre
-				if("Arming Sword")
-					r_hand = /obj/item/rogueweapon/sword
-				if("Shortsword")
-					r_hand = /obj/item/rogueweapon/sword/short
-				if("Hwando")
-					r_hand = /obj/item/rogueweapon/sword/sabre/mulyeog
-					armor = /obj/item/clothing/suit/roguetown/armor/basiceast
-				if("Steel Dagger")
-					r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
-			if(weapon_choice == "Steel Dagger")
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			else
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-		if("phalangite")
-			var/spear_weapons = list("Spear", "Dory", "Naginata")
-			var/spear_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in spear_weapons
-			switch(spear_choice)
-				if("Spear")
-					r_hand = /obj/item/rogueweapon/spear
-				if("Dory")
-					r_hand = /obj/item/rogueweapon/spear/spellblade
-				if("Naginata")
-					r_hand = /obj/item/rogueweapon/spear/naginata
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-					armor = /obj/item/clothing/suit/roguetown/armor/basiceast
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-		if("macebearer")
-			var/mace_weapons = list("Mace", "Warhammer")
-			var/mace_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in mace_weapons
-			switch(mace_choice)
-				if("Mace")
-					r_hand = /obj/item/rogueweapon/mace
-				if("Warhammer")
-					r_hand = /obj/item/rogueweapon/mace/warhammer
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_JOURNEYMAN, TRUE)
+	given_class_answers = list("Chant" = spellblade_chant_selected) // TA EDIT
 
 	H.cmode_music = sound("sound/music/cmode/nobility/combat_courtmage.ogg")
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
+
+// TA EDIT START
+
+/datum/class_choice/ta_wapprentice_blade_weapon
+	name = "Blade Weapon"
+	requires = list("Chant" = "blade")
+	options = list(
+		"Longsword" = list("r_hand" = /obj/item/rogueweapon/sword/long, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN), "beltr" = /obj/item/rogueweapon/scabbard/sword),
+		"Rapier" = list("r_hand" = /obj/item/rogueweapon/sword/rapier, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN), "beltr" = /obj/item/rogueweapon/scabbard/sword),
+		"Sabre" = list("r_hand" = /obj/item/rogueweapon/sword/sabre, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN), "beltr" = /obj/item/rogueweapon/scabbard/sword),
+		"Arming Sword" = list("r_hand" = /obj/item/rogueweapon/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN), "beltr" = /obj/item/rogueweapon/scabbard/sword),
+		"Shortsword" = list("r_hand" = /obj/item/rogueweapon/sword/short, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN), "beltr" = /obj/item/rogueweapon/scabbard/sword),
+		"Hwando" = list("r_hand" = /obj/item/rogueweapon/sword/sabre/mulyeog, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN), "beltr" = /obj/item/rogueweapon/scabbard/sword, "armor" = /obj/item/clothing/suit/roguetown/armor/basiceast),
+		"Steel Dagger" = list("r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN), "beltr" = /obj/item/rogueweapon/scabbard/sword),
+	)
+
+/datum/class_choice/ta_wapprentice_phalangite_weapon
+	name = "Phalangite Weapon"
+	requires = list("Chant" = "phalangite")
+	options = list(
+		"Spear" = list("r_hand" = /obj/item/rogueweapon/spear, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN)),
+		"Dory" = list("r_hand" = /obj/item/rogueweapon/spear/spellblade, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN)),
+		"Naginata" = list("r_hand" = /obj/item/rogueweapon/spear/naginata, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN), "armor" = /obj/item/clothing/suit/roguetown/armor/basiceast, "backr" = /obj/item/rogueweapon/scabbard/gwstrap),
+	)
+
+/datum/class_choice/ta_wapprentice_macebearer_weapon
+	name = "Macebearer Weapon"
+	requires = list("Chant" = "macebearer")
+	options = list(
+		"Mace" = list("r_hand" = /obj/item/rogueweapon/mace, "skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN)),
+		"Warhammer" = list("r_hand" = /obj/item/rogueweapon/mace/warhammer, "skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN)),
+	)
+
+// TA EDIT END

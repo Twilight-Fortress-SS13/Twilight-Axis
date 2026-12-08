@@ -67,6 +67,7 @@
 	tutorial = "Вы хорошо владеете мечом и обладаете навыками, полезными в ближнем бою. \
 	Вы будете стоять впереди. И защищать."
 	outfit = /datum/outfit/job/roguetown/vanguard/footsman
+	subclass_choices = list(/datum/class_choice/ta_vanguard_footsman_weapon, /datum/class_choice/ta_vanguard_footsman_helmet)
 
 	category_tags = list(CTAG_VANGUARD)
 	traits_applied = list(TRAIT_MEDIUMARMOR)
@@ -103,50 +104,16 @@
 /datum/outfit/job/roguetown/vanguard/footsman/pre_equip(mob/living/carbon/human/H)
 	..()
 
-	H.adjust_blindness(-3)
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_LOWER_CLASS, H, "Savings.")
-		var/weapons = list("Warhammer & Shield","Axe & Shield","Sword & Shield","Spear")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Warhammer & Shield")
-				beltr = /obj/item/rogueweapon/mace/warhammer
-				backl = /obj/item/rogueweapon/shield/wood
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE) // Надеюсь, что четвертые навыки не сломают баланс в могилу. Надо смотреть.
-			if("Axe & Shield")
-				beltr = /obj/item/rogueweapon/stoneaxe/woodcut
-				backl = /obj/item/rogueweapon/shield/wood
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, 4, TRUE)
-			if("Sword & Shield")
-				l_hand = /obj/item/rogueweapon/sword/iron
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				backl = /obj/item/rogueweapon/shield/wood
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-			if("Spear")
-				r_hand = /obj/item/rogueweapon/spear
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 4, TRUE)
 	H.verbs |= /mob/proc/haltyell
-
-	if(H.mind)
-
-		var/helmets = list(
-		"Volf"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/wolf,
-		"Ram"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/goat,
-		"Bear"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/bear,
-		"Rous"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/rat,
-		"None"
-		)
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
 
 /datum/advclass/vanguard/archer
 	name = "Vanguard Archer"
 	tutorial = "Вы хорошо владеете приемами обращения с луком и довольно метко стреляете. \
 	Вы будете стоять позади и на высотах, чтобы прикрывать передние ряды."
 	outfit = /datum/outfit/job/roguetown/vanguard/archer
+	subclass_choices = list(/datum/class_choice/ta_vanguard_archer_weapon, /datum/class_choice/ta_vanguard_footsman_helmet)
 
 	category_tags = list(CTAG_VANGUARD)
 	subclass_stats = list(
@@ -185,40 +152,15 @@
 /datum/outfit/job/roguetown/vanguard/archer/pre_equip(mob/living/carbon/human/H)
 	..()
 
-	H.adjust_blindness(-3)
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_LOWER_CLASS, H, "Savings.")
-		var/weapons = list("Footman archer","Light archer")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Footman archer")
-				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-				H.change_stat(STATKEY_STR, 1) //Футману силу.
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, 3, TRUE)
-			if("Light archer")
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-				H.change_stat(STATKEY_PER, 1) //Стрелку точность.
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, 3, TRUE)
 	H.verbs |= /mob/proc/haltyell
-
-	if(H.mind)
-
-		var/helmets = list(
-		"Volf"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/wolf,
-		"Ram"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/goat,
-		"Bear"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/bear,
-		"Rous"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/rat,
-		"None"
-		)
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
 
 /datum/advclass/vanguard/standard_bearer
 	name = "Vanguard Standard Bearer"
 	tutorial = "Вы хорошо показали себя в многочисленных боях и были удостоены чести нести знамя, дабы вдохновлять ваших товарищей."
 	outfit = /datum/outfit/job/roguetown/vanguard/standard_bearer
+	subclass_choices = list(/datum/class_choice/ta_vanguard_footsman_helmet)
 
 	category_tags = list(CTAG_VANGUARD)
 	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_STANDARD_BEARER)
@@ -261,19 +203,10 @@
 	..()
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_LOWER_CLASS, H, "Savings.")
-		var/helmets = list(
-		"Volf"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/wolf,
-		"Ram"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/goat,
-		"Bear"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/bear,
-		"Rous"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/rat,
-		"None"
-		)
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
 
 // These are really hacky, but it works.
 // One proc to moodbuff.
+
 /mob/proc/standard_position_vanguard()
 	set name = "PLANT"
 	set category = "Standard"
@@ -325,3 +258,37 @@
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/armor.dmi'
 	icon_state = "shadowrobe"
 
+
+/datum/class_choice/ta_vanguard_footsman_weapon
+	name = "Weapon"
+	options = list(
+		"Warhammer & Shield" = list("beltr" = /obj/item/rogueweapon/mace/warhammer, "backl" = /obj/item/rogueweapon/shield/wood, "skills" = list(/datum/skill/combat/maces = 4)),
+		"Axe & Shield" = list("beltr" = /obj/item/rogueweapon/stoneaxe/woodcut, "backl" = /obj/item/rogueweapon/shield/wood, "skills" = list(/datum/skill/combat/axes = 4)),
+		"Sword & Shield" = list("l_hand" = /obj/item/rogueweapon/sword/iron, "beltr" = /obj/item/rogueweapon/scabbard/sword, "backl" = /obj/item/rogueweapon/shield/wood, "skills" = list(/datum/skill/combat/swords = 4)),
+		"Spear" = list("r_hand" = /obj/item/rogueweapon/spear, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = 4)),
+	)
+
+/datum/class_choice/ta_vanguard_footsman_helmet
+	name = "Helmet"
+	options = list(
+		"Volf" = list("head" = /obj/item/clothing/head/roguetown/helmet/sallet/warden/wolf),
+		"Ram" = list("head" = /obj/item/clothing/head/roguetown/helmet/sallet/warden/goat),
+		"Bear" = list("head" = /obj/item/clothing/head/roguetown/helmet/sallet/warden/bear),
+		"Rous" = list("head" = /obj/item/clothing/head/roguetown/helmet/sallet/warden/rat),
+		"None" = list(),
+	)
+
+/datum/class_choice/ta_vanguard_archer_weapon
+	name = "Weapon"
+	options = list(
+		"Footman archer" = list("stats" = list(STATKEY_STR = 1), "skills" = list(/datum/skill/combat/swords = 3)),
+		"Light archer" = list("stats" = list(STATKEY_PER = 1), "skills" = list(/datum/skill/combat/knives = 3)),
+	)
+
+/datum/class_choice/ta_vanguard_archer_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Footman archer")
+			ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
+		if("Light archer")
+			ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)

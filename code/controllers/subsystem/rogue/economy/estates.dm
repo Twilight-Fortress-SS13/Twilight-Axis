@@ -1,4 +1,7 @@
 /proc/estate_choice_name(estate_id)
+	if(!istext(estate_id) || !length(estate_id)) // TA EDIT START
+		return null
+	// TA EDIT END
 	if(estate_id == ESTATE_LANDLESS)
 		return "Landless"
 	var/datum/economic_region/region = GLOB.economic_regions[estate_id]

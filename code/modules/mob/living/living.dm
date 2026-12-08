@@ -190,7 +190,7 @@
 			if(!move_failed)
 				return TRUE
 
-	if(m_intent == MOVE_INTENT_RUN && dir == get_dir(src, M))
+	if(m_intent == MOVE_INTENT_RUN && dir == get_dir(src, M) && !(ai_controller && !client && faction_check_mob(M)))
 		if(isliving(M))
 			var/sprint_distance = sprinted_tiles
 			var/instafail = FALSE
@@ -1153,15 +1153,7 @@
 	if(pull_target)
 		update_pull_movespeed()
 
-	var/atom/movable/water_dragged_atom // TA EDIT START
-	if(!moving_from_pull && pulling && pulling != src)
-		water_dragged_atom = pulling
-		water_dragged_atom.water_dragged = TRUE
-
 	. = ..()
-
-	if(water_dragged_atom && !QDELETED(water_dragged_atom))
-		water_dragged_atom.water_dragged = FALSE // TA EDIT END
 
 	update_sneak_invis()
 

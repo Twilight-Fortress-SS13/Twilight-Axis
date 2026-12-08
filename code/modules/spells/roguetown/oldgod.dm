@@ -667,7 +667,7 @@
 		if(HAS_TRAIT(user, TRAIT_IRONMAN))
 			user.electrocute_act(10, user)
 	else
-		user.say(pick("Psydon endures, so we must!","May your wounds weep no more!","Psydon provides respite for thy wounds!","I shall endure for you!","Allfather, let me bleed in their stead!"))
+		user.say(user.regionalize_miracle_invocation(pick("Psydon endures, so we must!","May your wounds weep no more!","Psydon provides respite for thy wounds!","I shall endure for you!","Allfather, let me bleed in their stead!"))) // TA EDIT
 		if(HAS_TRAIT(user, TRAIT_IRONMAN))
 			user.adjustFireLoss(25)
 
