@@ -84,6 +84,8 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
 	H.merctype = 1
+	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_1, start_maxed = TRUE)
 //TA EDIT START - Shaman class moved to modular_twilight_axis/code/modules/jobs/job_types/roguetown/sidefolk/mercenary/atgervi_shaman.dm
 /*
 /datum/advclass/mercenary/atgervi_shaman

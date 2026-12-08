@@ -12,11 +12,12 @@
 	subclass_skills = list(
 	//Universal skills
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
-		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 		/datum/skill/craft/crafting = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/tanning = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/labor/fishing = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/swimming = SKILL_LEVEL_EXPERT, //All of you can suck my dick they're SEAMEN
+		/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 	)
@@ -83,7 +84,7 @@
 				backr = /obj/item/rogueweapon/shield/iron
 				beltr = /obj/item/rogueweapon/scabbard/sword
 				l_hand = /obj/item/rogueweapon/sword/short/gronn //New heavy shortsword.
-				neck = /obj/item/clothing/neck/roguetown/leather
+				neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle // TA EDIT, одеваем.
 				H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/combat/shields, 4, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/combat/axes, 2, TRUE)
@@ -128,7 +129,9 @@
 					switch(weapon_choice)
 						if("Handclaws")
 							H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
-							l_hand = /obj/item/rogueweapon/handclaw/steel //You dont get the insane fucking steel or the special Iskarn ones //он очень грустно выглядел с железными когтями.
+							l_hand = /obj/item/rogueweapon/handclaw/gronn
+							r_hand = /obj/item/rogueweapon/handclaw/gronn //clawS. Двойные железные когти.
+							ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
 						if("Dual Handaxes")
 							H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
 							r_hand = /obj/item/rogueweapon/stoneaxe/handaxe
@@ -186,7 +189,7 @@
 	cloak = /obj/item/clothing/cloak/volfmantle			//Aura farming.
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron //Weakspot.
 	pants = /obj/item/clothing/under/roguetown/platelegs/iron/gronn
-	r_hand = /obj/item/rogueweapon/mace/maul //this is literally the only weapon type they'll get to use. No alternatives.
+	r_hand = /obj/item/rogueweapon/mace/maul/grand //this is literally the only weapon type they'll get to use. No alternatives. //TA EDIT
 	neck = /obj/item/clothing/neck/roguetown/bevor/iron //Their weakspot. Go replace it if you're a chud I guess
 	backl = /obj/item/storage/backpack/rogue/satchel/black
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
