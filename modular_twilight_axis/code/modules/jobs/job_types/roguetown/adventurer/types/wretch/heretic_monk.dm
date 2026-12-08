@@ -35,7 +35,13 @@
 		/datum/skill/labor/farming = SKILL_LEVEL_APPRENTICE,
 	) //Similar-ish to Church Acolyte's. You get a bunch of utility skills because you are, THEORETICALLY, less of a turbo fragger class than your speedy and tanky cousins.
 	extra_context = "This subclass gain the Wound Heal miracle and the Convert Heretic spell."
-
+	subclass_choices = list(
+		/datum/class_choice/ta_wretch_heretic_monk_subtype,
+		/datum/class_choice/ta_wretch_heretic_monk_weapon/eastern,
+		/datum/class_choice/ta_wretch_heretic_monk_weapon/atgervi,
+		/datum/class_choice/ta_wretch_heretic_monk_weapon/disgraced,
+		/datum/class_choice/ta_wretch_heretic_monk_weapon/itirenant,
+	)
 /datum/outfit/job/roguetown/wretch/hereticmonk
 	has_loadout = TRUE
 
@@ -57,105 +63,8 @@
 		)
 	H.set_blindness(0)
 	if(H.mind)
-		var/client/player = H?.client
 		if(H.mind.current)
 			H.mind.current.faction += "[H.name]_faction"
-		var/monkstyles = list("Itinerant Monk")
-		if(H.dna.species.type in NON_DWARVEN_RACE_TYPES)
-			monkstyles += list("Eastern Custodian")
-		if(!istype(player.prefs.virtue_origin, /datum/virtue/origin/gronn))
-			monkstyles += list("Atgervi Shaman")
-		if(istype(H.patron, /datum/patron/old_god))
-			monkstyles += list("Disgraced Disciple (Natural Armor)")
-		var/style_choice = input(H, "Choose your equipment.", "YOU MIGHT JUST BE A PRETENDER") as anything in monkstyles
-		switch(style_choice)
-			if("Itinerant Monk") //Generic fashion.
-				to_chat(H, span_warning("Leaving wealth and titles behind, you travel endlessly, bringing the truth to the most ignorant corners of the world."))
-				head = /obj/item/clothing/head/roguetown/headband/monk //Can somebody explain why Adventurer-Monk gets this?
-				neck = /obj/item/clothing/neck/roguetown/leather
-				gloves = /obj/item/clothing/gloves/roguetown/bandages/pugilist
-				armor = /obj/item/clothing/suit/roguetown/shirt/robe/monk
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
-				pants =  /obj/item/clothing/under/roguetown/heavy_leather_pants
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-				shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
-			if("Eastern Custodian") //Kazengunite fashion. The worst set mechanically, but it's drip or drown in here.
-				to_chat(H, span_warning("The divine tasked you with caring for and protecting a shrine. You failed in your duties, but not your faith. Thus you wander, seeking to appease the gods in a different way."))
-				head = /obj/item/clothing/head/roguetown/mentorhat
-				gloves = /obj/item/clothing/gloves/roguetown/eastgloves1
-				armor = /obj/item/clothing/suit/roguetown/armor/basiceast/mentorsuit
-				shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt2
-				pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/eastpants1
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-				shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
-			if("Atgervi Shaman") //Pick this and Unarmed. Now you are a true Atgervi Shaman.
-				to_chat(H, span_warning("Unlike your more opportunistic fellows who bend their knees and betray their beast-gods for a coin, you haven't strayed from your path. Why grovel, when you can take what you want with unrestrained brutality?"))
-				head = /obj/item/clothing/head/roguetown/helmet/leather/shaman_hood
-				gloves = /obj/item/clothing/gloves/roguetown/angle/gronnfur
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/atgervi
-				shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt
-				pants = /obj/item/clothing/under/roguetown/trou/leather/atgervi
-				wrists = /obj/item/clothing/wrists/roguetown/bracers
-				shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/atgervi
-			if("Disgraced Disciple (Natural Armor)") //Orthodoxist Disciple. You get Disciple's Natural Armor.
-				to_chat(H, span_warning("Once you served mortal men and their books. Today and from now on, you serve HIM and HIM alone."))
-				head = /obj/item/clothing/head/roguetown/roguehood/psydon
-				mask = /obj/item/clothing/head/roguetown/helmet/blacksteel/psythorns
-				gloves = /obj/item/clothing/gloves/roguetown/bandages/weighted
-				armor = /obj/item/clothing/suit/roguetown/armor/regenerating/skin/disciple
-				pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/psythorns
-				shoes = /obj/item/clothing/shoes/roguetown/boots/psydonboots
-				cloak = /obj/item/clothing/cloak/tabard/psydontabard/alt
-		var/monkweapons = list("Unarmed", "Glaive", "Quarterstaff", "Sword", "Faith")
-		var/monkweapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in monkweapons
-		switch(monkweapon_choice)
-			if("Unarmed")
-				ADD_TRAIT(H, TRAIT_CIVILIZEDBARBARIAN, TRAIT_GENERIC)
-				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, 4, TRUE)
-				switch(style_choice)
-					if("Atgervi Shaman")
-						beltr = /obj/item/rogueweapon/handclaw/gronn
-					if("Disgraced Disciple (Natural Armor)")
-						beltr = /obj/item/clothing/gloves/roguetown/knuckles/silver/psy //Worse than steel or bronze knuckledusters, that's the price you pay for the drip and the natural armor.
-					else
-						beltr = /obj/item/clothing/gloves/roguetown/knuckles
-			if("Glaive")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 4, TRUE)
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-				switch(style_choice)
-					if("Eastern Custodian")
-						l_hand = /obj/item/rogueweapon/spear/naginata
-					else
-						l_hand = /obj/item/rogueweapon/halberd/glaive
-			if("Quarterstaff")
-				H.adjust_skillrank_up_to(/datum/skill/combat/staves, 4, TRUE)
-				backr = /obj/item/rogueweapon/woodstaff/quarterstaff/steel
-			if("Sword") //Gimmicky choice. Heretic Spy called, they want their sword back.
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-				switch(style_choice)
-					if("Eastern Custodian")
-						beltr = /obj/item/rogueweapon/scabbard/sword/kazengun
-						l_hand = /obj/item/rogueweapon/sword/sabre/mulyeog
-					if("Disgraced Disciple (Natural Armor)")
-						beltr = /obj/item/rogueweapon/scabbard/sword
-						l_hand = /obj/item/rogueweapon/sword/long/oldpsysword
-					else
-						beltr = /obj/item/rogueweapon/scabbard/sword
-						l_hand = /obj/item/rogueweapon/sword/short/messer //4 def LOL
-			if("Faith") //Even more gimmicky. Supportbot.
-				ADD_TRAIT(H, TRAIT_HOMESTEAD_EXPERT, TRAIT_GENERIC)
-				ADD_TRAIT(H, TRAIT_ALCHEMY_EXPERT, TRAIT_GENERIC)
-				ADD_TRAIT(H, TRAIT_MEDICINE_EXPERT, TRAIT_GENERIC)
-				H.adjust_skillrank_up_to(/datum/skill/magic/holy, 5, TRUE)
-				if(istype(H.patron, /datum/patron/divine))
-					H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
-				if(istype(H.patron, /datum/patron/inhumen))
-					H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
-				if(istype(H.patron, /datum/patron/old_god)) //Honestly, why not?
-					H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //To get your blood back.
-
-
 		var/datum/devotion/C = new /datum/devotion(H, H.patron)
 		C.grant_miracles(H, cleric_tier = CLERIC_T3, passive_gain = CLERIC_REGEN_MAJOR, devotion_limit = CLERIC_REQ_3, start_maxed = FALSE)
 		wretch_select_bounty(H)
@@ -229,3 +138,176 @@
 		if(/datum/patron/old_god)
 			H.change_stat(STATKEY_WIL, 2)
 			H.equip_to_slot_or_del(new /obj/item/clothing/neck/roguetown/psicross/silver, SLOT_RING, TRUE)
+
+/datum/class_choice/ta_wretch_heretic_monk_subtype
+	name = "Monk Subtype"
+	options = list(
+		"Itinerant Monk" = list(
+			"head" = /obj/item/clothing/head/roguetown/headband/monk,
+			"neck" = /obj/item/clothing/neck/roguetown/leather,
+			"gloves" = /obj/item/clothing/gloves/roguetown/bandages/pugilist,
+			"armor" = /obj/item/clothing/suit/roguetown/shirt/robe/monk,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson,
+			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy,
+			"shoes" = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced,
+			),
+		"Eastern Custodian" = list(
+			"head" = /obj/item/clothing/head/roguetown/mentorhat,
+			"gloves" = /obj/item/clothing/gloves/roguetown/eastgloves1,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/basiceast/mentorsuit,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt2,
+			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants/eastpants1,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy,
+			"shoes" = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced,
+			),
+		"Atgervi Shaman" = list(
+			"head" = /obj/item/clothing/head/roguetown/helmet/leather/shaman_hood,
+			"gloves" = /obj/item/clothing/gloves/roguetown/angle/gronnfur,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/atgervi,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt,
+			"pants" = /obj/item/clothing/under/roguetown/trou/leather/atgervi,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers,
+			"shoes" = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/atgervi,
+			),
+		"Disgraced Disciple (Natural Armor)" = list(
+			"head" = /obj/item/clothing/head/roguetown/roguehood/psydon,
+			"mask" = /obj/item/clothing/head/roguetown/helmet/blacksteel/psythorns,
+			"gloves" = /obj/item/clothing/gloves/roguetown/bandages/weighted,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/regenerating/skin/disciple,
+			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/psythorns,
+			"cloak" = /obj/item/clothing/cloak/tabard/psydontabard/alt,
+			"shoes" = /obj/item/clothing/shoes/roguetown/boots/psydonboots,
+			),
+	)
+
+/datum/class_choice/ta_wretch_heretic_monk_subtype/get_options(mob/living/carbon/human/H)
+	. = ..()
+	var/client/player = H?.client
+	if(!H.dna.species.type in NON_DWARVEN_RACE_TYPES)
+		. -= "Eastern Custodian"
+	if(!istype(player.prefs.virtue_origin, /datum/virtue/origin/gronn))
+		. -= "Atgervi Shaman"
+	if(!istype(H.patron, /datum/patron/old_god))
+		. -= "Disgraced Disciple (Natural Armor)"
+
+/datum/class_choice/ta_wretch_heretic_monk_weapon
+	name = "Weapon"
+	options = list(
+		"Unarmed" = list(
+			"traits" = list(TRAIT_CIVILIZEDBARBARIAN),
+			"skills" = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT),
+		),
+		"Glaive" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Quarterstaff" = list(
+			"skills" = list(/datum/skill/combat/staves = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/steel,
+		),
+		"Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+		),
+		"Faith" = list(
+			"traits" = list(TRAIT_HOMESTEAD_EXPERT, TRAIT_ALCHEMY_EXPERT, TRAIT_MEDICINE_EXPERT),
+			"skills" = list(/datum/skill/magic/holy = SKILL_LEVEL_MASTER, /datum/skill/misc/medicine = SKILL_LEVEL_MASTER),
+		)
+	)
+
+/datum/class_choice/ta_wretch_heretic_monk_weapon/eastern
+	name = "Eastern Custodian Weapon"
+	requires = list("Monk Subtype" = "Eastern Custodian")
+
+/datum/class_choice/ta_wretch_heretic_monk_weapon/eastern/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	. = ..()
+	switch(option)
+		if("Unarmed")
+			outfit.beltr = /obj/item/clothing/gloves/roguetown/knuckles
+		if("Glaive")
+			outfit.l_hand = /obj/item/rogueweapon/spear/naginata
+		if("Quarterstaff")
+			outfit.backr = /obj/item/rogueweapon/woodstaff/quarterstaff/steel
+		if("Sword")
+			outfit.beltr = /obj/item/rogueweapon/scabbard/sword/kazengun
+			outfit.l_hand = /obj/item/rogueweapon/sword/sabre/mulyeog
+		if("Faith")
+			if(istype(H.patron, /datum/patron/divine))
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+			if(istype(H.patron, /datum/patron/inhumen))
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+			if(istype(H.patron, /datum/patron/old_god))
+				H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //THROW ZE ROCKS!
+
+/datum/class_choice/ta_wretch_heretic_monk_weapon/atgervi
+	name = "Atgervi Shaman Weapon"
+	requires = list("Monk Subtype" = "Atgervi Shaman")
+
+/datum/class_choice/ta_wretch_heretic_monk_weapon/atgervi/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	. = ..()
+	switch(option)
+		if("Unarmed")
+			outfit.beltr = /obj/item/rogueweapon/handclaw/gronn
+		if("Glaive")
+			outfit.l_hand = /obj/item/rogueweapon/halberd/glaive
+		if("Quarterstaff")
+			outfit.backr = /obj/item/rogueweapon/woodstaff/quarterstaff/steel
+		if("Sword")
+			outfit.beltr = /obj/item/rogueweapon/scabbard/sword
+			outfit.l_hand = /obj/item/rogueweapon/sword/short/messer
+		if("Faith")
+			if(istype(H.patron, /datum/patron/divine))
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+			if(istype(H.patron, /datum/patron/inhumen))
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+			if(istype(H.patron, /datum/patron/old_god))
+				H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //THROW ZE ROCKS!
+
+/datum/class_choice/ta_wretch_heretic_monk_weapon/disgraced
+	name = "Disgraced Disciple Weapon"
+	requires = list("Monk Subtype" = "Disgraced Disciple")
+
+/datum/class_choice/ta_wretch_heretic_monk_weapon/disgraced/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	. = ..()
+	switch(option)
+		if("Unarmed")
+			outfit.beltr = /obj/item/clothing/gloves/roguetown/knuckles/silver/psy
+		if("Glaive")
+			outfit.l_hand = /obj/item/rogueweapon/halberd/glaive
+		if("Quarterstaff")
+			outfit.backr = /obj/item/rogueweapon/woodstaff/quarterstaff/steel
+		if("Sword")
+			outfit.beltr = /obj/item/rogueweapon/scabbard/sword
+			outfit.l_hand = /obj/item/rogueweapon/sword/long/oldpsysword
+		if("Faith")
+			if(istype(H.patron, /datum/patron/divine))
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+			if(istype(H.patron, /datum/patron/inhumen))
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+			if(istype(H.patron, /datum/patron/old_god))
+				H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //THROW ZE ROCKS!
+
+/datum/class_choice/ta_wretch_heretic_monk_weapon/itirenant
+	name = "Itinerant Monk Weapon"
+	requires = list("Monk Subtype" = "Itinerant Monk")
+
+/datum/class_choice/ta_wretch_heretic_monk_weapon/itirenant/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	. = ..()
+	switch(option)
+		if("Unarmed")
+			outfit.beltr = /obj/item/clothing/gloves/roguetown/knuckles
+		if("Glaive")
+			outfit.l_hand = /obj/item/rogueweapon/halberd/glaive
+		if("Quarterstaff")
+			outfit.backr = /obj/item/rogueweapon/woodstaff/quarterstaff/steel
+		if("Sword")
+			outfit.beltr = /obj/item/rogueweapon/scabbard/sword
+			outfit.l_hand = /obj/item/rogueweapon/sword/short/messer
+		if("Faith")
+			if(istype(H.patron, /datum/patron/divine))
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+			if(istype(H.patron, /datum/patron/inhumen))
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+			if(istype(H.patron, /datum/patron/old_god))
+				H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //THROW ZE ROCKS!
