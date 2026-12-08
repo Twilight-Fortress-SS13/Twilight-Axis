@@ -675,6 +675,23 @@
 	target_items = list(/obj/item/rogueweapon/shield/tower/metal)
 	result_item = /obj/item/rogueweapon/shield/tower/metal/donator_elegant
 
+/obj/item/enchantingkit/donator_woadshield
+	name = "'Rossan Shield' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Kite Shield."
+	target_items = list(/obj/item/rogueweapon/shield/tower/metal = /obj/item/rogueweapon/shield/tower/metal/woad)
+	result_item = null
+	exact_type = TRUE
+
+/obj/item/enchantingkit/weapon/donator_woadblade
+	name = "'Heirloom Woadblade' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Longsword or an Elvish Longsword."
+	target_items = list(
+		/obj/item/rogueweapon/sword/long,
+		/obj/item/rogueweapon/sword/long/elvish
+	)
+	result_item = /obj/item/rogueweapon/example/woadblade
+	exact_type = TRUE
+
 /obj/item/enchantingkit/weapon/donator_universal_grenzshortsword
 	name = "'Katzbalger Shortsword' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Steel Shortsword, Steel Messer, or a Steel Arming Sword."
@@ -1188,10 +1205,10 @@
 		/obj/item/clothing/suit/roguetown/armor/plate/elven_plate			= /obj/item/clothing/suit/roguetown/armor/plate/elven_plate/bloakplate
 	)
 	result_item = null
-	exact_type = TRUE
+	custom_name = TRUE
 
 /obj/item/enchantingkit/bloakbarbute
-	name = "Woad-Blessed Barbute' morphing elixir"
+	name = "'Woad-Blessed Barbute' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of \
 	a Bascinet, a Sugarloaf Helmet, a Great Barbute, or a Woad Elven Helmet."
 	target_items = list(
@@ -1201,7 +1218,7 @@
 		/obj/item/clothing/head/roguetown/helmet/bascinet					= /obj/item/clothing/head/roguetown/helmet/sallet/warden/bloakbarbute
 	)
 	result_item = null
-	exact_type = TRUE
+	custom_name = TRUE
 
 // DRD21
 /obj/item/enchantingkit/drd_lsword

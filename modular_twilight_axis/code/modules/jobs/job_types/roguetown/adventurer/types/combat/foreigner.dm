@@ -2,6 +2,7 @@
 	name = "Norsian Griddar"
 	tutorial = "You leaved your community, by your hand or by other's decision, but it not matter now. You are trying to find new home or die like a true warrior of your land."
 	outfit = /datum/outfit/job/roguetown/adventurer/gronnadv
+	subclass_choices = list(/datum/class_choice/ta_gronn_talisman)
 	category_tags = list(CTAG_ADVENTURER, CTAG_COURTAGENT, CTAG_LICKER_WRETCH)
 	cmode_music = sound("sound/music/combat_vagarian.ogg")
 	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_STEELHEARTED)
@@ -55,14 +56,6 @@
 		if(/datum/patron/inhumen/zizo)
 			if(H.get_gronn_amulet()) // TA EDIT START
 				id = H.get_gronn_amulet() // TA EDIT END
-			else if(H.mind)
-				var/talismans = list("The Wolf, Plotting", "The Spider, Rising")
-				var/talismanschoice = input(H, "Choose your path", "Beasts of the North") as anything in talismans
-				switch(talismanschoice)
-					if("The Wolf, Plotting")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn
-					if("The Spider, Rising")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/spider
 			else
 				id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn
 		if(/datum/patron/inhumen/graggar)
@@ -138,6 +131,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 	subclass_languages = list(/datum/language/etruscan)
 	outfit = /datum/outfit/job/roguetown/adventurer/marinero
+	subclass_choices = list(/datum/class_choice/ta_adventurer_marinero_weapon)
 	cmode_music = sound("modular_twilight_axis/firearms/sound/music/combat_conquistador.ogg")
 	traits_applied = list(TRAIT_STEELHEARTED, TRAIT_MEDIUMARMOR)
 	class_select_category = CLASS_CAT_NOMAD
@@ -161,24 +155,7 @@
 /datum/outfit/job/roguetown/adventurer/marinero/pre_equip(mob/living/carbon/human/H)
 	..()
 	to_chat(H, span_warning("You once served in the Etruscan navy \"Nauticon\", but now that the company in Lirvas has ended for you and your earned gold has come to an end, you are on the path of fortune. Perhaps you will be lucky enough to meet one of your old commanders. But something remains with you - the memory of colonization..."))
-	H.set_blindness(0)
 	if(H.mind)
-		var/weapons = list("Falchion & Buckler","Axe & Shield")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		switch(weapon_choice)
-			if("Falchion & Buckler")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				backr = /obj/item/rogueweapon/shield/buckler
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/short/falchion
-				H.change_stat(STATKEY_SPD, 2)
-			if("Axe & Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_APPRENTICE, TRUE)
-				backr = /obj/item/rogueweapon/shield/iron
-				r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel
-				H.change_stat(STATKEY_STR, 2)
-
 		armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron
 		shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light
 		pants = /obj/item/clothing/under/roguetown/splintlegs
@@ -198,3 +175,11 @@
 		/obj/item/recipe_book/survival = 1,
 		/obj/item/needle/thorn,
 		)
+
+
+/datum/class_choice/ta_adventurer_marinero_weapon
+	name = "Weapon"
+	options = list(
+		"Falchion & Buckler" = list("skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT), "backr" = /obj/item/rogueweapon/shield/buckler, "beltr" = /obj/item/rogueweapon/scabbard/sword, "r_hand" = /obj/item/rogueweapon/sword/short/falchion, "stats" = list(STATKEY_SPD = 2)),
+		"Axe & Shield" = list("skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT, /datum/skill/combat/shields = SKILL_LEVEL_APPRENTICE), "backr" = /obj/item/rogueweapon/shield/iron, "r_hand" = /obj/item/rogueweapon/stoneaxe/woodcut/steel, "stats" = list(STATKEY_STR = 2)),
+	)
