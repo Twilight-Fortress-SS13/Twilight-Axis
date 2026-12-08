@@ -694,15 +694,18 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	var/spent = FALSE
 
 /obj/item/au_bord_injector/examine(mob/user)
+	if(spent)
+		desc = "An empty iron syringe marked with an Otavan cross."
+	else if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		desc = "A relic of the Inquisition's alchemists, known in Otava as \
+			'Au Bord'. The stimulants it carries drive off fatigue and \
+			knit torn flesh for two minutes, at the cost of a clouded \
+			mind. A second dose in the same body stops the heart. \
+			Baothan cultists brew similar mixtures for their rites; \
+			here, their work is in the right hands."
+	else
+		desc = initial(desc)
 	. = ..()
-	if(spent || !HAS_TRAIT(user, TRAIT_INQUISITION))
-		return
-	var/list/examination = .
-	var/description_index = examination.Find(span_info(desc))
-	if(description_index)
-		examination[description_index] = span_info("A single-use iron syringe filled with a near-lethal dose of stimulants. \
-			Baothan cultists use such mixtures in their rites. \
-			Their work is in the right hands now.")
 
 /obj/item/au_bord_injector/attack_self(mob/user)
 	if(ishuman(user))
@@ -733,9 +736,9 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 		return
 	spent = TRUE
 	icon_state = "injector_used"
-	desc = "An empty iron syringe marked with an Otavan cross."
 	user.update_inv_hands()
 	user.visible_message(span_warning("[user] injects [recipient] with [src]."))
+	playsound(src, 'sound/items/indexer_finished.ogg', 75, FALSE, 3)
 
 	if(recipient.au_bord_injected)
 		recipient.remove_status_effect(/datum/status_effect/buff/au_bord)
@@ -776,11 +779,20 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	if(owner.stat == DEAD)
 		return
 	owner.stamina_add(-6)
+	owner.energy_add(9)
 	if(HAS_TRAIT(owner, TRAIT_NOHEAL) || HAS_TRAIT(owner, TRAIT_IRONMAN))
 		return
-	var/healing = HAS_TRAIT(owner, TRAIT_HALFHEAL) ? 1 : 2
-	owner.adjustBruteLoss(-healing)
-	owner.adjustFireLoss(-healing)
+	var/healing = 2
+	if(HAS_TRAIT(owner, TRAIT_HALFHEAL))
+		healing = 1
+	if(owner.blood_volume < BLOOD_VOLUME_NORMAL)
+		owner.blood_volume = min(owner.blood_volume + healing, BLOOD_VOLUME_NORMAL)
+	if(length(owner.get_wounds()))
+		owner.heal_wounds(healing)
+		owner.update_damage_overlays()
+	owner.adjustBruteLoss(-healing, FALSE)
+	owner.adjustFireLoss(-healing, FALSE)
+	owner.updatehealth()
 
 /atom/movable/screen/alert/status_effect/au_bord
 	name = "Au Bord"
@@ -789,12 +801,20 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 
 /obj/item/paper/scroll/inquisitorial_oath
 	name = "covevant"
-	desc = "An oath on parchment, stamped with an unfamiliar seal. \
-		The words are written in brown ink. The first line reads \
-		'Oath du Gévaudan'."
+	desc = "An oath on parchment, stamped with an unfamiliar seal. The words are written in brown ink. The first line reads 'Oath du Gévaudan'."
 	icon = 'modular_twilight_axis/icons/roguetown/items/misc.dmi'
 	icon_state = "covenant"
 	var/reading = FALSE
+
+/obj/item/paper/scroll/inquisitorial_oath/examine(mob/user)
+	. = ..()
+	if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		desc = "The 'Oath du Gévaudan', a covenant the Inquisition binds \
+			its hounds with. Three verses read aloud will burn the seal \
+			into the reader and leave them hungering for the organs of \
+			the fallen. The parchment crumbles to ash once the oath takes."
+	else
+		desc = initial(desc)
 
 /obj/item/paper/scroll/inquisitorial_oath/attack_self(mob/user)
 	if(reading || !ishuman(user) || !(src in user.held_items))
@@ -823,10 +843,18 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 
 /obj/item/explosive/impact/inquisitorial_burst
 	name = "strange grenade"
-	desc = "A spiked powder charge known in Otava as 'Hérisson'. \
-		It looks every bit as fearsome as it is."
+	desc = "A spiked powder charge. It looks every bit as fearsome as it is."
 	icon = 'modular_twilight_axis/icons/roguetown/items/misc.dmi'
 	icon_state = "grenade"
+
+/obj/item/explosive/impact/inquisitorial_burst/examine(mob/user)
+	. = ..()
+	if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		desc = "The 'Hérisson', a spiked powder charge of Otavan make. \
+			It bursts on impact and scatters six caltrops around the \
+			blast. Throw it ahead of a pursuer, never at your own feet."
+	else
+		desc = initial(desc)
 
 /obj/item/explosive/impact/inquisitorial_burst/blast(turf/center, forced)
 	var/list/landing_tiles = list()
@@ -855,6 +883,14 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	grid_width = 32
 	grid_height = 32
 
+/obj/item/inquisitorial_caltrop/examine(mob/user)
+	. = ..()
+	if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		desc = "An iron thorn from the 'Hérisson'. It tears common boots \
+			to ruin step by step and brings a bare foot down at once."
+	else
+		desc = initial(desc)
+
 /obj/item/inquisitorial_caltrop/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/caltrop/inquisitorial)
@@ -871,18 +907,22 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	var/obj/item/bodypart/leg = victim.get_bodypart(zone)
 	if(!leg || leg.status == BODYPART_ROBOTIC)
 		return
-
-	var/footwear = victim.shoes
+	var/obj/item/clothing/shoes/footwear = victim.shoes
 	var/feet_covered = victim.wear_armor?.body_parts_covered & FEET
 	feet_covered |= victim.wear_pants?.body_parts_covered & FEET
 	var/barefoot = !footwear && !feet_covered
 	if(barefoot && HAS_TRAIT(victim, TRAIT_HARDSOLE))
 		return
-	var/damage = 8
+	var/damage = 10
 	var/plate_boots = istype(footwear, /obj/item/clothing/shoes/roguetown/boots/armor)
 	if(footwear && !plate_boots)
-		damage = 3
+		damage = 5
 	victim.apply_damage(damage, BRUTE, zone)
+	if(footwear && !footwear.obj_broken)
+		var/shoe_damage = 10
+		if(plate_boots)
+			shoe_damage = 5
+		footwear.take_damage(shoe_damage, BRUTE, "stab", FALSE)
 	if(barefoot)
 		victim.Knockdown(2 SECONDS)
 	if(world.time >= cooldown)
@@ -890,48 +930,48 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 		cooldown = world.time + 1 SECONDS
 
 /obj/item/lockpick/inquisitorial_vice
-	name = "penitent's key"
-	desc = "Fine steel lockpick known in Otava as 'Clé du Pénitent'. \
-		It comes with a compact steam ram for breaking locks and bolts."
+	name = "key of penitent"
+	desc = "A strange instrument known in Otava as 'Clé du Pénitent'. It comes with a compact steam ram for breaking locks and bolts."
 	icon = 'modular_twilight_axis/icons/roguetown/items/misc.dmi'
-	icon_state = "lockpick"
+	icon_state = "penitentkey"
 	max_integrity = 200
-	obj_flags = CAN_BE_HIT
 	picklvl = 2
 	anvilrepair = /datum/skill/craft/blacksmithing
 	always_destroy = FALSE
-	var/ram_enabled = FALSE
+	var/active = FALSE
 	var/ram_busy = FALSE
 
 /obj/item/lockpick/inquisitorial_vice/examine(mob/user)
+	if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		desc = "The 'Clé du Pénitent' is a single-use lockpick issued to \
+			trusted agents of the Inquisition. Its steam ram has taken \
+			more than one careless hand."
+	else
+		desc = initial(desc)
 	. = ..()
-	if(!HAS_TRAIT(user, TRAIT_INQUISITION))
-		return
-	var/list/examination = .
-	var/description_index = examination.Find(span_info(desc))
-	if(description_index)
-		examination[description_index] = span_info("The 'Clé du Pénitent' is a set of fine lockpicks issued to trusted \
-			agents of the Inquisition. Its steam ram has taken more than one \
-			careless hand.")
 
 /obj/item/lockpick/inquisitorial_vice/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Right-click it in hand to switch between the pick and ram.")
-	. += span_info("The ram breaks a door and costs 50 integrity per use.")
+	. += span_info("The ram bashes a door open and costs 50 integrity per use.")
 
 /obj/item/lockpick/inquisitorial_vice/rmb_self(mob/user, keybind = FALSE)
 	if(ram_busy || !(src in user.held_items))
 		return
-	ram_enabled = !ram_enabled
-	var/mode = ram_enabled ? "ram" : "lockpick"
+	playsound(loc, 'modular_twilight_axis/sound/misc/beep.ogg', 50, FALSE, -1)
+	if(active)
+		icon_state = "[initial(icon_state)]_active"
+	else
+		icon_state = initial(icon_state)
+	active = !active
+	var/mode = active ? "ram" : "lockpick"
 	to_chat(user, span_notice("I ready the [mode]."))
+	update_icon()
 
-/obj/item/lockpick/inquisitorial_vice/pre_attack(
-	atom/target, mob/living/user, params,
-)
+/obj/item/lockpick/inquisitorial_vice/pre_attack(atom/target, mob/living/user, params)
 	if(..())
 		return TRUE
-	if(!ram_enabled)
+	if(!active)
 		return FALSE
 	var/static/list/door_types = list(
 		/obj/structure/mineral_door,
@@ -964,8 +1004,25 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	obj_integrity -= 50
 	if(!obj_integrity)
 		obj_break()
-	user.visible_message(span_danger("[user] smashes [door] with [src]!"))
-	playsound(door, 'sound/combat/hits/onwood/destroywalldoor.ogg', 100, TRUE)
 	log_combat(user, door, "breached with", src)
-	door.obj_destruction(BRUTE)
+	playsound(door, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+	var/obj/structure/mineral_door/hinged_door = door
+	if(!istype(hinged_door))
+		user.visible_message(span_danger("[user] smashes [door] with [src]!"))
+		door.take_damage(200, BRUTE, "blunt", 1)
+		return TRUE
+
+	if(!hinged_door.locked)
+		hinged_door.force_open()
+		user.visible_message(span_danger("[user] smashes through [door]!"))
+		return TRUE
+
+	user.visible_message(span_danger("[user] bashes [door] with [src]!"))
+	var/was_broken = hinged_door.obj_broken
+	var/was_destroyed = hinged_door.obj_destroyed
+	hinged_door.take_damage(200, BRUTE, "blunt", 1)
+	if(QDELETED(hinged_door))
+		return TRUE
+	if((hinged_door.obj_broken && !was_broken) || (hinged_door.obj_destroyed && !was_destroyed))
+		hinged_door.log_door_break(user)
 	return TRUE
