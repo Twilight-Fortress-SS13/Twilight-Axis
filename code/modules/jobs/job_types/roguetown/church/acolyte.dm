@@ -34,6 +34,7 @@
 	name = "Acolyte"
 	tutorial = "Chores, some more chores- Even more chores.. Oh how the life of a humble acolyte is exhausting… You have faith, but even you know you gave up a life of adventure for that of the security in the Church. Assist the Bishop in their daily tasks, maybe today will be the day something interesting happens."
 	outfit = /datum/outfit/job/roguetown/monk/basic
+	subclass_choices = list(/datum/class_choice/ta_acolyte_undivided_style, /datum/class_choice/ta_acolyte_necra_tool, /datum/class_choice/ta_acolyte_eora_robe, /datum/class_choice/ta_acolyte_xylix_instrument, /datum/class_choice/ta_acolyte_noc_style) // TA EDIT
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	category_tags = list(CTAG_ACOLYTE)
 	traits_applied = list(TRAIT_ALCHEMY_EXPERT)
@@ -71,7 +72,6 @@
 
 /datum/outfit/job/roguetown/monk/basic/pre_equip(mob/living/carbon/human/H)
 	..()
-	H.adjust_blindness(-3)
 	shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
 	belt = /obj/item/storage/belt/rogue/leather/cloth/upgraded
 	beltr = /obj/item/storage/belt/rogue/pouch/coins/mid
@@ -88,17 +88,6 @@
 	H.cmode_music = sound("sound/music/cmode/church/combat_acolyte.ogg") // has to be defined here for the selection below to work. sm1 please rewrite cmusic to apply pre-equip.
 	switch(H.patron?.type)
 		if(/datum/patron/divine/undivided)
-			var/colors = list("Normal", "Clerical")
-			var/colorchoice = input(H,"Choose style", "TAKE UP FASHION") as anything in colors
-			switch(colorchoice)
-				if("Normal")
-					head = /obj/item/clothing/head/roguetown/roguehood/undivided
-					cloak = /obj/item/clothing/cloak/undivided
-					armor = /obj/item/clothing/suit/roguetown/shirt/robe/undivided
-				if("Clerical")
-					head = /obj/item/clothing/head/roguetown/roguehood/undividedcleric
-					cloak = /obj/item/clothing/cloak/undividedcleric
-					armor = /obj/item/clothing/suit/roguetown/shirt/robe/undividedcleric
 			neck = /obj/item/clothing/neck/roguetown/psicross/undivided/g
 		if(/datum/patron/divine/astrata)
 			head = /obj/item/clothing/head/roguetown/roguehood/astrata
@@ -121,16 +110,6 @@
 			neck = /obj/item/clothing/neck/roguetown/psicross/necra/g
 			armor = /obj/item/clothing/suit/roguetown/shirt/robe/necra
 			cloak = /obj/item/clothing/cloak/templar/necrancleric
-			var/list/necra_tools = list("Silver Shovel", "Silver Scythe", "Iron Shovel") //TA EDIT
-			var/tool_choice = tgui_input_list(H, "A reaper, or a digger?", "HOW WILL YOU APPEASE THE UNDERMAIDEN?", necra_tools)
-			switch(tool_choice) // choose wisely... larp or effectiveness?
-				if("Silver Shovel")
-					backr = /obj/item/rogueweapon/shovel/silver
-				if("Silver Scythe") // o lawd we farmin
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-					l_hand = /obj/item/rogueweapon/scythe/silver
-				if("Iron Shovel") //TA EDIT
-					backr = /obj/item/rogueweapon/shovel //TA EDIT
 		if(/datum/patron/divine/pestra)
 			head = /obj/item/clothing/head/roguetown/roguehood/phys
 			neck = /obj/item/clothing/neck/roguetown/psicross/pestra/g
@@ -143,13 +122,6 @@
 			neck = /obj/item/clothing/neck/roguetown/psicross/eora/g
 			cloak = /obj/item/clothing/cloak/templar/eoran
 			l_hand = /obj/item/rogueweapon/huntingknife/scissors
-			var/robes = list("Modest","Exposed")
-			var/robe_choice = tgui_input_list(H, "Choose your ROBES.", "TAKE UP ROBES.", robes)
-			switch(robe_choice) // This feels wrong to do but I am unsure how else to do it
-				if("Modest")
-					armor = /obj/item/clothing/suit/roguetown/shirt/robe/eora
-				if("Exposed")
-					armor = /obj/item/clothing/suit/roguetown/shirt/robe/eora/alt
 		if(/datum/patron/divine/malum)
 			head = /obj/item/clothing/head/roguetown/roguehood
 			neck = /obj/item/clothing/neck/roguetown/psicross/malum/g
@@ -170,33 +142,6 @@
 			H.cmode_music = sound("sound/music/combat_jester.ogg")
 			var/datum/inspiration/I = new /datum/inspiration(H)
 			I.grant_inspiration(H, bard_tier = BARD_T2)
-			if(H.mind)
-				var/instruments = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman", "Psyaltery", "Flute", "Drum", "Shamisen")
-				var/instrument_choice = tgui_input_list(H, "Choose your instrument.", "TAKE UP ARMS", instruments)
-				H.set_blindness(0)
-				switch(instrument_choice)
-					if("Harp")
-						backr = /obj/item/rogue/instrument/harp
-					if("Lute")
-						backr = /obj/item/rogue/instrument/lute
-					if("Accordion")
-						backr = /obj/item/rogue/instrument/accord
-					if("Guitar")
-						backr = /obj/item/rogue/instrument/guitar
-					if("Hurdy-Gurdy")
-						backr = /obj/item/rogue/instrument/hurdygurdy
-					if("Viola")
-						backr = /obj/item/rogue/instrument/viola
-					if("Vocal Talisman")
-						backr = /obj/item/rogue/instrument/vocals
-					if("Psyaltery")
-						backr = /obj/item/rogue/instrument/psyaltery
-					if("Flute")
-						backr = /obj/item/rogue/instrument/flute
-					if("Drum")
-						backr = /obj/item/rogue/instrument/drum
-					if("Shamisen")
-						backr = /obj/item/rogue/instrument/shamisen
 		else
 			head = /obj/item/clothing/head/roguetown/roguehood/astrata
 			neck = /obj/item/clothing/neck/roguetown/psicross/astrata/g
@@ -322,10 +267,51 @@
 		/obj/item/mini_flagpole/church,
 		/obj/item/storage/keyring/acolyte
 		)
-	H.cmode_music = 'sound/music/cmode/church/combat_acolyte.ogg'
+	H.cmode_music = sound("sound/music/cmode/church/combat_acolyte.ogg") // TA EDIT
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	ADD_TRAIT(H, TRAIT_INK_AFFINITY, ROUNDSTART_TRAIT)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)
+
+// TA EDIT START
+
+/datum/class_choice/ta_acolyte_undivided_style
+	name = "Style"
+	options = list(
+		"Normal" = list("head" = /obj/item/clothing/head/roguetown/roguehood/undivided, "cloak" = /obj/item/clothing/cloak/undivided, "armor" = /obj/item/clothing/suit/roguetown/shirt/robe/undivided, "patron" = /datum/patron/divine/undivided),
+		"Clerical" = list("head" = /obj/item/clothing/head/roguetown/roguehood/undividedcleric, "cloak" = /obj/item/clothing/cloak/undividedcleric, "armor" = /obj/item/clothing/suit/roguetown/shirt/robe/undividedcleric, "patron" = /datum/patron/divine/undivided),
+	)
+
+/datum/class_choice/ta_acolyte_necra_tool
+	name = "Tool"
+	options = list(
+		"Silver Shovel" = list("backr" = /obj/item/rogueweapon/shovel/silver, "patron" = /datum/patron/divine/necra),
+		"Silver Scythe" = list("backr" = /obj/item/rogueweapon/scabbard/gwstrap, "l_hand" = /obj/item/rogueweapon/scythe/silver, "patron" = /datum/patron/divine/necra),
+		"Iron Shovel" = list("backr" = /obj/item/rogueweapon/shovel, "patron" = /datum/patron/divine/necra),
+	)
+
+/datum/class_choice/ta_acolyte_eora_robe
+	name = "Robes"
+	options = list(
+		"Modest" = list("armor" = /obj/item/clothing/suit/roguetown/shirt/robe/eora, "patron" = /datum/patron/divine/eora),
+		"Exposed" = list("armor" = /obj/item/clothing/suit/roguetown/shirt/robe/eora/alt, "patron" = /datum/patron/divine/eora),
+	)
+
+/datum/class_choice/ta_acolyte_xylix_instrument
+	name = "Instrument"
+	options = list(
+		"Harp" = list("backr" = /obj/item/rogue/instrument/harp, "patron" = /datum/patron/divine/xylix),
+		"Lute" = list("backr" = /obj/item/rogue/instrument/lute, "patron" = /datum/patron/divine/xylix),
+		"Accordion" = list("backr" = /obj/item/rogue/instrument/accord, "patron" = /datum/patron/divine/xylix),
+		"Guitar" = list("backr" = /obj/item/rogue/instrument/guitar, "patron" = /datum/patron/divine/xylix),
+		"Hurdy-Gurdy" = list("backr" = /obj/item/rogue/instrument/hurdygurdy, "patron" = /datum/patron/divine/xylix),
+		"Viola" = list("backr" = /obj/item/rogue/instrument/viola, "patron" = /datum/patron/divine/xylix),
+		"Vocal Talisman" = list("backr" = /obj/item/rogue/instrument/vocals, "patron" = /datum/patron/divine/xylix),
+		"Psyaltery" = list("backr" = /obj/item/rogue/instrument/psyaltery, "patron" = /datum/patron/divine/xylix),
+		"Flute" = list("backr" = /obj/item/rogue/instrument/flute, "patron" = /datum/patron/divine/xylix),
+		"Drum" = list("backr" = /obj/item/rogue/instrument/drum, "patron" = /datum/patron/divine/xylix),
+		"Shamisen" = list("backr" = /obj/item/rogue/instrument/shamisen, "patron" = /datum/patron/divine/xylix),
+	)
+// TA EDIT END

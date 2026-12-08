@@ -61,15 +61,15 @@
 		/obj/item/chalk = 1,
 		/obj/item/rogueweapon/spellbook = 1)
 
-	H.set_patron(/datum/patron/inhumen/zizo)
+	if(H.mind)
+		H.set_patron(/datum/patron/inhumen/zizo)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/blood_raider(H)
 
 	H.maxbloodpool = 3500
 	H.hud_used?.shutdown_bloodpool()
 	H.hud_used?.initialize_bloodpool()
 	H.hud_used?.bloodpool.set_fill_color("#510000")
 	H.set_bloodpool(H.maxbloodpool)
-
-	bountychoice_bloodraider(H)
 
 	RegisterSignal(H, COMSIG_LIVING_DRINKED_LIMB_BLOOD, PROC_REF(on_drink_blood))
 
@@ -79,7 +79,7 @@
 
 /datum/advclass/wretch/twilight_bloodraider_paladin
 	name = "\"Webbound\" Baneblade"
-	tutorial = "Where common Baneblades swear by coin, you swore by blood. The Queen's priestesses bound a gift into your veins and a great spider to your saddle, and in exchange you march wherever Her will points. The surface knows you as a warrior who will not tire and does not bleed as it should. Her enemies know you as a debt collector. Your blade drinks, and the raider who marked it feeds on what you spill."
+	tutorial = "Where common Baneblades swear by coin, you swore by blood. The Queen's priestesses bound a gift into your veins and a great spider to your saddle, and in exchange you march wherever Her will points. The surface knows you as a warrior who will not tire and does not bleed as it should. Her enemies know you as the web they cannot cut. Your blade drinks, and the raider who marked it feeds on what you spill."
 	forbidden_races = list(RACES_ANTHRAX)
 	outfit = /datum/outfit/job/roguetown/wretch/twilight_bloodraider_paladin
 	cmode_music = sound("modular_twilight_axis/firearms/sound/music/combat_bloodraider.ogg")
@@ -112,6 +112,7 @@
 		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 		/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN,
 	)
+	subclass_choices = list(/datum/class_choice/bloodraider_travelboon)
 	extra_context = "This subclass is race-restricted to the Dark Elf species, and can pick between two bonuses; an extra level to Athletics, or a rideable mount."
 
 /datum/outfit/job/roguetown/wretch/twilight_bloodraider_paladin/pre_equip(mob/living/carbon/human/H)
@@ -138,17 +139,23 @@
 		/obj/item/rogueweapon/scabbard/sheath)
 	if(H.mind)
 		H.set_patron(/datum/patron/inhumen/zizo)
-		var/riding = list("Spidertamer (Tameable Spider Mount)", "Shroomwalker (+I to Athletics)")
-		var/ridingchoice = tgui_input_list(H, "Choose your TRAVELBOON.", "ROAM ABROAD AND ROAM FAR.", riding)
-		switch(ridingchoice)
-			if("Spidertamer (Tameable Spider Mount)")
-				apply_virtue(H, new /datum/virtue/utility/riding, VIRTUE_SOURCE_JOB)
-			if("Shroomwalker (+I to Athletics)")
-				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/blood_raider_paladin(H)
 
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_2)	//Capped to T2 miracles.
 
-	bountychoice_bloodraider_paladin(H)
+/datum/class_choice/bloodraider_travelboon
+	name = "Travelboon"
+	desc = "THE ROAD ABOVE IS LONG. CHOOSE HOW THE WEB CARRIES YOU."
+	options = list(
+		"Webbound Saddle" = list(
+			"virtues" = list(/datum/virtue/utility/riding),
+			"desc" = "A tameable spider mount, bound to your saddle by the priestesses",
+		),
+		"Deeproad Stride" = list(
+			"skills" = list(/datum/skill/misc/athletics = SKILL_LEVEL_MASTER),
+			"desc" = "No mount, only legs that learned to run in the dark",
+		),
+	)
 
 #undef VITAE_PER_DRINK

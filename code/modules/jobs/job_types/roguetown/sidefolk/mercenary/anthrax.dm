@@ -8,6 +8,10 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/anthrax
 	class_select_category = CLASS_CAT_RACIAL
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BRAVO)
+	subclass_choices = list(
+		/datum/class_choice/anthrax_faction, // TA EDIT
+		/datum/class_choice/anthrax_travelboon,
+	)
 
 	cmode_music = sound("sound/music/combat_delf.ogg")
 
@@ -68,29 +72,20 @@
 
 	//H.faction += FACTION_SPIDER_LOWERS // TA EDIT
 
-	if(H.mind)
-		var/faction = list("Zizite Loyalists (Drow are Neutral & Darkvision)", "Tenebrite Rebels (Self-Sustenance Trait)") // TA EDIT START
-		var/factionchoice = tgui_input_list(H, "The Underdark stands divided. Which side do you fight for?", "PLEDGE YOUR ALLEGIANCE.", faction)
-		switch(factionchoice)
-			if("Zizite Loyalists (Drow are Neutral & Darkvision)")
-				H.faction += FACTION_SPIDER_LOWERS
-				ADD_TRAIT(H, TRAIT_DARKVISION, JOB_TRAIT)
-				if(!(istype(H.patron, /datum/patron/inhumen/zizo)))
-					H.set_patron(/datum/patron/inhumen/zizo)
-				to_chat(H, span_warning("Her Chosen priestesses have dictated that I must scout these lands, pretending to be a mere stray. For now, I stay my hand. The time of our salvation will come."))
-			if("Tenebrite Rebels (Self-Sustenance Trait)")
-				ADD_TRAIT(H, TRAIT_SELF_SUSTENANCE, JOB_TRAIT)
-				H.mind.special_items["Hammer"] = /obj/item/rogueweapon/hammer/iron
-				to_chat(H, span_warning("Our fight grows more desperate. I must gather resources and allies, so that the Underdark can be free from the tyrant goddess.")) // TA EDIT END
-		var/riding = list("Spidertamer (Tameable Spider Mount)", "Shroomwalker (+I to Athletics)")
-		var/ridingchoice = tgui_input_list(H, "Choose your TRAVELBOON.", "ROAM ABROAD AND ROAM FAR.", riding)
-		switch(ridingchoice)
-			if("Spidertamer (Tameable Spider Mount)")
-				apply_virtue(H, new /datum/virtue/utility/riding, VIRTUE_SOURCE_JOB)
-			if("Shroomwalker (+I to Athletics)")
-				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
-
 	H.merctype = 15
+
+/datum/class_choice/anthrax_travelboon
+	name = "Travelboon"
+	desc = "ROAM ABROAD AND ROAM FAR."
+	options = list(
+		"Spidertamer" = list(
+			"virtues" = list(/datum/virtue/utility/riding),
+			"desc" = "Tameable Spider Mount",
+		),
+		"Shroomwalker" = list(
+			"skills" = list(/datum/skill/misc/athletics = SKILL_LEVEL_MASTER),
+		),
+	)
 
 /datum/advclass/mercenary/anthrax_assassin
 	name = "\"Anthraxi\" Assassin" // TA EDIT
@@ -101,6 +96,11 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/anthrax_assassin
 	forbidden_races = list(RACES_ANTHRAX)
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BRAVO)
+	subclass_choices = list(
+		/datum/class_choice/anthrax_faction, // TA EDIT
+		/datum/class_choice/anthrax_assassin_weapon,
+		/datum/class_choice/anthrax_travelboon,
+	)
 	class_select_category = CLASS_CAT_RACIAL
 	cmode_music = sound("sound/music/combat_delf.ogg")
 	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_ANTHRAXI, TRAIT_ALCHEMY_EXPERT) // TA EDIT
@@ -158,55 +158,39 @@
 
 	//H.faction += FACTION_SPIDER_LOWERS // TA EDIT
 
-	if(H.mind)
-		var/faction = list("Zizite Loyalists (Drow are Neutral & Darkvision)", "Tenebrite Rebels (Self-Sustenance Trait)") // TA EDIT START
-		var/factionchoice = tgui_input_list(H, "The Underdark stands divided. Which side do you fight for?", "PLEDGE YOUR ALLEGIANCE.", faction)
-		switch(factionchoice)
-			if("Zizite Loyalists (Drow are Neutral & Darkvision)")
-				H.faction += FACTION_SPIDER_LOWERS
-				ADD_TRAIT(H, TRAIT_DARKVISION, JOB_TRAIT)
-				if(!(istype(H.patron, /datum/patron/inhumen/zizo)))
-					H.set_patron(/datum/patron/inhumen/zizo)
-				to_chat(H, span_warning("Her Chosen priestesses have dictated that I must scout these lands, pretending to be a mere stray. For now, I stay my hand. The time of our salvation will come."))
-			if("Tenebrite Rebels (Self-Sustenance Trait)")
-				ADD_TRAIT(H, TRAIT_SELF_SUSTENANCE, JOB_TRAIT)
-				H.mind.special_items["Hammer"] = /obj/item/rogueweapon/hammer/iron
-				to_chat(H, span_warning("Our fight grows more desperate. I must gather resources and allies, so that the Underdark can be free from the tyrant goddess.")) //TA EDIT END
-		var/weapon = list("Bow & Poisoned Arrows", "Crossbow & Smallsword", "Dual Sabres")
-		var/weaponchoice = tgui_input_list(H, "Choose your WEAPON.", "PICK YOUR INSTRUMENTS.", weapon)
-		switch(weaponchoice)
-			if("Bow & Poisoned Arrows")
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short
-				beltr = /obj/item/quiver/poisonarrows
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_MASTER, TRUE) // TA EDIT START
-			if("Crossbow & Smallsword")
-				r_hand = null
-				l_hand = /obj/item/rogueweapon/sword/rapier/stalker
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/stalker
-				beltr = /obj/item/quiver/bolt/standard
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_MASTER, TRUE) // TA EDIT END
-			if("Dual Sabres")
-				l_hand = /obj/item/rogueweapon/sword/sabre/stalker
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				backr = null
-				ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-		var/riding = list("Spidertamer (Tameable Spider Mount)", "Shroomwalker (+I to Athletics)")
-		var/ridingchoice = tgui_input_list(H, "Choose your TRAVELBOON.", "ROAM ABROAD AND ROAM FAR.", riding)
-		switch(ridingchoice)
-			if("Spidertamer (Tameable Spider Mount)")
-				apply_virtue(H, new /datum/virtue/utility/riding, VIRTUE_SOURCE_JOB)
-			if("Shroomwalker (+I to Athletics)")
-				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
-
 	H.merctype = 15
 
+/datum/class_choice/anthrax_assassin_weapon
+	name = "Weapon"
+	desc = "PICK YOUR INSTRUMENTS."
+	options = list(
+		"Bow & Poisoned Arrows" = list(
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER), // TA EDIT
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short,
+			"beltr" = /obj/item/quiver/poisonarrows,
+		),
+		"Dual Sabres" = list(
+			"traits" = list(TRAIT_DUALWIELDER),
+			"l_hand" = /obj/item/rogueweapon/sword/sabre/stalker,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Crossbow & Smallsword" = list( // TA EDIT START
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER),
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/stalker,
+			"beltr" = /obj/item/quiver/bolt/standard,
+		) // TA EDIT END
+	)
+
 /datum/advclass/mercenary/anthrax_paladin // TA EDIT START
-	name = "\"Spider Queen\" Baneblade"
+	name = "Spider Queen Baneblade"
 	tutorial = "Hailing primarily from the Undercity of Faerlin, the Baneblades are the Spider Queen's warrior-priests, wielding both Her blades and Her gifts with great proficiency. You have been chosen for a mission to the surface, and while you earn your bread and gather the information your clan requires, you are also expected to ensure the thoughts of your comrades stay true to the cause."
 	forbidden_races = list(RACES_ANTHRAX)
 	outfit = /datum/outfit/job/roguetown/mercenary/anthrax_paladin
 	class_select_category = CLASS_CAT_RACIAL
-	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BULWARK)
+	category_tags = list(CTAG_MERCENARY)
+	subclass_choices = list(
+		/datum/class_choice/anthrax_faction,
+	)
 
 	cmode_music = sound("sound/music/combat_delf.ogg")
 
@@ -263,29 +247,37 @@
 	l_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge/spiderflamberge
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk
 
-	if(H.mind)
-		var/faction = list("Zizite Loyalists (Drow are Neutral & Darkvision)", "Tenebrite Rebels (Self-Sustenance Trait)")
-		var/factionchoice = tgui_input_list(H, "The Underdark stands divided. Which side do you fight for?", "PLEDGE YOUR ALLEGIANCE.", faction)
-		switch(factionchoice)
-			if("Zizite Loyalists (Drow are Neutral & Darkvision)")
-				H.faction += FACTION_SPIDER_LOWERS
-				ADD_TRAIT(H, TRAIT_DARKVISION, JOB_TRAIT)
-				if(!(istype(H.patron, /datum/patron/inhumen/zizo)))
-					H.set_patron(/datum/patron/inhumen/zizo)
-				to_chat(H, span_warning("Her Chosen priestesses have dictated that I must scout these lands, pretending to be a mere stray. For now, I stay my hand. The time of our salvation will come."))
-			if("Tenebrite Rebels (Self-Sustenance Trait)")
-				ADD_TRAIT(H, TRAIT_SELF_SUSTENANCE, JOB_TRAIT)
-				H.mind.special_items["Hammer"] = /obj/item/rogueweapon/hammer/iron
-				to_chat(H, span_warning("Our fight grows more desperate. I must gather resources and allies, so that the Underdark can be free from the tyrant goddess."))
-		var/riding = list("Spidertamer (Tameable Spider Mount)", "Shroomwalker (+I to Athletics)")
-		var/ridingchoice = tgui_input_list(H, "Choose your TRAVELBOON.", "ROAM ABROAD AND ROAM FAR.", riding)
-		switch(ridingchoice)
-			if("Spidertamer (Tameable Spider Mount)")
-				apply_virtue(H, new /datum/virtue/utility/riding, VIRTUE_SOURCE_JOB)
-			if("Shroomwalker (+I to Athletics)")
-				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
+	H.merctype = 15
 
+/datum/outfit/job/roguetown/mercenary/anthrax_paladin/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	. = ..()
+	if(visualsOnly || !H.mind)
+		return
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
-	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_2)	//Capped to T2 miracles.
+	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_2)
 
-	H.merctype = 15 // TA EDIT END
+/datum/class_choice/anthrax_faction
+	name = "Allegiance"
+	desc = "The Underdark stands divided. Which side do you fight for?"
+	options = list(
+		"Zizite Loyalists" = list(
+			"traits" = list(TRAIT_DARKVISION),
+			"set_patron" = /datum/patron/inhumen/zizo,
+			"desc" = "Drow are neutral & Darkvision",
+		),
+		"Tenebrite Rebels" = list(
+			"traits" = list(TRAIT_SELF_SUSTENANCE),
+		),
+	)
+
+/datum/class_choice/anthrax_faction/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Zizite Loyalists")
+			H.faction += FACTION_SPIDER_LOWERS
+			to_chat(H, span_warning("Her Chosen priestesses have dictated that I must scout these lands, pretending to be a mere stray. For now, I stay my hand. The time of our salvation will come."))
+		if("Tenebrite Rebels")
+			if(H.mind)
+				H.mind.special_items["Hammer"] = /obj/item/rogueweapon/hammer/iron
+			to_chat(H, span_warning("Our fight grows more desperate. I must gather resources and allies, so that the Underdark can be free from the tyrant goddess."))
+// TA EDIT END

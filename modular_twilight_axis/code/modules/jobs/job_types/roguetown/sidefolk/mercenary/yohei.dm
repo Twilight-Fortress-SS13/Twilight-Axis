@@ -4,6 +4,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED)
 	outfit = /datum/outfit/job/roguetown/mercenary/twilight_heishi
+	subclass_choices = list(/datum/class_choice/ta_twilight_heishi_weapon, /datum/class_choice/ta_twilight_heishi_mask)
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
 	class_select_category = CLASS_CAT_RACIAL
 	maximum_possible_slots = 2
@@ -46,8 +47,6 @@
 
 /datum/outfit/job/roguetown/mercenary/twilight_heishi/pre_equip(mob/living/carbon/human/H)
 	..()
-	H.adjust_blindness(-3)
-	has_loadout = TRUE
 	to_chat(H, span_warning("A worthy conflict tempers the spirit, strengthens the arm, and brings prosperity to the clan waiting beyond the horizon. Above all stands family. Clan is not a memory left behind, but a presence carried with every step. Each contract you accept, each blade you draw, each wound you endure... all of it is for the home where, one day, you may lay your armor aside."))
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/kabuto/zunari
 	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/harayoroi
@@ -69,46 +68,13 @@
 		)
 	H.merctype = 2
 
-/datum/outfit/job/roguetown/mercenary/twilight_heishi/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/weapons = list("Greatsword", "Great Mace", "Spear", "Longbow", "Quarterstaff")
-	var/weapon_choice = input("Choose your weapon.", "LET YOUR HANDS SPEAK BEFORE YOUR MOUTH.") as anything in weapons
-	switch(weapon_choice)
-		if ("Greatsword")
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/greatsword/miaodao)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/kazengun/miaodao, SLOT_BELT_R, TRUE)
-		if ("Great Mace")
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/mace/goden/steel/tetsubo)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-		if ("Spear")
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/spear/boar/kazengun)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-		if ("Longbow")
-			H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/yumi)
-			H.equip_to_slot_or_del(new /obj/item/quiver/arrows, SLOT_BELT_L, TRUE)
-		if ("Quarterstaff")
-			H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/woodstaff/quarterstaff/bostaff)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-	var/masks = list("Half-Mask", "Full Mask")
-	var/mask_choice = input("Choose your mask.", "HIDE OR REVEAL YOUR STRIKE.") as anything in masks
-	switch(mask_choice)
-		if("Half-Mask")
-			H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/facemask/steel/kazengun, SLOT_WEAR_MASK, TRUE)
-		if("Full Mask")
-			H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full/ogre, SLOT_WEAR_MASK, TRUE)
-
 /datum/advclass/mercenary/twilight_yohei
 	name = "Kagekiri-Yōhei"
 	tutorial = "A worthy conflict tempers the spirit and sharpens the body. Strength alone does not win wars - precision does. Speed is mercy; hesitation is death. You move where steel is slow, strike where armor is thin, and end fights before they can drag into slaughter. Above all stands family. Clan is not a memory left behind, but a presence carried with every step."
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED)
 	outfit = /datum/outfit/job/roguetown/mercenary/twilight_yohei
+	subclass_choices = list(/datum/class_choice/ta_twilight_yohei_weapon, /datum/class_choice/ta_twilight_yohei_mask)
 	category_tags = list(CTAG_MERCENARY)
 	class_select_category = CLASS_CAT_RACIAL
 	maximum_possible_slots = 2
@@ -145,8 +111,6 @@
 
 /datum/outfit/job/roguetown/mercenary/twilight_yohei/pre_equip(mob/living/carbon/human/H)
 	..()
-	H.adjust_blindness(-3)
-	has_loadout = TRUE
 	to_chat(H, span_warning("A worthy conflict tempers the spirit and sharpens the body. Strength alone does not win wars - precision does. Speed is mercy; hesitation is death. You move where steel is slow, strike where armor is thin, and end fights before they can drag into slaughter. Above all stands family. Clan is not a memory left behind, but a presence carried with every step."))
 	head = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/yohei
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/eastpants2
@@ -167,37 +131,6 @@
 		)
 	H.merctype = 2
 
-/datum/outfit/job/roguetown/mercenary/twilight_yohei/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/weapons = list("Greatsword", "Dual Wield Hookswords", "Bow")
-	var/weapon_choice = input("Choose your weapon.", "THE BLADE DECIDES...") as anything in weapons
-	switch(weapon_choice) //A large selection of exotic starter options, as per the class gimmick.
-		if ("Greatsword")
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/greatsword/miaodao)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/kazengun/miaodao, SLOT_BELT_R, TRUE)
-		if ("Dual Wield Hookswords")
-			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_R, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/sword/sabre/hook)
-			H.put_in_hands(new /obj/item/rogueweapon/sword/sabre/hook)
-		if ("Bow")
-			H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_MASTER, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/hankyu)
-			H.equip_to_slot_or_del(new /obj/item/quiver/arrows, SLOT_BELT_L, TRUE)
-	var/masks = list("Half-Mask", "Oni", "Kitsune")
-	var/mask_choice = input("Choose your mask.", "...BEHIND THE HORN AND STEEL.") as anything in masks
-	switch(mask_choice)
-		if("Half-Mask")
-			H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/facemask/steel/kazengun/yohei, SLOT_WEAR_MASK, TRUE)
-		if("Oni")
-			H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full/yohei, SLOT_WEAR_MASK, TRUE)
-		if("Kitsune")
-			H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full/yohei/kitsune, SLOT_WEAR_MASK, TRUE)
-
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/yohei
 	name = "shadowed hood"
 	item_state = "hijab"
@@ -211,3 +144,43 @@
 	name = "shadowed cloak"
 	desc = "A dark cloak favored by Kazengunese mercenaries."
 	color = CLOTHING_BLACK
+
+
+/datum/class_choice/ta_twilight_heishi_weapon
+	name = "Weapon"
+	options = list(
+		"Greatsword" = list("skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/rogueweapon/greatsword/miaodao, "beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/miaodao),
+		"Great Mace" = list("skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/rogueweapon/mace/goden/steel/tetsubo, "backr" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Spear" = list("skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/rogueweapon/spear/boar/kazengun, "backr" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Longbow" = list("skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT, /datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/yumi, "beltl" = /obj/item/quiver/arrows),
+		"Quarterstaff" = list("skills" = list(/datum/skill/combat/staves = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/bostaff, "backr" = /obj/item/rogueweapon/scabbard/gwstrap),
+	)
+
+/datum/class_choice/ta_twilight_heishi_mask
+	name = "Mask"
+	options = list(
+		"Half-Mask" = list("mask" = /obj/item/clothing/mask/rogue/facemask/steel/kazengun),
+		"Full Mask" = list("mask" = /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full/ogre),
+	)
+
+/datum/class_choice/ta_twilight_yohei_weapon
+	name = "Weapon"
+	options = list(
+		"Greatsword" = list("skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/rogueweapon/greatsword/miaodao, "beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/miaodao),
+		"Dual Wield Hookswords" = list("skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT), "beltl" = /obj/item/rogueweapon/scabbard/sword, "beltr" = /obj/item/rogueweapon/scabbard/sword, "r_hand" = /obj/item/rogueweapon/sword/sabre/hook, "l_hand" = /obj/item/rogueweapon/sword/sabre/hook),
+		"Bow" = list("skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER, /datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/hankyu, "beltl" = /obj/item/quiver/arrows),
+	)
+
+/datum/class_choice/ta_twilight_yohei_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Dual Wield Hookswords")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+
+/datum/class_choice/ta_twilight_yohei_mask
+	name = "Mask"
+	options = list(
+		"Half-Mask" = list("mask" = /obj/item/clothing/mask/rogue/facemask/steel/kazengun/yohei),
+		"Oni" = list("mask" = /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full/yohei),
+		"Kitsune" = list("mask" = /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full/yohei/kitsune),
+	)

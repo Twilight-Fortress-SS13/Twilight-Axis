@@ -81,6 +81,8 @@
 
 	if(success)
 		soundbreaker_riff_defense_success(src)
+		SEND_SIGNAL(src, COMSIG_LIVING_DEFENDED, user)
+		SEND_SIGNAL(user, COMSIG_LIVING_ATTACK_DEFENDED, src)
 
 	return success
 	// TA Edit end - SOUNDBREAKER

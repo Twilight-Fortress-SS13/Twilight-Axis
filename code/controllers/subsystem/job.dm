@@ -18,6 +18,7 @@ SUBSYSTEM_DEF(job)
 	var/list/lobby_level_order = list(JP_BOOST, JP_HIGH, JP_MEDIUM, JP_LOW) // TA EDIT
 
 	var/list/roll_outcomes = list()
+	var/list/readyup_bonus_claimed = list()
 
 /datum/controller/subsystem/job/Initialize(timeofday)
 	SSmapping.HACK_LoadMapConfig()
@@ -233,8 +234,10 @@ SUBSYSTEM_DEF(job)
 			JobDebug("FOC incompatible with PATREON LEVEL, Player: [player], Job: [job.title], Race: [player.client.prefs.pref_species.name]")
 			continue
 		#ifdef USES_PQ
-		if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq)) continue
-		if(!isnull(job.max_pq) && (get_playerquality(player.ckey) > job.max_pq)) continue
+		if(job.below_min_pq(player.ckey))
+			continue
+		if(!isnull(job.max_pq) && (get_playerquality(player.ckey) > job.max_pq))
+			continue
 		#endif
 		if(!(player.client.prefs.gender in job.allowed_sexes))
 			JobDebug("FOC incompatible with sex, Player: [player], Job: [job.title]")
@@ -339,8 +342,11 @@ SUBSYSTEM_DEF(job)
 			continue
 
 		#ifdef USES_PQ
-		if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq)) continue
-		if(!isnull(job.max_pq) && (get_playerquality(player.ckey) > job.max_pq)) continue
+		if(job.below_min_pq(player.ckey))
+			JobDebug("GRJ incompatible with minPQ, Player: [player], Job: [job.title]")
+			continue
+		if(!isnull(job.max_pq) && (get_playerquality(player.ckey) > job.max_pq)) // TA EDIT
+			continue
 		#endif
 		if(!job.special_job_check(player))
 			JobDebug("GRJ player did not pass special check, Player: [player], Job:[job.title]")
@@ -407,6 +413,15 @@ SUBSYSTEM_DEF(job)
 			prefs.roll_tokens = 0
 			prefs.save_preferences()
 			to_chat(prefs.parent, span_notice("My roll tokens were spent winning my roll."))
+
+/datum/controller/subsystem/job/proc/claim_readyup_bonus(ckey, latejoin)
+	if(latejoin)
+		if(readyup_bonus_claimed[ckey])
+			return FALSE
+		if(!(roll_outcomes[ckey] & ROLL_OUTCOME_LOST))
+			return FALSE
+	readyup_bonus_claimed[ckey] = TRUE
+	return TRUE
 
 /datum/controller/subsystem/job/proc/bitflag_to_department(department_flag, obfuscated = FALSE)
 	var/key = "Wanderers"
@@ -673,7 +688,7 @@ SUBSYSTEM_DEF(job)
 		return FALSE
 
 	#ifdef USES_PQ
-	if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq))
+	if(job.below_min_pq(player.ckey))
 		return FALSE
 
 	if(!isnull(job.max_pq) && (get_playerquality(player.ckey) > job.max_pq))
@@ -759,7 +774,8 @@ SUBSYSTEM_DEF(job)
 					continue
 
 				#ifdef USES_PQ
-				if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq) && level != JP_LOW) continue
+				if(job.below_min_pq(player.ckey) && level != JP_LOW) //since its required people on low can roll for it
+					continue
 				#endif
 
 				if((player.client.prefs.lastclass == job.title) && (!job.bypass_lastclass)) continue
