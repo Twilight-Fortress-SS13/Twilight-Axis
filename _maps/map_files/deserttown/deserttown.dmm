@@ -11666,10 +11666,6 @@
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
-"bXZ" = (
-/obj/structure/table/wood/fancy/red,
-/turf/open/floor/rogue/deserttile,
-/area/rogue/under/dungeon/desertgraggar)
 "bYd" = (
 /obj/machinery/light/rogue/candle/weak/l,
 /obj/structure/stairs{
@@ -60743,7 +60739,7 @@
 /area/rogue/outdoors/desertdeepwest/above)
 "kad" = (
 /obj/structure/table/wood/fancy/red,
-/obj/effect/spawner/lootdrop/general_loot_hi/x3,
+/obj/effect/spawner/lootdrop/general_loot_hi,
 /turf/open/floor/rogue/deserttile,
 /area/rogue/under/dungeon/desertgraggar)
 "kag" = (
@@ -78610,8 +78606,8 @@
 	},
 /obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/money,
-/obj/effect/spawner/lootdrop/general_loot_hi/x3,
 /obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/obj/effect/spawner/lootdrop/general_loot_hi,
 /turf/open/floor/rogue/ruinedwood{
 	icon_state = "horzw"
 	},
@@ -289880,7 +289876,7 @@ nWq
 haX
 haX
 sGa
-bXZ
+kad
 kad
 haX
 haX
@@ -294872,7 +294868,7 @@ nWq
 haX
 haX
 kad
-bXZ
+kad
 sGa
 haX
 haX
