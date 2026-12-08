@@ -2,6 +2,7 @@
 	name = "Aavnic Hussar"
 	tutorial = "An eternal glory, a proud name of winged hussar, a noble cause... This is all that remains in the past. Whether after a miserable defeat, fabricated treason, or a dishonorable discharge, you have been cast out from your homeland. But you are not one to give up. You have taken up the life of a mercenary, and now you seek to reclaim your honor and your place in the world."
 	outfit = /datum/outfit/job/roguetown/mercenary/twilight_hussar
+	subclass_choices = list(/datum/class_choice/ta_hussar_weapon)
 	traits_applied = list(TRAIT_NOBLE, TRAIT_HEAVYARMOR, TRAIT_STEELHEARTED)
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
 	maximum_possible_slots = 2
@@ -58,11 +59,10 @@
 		/obj/item/roguekey/mercenary = 1,
 	)
 	H.dna.species.soundpack_m = new /datum/voicepack/male/knight()
-	if(H.mind)
-		var/weapons = list("Lance", "Pike")
-		var/weapon_choice = input(H, "Choose your weapon.", "LET YOUR HANDS SPEAK BEFORE YOUR MOUTH.") as anything in weapons
-		switch(weapon_choice)
-			if ("Lance")
-				r_hand = /obj/item/rogueweapon/spear/lance
-			if ("Pike")
-				r_hand = /obj/item/rogueweapon/spear/boar/frei/pike
+
+/datum/class_choice/ta_hussar_weapon
+	name = "Weapon"
+	options = list(
+		"Lance" = list("r_hand" = /obj/item/rogueweapon/spear/lance),
+		"Pike" = list("r_hand" = /obj/item/rogueweapon/spear/boar/frei/pike),
+	)

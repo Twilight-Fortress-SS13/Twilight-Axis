@@ -4,6 +4,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/mercenary/atgervi_shaman
+	subclass_choices = list(/datum/class_choice/ta_atgervi_shaman_path, /datum/class_choice/ta_gronn_talisman)
 	subclass_languages = list(/datum/language/gronnic)
 	cmode_music = 'sound/music/combat_shaman2.ogg'
 	class_select_category = CLASS_CAT_GRONN
@@ -37,24 +38,6 @@
 	H.set_blindness(0)
 	to_chat(H, span_warning("You are a Shaman of the Fjall, The Northern Empty. Shamans are savage combatants who commune with the Ecclesical Beast gods through ritualistic violence, rather than idle prayer."))
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/warrior]
-	var/is_miracles = FALSE
-	if(H.mind)
-		var/paths = list("Spiritism", "Miracles")
-		var/path_choice = input(H, "Choose your path", "YOUR CALLING") as anything in paths
-		is_miracles = (path_choice == "Miracles")
-	if(is_miracles)
-		var/datum/devotion/C = new /datum/devotion(H, H.patron)
-		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)	//Capped to T2 miracles, same as the old commented-out Atgervi Shaman.
-		H.adjust_skillrank_up_to(/datum/skill/magic/holy, SKILL_LEVEL_JOURNEYMAN, TRUE)
-		if(H.patron?.type == /datum/patron/inhumen/zizo)
-			H.mind?.AddSpell(new /datum/action/cooldown/spell/minion_order)
-			H.mind?.AddSpell(new /datum/action/cooldown/spell/gravemark)
-	else
-		H.adjust_skillrank_up_to(/datum/skill/craft/spiritism, SKILL_LEVEL_MASTER, TRUE)
-		if(H.mind)
-			for(var/recipe_type in shamanic_totem_block_recipe_types)
-				H.mind.teach_crafting_recipe(recipe_type)
-		H.grant_shamanic_totem_verbs(TRUE)
 
 	head = /obj/item/clothing/head/roguetown/helmet/leather/shaman_hood
 	gloves = /obj/item/clothing/gloves/roguetown/angle/gronnfur
@@ -73,16 +56,8 @@
 		if(/datum/patron/inhumen/zizo)
 			if(H.get_gronn_amulet()) // TA EDIT START
 				id = H.get_gronn_amulet() // TA EDIT END
-			else if(H.mind) //TA EDIT START
-				var/talismans = list("The Wolf, Plotting", "The Spider, Rising")
-				var/talismanschoice = input(H, "Choose your path", "Beasts of the North") as anything in talismans
-				switch(talismanschoice)
-					if("The Wolf, Plotting")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn
-					if("The Spider, Rising")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/spider
 			else
-				id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn //TA EDIT END
+				id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn
 		if(/datum/patron/inhumen/graggar)
 			id = /obj/item/clothing/neck/roguetown/psicross/inhumen/graggar/gronn
 		if(/datum/patron/inhumen/matthios)
@@ -102,3 +77,43 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
 	H.merctype = 1
+
+/datum/class_choice/ta_atgervi_shaman_path
+	name = "Calling"
+	options = list(
+		"Spiritism" = list("skills" = list(/datum/skill/craft/spiritism = SKILL_LEVEL_MASTER), "desc" = "Shamanic totems"),
+		"Miracles" = list("skills" = list(/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN), "desc" = "Tier 2 miracles"),
+	)
+
+/datum/class_choice/ta_atgervi_shaman_path/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	if(option == "Miracles")
+		var/datum/devotion/C = new /datum/devotion(H, H.patron)
+		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
+		if(H.patron?.type == /datum/patron/inhumen/zizo)
+			H.mind?.AddSpell(new /datum/action/cooldown/spell/minion_order)
+			H.mind?.AddSpell(new /datum/action/cooldown/spell/gravemark)
+	else if(option == "Spiritism")
+		if(H.mind)
+			for(var/recipe_type in shamanic_totem_block_recipe_types)
+				H.mind.teach_crafting_recipe(recipe_type)
+		H.grant_shamanic_totem_verbs(TRUE)
+
+/datum/class_choice/ta_gronn_talisman
+	name = "Talisman"
+	options = list(
+		"The Wolf, Plotting" = list("id" = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn, "patron" = /datum/patron/inhumen/zizo),
+		"The Spider, Rising" = list("id" = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/spider, "patron" = /datum/patron/inhumen/zizo),
+	)
+
+/datum/class_choice/ta_gronn_talisman/get_options(mob/living/carbon/human/H)
+	if(H.get_gronn_amulet())
+		return list()
+	return ..()
+
+/datum/class_choice/ta_gronn_talisman/noble
+	requires = list("Style" = "Gronn")
+	options = list(
+		"The Wolf, Plotting" = list("neck" = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn, "patron" = /datum/patron/inhumen/zizo),
+		"The Spider, Rising" = list("neck" = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/spider, "patron" = /datum/patron/inhumen/zizo),
+	)
