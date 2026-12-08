@@ -64,76 +64,7 @@
 		else
 			id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/special //Failsafe. Gives a specially-fluffed version of Zizo's talisman, which can be reinterpreted as needed.
 
-	H.adjust_blindness(-3)
-	if(H.mind)
-		var/classes = list("Leðurháls - Byrine Grunt", "Skemmdarvargur - Ravager")
-		var/classchoice = tgui_input_list(H, "Choose your archetypes", "Available archetypes", classes)
-
-		switch(classchoice)
-			if("Leðurháls - Byrine Grunt")	//Medium armor, pick between swords or axes. Boots-on-the-ground for hire.
-				H.set_blindness(0)
-				to_chat(H, span_warning("Clad in their unique leatherbound chainmaille and shortsword, The Danheim Leðurháls - roughly translated in Imperial to 'Leatherneck' due to their choice of leather gorgets over forged metal - are known for their harsh dogmatisms and steady personalities."))
-				shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/atgervi
-				head = /obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/ownel
-				gloves = /obj/item/clothing/gloves/roguetown/chain/gronn
-				armor = /obj/item/clothing/suit/roguetown/armor/brigandine/gronn
-				pants = /obj/item/clothing/under/roguetown/chainlegs/gronn
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/splint
-				backr = /obj/item/rogueweapon/shield/iron
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				l_hand = /obj/item/rogueweapon/sword/short/gronn //New heavy shortsword.
-				neck = /obj/item/clothing/neck/roguetown/leather
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, 4, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, 2, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, 3, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, 4, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, 3, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, 2, TRUE)
-				H.change_stat(STATKEY_STR, 2)
-				H.change_stat(STATKEY_PER, 2) //You technically wield a shortsword
-				H.change_stat(STATKEY_WIL, 2)
-				H.change_stat(STATKEY_CON, 2)
-				H.change_stat(STATKEY_INT, -1) //Unga swordsman.
-				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-				H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/warrior]
-			if("Skemmdarvargur - Ravager")	//Light armor, beast claws or dual handaxes.
-				H.set_blindness(0)
-				to_chat(H, span_warning("The Skemmdarvargur are famously known to hail from the northern city of Skugge, the first line of defense for the Northern Empty. Although highly superstitious with their various carved armaments, they lack the mystical miracles of the Iskarn Shamans."))
-				shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/atgervi
-				head = /obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn
-				gloves = /obj/item/clothing/gloves/roguetown/angle/gronnfur
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/gronn
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-				pants = /obj/item/clothing/under/roguetown/trou/leather/gronn
-				neck = /obj/item/clothing/neck/roguetown/coif/heavypadding
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, 2, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, 3, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, 3, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, 2, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, 4, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, 3, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, 2, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/craft/traps, 3, TRUE)			//Ditto
-				H.change_stat(STATKEY_CON, 1)
-				H.change_stat(STATKEY_WIL, 2)
-				H.change_stat(STATKEY_SPD, 2)
-				H.change_stat(STATKEY_PER, 2)
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-				H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/evil] //Dodge builds are evil
-				var/weapons = list("Handclaws","Dual Handaxes")
-				var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-				if(H.mind)
-					switch(weapon_choice) // TA EDIT START
-						if("Handclaws")
-							H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
-							l_hand = /obj/item/rogueweapon/handclaw //You dont get the insane fucking steel or the special Iskarn ones
-							r_hand = /obj/item/rogueweapon/handclaw
-						if("Dual Handaxes")
-							H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-							r_hand = /obj/item/rogueweapon/stoneaxe/handaxe
-							l_hand = /obj/item/rogueweapon/stoneaxe/handaxe
-					ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC) // TA EDIT END
+	H.set_blindness(0) // TA EDIT
 	H.merctype = 1
 
 /datum/class_choice/gronn_archetype
@@ -209,7 +140,9 @@
 	options = list(
 		"Iron Hound Claws" = list(
 			"skills" = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT),
+			"traits" = list(TRAIT_DUALWIELDER), // TA EDIT
 			"l_hand" = /obj/item/rogueweapon/handclaw, //You dont get the insane fucking steel or the special Iskarn ones
+			"r_hand" = /obj/item/rogueweapon/handclaw, // TA EDIT
 		),
 		"Dual Hatchets" = list(
 			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
