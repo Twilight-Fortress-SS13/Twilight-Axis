@@ -80,6 +80,8 @@
 		/datum/advclass/mujizat_musaid,
 		/datum/advclass/sayyaf_hurr,
 		/datum/advclass/avicenna,
+		/datum/advclass/harami,
+		/datum/advclass/murtaziq,
 	)
 
 /datum/job/roguetown/freeman/after_spawn(mob/living/L, mob/M, latejoin = TRUE)

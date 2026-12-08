@@ -4759,6 +4759,8 @@
 #include "modular_deserttown\jobs\bandits_replace\freeman-advclasses\mujizat-musaid.dm"
 #include "modular_deserttown\jobs\bandits_replace\freeman-advclasses\sayyaf_hurr.dm"
 #include "modular_deserttown\jobs\bandits_replace\freeman-advclasses\avicenna.dm"
+#include "modular_deserttown\jobs\bandits_replace\freeman-advclasses\harami.dm"
+#include "modular_deserttown\jobs\bandits_replace\freeman-advclasses\murtaziq.dm"
 #include "modular_deserttown\jobs\bandits_replace\lost_grenzel-advclasses\lost_halberdier.dm"
 #include "modular_deserttown\jobs\bandits_replace\lost_grenzel-advclasses\lost_mage.dm"
 #include "modular_deserttown\jobs\bandits_replace\lost_grenzel-advclasses\lost_jager.dm"

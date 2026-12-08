@@ -74,4 +74,6 @@
 	options = list(
 		"Heavy Scimitar & Shield" = list("backl" = /obj/item/rogueweapon/shield/iron/zybantine, "beltr" = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine),
 		"Greatsword" = list("r_hand" = /obj/item/rogueweapon/greatsword, "backl" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Battle Axe & Cudgel" = list("backl" = /obj/item/rogueweapon/stoneaxe/battle, "beltr" = /obj/item/rogueweapon/mace/cudgel),
+		"Flail & Shield" = list("backl" = /obj/item/rogueweapon/shield/iron/zybantine, "beltr" = /obj/item/rogueweapon/flail),
 	)
