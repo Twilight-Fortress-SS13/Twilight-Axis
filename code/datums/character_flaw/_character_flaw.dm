@@ -924,7 +924,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	if(H.advsetup)
 		addtimer(CALLBACK(src, PROC_REF(apply_bounty_when_ready), H), 5 SECONDS)
 		return
-	outlaw_select_bounty(H) // TA EDIT - ORIGINAL: wretch_select_bounty(H)
+	wretch_select_bounty(H)
 
 /datum/charflaw/forlorne
 	name = "Forlorne (+1 TRI)"

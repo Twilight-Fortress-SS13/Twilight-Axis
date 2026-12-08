@@ -58,7 +58,7 @@
 		/obj/item/rogueweapon/huntingknife/idagger/steel/parrying = 1
 		)
 	if(H.mind)
-		wanted_bounty = new /datum/wanted_bounty/wretch(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/stats(H)
 
 /datum/class_choice/freeblade_weapon
 	name = "Weapon"

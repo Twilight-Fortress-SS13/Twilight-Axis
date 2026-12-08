@@ -64,7 +64,7 @@
 	if(H.mind)
 		var/datum/devotion/C = new /datum/devotion(H, H.patron)
 		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)	//Minor regen, starts maxed out.
-		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/heretic(H) // TA EDIT
+		wanted_bounty = new /datum/wanted_bounty/wretch/stats(H) // TA EDIT
 
 	if (istype (H.patron, /datum/patron/inhumen/zizo))
 		if(H.mind)
@@ -292,7 +292,7 @@
 		H.set_blindness(0)
 		var/datum/devotion/C = new /datum/devotion(H, H.patron)
 		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)	//Minor regen, starts maxed out.
-		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/hereticspy(H) // TA EDIT
+		wanted_bounty = new /datum/wanted_bounty/wretch/stats(H) // TA EDIT
 
 	if (istype (H.patron, /datum/patron/inhumen/zizo))
 		if(H.mind)

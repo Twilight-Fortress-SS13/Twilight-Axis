@@ -67,7 +67,7 @@
 	H.mind.mage_aspect_config["utilities"] += 3
 	H.mind.check_learnspell()
 
-
+/*
 /proc/outlaw_select_bounty(mob/living/carbon/human/H)
 	var/datum/preferences/P = H?.client?.prefs
 	var/list/roleprefs = P?.job_subprefs?["Wretch"]
@@ -137,6 +137,7 @@
 				H.change_stat(STATKEY_WIL, 1)
 				H.change_stat(STATKEY_CON, 1)
 				to_chat(H, span_warning("Приспособившись к новому оружию, мне стало легче избегать охотников за головой."))
+*/
 
 /datum/wanted_bounty/wretch/ta_optional
 	opt_in_question = "Wanted"
@@ -224,6 +225,26 @@
 		if("Path of the Pick - Pulaski Axe")
 			owner_outfit.l_hand = /obj/item/rogueweapon/stoneaxe/woodcut/pick
 			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+	switch(severity_key)
+		if("MISDEED")
+			to_chat(H, span_warning("К счастью или сожалению, я привлёк мало внимания в преступной жизни..."))
+		if("HARM")
+			H.change_stat(STATKEY_LCK, 1)
+		if("ATROCITY")
+			H.change_stat(STATKEY_CON, 1)
+			H.change_stat(STATKEY_PER, 1)
+			H.change_stat(STATKEY_INT, 1)
+			H.change_stat(STATKEY_WIL, 1)
+			H.change_stat(STATKEY_LCK, 1)
+		if("UNFORGIVABLE")
+			H.change_stat(STATKEY_CON, 1)
+			H.change_stat(STATKEY_PER, 1)
+			H.change_stat(STATKEY_INT, 1)
+			H.change_stat(STATKEY_WIL, 1)
+			H.change_stat(STATKEY_LCK, 1)
+			H.change_stat(STATKEY_STR, 1)
+			H.change_stat(STATKEY_SPD, 1)
+
 
 /datum/wanted_bounty/wretch/ta_optional/lunacy
 	parent_type = /datum/wanted_bounty/wretch/ta_optional/excommunicated
@@ -232,6 +253,25 @@
 	H.put_in_hands(new /obj/item/rogueweapon/handclaw(H))
 	H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
 	H.adjust_skillrank(/datum/skill/misc/athletics, SKILL_LEVEL_NOVICE, TRUE)
+	switch(severity_key)
+		if("MISDEED")
+			to_chat(H, span_warning("К счастью или сожалению, я привлёк мало внимания в преступной жизни..."))
+		if("HARM")
+			H.change_stat(STATKEY_LCK, 1)
+		if("ATROCITY")
+			H.change_stat(STATKEY_CON, 1)
+			H.change_stat(STATKEY_PER, 1)
+			H.change_stat(STATKEY_INT, 1)
+			H.change_stat(STATKEY_WIL, 1)
+			H.change_stat(STATKEY_LCK, 1)
+		if("UNFORGIVABLE")
+			H.change_stat(STATKEY_CON, 1)
+			H.change_stat(STATKEY_PER, 1)
+			H.change_stat(STATKEY_INT, 1)
+			H.change_stat(STATKEY_WIL, 1)
+			H.change_stat(STATKEY_LCK, 1)
+			H.change_stat(STATKEY_STR, 1)
+			H.change_stat(STATKEY_SPD, 1)
 
 /datum/wanted_bounty/wretch/ta_optional/blood_raider/apply_unknown(mob/living/carbon/human/H)
 	if(istype(H.dna.species, /datum/species/elf/dark))
@@ -242,10 +282,54 @@
 /datum/wanted_bounty/wretch/ta_optional/blood_raider/apply_wanted_bonus(mob/living/carbon/human/H, list/answers)
 	if(istype(H.dna.species, /datum/species/elf/dark))
 		ADD_TRAIT(H, TRAIT_ANTHRAXI, TRAIT_GENERIC)
-		H.change_stat(STATKEY_SPD, 1)
-		H.change_stat(STATKEY_PER, 1)
 		to_chat(H, span_warning("Они боятся меня. Моя ловкость и зоркость не подводили ни разу на рейдах мерзких чужеземцев."))
 	else
-		H.change_stat(STATKEY_WIL, 1)
-		H.change_stat(STATKEY_CON, 1)
 		to_chat(H, span_warning("Приспособившись к новому оружию, мне стало легче избегать охотников за головой."))
+	switch(severity_key)
+		if("MISDEED")
+			to_chat(H, span_warning("К счастью или сожалению, я привлёк мало внимания в преступной жизни..."))
+		if("HARM")
+			H.change_stat(STATKEY_LCK, 1)
+		if("ATROCITY")
+			H.change_stat(STATKEY_CON, 1)
+			H.change_stat(STATKEY_PER, 1)
+			H.change_stat(STATKEY_INT, 1)
+			H.change_stat(STATKEY_WIL, 1)
+			H.change_stat(STATKEY_LCK, 1)
+		if("UNFORGIVABLE")
+			H.change_stat(STATKEY_CON, 1)
+			H.change_stat(STATKEY_PER, 1)
+			H.change_stat(STATKEY_INT, 1)
+			H.change_stat(STATKEY_WIL, 1)
+			H.change_stat(STATKEY_LCK, 1)
+			H.change_stat(STATKEY_STR, 1)
+			H.change_stat(STATKEY_SPD, 1)
+
+/datum/wanted_bounty/wretch/stats
+	severities = list(
+		"MISDEED" = list("name" = "Misdeed", "min" = 100, "max" = 250), //T1 Debuff
+		"HARM" = list("name" = "Harm towards lyfe (+1 LCK)", "min" = 250, "max" = 400), //T2 Debuff
+		"ATROCITY" = list("name" = "Horrific atrocities (+1 ALL STATS, NO SPD AND STR)", "min" = 400, "max" = 500), //T3 Debuff
+		"UNFORGIVABLE" = list("name" = "Unforgivable sins against mankind (+1 ALL STATS)", "min" = 501, "max" = 750), //Pacifism
+	)
+/datum/wanted_bounty/wretch/stats/apply(mob/living/carbon/human/H, list/answers)
+	. = ..()
+	switch(severity_key)
+		if("MISDEED")
+			to_chat(H, span_warning("К счастью или сожалению, я привлёк мало внимания в преступной жизни..."))
+		if("HARM")
+			H.change_stat(STATKEY_LCK, 1)
+		if("ATROCITY")
+			H.change_stat(STATKEY_CON, 1)
+			H.change_stat(STATKEY_PER, 1)
+			H.change_stat(STATKEY_INT, 1)
+			H.change_stat(STATKEY_WIL, 1)
+			H.change_stat(STATKEY_LCK, 1)
+		if("UNFORGIVABLE")
+			H.change_stat(STATKEY_CON, 1)
+			H.change_stat(STATKEY_PER, 1)
+			H.change_stat(STATKEY_INT, 1)
+			H.change_stat(STATKEY_WIL, 1)
+			H.change_stat(STATKEY_LCK, 1)
+			H.change_stat(STATKEY_STR, 1)
+			H.change_stat(STATKEY_SPD, 1)

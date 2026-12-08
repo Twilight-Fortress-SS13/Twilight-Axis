@@ -82,28 +82,3 @@ GLOBAL_LIST_INIT(bandit_bounty_severities, list(
 	)
 ))
 
-// TA ADDITION START
-GLOBAL_LIST_INIT(outlaw_bounty_severities, list(
-	"MISDEED" = list(
-		"name" = "Misdeed", //T1 Debuff
-		"min" = 100,
-		"max" = 250
-	),
-	"HARM" = list(
-		"name" = "Harm towards lyfe", //T2 Debuff
-		"min" = 250,
-		"max" = 400
-	),
-	"ATROCITY" = list(
-		"name" = "Horrific atrocities", //T3 Debuff
-		"min" = 400,
-		"max" = 500
-	),
-	"UNFORGIVABLE" = list(
-		"name" = "Unforgivable sins against mankind", //Pacifism
-		"min" = 501,
-		"max" = 750
-	),
-))
-
-// TA ADDITION END
