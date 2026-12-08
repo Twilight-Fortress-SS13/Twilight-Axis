@@ -4,6 +4,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/mercenary/atgervi
+	subclass_choices = list(/datum/class_choice/ta_gronn_talisman) // TA EDIT
 	subclass_languages = list(/datum/language/gronnic)
 	cmode_music = sound("sound/music/combat_vagarian.ogg")
 	class_select_category = CLASS_CAT_GRONN
@@ -57,14 +58,7 @@
 		if(/datum/patron/inhumen/zizo)
 			if(H.get_gronn_amulet()) // TA EDIT START
 				id = H.get_gronn_amulet() // TA EDIT END
-			else if(H.mind) //TA EDIT START
-				var/talismans = list("The Wolf, Plotting", "The Spider, Rising")
-				var/talismanschoice = input(H, "Choose your path", "Beasts of the North") as anything in talismans
-				switch(talismanschoice)
-					if("The Wolf, Plotting")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn
-					if("The Spider, Rising")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/spider
+			// TA EDIT START
 			else
 				id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn //TA EDIT END
 		if(/datum/patron/inhumen/graggar)

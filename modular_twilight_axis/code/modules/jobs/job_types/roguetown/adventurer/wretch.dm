@@ -204,3 +204,28 @@
 		if("Path of the Pick - Pulaski Axe")
 			owner_outfit.l_hand = /obj/item/rogueweapon/stoneaxe/woodcut/pick
 			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+
+/datum/wanted_bounty/wretch/ta_optional/lunacy
+	parent_type = /datum/wanted_bounty/wretch/ta_optional/excommunicated
+
+/datum/wanted_bounty/wretch/ta_optional/lunacy/apply_wanted_bonus(mob/living/carbon/human/H, list/answers)
+	H.put_in_hands(new /obj/item/rogueweapon/handclaw(H))
+	H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
+	H.adjust_skillrank(/datum/skill/misc/athletics, SKILL_LEVEL_NOVICE, TRUE)
+
+/datum/wanted_bounty/wretch/ta_optional/blood_raider/apply_unknown(mob/living/carbon/human/H)
+	if(istype(H.dna.species, /datum/species/elf/dark))
+		to_chat(H, span_warning("Моя прошлая жизнь не даёт мне покоя по ночам. Кошмары заставляют меня оглядываться назад чаще..."))
+	else
+		to_chat(H, span_warning("Антракс идут по мою душу, я не могу быть уверенным в завтрашнем дне..."))
+
+/datum/wanted_bounty/wretch/ta_optional/blood_raider/apply_wanted_bonus(mob/living/carbon/human/H, list/answers)
+	if(istype(H.dna.species, /datum/species/elf/dark))
+		ADD_TRAIT(H, TRAIT_ANTHRAXI, TRAIT_GENERIC)
+		H.change_stat(STATKEY_SPD, 1)
+		H.change_stat(STATKEY_PER, 1)
+		to_chat(H, span_warning("Они боятся меня. Моя ловкость и зоркость не подводили ни разу на рейдах мерзких чужеземцев."))
+	else
+		H.change_stat(STATKEY_WIL, 1)
+		H.change_stat(STATKEY_CON, 1)
+		to_chat(H, span_warning("Приспособившись к новому оружию, мне стало легче избегать охотников за головой."))

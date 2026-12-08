@@ -9,6 +9,7 @@
 	subclass_choices = list(
 		/datum/class_choice/gronn_archetype,
 		/datum/class_choice/gronn_ravager_weapon,
+		/datum/class_choice/ta_gronn_talisman, // TA EDIT
 	)
 	cmode_music = sound("sound/music/combat_vagarian.ogg")
 	subclass_languages = list(/datum/language/gronnic)
@@ -46,14 +47,7 @@
 		if(/datum/patron/inhumen/zizo)
 			if(H.get_gronn_amulet()) // TA EDIT START
 				id = H.get_gronn_amulet() // TA EDIT END
-			else if(H.mind) //TA EDIT START
-				var/talismans = list("The Wolf, Plotting", "The Spider, Rising")
-				var/talismanschoice = input(H, "Choose your path", "Beasts of the North") as anything in talismans
-				switch(talismanschoice)
-					if("The Wolf, Plotting")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn
-					if("The Spider, Rising")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/spider
+			// TA EDIT START
 			else
 				id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn //TA EDIT END
 		if(/datum/patron/inhumen/graggar)
@@ -163,6 +157,7 @@
 
 	maximum_possible_slots = 1 //Hopefully this works.
 	outfit = /datum/outfit/job/roguetown/mercenary/gronn_heavy
+	subclass_choices = list(/datum/class_choice/ta_gronn_talisman) // TA EDIT
 	class_select_category = CLASS_CAT_GRONN
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BULWARK)
 	traits_applied = list(TRAIT_HEAVYARMOR)
@@ -217,14 +212,7 @@
 		if(/datum/patron/inhumen/zizo)
 			if(H.get_gronn_amulet()) // TA EDIT START
 				id = H.get_gronn_amulet() // TA EDIT END
-			else if(H.mind) //TA EDIT START
-				var/talismans = list("The Wolf, Plotting", "The Spider, Rising")
-				var/talismanschoice = input(H, "Choose your path", "Beasts of the North") as anything in talismans
-				switch(talismanschoice)
-					if("The Wolf, Plotting")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn
-					if("The Spider, Rising")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/spider
+			// TA EDIT START
 			else
 				id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn //TA EDIT END
 		if(/datum/patron/inhumen/graggar)

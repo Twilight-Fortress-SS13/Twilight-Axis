@@ -2,6 +2,11 @@
 	name = "Monk"
 	tutorial = "You are a monk of the Church, trained in pugilism and acrobatics. You bear no armor but your faith, and your hands are lethal weapons in service to your God."
 	outfit = /datum/outfit/job/roguetown/templar/monk
+	subclass_choices = list(
+		/datum/class_choice/ta_templar_monk_undivided_style,
+		/datum/class_choice/ta_templar_monk_noc_style,
+		/datum/class_choice/templar_monk_weapon,
+	) // TA EDIT
 
 	category_tags = list(CTAG_TEMPLAR)
 	subclass_languages = list(/datum/language/grenzelhoftian)
@@ -29,9 +34,6 @@
 		"The Verses and Acts of the Ten" = /obj/item/book/rogue/bibble,
 	)
 	extra_context = "This subclass can choose from multiple disciplines. The further your chosen discipline strays from unarmed combat, however, the greater your skills in fistfighting and wrestling will atrophy. Taking a Quarterstaff provides a minor bonus to Perception, but removes the 'Dodge Expert' trait."
-	subclass_choices = list(
-		/datum/class_choice/templar_monk_weapon,
-	)
 
 /datum/outfit/job/roguetown/templar/monk/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -55,15 +57,6 @@
 	H.cmode_music = sound("sound/music/cmode/church/combat_reckoning.ogg")
 	switch(H.patron?.type)
 		if(/datum/patron/divine/undivided)
-			var/colors = list("Normal", "Clerical")
-			var/colorchoice = input(H,"Choose style", "TAKE UP FASHION") as anything in colors
-			switch(colorchoice)
-				if("Normal")
-					mask = /obj/item/clothing/head/roguetown/roguehood/undivided
-					cloak = /obj/item/clothing/suit/roguetown/shirt/robe/undivided
-				if("Clerical")
-					mask = /obj/item/clothing/head/roguetown/roguehood/undividedcleric
-					cloak = /obj/item/clothing/suit/roguetown/shirt/robe/undividedcleric
 			beltl = /obj/item/clothing/neck/roguetown/psicross/undivided
 		if(/datum/patron/divine/astrata)
 			mask = /obj/item/clothing/head/roguetown/roguehood/astrata
@@ -212,3 +205,13 @@
 			"r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/noc,
 		),
 	)
+
+// TA EDIT START
+
+/datum/class_choice/ta_templar_monk_undivided_style
+	name = "Style"
+	options = list(
+		"Normal" = list("mask" = /obj/item/clothing/head/roguetown/roguehood/undivided, "cloak" = /obj/item/clothing/suit/roguetown/shirt/robe/undivided, "patron" = /datum/patron/divine/undivided),
+		"Clerical" = list("mask" = /obj/item/clothing/head/roguetown/roguehood/undividedcleric, "cloak" = /obj/item/clothing/suit/roguetown/shirt/robe/undividedcleric, "patron" = /datum/patron/divine/undivided),
+	)
+// TA EDIT END

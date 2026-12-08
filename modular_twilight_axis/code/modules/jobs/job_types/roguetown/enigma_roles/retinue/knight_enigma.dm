@@ -66,7 +66,7 @@
 	pants = /obj/item/clothing/under/roguetown/platelegs
 
 /datum/advclass/knight_enigma/heavy
-	subclass_choices = list(/datum/class_choice/garrison_cloak/royal_knight)
+	subclass_choices = list(/datum/class_choice/garrison_cloak/royal_knight, /datum/class_choice/ta_knight_enigma_heavy_weapon, /datum/class_choice/ta_knight_enigma_heavy_helmet, /datum/class_choice/ta_helm_decor/knight)
 	name = "Royal Knight"
 	tutorial = "Вы - воин с экспертной подготовкой; рожденный в мелком дворянстве и с юных лет воспитанный как оруженосец. \
 	Ваша доблесть и воинские умения были замечены еще давно короной и теперь вы удостоены величайшей чести - быть подле Короля. \
@@ -113,85 +113,8 @@
 	H.dna.species.soundpack_m = new /datum/voicepack/male/knight()
 	H.verbs |= /mob/proc/haltyell
 
-	H.adjust_blindness(-3)
 	if(H.mind)
-		var/weapons = list("Zweihander","Great Mace","Battle Axe & Shield","Poleaxe","Estoc","Lucerne", "Partizan", "Longsword & Shield", "Flail & Shield", "Warhammer & Shield", "Sabre & Shield")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Zweihander")
-				r_hand = /obj/item/rogueweapon/greatsword/grenz
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Great Mace")
-				r_hand = /obj/item/rogueweapon/mace/goden/steel
-			if("Battle Axe & Shield")
-				r_hand = /obj/item/rogueweapon/stoneaxe/battle
-				backl = /obj/item/rogueweapon/shield/tower/metal
-			if("Poleaxe")
-				r_hand = /obj/item/rogueweapon/greataxe/steel/knight
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Estoc")
-				r_hand = /obj/item/rogueweapon/estoc
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Lucerne")
-				r_hand = /obj/item/rogueweapon/eaglebeak/lucerne
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Partizan")
-				r_hand = /obj/item/rogueweapon/spear/partizan
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Longsword & Shield")
-				beltl = /obj/item/rogueweapon/scabbard/sword/noble
-				r_hand = /obj/item/rogueweapon/sword/long
-				backl = /obj/item/rogueweapon/shield/tower/metal
-			if("Flail & Shield")
-				beltr = /obj/item/rogueweapon/flail/sflail
-				backl = /obj/item/rogueweapon/shield/tower/metal
-			if("Warhammer & Shield")
-				beltr = /obj/item/rogueweapon/mace/warhammer/steel
-				backl = /obj/item/rogueweapon/shield/tower/metal
-			if("Sabre & Shield")
-				beltl = /obj/item/rogueweapon/scabbard/sword/noble
-				r_hand = /obj/item/rogueweapon/sword/sabre
-				backl = /obj/item/rogueweapon/shield/tower/metal
 
-	if(H.mind)
-		var/helmets = list(
-			"Pigface Bascinet" 	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
-			"Guard Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/guard,
-			"Barred Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/sheriff,
-			"Bucket Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
-			"Knight's Armet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight,
-			"Knight's Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
-			"Visored Sallet"	= /obj/item/clothing/head/roguetown/helmet/sallet/visored,
-			"Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet,
-			"Hounskull Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
-			"Klappvisier Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
-			"Slitted Kettle" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle,
-			"None"
-		)
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
-
-		var/onhelm = list( //TA EDIT START
-			"Horns" = /obj/item/clothing/head/roguetown/onhelm/tw_d_horns,
-			"Howers" = /obj/item/clothing/head/roguetown/onhelm/tw_d_castle_red,
-			"Afreet" = /obj/item/clothing/head/roguetown/onhelm/tw_d_efreet,
-			"Sun" = /obj/item/clothing/head/roguetown/onhelm/tw_d_sun,
-			"Astrata" = /obj/item/clothing/head/roguetown/onhelm/tw_d_peace,
-			"Feathers" = /obj/item/clothing/head/roguetown/onhelm/tw_d_feathers,
-			"Lion" = /obj/item/clothing/head/roguetown/onhelm/tw_d_lion,
-			"Dragon" = /obj/item/clothing/head/roguetown/onhelm/tw_d_dragon_red,
-			"Swan" = /obj/item/clothing/head/roguetown/onhelm/tw_d_swan,
-			"Le Fishe" = /obj/item/clothing/head/roguetown/onhelm/tw_d_fish,
-			"Mighty Windmill" = /obj/item/clothing/head/roguetown/onhelm/tw_d_windmill,
-			"Oathkeeper" = /obj/item/clothing/head/roguetown/onhelm/tw_d_oathtaker,
-			"Skull" = /obj/item/clothing/head/roguetown/onhelm/tw_d_skull,
-			"None"
-			)
-		var/onhelmchoice = input(H, "Choose your decor.", "RAISE UP THE SYMBOL") as anything in onhelm
-		if(onhelmchoice != "None")
-			mask = onhelm[onhelmchoice] //TA EDIT END
 
 		backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
@@ -207,3 +130,37 @@
 /datum/class_choice/garrison_cloak/royal_knight
 	parent_type = /datum/class_choice/garrison_cloak/knight
 	owner_label = "royal knight"
+
+
+/datum/class_choice/ta_knight_enigma_heavy_weapon
+	name = "Weapon"
+	options = list(
+		"Zweihander" = list("r_hand" = /obj/item/rogueweapon/greatsword/grenz, "backl" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Great Mace" = list("r_hand" = /obj/item/rogueweapon/mace/goden/steel),
+		"Battle Axe & Shield" = list("r_hand" = /obj/item/rogueweapon/stoneaxe/battle, "backl" = /obj/item/rogueweapon/shield/tower/metal),
+		"Poleaxe" = list("r_hand" = /obj/item/rogueweapon/greataxe/steel/knight, "backl" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Estoc" = list("r_hand" = /obj/item/rogueweapon/estoc, "backl" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Lucerne" = list("r_hand" = /obj/item/rogueweapon/eaglebeak/lucerne, "backl" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Partizan" = list("r_hand" = /obj/item/rogueweapon/spear/partizan, "backl" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Longsword & Shield" = list("beltl" = /obj/item/rogueweapon/scabbard/sword/noble, "r_hand" = /obj/item/rogueweapon/sword/long, "backl" = /obj/item/rogueweapon/shield/tower/metal),
+		"Flail & Shield" = list("beltr" = /obj/item/rogueweapon/flail/sflail, "backl" = /obj/item/rogueweapon/shield/tower/metal),
+		"Warhammer & Shield" = list("beltr" = /obj/item/rogueweapon/mace/warhammer/steel, "backl" = /obj/item/rogueweapon/shield/tower/metal),
+		"Sabre & Shield" = list("beltl" = /obj/item/rogueweapon/scabbard/sword/noble, "r_hand" = /obj/item/rogueweapon/sword/sabre, "backl" = /obj/item/rogueweapon/shield/tower/metal),
+	)
+
+/datum/class_choice/ta_knight_enigma_heavy_helmet
+	name = "Helmet"
+	options = list(
+		"Pigface Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface),
+		"Guard Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/guard),
+		"Barred Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/sheriff),
+		"Bucket Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket),
+		"Knight's Armet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight),
+		"Knight's Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/old),
+		"Visored Sallet" = list("head" = /obj/item/clothing/head/roguetown/helmet/sallet/visored),
+		"Armet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet),
+		"Hounskull Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull),
+		"Klappvisier Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan),
+		"Slitted Kettle" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle),
+		"None" = list(),
+	)

@@ -1,4 +1,5 @@
 /datum/advclass/cleric
+	subclass_choices = list(/datum/class_choice/ta_cleric_monk_weapon, /datum/class_choice/ta_cleric_monk_cover) // TA EDIT
 	name = "Monk"
 	tutorial = "You are a wandering acolyte, versed in both miracles and martial arts. You forego the hauberk that paladins wear in favor of humbling your foes through bloodless strikes. Your satchel hangs heavy, too, with ample provisions for the pilgrimage you're upon."
 	allowed_sexes = list(MALE, FEMALE)
@@ -65,46 +66,6 @@
 		)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_1)	//Capped to T1 miracles. Better passive regeneration.
-	if(H.mind)
-		var/weapons = list("Penance - Unarmored","Pugilist","Katar","Knuckledusters","Quarterstaff")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		switch(weapon_choice)
-			if("Penance - Unarmored") // Loses Dodge Expert, gains Enduring, swaps light armor for skin armor.
-				ADD_TRAIT(H, TRAIT_NOPAINSTUN, JOB_TRAIT)
-				H.change_stat(STATKEY_CON, 1)
-				if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
-					armor = /obj/item/clothing/suit/roguetown/armor/manual/tool/needle/chest/monke //a leather armor. Sewing repair.
-					shirt = /obj/item/clothing/suit/roguetown/armor/manual/tool/needle/body/monke //a gambeson.
-					H.adjust_skillrank_up_to(/datum/skill/craft/sewing, SKILL_LEVEL_NOVICE, TRUE) //since enduring makes psydonic willpower redundant.
-					H.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_NOVICE, TRUE)
-				else
-					armor = /obj/item/clothing/suit/roguetown/armor/manual/meditation/chest/monk //a leather armor. Meditation repair.
-					shirt = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/monk //a gambeson.
-				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_EXPERT, TRUE)
-				gloves = /obj/item/clothing/gloves/roguetown/bandages/weighted
-			if("Pugilist")
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, JOB_TRAIT)
-				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_EXPERT, TRUE)
-				gloves = /obj/item/clothing/gloves/roguetown/bandages/weighted
-			if("Katar")
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, JOB_TRAIT)
-				beltl = /obj/item/rogueweapon/katar/bronze
-				gloves = /obj/item/clothing/gloves/roguetown/bandages
-			if("Knuckledusters")
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, JOB_TRAIT)
-				if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
-					r_hand = /obj/item/clothing/gloves/roguetown/knuckles/silver/psy/old
-				else
-					r_hand = /obj/item/clothing/gloves/roguetown/knuckles/bronze
-			if("Quarterstaff")
-				H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_JOURNEYMAN, TRUE) //On par with the new Quarterstaff-centric virtue. A monk can take said-virtue if they want the best of both worlds.
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, JOB_TRAIT)
-				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/iron
-				l_hand = /obj/item/rogueweapon/scabbard/gwstrap
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-				gloves = /obj/item/clothing/gloves/roguetown/bandages
 	H.cmode_music = sound("sound/music/combat_holy.ogg") // left in bc i feel like monk players want their darktide TRAIT_DODGEEXPERT
 	switch(H.patron?.type)
 		if(/datum/patron/old_god)
@@ -135,22 +96,13 @@
 			cloak = /obj/item/clothing/cloak/tabard/devotee/xylix
 		if (/datum/patron/divine/undivided)
 			mask = /obj/item/clothing/head/roguetown/roguehood/undividedcleric
-			if(H.mind)
-				var/cloaks = list("Cloak", "Tabard", "Robes")
-				var/cloakchoice = tgui_input_list(H,"Choose your covering", "TAKE UP FASHION", cloaks)
-				switch(cloakchoice)
-					if("Cloak")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/undividedcleric, SLOT_CLOAK, TRUE)
-					if("Tabard")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/templar/undividedcleric, SLOT_CLOAK, TRUE)
-					if("Robes")
-						H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/shirt/robe/undividedcleric, SLOT_CLOAK, TRUE)
 		else
 			cloak = /obj/item/clothing/suit/roguetown/shirt/robe //placeholder, anyone who doesn't have cool patron drip sprites just gets generic robes
 			mask = /obj/item/clothing/head/roguetown/roguehood
 	neck = apply_cleric_pre_equip(H)
 
 /datum/advclass/cleric/paladin
+	subclass_choices = list(/datum/class_choice/ta_cleric_paladin_armor, /datum/class_choice/ta_cleric_paladin_helmet, /datum/class_choice/ta_cleric_paladin_weapon, /datum/class_choice/ta_cleric_paladin_oath, /datum/class_choice/ta_cleric_paladin_anointed) // TA EDIT
 	name = "Paladin"
 	tutorial = "You are a holy knight, clad in maille and armed with steel. Where others of the clergy may have spent their free time studying scriptures, you devoted yourself towards fighting Psydonia's evils - a longsword in one hand, and a clenched psycross in the other."
 	outfit = /datum/outfit/job/roguetown/adventurer/paladin
@@ -182,28 +134,6 @@
 	extra_context = "This subclass can choose to take one of two bonus kits to take along: a potion of lifeblood, unique needle, and Novice skills in Medicine; or a blessed longsword that gives Journeyman skills in Swordsmanship."
 
 /datum/outfit/job/roguetown/adventurer/paladin/pre_equip(mob/living/carbon/human/H)
-	// This list exists here so it can be overwritten later.
-	var/helmets = list(
-		"Pigface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
-		"Guard Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/guard,
-		"Barred Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/sheriff,
-		"Bucket Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
-		"Sugarloaf Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader,
-		"Knight's Armet"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight,
-		"Knight's Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
-		"Knight's Greatplumed Armet"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/greatplume,
-		"Visored Sallet"	= /obj/item/clothing/head/roguetown/helmet/sallet/visored,
-		"Snouted Visored Sallet"	= /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
-		"Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet,
-		"Snouted Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/snouted,
-		"Hounskull Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
-		"Klappvisier Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
-		"Slitted Kettle" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle,
-		"Great Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/great,
-		"Snouted Burgonet" = /obj/item/clothing/head/roguetown/helmet/heavy/burgonet,
-		"Volfskulle Bascinet"		= /obj/item/clothing/head/roguetown/helmet/heavy/volfplate,
-		"None"
-	)
 
 	to_chat(H, span_warning("You are a holy knight, clad in maille and armed with steel. Where others of the clergy may have spent their free time studying scriptures, you devoted yourself towards fighting Psydonia's evils - a longsword in one hand, and a clenched psycross in the other."))
 	belt = /obj/item/storage/belt/rogue/leather
@@ -222,38 +152,18 @@
 	H.cmode_music = sound("sound/music/cmode/church/combat_reckoning.ogg")
 
 	//Armor varients here
-	var/armors = list("Hauberk")
 	if(H.patron?.type != /datum/patron/old_god)
-		armors += list("Cuirass")
 		shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light
 	if(H.patron?.type == /datum/patron/old_god)
-		armors += list("Psydonic Cuirass")
 		shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/inq/cleric
 
-	var/armor_choice = tgui_input_list(H, "Choose your MAILLE.", "STAND BEFORE THE DARKNESS.", armors)
-	switch(armor_choice)
-		if("Hauberk")
-			armor = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
-		if("Cuirass")
-			armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted
-		if("Psydonic Cuirass")
-			armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate
 
 	//helmets and cloaks here
 	switch(H.patron?.type)
 		if(/datum/patron/old_god)
 			cloak = /obj/item/clothing/cloak/tabard/psydontabard/black
-			helmets += list(
-				"Psydonic Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/armet,
-				"Psydonic Bucket Helm" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/bucket,
-				"Psydonic Volfskulle Bascinet" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/volfhelm,
-				"Greatplumed Psydonic Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/knight/greatplume)
 		if(/datum/patron/divine/astrata)
 			cloak = /obj/item/clothing/cloak/templar/astratancleric
-			helmets += list(
-				"Old Astratan Helm" = /obj/item/clothing/head/roguetown/helmet/heavy/astratahelm,
-				"Astratan Plumed Helm" = /obj/item/clothing/head/roguetown/helmet/heavy/astratahelm/cleric
-				)
 		if(/datum/patron/divine/noc)
 			cloak = /obj/item/clothing/cloak/tabard/devotee/noc
 		if(/datum/patron/divine/abyssor)
@@ -262,113 +172,27 @@
 			cloak = /obj/item/clothing/cloak/tabard/devotee/dendor
 		if(/datum/patron/divine/necra)
 			cloak = /obj/item/clothing/cloak/templar/necrancleric
-			helmets += list("Old Necran Helm" = /obj/item/clothing/head/roguetown/helmet/heavy/necrahelm)
 		if (/datum/patron/divine/malum)
 			cloak = /obj/item/clothing/cloak/tabard/devotee/malum
 		if (/datum/patron/divine/eora)
 			cloak = /obj/item/clothing/cloak/tabard/devotee/eora
-			helmets += list("Old Eoran Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/eoran)
 		if (/datum/patron/divine/ravox)
 			cloak = /obj/item/clothing/cloak/templar/ravoxcleric
-			helmets += list("Ravox Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/ravoxhelm/cleric)
 		if (/datum/patron/divine/xylix)
 			cloak = /obj/item/clothing/cloak/tabard/devotee/xylix
 		if (/datum/patron/divine/pestra)
 			cloak = /obj/item/clothing/cloak/tabard/devotee/pestra
 		else
 			cloak = /obj/item/clothing/cloak/tabard/stabard/crusader/undivided
-			helmets += list("Decorated Sugarloaf Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader/gold/cleric)
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/knight]
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)	//Capped to T1 miracles.
-	if(H.mind)
-		// HELM CHOICE.
-		var/helmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmets)
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
-		// WEAPON CHOICE.
-		var/weapons = list("Arming Sword","Longsword","Broadsword","Mace","Flail","Flail, Studded","Whip","Spear","Axe")
-		var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "TAKE UP YOUR GOD'S ARMS.", weapons)
-		switch(weapon_choice)
-			if("Arming Sword")
-				beltr = /obj/item/rogueweapon/sword
-				r_hand = /obj/item/rogueweapon/scabbard/sword
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			if("Longsword")
-				if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
-					beltr = /obj/item/rogueweapon/sword/long/oldpsysword
-				else
-					beltr = /obj/item/rogueweapon/sword/long
-				r_hand = /obj/item/rogueweapon/scabbard/sword
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			if("Broadsword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/scabbard/sword
-				beltr = /obj/item/rogueweapon/sword/long/broadsword
-			if("Mace")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
-					beltr = /obj/item/rogueweapon/mace/cudgel/psy/old
-				else
-					beltr = /obj/item/rogueweapon/mace
-			if("Flail")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/flail
-			if("Flail, Studded")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/flail/alt
-			if("Whip")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/whip
-			if("Spear")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-				if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
-					r_hand = /obj/item/rogueweapon/spear/silver/psy/old
-				else
-					r_hand = /obj/item/rogueweapon/spear
-			if("Axe")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/stoneaxe/woodcut
-		var/oaths = list("Cleric - Medicine Training + Supplies","Crusader - Anointed Weapon","None")
-		var/oath_choice = tgui_input_list(H, "Choose your OATH.", "PROFESS YOUR BLESSINGS.", oaths)
-		switch(oath_choice)
-			if("Cleric - Medicine Training + Supplies")
-				H.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_APPRENTICE, TRUE)
-				l_hand = /obj/item/needle/thorn/cleric //Unique to the Cleric. Far worse than a traditional iron needle, but better than a regular thorn needle - with 10 uses, instead of 5 (or 20, in the former's case).
-				beltl = /obj/item/reagent_containers/glass/bottle/rogue/healthpot //No cloth, but a basic potion of lifeblood - similar to the Sorcerer's manna potion. Take the 'Physician's Apprentice' virtue for that, uncapped skills, and more.
-			if("Crusader - Anointed Weapon")
-				var/silver = list("Anointed Dagger","Anointed Longsword","Anointed Mace","Anointed Morningstar","Anointed Whip","Anointed War Axe","Anointed Spear")
-				var/silver_choice = tgui_input_list(H, "Choose your ARM.", "STAND AGAINST PERDITION.", silver) //Trimmed down from the exorcist's usual list, only one option of each weapon-type.
-				switch(silver_choice)
-					if("Anointed Dagger")
-						H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-						l_hand = /obj/item/rogueweapon/huntingknife/idagger/cleric
-					if("Anointed Longsword")
-						H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-						l_hand = /obj/item/rogueweapon/sword/long/cleric
-					if("Anointed Mace")
-						H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_JOURNEYMAN, TRUE)
-						l_hand = /obj/item/rogueweapon/mace/cleric
-					if("Anointed Morningstar")
-						H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-						l_hand = /obj/item/rogueweapon/flail/cleric
-					if("Anointed Whip")
-						H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-						l_hand = /obj/item/rogueweapon/whip/cleric
-					if("Anointed War Axe")
-						H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_JOURNEYMAN, TRUE)
-						l_hand = /obj/item/rogueweapon/stoneaxe/woodcut/cleric
-					if("Anointed Spear")
-						H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-						l_hand = /obj/item/rogueweapon/spear/cleric
-			if("None")
-				id = /obj/item/clothing/ring/silver/cleric //Minor restoration of the old silver ring that Clerics could get. Worth less than the other two alternatives, but offers a choice for those who want to remain unspecialized.
 
 	H.set_blindness(0)
 	wrists = apply_cleric_pre_equip(H)
 
 /datum/advclass/cleric/cantor
+	subclass_choices = list(/datum/class_choice/ta_cleric_cantor_calling, /datum/class_choice/ta_cleric_cantor_psydon_cover, /datum/class_choice/ta_cleric_cantor_undivided_cover, /datum/class_choice/ta_cleric_cantor_instrument) // TA EDIT
 	name = "Cantor"
 	tutorial = "You were a bard once - but you've found a new calling. Your eyes have been opened to the divine, now you wander from city to city singing songs and telling tales of your patron's greatness."
 	outfit = /datum/outfit/job/roguetown/adventurer/cantor
@@ -409,23 +233,6 @@
 	belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/iron
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/special
 	beltl = /obj/item/storage/belt/rogue/pouch/coins/poor
-	var/is_bard = FALSE
-	if(H.mind)
-		var/callings = list("Devotion","Inspiration")
-		var/calling_choice = tgui_input_list(H, "Devote yourself wholly to your patron, or take up the bard's songs? You cannot walk both paths.", "YOUR CALLING", callings)
-		is_bard = (calling_choice == "Inspiration")
-	var/datum/devotion/C = new /datum/devotion(H, H.patron)
-	if(is_bard)
-		C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
-		var/datum/inspiration/I = new /datum/inspiration(H)
-		I.grant_inspiration(H, bard_tier = BARD_T1)
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
-	else
-		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_2)
-		if (istype (H.patron, /datum/patron/inhumen/zizo))
-			if(H.mind)
-				H.mind.AddSpell(new /datum/action/cooldown/spell/minion_order)
-				H.mind.AddSpell(new /datum/action/cooldown/spell/minion_mark)
 	backpack_contents = list(
 		/obj/item/flashlight/flare/torch = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1
@@ -433,14 +240,7 @@
 	H.cmode_music = sound("sound/music/cmode/church/combat_reckoning.ogg")
 	switch(H.patron?.type)
 		if(/datum/patron/old_god)
-			if(H.mind)
-				var/cloaks = list("Robe", "Tabard")
-				var/cloakchoice = tgui_input_list(H,"Choose your covering", "DON THY VESTAMENTS", cloaks)
-				switch(cloakchoice)
-					if("Robe")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/absolutionistrobe/black, SLOT_CLOAK, TRUE)
-					if("Tabard")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/tabard/psydontabard/black, SLOT_CLOAK, TRUE)
+			cloak = null
 		if(/datum/patron/divine/astrata)
 			cloak = /obj/item/clothing/cloak/templar/astratancleric
 		if(/datum/patron/divine/noc)
@@ -462,46 +262,14 @@
 		if (/datum/patron/divine/pestra)
 			cloak = /obj/item/clothing/cloak/tabard/devotee/pestra
 		if (/datum/patron/divine/undivided)
-			if(H.mind)
-				var/cloaks = list("Cloak", "Tabard")
-				var/cloakchoice = tgui_input_list(H,"Choose your covering", "TAKE UP FASHION", cloaks)
-				switch(cloakchoice)
-					if("Cloak")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/undividedcleric, SLOT_CLOAK, TRUE)
-					if("Tabard")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/templar/undividedcleric, SLOT_CLOAK, TRUE)
+			cloak = null
 		else
 			cloak = /obj/item/clothing/cloak/cape/crusader
 	H.set_blindness(0)
-	if(H.mind)
-		var/instruments = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman", "Psyaltery", "Flute", "Drum", "Shamisen")
-		var/instrument_choice = tgui_input_list(H, "Choose your instrument.", "TAKE UP ARMS", instruments)
-		switch(instrument_choice)
-			if("Harp")
-				backr = /obj/item/rogue/instrument/harp
-			if("Lute")
-				backr = /obj/item/rogue/instrument/lute
-			if("Accordion")
-				backr = /obj/item/rogue/instrument/accord
-			if("Guitar")
-				backr = /obj/item/rogue/instrument/guitar
-			if("Hurdy-Gurdy")
-				backr = /obj/item/rogue/instrument/hurdygurdy
-			if("Viola")
-				backr = /obj/item/rogue/instrument/viola
-			if("Vocal Talisman")
-				backr = /obj/item/rogue/instrument/vocals
-			if("Psyaltery")
-				backr = /obj/item/rogue/instrument/psyaltery
-			if("Flute")
-				backr = /obj/item/rogue/instrument/flute
-			if("Drum")
-				backr = /obj/item/rogue/instrument/drum
-			if("Shamisen")
-				backr = /obj/item/rogue/instrument/shamisen
 	neck = apply_cleric_pre_equip(H)
 
 /datum/advclass/cleric/missionary
+	subclass_choices = list(/datum/class_choice/ta_cleric_missionary_psydon_cover, /datum/class_choice/ta_cleric_missionary_undivided_cover, /datum/class_choice/ta_cleric_missionary_dendor_helm, /datum/class_choice/ta_cleric_missionary_necra_tool, /datum/class_choice/ta_cleric_missionary_eora_robe, /datum/class_choice/ta_cleric_missionary_xylix_instrument, /datum/class_choice/ta_cleric_missionary_graggar_helm, /datum/class_choice/ta_cleric_missionary_weapon) // TA EDIT
 	name = "Missionary"
 	tutorial = "You are a devout worshipper of the divine with a strong connection to your patron god. You've spent years studying scriptures and serving your deity - now you wander into foreign lands, spreading the word of your faith."
 	outfit = /datum/outfit/job/roguetown/adventurer/missionary
@@ -557,31 +325,12 @@
 			shoes = /obj/item/clothing/shoes/roguetown/sandals/toga
 			belt = /obj/item/storage/belt/rogue/leather/rope/upgraded/dark
 			shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
-			if(H.mind)
-				var/cloaks = list("Robe + Tabard", "Robe", "Tabard")
-				var/cloakchoice = tgui_input_list(H,"Choose your covering", "DON THY VESTAMENTS", cloaks)
-				switch(cloakchoice)
-					if("Robe + Tabard")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/absolutionistrobe/black, SLOT_CLOAK, TRUE)
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/tabard/psydontabard/black, SLOT_ARMOR, TRUE) //it looks nicer layered this way and stands out from cantor more
-					if("Robe")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/absolutionistrobe/black, SLOT_CLOAK, TRUE) //OG choice
-					if("Tabard")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/tabard/psydontabard/black, SLOT_CLOAK, TRUE) //OG choice
 		if(/datum/patron/divine/undivided)
 			head = /obj/item/clothing/head/roguetown/roguehood/undividedcleric
 			armor = /obj/item/clothing/suit/roguetown/shirt/robe/undividedcleric //Only exclusion cause it looks bad without the cloak over it
 			shoes = /obj/item/clothing/shoes/roguetown/sandals
 			belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
 			shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
-			if(H.mind)
-				var/cloaks = list("Cloak", "Tabard")
-				var/cloakchoice = tgui_input_list(H,"Choose your covering", "TAKE UP FASHION", cloaks)
-				switch(cloakchoice)
-					if("Cloak")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/undividedcleric, SLOT_CLOAK, TRUE)
-					if("Tabard")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/templar/undividedcleric, SLOT_CLOAK, TRUE)
 			H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
 			ADD_TRAIT(H, TRAIT_STEELHEARTED, TRAIT_GENERIC)
 		if(/datum/patron/divine/astrata)
@@ -632,15 +381,6 @@
 			ADD_TRAIT(H, TRAIT_OUTDOORSMAN, TRAIT_GENERIC)
 			ADD_TRAIT(H, TRAIT_SEEDKNOW, TRAIT_GENERIC) //no free woodwalker, no.
 
-			var/helms = list("Briar Mask (Classic)","Saiga Skull","Antler Hood")
-			var/helm_choice = tgui_input_list(H, "Choose your HEADWEAR.", "DENDOR. FATHER. SPIRIT-GUIDE.", helms)
-			switch(helm_choice)
-				if("Briar Mask (Classic)")
-					head = /obj/item/clothing/head/roguetown/dendormask
-				if("Saiga Skull")
-					head = /obj/item/clothing/head/roguetown/helmet/leather/saiga/druid
-				if("Antler Hood")
-					head = /obj/item/clothing/head/roguetown/antlerhood
 
 		if(/datum/patron/divine/necra)
 			head = /obj/item/clothing/head/roguetown/necrahood
@@ -655,14 +395,6 @@
 			backpack_contents += list(
 		/obj/item/burial_shroud = 1,
 		)
-			var/list/necra_tools = list("Shovel", "Scythe")
-			var/tool_choice = tgui_input_list(H, "A reaper, or a digger?", "HOW WILL YOU APPEASE THE UNDERMAIDEN?", necra_tools)
-			switch(tool_choice) // choose wisely... larp or effectiveness?
-				if("Shovel")
-					l_hand = /obj/item/rogueweapon/shovel
-				if("Scythe") // o lawd we farmin
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-					l_hand = /obj/item/rogueweapon/scythe
 		if (/datum/patron/divine/malum)
 			head = /obj/item/clothing/head/roguetown/roguehood //placeholder
 			wrists = /obj/item/clothing/wrists/roguetown/wrappings
@@ -689,13 +421,6 @@
 			H.adjust_skillrank(/datum/skill/craft/sewing, SKILL_LEVEL_NOVICE, TRUE)
 			H.adjust_skillrank(/datum/skill/labor/farming, SKILL_LEVEL_NOVICE, TRUE)
 			H.adjust_skillrank(/datum/skill/craft/cooking, SKILL_LEVEL_APPRENTICE, TRUE)
-			var/robes = list("Modest","Exposed")
-			var/robe_choice = tgui_input_list(H, "Choose your ROBES.", "TAKE UP ROBES.", robes)
-			switch(robe_choice) // This feels wrong to do but I am unsure how else to do it
-				if("Modest")
-					cloak = /obj/item/clothing/suit/roguetown/shirt/robe/eora
-				if("Exposed")
-					cloak = /obj/item/clothing/suit/roguetown/shirt/robe/eora/alt
 		if (/datum/patron/divine/xylix) //we need more Xylix stuff for advs, this fit is horrible
 			head = /obj/item/clothing/head/roguetown/roguehood/white
 			mask = /obj/item/clothing/mask/rogue/xylixmask
@@ -712,32 +437,7 @@
 			var/datum/inspiration/I = new /datum/inspiration(H)
 			I.grant_inspiration(H, bard_tier = BARD_T2) //(NGL Xylix needs better high-end miracles vs clutching off this system, until then, untouched)
 			if(H.mind)
-				var/instruments = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman", "Psyaltery", "Flute", "Drum", "Shamisen")
-				var/instrument_choice = tgui_input_list(H, "Choose your instrument.", "TAKE UP ARMS", instruments)
 				H.set_blindness(0)
-				switch(instrument_choice)
-					if("Harp")
-						l_hand = /obj/item/rogue/instrument/harp
-					if("Lute")
-						l_hand = /obj/item/rogue/instrument/lute
-					if("Accordion")
-						l_hand = /obj/item/rogue/instrument/accord
-					if("Guitar")
-						l_hand = /obj/item/rogue/instrument/guitar
-					if("Hurdy-Gurdy")
-						l_hand = /obj/item/rogue/instrument/hurdygurdy
-					if("Viola")
-						l_hand = /obj/item/rogue/instrument/viola
-					if("Vocal Talisman")
-						l_hand = /obj/item/rogue/instrument/vocals
-					if("Psyaltery")
-						l_hand = /obj/item/rogue/instrument/psyaltery
-					if("Flute")
-						l_hand = /obj/item/rogue/instrument/flute
-					if("Drum")
-						l_hand = /obj/item/rogue/instrument/drum
-					if("Shamisen")
-						l_hand = /obj/item/rogue/instrument/shamisen
 		if (/datum/patron/divine/pestra)
 			head = /obj/item/clothing/head/roguetown/roguehood/black
 			cloak = /obj/item/clothing/cloak/tabard/devotee/pestra
@@ -782,16 +482,6 @@
 			H.adjust_skillrank(/datum/skill/combat/wrestling, SKILL_LEVEL_APPRENTICE, TRUE)
 			ADD_TRAIT(H, TRAIT_STEELHEARTED, TRAIT_GENERIC)
 
-			var/helms = list("Skull Mask + Hood (Classic)","Saiga Skull","Antler Hood")
-			var/helm_choice = tgui_input_list(H, "Choose your HEADWEAR.", "SHATTER YOUR BINDS.", helms)
-			switch(helm_choice) //like dendor, consider these as "lesser trophies" and asimilar of a shaman
-				if("Skull Mask + Hood (Classic)")
-					head = /obj/item/clothing/head/roguetown/roguehood/black
-					mask = /obj/item/clothing/mask/rogue/skullmask
-				if("Saiga Skull")
-					head = /obj/item/clothing/head/roguetown/helmet/leather/saiga/druid
-				if("Antler Hood")
-					head = /obj/item/clothing/head/roguetown/antlerhood
 		if	(/datum/patron/inhumen/matthios)
 			cloak = /obj/item/clothing/suit/roguetown/shirt/robe
 			head = /obj/item/clothing/head/roguetown/roguehood
@@ -807,16 +497,282 @@
 			shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T3, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_3)	//Minor regen, capped to T3, parity with other Holy and/or Arcyne caster - no others spend 15 minutes idling only to unlock their entire potencial.
-	if(H.mind)
-		var/weapons = list("Woodstaff", "Quarterstaff")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		switch(weapon_choice)
-			if("Woodstaff")
-				r_hand = /obj/item/rogueweapon/woodstaff
-			if("Quarterstaff")
-				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/iron
 	neck = apply_cleric_pre_equip(H)
 	if(istype(H.patron, /datum/patron/divine/dendor)) // ONLY missionary gets this, its meant to be a limited language.
 		H.grant_language (/datum/language/beast)
 
 	beltr = /obj/item/flashlight/flare/torch/lantern //post-belt application we put this onto your hip
+
+// TA EDIT START
+
+/datum/class_choice/ta_cleric_monk_weapon
+	name = "Discipline"
+	options = list(
+		"Penance - Unarmored" = list("desc" = "Enduring, +1 Constitution, expert unarmed and wrestling."),
+		"Pugilist" = list("gloves" = /obj/item/clothing/gloves/roguetown/bandages/weighted, "traits" = list(TRAIT_DODGEEXPERT), "skills" = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT, /datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT)),
+		"Katar" = list("beltl" = /obj/item/rogueweapon/katar/bronze, "gloves" = /obj/item/clothing/gloves/roguetown/bandages, "traits" = list(TRAIT_DODGEEXPERT)),
+		"Knuckledusters" = list("desc" = "Dodge Expert; weapon depends on Psydonic Grit."),
+		"Quarterstaff" = list("r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/iron, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy, "gloves" = /obj/item/clothing/gloves/roguetown/bandages, "skills" = list(/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN), "traits" = list(TRAIT_DODGEEXPERT)),
+	)
+
+/datum/class_choice/ta_cleric_monk_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	. = ..()
+	switch(option)
+		if("Penance - Unarmored")
+			ADD_TRAIT(H, TRAIT_NOPAINSTUN, JOB_TRAIT)
+			H.change_stat(STATKEY_CON, 1)
+			if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
+				outfit.armor = /obj/item/clothing/suit/roguetown/armor/manual/tool/needle/chest/monke //a leather armor. Sewing repair.
+				outfit.shirt = /obj/item/clothing/suit/roguetown/armor/manual/tool/needle/body/monke //a gambeson.
+				H.adjust_skillrank_up_to(/datum/skill/craft/sewing, SKILL_LEVEL_NOVICE, TRUE) //since enduring makes psydonic willpower redundant.
+				H.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_NOVICE, TRUE)
+			else
+				outfit.armor = /obj/item/clothing/suit/roguetown/armor/manual/meditation/chest/monk //a leather armor. Meditation repair.
+				outfit.shirt = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/monk //a gambeson.
+			H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
+			H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_EXPERT, TRUE)
+			outfit.gloves = /obj/item/clothing/gloves/roguetown/bandages/weighted
+		if("Knuckledusters")
+			ADD_TRAIT(H, TRAIT_DODGEEXPERT, JOB_TRAIT)
+			if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
+				outfit.r_hand = /obj/item/clothing/gloves/roguetown/knuckles/silver/psy/old
+			else
+				outfit.r_hand = /obj/item/clothing/gloves/roguetown/knuckles/bronze
+
+/datum/class_choice/ta_cleric_monk_cover
+	name = "Covering"
+	options = list(
+		"Cloak" = list("cloak" = /obj/item/clothing/cloak/undividedcleric, "patron" = /datum/patron/divine/undivided),
+		"Tabard" = list("cloak" = /obj/item/clothing/cloak/templar/undividedcleric, "patron" = /datum/patron/divine/undivided),
+		"Robes" = list("cloak" = /obj/item/clothing/suit/roguetown/shirt/robe/undividedcleric, "patron" = /datum/patron/divine/undivided),
+	)
+
+/datum/class_choice/ta_cleric_paladin_armor
+	name = "Armor"
+	options = list(
+		"Hauberk" = list("armor" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk),
+		"Cuirass" = list("armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted),
+		"Psydonic Cuirass" = list("patron" = /datum/patron/old_god, "armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate),
+	)
+
+/datum/class_choice/ta_cleric_paladin_armor/option_allowed(mob/living/carbon/human/H, option)
+	if(option == "Cuirass")
+		return H.patron?.type != /datum/patron/old_god
+	return ..()
+
+/datum/class_choice/ta_cleric_paladin_helmet
+	name = "Helmet"
+	options = list(
+		"Pigface Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface),
+		"Guard Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/guard),
+		"Barred Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/sheriff),
+		"Bucket Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket),
+		"Sugarloaf Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader),
+		"Knight's Armet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight),
+		"Knight's Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/old),
+		"Knight's Greatplumed Armet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/greatplume),
+		"Visored Sallet" = list("head" = /obj/item/clothing/head/roguetown/helmet/sallet/visored),
+		"Snouted Visored Sallet" = list("head" = /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted),
+		"Armet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet),
+		"Snouted Armet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/snouted),
+		"Hounskull Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull),
+		"Klappvisier Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan),
+		"Slitted Kettle" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle),
+		"Great Barbute" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/great),
+		"Snouted Burgonet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/burgonet),
+		"Volfskulle Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate),
+		"None" = list("head" = null),
+		"Psydonic Armet" = list("patron" = /datum/patron/old_god, "head" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/armet),
+		"Psydonic Bucket Helm" = list("patron" = /datum/patron/old_god, "head" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/bucket),
+		"Psydonic Volfskulle Bascinet" = list("patron" = /datum/patron/old_god, "head" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/volfhelm),
+		"Greatplumed Psydonic Armet" = list("patron" = /datum/patron/old_god, "head" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/knight/greatplume),
+		"Old Astratan Helm" = list("patron" = /datum/patron/divine/astrata, "head" = /obj/item/clothing/head/roguetown/helmet/heavy/astratahelm),
+		"Astratan Plumed Helm" = list("patron" = /datum/patron/divine/astrata, "head" = /obj/item/clothing/head/roguetown/helmet/heavy/astratahelm/cleric),
+		"Old Necran Helm" = list("patron" = /datum/patron/divine/necra, "head" = /obj/item/clothing/head/roguetown/helmet/heavy/necrahelm),
+		"Old Eoran Sallet" = list("patron" = /datum/patron/divine/eora, "head" = /obj/item/clothing/head/roguetown/helmet/sallet/eoran),
+		"Ravox Helmet" = list("patron" = /datum/patron/divine/ravox, "head" = /obj/item/clothing/head/roguetown/helmet/heavy/ravoxhelm/cleric),
+		"Decorated Sugarloaf Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader/gold/cleric),
+	)
+
+/datum/class_choice/ta_cleric_paladin_helmet/option_allowed(mob/living/carbon/human/H, option)
+	if(option == "Decorated Sugarloaf Helmet")
+		return !(H.patron?.type in list(/datum/patron/old_god, /datum/patron/divine/astrata, /datum/patron/divine/noc, /datum/patron/divine/abyssor, /datum/patron/divine/dendor, /datum/patron/divine/necra, /datum/patron/divine/malum, /datum/patron/divine/eora, /datum/patron/divine/ravox, /datum/patron/divine/xylix, /datum/patron/divine/pestra))
+	return ..()
+
+/datum/class_choice/ta_cleric_paladin_weapon
+	name = "Weapon"
+	options = list(
+		"Arming Sword" = list("beltr" = /obj/item/rogueweapon/sword, "r_hand" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN)),
+		"Longsword" = list("skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN), "desc" = "Weapon depends on Psydonic Grit."),
+		"Broadsword" = list("r_hand" = /obj/item/rogueweapon/scabbard/sword, "beltr" = /obj/item/rogueweapon/sword/long/broadsword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN)),
+		"Mace" = list("skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN), "desc" = "Weapon depends on Psydonic Grit."),
+		"Flail" = list("beltr" = /obj/item/rogueweapon/flail, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)),
+		"Flail, Studded" = list("beltr" = /obj/item/rogueweapon/flail/alt, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)),
+		"Whip" = list("beltr" = /obj/item/rogueweapon/whip, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)),
+		"Spear" = list("skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN), "desc" = "Weapon depends on Psydonic Grit."),
+		"Axe" = list("r_hand" = /obj/item/rogueweapon/stoneaxe/woodcut, "skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN)),
+	)
+
+/datum/class_choice/ta_cleric_paladin_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	. = ..()
+	switch(option)
+		if("Longsword")
+			if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
+				outfit.beltr = /obj/item/rogueweapon/sword/long/oldpsysword
+			else
+				outfit.beltr = /obj/item/rogueweapon/sword/long
+			outfit.r_hand = /obj/item/rogueweapon/scabbard/sword
+		if("Mace")
+			if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
+				outfit.beltr = /obj/item/rogueweapon/mace/cudgel/psy/old
+			else
+				outfit.beltr = /obj/item/rogueweapon/mace
+		if("Spear")
+			outfit.backr = /obj/item/rogueweapon/scabbard/gwstrap
+			if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
+				outfit.r_hand = /obj/item/rogueweapon/spear/silver/psy/old
+			else
+				outfit.r_hand = /obj/item/rogueweapon/spear
+
+/datum/class_choice/ta_cleric_paladin_oath
+	name = "Oath"
+	options = list(
+		"Cleric - Medicine Training + Supplies" = list("l_hand" = /obj/item/needle/thorn/cleric, "beltl" = /obj/item/reagent_containers/glass/bottle/rogue/healthpot, "skills" = list(/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE)),
+		"Crusader - Anointed Weapon" = list("desc" = "Choose an anointed weapon in the next question."),
+		"None" = list("id" = /obj/item/clothing/ring/silver/cleric),
+	)
+
+/datum/class_choice/ta_cleric_paladin_anointed
+	name = "Anointed Weapon"
+	requires = list("Oath" = "Crusader - Anointed Weapon")
+	options = list(
+		"Anointed Dagger" = list("l_hand" = /obj/item/rogueweapon/huntingknife/idagger/cleric, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN)),
+		"Anointed Longsword" = list("l_hand" = /obj/item/rogueweapon/sword/long/cleric, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN)),
+		"Anointed Mace" = list("l_hand" = /obj/item/rogueweapon/mace/cleric, "skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN)),
+		"Anointed Morningstar" = list("l_hand" = /obj/item/rogueweapon/flail/cleric, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)),
+		"Anointed Whip" = list("l_hand" = /obj/item/rogueweapon/whip/cleric, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)),
+		"Anointed War Axe" = list("l_hand" = /obj/item/rogueweapon/stoneaxe/woodcut/cleric, "skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN)),
+		"Anointed Spear" = list("l_hand" = /obj/item/rogueweapon/spear/cleric, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN)),
+	)
+
+/datum/class_choice/ta_cleric_cantor_calling
+	name = "Calling"
+	options = list(
+		"Devotion" = list("desc" = "Tier 2 miracles."),
+		"Inspiration" = list("desc" = "Tier 1 miracles, tier 1 inspiration and Vicious Mockery."),
+	)
+
+/datum/class_choice/ta_cleric_cantor_calling/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	. = ..()
+	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	if(option == "Inspiration")
+		C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
+		var/datum/inspiration/I = new /datum/inspiration(H)
+		I.grant_inspiration(H, bard_tier = BARD_T1)
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
+	else
+		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_2)
+		if (istype (H.patron, /datum/patron/inhumen/zizo))
+			if(H.mind)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/minion_order)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/minion_mark)
+
+/datum/class_choice/ta_cleric_cantor_psydon_cover
+	name = "Psydonic Covering"
+	options = list(
+		"Robe" = list("cloak" = /obj/item/clothing/cloak/absolutionistrobe/black, "patron" = /datum/patron/old_god),
+		"Tabard" = list("cloak" = /obj/item/clothing/cloak/tabard/psydontabard/black, "patron" = /datum/patron/old_god),
+	)
+
+/datum/class_choice/ta_cleric_cantor_undivided_cover
+	name = "Covering"
+	options = list(
+		"Cloak" = list("cloak" = /obj/item/clothing/cloak/undividedcleric, "patron" = /datum/patron/divine/undivided),
+		"Tabard" = list("cloak" = /obj/item/clothing/cloak/templar/undividedcleric, "patron" = /datum/patron/divine/undivided),
+	)
+
+/datum/class_choice/ta_cleric_cantor_instrument
+	name = "Instrument"
+	options = list(
+		"Harp" = list("backr" = /obj/item/rogue/instrument/harp),
+		"Lute" = list("backr" = /obj/item/rogue/instrument/lute),
+		"Accordion" = list("backr" = /obj/item/rogue/instrument/accord),
+		"Guitar" = list("backr" = /obj/item/rogue/instrument/guitar),
+		"Hurdy-Gurdy" = list("backr" = /obj/item/rogue/instrument/hurdygurdy),
+		"Viola" = list("backr" = /obj/item/rogue/instrument/viola),
+		"Vocal Talisman" = list("backr" = /obj/item/rogue/instrument/vocals),
+		"Psyaltery" = list("backr" = /obj/item/rogue/instrument/psyaltery),
+		"Flute" = list("backr" = /obj/item/rogue/instrument/flute),
+		"Drum" = list("backr" = /obj/item/rogue/instrument/drum),
+		"Shamisen" = list("backr" = /obj/item/rogue/instrument/shamisen),
+	)
+
+/datum/class_choice/ta_cleric_missionary_psydon_cover
+	name = "Psydonic Covering"
+	options = list(
+		"Robe + Tabard" = list("cloak" = /obj/item/clothing/cloak/absolutionistrobe/black, "armor" = /obj/item/clothing/cloak/tabard/psydontabard/black, "patron" = /datum/patron/old_god),
+		"Robe" = list("cloak" = /obj/item/clothing/cloak/absolutionistrobe/black, "patron" = /datum/patron/old_god),
+		"Tabard" = list("cloak" = /obj/item/clothing/cloak/tabard/psydontabard/black, "patron" = /datum/patron/old_god),
+	)
+
+/datum/class_choice/ta_cleric_missionary_undivided_cover
+	name = "Covering"
+	options = list(
+		"Cloak" = list("cloak" = /obj/item/clothing/cloak/undividedcleric, "patron" = /datum/patron/divine/undivided),
+		"Tabard" = list("cloak" = /obj/item/clothing/cloak/templar/undividedcleric, "patron" = /datum/patron/divine/undivided),
+	)
+
+/datum/class_choice/ta_cleric_missionary_dendor_helm
+	name = "Headwear"
+	options = list(
+		"Briar Mask (Classic)" = list("head" = /obj/item/clothing/head/roguetown/dendormask, "patron" = /datum/patron/divine/dendor),
+		"Saiga Skull" = list("head" = /obj/item/clothing/head/roguetown/helmet/leather/saiga/druid, "patron" = /datum/patron/divine/dendor),
+		"Antler Hood" = list("head" = /obj/item/clothing/head/roguetown/antlerhood, "patron" = /datum/patron/divine/dendor),
+	)
+
+/datum/class_choice/ta_cleric_missionary_necra_tool
+	name = "Burial Tool"
+	options = list(
+		"Shovel" = list("l_hand" = /obj/item/rogueweapon/shovel, "patron" = /datum/patron/divine/necra),
+		"Scythe" = list("backr" = /obj/item/rogueweapon/scabbard/gwstrap, "l_hand" = /obj/item/rogueweapon/scythe, "patron" = /datum/patron/divine/necra),
+	)
+
+/datum/class_choice/ta_cleric_missionary_eora_robe
+	name = "Robes"
+	options = list(
+		"Modest" = list("cloak" = /obj/item/clothing/suit/roguetown/shirt/robe/eora, "patron" = /datum/patron/divine/eora),
+		"Exposed" = list("cloak" = /obj/item/clothing/suit/roguetown/shirt/robe/eora/alt, "patron" = /datum/patron/divine/eora),
+	)
+
+/datum/class_choice/ta_cleric_missionary_xylix_instrument
+	name = "Instrument"
+	options = list(
+		"Harp" = list("l_hand" = /obj/item/rogue/instrument/harp, "patron" = /datum/patron/divine/xylix),
+		"Lute" = list("l_hand" = /obj/item/rogue/instrument/lute, "patron" = /datum/patron/divine/xylix),
+		"Accordion" = list("l_hand" = /obj/item/rogue/instrument/accord, "patron" = /datum/patron/divine/xylix),
+		"Guitar" = list("l_hand" = /obj/item/rogue/instrument/guitar, "patron" = /datum/patron/divine/xylix),
+		"Hurdy-Gurdy" = list("l_hand" = /obj/item/rogue/instrument/hurdygurdy, "patron" = /datum/patron/divine/xylix),
+		"Viola" = list("l_hand" = /obj/item/rogue/instrument/viola, "patron" = /datum/patron/divine/xylix),
+		"Vocal Talisman" = list("l_hand" = /obj/item/rogue/instrument/vocals, "patron" = /datum/patron/divine/xylix),
+		"Psyaltery" = list("l_hand" = /obj/item/rogue/instrument/psyaltery, "patron" = /datum/patron/divine/xylix),
+		"Flute" = list("l_hand" = /obj/item/rogue/instrument/flute, "patron" = /datum/patron/divine/xylix),
+		"Drum" = list("l_hand" = /obj/item/rogue/instrument/drum, "patron" = /datum/patron/divine/xylix),
+		"Shamisen" = list("l_hand" = /obj/item/rogue/instrument/shamisen, "patron" = /datum/patron/divine/xylix),
+	)
+
+/datum/class_choice/ta_cleric_missionary_graggar_helm
+	name = "Trophy"
+	options = list(
+		"Skull Mask + Hood (Classic)" = list("head" = /obj/item/clothing/head/roguetown/roguehood/black, "mask" = /obj/item/clothing/mask/rogue/skullmask, "patron" = /datum/patron/inhumen/graggar),
+		"Saiga Skull" = list("head" = /obj/item/clothing/head/roguetown/helmet/leather/saiga/druid, "patron" = /datum/patron/inhumen/graggar),
+		"Antler Hood" = list("head" = /obj/item/clothing/head/roguetown/antlerhood, "patron" = /datum/patron/inhumen/graggar),
+	)
+
+/datum/class_choice/ta_cleric_missionary_weapon
+	name = "Weapon"
+	options = list(
+		"Woodstaff" = list("r_hand" = /obj/item/rogueweapon/woodstaff),
+		"Quarterstaff" = list("r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/iron),
+	)
+
+// TA EDIT END

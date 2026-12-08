@@ -96,7 +96,7 @@
 		"Wax Putty II" = /obj/item/waxputty,
 		"Wax Putty III" = /obj/item/waxputty,
 	)
-	subclass_choices = list()
+	subclass_choices = list(/datum/class_choice/ta_adventurer_thief_tools) // TA EDIT
 	subclass_skills = list(
 		/datum/skill/misc/tracking = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
@@ -133,22 +133,6 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1
 		)
-	if(H.mind)
-		var/tools = list("Water arrows","Climbing Gear","Beltpack + Padded Mask")
-		var/tools_choice = tgui_input_list(H, "Choose your tools of trade.", "A GLIMMER IN THE NITE", tools)
-		switch(tools_choice)
-			if("Water arrows") //we really need to buff water arrows
-				beltl = /obj/item/quiver/Warrows
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_APPRENTICE, TRUE) // keep it low, we're not a ranger
-				cloak = /obj/item/clothing/cloak/raincloak/mortus
-			if("Climbing Gear")
-				backr = /obj/item/clothing/climbing_gear
-				cloak = /obj/item/clothing/cloak/raincloak/mortus
-			if("Beltpack + Padded Mask")
-				cloak = /obj/item/storage/backpack/rogue/satchel/beltpack
-				mask = /obj/item/clothing/mask/rogue/facemask/padded
-				head = /obj/item/clothing/head/roguetown/roguehood/black
 
 /datum/advclass/rogue/bard
 	name = "Bard"
@@ -383,3 +367,14 @@
 		"Rosa Ring" = list("patron" = /datum/patron/inhumen/baotha, "id" = /obj/item/clothing/ring/griefflower),
 		"Ring of Wisdom" = /obj/item/clothing/ring/statamythortz/antiquarian, //same effect but nearly worthless instead of 222 mammons
 	)
+
+// TA EDIT START
+
+/datum/class_choice/ta_adventurer_thief_tools
+	name = "Tools"
+	options = list(
+		"Water arrows" = list("beltl" = /obj/item/quiver/Warrows, "backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow, "skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE), "cloak" = /obj/item/clothing/cloak/raincloak/mortus),
+		"Climbing Gear" = list("backr" = /obj/item/clothing/climbing_gear, "cloak" = /obj/item/clothing/cloak/raincloak/mortus),
+		"Beltpack + Padded Mask" = list("cloak" = /obj/item/storage/backpack/rogue/satchel/beltpack, "mask" = /obj/item/clothing/mask/rogue/facemask/padded, "head" = /obj/item/clothing/head/roguetown/roguehood/black),
+	)
+// TA EDIT END

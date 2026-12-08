@@ -2,6 +2,7 @@
 	name = "Republican Troublemaker"
 	tutorial = "A true fighter and partisan who took a break from his revolution to earn a few mammons to help his homeland."
 	outfit = /datum/outfit/job/roguetown/mercenary/twilight_republican_troublemaker
+	subclass_choices = list(/datum/class_choice/ta_republican_troublemaker_weapon)
 	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_EXPLOSIVE_SUPPLY, TRAIT_STEELHEARTED)
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
 	maximum_possible_slots = 2
@@ -58,16 +59,19 @@
 	)
 	if(H.mind)
 		H.mind.teach_crafting_recipe(/datum/crafting_recipe/roguetown/survival/bolt/light/fire)
-		var/weapons = list("Le Plagua", "Twin Daggers")
-		var/weapon_choice = input(H, "Choose your weapon.", "LET YOUR HANDS SPEAK BEFORE YOUR MOUTH.") as anything in weapons
-		switch(weapon_choice)
-			if ("Le Plagua")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/wardenpick/plagua
-			if ("Twin Daggers")
-				ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
+
+/datum/class_choice/ta_republican_troublemaker_weapon
+	name = "Weapon"
+	options = list(
+		"Le Plagua" = list("skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/rogueweapon/stoneaxe/woodcut/wardenpick/plagua),
+		"Twin Daggers" = list("skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel),
+	)
+
+/datum/class_choice/ta_republican_troublemaker_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Twin Daggers")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
 
 //Спец приколы
 /obj/item/clothing/wrists/roguetown/bracers/handcrossbow

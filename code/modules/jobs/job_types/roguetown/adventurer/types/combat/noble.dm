@@ -35,6 +35,7 @@
 	extra_context = "This subclass has different regional loadouts with some locked behind species (drow), your skills + traits + stats further differ based on proficiency picked."
 	subclass_choices = list(
 		/datum/class_choice/noble_style,
+		/datum/class_choice/ta_gronn_talisman/noble, // TA EDIT
 		/datum/class_choice/noble_proficiency,
 		/datum/class_choice/noble_crown,
 	)
@@ -304,10 +305,7 @@
 			if(istype(H.patron, /datum/patron/inhumen/zizo)) // TA EDIT START
 				if(H.get_gronn_amulet())
 					outfit.neck = H.get_gronn_amulet()
-				else if(H.client && H.mind)
-					var/choice = tgui_input_list(H, "Choose your path", "Beasts of the North", list("The Wolf, Plotting", "The Spider, Rising"))
-					if(choice == "The Spider, Rising")
-						outfit.neck = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/spider // TA EDIT END
+			// TA EDIT END
 		if("Naledi")
 			outfit.change_origin(H, /datum/virtue/origin/naledi) //so you get the mask pick + it just makes sense.
 
