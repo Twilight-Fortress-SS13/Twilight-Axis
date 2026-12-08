@@ -939,7 +939,7 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	anvilrepair = /datum/skill/craft/blacksmithing
 	always_destroy = FALSE
 	var/active = FALSE
-	var/ram_busy = FALSE
+	var/working = FALSE
 
 /obj/item/lockpick/inquisitorial_vice/examine(mob/user)
 	if(HAS_TRAIT(user, TRAIT_INQUISITION))
@@ -956,7 +956,7 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	. += span_info("The ram bashes a door open and costs 50 integrity per use.")
 
 /obj/item/lockpick/inquisitorial_vice/rmb_self(mob/user, keybind = FALSE)
-	if(ram_busy || !(src in user.held_items))
+	if(working || !(src in user.held_items))
 		return
 	playsound(loc, 'modular_twilight_axis/sound/misc/beep.ogg', 50, FALSE, -1)
 	if(active)
@@ -982,7 +982,7 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	if(!is_type_in_list(target, door_types))
 		return FALSE
 	var/obj/structure/door = target
-	if(ram_busy || !door.density || !user.Adjacent(door))
+	if(working || !door.density || !user.Adjacent(door))
 		return TRUE
 	if(obj_integrity < 50 || obj_broken)
 		to_chat(user, span_warning("The ram needs repairs."))
@@ -991,11 +991,11 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 		to_chat(user, span_warning("The ram cannot break this door."))
 		return TRUE
 
-	ram_busy = TRUE
+	working = TRUE
 	var/completed = do_after(user, 5, target = door)
 	if(QDELETED(src))
 		return TRUE
-	ram_busy = FALSE
+	working = FALSE
 	if(!completed || QDELETED(door) || door.obj_destroyed || !door.density)
 		return TRUE
 	if(!(src in user.held_items) || !user.Adjacent(door) || obj_integrity < 50)
