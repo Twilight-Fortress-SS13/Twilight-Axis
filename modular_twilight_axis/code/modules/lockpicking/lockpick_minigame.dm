@@ -4,8 +4,10 @@
 #define TA_LOCKPICK_FAIL_VOLUME 15
 #define TA_LOCKPICK_ATTEMPT_DELAY (0.6 SECONDS)
 #define TA_LOCKPICK_ICON 'modular_twilight_axis/icons/ui/lockpick.dmi'
+#define TA_LOCKPICK_CONTROL "ta_lockpick_browser"
+#define TA_LOCKPICK_SIZE 240
 
-GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.20, 0.10, 0.05, 0.03))
+GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 
 /obj/structure
 	var/ta_lock_sweet_spot
@@ -28,6 +30,15 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.20, 0.10, 0.05, 0.03))
 /proc/ta_is_lockpick(obj/item/I)
 	return istype(I, /obj/item/lockpick) || istype(I, /obj/item/melee/touch_attack/lesserknock)
 
+/proc/ta_lockpick_pick_style(obj/item/I)
+	if(istype(I, /obj/item/melee/touch_attack/lesserknock))
+		return "spectral_pick"
+	if(istype(I, /obj/item/lockpick/goldpin/silver))
+		return "pick_silverpin"
+	if(istype(I, /obj/item/lockpick/goldpin))
+		return "pick_goldpin"
+	return "pick"
+
 /proc/ta_lockpick_has_dagger(mob/living/user)
 	for(var/obj/item/I in user.held_items + user.get_item_by_slot(SLOT_MOUTH))
 		if(istype(I, /obj/item/rogueweapon/huntingknife/idagger))
@@ -42,15 +53,19 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.20, 0.10, 0.05, 0.03))
 	message_admins("[text] [ADMIN_JMP(target)]")
 	log_admin(text)
 
-/proc/ta_lockpick_start(obj/item/pick, mob/living/user, obj/structure/target, difficulty = 1, needs_dagger = FALSE)
+/proc/ta_lockpick_start(obj/item/pick, mob/living/user, obj/structure/target, difficulty = 1)
 	if(!ta_is_lockpick(pick) || !istype(user) || !target || !user.client)
 		return FALSE
-	if(needs_dagger && !ta_lockpick_has_dagger(user))
-		to_chat(user, span_warning("I need a dagger in my mouth or other hand to pry this open."))
+	if(!ta_lockpick_has_dagger(user))
+		to_chat(user, span_warning("I need a dagger in my mouth or other hand to hold the lock."))
+		return TRUE
+	if(istype(pick, /obj/item/melee/touch_attack/lesserknock) && ta_lockpick_tier(difficulty) > 2)
+		to_chat(user, span_warning("This lock is too complex for a conjured pick."))
+		playsound(target, 'sound/items/pickbad.ogg', TA_LOCKPICK_FAIL_VOLUME, TRUE)
 		return TRUE
 	qdel(user.ta_lockpick_session)
 	ta_lockpick_log(user, target, "is attempting to lockpick")
-	var/datum/ta_lockpick_session/session = new(user, target, pick, difficulty, needs_dagger)
+	var/datum/ta_lockpick_session/session = new(user, target, pick, difficulty)
 	session.ui_interact(user)
 	return TRUE
 
@@ -59,7 +74,6 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.20, 0.10, 0.05, 0.03))
 	var/obj/structure/target
 	var/obj/item/pick
 	var/tier
-	var/needs_dagger
 	var/half_window
 	var/hint_zone
 	var/pick_damage
@@ -70,12 +84,11 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.20, 0.10, 0.05, 0.03))
 	var/attempt_id = 0
 	var/finished = FALSE
 
-/datum/ta_lockpick_session/New(mob/living/user, obj/structure/target, obj/item/pick, difficulty, needs_dagger)
+/datum/ta_lockpick_session/New(mob/living/user, obj/structure/target, obj/item/pick, difficulty)
 	. = ..()
 	src.user = user
 	src.target = target
 	src.pick = pick
-	src.needs_dagger = needs_dagger
 	user.ta_lockpick_session = src
 	tier = ta_lockpick_tier(difficulty)
 	var/skill = user.get_skill_level(/datum/skill/misc/lockpicking)
@@ -112,17 +125,41 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.20, 0.10, 0.05, 0.03))
 	return GLOB.always_state
 
 /datum/ta_lockpick_session/ui_status(mob/user, datum/ui_state/state)
-	if(finished || user != src.user || user.incapacitated() || !user.Adjacent(target) || user.get_active_held_item() != pick)
-		return UI_CLOSE
-	if(needs_dagger && !ta_lockpick_has_dagger(user))
+	if(finished || user != src.user || user.incapacitated() || !user.Adjacent(target) || user.get_active_held_item() != pick || !ta_lockpick_has_dagger(user))
 		return UI_CLOSE
 	return UI_INTERACTIVE
 
 /datum/ta_lockpick_session/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "LockpickMinigame", "Lockpicking")
+		ui = new /datum/tgui/ta_lockpick(user, src, "LockpickMinigame", "Lockpicking")
 		ui.open()
+
+/datum/tgui/ta_lockpick/open()
+	if(!user.client || window)
+		return FALSE
+	process_status()
+	if(status < UI_UPDATE)
+		return FALSE
+	var/client/C = user.client
+	var/list/map_size = splittext(winget(C, "mapwindow.map", "size"), "x")
+	var/x = max(round((text2num(map_size[1]) - TA_LOCKPICK_SIZE) / 2), 0)
+	var/y = max(round((text2num(map_size[2]) - TA_LOCKPICK_SIZE) / 2), 0)
+	winset(C, TA_LOCKPICK_CONTROL, "parent=mapwindow;type=browser;pos=[x],[y];size=[TA_LOCKPICK_SIZE]x[TA_LOCKPICK_SIZE];anchor1=50,50;anchor2=none;auto-format=false;inner-background-color=transparent;is-visible=true")
+	window = C.tgui_windows[TA_LOCKPICK_CONTROL] || new /datum/tgui_window(C, TA_LOCKPICK_CONTROL)
+	opened_at = world.time
+	window.acquire_lock(src)
+	window.initialize(strict_mode = TRUE, assets = list(get_asset_datum(/datum/asset/simple/tgui)))
+	send_assets()
+	window.send_message("update", get_payload(with_data = TRUE, with_static_data = TRUE))
+	SStgui.on_open(src)
+	return TRUE
+
+/datum/tgui/ta_lockpick/close(can_be_suspended = TRUE)
+	var/client/C = user?.client
+	. = ..(FALSE)
+	if(C)
+		winset(C, TA_LOCKPICK_CONTROL, "parent=none")
 
 /datum/ta_lockpick_session/ui_close(mob/user)
 	. = ..()
@@ -133,6 +170,7 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.20, 0.10, 0.05, 0.03))
 	return list(
 		"icon" = "[TA_LOCKPICK_ICON]",
 		"tier" = tier,
+		"pick_style" = ta_lockpick_pick_style(pick),
 		"pick_integrity" = pick.max_integrity ? round(pick.obj_integrity / pick.max_integrity * 100) : 100,
 		"last_turn" = last_turn,
 		"last_dir" = last_dir,
@@ -142,7 +180,12 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.20, 0.10, 0.05, 0.03))
 
 /datum/ta_lockpick_session/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
-	if(. || action != "turn" || world.time < next_attempt)
+	if(.)
+		return
+	if(action == "close")
+		qdel(src)
+		return TRUE
+	if(action != "turn" || world.time < next_attempt)
 		return
 	var/angle = text2num("[params["angle"]]")
 	if(isnull(angle))
@@ -221,7 +264,7 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.20, 0.10, 0.05, 0.03))
 	else if(get_dir(src, user) == lockdir)
 		to_chat(user, span_warning("I can simply open it from this side."))
 	else
-		ta_lockpick_start(W, user, src, ta_lockpick_difficulty, TRUE)
+		ta_lockpick_start(W, user, src, ta_lockpick_difficulty)
 
 /obj/structure/roguewindow/openclose/ta_lockpick_success(mob/user)
 	if(brokenstate || climbable)
@@ -235,3 +278,5 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.20, 0.10, 0.05, 0.03))
 #undef TA_LOCKPICK_FAIL_VOLUME
 #undef TA_LOCKPICK_ATTEMPT_DELAY
 #undef TA_LOCKPICK_ICON
+#undef TA_LOCKPICK_CONTROL
+#undef TA_LOCKPICK_SIZE
