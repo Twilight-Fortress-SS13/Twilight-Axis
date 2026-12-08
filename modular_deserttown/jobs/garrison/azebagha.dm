@@ -65,6 +65,7 @@
                 а твоя задача - держать в узде молодых азебов и обеспечивать безопасность караванных путей к сердцу града. \
                 Граница не должна пасть."
 	outfit = /datum/outfit/job/roguetown/azebagha/azebagha
+	subclass_choices = list(/datum/class_choice/ta_dt_azebagha_primary_weapon, /datum/class_choice/ta_dt_azebagha_secondary_weapon)
 
 	category_tags = list(CTAG_AZEBAGHA)
 	subclass_stats = list(
@@ -114,30 +115,22 @@
 		)
 	H.adjust_blindness(-3)
 	if(H.mind)
-		var/primary = list("Shamshir","Shotel","Whip","Warden Axe")
-		var/primary_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in primary
-		var/secondary = list("Glaive","Javelins and Shield","Blackhorn Longbow")
-		var/secondary_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in secondary
 		H.set_blindness(0)
-		switch(primary_choice)
-			if("Shamshir")
-				beltl = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
-			if("Shotel")
-				beltl = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/long/shotel
-			if("Whip")
-				beltl = /obj/item/rogueweapon/whip/antique
-			if("Warden Axe")
-				beltl = /obj/item/rogueweapon/stoneaxe/woodcut/wardenpick
 
-		switch(secondary_choice)
-			if("Glaive")
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				l_hand = /obj/item/rogueweapon/halberd/glaive
-			if("Javelins and Shield")
-				beltr = /obj/item/quiver/javelin/steel
-				backl = /obj/item/rogueweapon/shield/iron/zybantine
-			if("Blackhorn Longbow")
-				beltr = /obj/item/quiver/arrows
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/warden
+
+/datum/class_choice/ta_dt_azebagha_primary_weapon
+	name = "Primary weapon"
+	options = list(
+		"Shamshir" = list("beltl" = /obj/item/rogueweapon/scabbard/sword, "r_hand" = /obj/item/rogueweapon/sword/sabre/shamshir),
+		"Shotel" = list("beltl" = /obj/item/rogueweapon/scabbard/sword, "r_hand" = /obj/item/rogueweapon/sword/long/shotel),
+		"Whip" = list("beltl" = /obj/item/rogueweapon/whip/antique),
+		"Warden Axe" = list("beltl" = /obj/item/rogueweapon/stoneaxe/woodcut/wardenpick),
+	)
+
+/datum/class_choice/ta_dt_azebagha_secondary_weapon
+	name = "Secondary weapon"
+	options = list(
+		"Glaive" = list("backl" = /obj/item/rogueweapon/scabbard/gwstrap, "l_hand" = /obj/item/rogueweapon/halberd/glaive),
+		"Javelins and Shield" = list("beltr" = /obj/item/quiver/javelin/steel, "backl" = /obj/item/rogueweapon/shield/iron/zybantine),
+		"Blackhorn Longbow" = list("beltr" = /obj/item/quiver/arrows, "backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/warden),
+	)

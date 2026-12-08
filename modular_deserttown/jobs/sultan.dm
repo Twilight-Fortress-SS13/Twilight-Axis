@@ -42,6 +42,7 @@
 
 /datum/outfit/job/roguetown/sultan
 	job_bitflag = BITFLAG_ROYALTY
+	class_choices = list(/datum/class_choice/ta_dt_sultan_weapon)
 
 /datum/job/roguetown/sultan/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
 	. = ..()
@@ -114,16 +115,6 @@
 
 /datum/outfit/job/roguetown/sultan/pre_equip(mob/living/carbon/human/H)
 	..()
-	if(H.mind)
-		var/weapons = list("Heavy Skimitar","Shamshir")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		switch(weapon_choice)
-			if("Heavy Skimitar")
-				beltr = /obj/item/rogueweapon/scabbard/sword/royal
-				l_hand = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine/blacksteel/sultan
-			if("Shamshir")
-				beltr = /obj/item/rogueweapon/scabbard/sword/royal
-				l_hand = /obj/item/rogueweapon/sword/sabre/shamshir/blacksteel/sultan
 
 	if(SSroguemachine.crown == null || (QDELETED(SSroguemachine.crown)))
 		SSroguemachine.crown = null
@@ -164,6 +155,7 @@
 	name = "Sultan Warrior"
 	tutorial = "С детства вы росли среди катафрактов Базилевса, с детства вы видели эти сияющие доспехи и стальное оружие, тяжёлая кавалерия воспитала в вас непоколебимый дух. Вы можете - и вы готовы - дать отпор любому, кто покусится на ваши права занимать престол Аль-Ашура."
 	outfit = /datum/outfit/job/roguetown/sultan/warrior
+	subclass_choices = list(/datum/class_choice/ta_dt_sultan_weapon)
 	category_tags = list(CTAG_SULTAN)
 	traits_applied = list(TRAIT_NOBLE, TRAIT_HEAVYARMOR)
 	subclass_stats = list(
@@ -206,6 +198,7 @@
 	name = "Wise Dealer"
 	tutorial = "С детства вы росли в среде великих базаров и великих торговцев Зибантии. С детства вы знаете запахи всех сортов специй, умеете отличать качественный шёлк от некачественного, умеете обхитрить своей харизмой любого сомневающегося, способны продавать камни по цене золотых самородков. Вы выстроили вокруг своего престола многочисленные схемы и деловые операции, ваша торговая хватка позволила увеличить поступающие в казну богатства."
 	outfit = /datum/outfit/job/roguetown/sultan/merchant
+	subclass_choices = list(/datum/class_choice/ta_dt_sultan_weapon)
 	category_tags = list(CTAG_SULTAN)
 	traits_applied = list(TRAIT_NOBLE, TRAIT_SEEPRICES, TRAIT_CICERONE, TRAIT_KEENEARS, TRAIT_MEDIUMARMOR)
 	subclass_stats = list(
@@ -244,6 +237,7 @@
 	name = "Sorcerous Sultan"
 	tutorial = "С детства вы росли в среде волшебников двора Базилевса. Быть может, вы были учеником у кого-то из выживших членов ордена Новолуния - или были удостоены чести учиться в Башне Нок? Так или иначе вы отточили своё мастерство арканной магии до весьма выдающихся успехов... К Вашему сожалению, глубокая связь с арканным мастерством ослабило ваш люкс - и теперь всякая смерть будет необратимой."
 	outfit = /datum/outfit/job/roguetown/sultan/wizard
+	subclass_choices = list(/datum/class_choice/ta_dt_sultan_weapon)
 	category_tags = list(CTAG_SULTAN)
 	traits_applied = list(TRAIT_NOBLE, TRAIT_ARCYNE, TRAIT_MAGEARMOR, TRAIT_INTELLECTUAL, TRAIT_DNR)
 	subclass_stats = list(
@@ -282,6 +276,7 @@
 	name = "Inbred Sultan"
 	tutorial = "О горе, горе вам! Вы - дегенерат! Должно быть, сама Иблис прокляла вашу душу, или это лишь результат каких-то куда менее прозаичных событий?.. Так или иначе вы жалки, едва ли ваших сил хватит чтобы сражаться, однако само по себе выживание в вашем положении - признак расположения богов или удачи."
 	outfit = /datum/outfit/job/roguetown/sultan/inbred
+	subclass_choices = list(/datum/class_choice/ta_dt_sultan_weapon)
 	category_tags = list(CTAG_SULTAN)
 	traits_applied = list(TRAIT_NOBLE, TRAIT_CRITICAL_WEAKNESS, TRAIT_NORUN, TRAIT_HEAVYARMOR, TRAIT_GOODLOVER)
 	subclass_stats = list(
@@ -438,3 +433,10 @@
 	recruiter.say("I HEREBY GRANT YOU, [uppertext(recruit.name)], NOBILITY!")
 	ADD_TRAIT(recruit, TRAIT_NOBLE, TRAIT_GENERIC)
 	return TRUE
+
+/datum/class_choice/ta_dt_sultan_weapon
+	name = "Weapon"
+	options = list(
+		"Heavy Skimitar" = list("beltr" = /obj/item/rogueweapon/scabbard/sword/royal, "l_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine/blacksteel/sultan),
+		"Shamshir" = list("beltr" = /obj/item/rogueweapon/scabbard/sword/royal, "l_hand" = /obj/item/rogueweapon/sword/sabre/shamshir/blacksteel/sultan),
+	)

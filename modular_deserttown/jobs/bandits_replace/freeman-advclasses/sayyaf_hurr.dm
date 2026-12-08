@@ -4,6 +4,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/freeman/sayyaf_hurr
+	subclass_choices = list(/datum/class_choice/ta_dt_sayyaf_hurr_weapon)
 	category_tags = list(CTAG_FREEMAN)
 	cmode_music = sound("sound/music/cmode/antag/combat_thewall.ogg")
 	traits_applied = list(TRAIT_MEDIUMARMOR)
@@ -64,14 +65,13 @@
 					)
 	id = /obj/item/mattcoin
 	H.adjust_blindness(-3)
-	var/weapons = list("Heavy Scimitar & Shield","Greatsword")
 	if(H.mind)
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Heavy Scimitar & Shield")
-				backl= /obj/item/rogueweapon/shield/iron/zybantine
-				beltr = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine
-			if("Greatsword")
-				r_hand = /obj/item/rogueweapon/greatsword
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
+
+
+/datum/class_choice/ta_dt_sayyaf_hurr_weapon
+	name = "Weapon"
+	options = list(
+		"Heavy Scimitar & Shield" = list("backl" = /obj/item/rogueweapon/shield/iron/zybantine, "beltr" = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine),
+		"Greatsword" = list("r_hand" = /obj/item/rogueweapon/greatsword, "backl" = /obj/item/rogueweapon/scabbard/gwstrap),
+	)

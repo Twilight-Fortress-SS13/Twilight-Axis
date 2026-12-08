@@ -93,6 +93,7 @@
 	tutorial = "Твои тренировки были суровы, а удары твои сокрушают врагов с силой самой пустынной бури. \
     Ты довел до совершенства владение тяжелыми мечами, боевыми топорами, булавами и алебардами, что подобает истинному Фарису."
 	outfit = /datum/outfit/job/roguetown/cataphract/greatweapon
+	subclass_choices = list(/datum/class_choice/ta_dt_greatweapon_weapon)
 
 	subclass_virtues = list(/datum/virtue/utility/riding)
 
@@ -129,44 +130,7 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/takeprotege)
-		var/weapons = list("Claymore","Great Mace","Battle Axe","Greataxe","Estoc","Lucerne","Partizan", "Lance + Scimitar")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Claymore")
-				r_hand = /obj/item/rogueweapon/greatsword/zwei
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
-			if("Great Mace")
-				r_hand = /obj/item/rogueweapon/mace/goden/steel
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_MASTER, TRUE)
-			if("Battle Axe")
-				r_hand = /obj/item/rogueweapon/stoneaxe/battle
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_MASTER, TRUE)
-			if("Greataxe")
-				r_hand = /obj/item/rogueweapon/greataxe/steel
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_MASTER, TRUE)
-			if("Estoc")
-				r_hand = /obj/item/rogueweapon/estoc
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
-			if("Lucerne")
-				r_hand = /obj/item/rogueweapon/eaglebeak/lucerne
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_MASTER, TRUE)
-			if("Partizan")
-				r_hand = /obj/item/rogueweapon/spear/partizan
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_MASTER, TRUE)
-			if("Lance + Scimitar")
-				r_hand = /obj/item/rogueweapon/spear/lance
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				l_hand = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine
-				beltl = /obj/item/rogueweapon/scabbard/sword
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_MASTER, TRUE)
-
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail
 	pants = /obj/item/clothing/under/roguetown/chainlegs/kilt
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cataphract
@@ -179,6 +143,7 @@
 	tutorial = "Ты обучен традиционной пешей рати, мастерски владея мечами, кистенями или палицами. \
     Твоя стойкость и искусство сочетать надежный щит с клинком делают тебя противником, чью оборону почти невозможно сокрушить!"
 	outfit = /datum/outfit/job/roguetown/cataphract/shieldmaster
+	subclass_choices = list(/datum/class_choice/ta_dt_shieldmaster_weapon)
 
 	subclass_virtues = list(/datum/virtue/utility/riding)
 
@@ -214,25 +179,7 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/takeprotege)
-		var/weapons = list("Shamshir","Whip","Warhammer","Sabre")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Shamshir")
-				beltl = /obj/item/rogueweapon/scabbard/sword
-				l_hand = /obj/item/rogueweapon/sword/sabre/shamshir
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
-			if("Whip")
-				l_hand = /obj/item/rogueweapon/whip/antique
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_MASTER, TRUE)
-			if("Warhammer")
-				l_hand = /obj/item/rogueweapon/mace/warhammer
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_MASTER, TRUE)
-			if("Sabre")
-				beltl = /obj/item/rogueweapon/scabbard/sword
-				l_hand = /obj/item/rogueweapon/sword/sabre
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
-
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail
 	pants = /obj/item/clothing/under/roguetown/chainlegs/kilt
 	backl = /obj/item/rogueweapon/shield/iron/zybantine
@@ -247,6 +194,7 @@
     Твои стремительные маневры и мастерское владение клинком приводят в восторг даже самую искушенную хассу, ведь ты отдаешь предпочтение быстрым и элегантным стальным клинкам. \
     Пусть ты вполне эффективен в средних доспехах, но твои навыки уклонения по-настоящему раскроются, лишь когда ты облачишься в более легкую защиту."
 	outfit = /datum/outfit/job/roguetown/cataphract/dervish
+	subclass_choices = list(/datum/class_choice/ta_dt_dervish_weapon, /datum/class_choice/ta_dt_dervish_armor)
 
 	subclass_virtues = list(/datum/virtue/utility/riding)
 
@@ -283,51 +231,7 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/takeprotege)
-		var/weapons = list("Shamshir + Longbow","Estoc + Recurve Bow","Sabre + Shield","Whip + Slurbow")
-		var/armor_options = list("Light Coat", "Light Brigandine", "Scalemail")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		var/armor_choice = input(H, "Choose your armor.", "TAKE UP ARMS") as anything in armor_options
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Shamshir + Longbow")
-				r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
-				beltl = /obj/item/rogueweapon/scabbard/sword/noble
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
-				beltr = /obj/item/quiver/arrows
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
-
-			if("Estoc + Recurve Bow")
-				r_hand = /obj/item/rogueweapon/estoc
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/quiver/arrows
-				beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
-
-			if("Sabre + Shield")
-				beltl = /obj/item/rogueweapon/scabbard/sword/noble
-				r_hand = /obj/item/rogueweapon/sword/sabre
-				backl = /obj/item/rogueweapon/shield/iron/zybantine
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
-
-			if("Whip + Slurbow")
-				beltl = /obj/item/rogueweapon/whip
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow
-				beltr = /obj/item/quiver/bolt/light
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_MASTER, TRUE)
-
-		switch(armor_choice)
-			if("Light Coat")
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/raneshen
-				pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat
-			if("Light Brigandine")
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/raneshen
-				pants = /obj/item/clothing/under/roguetown/splintlegs
-				armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light/retinue
-			if("Scalemail")
-				shirt = /obj/item/clothing/suit/roguetown/armor/chainmail
-				pants = /obj/item/clothing/under/roguetown/chainlegs
-				armor = /obj/item/clothing/suit/roguetown/armor/plate/raneshen_scale
 
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle
 	cloak = /obj/item/clothing/cloak/catcloak
@@ -340,6 +244,7 @@
     Пусть ни один враг во всей Гримории не забывает тяжесть вашей поступи. Вашей зибантийской сталью и сокрушительным натиском кавалерии вы растоптали больше жизней, \
     чем любой придворный интриган или палач-наместник когда-либо мог занести в свои тайные списки заговоров."
 	outfit = /datum/outfit/job/roguetown/cataphract/rais_cataphract
+	subclass_choices = list(/datum/class_choice/ta_dt_rais_cataphract_weapon, /datum/class_choice/ta_dt_rais_cataphract_secondary_weapon)
 	maximum_possible_slots = 1
 	category_tags = list(CTAG_CATAPHRACT)
 
@@ -380,43 +285,78 @@
 	H.adjust_blindness(-3)
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/takeprotege)
-		var/weapons = list("Edict","Heavy Scimitar","Shamshir","Warhammer")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		var/second_weapons = list("Kite Shield & elvish dagger", "Crossbow & bolts", "Recurve Bow & arrows", "Lance")
-		var/second_weapon_choice = input(H, "Choose your secondary weapon.", "TAKE UP ARMS") as anything in second_weapons
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Edict")
-				r_hand = /obj/item/rogueweapon/sword/sabre/banneret
-				beltl = /obj/item/rogueweapon/scabbard/sword/royal
-			if("Heavy Scimitar")
-				r_hand = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine
-				beltl = /obj/item/rogueweapon/scabbard/sword/royal
-			if("Shamshir")
-				beltl = /obj/item/rogueweapon/scabbard/sword/royal
-				r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
-			if("Warhammer")
-				r_hand = /obj/item/rogueweapon/mace/warhammer/steel
-		switch(second_weapon_choice)
-			if("Kite Shield & elvish dagger")
-				beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish
-				l_hand = /obj/item/rogueweapon/shield/tower/metal
-				H.adjust_skillrank(/datum/skill/combat/shields, SKILL_LEVEL_MASTER, TRUE)
-			if("Crossbow & bolts")
-				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltr = /obj/item/quiver/bolt/standard
-				H.adjust_skillrank(/datum/skill/combat/crossbows, SKILL_LEVEL_MASTER, TRUE)
-			if("Recurve Bow & arrows")
-				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-				beltr = /obj/item/quiver/bodkin
-				H.adjust_skillrank(/datum/skill/combat/bows, SKILL_LEVEL_MASTER, TRUE)
-			if("Lance")
-				l_hand = /obj/item/rogueweapon/spear/lance
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
 	pants = /obj/item/clothing/under/roguetown/chainlegs/kilt
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cataphract
 	neck = /obj/item/clothing/neck/roguetown/gorget/steel
 	cloak = /obj/item/clothing/cloak/catcloak/cataphract_rais
 	id = /obj/item/scomstone/garrison
+
+
+/datum/class_choice/ta_dt_greatweapon_weapon
+	name = "Weapon"
+	options = list(
+		"Claymore" = list("r_hand" = /obj/item/rogueweapon/greatsword/zwei, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER)),
+		"Great Mace" = list("r_hand" = /obj/item/rogueweapon/mace/goden/steel, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_MASTER)),
+		"Battle Axe" = list("r_hand" = /obj/item/rogueweapon/stoneaxe/battle, "skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_MASTER)),
+		"Greataxe" = list("r_hand" = /obj/item/rogueweapon/greataxe/steel, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_MASTER)),
+		"Estoc" = list("r_hand" = /obj/item/rogueweapon/estoc, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER)),
+		"Lucerne" = list("r_hand" = /obj/item/rogueweapon/eaglebeak/lucerne, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_MASTER)),
+		"Partizan" = list("r_hand" = /obj/item/rogueweapon/spear/partizan, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_MASTER)),
+		"Lance + Scimitar" = list("r_hand" = /obj/item/rogueweapon/spear/lance, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "l_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_MASTER)),
+	)
+
+/datum/class_choice/ta_dt_shieldmaster_weapon
+	name = "Weapon"
+	options = list(
+		"Shamshir" = list("beltl" = /obj/item/rogueweapon/scabbard/sword, "l_hand" = /obj/item/rogueweapon/sword/sabre/shamshir, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER)),
+		"Whip" = list("l_hand" = /obj/item/rogueweapon/whip/antique, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_MASTER)),
+		"Warhammer" = list("l_hand" = /obj/item/rogueweapon/mace/warhammer, "skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_MASTER)),
+		"Sabre" = list("beltl" = /obj/item/rogueweapon/scabbard/sword, "l_hand" = /obj/item/rogueweapon/sword/sabre, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER)),
+	)
+
+/datum/class_choice/ta_dt_dervish_weapon
+	name = "Weapon"
+	options = list(
+		"Shamshir + Longbow" = list("r_hand" = /obj/item/rogueweapon/sword/sabre/shamshir, "beltl" = /obj/item/rogueweapon/scabbard/sword/noble, "backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow, "beltr" = /obj/item/quiver/arrows, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER)),
+		"Estoc + Recurve Bow" = list("r_hand" = /obj/item/rogueweapon/estoc, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "beltr" = /obj/item/quiver/arrows, "beltl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER)),
+		"Sabre + Shield" = list("beltl" = /obj/item/rogueweapon/scabbard/sword/noble, "r_hand" = /obj/item/rogueweapon/sword/sabre, "backl" = /obj/item/rogueweapon/shield/iron/zybantine, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER)),
+		"Whip + Slurbow" = list("beltl" = /obj/item/rogueweapon/whip, "backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow, "beltr" = /obj/item/quiver/bolt/light, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_MASTER)),
+	)
+
+/datum/class_choice/ta_dt_dervish_armor
+	name = "Armor"
+	options = list(
+		"Light Coat" = list("shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/raneshen, "pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants, "armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat),
+		"Light Brigandine" = list("shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/raneshen, "pants" = /obj/item/clothing/under/roguetown/splintlegs, "armor" = /obj/item/clothing/suit/roguetown/armor/brigandine/light/retinue),
+		"Scalemail" = list("shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail, "pants" = /obj/item/clothing/under/roguetown/chainlegs, "armor" = /obj/item/clothing/suit/roguetown/armor/plate/raneshen_scale),
+	)
+
+/datum/class_choice/ta_dt_rais_cataphract_weapon
+	name = "Weapon"
+	options = list(
+		"Edict" = list("r_hand" = /obj/item/rogueweapon/sword/sabre/banneret, "beltl" = /obj/item/rogueweapon/scabbard/sword/royal),
+		"Heavy Scimitar" = list("r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine, "beltl" = /obj/item/rogueweapon/scabbard/sword/royal),
+		"Shamshir" = list("beltl" = /obj/item/rogueweapon/scabbard/sword/royal, "r_hand" = /obj/item/rogueweapon/sword/sabre/shamshir),
+		"Warhammer" = list("r_hand" = /obj/item/rogueweapon/mace/warhammer/steel),
+	)
+
+/datum/class_choice/ta_dt_rais_cataphract_secondary_weapon
+	name = "Secondary weapon"
+	options = list(
+		"Kite Shield & elvish dagger" = list("beltr" = /obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish, "l_hand" = /obj/item/rogueweapon/shield/tower/metal),
+		"Crossbow & bolts" = list("l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, "beltr" = /obj/item/quiver/bolt/standard),
+		"Recurve Bow & arrows" = list("l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve, "beltr" = /obj/item/quiver/bodkin),
+		"Lance" = list("l_hand" = /obj/item/rogueweapon/spear/lance, "backl" = /obj/item/rogueweapon/scabbard/gwstrap),
+	)
+
+/datum/class_choice/ta_dt_rais_cataphract_secondary_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Kite Shield & elvish dagger")
+			H.adjust_skillrank(/datum/skill/combat/shields, SKILL_LEVEL_MASTER, TRUE)
+		if("Crossbow & bolts")
+			H.adjust_skillrank(/datum/skill/combat/crossbows, SKILL_LEVEL_MASTER, TRUE)
+		if("Recurve Bow & arrows")
+			H.adjust_skillrank(/datum/skill/combat/bows, SKILL_LEVEL_MASTER, TRUE)

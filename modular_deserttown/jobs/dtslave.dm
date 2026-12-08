@@ -77,6 +77,7 @@
 	name = "Exotic Slave"
 	tutorial = "Not one really mentions how hard it is to do yardwork in a dress and stockings, but at least you still look really good."
 	outfit = /datum/outfit/job/roguetown/slave/pleasure
+	subclass_choices = list(/datum/class_choice/ta_dt_pleasure_instrument)
 	category_tags = list(CTAG_PSLAVE)
 	subclass_stats = list(
 		STATKEY_PER = 2,
@@ -119,29 +120,7 @@
 
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/massage)
-		var/weapons = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman","Flute", "Psyaltery")
-		var/weapon_choice = input(H, "Choose your instrument.", "TAKE UP ARMS") as anything in weapons
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Harp")
-				backr = /obj/item/rogue/instrument/harp
-			if("Lute")
-				backr = /obj/item/rogue/instrument/lute
-			if("Accordion")
-				backr = /obj/item/rogue/instrument/accord
-			if("Guitar")
-				backr = /obj/item/rogue/instrument/guitar
-			if("Hurdy-Gurdy")
-				backr = /obj/item/rogue/instrument/hurdygurdy
-			if("Viola")
-				backr = /obj/item/rogue/instrument/viola
-			if("Vocal Talisman")
-				backr = /obj/item/rogue/instrument/vocals
-			if("Flute")
-				backr = /obj/item/rogue/instrument/flute
-			if("Psyaltery")
-				backr = /obj/item/rogue/instrument/psyaltery
-
 	if(H.age == AGE_MIDDLEAGED)
 		H.adjust_skillrank(/datum/skill/craft/cooking, 1, TRUE)
 		H.adjust_skillrank(/datum/skill/combat/knives, 1, TRUE)
@@ -197,3 +176,18 @@
 		H.adjust_skillrank(/datum/skill/craft/cooking, 2, TRUE)
 		H.adjust_skillrank(/datum/skill/labor/farming, 2, TRUE)
 		H.adjust_skillrank(/datum/skill/misc/medicine, 1, TRUE)
+
+
+/datum/class_choice/ta_dt_pleasure_instrument
+	name = "Instrument"
+	options = list(
+		"Harp" = list("backr" = /obj/item/rogue/instrument/harp),
+		"Lute" = list("backr" = /obj/item/rogue/instrument/lute),
+		"Accordion" = list("backr" = /obj/item/rogue/instrument/accord),
+		"Guitar" = list("backr" = /obj/item/rogue/instrument/guitar),
+		"Hurdy-Gurdy" = list("backr" = /obj/item/rogue/instrument/hurdygurdy),
+		"Viola" = list("backr" = /obj/item/rogue/instrument/viola),
+		"Vocal Talisman" = list("backr" = /obj/item/rogue/instrument/vocals),
+		"Flute" = list("backr" = /obj/item/rogue/instrument/flute),
+		"Psyaltery" = list("backr" = /obj/item/rogue/instrument/psyaltery),
+	)

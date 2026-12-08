@@ -50,6 +50,7 @@
 	tutorial = "Ты — один из самых опытных воинов Султанской гвардии, ведущий янычар в поддержании порядка и борьбе с угрозами, которые еще не достигли внимания Дворца. \
         Следи за теми, кто находится под твоим командованием, и заполняй пробелы, которые оставляют после себя Фарисы. Повинуйся приказам своего Мушира и Султана."
 	outfit = /datum/outfit/job/roguetown/janissarysergeant/janissarysergeant
+	subclass_choices = list(/datum/class_choice/ta_dt_janissarysergeant_weapon)
 
 	category_tags = list(CTAG_JANISSARYSERGEANT)
 	subclass_stats = list(
@@ -97,26 +98,7 @@
 		)
 	H.adjust_blindness(-3)
 	if(H.mind)
-		var/weapons = list("Rhomphaia","Flail & Shield","Glaive","Sabre & Crossbow")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Rhomphaia")
-				backl = /obj/item/rogueweapon/scabbard/sword
-				l_hand = /obj/item/rogueweapon/sword/long/rhomphaia
-				beltr = /obj/item/rogueweapon/mace/cudgel
-			if("Flail & Shield")
-				beltr = /obj/item/rogueweapon/flail/sflail
-				backl = /obj/item/rogueweapon/shield/tower
-			if("Glaive")
-				r_hand = /obj/item/rogueweapon/halberd/glaive
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/rogueweapon/mace/cudgel
-			if("Sabre & Crossbow")
-				beltr = /obj/item/quiver/bolt/standard
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				r_hand = /obj/item/rogueweapon/sword/sabre
-				beltl = /obj/item/rogueweapon/scabbard/sword
 
 /datum/job/roguetown/janissarysergeant/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
 	..()
@@ -140,3 +122,13 @@
 						new_origin = pick(/datum/virtue/origin/raneshen, /datum/virtue/origin/naledi, /datum/virtue/origin/zybantian)
 					var/datum/virtue/origin/applied_origin = new new_origin()
 					player.prefs.virtue_origin = applied_origin
+
+
+/datum/class_choice/ta_dt_janissarysergeant_weapon
+	name = "Weapon"
+	options = list(
+		"Rhomphaia" = list("backl" = /obj/item/rogueweapon/scabbard/sword, "l_hand" = /obj/item/rogueweapon/sword/long/rhomphaia, "beltr" = /obj/item/rogueweapon/mace/cudgel),
+		"Flail & Shield" = list("beltr" = /obj/item/rogueweapon/flail/sflail, "backl" = /obj/item/rogueweapon/shield/tower),
+		"Glaive" = list("r_hand" = /obj/item/rogueweapon/halberd/glaive, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "beltr" = /obj/item/rogueweapon/mace/cudgel),
+		"Sabre & Crossbow" = list("beltr" = /obj/item/quiver/bolt/standard, "backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, "r_hand" = /obj/item/rogueweapon/sword/sabre, "beltl" = /obj/item/rogueweapon/scabbard/sword),
+	)
