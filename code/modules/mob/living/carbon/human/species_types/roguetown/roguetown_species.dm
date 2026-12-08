@@ -151,8 +151,21 @@
 		var/prefix = split_token["prefix"]
 		var/postfix = split_token["postfix"]
 
+		var/matched_hyphenated_phrase = FALSE
+		if(accent_list["match_hyphenated_phrases"] && i < total_tokens && length_char(split_token["mainpart"]) && !length_char(postfix))
+			var/list/next_token = split_token_affixes(tokens[i + 1])
+			if(length_char(next_token["mainpart"]) && !length_char(next_token["prefix"]))
+				var/phrase = split_token["mainpart"] + "-" + next_token["mainpart"]
+				var/matching_phrase = accent_list["full"][LOWER_TEXT(phrase)]
+				if(islist(matching_phrase))
+					matching_phrase = pick(matching_phrase)
+				if(matching_phrase)
+					modified_token = prefix + match_case(phrase, matching_phrase) + next_token["postfix"]
+					matched_hyphenated_phrase = TRUE
+					i++
+
 		// multi-words (max 2 words)
-		if(accent_list["multi"])
+		if(!matched_hyphenated_phrase && accent_list["multi"])
 			for(var/j = 1; j <= 2 && (i + j - 1) <= total_tokens; j++)
 				if(j > 1)
 					var/list/next_part = split_token_affixes(tokens[i + j - 1])
@@ -174,7 +187,7 @@
 					break
 
 		// single words
-		if(modified_token == original_word)
+		if(!matched_hyphenated_phrase && modified_token == original_word)
 			var/mainpart = split_token["mainpart"]
 			if(mainpart)
 				var/matching_token = accent_list["full"][LOWER_TEXT(mainpart)] //full word match using dict, lowercase here but ignore case in regex
