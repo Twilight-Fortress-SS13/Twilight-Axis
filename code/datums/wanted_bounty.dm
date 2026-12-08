@@ -83,6 +83,8 @@
 	apply(H, answers)
 
 /datum/wanted_bounty/proc/apply(mob/living/carbon/human/H, list/answers)
+	if(posted) // TA EDIT
+		return
 	if(opt_in_question && answers?[opt_in_question] != opt_in_options[1])
 		return
 

@@ -62,6 +62,13 @@
 /datum/antagonist/lich/get_antag_cap_weight()
 	return 3
 
+/datum/antagonist/lich/is_banned(mob/M)
+	if(ishuman(M))
+		var/mob/living/carbon/human/H = M
+		if(tat_is_pliant_roundstart_character(H))
+			return TRUE
+	return ..()
+
 /datum/antagonist/lich/on_gain()
 	owner.unknow_all_people() //ancient lich, nobody knows them
 	for(var/datum/mind/MF in get_minds())
@@ -75,7 +82,7 @@
 	save_stats()
 	set_stats()
 	greet()
-	return ..()
+	return .
 
 /datum/antagonist/lich/greet()
 	to_chat(owner.current, span_userdanger("An immortal king cries for new subjects. Subdue and conquer."))
@@ -150,7 +157,7 @@
 		owner.become_unknown_to(MF)
 
 	var/mob/living/carbon/human/L = owner.current
-	L.cmode_music = 'sound/music/combat_heretic.ogg'
+	L.cmode_music = sound("modular_twilight_axis/sound/music/combat_lich.ogg") //TA_EDIT
 	L.faction = list(FACTION_UNDEAD)
 
 	for(var/datum/charflaw/cf in L.charflaws)
@@ -431,22 +438,22 @@
 	recharge_time = 20 SECONDS
 
 /obj/effect/proc_holder/spell/self/lich_announce/cast(list/targets, mob/user)
-	if(user.stat)
+	if(user.stat || !user.mind) // TA EDIT
 		return FALSE
 
+	var/datum/mind/commander = user.mind // TA EDIT
 	var/calltext = sanitize(input(user, "Send Your Will To Your Undead", "UNDEAD ANNOUNCE") as text|null)
-	if(!calltext)
+	if(!calltext || QDELETED(src) || QDELETED(user) || user.stat || user.mind != commander || commander.current != user) // TA EDIT
 		return FALSE
 
-	for(var/datum/antagonist/A in GLOB.antagonists)
-		if(!A.owner)
+	log_game("LICH COMMAND: [user.real_name] ([user.ckey]) commanded their minions: \"[calltext]\"") // TA EDIT START
+	for(var/mob/living/recipient in GLOB.player_list)
+		if(QDELETED(recipient) || !recipient.client || recipient.stat == DEAD || recipient.mind?.current != recipient)
 			continue
-		if(!istype(A, /datum/antagonist/skeleton) && !istype(A, /datum/antagonist/lich))
+		if(recipient != user && (!(recipient.mob_biotypes & MOB_UNDEAD) || recipient.mind.lich_command_master?.resolve() != commander))
 			continue
-		var/datum/mind/skele = A.owner
-		log_game("LICH COMMAND: [user.real_name] ([user.ckey]) commanded their minions: \"[calltext]\"")
-		to_chat(skele.current, span_narsie("[span_purple(user.real_name)] shrieks out their commandment: <b>\"[calltext]\"</b>"))
-		skele.current.playsound_local(get_turf(A.owner), 'sound/misc/deadbell.ogg', 50, FALSE)
+		to_chat(recipient, span_narsie("[span_purple(user.real_name)] shrieks out their commandment: <b>\"[calltext]\"</b>"))
+		recipient.playsound_local(get_turf(recipient), 'sound/misc/deadbell.ogg', 50, FALSE, pressure_affected = FALSE) // TA EDIT END
 
 	..()
 

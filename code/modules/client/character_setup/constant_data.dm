@@ -15,7 +15,6 @@
 		"MIN_VOICE_PITCH" = MIN_VOICE_PITCH,
 		"MAX_VOICE_PITCH" = MAX_VOICE_PITCH,
 		// Lists
-		"barksounds" = get_barksounds(),
 		"charflaws" = get_charflaws(),
 		"classes" = get_classes(),
 		"combat_music" = get_combat_music(),
@@ -48,10 +47,12 @@
 /datum/asset/json/preferences/proc/get_political_factions()
 	. = list()
 	for(var/faction_id in GLOB.political_factions)
-		var/datum/political_faction/faction = GLOB.political_factions[faction_id]
+		var/datum/political_faction/faction = get_active_political_faction(faction_id) // TA EDIT START
+		if(!faction)
+			continue // TA EDIT END
 		var/list/forced_by = list()
 		for(var/datum/job/job_type as anything in subtypesof(/datum/job))
-			if(initial(job_type.political_faction) == faction.id)
+			if(get_forced_political_faction(initial(job_type.political_faction)) == faction) // TA EDIT
 				forced_by |= initial(job_type.title)
 		. += list(list(
 			"id" = faction.id,
@@ -117,13 +118,6 @@ Add a new override in your modular folder that looks like this:
 	return data
 */
 
-/datum/asset/json/preferences/proc/get_barksounds()
-	. = list()
-	for(var/id in GLOB.bark_list)
-		var/datum/bark/B = GLOB.bark_list[id]
-		if(B::ignore)
-			continue
-		. += B::name
 
 /datum/asset/json/preferences/proc/get_charflaws()
 	. = list()

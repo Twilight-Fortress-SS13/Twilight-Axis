@@ -95,7 +95,7 @@
 		/datum/class_choice/blackoak_ranger_armor,
 		/datum/class_choice/blackoak_ranger_helm,
 	)
-	cmode_music = 'sound/music/combat_blackoak.ogg'
+	cmode_music = sound("sound/music/combat_blackoak.ogg")
 	subclass_languages = list(/datum/language/oldazurian)
 	traits_applied = list(TRAIT_AZURENATIVE, TRAIT_OUTDOORSMAN, TRAIT_WOODWALKER)
 	subclass_stats = list(
@@ -202,7 +202,7 @@
 		/datum/class_choice/blackoak_phalangite_weapon,
 		/datum/class_choice/blackoak_macebearer_weapon,
 	)
-	cmode_music = 'sound/music/combat_blackoak.ogg'
+	cmode_music = sound("sound/music/combat_blackoak.ogg")
 	subclass_languages = list(/datum/language/oldazurian)
 	class_select_category = CLASS_CAT_RACIAL
 	traits_applied = list(TRAIT_AZURENATIVE, TRAIT_OUTDOORSMAN, TRAIT_ARCYNE, TRAIT_MEDIUMARMOR)

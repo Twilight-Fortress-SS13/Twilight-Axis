@@ -13,14 +13,14 @@
 	largest Psydonic kingdom left on this world - has seen it fit to treat you like a silver-tipped olive branch, gifted to Azuria to ward off the encroaching \
 	darkness. Tread carefully when pursuing your missives, lest the faithless strap you to the pyre as well."
 	whitelist_req = TRUE
-	cmode_music = 'sound/music/combat_inqcommander.ogg' //Formerly 'sound/music/inquisitorcombat.ogg'.
+	cmode_music = sound("sound/music/combat_inqcommander.ogg") //Formerly 'sound/music/inquisitorcombat.ogg'.
 	selection_color = JCOLOR_INQUISITION
 
 	outfit = /datum/outfit/job/roguetown/inquisitor
 	display_order = JDO_INQUISITOR
-	advclass_cat_rolls = list(CTAG_INQUSITOR = 20)
+	advclass_cat_rolls = list(CTAG_INQUSITOR = 20, CTAG_ORDINATOR = 1) // TA EDIT
 	give_bank_account = 30
-	min_pq = 10
+	min_pq = 18
 	max_pq = null
 	round_contrib_points = 2
 	quest_claim_barred = TRUE
@@ -29,6 +29,39 @@
 		/datum/advclass/inquisitor/inspector,
 		/datum/advclass/inquisitor/ordinator
 	)
+	same_job_respawn_delay = 30 MINUTES
+
+/datum/job/roguetown/ordinator // TA EDIT START
+	title = "Ordinator"
+	flag = ORDINATOR
+	department_flag = INQUISITION
+	faction = "Station"
+	total_positions = 0
+	spawn_positions = 0
+	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED RACES_OOZE)
+	allowed_patrons = list(/datum/patron/old_god)
+	tutorial = "You are an Ordinator of the Holy Psydonic Orders, sworn to defend the Inquisition and destroy the enemies of Psydon. Serve under the Inquisitor and protect your brethren."
+	whitelist_req = TRUE
+	cmode_music = sound("sound/music/combat_inqordinator.ogg")
+	selection_color = JCOLOR_INQUISITION
+	outfit = /datum/outfit/job/roguetown/ordinator
+	display_order = JDO_ORDINATOR
+	advclass_cat_rolls = list(CTAG_ORDINATOR = 1)
+	give_bank_account = 15
+	min_pq = 18
+	max_pq = null
+	round_contrib_points = 2
+	quest_claim_barred = TRUE
+	vice_restrictions = list(/datum/charflaw/silverweakness, /datum/charflaw/wanted)
+	job_traits = list(TRAIT_OUTLANDER)
+	job_subclasses = list(/datum/advclass/inquisitor/ordinator)
+	has_subprefs = FALSE
+	same_job_respawn_delay = 30 MINUTES
+
+/datum/outfit/job/roguetown/ordinator
+	parent_type = /datum/outfit/job/roguetown/inquisitor
+	name = "Ordinator"
+	jobtype = /datum/job/roguetown/ordinator // TA EDIT END
 
 /datum/outfit/job/roguetown/inquisitor
 	name = "Inquisitor"
@@ -56,7 +89,8 @@
 		TRAIT_SILVER_BLESSED,
 		TRAIT_INQUISITION,
 		TRAIT_PERFECT_TRACKER,
-		TRAIT_PURITAN
+		TRAIT_PURITAN,
+		TRAIT_ARTILLERY_EXPERT,
 		)
 	subclass_stats = list(
 		STATKEY_CON = 1,
@@ -65,6 +99,9 @@
 		STATKEY_WIL = 2,
 		STATKEY_SPD = 2,
 	)
+
+	tempo_capable = TRUE
+
 	subclass_skills = list(
 		/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
@@ -84,10 +121,10 @@
 		/datum/skill/magic/holy = SKILL_LEVEL_NOVICE,
 	)
 	subclass_stashed_items = list(
-		"The Book" = /obj/item/book/rogue/bibble/psy
+		"Tome of Psydon" = /obj/item/book/rogue/bibble/psy,
+		"Branding Letters" = /obj/item/branding_letters, //TA Branding
+		"Branding Iron" = /obj/item/branding_iron
 	)
-
-	tempo_capable = TRUE
 
 /datum/outfit/job/roguetown/inquisitor/inspector/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -125,7 +162,7 @@
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1) //Capped to T1 miracles.
 
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
+	//change_origin(H, /datum/virtue/origin/otava, "Holy order") // TA EDIT
 
 /datum/class_choice/inquisitor_weapon
 	name = "Weapon"
@@ -150,6 +187,12 @@
 			"beltr" = /obj/item/quiver/bolt/heavy/stake_silver,
 			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/relic,
 		),
+		"Relic, 'Marshal's Writ' (Runelock Pistol)" = list( // TA EDIT START
+			"skills" = list(/datum/skill/combat/twilight_firearms = SKILL_LEVEL_EXPERT),
+			"l_hand" = /obj/item/storage/belt/rogue/leather/twilight_holsterbelt/blackpowder,
+			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock,
+			"beltr" = /obj/item/quiver/twilight_bullet/runicbag/runed,
+		), // TA EDIT END
 		"Psydonic Tomahawk" = list(
 			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
 			"r_hand" = /obj/item/rogueweapon/stoneaxe/handaxe/silver/psy,
@@ -201,9 +244,9 @@
 	a singular purpose: to break the inhumen against their knee."
 	outfit = /datum/outfit/job/roguetown/inquisitor/ordinator
 	subclass_languages = list(/datum/language/otavan)
-	cmode_music = 'sound/music/combat_inqordinator.ogg'
+	cmode_music = sound("sound/music/combat_inqordinator.ogg")
 
-	category_tags = list(CTAG_INQUSITOR)
+	category_tags = list(CTAG_ORDINATOR) // TA EDIT
 	subclass_choices = list(
 		/datum/class_choice/ordinator_weapon,
 	)
@@ -223,12 +266,15 @@
 		STATKEY_PER = 1,
 		STATKEY_SPD = -3
 	)
+
+	tempo_capable = TRUE
+
 	subclass_skills = list(
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/athletics = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_JOURNEYMAN,
@@ -237,9 +283,10 @@
 		/datum/skill/misc/tracking = SKILL_LEVEL_MASTER,
 	)
 	subclass_stashed_items = list(
-		"The Book" = /obj/item/book/rogue/bibble/psy
+		"Tome of Psydon" = /obj/item/book/rogue/bibble/psy,
+		"Branding Letters" = /obj/item/branding_letters, // TA Branding
+		"Branding Iron" = /obj/item/branding_iron
 	)
-	tempo_capable = FALSE
 
 /datum/outfit/job/roguetown/inquisitor/ordinator/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -274,7 +321,7 @@
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1) //Capped to T2 miracles.
 
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
+	//change_origin(H, /datum/virtue/origin/otava, "Holy order") // TA EDIT
 
 /datum/class_choice/ordinator_weapon
 	name = "Weapon"
@@ -390,8 +437,9 @@
 	var/list/confessions = list()
 	switch(confession_type)
 		if("patron")
-			if(length(patron?.confess_lines))
-				confessions += patron.confess_lines
+			var/datum/patron/display_patron = get_display_patron() // TA EDIT START
+			if(length(display_patron?.confess_lines))
+				confessions += display_patron.confess_lines // TA EDIT END
 		if("antag")
 			for(var/datum/antagonist/antag in mind?.antag_datums)
 				if(!length(antag.confess_lines))

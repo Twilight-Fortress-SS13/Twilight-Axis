@@ -19,6 +19,7 @@ import {
   VOICETYPE_TO_ICON,
 } from 'pm/constants';
 import {
+  SubtabIdentityCardGameplayDownstream,
   SubtabIdentityDownstreamPaneLeft,
   SubtabIdentityDownstreamPaneRight,
 } from 'pm/downstream/tabs/CharacterCreator/subtabs/Identity';
@@ -55,9 +56,6 @@ export const SubtabIdentity = () => {
           </Stack.Item>
           <Stack.Item>
             <SubtabIdentityCardVoice />
-          </Stack.Item>
-          <Stack.Item>
-            <SubtabIdentityCardBark />
           </Stack.Item>
           <Stack.Item>
             <SubtabIdentityCardToggles />
@@ -260,9 +258,14 @@ export const SubtabIdentityCardGameplay = () => {
   const { act, data } = useBackendStrict<IdentityData>();
   const {
     age,
+    birthday, // TA EDIT
     combat_music,
+    defiant,
+    enslavement_preference, // TA EDIT
+    show_enslavement_preference, // TA EDIT
     domhand,
     free_language,
+    char_accent,
     loadout_cost,
     loadout_tri_cost,
     selected_faith,
@@ -293,7 +296,7 @@ export const SubtabIdentityCardGameplay = () => {
               </Button>
             </LabeledGridList.Item>
             <LabeledGridList.Item label="Origin">
-              <Button fluid icon="bars" onClick={() => setPopupId('Origin')}>
+              <Button fluid icon="bars" onClick={() => act('open_origin_picker')}>
                 {virtue_origin}
               </Button>
             </LabeledGridList.Item>
@@ -316,6 +319,18 @@ export const SubtabIdentityCardGameplay = () => {
                 {age}
               </Button>
             </LabeledGridList.Item>
+            <LabeledGridList.Item label="Birthday">
+              {/* TA EDIT START */}
+              <Button
+                fluid
+                icon="cake-candles"
+                tooltip="Shown to people who know you, on the calendar and in the people you know list."
+                onClick={() => act('birthday')}
+              >
+                {birthday}
+              </Button>
+            </LabeledGridList.Item>
+            {/* TA EDIT END */}
             <LabeledGridList.Item label="Dominance">
               <Button fluid onClick={() => act('domhand')}>
                 {domhand === 2 ? 'Right-handed' : 'Left-handed'}
@@ -326,6 +341,29 @@ export const SubtabIdentityCardGameplay = () => {
                 {free_language}
               </Button>
             </LabeledGridList.Item>
+            <LabeledGridList.Item label="Accent">
+              <Button fluid onClick={() => act('char_accent')}>
+                {char_accent}
+              </Button>
+            </LabeledGridList.Item>
+            <LabeledGridList.Item label="Defiant">
+              <Button fluid onClick={() => act('defiant')}>
+                {defiant ? 'Yes' : 'No'}
+              </Button>
+            </LabeledGridList.Item>
+            {/* TA EDIT START */}
+            {!!show_enslavement_preference && (
+              <LabeledGridList.Item label="Enslavement Preference">
+                <Button
+                  fluid
+                  tooltip="Настройка предназначена в первую очередь для роли Slavemaster. Be Slave - допускает захват вашего персонажа и обращение в рабство без особых ролевых оснований. None - захват с целью обращения в рабство допускается только при наличии достаточных ролевых оснований, например при нарушении законов или деятельности в качестве антагониста. Выбор None не дает иммунитета к рабству."
+                  onClick={() => act('enslavement_preference')}
+                >
+                  {enslavement_preference ? 'Be Slave' : 'None'}
+                </Button>
+              </LabeledGridList.Item>
+            )}
+            {/* TA EDIT END */}
             <SubtabIdentityCardGameplayCardCulinary />
           </LabeledGridList>
         </Stack.Item>
@@ -339,9 +377,10 @@ export const SubtabIdentityCardGameplay = () => {
             mt={1}
             onClick={() => act('open_loadout')}
           >
-            Change Loadout ({loadout_cost || 0} points, {loadout_tri_cost || 0}{' '}
+            Change Loadout ({loadout_cost || 0} slots, {loadout_tri_cost || 0}{' '}
             TRI)
           </Button>
+          <SubtabIdentityCardGameplayDownstream />
         </Stack.Item>
       </Stack>
     </Section>
@@ -512,117 +551,6 @@ const SubtabIdentityCardVoice = () => {
   );
 };
 
-const SubtabIdentityCardBark = () => {
-  const [constantData] = useConstantPrefs();
-  const { act, data } = useBackendStrict<IdentityData>();
-  const {
-    bark_name,
-    bark_pitch,
-    min_bark_pitch,
-    max_bark_pitch,
-    bark_speed,
-    min_bark_speed,
-    max_bark_speed,
-    bark_variance,
-    min_bark_variance,
-    max_bark_variance,
-  } = data;
-
-  return (
-    <Section
-      fill
-      mt={1}
-      title={
-        <LabeledListLikeTooltip
-          tooltip="This sound will be repeated an appropriate amount of times to represent your character talking."
-          tooltipPosition="bottom-start"
-        >
-          Vocal Bark
-        </LabeledListLikeTooltip>
-      }
-    >
-      <LabeledGridList>
-        <LabeledGridList.Item label="Type">
-          <Stack>
-            <Stack.Item grow fontSize={1.2}>
-              {constantData ? (
-                <Dropdown
-                  fluid
-                  options={[...constantData.barksounds].sort()}
-                  selected={bark_name}
-                  onSelected={(bs) =>
-                    act('set_barksound', {
-                      barksound: bs,
-                    })
-                  }
-                />
-              ) : (
-                'Loading Bark Sounds...'
-              )}
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                onClick={() => act('barkpreview')}
-                icon="volume-down"
-                inline
-                tooltip="Preview Bark (Single)"
-              />
-            </Stack.Item>
-          </Stack>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item
-          label="Speed"
-          tooltip="Higher is slower, lower is faster."
-        >
-          <Stack>
-            <Stack.Item grow>
-              <Slider
-                minValue={min_bark_speed}
-                maxValue={max_bark_speed}
-                value={bark_speed}
-                format={(v) => v.toFixed(1)}
-                step={0.1}
-                onChange={(e, speed) => act('set_bark_speed', { speed })}
-              />
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                inline
-                icon="volume-up"
-                tooltip="Preview Bark (Long)"
-                onClick={() => act('barkpreview_long')}
-              />
-            </Stack.Item>
-          </Stack>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item label="Pitch" tooltip="Lower is deeper.">
-          <Slider
-            minValue={min_bark_pitch}
-            maxValue={max_bark_pitch}
-            value={bark_pitch}
-            format={(v) => v.toFixed(1)}
-            step={0.1}
-            onChange={(e, pitch) => act('set_bark_pitch', { pitch })}
-          />
-        </LabeledGridList.Item>
-        <LabeledGridList.Item
-          label="Vary"
-          tooltip="Lower varies the bark frequency by a smaller amount."
-        >
-          <Slider
-            minValue={min_bark_variance}
-            maxValue={max_bark_variance}
-            value={bark_variance}
-            format={(v) => v.toFixed(1)}
-            step={0.1}
-            onChange={(e, variance) => act('set_bark_variance', { variance })}
-          />
-        </LabeledGridList.Item>
-      </LabeledGridList>
-    </Section>
-  );
-};
-
 const SubtabIdentityCardToggles = () => {
   const { act, data } = useBackendStrict<IdentityData>();
   const { char_toggles } = data;
@@ -689,7 +617,7 @@ export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
       <Stack align="center">
         <Stack.Item>
           {slot_name}{' '}
-          {virtue.tricost > 0 ? (
+          {virtue?.tricost > 0 ? (
             <Box inline textColor="white">
               ({virtue.tricost} TRI)
             </Box>
@@ -708,12 +636,12 @@ export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
             }
             onClick={() => setPopupId('Virtue', { id })}
           >
-            {virtue.name}
+            {virtue?.name ?? 'None'}
             {spawn_error ? ' (!)' : null}
           </Button>
         </Stack.Item>
       </Stack>
-      {virtue.picked_choices.map((choice) => (
+      {virtue?.picked_choices.map((choice) => (
         <Button
           key={choice.choice}
           fluid
@@ -736,7 +664,7 @@ export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
           {choice.choice}
         </Button>
       ))}
-      {virtue.picked_choices.length < virtue.max_choices ? (
+      {virtue && virtue.picked_choices.length < virtue.max_choices ? (
         <Button
           fluid
           ml={2}

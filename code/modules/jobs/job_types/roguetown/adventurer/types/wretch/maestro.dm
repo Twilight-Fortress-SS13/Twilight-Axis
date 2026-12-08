@@ -23,6 +23,7 @@
 	subclass_skills = list(
 		/datum/skill/misc/music		= SKILL_LEVEL_MASTER,
 		/datum/skill/misc/sneaking	= SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/stealing	= SKILL_LEVEL_JOURNEYMAN, // TA EDIT
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/athletics	= SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/climbing	= SKILL_LEVEL_JOURNEYMAN,
@@ -96,6 +97,7 @@
 			"traits" = list(TRAIT_EMPATH, TRAIT_LIGHT_STEP),
 			"skills" = list(
 				/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT,
+				/datum/skill/misc/stealing = SKILL_LEVEL_EXPERT, // TA EDIT
 				/datum/skill/misc/lockpicking = SKILL_LEVEL_EXPERT,
 				/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
@@ -118,7 +120,7 @@
 				/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 			),
 			"stats" = list(STATKEY_STR = 1),
-			"backpack_contents" = list(/obj/item/clothing/gloves/roguetown/knuckles = 1),
+			"gloves" = /obj/item/clothing/gloves/roguetown/knuckles, // TA EDIT
 			"beltl" = /obj/item/rogueweapon/katar,
 		),
 		"Chanter" = list(

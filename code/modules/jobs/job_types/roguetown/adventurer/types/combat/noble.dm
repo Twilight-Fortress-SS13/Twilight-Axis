@@ -301,6 +301,13 @@
 			H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/warrior] //Barbaric nobles
 			H.dna.species.soundpack_f = GLOB.voice_packs[/datum/voicepack/female/warrior]
 			outfit.neck = H.patron ? gronn_necks[H.patron.type] : null //fallback is nothing, heretic
+			if(istype(H.patron, /datum/patron/inhumen/zizo)) // TA EDIT START
+				if(H.get_gronn_amulet())
+					outfit.neck = H.get_gronn_amulet()
+				else if(H.client && H.mind)
+					var/choice = tgui_input_list(H, "Choose your path", "Beasts of the North", list("The Wolf, Plotting", "The Spider, Rising"))
+					if(choice == "The Spider, Rising")
+						outfit.neck = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/spider // TA EDIT END
 		if("Naledi")
 			outfit.change_origin(H, /datum/virtue/origin/naledi) //so you get the mask pick + it just makes sense.
 

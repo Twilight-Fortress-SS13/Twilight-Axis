@@ -203,12 +203,19 @@
 			var/self_points = FLOOR((STACON + STASTR)/2, 1)
 			var/target_points = FLOOR((L.STACON + L.STASTR)/2, 1)
 
+			src.log_message("charged into [key_name(M)]", LOG_ATTACK, color="red")  // TA edit
+			M.log_message("has been charged by [key_name(src)]", LOG_ATTACK, color="red") // TA edit
+
 			switch(sprint_distance)
 				// Point blank
 				if(0 to 1)
-					self_points -= 99
-					instafail = TRUE
-					fail_reason = "no headstart"
+					if(HAS_TRAIT(src, TRAIT_BIGGUY))
+						stamina_add(30)
+						self_points -= 4
+					else
+						self_points -= 99
+						instafail = TRUE
+						fail_reason = "no headstart"
 				// One to two tile between the people
 				if(2 to 3)
 					self_points -= 2
@@ -223,12 +230,21 @@
 			var/list/obj/item/user_inhand = get_held_items()
 			var/list/obj/item/target_inhand = L.get_held_items()
 
+			var/user_shield_bonus = FALSE
 			for(var/obj/I in user_inhand)
 				if(istype(I, /obj/item/rogueweapon/shield))
-					self_points += 2
+					user_shield_bonus = TRUE
+					break
+			if(user_shield_bonus || HAS_TRAIT(src, TRAIT_BIGGUY))
+				self_points += 2
+
+			var/target_shield_bonus = FALSE
 			for(var/obj/I in target_inhand)
 				if(istype(I, /obj/item/rogueweapon/shield))
-					target_points += 2
+					target_shield_bonus = TRUE
+					break
+			if(target_shield_bonus || HAS_TRAIT(L, TRAIT_BIGGUY))
+				target_points += 2
 
 			// Randomize con roll from -1 to +1 to make it less consistent
 			self_points += rand(-1, 1)
@@ -773,10 +789,6 @@
 		updatehealth()
 //		if(!whispered)
 //			to_chat(src, span_userdanger("I have given up life and succumbed to death."))
-
-		var/word_input = stripped_input(src, "Your parting words? Leave empty if you will.", "Last Words")
-		if(word_input)
-			say(word_input)
 		death()
 
 /mob/living/restrained(ignore_grab)
@@ -1277,6 +1289,15 @@
 	else if(mobility_flags & MOBILITY_MOVE)
 		if(on_fire)
 			resist_fire() //stop, drop, and roll
+		else if(has_status_effect(/datum/status_effect/leash_pet))
+			if(istype(src, /mob/living/carbon))
+				src:resist_leash()
+		else if(last_special <= world.time)
+			resist_restraints() //trying to remove cuffs.
+
+	else if(mobility_flags & MOBILITY_MOVE)
+		if(on_fire)
+			resist_fire() //stop, drop, and roll
 		else if(last_special <= world.time)
 			resist_restraints() //trying to remove cuffs.
 			var/datum/component/riding/human/riding_datum = GetComponent(/datum/component/riding/human)
@@ -1426,8 +1447,9 @@
 		if(!HAS_TRAIT(src, TRAIT_GARROTED))
 			combat_modifier -= 0.3
 		else
+			combat_modifier -= 0.15 // garrote is always harder to escape than a regular grab
 			if(!src.mind)
-				combat_modifier -= 0.3
+				combat_modifier -= 0.3 // mindless victims are even less capable of escaping
 			if(HAS_TRAIT(L, TRAIT_BLACKBAGGER))
 				combat_modifier -= 0.3
 				if(HAS_TRAIT(src, TRAIT_BAGGED))
@@ -2234,12 +2256,14 @@
 			AT.get_remote_view_fullscreens(src)
 		else
 			clear_fullscreen("remote_view", 0)
+		client?.update_particle_weather_parallax()
+		client?.update_particle_weather_world_effect()
 
 GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 
 /proc/build_sight_trait_signals()
 	. = list()
-	for(var/trait in list(TRAIT_DARKVISION, TRAIT_NITEVISION, TRAIT_NOCSHADES, TRAIT_GILDED_SIGHT, TRAIT_THERMAL_VISION, TRAIT_XRAY_VISION, TRAIT_ZIZOSIGHT, TRAIT_BLIND))
+	for(var/trait in list(TRAIT_DARKVISION, TRAIT_NITEVISION, TRAIT_NOCSHADES, TRAIT_GILDED_SIGHT, TRAIT_THERMAL_VISION, TRAIT_XRAY_VISION, TRAIT_ZIZOSIGHT, TRAIT_BLIND, TRAIT_VOLF)) //TA EDIT VOLF
 		. += SIGNAL_ADDTRAIT(trait)
 		. += SIGNAL_REMOVETRAIT(trait)
 
@@ -2693,6 +2717,8 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	else
 		to_chat(src, message)
 	animate(client, pixel_x = world.icon_size*_x, pixel_y = world.icon_size*_y, ttime)
+	client.set_particle_weather_parallax_camera_offset(world.icon_size*_x, world.icon_size*_y, ttime)
+	client.set_particle_weather_world_camera_offset(world.icon_size*_x, world.icon_size*_y, ttime)
 //	RegisterSignal(src, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(stop_looking))
 	update_cone_show()
 
@@ -2740,10 +2766,14 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 		return
 	if(!client.pixel_x && !client.pixel_y && client.perspective == MOB_PERSPECTIVE && client.eye == client.mob)
 		return
-	animate(client, pixel_x = 0, pixel_y = 0, 2, easing = SINE_EASING)
-	if(client)
+	if(client.pixel_x || client.pixel_y) // TA EDIT START
+		animate(client, pixel_x = 0, pixel_y = 0, 2, easing = SINE_EASING)
 		client.pixel_x = 0
 		client.pixel_y = 0
+	if(client.particle_weather_parallax_camera_offset_x || client.particle_weather_parallax_camera_offset_y)
+		client.set_particle_weather_parallax_camera_offset(0, 0, 2, SINE_EASING)
+	if(client.particle_weather_world_camera_offset_x || client.particle_weather_world_camera_offset_y)
+		client.set_particle_weather_world_camera_offset(0, 0, 2, SINE_EASING) // TA EDIT END
 	if(isdullahan(src))
 		var/mob/living/carbon/human/human = src
 		var/obj/item/organ/dullahan_vision/vision = human.getorganslot(ORGAN_SLOT_HUD)
@@ -2774,6 +2804,10 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	if(isnull(offered_to) || isnull(offered_item))
 		stack_trace("no offered_to or offered_item in offer_item()")
 		return
+
+	if(offered_to.surrendering) // TA EDIT START
+		to_chat(src, span_warning("[offered_to] cannot take items while surrendering."))
+		return FALSE // TA EDIT END
 
 	var/time_left = COOLDOWN_TIMELEFT(src, offer_cooldown)
 
@@ -2847,6 +2881,12 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	update_a_intents()
 
 /mob/living/proc/try_accept_offered_item(mob/living/offerer, obj/offered_item, stealthy)
+	if(surrendering) // TA EDIT START
+		to_chat(src, span_warning("I cannot take items while surrendering."))
+		to_chat(offerer, span_warning("[src] cannot take items while surrendering."))
+		offerer.stop_offering_item()
+		return FALSE // TA EDIT END
+
 	if(get_active_held_item())
 		to_chat(src, span_warning("I need a free hand to take it!"))
 		return FALSE
@@ -2912,3 +2952,5 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 ///the humanmob version of this proc accounts for hag names. in general, use real_name directly when you want to use it INTERNALLY. use get_unmasked_name if you want to display someone's "real name" to players
 /mob/living/proc/get_unmasked_name()
 	return real_name
+/mob/living/proc/resist_leash()
+	return

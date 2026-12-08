@@ -165,7 +165,7 @@
 		return FALSE
 
 	user.visible_message(span_blue("<i>[user] makes a beckoning gesture at [T] as a white fog swirls momentarily!</i>"))
-	user.say(pick("The Dreamer commands you, splash forth.","By Abyssor's will, spring forth.","Splash forth.","Come hither, abyssals.","Leap in Abyssor's name.","I call to you, denizens of the depths."), language = /datum/language/common)
+	user.say(user.regionalize_miracle_invocation(pick("The Dreamer commands you, splash forth.","By Abyssor's will, spring forth.","Splash forth.","Come hither, abyssals.","Leap in Abyssor's name.","I call to you, denizens of the depths.")), language = /datum/language/common) // TA EDIT
 
 	var/cost = devotion_cost + (streak * (miracleskill/2))
 	H.devotion.devotion -= cost
@@ -274,8 +274,12 @@
 	sound = 'sound/magic/abyssor_splash.ogg'
 	associated_skill = /datum/skill/magic/holy
 	antimagic_allowed = FALSE
+	// TA REMOVAL START - Second Wind now casted without invocation
+	/*
 	invocations = list("What is drowned shall rise anew!")
 	invocation_type = "shout"
+	*/
+	// TA REMOVAL END
 	recharge_time = 2 MINUTES
 	devotion_cost = 30
 	miracle = TRUE
@@ -507,11 +511,18 @@
 	. = ..()
 	var/turf/T = get_turf(targets[1])
 	if(isopenturf(T))
-		if(!user.mind.has_spell(/datum/action/cooldown/spell/minion_order))
-			user.mind.AddSpell(new /datum/action/cooldown/spell/minion_order)
+		if(!("[user.mind.current.real_name]_faction" in user.faction)) // TA EDIT START
+			user.faction |= "[user.mind.current.real_name]_faction"
+		if(!user.mind.has_spell(/datum/action/cooldown/spell/gravemark/abyssor))
+			user.mind.AddSpell(new /datum/action/cooldown/spell/gravemark/abyssor)
+		if(!user.mind.has_spell(/datum/action/cooldown/spell/minion_order/abyssor))
+			user.mind.AddSpell(new /datum/action/cooldown/spell/minion_order/abyssor)
 		QDEL_NULL(summoned)
-		summoned = new /mob/living/simple_animal/hostile/retaliate/rogue/mossback(T, user, townercrab)
-		return TRUE
+		summoned = new /mob/living/simple_animal/hostile/retaliate/rogue/mossback/summoned_abyssor(T, user, townercrab)
+		if(ishuman(user))
+			var/mob/living/carbon/human/H = user
+			H.apply_abyssor_mossback_mode(summoned)
+		return TRUE // TA EDIT END
 	else
 		to_chat(user, span_warning("The targeted location is blocked. My call fails to draw a mossback."))
 		return FALSE
