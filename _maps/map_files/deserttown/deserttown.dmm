@@ -11666,6 +11666,10 @@
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
+"bXZ" = (
+/obj/structure/table/wood/fancy/red,
+/turf/open/floor/rogue/deserttile,
+/area/rogue/under/dungeon/desertgraggar)
 "bYd" = (
 /obj/machinery/light/rogue/candle/weak/l,
 /obj/structure/stairs{
@@ -289876,7 +289880,7 @@ nWq
 haX
 haX
 sGa
-kad
+bXZ
 kad
 haX
 haX
@@ -294868,7 +294872,7 @@ nWq
 haX
 haX
 kad
-kad
+bXZ
 sGa
 haX
 haX
