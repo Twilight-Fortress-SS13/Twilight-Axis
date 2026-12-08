@@ -152,6 +152,19 @@
 		),
 	)
 
+/datum/class_choice/gronn_heavy_weapon // TA EDIT START
+	name = "Weapon"
+	options = list(
+		"Maul" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/maul,
+		),
+		"Oath" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/oath,
+		),
+	) // TA EDIT END
+
 /datum/advclass/mercenary/gronn_heavy
 	name = "Fjall Járnklæddur"
 	tutorial = "Even within Fjall, few bear witness to the Horned Visages of the Járnklæddur; Ironclad warriors who stand against the undead armies that rise out of the 'Red Blizzard'. Those who do not have the blessing of the Iskarn Shamans within the Northern Empty oft-seek the protection of the Járnklæddur, despite their steep costs."
@@ -159,7 +172,10 @@
 
 	maximum_possible_slots = 1 //Hopefully this works.
 	outfit = /datum/outfit/job/roguetown/mercenary/gronn_heavy
-	subclass_choices = list(/datum/class_choice/ta_gronn_talisman) // TA EDIT
+	subclass_choices = list(
+		/datum/class_choice/gronn_heavy_weapon,
+		/datum/class_choice/ta_gronn_talisman, // TA EDIT
+	)
 	class_select_category = CLASS_CAT_GRONN
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BULWARK)
 	traits_applied = list(TRAIT_HEAVYARMOR)
@@ -201,17 +217,7 @@
 	cloak = /obj/item/clothing/cloak/volfmantle			//Aura farming.
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron/gronn //Weakspot. //TA EDIT
 	pants = /obj/item/clothing/under/roguetown/platelegs/iron/gronn
-	if(H.mind) //TA EDIT START
-		var/weapons = list("Maul", "Oath")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		switch(weapon_choice)
-			if("Maul")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/mace/maul
-			if("Oath")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/stoneaxe/oath
-	neck = /obj/item/clothing/neck/roguetown/bevor/iron/gronn //Their weakspot. Go replace it if you're a chud I guess //TA EDIT END
+	neck = /obj/item/clothing/neck/roguetown/bevor/iron/gronn //Their weakspot. Go replace it if you're a chud I guess // TA EDIT
 	backl = /obj/item/storage/backpack/rogue/satchel/black
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
 	belt = /obj/item/storage/belt/rogue/leather
