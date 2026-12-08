@@ -266,7 +266,7 @@
 
 /datum/class_choice/ta_wretch_heretic_monk_weapon/disgraced
 	name = "Disgraced Disciple Weapon"
-	requires = list("Monk Subtype" = "Disgraced Disciple")
+	requires = list("Monk Subtype" = "Disgraced Disciple (Natural Armor)")
 
 /datum/class_choice/ta_wretch_heretic_monk_weapon/disgraced/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
 	. = ..()
