@@ -2,6 +2,7 @@
 	name = "Guds Klør"
 	tutorial = "You are a Shaman of the Fjall, The Northern Empty. Your rituals call elder spirits and Gods through violence and ordinances which was forbidden even by your brothers"
 	outfit = /datum/outfit/job/roguetown/wretch/gudsklor
+	subclass_choices = list(/datum/class_choice/ta_atgervi_shaman_path, /datum/class_choice/ta_gronn_talisman)
 	category_tags = list(CTAG_WRETCH)
 	class_select_category = CLASS_CAT_CLERIC
 	maximum_possible_slots = 2
@@ -35,24 +36,6 @@
 	to_chat(H, span_warning("You are a Shaman of the Fjall, The Northern Empty. Your rituals call elder spirits and Gods through violence and ordinances which was forbidden even by your brothers."))
 	H.mind?.current.faction += "[H.name]_faction"
 	H.dna.species.soundpack_m = new /datum/voicepack/male/warrior()
-	var/is_miracles = FALSE
-	if(H.mind)
-		var/paths = list("Spiritism", "Miracles")
-		var/path_choice = input(H, "Choose your path", "YOUR CALLING") as anything in paths
-		is_miracles = (path_choice == "Miracles")
-	if(is_miracles)
-		var/datum/devotion/C = new /datum/devotion(H, H.patron)
-		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)	//Capped to T2 miracles, same as the old commented-out Atgervi Shaman.
-		H.adjust_skillrank_up_to(/datum/skill/magic/holy, SKILL_LEVEL_JOURNEYMAN, TRUE)
-		if(H.patron?.type == /datum/patron/inhumen/zizo)
-			H.mind?.AddSpell(new /datum/action/cooldown/spell/minion_order)
-			H.mind?.AddSpell(new /datum/action/cooldown/spell/gravemark)
-	else
-		H.adjust_skillrank_up_to(/datum/skill/craft/spiritism, SKILL_LEVEL_MASTER, TRUE)
-		if(H.mind)
-			for(var/recipe_type in shamanic_totem_block_recipe_types)
-				H.mind.teach_crafting_recipe(recipe_type)
-		H.grant_shamanic_totem_verbs(TRUE)
 
 	head = /obj/item/clothing/head/roguetown/helmet/leather/shaman_hood
 	gloves = /obj/item/clothing/gloves/roguetown/angle/gronnfur
@@ -67,16 +50,7 @@
 
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
-			if(H.mind)
-				var/talismans = list("The Wolf, Plotting", "The Spider, Rising")
-				var/talismanschoice = input(H, "Choose your path", "Beasts of the North") as anything in talismans
-				switch(talismanschoice)
-					if("The Wolf, Plotting")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn
-					if("The Spider, Rising")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/spider
-			else
-				id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn
+			id = H.get_gronn_amulet() || /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn
 		if(/datum/patron/inhumen/graggar)
 			id = /obj/item/clothing/neck/roguetown/psicross/inhumen/graggar/gronn
 		if(/datum/patron/inhumen/matthios)
@@ -107,15 +81,23 @@
 		if("Headbutt - Vulnerable Debuff")
 			H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/headbutt)
 	*/
-	var/crimes = list("I'm nobody", "They fear me")
-	var/crimeschoice = input(H, "Who is me", "How much have I done?") as anything in crimes
-	switch(crimeschoice)
-		if("I'm nobody")
-			GLOB.excommunicated_players += H.real_name
-			H.put_in_hands(new /obj/item/rogueweapon/handclaw/gronn)
-			H.put_in_hands(new /obj/item/rogueweapon/handclaw/gronn)
-		if("They fear me")
-			to_chat(H, span_red("Они ничтожны, как и их боги. Этими когтями я разорву их словно шавок!"))
-			wretch_select_bounty(H)
-			H.put_in_hands(new /obj/item/rogueweapon/handclaw/steel)
-			H.put_in_hands(new /obj/item/rogueweapon/handclaw/steel)
+	if(H.mind)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/gudsklor(H, src)
+
+/datum/wanted_bounty/wretch/ta_optional/gudsklor
+	parent_type = /datum/wanted_bounty/wretch/ta_optional/excommunicated
+	var/datum/outfit/outfit
+
+/datum/wanted_bounty/wretch/ta_optional/gudsklor/New(mob/living/carbon/human/H, datum/outfit/outfit)
+	..(H)
+	src.outfit = outfit
+
+/datum/wanted_bounty/wretch/ta_optional/gudsklor/apply_unknown(mob/living/carbon/human/H)
+	..()
+	outfit.r_hand = /obj/item/rogueweapon/handclaw/gronn
+	outfit.l_hand = /obj/item/rogueweapon/handclaw/gronn
+
+/datum/wanted_bounty/wretch/ta_optional/gudsklor/apply_wanted_bonus(mob/living/carbon/human/H, list/answers)
+	to_chat(H, span_red("Они ничтожны, как и их боги. Этими когтями я разорву их словно шавок!"))
+	outfit.r_hand = /obj/item/rogueweapon/handclaw/steel
+	outfit.l_hand = /obj/item/rogueweapon/handclaw/steel

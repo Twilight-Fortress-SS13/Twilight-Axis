@@ -6,6 +6,9 @@
 			var/list/data = .[id]
 			if(data[MOVESPEED_DATA_INDEX_FLAGS] & IGNORE_NOSLOW)
 				.[id] = data
+	var/datum/status_effect/buff/ta_tyrants_fall/freedom = has_status_effect(/datum/status_effect/buff/ta_tyrants_fall) // TA EDIT START
+	if(length(considering) && freedom)
+		. = freedom.filter_movespeed_modifiers(considering) // TA EDIT END
 
 /mob/living/carbon/human/update_equipment_speed_mods()
 	worn_ac_dirty = TRUE
@@ -13,10 +16,14 @@
 	update_move_intent_slowdown()
 
 /mob/living/carbon/human/get_effective_speed()
+	var/speed = STASPD // TA EDIT START
+	var/datum/status_effect/buff/ta_tyrants_fall/freedom = has_status_effect(/datum/status_effect/buff/ta_tyrants_fall)
+	if(freedom)
+		speed = freedom.get_protected_speed(src)
 	var/cap = get_ac_speed()
-	if(cap && STASPD > cap)
+	if(cap && speed > cap)
 		return cap
-	return STASPD
+	return speed // TA EDIT END
 
 /mob/living/carbon/human/proc/get_ac_speed()
 	if(HAS_TRAIT(src, TRAIT_ARMOR_NOSPDCAP))
