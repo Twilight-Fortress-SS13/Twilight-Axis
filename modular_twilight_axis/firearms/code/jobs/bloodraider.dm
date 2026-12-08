@@ -147,15 +147,14 @@
 
 /datum/class_choice/bloodraider_travelboon
 	name = "Travelboon"
-	desc = "THE ROAD ABOVE IS LONG. CHOOSE HOW THE WEB CARRIES YOU."
+	desc = "ROAM ABROAD AND ROAM FAR."
 	options = list(
-		"Webbound Saddle" = list(
+		"Spidertamer" = list(
 			"virtues" = list(/datum/virtue/utility/riding),
-			"desc" = "A tameable spider mount, bound to your saddle by the priestesses",
+			"desc" = "Tameable Spider Mount",
 		),
-		"Deeproad Stride" = list(
+		"Shroomwalker" = list(
 			"skills" = list(/datum/skill/misc/athletics = SKILL_LEVEL_MASTER),
-			"desc" = "No mount, only legs that learned to run in the dark",
 		),
 	)
 
