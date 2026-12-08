@@ -1811,6 +1811,7 @@
 	pixel_y = 7;
 	pixel_x = 6
 	},
+/obj/structure/roguemachine/withdraw,
 /turf/open/floor/rogue/tile/harem1,
 /area/rogue/indoors/town/desert)
 "aqr" = (
@@ -28430,15 +28431,11 @@
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/outdoors/desert)
 "eMs" = (
-/obj/structure/closet/crate/roguecloset/inn{
-	keylock = 1;
-	locked = 1;
-	lockid = "sheriff"
-	},
 /obj/item/legwears/silk/random,
 /obj/item/clothing/cloak/poncho/fancycoat,
 /obj/item/clothing/head/roguetown/turban/fancypurple,
 /obj/item/clothing/under/roguetown/sirwal/fancy/random,
+/obj/structure/closet/crate/roguecloset/inn,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/desert)
 "eMt" = (
@@ -28618,6 +28615,10 @@
 	},
 /obj/item/kitchen/fork,
 /obj/item/kitchen/fork,
+/obj/structure/roguemachine/withdraw{
+	pixel_x = 32;
+	pixel_y = 0
+	},
 /turf/open/floor/rogue/tile/brownbrick{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
@@ -35390,6 +35391,15 @@
 	},
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/shelter/desertdeep)
+"fVu" = (
+/obj/structure/roguemachine/withdraw{
+	pixel_x = -32;
+	pixel_y = 0
+	},
+/turf/open/floor/rogue/tile/brownbrick{
+	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
+	},
+/area/rogue/indoors/town/desert)
 "fVx" = (
 /obj/structure/table/wood/fancy/red,
 /obj/item/natural/feather/infernal,
@@ -52634,6 +52644,10 @@
 "iJF" = (
 /obj/structure/table/wood/large_table/north_east,
 /obj/item/reagent_containers/glass/bucket,
+/obj/structure/roguemachine/withdraw{
+	pixel_x = -32;
+	pixel_y = 0
+	},
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/town/desert)
 "iJG" = (
@@ -53874,6 +53888,13 @@
 /obj/machinery/light/rogue/firebowl/stump,
 /turf/open/floor/rogue/greenstone,
 /area/rogue/under/town/sewer/alashur)
+"iUx" = (
+/obj/structure/roguemachine/withdraw{
+	pixel_x = -32;
+	pixel_y = 0
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/desert)
 "iUy" = (
 /obj/structure/fluff/railing/border,
 /obj/structure/fluff/railing/border/north,
@@ -64941,6 +64962,13 @@
 /obj/structure/flora/roguegrass/crimson/green,
 /turf/open/floor/rogue/grassred,
 /area/rogue/outdoors/desertzoomerzone)
+"kNP" = (
+/obj/structure/roguemachine/withdraw{
+	pixel_x = 32;
+	pixel_y = 0
+	},
+/turf/open/floor/rogue/deserttile,
+/area/rogue/indoors/town/desert)
 "kNR" = (
 /obj/structure/drape/zybantine,
 /turf/open/floor/rogue/ruinedwood,
@@ -68272,6 +68300,13 @@
 /obj/machinery/light/rogue/candle,
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/town/basement/desert)
+"lqx" = (
+/obj/structure/roguemachine/withdraw{
+	pixel_x = 32;
+	pixel_y = 0
+	},
+/turf/open/floor/rogue/tile/harem1,
+/area/rogue/indoors/town/desert)
 "lqB" = (
 /obj/structure/bars,
 /turf/open/floor/rogue/metal/barograte,
@@ -87724,6 +87759,12 @@
 "owN" = (
 /turf/open/floor/rogue/ruinedwood/platform,
 /area/rogue/under/cavewet/ancientlibrary)
+"owO" = (
+/obj/machinery/light/rogue/torchholder/r{
+	dir = 1
+	},
+/turf/open/floor/rogue/lightpath,
+/area/rogue/outdoors/town/roofs/desert)
 "oxd" = (
 /obj/effect/decal/cleanable/debris,
 /obj/item/natural/glass_shard{
@@ -121230,11 +121271,6 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "tTo" = (
-/obj/structure/closet/crate/roguecloset/inn{
-	keylock = 1;
-	locked = 1;
-	lockid = "sheriff"
-	},
 /obj/item/legwears/silk/random,
 /obj/item/clothing/cloak/poncho/fancycoat,
 /obj/item/clothing/head/roguetown/turban/fancypurple,
@@ -121242,6 +121278,7 @@
 /obj/machinery/light/rogue/candle/green{
 	pixel_y = -32
 	},
+/obj/structure/closet/crate/roguecloset/inn,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/desert)
 "tTr" = (
@@ -122683,6 +122720,7 @@
 	},
 /obj/item/cooking/pan,
 /obj/machinery/light/rogue/oven/west,
+/obj/structure/roguemachine/withdraw,
 /turf/open/floor/rogue/tile/harem1,
 /area/rogue/indoors/town/desert)
 "ufq" = (
@@ -124272,6 +124310,12 @@
 	},
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/town/sewer/alashur)
+"usG" = (
+/obj/structure/roguemachine/withdraw,
+/turf/open/floor/rogue/tile/brownbrick{
+	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
+	},
+/area/rogue/indoors/town/desert)
 "usP" = (
 /obj/structure/mineral_door/wood/donjon/stone{
 	locked = 1;
@@ -472953,7 +472997,7 @@ dQA
 dQA
 jik
 atX
-qGE
+usG
 jPo
 lYb
 qGE
@@ -478892,7 +478936,7 @@ xdD
 atX
 ccc
 cRl
-qGE
+fVu
 mxq
 atX
 jrl
@@ -497543,7 +497587,7 @@ atX
 atX
 wLw
 vFC
-jPo
+kNP
 jPo
 jDL
 xoy
@@ -584682,7 +584726,7 @@ nHj
 nUb
 atX
 gcB
-dct
+kFh
 kFh
 kFh
 kFh
@@ -589585,7 +589629,7 @@ vBS
 atX
 nXa
 nXa
-nXa
+iUx
 qmm
 ixO
 fHG
@@ -590508,7 +590552,7 @@ bpQ
 bpQ
 atX
 xvV
-nyZ
+lqx
 ovh
 wSK
 iUn
@@ -593593,7 +593637,7 @@ rlI
 vTa
 vTa
 atX
-ofc
+lFP
 gwG
 atX
 kAH
@@ -706540,7 +706584,7 @@ wbJ
 vTa
 vBS
 edy
-vBS
+owO
 atX
 otB
 ogZ
