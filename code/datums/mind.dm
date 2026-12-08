@@ -255,7 +255,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 				M.known_people[H.real_name]["FBDAY"] = H.birthday_day // TA EDIT
 				if(ishuman(M.current))
 					var/mob/living/carbon/human/C = M.current
-					var/heretic_text = C.get_heretic_symbol(H)
+					var/heretic_text = H.get_heretic_symbol(C) // TA EDIT
 					if (heretic_text)
 						M.known_people[H.real_name]["FHERESY"] = heretic_text
 
