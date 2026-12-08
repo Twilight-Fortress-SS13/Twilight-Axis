@@ -17,7 +17,9 @@
 		STATKEY_WIL = 1, //2
 		STATKEY_STR = 2, //(4) Should give minimum required stats to use Zweihander
 		STATKEY_PER = 1, //2
+		//STATKEY_INT = 2(3)
 		STATKEY_SPD = -1 //They get heavy armor now + sword option; so lower speed.
+		//Added numbers from discipline as well, so it's easier to know what to balance if needed.
 	)
 	subclass_skills = list(
 		/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
@@ -39,6 +41,7 @@
 /datum/outfit/job/roguetown/mercenary/grenzelhoft/pre_equip(mob/living/carbon/human/H)
 	..()
 	to_chat(H, span_warning("You are a Doppelsoldner - \"Double-pay Mercenary\" - an experienced frontline swordsman trained by the Zenitstadt fencing guild."))
+	H.mind?.AddSpell(/obj/effect/proc_holder/spell/self/grenzel_discipline)
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
@@ -87,11 +90,12 @@
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	traits_applied = list(TRAIT_HEAVYARMOR)
 	subclass_stats = list(
-		STATKEY_STR = 2,//same str, worse end, more speed - actually a good tradeoff, now.
-		STATKEY_CON = 2,
-		STATKEY_WIL = 2,
-		STATKEY_SPD = 1,
-		STATKEY_PER = -1
+		STATKEY_STR = 2,//(4) same str, worse end, more speed - actually a good tradeoff, now.
+		STATKEY_CON = 1,
+		STATKEY_WIL = 1,//(2)
+		STATKEY_PER = 1//(2)
+		//STATKEY_INT = 2
+		//Added numbers from discipline as well, so it's easier to know what to balance if needed.
 	)
 	subclass_skills = list(
 		/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
@@ -112,6 +116,7 @@
 /datum/outfit/job/roguetown/mercenary/grenzelhoft_halberdier/pre_equip(mob/living/carbon/human/H)
 	..()
 	to_chat(H, span_warning("You're an experienced soldier skilled in the use of polearms and axes. Your equals make up the bulk of the mercenary guild's forces."))
+	H.mind?.AddSpell(/obj/effect/proc_holder/spell/self/grenzel_discipline)
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
