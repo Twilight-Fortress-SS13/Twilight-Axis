@@ -109,7 +109,7 @@
 			H.adjust_skillrank(/datum/skill/misc/lockpicking, 1, TRUE)
 			// TA ADDITION END
 		if(/datum/patron/inhumen/baotha)
-			H.cmode_music = sound("modular_twilight_axis/sound/music/combat/combat_baotha_new.ogg") // TA
+			H.cmode_music = sound("modular_twilight_axis/sound/music/combat/combat_baotha_new.ogg") // TA EDIT
 			H.equip_to_slot_or_del(new /obj/item/clothing/neck/roguetown/psicross/inhumen/baotha, SLOT_RING, TRUE)
 			H.change_stat(STATKEY_INT, 1)
 			H.change_stat(STATKEY_PER, 3)
@@ -318,7 +318,7 @@
 			H.adjust_skillrank(/datum/skill/misc/lockpicking, 1, TRUE)
 			// TA ADDITION END
 		if(/datum/patron/inhumen/baotha)
-			H.cmode_music = sound("modular_twilight_axis/sound/music/combat/combat_baotha_new.ogg") // TA
+			H.cmode_music = sound("modular_twilight_axis/sound/music/combat/combat_baotha_new.ogg") // TA EDIT
 			H.equip_to_slot_or_del(new /obj/item/clothing/neck/roguetown/psicross/inhumen/baotha, SLOT_RING, TRUE)
 			// TA ADDITION START - ADDS SKILLRANK BONUSES TO OTHER PATRONS
 			H.adjust_skillrank(/datum/skill/misc/medicine, 1, TRUE)

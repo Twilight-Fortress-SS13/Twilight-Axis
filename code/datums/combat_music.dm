@@ -350,19 +350,6 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 	credits = "T87-Sulfurhead - Love Within You (Rough Mix) (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list(sound("sound/music/combat_baotha.ogg"))
 
-/datum/combat_music/heretic_baotha_new //TA EDIT
-	name = "Heretic - Baotha new"
-	desc = "MY LIFE FOR FIGHTS!!!"
-	shortname = "Baotha new"
-	credits = "Aiobahn +81 - OMEN (https://www.youtube.com/watch?v=tjLqlpcyf_4)"
-	musicpath = list(sound("modular_twilight_axis/sound/music/combat/combat_baotha_new.ogg"))
-
-/datum/combat_music/heretic_herald_of_salvation //TA EDIT
-	name = "Heretic - Herald of salvation"
-	desc = "This music is radiate SALVATION!!!"
-	shortname = "Herald of salvation"
-	musicpath = list(sound("modular_twilight_axis/sound/music/combat/combatheraldprogress.ogg"))
-
 /datum/combat_music/iconoclast
 	name = "Iconoclast"
 	desc = "THE FREE GOD REBUKES, YOUR FINAL TRANSACTION!"
