@@ -1276,10 +1276,47 @@ GLOBAL_VAR(build_rsc_url) // TA EDIT
 		//Precache the client with all other assets slowly, so as to not block other browse() calls
 		if (CONFIG_GET(flag/asset_simple_preload))
 			addtimer(CALLBACK(SSassets.transport, TYPE_PROC_REF(/datum/asset_transport, send_assets_slow), src, SSassets.transport.preload), 5 SECONDS)
+		else if(CONFIG_GET(flag/asset_tgui_preload)) // TA EDIT
+			addtimer(CALLBACK(src, PROC_REF(ta_preload_tgui_assets)), rand(45, 75) * 1 SECONDS) // TA EDIT
 
 		addtimer(CALLBACK(src, PROC_REF(ccg_migrate_saved_card_deck)), 3 SECONDS)
 
 		// NOTE: Preload_vox was removed because we do not have vox
+
+/client/proc/ta_preload_tgui_assets() // TA EDIT START
+	var/static/list/asset_types = list(
+		/datum/asset/simple/tgui,
+		/datum/asset/simple/namespaced/fontawesome,
+		/datum/asset/simple/namespaced/tgfont,
+		/datum/asset/json/icon_ref_map,
+		/datum/asset/json/preferences,
+		/datum/asset/simple/webworkers,
+		/datum/asset/simple/headshot_imgs,
+	)
+	var/list/files = list()
+	for(var/asset_type in asset_types)
+		var/datum/asset/asset = GLOB.asset_datums[asset_type]
+		if(istype(asset, /datum/asset/simple))
+			var/datum/asset/simple/simple_asset = asset
+			for(var/asset_name in simple_asset.assets)
+				files[asset_name] = simple_asset.assets[asset_name]
+		else if(istype(asset, /datum/asset/json))
+			var/datum/asset/json/json_asset = asset
+			var/asset_name = "[json_asset.name].json"
+			if(SSassets.cache[asset_name])
+				files[asset_name] = SSassets.cache[asset_name]
+
+	for(var/asset_name in files)
+		if(QDELETED(src) || !CONFIG_GET(flag/asset_tgui_preload) || CONFIG_GET(flag/asset_simple_preload) || SSassets.transport.type != /datum/asset_transport)
+			return
+		for(var/window_id in tgui_windows)
+			var/datum/tgui_window/window = tgui_windows[window_id]
+			if(window?.pooled && window.locked && (!window.is_ready() || !window.locked_by?.initialized))
+				return
+		var/list/single_asset = list()
+		single_asset[asset_name] = files[asset_name]
+		if(SSassets.transport.send_assets(src, single_asset))
+			sleep(2 SECONDS) // TA EDIT END
 
 //Hook, override it to run code when dir changes
 //Like for /atoms, but clients are their own snowflake FUCK
