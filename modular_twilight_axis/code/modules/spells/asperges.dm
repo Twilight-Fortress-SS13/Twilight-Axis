@@ -272,7 +272,7 @@
 
 	var/datum/patron/old_patron = new_convert.patron
 
-	caster.say("Embrace the truth; PSYDON lyves!!")
+	caster.say(caster.regionalize_miracle_invocation("Embrace the truth; PSYDON lyves!!"))
 
 	if(istype(old_patron, /datum/patron/inhumen))
 		REMOVE_TRAIT(new_convert, TRAIT_HERESIARCH, TRAIT_GENERIC)
@@ -296,11 +296,11 @@
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/gravemark)
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_order)
 
-		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_blast))
-			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast)
+		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_bolt))
+			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt)
 
-		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_blast/inhumen))
-			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast/inhumen)
+		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen))
+			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 
 		new_convert.devotion.Destroy()
 

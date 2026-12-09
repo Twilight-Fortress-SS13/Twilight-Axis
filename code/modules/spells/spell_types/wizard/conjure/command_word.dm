@@ -304,9 +304,9 @@
 	new /obj/effect/temp_visual/explosion(epicenter)
 	new /obj/effect/temp_visual/fire_pillar(epicenter)
 	playsound(epicenter, pick('sound/misc/explode/explosionclose (1).ogg', 'sound/misc/explode/explosionclose (2).ogg', 'sound/misc/explode/explosionclose (3).ogg'), 100, TRUE)
-	for(var/turf/T in range(1, epicenter))
+	for(var/turf/T in ta_oneway_magic_range(1, epicenter)) // TA EDIT
 		new /obj/effect/temp_visual/dragonfire(T)
-		new /obj/effect/curtain_fire(T, curtain_life, caster)
+		new /obj/effect/curtain_fire(T, curtain_life, caster, null, 1)
 		for(var/mob/living/victim in T)
 			if(victim == summon || victim == caster || victim.stat == DEAD)
 				continue
@@ -382,8 +382,9 @@
 			continue
 		if(!do_teleport(summon, dest, precision = 2, channel = TELEPORT_CHANNEL_MAGIC, forced = TRUE))
 			var/turf/landing = get_teleport_turf(dest, 2)
-			if(landing)
-				summon.forceMove(landing)
+			if(!landing || ta_oneway_blocks_magic(summon, landing)) // TA EDIT START
+				continue
+			summon.forceMove(landing) // TA EDIT END
 		summon.balloon_alert_to_viewers("<font color='#e0a020'>taunt!</font>")
 		summon.emote("warcry")
 		if(summon.ai_controller)

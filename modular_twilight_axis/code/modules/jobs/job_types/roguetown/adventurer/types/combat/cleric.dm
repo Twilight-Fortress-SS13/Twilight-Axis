@@ -1,4 +1,5 @@
 /datum/advclass/cleric/nightblade
+	subclass_choices = list(/datum/class_choice/ta_cleric_nightblade_cover, /datum/class_choice/ta_cleric_nightblade_disguise, /datum/class_choice/ta_cleric_nightblade_weapon)
 	name = "Nightblade"
 	tutorial = "You were too weak to carry armour or heavy blade, but your devoution dragged you to serving Gods. You are knife in shadows and eternal nightblade."
 	outfit = /datum/outfit/job/roguetown/cleric/nightblade
@@ -93,62 +94,6 @@
 			cloak = /obj/item/clothing/cloak/tabard/devotee/psydon
 		else
 			head = /obj/item/clothing/head/roguetown/roguehood
-			var/cloaks = list("Simple", "Undercover")
-			var/cloakchoice = input(H,"Choose your covering", "TAKE UP FASHION") as anything in cloaks
-			switch(cloakchoice)
-				if("Simple")
-					cloak = /obj/item/clothing/cloak/tabard
-				if("Undercover")
-					var/covers = list ("Astrata", "Noc", "Ravox", "Dendor", "Necra", "Abyssor", "Xylix", "Eora", "Pestra", "Malum", "Ten", "Psydon")
-					var/coverchoice = input(H,"Choose your covering", "TAKE UP FASHION") as anything in covers
-					switch(coverchoice)
-						if("Astrata")
-							head = /obj/item/clothing/head/roguetown/roguehood/astrata
-							wrists = /obj/item/clothing/neck/roguetown/psicross/astrata
-							cloak = /obj/item/clothing/cloak/tabard/devotee/astrata
-						if("Noc")
-							head = /obj/item/clothing/head/roguetown/roguehood/nochood
-							wrists = /obj/item/clothing/neck/roguetown/psicross/noc
-							cloak = /obj/item/clothing/cloak/tabard/devotee/noc
-						if("Ravox")
-							head = /obj/item/clothing/head/roguetown/roguehood
-							wrists = /obj/item/clothing/neck/roguetown/psicross/ravox
-							cloak = /obj/item/clothing/cloak/tabard/devotee/ravox
-						if("Dendor")
-							wrists = /obj/item/clothing/neck/roguetown/psicross/dendor
-							cloak = /obj/item/clothing/cloak/tabard/devotee/dendor
-							mask = /obj/item/clothing/head/roguetown/dendormask
-						if("Necra")
-							head = /obj/item/clothing/head/roguetown/necrahood
-							wrists = /obj/item/clothing/neck/roguetown/psicross/necra
-							cloak = /obj/item/clothing/cloak/tabard/devotee/necra
-						if("Abyssor")
-							head = /obj/item/clothing/head/roguetown/roguehood/abyssor
-							wrists = /obj/item/clothing/neck/roguetown/psicross/abyssor
-							cloak = /obj/item/clothing/cloak/tabard/devotee/abyssor
-						if("Xylix")
-							wrists = /obj/item/clothing/neck/roguetown/psicross/xylix
-							cloak = /obj/item/clothing/cloak/tabard/devotee/xylix
-						if("Eora")
-							head = /obj/item/clothing/head/roguetown/eoramask
-							wrists = /obj/item/clothing/neck/roguetown/psicross/eora
-							cloak = /obj/item/clothing/suit/roguetown/shirt/robe/eora
-						if("Pestra")
-							head = /obj/item/clothing/head/roguetown/roguehood/phys
-							wrists = /obj/item/clothing/neck/roguetown/psicross/pestra
-							cloak = /obj/item/clothing/cloak/tabard/crusader/pestra
-						if("Malum")
-							head = /obj/item/clothing/head/roguetown/roguehood
-							wrists = /obj/item/clothing/neck/roguetown/psicross/malum
-							cloak = /obj/item/clothing/cloak/tabard/devotee/malum
-						if("Ten")
-							head = /obj/item/clothing/head/roguetown/roguehood
-							cloak = /obj/item/clothing/cloak/tabard/stabard/crusader/undivided
-							wrists = /obj/item/clothing/neck/roguetown/psicross/undivided
-						if("Psydon")
-							head = /obj/item/clothing/head/roguetown/roguehood
-							cloak = /obj/item/clothing/cloak/tabard/devotee/psydon
-							wrists = /obj/item/clothing/neck/roguetown/psicross
 			if(H.patron?.type == /datum/patron/inhumen/graggar)
 				backpack_contents+= list(/obj/item/clothing/neck/roguetown/psicross/inhumen/graggar)
 			if(H.patron?.type == /datum/patron/inhumen/matthios)
@@ -172,38 +117,6 @@
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_2)
 
-	var/weapons = list("Dagger + Parrying Dagger","Rapier + Parrying Dagger","Recurve Bow + Dagger","Crossbow + Dagger")
-	var/weapon_choice = input(H,"Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-	switch(weapon_choice)
-		if("Dagger + Parrying Dagger")
-			l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
-			r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
-			beltl = /obj/item/rogueweapon/scabbard/sheath
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.change_stat(STATKEY_SPD, 2)
-			H.change_stat(STATKEY_INT, 1)
-			H.change_stat(STATKEY_PER, 1)
-		if("Rapier + Parrying Dagger")
-			l_hand = /obj/item/rogueweapon/sword/rapier
-			r_hand =/obj/item/rogueweapon/huntingknife/idagger/steel/parrying
-			beltl = /obj/item/rogueweapon/scabbard/sword
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.change_stat(STATKEY_SPD, 2)
-			H.change_stat(STATKEY_INT, 1)
-		if("Recurve Bow + Dagger")
-			l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
-			beltl = /obj/item/quiver/arrows
-			r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-			H.change_stat(STATKEY_PER, 2)
-			H.change_stat(STATKEY_SPD, 1)
-			H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_JOURNEYMAN, TRUE)
-		if("Crossbow + Dagger")
-			l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
-			r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-			beltl = /obj/item/quiver/bolt/standard
-			H.change_stat(STATKEY_PER, 2)
-			H.change_stat(STATKEY_SPD, 1)
-			H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_JOURNEYMAN, TRUE)
 
 	// -- Start of section for god specific bonuses --
 	if(H.patron?.type == /datum/patron/divine/undivided)
@@ -260,6 +173,7 @@
 
 //Oblate
 /datum/advclass/cleric/oblate
+	subclass_choices = list(/datum/class_choice/ta_cleric_oblate_facewear)
 	name = "Oblate"
 	tutorial = "The Psydon was struck - and yet endured. You are sworn to mirror His wound. Violence is beneath you; endurance is not. Flesh fails. Faith does not."
 	outfit = /datum/outfit/job/roguetown/adventurer/oblate
@@ -316,14 +230,6 @@
 		/obj/item/flashlight/flare/torch = 1,
 		/obj/item/storage/belt/rogue/pouch/medicine = 1
 		)
-	var/list/facewear = list(
-		"Psydonic Hood" = /obj/item/clothing/head/roguetown/roguehood/psydon/black,
-		"Blessed Blindfold" = /obj/item/clothing/mask/rogue/blindfold/psydon
-	)
-	var/facewear_choice = input(H, "Choose your facewear.", "PSYDON'S VESTMENTS.") as anything in facewear
-	if(!facewear_choice)
-		facewear_choice = "Psydonic Hood"
-	mask = facewear[facewear_choice]
 	if(H.mind)
 		H.mind.RemoveSpell(/datum/action/cooldown/spell/psydon/respite)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/persist)
@@ -348,3 +254,47 @@
 	desc = "You do not strike back; you merely endure, a living monument to His eternal sacrifice."
 	max_integrity = 250
 	repair_time = 30 SECONDS
+
+/datum/class_choice/ta_cleric_nightblade_cover
+	name = "Covering"
+	options = list(
+		"Simple" = list("cloak" = /obj/item/clothing/cloak/tabard),
+		"Undercover" = list(),
+	)
+
+/datum/class_choice/ta_cleric_nightblade_cover/option_allowed(mob/living/carbon/human/H, option)
+	return !(H.patron?.type in list(/datum/patron/divine/undivided, /datum/patron/divine/astrata, /datum/patron/divine/abyssor, /datum/patron/divine/xylix, /datum/patron/divine/dendor, /datum/patron/divine/necra, /datum/patron/divine/pestra, /datum/patron/divine/eora, /datum/patron/divine/noc, /datum/patron/divine/ravox, /datum/patron/divine/malum, /datum/patron/old_god))
+
+/datum/class_choice/ta_cleric_nightblade_disguise
+	name = "Disguise"
+	requires = list("Covering" = "Undercover")
+	options = list(
+		"Astrata" = list("head" = /obj/item/clothing/head/roguetown/roguehood/astrata, "wrists" = /obj/item/clothing/neck/roguetown/psicross/astrata, "cloak" = /obj/item/clothing/cloak/tabard/devotee/astrata),
+		"Noc" = list("head" = /obj/item/clothing/head/roguetown/roguehood/nochood, "wrists" = /obj/item/clothing/neck/roguetown/psicross/noc, "cloak" = /obj/item/clothing/cloak/tabard/devotee/noc),
+		"Ravox" = list("head" = /obj/item/clothing/head/roguetown/roguehood, "wrists" = /obj/item/clothing/neck/roguetown/psicross/ravox, "cloak" = /obj/item/clothing/cloak/tabard/devotee/ravox),
+		"Dendor" = list("wrists" = /obj/item/clothing/neck/roguetown/psicross/dendor, "cloak" = /obj/item/clothing/cloak/tabard/devotee/dendor, "mask" = /obj/item/clothing/head/roguetown/dendormask),
+		"Necra" = list("head" = /obj/item/clothing/head/roguetown/necrahood, "wrists" = /obj/item/clothing/neck/roguetown/psicross/necra, "cloak" = /obj/item/clothing/cloak/tabard/devotee/necra),
+		"Abyssor" = list("head" = /obj/item/clothing/head/roguetown/roguehood/abyssor, "wrists" = /obj/item/clothing/neck/roguetown/psicross/abyssor, "cloak" = /obj/item/clothing/cloak/tabard/devotee/abyssor),
+		"Xylix" = list("wrists" = /obj/item/clothing/neck/roguetown/psicross/xylix, "cloak" = /obj/item/clothing/cloak/tabard/devotee/xylix),
+		"Eora" = list("head" = /obj/item/clothing/head/roguetown/eoramask, "wrists" = /obj/item/clothing/neck/roguetown/psicross/eora, "cloak" = /obj/item/clothing/suit/roguetown/shirt/robe/eora),
+		"Pestra" = list("head" = /obj/item/clothing/head/roguetown/roguehood/phys, "wrists" = /obj/item/clothing/neck/roguetown/psicross/pestra, "cloak" = /obj/item/clothing/cloak/tabard/crusader/pestra),
+		"Malum" = list("head" = /obj/item/clothing/head/roguetown/roguehood, "wrists" = /obj/item/clothing/neck/roguetown/psicross/malum, "cloak" = /obj/item/clothing/cloak/tabard/devotee/malum),
+		"Ten" = list("head" = /obj/item/clothing/head/roguetown/roguehood, "cloak" = /obj/item/clothing/cloak/tabard/stabard/crusader/undivided, "wrists" = /obj/item/clothing/neck/roguetown/psicross/undivided),
+		"Psydon" = list("head" = /obj/item/clothing/head/roguetown/roguehood, "cloak" = /obj/item/clothing/cloak/tabard/devotee/psydon, "wrists" = /obj/item/clothing/neck/roguetown/psicross),
+	)
+
+/datum/class_choice/ta_cleric_nightblade_weapon
+	name = "Weapon"
+	options = list(
+		"Dagger + Parrying Dagger" = list("l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 1, STATKEY_PER = 1)),
+		"Rapier + Parrying Dagger" = list("l_hand" = /obj/item/rogueweapon/sword/rapier, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 1)),
+		"Recurve Bow + Dagger" = list("l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel, "beltl" = /obj/item/quiver/arrows, "r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve, "stats" = list(STATKEY_PER = 2, STATKEY_SPD = 1), "skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN)),
+		"Crossbow + Dagger" = list("l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel, "r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, "beltl" = /obj/item/quiver/bolt/standard, "stats" = list(STATKEY_PER = 2, STATKEY_SPD = 1), "skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN)),
+	)
+
+/datum/class_choice/ta_cleric_oblate_facewear
+	name = "Facewear"
+	options = list(
+		"Psydonic Hood" = list("mask" = /obj/item/clothing/head/roguetown/roguehood/psydon/black),
+		"Blessed Blindfold" = list("mask" = /obj/item/clothing/mask/rogue/blindfold/psydon),
+	)

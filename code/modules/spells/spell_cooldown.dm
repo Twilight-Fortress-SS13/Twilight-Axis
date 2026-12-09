@@ -212,6 +212,7 @@
 	var/freeze_cast = FALSE
 	/// Sounds played as the wind-up begins. One is picked at random.
 	var/list/telegraph_sound
+	var/is_ranged_attack = FALSE
 	/// If TRUE, faction allies of the caster are skipped by this spell's area effects.
 	var/spare_allies = FALSE
 	/// Extra offsets for mob_charge_effect, on top of the rune's own. For oversized casters.
@@ -826,7 +827,7 @@
 	var/turf/epicenter = get_turf(center)
 	if(!epicenter || isnull(impact_radius))
 		return
-	for(var/turf/affected in range(impact_radius, epicenter))
+	for(var/turf/affected in ta_oneway_magic_range(impact_radius, epicenter)) // TA EDIT
 		. += affected
 
 /proc/get_visible_area_turfs(turf/center, radius)
@@ -835,7 +836,7 @@
 		return
 	var/list/visible = get_hear(radius, center)
 	for(var/turf/T in range(radius, center))
-		if(T in visible)
+		if((T in visible) && !ta_oneway_blocks_magic(center, T)) // TA EDIT
 			. += T
 
 /**
@@ -863,11 +864,21 @@
 // Defer to any of the cast chain procs instead.
 /datum/action/cooldown/spell/Activate(atom/target)
 	SHOULD_NOT_OVERRIDE(TRUE)
+	// TA EDIT START
+	if(ta_oneway_blocks_magic(owner, target))
+		owner.balloon_alert(owner, "blocked by a magical barrier!")
+		if(charge_required)
+			cancel_casting()
+		return FALSE // TA EDIT END
 
 	// Pre-casting of the spell
 	// Pre-cast is the very last chance for a spell to cancel
 	// Stuff like target input can go here.
 	var/precast_result = before_cast(target)
+	// TA EDIT START
+	if(ta_oneway_blocks_magic(owner, target))
+		owner.balloon_alert(owner, "blocked by a magical barrier!")
+		precast_result |= SPELL_CANCEL_CAST // TA EDIT END
 	if(precast_result & SPELL_CANCEL_CAST)
 		if(charge_required)
 			cancel_casting()
@@ -1191,6 +1202,8 @@
 	SEND_SIGNAL(invoker, COMSIG_MOB_PRE_INVOCATION, src, invocation_list)
 	var/used_invocation_message = invocation_list[INVOCATION_MESSAGE]
 	var/used_invocation_type = invocation_list[INVOCATION_TYPE]
+	if((used_invocation_type == INVOCATION_SHOUT || used_invocation_type == INVOCATION_WHISPER) && (associated_skill == /datum/skill/magic/holy || primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION || devotion_cost > 0 || !isnull(get_miracle_tier(type)))) // TA EDIT
+		used_invocation_message = invoker.regionalize_miracle_invocation(used_invocation_message) // TA EDIT
 
 	switch(used_invocation_type)
 		if(INVOCATION_SHOUT)
@@ -1219,6 +1232,9 @@
 			owner.nodirchange = TRUE
 		owner.channeling_spell = src
 		announce_telegraph(owner)
+		if(is_ranged_attack && isliving(owner))
+			var/mob/living/caster = owner
+			caster.notify_ranged_windup(charge_time)
 		apply_cast_freeze(owner, charge_time)
 	STOP_PROCESSING(SSfastprocess, src)
 	START_PROCESSING(SSmousecharge, src)
@@ -2155,6 +2171,8 @@
 			continue
 		if(!shares_fellowship(clicker, candidate))
 			continue
+		if(ta_oneway_blocks_magic(clicker, candidate)) // TA EDIT
+			continue // TA EDIT
 		var/dist = get_dist(clicker, candidate)
 		if(dist < nearest_dist)
 			nearest_dist = dist

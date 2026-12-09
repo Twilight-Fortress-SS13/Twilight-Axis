@@ -195,7 +195,6 @@
 	tutorial = "С детства вы росли в среде великих базаров и великих торговцев Зибантии. С детства вы знаете запахи всех сортов специй, умеете отличать качественный шёлк от некачественного, умеете обхитрить своей харизмой любого сомневающегося, способны продавать камни по цене золотых самородков. Вы выстроили вокруг своего престола многочисленные схемы и деловые операции, ваша торговая хватка позволила увеличить поступающие в казну богатства."
 	outfit = /datum/outfit/job/roguetown/sultan/merchant
 	category_tags = list(CTAG_SULTAN)
-	noble_income = 400 // Let's go crazy. This is +400 per day for a total of 2400 per round at the end of a day. This is probably equal to doubling passive incomes of the keep.
 	traits_applied = list(TRAIT_NOBLE, TRAIT_SEEPRICES, TRAIT_CICERONE, TRAIT_KEENEARS, TRAIT_MEDIUMARMOR)
 	subclass_stats = list(
 		STATKEY_LCK = 5,

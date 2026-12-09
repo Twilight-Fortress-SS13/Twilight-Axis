@@ -314,7 +314,9 @@ SUBSYSTEM_DEF(migrants)
 
 	if(role.political_faction && ishuman(character))
 		var/mob/living/carbon/human/faction_human = character
-		faction_human.political_faction = role.political_faction
+		var/datum/political_faction/faction = get_forced_political_faction(role.political_faction) // TA EDIT START
+		if(faction?.allows_patron(faction_human.patron))
+			faction_human.political_faction = faction.id // TA EDIT END
 
 	character.islatejoin = TRUE
 	SSjob.EquipRank(character, rank, TRUE)
@@ -336,8 +338,7 @@ SUBSYSTEM_DEF(migrants)
 
 	SSticker.minds += character.mind
 	GLOB.joined_player_list += character.ckey
-	update_wretch_slots()
-	update_mercenary_slots()
+	update_dynamic_job_slots() // TA EDIT
 	update_adventurer_slots()
 	if(character.client)
 		character.client.update_ooc_verb_visibility()
@@ -387,6 +388,16 @@ SUBSYSTEM_DEF(migrants)
 	if(spawn_on_location && !character.has_flaw(/datum/charflaw/forlorne))
 		character.forceMove(assignment.spawn_location)
 
+	var/datum/callback/finish_spawn = CALLBACK(src, PROC_REF(finish_migrant_spawn), character, role)
+	if(ishuman(character))
+		var/mob/living/carbon/human/spawned_human = character
+		spawned_human.invoke_after_loadout(finish_spawn)
+	else
+		finish_spawn.Invoke()
+
+/datum/controller/subsystem/migrants/proc/finish_migrant_spawn(mob/living/character, datum/migrant_role/role)
+	if(QDELETED(character))
+		return
 	if(role.grant_lit_torch)
 		grant_lit_torch(character)
 
@@ -452,7 +463,7 @@ SUBSYSTEM_DEF(migrants)
 	if(!job || is_banned_from(player.ckey, job.title) || !job.player_old_enough(player) || job.required_playtime_remaining(player))
 		return FALSE
 	#ifdef USES_PQ
-	if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq))
+	if(job.below_min_pq(player.ckey))
 		return FALSE
 	#endif
 	if(get_respawn_cooldown_remaining(player)) // TA EDIT

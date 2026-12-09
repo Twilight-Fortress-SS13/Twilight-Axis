@@ -16,9 +16,50 @@
 	duration = 15 SECONDS
 	healing_on_tick = 0.6 // Lesser bard (66%)
 	outline_colour = "#c92f2f"
+	effectedstats = list(STATKEY_CON = BARD_STAT_LESSER)
 
 /datum/status_effect/buff/healing/rejuvenationsong/full
 	healing_on_tick = 1 // Full bard (100%)
+	effectedstats = list(STATKEY_CON = BARD_STAT_FULL)
+
+// TA ADDITION START
+/datum/status_effect/buff/healing/rejuvenationsong/on_apply()
+	. = ..()
+	for(var/S in effectedstats)
+		if(effectedstats[S] < 0)	//We only care about negative bonuses here
+			if((owner.get_stat(S) + effectedstats[S]) < 1)	//The status effect would reduce our stats beyond the limit of !1! Not 0.
+				for(var/i in 1 to abs(effectedstats[S]))
+					if((owner.get_stat(S) + (effectedstats[S] + i)) == 1)	//We keep incrementing the status effect until it will reduce it to 1.
+						effectedstats[S] = (effectedstats[S] + i)
+						break
+		else
+			if((owner.get_stat(S) + effectedstats[S]) > 20)	//We check for overflow as well.
+				effectedstats[S] = 20 - owner.get_stat(S)
+		owner.change_stat(S, effectedstats[S])
+	return TRUE
+
+/datum/status_effect/buff/healing/rejuvenationsong/on_remove() //Called whenever the buff expires or is removed; do note that at the point this is called, it is out of the owner's status_effects but owner is not yet null
+	. = ..()
+	for(var/S in effectedstats)
+		owner.change_stat(S, -(effectedstats[S]))
+	if(mob_effect)
+		owner.clear_overhead_indicator(mob_effect, mob_effect_layer)
+
+/datum/status_effect/buff/healing/rejuvenationsong/be_replaced()
+	. = ..()
+	for(var/S in effectedstats)
+		owner.change_stat(S, -(effectedstats[S]))
+	owner.clear_alert(id)
+
+	if(owner)
+		LAZYREMOVE(owner.status_effects, src)
+		if(owner.status_effects_by_id && owner.status_effects_by_id[id] == src)
+			owner.status_effects_by_id -= id
+		owner = null
+
+	qdel(src)
+
+// TA ADDITION END
 
 /datum/status_effect/buff/healing/rejuvenationsong/tick()
 	if(HAS_TRAIT(owner, TRAIT_IRONMAN))

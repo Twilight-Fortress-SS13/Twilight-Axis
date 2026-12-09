@@ -69,7 +69,8 @@
 	var/turf/dest = get_turf(H)
 	var/turf/origin = get_turf(target)
 	target.balloon_alert_to_viewers("<font color='[spell_color]'>grasped!</font>")
-	do_teleport(target, dest, channel = TELEPORT_CHANNEL_MAGIC)
+	if(!do_teleport(target, dest, channel = TELEPORT_CHANNEL_MAGIC)) // TA EDIT
+		return FALSE // TA EDIT
 	new /obj/effect/temp_visual/blink(origin, H.dir)
 	new /obj/effect/temp_visual/blink(dest, H.dir)
 	playsound(origin, 'sound/magic/blink.ogg', 40, TRUE)

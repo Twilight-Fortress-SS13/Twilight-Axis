@@ -527,6 +527,7 @@
 	name = "Martyr"
 	tutorial = "Martyrs are hand-picked among the most devout of the Holy See. They are given one of the See's cherished relics to protect the Church, and to inspire hope and lead by example of grace, kindness and vicious intolerance to any who do not share the belief of the Ten. They have sworn an Oath in the sight of the gods, and will fulfill it to the bitter end."
 	outfit = /datum/outfit/job/roguetown/martyr/basic
+	subclass_choices = list(/datum/class_choice/ta_martyr_basic_helmet) // TA EDIT
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	category_tags = list(CTAG_MARTYR)
 	subclass_stats = list(
@@ -567,7 +568,6 @@
 
 /datum/outfit/job/roguetown/martyr/basic/pre_equip(mob/living/carbon/human/H)
 	..()
-	H.adjust_blindness(-3)
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/holysee
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold
 	beltr = /obj/item/storage/keyring/church
@@ -590,15 +590,6 @@
 		)
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/knight]
 	H.AddComponent(/datum/component/wise_tree_alert)
-	if(H.mind)
-		var/helmets = list("Holy Silver Bascinet","Holy Silver Armet")
-		var/helmets_choice = tgui_input_list(H, "Choose your helmet.", "TAKE UP ARMS", helmets)
-		H.set_blindness(0)
-		switch(helmets_choice)
-			if("Holy Silver Bascinet")
-				head = /obj/item/clothing/head/roguetown/helmet/heavy/holysee
-			if("Holy Silver Armet")
-				head = /obj/item/clothing/head/roguetown/helmet/heavy/holysee/alt
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_UPPER_CLASS, H)
 		var/obj/effect/proc_holder/spell/targeted/martyr_select_weapon/sel = new
@@ -1346,7 +1337,6 @@
 	boobed = TRUE
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK
 	flags_inv = HIDECROTCH|HIDEBOOB
-	storage = null
 	sellprice = 300
 
 // Helpers
@@ -1377,3 +1367,13 @@
 #undef STATE_SAFE
 #undef STATE_MARTYR
 #undef STATE_MARTYRULT
+
+// TA EDIT START
+
+/datum/class_choice/ta_martyr_basic_helmet
+	name = "Helmet"
+	options = list(
+		"Holy Silver Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/holysee),
+		"Holy Silver Armet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/holysee/alt),
+	)
+// TA EDIT END

@@ -8,6 +8,8 @@ SUBSYSTEM_DEF(lobbymenu)
 	var/list/lobby_player_display = list()
 
 /datum/controller/subsystem/lobbymenu/fire(resumed = 0)
+	if(SSticker.current_state == GAME_STATE_PREGAME) // TA EDIT
+		update_dynamic_job_slots() // TA EDIT
 	var/static/list/wanderer_jobs = list(
 		"Adventurer",
 		"Wretch",

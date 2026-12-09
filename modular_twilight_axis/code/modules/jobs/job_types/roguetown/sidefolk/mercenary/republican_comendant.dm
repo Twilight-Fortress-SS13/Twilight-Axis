@@ -4,6 +4,7 @@
 	name = "Republican Comendant"
 	tutorial = "Regardless of your past whether you’re a marshal who turned down his titles or a guardsman who rose through the ranks on his own. From now on, you’ll earn your living by leading others."
 	outfit = /datum/outfit/job/roguetown/mercenary/twilight_republican_comendant
+	subclass_choices = list(/datum/class_choice/ta_republican_comendant_style)
 	traits_applied = list(TRAIT_STEELHEARTED)
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
 	maximum_possible_slots = 1
@@ -58,34 +59,40 @@
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/brotherhood_order/hold)
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/brotherhood_order/on_feet)
 		H.mind?.AddSpell(new /obj/effect/proc_holder/spell/self/convertrole/brotherhood_mercenary)
-	var/class = list("Sergeant", "Orator")
-	var/class_choice = input(H, "Choose your path.", "CHOOSE YOUR STORY.") as anything in class
-	switch(class_choice)
-		if ("Sergeant")
+
+/datum/class_choice/ta_republican_comendant_style
+	name = "Archetype"
+	options = list(
+		"Sergeant" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT, /datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/woodcut/wardenpick/plagua,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/freifechter/hrtshirt,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
+			"shoes" = /obj/item/clothing/shoes/roguetown/boots/armor/iron,
+			"beltr" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/iron/snouted,
+			"stats" = list(STATKEY_INT = 1, STATKEY_STR = 2),
+		),
+		"Orator" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/rapier/vaquero,
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/hrtcoat,
+			"shoes" = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/hrtboots,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/light,
+			"beltr" = /obj/item/clothing/head/roguetown/helmet/skullcap,
+			"backl" = /obj/item/quiver/bolt/light,
+			"stats" = list(STATKEY_PER = 1, STATKEY_SPD = 2),
+		),
+	)
+
+/datum/class_choice/ta_republican_comendant_style/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Sergeant")
 			ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_EXPERT, TRUE)
-			r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/wardenpick/plagua
-			shirt = /obj/item/clothing/suit/roguetown/shirt/freifechter/hrtshirt
-			armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted
-			shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
-			beltr = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/iron/snouted
-			H.change_stat(STATKEY_INT, 1)
-			H.change_stat(STATKEY_STR, 2)
-		if ("Orator")
+		if("Orator")
 			ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			r_hand = /obj/item/rogueweapon/sword/rapier/vaquero
-			l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow
-			beltl = /obj/item/rogueweapon/scabbard/sword
-			armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/hrtcoat
-			shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/hrtboots
-			shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/light
-			beltr = /obj/item/clothing/head/roguetown/helmet/skullcap
-			backl = /obj/item/quiver/bolt/light
-			H.change_stat(STATKEY_PER, 1)
-			H.change_stat(STATKEY_SPD, 2)
 
 //копия способностей лично для коменданта, чтобы не менять файлы от оффов
 /datum/action/cooldown/spell/brotherhood_order

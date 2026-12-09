@@ -24,6 +24,15 @@
 	var/last_cycle_productivity = 0
 	var/list/workstations = list()
 	var/list/workstation_types = list(/datum/workstation/field)
+	var/region_id = TRADE_REGION_KINGSFIELD
+	var/list/pending_shipments = list()
+	var/undelivered_dawn_cycles = 0
+	var/undelivered_dusk_cycles = 0
+
+/datum/manor/proc/get_economic_region(mob/living/carbon/human/owner)
+	if(region_id == ESTATE_LANDLESS || is_foreign_estate(owner))
+		return null
+	return GLOB.economic_regions[region_id] || GLOB.economic_regions[TRADE_REGION_KINGSFIELD]
 
 /datum/manor/proc/get_owner_display_name(mob/living/carbon/human/owner)
 	if(owner?.client?.prefs?.manor_name && length(owner.client.prefs.manor_name))
@@ -244,6 +253,7 @@
 	manor_name = get_owner_display_name(owner)
 	manor_type = get_owner_manor_type(owner)
 	manor_size = get_manor_size(owner)
+	region_id = SSeconomy.estate_region_pref(owner, owner?.client)
 	update_workstation_types(manor_type, manor_size)
 
 	var/owner_patron = get_owner_patron(owner)
@@ -255,7 +265,7 @@
 		var/datum/workstation/new_workstation = new workstation_type()
 		workstations += new_workstation
 		workers_limit += new_workstation.workstation_size
-	
+
 	workers_limit = set_up_patron_bonuses(workers_limit)
 
 	if(workers_limit < min_workers)
@@ -263,7 +273,7 @@
 	if(patron == /datum/patron/inhumen/graggar)
 		total_workers = min_workers
 	else
-		total_workers = rand(min_workers, workers_limit)	
+		total_workers = rand(min_workers, workers_limit)
 
 /datum/manor/proc/ensure_initialized(mob/living/carbon/human/owner)
 	if(!length(workstations))
@@ -356,6 +366,36 @@
 /datum/manor/proc/produce_resources(mob/living/carbon/human/owner, is_dawn = FALSE, is_dusk = FALSE)
 	if(!owner || !owner.mind || owner.mind.get_owned_manor() != src)
 		return null
+	var/datum/economic_region/region = get_economic_region(owner)
+	if(region?.is_region_blockaded)
+		if(is_dawn)
+			undelivered_dawn_cycles++
+		else if(is_dusk)
+			undelivered_dusk_cycles++
+		if(owner.client)
+			to_chat(owner, span_notice("Ваше имение не отчиталось о доходах - блокада региона не позволяет выполнить поставку."))
+		return null
+	process_blocked_production(owner)
+	return produce_resources_cycle(owner, is_dawn, is_dusk)
+
+/datum/manor/proc/process_blocked_production(mob/living/carbon/human/owner)
+	if(!owner || !owner.mind || owner.mind.get_owned_manor() != src)
+		return
+	var/datum/economic_region/region = get_economic_region(owner)
+	if(region?.is_region_blockaded)
+		return
+	var/dawn_cycles = undelivered_dawn_cycles
+	var/dusk_cycles = undelivered_dusk_cycles
+	undelivered_dawn_cycles = 0
+	undelivered_dusk_cycles = 0
+	for(var/i in 1 to dawn_cycles)
+		produce_resources_cycle(owner, TRUE, FALSE)
+	for(var/i in 1 to dusk_cycles)
+		produce_resources_cycle(owner, FALSE, TRUE)
+
+/datum/manor/proc/produce_resources_cycle(mob/living/carbon/human/owner, is_dawn = FALSE, is_dusk = FALSE)
+	if(!owner || !owner.mind || owner.mind.get_owned_manor() != src)
+		return null
 	if(!length(workstations))
 		return null
 
@@ -406,7 +446,7 @@
 			if(!is_foreign)
 				stockpile_entry.royal_stock += units
 				SStreasury.dirty_market_view(stockpile_entry)
-				total_profit_money += max(process_goods_sold_to_market(stockpile_entry, units)/3, 1)
+				total_profit_money += max(process_goods_sold_to_market(stockpile_entry, units), 1)
 			else
 				total_profit_money += max(process_goods_sold_to_market(stockpile_entry, units), 1)
 
@@ -446,7 +486,7 @@
 				var/datum/fund/foreign_estate_fund = new("Foreign Estate Income for [owner.real_name]", owner, total_profit_money, CURRENCY_MAMMON)
 				estate_levy = SStreasury.apply_tax(foreign_estate_fund, total_profit_money, TAX_CATEGORY_ESTATE_LEVY, "Foreign estate levy income")
 				import_tariff = SStreasury.apply_tax(foreign_estate_fund, foreign_estate_fund.balance, TAX_CATEGORY_IMPORT_TARIFF, "Foreign estate import tariff")
-				total_profit_money = ceil(foreign_estate_fund.balance)
+				total_profit_money = foreign_estate_fund.balance
 				qdel(foreign_estate_fund)
 			send_foreign_estate_income_mail(owner, total_profit_money, estate_levy, import_tariff)
 		else
@@ -454,7 +494,7 @@
 			if(owner_account)
 				if(patron != /datum/patron/inhumen/matthios) //FREEDOM OF TRANSACTION
 					estate_levy = SStreasury.apply_tax(owner_account, total_profit_money, TAX_CATEGORY_ESTATE_LEVY, "Estate levy income")
-					total_profit_money = ceil(total_profit_money - estate_levy)
+					total_profit_money = total_profit_money - estate_levy
 				SStreasury.generate_money_account(total_profit_money, owner)
 
 	var/message = "За этот дае ваше имение поставило Короне: "
