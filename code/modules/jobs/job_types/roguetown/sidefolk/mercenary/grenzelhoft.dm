@@ -41,7 +41,7 @@
 /datum/outfit/job/roguetown/mercenary/grenzelhoft/pre_equip(mob/living/carbon/human/H)
 	..()
 	to_chat(H, span_warning("You are a Doppelsoldner - \"Double-pay Mercenary\" - an experienced frontline swordsman trained by the Zenitstadt fencing guild."))
-	H.mind?.AddSpell(/obj/effect/proc_holder/spell/self/grenzel_discipline)
+	H?.mind.AddSpell(new /obj/effect/proc_holder/spell/self/grenzel_discipline)
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
@@ -116,7 +116,7 @@
 /datum/outfit/job/roguetown/mercenary/grenzelhoft_halberdier/pre_equip(mob/living/carbon/human/H)
 	..()
 	to_chat(H, span_warning("You're an experienced soldier skilled in the use of polearms and axes. Your equals make up the bulk of the mercenary guild's forces."))
-	H.mind?.AddSpell(/obj/effect/proc_holder/spell/self/grenzel_discipline)
+	H?.mind.AddSpell(new /obj/effect/proc_holder/spell/self/grenzel_discipline)
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
 	wrists = /obj/item/clothing/wrists/roguetown/bracers

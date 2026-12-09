@@ -303,7 +303,7 @@
 //***************************************************//
 
 /obj/effect/proc_holder/spell/self/grenzel_discipline
-	source_aspect = /datum/magic_aspect/pseudo/desertrider
+	source_aspect = /datum/magic_aspect/pseudo/grenzel/doppelsoldner
 	name = "Discipline"
 	desc = "Enter a defensive stance, cracking at enemies' tricks with each attack parried. You know more and more about every 5 strikes, and in the end, it grants you the tempo, your opponent cannot match.\n\
 	On first level gain +1 PER and +1 INT\n\
