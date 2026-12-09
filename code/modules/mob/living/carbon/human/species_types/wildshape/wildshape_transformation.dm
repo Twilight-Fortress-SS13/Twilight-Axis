@@ -2,7 +2,7 @@
 
 /mob/living/carbon/human/species/wildshape/death(gibbed, nocutscene = FALSE)
 	if(untransform_on_death)
-		wildshape_untransform(TRUE, gibbed)
+		wildshape_untransform(FALSE, gibbed) // TA EDIT
 	else
 		. = ..()
 
