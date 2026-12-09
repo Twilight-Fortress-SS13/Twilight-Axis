@@ -90,7 +90,6 @@
 /area/rogue/indoors/vampire_manor)
 "az" = (
 /obj/structure/flora/roguegrass/water,
-/obj/effect/decal/desertgrassedge,
 /obj/effect/decal/desertgrassedge{
 	dir = 4
 	},
@@ -189,12 +188,6 @@
 /obj/item/roguekey/inhumen/three,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/inhumen)
-"bq" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 5
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "br" = (
 /obj/effect/decal/cleanable/debris/woody,
 /turf/open/floor/rogue/citybrick/citybrick1,
@@ -293,12 +286,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/outdoors/banditcamp/desert)
-"bR" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 9
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/indoors)
 "bS" = (
 /obj/structure/curtain{
 	color = "#ad885c"
@@ -346,15 +333,6 @@
 /obj/structure/bookcase/random/archive,
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/under/cave/inhumen)
-"cm" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "cn" = (
 /obj/structure/stairs{
 	dir = 1
@@ -897,9 +875,6 @@
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/inhumen)
 "fA" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
 /obj/effect/decal/desertgrassedge,
 /obj/effect/decal/desertgrassedge{
 	dir = 1
@@ -920,16 +895,6 @@
 /obj/structure/stairs/desert,
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/banditcamp/desert)
-"fH" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge,
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "fK" = (
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -937,9 +902,6 @@
 "fM" = (
 /obj/structure/fluff/railing/corner/north_east,
 /obj/structure/flora/roguegrass,
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/indoors)
 "fP" = (
@@ -985,18 +947,6 @@
 "ga" = (
 /obj/effect/decal/desertgrassedge{
 	dir = 6
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
-"gb" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 5
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 9
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 10
 	},
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desert/wretch_lair)
@@ -1181,16 +1131,6 @@
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/inhumen)
-"hw" = (
-/obj/structure/flora/roguegrass/water,
-/obj/effect/decal/duneedge{
-	dir = 4
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "hx" = (
 /obj/structure/chair/stool/rogue,
 /obj/structure/fluff/walldeco/moon{
@@ -1241,19 +1181,6 @@
 /obj/structure/roguerock,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave/inhumen)
-"hL" = (
-/obj/effect/decal/desertgrassedge,
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
-"hN" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "hO" = (
 /obj/effect/decal/cleanable/blood/splatter{
 	icon_state = "floor3"
@@ -1437,12 +1364,6 @@
 "iZ" = (
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/inhumen)
-"jb" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 9
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "jc" = (
 /obj/structure/table/wood{
 	dir = 10;
@@ -1630,14 +1551,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/vampire_manor)
-"ki" = (
-/obj/structure/flora/roguegrass/water,
-/obj/effect/decal/duneedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge,
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "kk" = (
 /obj/structure/stairs{
 	dir = 1
@@ -1725,15 +1638,6 @@
 	},
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/banditcamp/desert)
-"kK" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 6
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "kL" = (
 /obj/structure/mineral_door/wood{
 	lockid = "mansionvampire"
@@ -1841,16 +1745,6 @@
 	},
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/inhumen)
-"lI" = (
-/obj/structure/flora/roguegrass/water,
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "lJ" = (
 /obj/structure/flora/junglebush/b,
 /turf/open/floor/rogue/grass/desert,
@@ -1885,12 +1779,6 @@
 /obj/effect/decal/cleanable/blood/splatter,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave/inhumen)
-"lX" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/indoors)
 "lY" = (
 /obj/structure/fluff/pillow/magenta{
 	pixel_x = -1;
@@ -2051,12 +1939,6 @@
 	},
 /turf/open/water/pond,
 /area/rogue/outdoors/desert/wretch_lair)
-"nf" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/floor/rogue/sandbrick,
-/area/rogue/indoors)
 "ng" = (
 /obj/machinery/light/rogue/oven/west,
 /obj/machinery/light/rogue/hearth{
@@ -2315,12 +2197,6 @@
 	color = "#c4abff"
 	},
 /area/rogue/indoors/vampire_manor)
-"oM" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/floor/rogue/sandbrick,
-/area/rogue/indoors)
 "oO" = (
 /obj/effect/decal/duneedge{
 	dir = 4
@@ -2415,16 +2291,6 @@
 	},
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave/inhumen)
-"pj" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/obj/effect/decal/desertgrassedge,
-/obj/effect/decal/desertgrassedge{
-	dir = 9
-	},
-/turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desert/wretch_lair)
 "pl" = (
 /turf/closed/mineral/rogue/bedrock/sandstone,
 /area/rogue/indoors/banditcamp/desert)
@@ -2746,12 +2612,6 @@
 /obj/structure/flora/roguegrass/water,
 /turf/open/floor/rogue/desert_grass,
 /area/rogue/outdoors/desert/wretch_lair)
-"qV" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/floor/rogue/sandbrick,
-/area/rogue/outdoors/desert/wretch_lair)
 "qW" = (
 /obj/structure/closet/dirthole/grave,
 /turf/open/floor/rogue/dirt,
@@ -3007,18 +2867,6 @@
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave/inhumen)
-"sG" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "sH" = (
 /turf/open/floor/rogue/grass/desert,
 /area/rogue/outdoors/desert/wretch_lair)
@@ -3377,13 +3225,6 @@
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/inhumen)
-"vH" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/obj/effect/decal/desertgrassedge,
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "vI" = (
 /obj/structure/fluff/pillow/magenta{
 	color = "#a32121";
@@ -3640,15 +3481,6 @@
 /obj/structure/table/wood/poor,
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/desert/wretch_lair)
-"xp" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "xr" = (
 /obj/structure/stairs/stone{
 	dir = 4
@@ -3759,13 +3591,6 @@
 	icon_state = "bricktile"
 	},
 /area/rogue/indoors/vampire_manor)
-"xY" = (
-/obj/effect/decal/duneedge,
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "xZ" = (
 /obj/structure/bars/grille,
 /turf/open/transparent/openspace,
@@ -3923,15 +3748,6 @@
 	},
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/banditcamp/desert)
-"za" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 5
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "zb" = (
 /obj/structure/fluff/statue/gargoyle/moss/candles,
 /obj/machinery/light/rogue/torchholder/l,
@@ -3947,18 +3763,6 @@
 "zg" = (
 /obj/structure/flora/junglebush,
 /turf/open/floor/rogue/grass/desert,
-/area/rogue/outdoors/desert/wretch_lair)
-"zi" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 6
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desert/wretch_lair)
 "zk" = (
 /obj/structure/closet/crate/roguecloset/inn,
@@ -4082,15 +3886,6 @@
 "zM" = (
 /turf/closed/wall/mineral/rogue/sandstone,
 /area/rogue/outdoors/desert/wretch_lair)
-"zO" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "zP" = (
 /turf/open/floor/rogue/darkpath,
 /area/rogue/indoors/banditcamp/desert)
@@ -4098,15 +3893,6 @@
 /obj/structure/chair/bench/church/r,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/inhumen)
-"zS" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desert/wretch_lair)
 "zT" = (
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/inhumen)
@@ -4291,15 +4077,6 @@
 	},
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/desertdeep/safe)
-"AF" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 9
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "AG" = (
 /obj/structure/fluff/psycross/zizocross/stone,
 /turf/open/floor/rogue/churchbrick,
@@ -4313,16 +4090,6 @@
 /obj/item/paper/scroll,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/inhumen)
-"AK" = (
-/obj/structure/flora/roguegrass/water,
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "AM" = (
 /turf/open/water/cleanshallow,
 /area/rogue/indoors/vampire_manor)
@@ -4915,30 +4682,10 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/banditcamp/desert)
-"Ek" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "En" = (
 /obj/structure/flora/roguegrass/water/reeds,
 /obj/effect/decal/desertgrassedge,
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
 /turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
-"Ep" = (
-/obj/structure/flora/roguetree/burnt,
-/obj/effect/decal/desertgrassedge,
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desert/wretch_lair)
 "Et" = (
 /obj/item/roguekey/inhumen/one,
@@ -4974,13 +4721,6 @@
 /obj/structure/toilet,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/indoors/banditcamp/desert)
-"EF" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/obj/effect/decal/desertgrassedge,
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "EI" = (
 /obj/structure/fluff/walldeco/psybanner/zizo,
 /turf/closed/wall/mineral/rogue/decostone,
@@ -4990,9 +4730,6 @@
 /area/rogue/outdoors/desert/wretch_lair)
 "EO" = (
 /obj/structure/fluff/railing/corner,
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/indoors)
 "ER" = (
@@ -5023,16 +4760,6 @@
 	pixel_y = -1
 	},
 /turf/open/floor/rogue/citybrick/citybrick1,
-/area/rogue/outdoors/desert/wretch_lair)
-"Ff" = (
-/obj/effect/decal/desertgrassedge,
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desert/wretch_lair)
 "Fh" = (
 /obj/item/rogueweapon/shield/wood,
@@ -5136,13 +4863,6 @@
 /obj/structure/closet/crate/roguecloset/inn,
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/inhumen)
-"FV" = (
-/obj/effect/decal/desertgrassedge,
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "FW" = (
 /obj/structure/bars,
 /turf/open/floor/rogue/naturalstone/sandstone,
@@ -5258,15 +4978,6 @@
 	},
 /turf/open/floor/rogue/twig,
 /area/rogue/outdoors/desert/wretch_lair)
-"GJ" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "GK" = (
 /obj/structure/mineral_door/wood{
 	lockid = "mansionvampire"
@@ -5357,16 +5068,6 @@
 /obj/machinery/light/rogue/candle/l,
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/inhumen)
-"Hg" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge,
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "Hh" = (
 /obj/structure/chair/stool/rogue{
 	pixel_x = 8;
@@ -5550,12 +5251,6 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/bigrat,
 /turf/open/floor/rogue/lightpath,
 /area/rogue/indoors/banditcamp/desert)
-"Ie" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "Ig" = (
 /turf/open/floor/rogue/carpet,
 /area/rogue/indoors/banditcamp/desert)
@@ -5609,15 +5304,6 @@
 	},
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave/inhumen)
-"It" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "Iu" = (
 /turf/open/floor/rogue/dirt/road/desert,
 /area/rogue/indoors/banditcamp/desert)
@@ -5701,16 +5387,6 @@
 /obj/machinery/light/rogue/candle,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave/inhumen)
-"IW" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/obj/effect/decal/desertgrassedge,
-/turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desert/wretch_lair)
 "IY" = (
 /obj/machinery/light/rogue/candle/r,
 /obj/item/natural/stone,
@@ -5871,10 +5547,6 @@
 /obj/effect/decal/desertgrassedge,
 /turf/open/floor/rogue/grass/desert,
 /area/rogue/outdoors/desert/wretch_lair)
-"JQ" = (
-/obj/effect/decal/desertgrassedge,
-/turf/open/floor/rogue/sandbrick,
-/area/rogue/outdoors/desert/wretch_lair)
 "JR" = (
 /obj/structure/chair/frankenstein/zizo,
 /turf/open/floor/rogue/deserttile{
@@ -5929,9 +5601,6 @@
 /area/rogue/under/cave/inhumen)
 "Kk" = (
 /obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/obj/effect/decal/desertgrassedge{
 	dir = 10
 	},
 /turf/open/floor/rogue/dunes,
@@ -5971,12 +5640,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/vampire_manor)
-"Ks" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "Kt" = (
 /obj/structure/table/wood/poor,
 /obj/item/candle/candlestick/gold/lit{
@@ -5996,13 +5659,6 @@
 	},
 /turf/open/floor/carpet/inn,
 /area/rogue/indoors/vampire_manor)
-"Kx" = (
-/obj/structure/flora/roguegrass/water/reeds,
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "KD" = (
 /obj/structure/bed/rogue/inn/wool{
 	dir = 1
@@ -6189,12 +5845,6 @@
 /obj/item/rogueweapon/tongs,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/indoors/vampire_manor)
-"LF" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desert/wretch_lair)
 "LG" = (
 /obj/machinery/light/rogue/candle,
 /turf/open/floor/carpet/red,
@@ -6245,13 +5895,6 @@
 /obj/structure/ritualcircle/baotha,
 /turf/open/floor/rogue/naturalstone/sandstone,
 /area/rogue/under/cave/inhumen)
-"LT" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge,
-/turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/desert/wretch_lair)
 "LU" = (
 /obj/machinery/light/rogue/oven/east,
 /obj/machinery/light/rogue/hearth,
@@ -6312,12 +5955,6 @@
 /obj/structure/fluff/grindwheel,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/inhumen)
-"Mk" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/floor/rogue/darkpath,
-/area/rogue/indoors)
 "Ml" = (
 /obj/structure/fluff/railing/border/west,
 /obj/structure/roguerock,
@@ -6419,13 +6056,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/vampire_manor)
-"MR" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge,
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "MT" = (
 /obj/structure/roguewindow/harem3,
 /obj/structure/roguewindow/harem3,
@@ -6496,21 +6126,6 @@
 /obj/structure/mineral_door/wood/donjon/stone/broken,
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/inhumen)
-"Nx" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/indoors)
-"NA" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 5
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "NI" = (
 /obj/structure/mineral_door/wood{
 	lockid = "mansionvampire"
@@ -6893,14 +6508,6 @@
 /obj/item/roguegem/amethyst,
 /turf/open/floor/rogue/tile/harem2,
 /area/rogue/indoors/banditcamp/desert)
-"Qz" = (
-/obj/structure/flora/roguegrass/water,
-/obj/effect/decal/desertgrassedge,
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "QA" = (
 /obj/structure/table/church,
 /obj/machinery/light/rogue/candle/floorcandle,
@@ -7308,25 +6915,6 @@
 /obj/structure/fermentation_keg/sandpot/water,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/inhumen)
-"Tq" = (
-/obj/structure/flora/roguegrass/water,
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
-"Tr" = (
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "Ts" = (
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/dirt/road/desert,
@@ -7519,13 +7107,6 @@
 /obj/item/cooking/pan,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/inhumen)
-"UA" = (
-/obj/effect/decal/desertgrassedge,
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "UB" = (
 /obj/structure/rack/rogue/shelf/biggest,
 /obj/item/reagent_containers/glass/bottle/alchemical{
@@ -8110,9 +7691,6 @@
 /area/rogue/indoors)
 "XG" = (
 /obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/obj/effect/decal/desertgrassedge{
 	dir = 10
 	},
 /turf/open/floor/rogue/darkpath,
@@ -8148,9 +7726,6 @@
 /area/rogue/under/cave/inhumen)
 "XU" = (
 /obj/structure/fluff/railing/corner/north_east,
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desert/wretch_lair)
 "XY" = (
@@ -8250,11 +7825,6 @@
 /obj/machinery/light/rogue/candle,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/inhumen)
-"Yy" = (
-/obj/structure/flora/roguetree/burnt,
-/obj/effect/decal/desertgrassedge,
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "Yz" = (
 /obj/structure/mineral_door/wood/deadbolt{
 	dir = 1
@@ -8343,16 +7913,6 @@
 /obj/structure/fluff/walldeco/psybanner/zizo,
 /turf/closed/wall/mineral/rogue/decostone/mossy/red/long,
 /area/rogue/under/cave/inhumen)
-"Zd" = (
-/obj/structure/flora/roguetree/burnt,
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 1
-	},
-/turf/open/floor/rogue/dunes,
-/area/rogue/outdoors/desert/wretch_lair)
 "Zf" = (
 /obj/machinery/light/rogue/firebowl/standing,
 /turf/open/floor/rogue/darkpath,
@@ -8447,17 +8007,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/inhumen)
-"ZN" = (
-/obj/structure/flora/roguegrass/water/reeds,
-/obj/effect/decal/desertgrassedge,
-/obj/effect/decal/desertgrassedge{
-	dir = 4
-	},
-/obj/effect/decal/desertgrassedge{
-	dir = 8
-	},
-/turf/open/water/pond,
-/area/rogue/outdoors/desert/wretch_lair)
 "ZR" = (
 /obj/structure/flora/ausbushes/lavendergrass,
 /turf/open/floor/rogue/desert_grass,
@@ -77983,8 +77532,8 @@ Jp
 Re
 wW
 sO
-Ep
-em
+lu
+cQ
 wM
 Re
 Re
@@ -77993,9 +77542,9 @@ sh
 Re
 Re
 Re
-Hg
 Ka
-sG
+Ka
+Ka
 Re
 Re
 Re
@@ -78149,8 +77698,8 @@ Ng
 Jp
 Re
 sO
-UA
-ga
+cQ
+cQ
 cQ
 io
 sH
@@ -78166,7 +77715,7 @@ fD
 sL
 sH
 OU
-zS
+fp
 DN
 yM
 io
@@ -78174,11 +77723,11 @@ pP
 yM
 DN
 sO
-vH
-Ie
-Ie
-Ie
-lI
+Xt
+Xt
+Xt
+Xt
+Mq
 Vu
 Jp
 Ng
@@ -78315,8 +77864,8 @@ Ng
 Ng
 Jp
 Re
-UA
-ga
+cQ
+cQ
 cQ
 cQ
 io
@@ -78345,7 +77894,7 @@ yj
 Xt
 Mq
 Zu
-zO
+Xt
 sH
 Jp
 Ng
@@ -78482,14 +78031,14 @@ Ng
 Ng
 Jp
 Re
-nv
+cQ
 lu
 cQ
 cQ
 io
 WX
 rG
-pj
+fp
 zU
 zU
 zU
@@ -78500,18 +78049,18 @@ zU
 zU
 zU
 zU
-LF
+fp
 Br
-OU
+fp
 oa
 zU
 zU
 WX
 yM
-Qz
+Mq
 Mq
 pc
-Ks
+Xt
 WX
 Vu
 Jp
@@ -78649,7 +78198,7 @@ Ng
 Ng
 Jp
 Re
-nv
+cQ
 cQ
 cQ
 cQ
@@ -78676,9 +78225,9 @@ yM
 sO
 WX
 yM
-MR
-TY
-AK
+Xt
+Xt
+Mq
 WX
 Vu
 Jp
@@ -78841,7 +78390,7 @@ dG
 dG
 Aa
 yM
-IW
+LW
 yM
 yM
 yM
@@ -79008,12 +78557,12 @@ aQ
 dG
 dG
 ZR
-lS
-em
-OU
-OU
-em
-Ek
+fp
+cQ
+fp
+fp
+cQ
+cQ
 sL
 Jp
 Ng
@@ -79180,7 +78729,7 @@ Qc
 Lo
 Lo
 Lo
-sw
+cQ
 Vu
 Jp
 Jp
@@ -79343,10 +78892,10 @@ Vl
 SI
 bE
 Uk
-hN
-hN
-hN
-qV
+cQ
+cQ
+cQ
+Lo
 XG
 XY
 YS
@@ -79517,7 +79066,7 @@ yM
 LW
 Vu
 YS
-cm
+cQ
 Re
 Re
 Re
@@ -79526,7 +79075,7 @@ Re
 Re
 Qg
 lx
-lX
+MZ
 YX
 Re
 Jp
@@ -79679,21 +79228,21 @@ Aa
 lS
 yM
 DI
-xp
+Xt
 yM
-LT
+fp
 Br
 YS
-bq
-em
-em
-em
-kK
-cm
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
 Re
 Qg
 lx
-lX
+MZ
 YX
 Re
 Jp
@@ -79844,10 +79393,10 @@ BY
 dG
 dG
 Lo
-hL
 Xt
 Xt
-xp
+Xt
+Xt
 yM
 Vu
 zM
@@ -79856,7 +79405,7 @@ cQ
 fR
 oO
 Re
-Ff
+sw
 Re
 YB
 EZ
@@ -80014,7 +79563,7 @@ fp
 En
 Xt
 Xt
-Ks
+Xt
 yM
 sL
 YS
@@ -80024,7 +79573,7 @@ Bw
 BF
 Re
 Re
-nv
+cQ
 MZ
 lx
 lx
@@ -80182,7 +79731,7 @@ Bv
 Pp
 Xt
 Xt
-xp
+Xt
 Vu
 YS
 cQ
@@ -80190,8 +79739,8 @@ TU
 Mq
 Re
 Qh
-AF
-kK
+cQ
+ga
 Qg
 lx
 lx
@@ -80345,11 +79894,11 @@ oA
 pE
 dG
 fp
-ZN
-TY
-TY
-Kx
-Ks
+Pp
+Xt
+Xt
+Pp
+Xt
 sL
 YS
 cQ
@@ -80357,7 +79906,7 @@ eh
 yG
 Zj
 cQ
-sw
+cQ
 Re
 YB
 lx
@@ -80521,10 +80070,10 @@ mr
 zM
 UV
 XU
-hN
-hN
-hN
-Zd
+cQ
+cQ
+cQ
+lu
 WX
 Qg
 MZ
@@ -80696,7 +80245,7 @@ WX
 YB
 lx
 MZ
-lX
+MZ
 Re
 Jp
 ea
@@ -81022,10 +80571,10 @@ lx
 IT
 Wd
 EO
-nf
-nf
-nf
-nf
+lx
+lx
+lx
+lx
 lx
 CQ
 lx
@@ -81356,10 +80905,10 @@ lx
 eT
 lx
 fM
-oM
-oM
-Mk
-Mk
+lx
+lx
+ps
+ps
 lx
 lx
 lx
@@ -81680,24 +81229,24 @@ dG
 uX
 uX
 ON
-nv
 cQ
 cQ
 cQ
-sw
+cQ
+cQ
 ow
 Pk
 Pk
 Dm
 Hb
 yM
-UA
-em
-em
+cQ
+cQ
+cQ
 MZ
 YB
-bR
-Nx
+MZ
+MZ
 Kk
 YX
 Jp
@@ -81847,25 +81396,25 @@ ku
 dG
 lJ
 WX
-nv
 cQ
 cQ
 cQ
-sw
+cQ
+cQ
 Rn
 VD
 zM
 cD
 vR
 WX
-nv
 cQ
 cQ
 cQ
 cQ
-sw
+cQ
+cQ
 gG
-fH
+nv
 Re
 Jp
 ea
@@ -82014,24 +81563,24 @@ qp
 dG
 lJ
 WX
-lS
+fp
 cQ
 XP
 ye
-sw
+cQ
 yM
 WX
 yN
-em
-Ek
+cQ
+cQ
 WX
-nv
+cQ
 lu
 cQ
 cQ
 cQ
-hN
-Tr
+cQ
+cQ
 sO
 Re
 Jp
@@ -82181,22 +81730,22 @@ on
 lb
 WX
 yM
-JQ
+Lo
 cQ
 cQ
 cQ
-sw
+cQ
 DN
 Um
 yN
 cQ
-bq
-xY
+cQ
+Bw
 ne
 vJ
 ne
 CJ
-hw
+CJ
 DN
 Re
 DN
@@ -82348,12 +81897,12 @@ qp
 dG
 sH
 DN
-lS
+fp
 cQ
 lu
 cQ
 cQ
-cm
+cQ
 ON
 yN
 cQ
@@ -82362,7 +81911,7 @@ yG
 TY
 Mq
 Mq
-Ks
+Xt
 Re
 Re
 Re
@@ -82515,22 +82064,22 @@ rY
 dG
 ON
 DN
-nv
+cQ
 cQ
 cQ
 Fr
 cQ
-sw
+cQ
 ON
 Ja
 cQ
 cQ
-Tq
+VT
 qT
-ki
+yA
 nM
-za
-sG
+cQ
+em
 yM
 Re
 Re
@@ -82682,17 +82231,17 @@ ku
 dG
 sH
 WX
-Yy
+lu
 cQ
 cX
 Xk
 LK
-sw
+cQ
 Wt
 yN
 cQ
 lu
-sw
+cQ
 Re
 Re
 Re
@@ -82849,18 +82398,18 @@ dG
 dG
 lJ
 yM
-nv
+cQ
 nJ
 Xt
 dn
-hN
-It
+cQ
+cQ
 ON
 yN
-jb
-hN
-gb
-sG
+cQ
+cQ
+cQ
+cQ
 yM
 Re
 Re
@@ -83019,14 +82568,14 @@ Re
 Cs
 yA
 Zj
-It
+cQ
 Re
 WX
 yM
 vp
-sw
+cQ
 gG
-EF
+cQ
 gG
 Re
 Re
@@ -83184,16 +82733,16 @@ WX
 WX
 Re
 Re
-FV
-It
+cQ
+cQ
 Re
 Re
 Re
 ON
 yN
-NA
-GJ
-zi
+cQ
+cQ
+cQ
 yM
 Re
 Re

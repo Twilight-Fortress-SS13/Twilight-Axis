@@ -180,10 +180,11 @@
 	bake_to_loc = TRUE
 
 /turf/open/floor/rogue/desert_grass
+	parent_type = /turf/open/floor/rogue/grass
 	name = "desert grass"
 	desc = "Grass, barely."
 	icon = 'modular_deserttown/icons/desertfloor.dmi'
-	icon_state = "desertgrass1"
+	icon_state = "desertgrass"
 	layer = MID_TURF_LAYER
 	footstep = FOOTSTEP_GRASS
 	barefootstep = FOOTSTEP_SOFT_BAREFOOT
@@ -192,10 +193,12 @@
 	landsound = 'sound/foley/jumpland/grassland.wav'
 	slowdown = 0
 	smooth = SMOOTH_TRUE
+	smooth_diag = TRUE
 	canSmoothWith = list(
 						/turf/open/floor/rogue/grass,
 						/turf/open/floor/rogue/dunes,
 						/turf/open/floor/rogue/dirt,
+						/turf/open/floor/rogue/lightpath,
 						/turf/open/floor/rogue/dirt/road,
 						/turf/open/floor/rogue/dirt/desert,
 						/turf/open/floor/rogue/dirt/road/desert,
@@ -216,17 +219,22 @@
 	burn_power = 6
 	track_prob = 15
 
-/turf/open/floor/rogue/desert_grass/Initialize(mapload)
-	dir = pick(GLOB.cardinals)
-	. = ..()
-	icon_state = "desertgrass[rand(1,16)]"
-
 /turf/open/floor/rogue/desert_grass/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
 /turf/open/floor/rogue/desert_grass/turf_destruction(damage_flag)
 	. = ..()
 	src.ChangeTurf(/turf/open/floor/rogue/dirt/desert, flags = CHANGETURF_INHERIT_AIR)
+
+// Не участвует в сезонной смене травы (на случай других карт, кроме Desert Town)
+/turf/open/floor/rogue/desert_grass/is_seasonally_exposed()
+	return FALSE
+
+// Мотыга, плуг и деревья ставят обычную dirt - подменяем на пустынную
+/turf/open/floor/rogue/desert_grass/ChangeTurf(path, list/new_baseturfs, flags)
+	if(path == /turf/open/floor/rogue/dirt)
+		path = /turf/open/floor/rogue/dirt/desert
+	return ..()
 
 /turf/open/floor/rogue/desert_grass/nospawn
 
