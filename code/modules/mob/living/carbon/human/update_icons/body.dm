@@ -49,11 +49,6 @@
 	apply_overlay(BODYPARTS_LAYER)
 	update_damage_overlays()
 
-// TA EDIT START
-/mob/living/carbon/human/update_hair()
-	rebuild_obscured_flags()
-// TA EDIT END
-
 // Produces a render caching key based on the human's limb state
 /mob/living/carbon/human/generate_icon_render_key()
 	. = list(dna.species.limbs_id)

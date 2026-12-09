@@ -949,7 +949,7 @@ GLOBAL_LIST_EMPTY(arenafolks) // we're just going to use a list and add to it. S
 
 	skin_tone = "e9d298"
 
-	update_hair()
+	rebuild_obscured_flags() // TA EDIT
 	update_body()
 	update_overlays()
 	regenerate_icons()
