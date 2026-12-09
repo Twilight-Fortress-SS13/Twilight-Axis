@@ -278,7 +278,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	tat_build = new(src)
 
 	if(istype(C))
-		if(!IsGuestKey(C.key))
+		if(!IsGuestKey(C.key) || C.testing_bypass(TESTING_BYPASS_GUEST_SAVES))
 			load_path(C.ckey)
 			var/patreon_level = check_patreon_lvl(C.ckey)
 			switch(patreon_level)
@@ -551,6 +551,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 		if(!key_bindings[key])
 			key_bindings[key] = oldkeys[key]
 	parent?.ensure_keys_set(src)
+	parent?.mob?.update_action_buttons() // TA EDIT
 
 /datum/preferences/proc/is_active_migrant()
 	if(!migrant)

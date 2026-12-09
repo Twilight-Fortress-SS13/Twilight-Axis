@@ -78,6 +78,9 @@
 	name = "arced fireball"
 	arcshot = TRUE
 
+/obj/projectile/magic/aoe/fireball/rogue/get_blast_radius()
+	return arcyne_aoe_radius
+
 /obj/projectile/magic/aoe/fireball/rogue/on_hit(target, blocked = FALSE)
 	..()
 	var/mob/living/M = ismob(target) ? target : null
@@ -107,7 +110,7 @@
 	if(arcyne_aoe_radius > 0 && isliving(firer))
 		var/mob/living/caster = firer
 		var/mob/living/direct_hit = M
-		for(var/turf/T in range(arcyne_aoe_radius, epicenter))
+		for(var/turf/T in ta_oneway_magic_range(arcyne_aoe_radius, epicenter)) // TA EDIT
 			new /obj/effect/temp_visual/fire(T)
 			for(var/mob/living/L in T)
 				if(L == direct_hit || L.stat == DEAD || L == caster)
@@ -127,7 +130,7 @@
 
 	if(arcyne_aoe_radius > 0)
 		var/struct_radius = structural_damage_radius ? structural_damage_radius : arcyne_aoe_radius
-		for(var/turf/T in range(struct_radius, epicenter))
+		for(var/turf/T in ta_oneway_magic_range(struct_radius, epicenter)) // TA EDIT
 			T.fire_act(maxlevel = 1)
 			for(var/atom/A in T)
 				if(ismob(A))
@@ -135,9 +138,13 @@
 				A.fire_act()
 		if(structural_damage > 0)
 			for(var/obj/structure/damaged in view(struct_radius, epicenter))
+				if(ta_oneway_blocks_magic(epicenter, damaged)) // TA EDIT
+					continue // TA EDIT
 				if(!istype(damaged, /obj/structure/flora/newbranch))
 					damaged.take_damage(structural_damage, BRUTE, "blunt", 1)
 			for(var/turf/closed/wall/damagedwalls in view(struct_radius, epicenter))
+				if(ta_oneway_blocks_magic(epicenter, damagedwalls)) // TA EDIT
+					continue // TA EDIT
 				damagedwalls.take_damage(structural_damage, BRUTE, "blunt", 1)
 
 	return TRUE
@@ -458,6 +465,8 @@
 		var/list/next_frontier = list()
 		for(var/turf/T in frontier)
 			for(var/turf/adj in orange(1, T))
+				if(ta_oneway_blocks_magic(T, adj)) // TA EDIT
+					continue // TA EDIT
 				if(affected[adj])
 					continue
 				affected[adj] = TRUE

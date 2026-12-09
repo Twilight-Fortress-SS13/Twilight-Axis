@@ -897,7 +897,7 @@
 		var/can_identify_face = !obscure_name || observer_privilege
 		var/used_name = name
 		var/used_title = get_role_title()
-		if(HAS_TRAIT(src, TRAIT_RESIDENT) && used_title == "Licker" && licker_subclass)
+		if(HAS_TRAIT(src, TRAIT_WELLKNOWN) && used_title == "Licker" && licker_subclass)
 			used_title = licker_subclass.name
 		if(tat_pliant_title) // TA EDIT - TAT system
 			used_title = tat_pliant_title // TA EDIT - TAT system
@@ -920,7 +920,7 @@
 				display_as_wanderer = TRUE
 		else if(job)
 			var/datum/job/J = SSjob.GetJob(job)
-			if(!J || (J.wanderer_examine && !(HAS_TRAIT(src, TRAIT_RESIDENT))))
+			if(!J || (J.wanderer_examine && !(HAS_TRAIT(src, TRAIT_WELLKNOWN))))
 				display_as_wanderer = TRUE
 		if(src.mind?.has_antag_datum(/datum/antagonist/lich))
 			display_as_wanderer = FALSE
@@ -934,7 +934,7 @@
 			var/datum/asset/badge = get_asset_datum(/datum/asset/simple/pq_sapling)
 			badge.send(user.client)
 			var/sapling_asset = SSassets.transport.get_asset_url("pq-sapling.png")
-			pq_sapling_html = {" <img src="[sapling_asset]" width="12" height="12" style="vertical-align:middle" title="They're new to these lands." alt="They're new to these lands.">"} // TA EDIT END
+			pq_sapling_html = {" <img src="[html_encode(sapling_asset)]" width="12" height="12" style="vertical-align:middle" title="They're new to these lands." alt="They're new to these lands.">"} // TA EDIT END
 		if(display_as_wanderer)
 			. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the wandering [race_name].[pq_sapling_html]"))
 		else if(used_title)

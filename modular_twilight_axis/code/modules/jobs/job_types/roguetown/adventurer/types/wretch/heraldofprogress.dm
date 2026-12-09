@@ -3,6 +3,7 @@
 	tutorial = "Your melodies bring about melancholy visions of the future. Your soliloquies are punctuated by whispered truths of the past. Dread change, the promises of tomorrow come to fruition all the same. You are the herald of salvation, a soothsayer of what is to be. The realm is a stage, and you are Her voice."
 	allowed_sexes = list(MALE, FEMALE)
 	outfit = /datum/outfit/job/roguetown/wretch/herald_of_progress
+	subclass_choices = list(/datum/class_choice/ta_herald_species)
 	cmode_music = 'modular_twilight_axis/sound/music/combat/combatheraldprogress.ogg'
 	class_select_category = CLASS_CAT_CLERIC
 	category_tags = list(CTAG_WRETCH)
@@ -72,15 +73,28 @@
 		var/datum/inspiration/I = new /datum/inspiration(H)
 		I.grant_inspiration(H, bard_tier = BARD_T2)
 		H.set_blindness(0)
-		wretch_select_bounty(H)
-	var/skelet = list("Yes", "No")
-	var/skelet_choice = input(H, "Choose your specie.", "WANNA BE SKELETON?") as anything in skelet
-	H.set_blindness(0)
-	switch(skelet_choice)
-		if("Yes")
-			skelet(H)
-		if("No")
-			return TRUE
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_herald(H, src)
+
+/datum/class_choice/ta_herald_species
+	name = "Become a skeleton?"
+	options = list(
+		"No" = list(),
+		"Yes" = list(),
+	)
+
+/datum/wanted_bounty/wretch/ta_herald
+	var/datum/outfit/job/roguetown/wretch/herald_of_progress/outfit
+
+/datum/wanted_bounty/wretch/ta_herald/New(mob/living/carbon/human/H, datum/outfit/job/roguetown/wretch/herald_of_progress/outfit)
+	..(H)
+	src.outfit = outfit
+
+/datum/wanted_bounty/wretch/ta_herald/apply(mob/living/carbon/human/H, list/answers)
+	if(posted)
+		return
+	..()
+	if(answers?["Become a skeleton?"] == "Yes")
+		outfit.skelet(H)
 
 /datum/outfit/job/roguetown/wretch/herald_of_progress/proc/skelet(mob/living/carbon/human/H)
 	REMOVE_TRAITS_IN(H, SPECIES_TRAIT)
@@ -106,7 +120,7 @@
 	eyes = new /obj/item/organ/eyes/night_vision/zombie
 	eyes.Insert(H)
 	H.update_body()
-	H.update_hair()
+	H.rebuild_obscured_flags()
 	H.update_body_parts(redraw = TRUE)
 	for(var/datum/charflaw/cf in H.charflaws)
 		H.charflaws.Remove(cf)
