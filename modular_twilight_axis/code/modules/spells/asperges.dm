@@ -205,7 +205,6 @@
 				var/mob/living/carbon/human/H = target
 				if(istype(H))
 					H.update_inv_wear_suit()
-					H.update_inv_w_uniform()
 
 			to_chat(user, span_notice("I render [clean_name] clean of filth."))
 

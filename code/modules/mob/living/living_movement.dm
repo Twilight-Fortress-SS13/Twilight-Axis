@@ -41,10 +41,6 @@
 /mob/living/toggle_rogmove_intent()
 	. = ..()
 	update_move_intent_slowdown()
-/*
-/mob/living/update_sneak_invis()
-	if(m_intent = MOVE_INTENT_SNEAK)
-*/
 
 /mob/living/proc/stop_sneaking_on_death()
 	if(m_intent != MOVE_INTENT_SNEAK && !rogue_sneaking)
