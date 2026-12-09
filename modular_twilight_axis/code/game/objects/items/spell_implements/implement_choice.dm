@@ -47,3 +47,9 @@
 /datum/class_choice/implement/saffira
 	tier = "greater"
 	staff_key = "Saffira Staff"
+
+// Desert Rider Sahir имеет условие для выбора скина аналогично классу Witch с Old Magick
+/datum/class_choice/implement/desert_rider
+	tier = "greater"
+	staff_key = "Rontz Staff"
+	requires = list("Weapon" = "Rontz Staff")
