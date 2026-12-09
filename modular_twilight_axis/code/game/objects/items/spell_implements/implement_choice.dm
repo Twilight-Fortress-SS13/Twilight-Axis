@@ -7,6 +7,8 @@
 
 	// У оффов тип посоха записывается в option, для оверрайда мы записываем его в отдельную переменную
 	var/staff_type
+	// Ключ для GLOB.implement_choices[tier], чтобы спавнить посохи с конкретным гемом
+	var/staff_key
 
 	// Ключ скинсета в GLOB.staff_skins
 	var/skin_set = "wooden"
@@ -15,7 +17,7 @@
 	..()
 
 	var/list/staffs = GLOB.implement_choices[tier]
-	staff_type = staffs[staffs[1]]
+	staff_type = staffs[staff_key || staffs[1]]
 
 	// Заменяем options из базового класса на скины
 	options = get_staff_skin_choices(skin_set)
@@ -36,3 +38,12 @@
 	var/key = get_staff_skin_choices(skin_set)[option]
 	if(key)
 		staff.apply_staff_skin(key)
+
+// Некоторые класс выбирают скин для посоха с определенным камнем
+/datum/class_choice/implement/ruby
+	tier = "greater"
+	staff_key = "Rontz Staff"
+
+/datum/class_choice/implement/saffira
+	tier = "greater"
+	staff_key = "Saffira Staff"

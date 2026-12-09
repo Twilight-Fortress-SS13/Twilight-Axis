@@ -5,7 +5,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 	//subclass_mage_aspects = list("mastery" = TRUE, "major" = 1, "minor" = 3, "utilities" = 9, "ward" = TRUE)
 	outfit = /datum/outfit/job/roguetown/bandit/hedgemage
-	subclass_choices = list(/datum/class_choice/ta_hedgemage_path) // TA EDIT
+	subclass_choices = list(/datum/class_choice/implement/ruby, /datum/class_choice/ta_hedgemage_path) // TA EDIT
 	category_tags = list(CTAG_BANDIT)
 	cmode_music = sound("sound/music/cmode/antag/combat_timestopper.ogg")
 	maximum_possible_slots = 1 //Shadow wizard money gang
@@ -47,7 +47,7 @@
 	armor = /obj/item/clothing/suit/roguetown/shirt/robe/black
 	belt = /obj/item/storage/belt/rogue/leather
 	beltr = /obj/item/reagent_containers/glass/bottle/rogue/manapot
-	backr = /obj/item/storage/backpack/rogue/satchel
+	backl = /obj/item/storage/backpack/rogue/satchel // TA EDIT (Реворк магических имплементов)
 	backpack_contents = list(
 					/obj/item/needle/thorn = 1,
 					/obj/item/natural/cloth = 1,
@@ -59,7 +59,6 @@
 	neck = /obj/item/clothing/neck/roguetown/coif
 	head = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm
 	id = /obj/item/mattcoin
-	r_hand = /obj/item/rogueweapon/woodstaff/implement/greater/ruby // TA EDIT (Реворк магических имплементов)
 
 	if(H.age == AGE_OLD)
 		head = /obj/item/clothing/head/roguetown/wizhat/gen

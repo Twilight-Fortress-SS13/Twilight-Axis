@@ -33,6 +33,7 @@
 		/datum/skill/magic/arcane = SKILL_LEVEL_MASTER,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 	)
+	subclass_choices = list(/datum/class_choice/implement/ruby)
 
 /datum/outfit/job/roguetown/freeman/sahir_maradun/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -42,7 +43,7 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/agha
 	belt = /obj/item/storage/belt/rogue/leather/cloth/sash
 	beltr = /obj/item/reagent_containers/glass/bottle/rogue/manapot
-	backr = /obj/item/storage/backpack/rogue/satchel
+	backl = /obj/item/storage/backpack/rogue/satchel
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless
 	cloak = /obj/item/clothing/cloak/dunestalker
 	backpack_contents = list(
@@ -57,7 +58,6 @@
 	head = /obj/item/clothing/head/roguetown/turban/tan
 	id = /obj/item/mattcoin
 
-	r_hand = /obj/item/rogueweapon/woodstaff/implement/greater/ruby
 	if(H.age == AGE_OLD)
 		head = /obj/item/clothing/head/roguetown/turban/fancypurple
 	if(H.mind)

@@ -26,6 +26,7 @@
 		/datum/skill/misc/reading = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/tracking = SKILL_LEVEL_JOURNEYMAN,
 	)
+	subclass_choices = list(/datum/class_choice/implement/ruby)
 
 /datum/outfit/job/roguetown/janissary/sihrbaz/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -35,7 +36,6 @@
 	shirt = /obj/item/clothing/suit/roguetown/shirt/robe/bisht/red
 	head = /obj/item/clothing/head/roguetown/turban/red
 	r_hand = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine
-	backl = /obj/item/rogueweapon/woodstaff/implement/greater/ruby
 	beltl = /obj/item/rogueweapon/scabbard/sword
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/special
 	backpack_contents = list(

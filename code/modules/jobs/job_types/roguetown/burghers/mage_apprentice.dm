@@ -78,7 +78,7 @@
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 	)
 	subclass_choices = list(
-		/datum/class_choice/implement/greater,
+		/datum/class_choice/implement/saffira, // TA EDIT (Реворк магических имплементов)
 		/datum/class_choice/wapprentice_specialty,
 	)
 
