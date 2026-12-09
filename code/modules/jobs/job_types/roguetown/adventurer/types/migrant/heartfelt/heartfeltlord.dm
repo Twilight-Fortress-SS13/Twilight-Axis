@@ -139,7 +139,7 @@
 	armor = /obj/item/clothing/cloak/poncho/fancycoat
 	neck = /obj/item/storage/belt/rogue/pouch/coins/veryrich
 	beltl = /obj/item/flashlight/flare/torch/lantern
-	choose_staff(H, /obj/item/roguegem/diamond, SLOT_HANDS) // TA EDIT (Реворк магических имплементов)
+	r_hand = /obj/item/rogueweapon/woodstaff/implement/grand // TA EDIT (Реворк магических имплементов)
 	beltr = /obj/item/rogueweapon/huntingknife
 	gloves = /obj/item/clothing/gloves/roguetown/leather/black
 	backl = /obj/item/storage/backpack/rogue/satchel // Paper and Feather

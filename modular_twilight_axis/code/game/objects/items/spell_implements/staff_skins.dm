@@ -74,34 +74,6 @@ GLOBAL_LIST_INIT(staff_skins, list(
 
 	return choices
 
-// Мы не можем присвоить скины в поле backr аутфита,
-// поэтому мы сразу создаём посох с гемом gem_type и пытаемся надеть его в slot.
-/proc/choose_staff(mob/living/carbon/human/H, gem_type, slot = SLOT_BACK_R)
-	var/obj/item/rogueweapon/woodstaff/implement/staff = new(H)
-	var/list/choices = get_staff_skin_choices(staff.skin_set)
-
-	// Диалоговое окно с выбором скина при спавне
-	var/choice = tgui_input_list(H, "Choose your staff.", "STAFF", choices)
-
-	// От греха подальше, если админы удалят моба или посох среди диалогового окна
-	if(QDELETED(staff))
-		return
-
-	if(gem_type != staff.starting_gem_type)
-		QDEL_NULL(staff.socketed_gem)
-		if(gem_type)
-			staff.socketed_gem = new gem_type(staff)
-		staff.update_gem_state()
-
-	if(choice)
-		staff.apply_staff_skin(choices[choice])
-
-	// Обычно этот слот никогда не занят при спавне, но добавил проверку на всякий случай
-	if(!H.get_item_by_slot(slot))
-		H.equip_to_slot_or_del(staff, slot, TRUE)
-	else
-		H.put_in_hands(staff)
-
 // Рескин уже существующего посоха
 
 /obj/item/rogueweapon/woodstaff/implement/attackby(obj/item/I, mob/living/user, params)

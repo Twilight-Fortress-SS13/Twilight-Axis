@@ -76,7 +76,7 @@
 				l_hand = /obj/item/rogueweapon/sword/sabre/shamshir
 			// TA EDIT START (Реворк магических имплементов)
 			if("Rontz Staff")
-				choose_staff(H, /obj/item/roguegem/ruby, SLOT_HANDS)
+				r_hand = /obj/item/rogueweapon/woodstaff/implement/greater/ruby
 			// TA EDIT END
 
 	H.merctype = 4

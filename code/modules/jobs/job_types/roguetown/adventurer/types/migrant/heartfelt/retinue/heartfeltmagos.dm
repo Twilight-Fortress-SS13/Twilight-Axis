@@ -51,7 +51,7 @@
 	beltl = /obj/item/flashlight/flare/torch/lantern
 	beltr = /obj/item/storage/magebag/starter
 	id = /obj/item/clothing/ring/gold
-	choose_staff(H, /obj/item/roguegem/green, SLOT_HANDS) // TA EDIT (Реворк магических имплементов)
+	r_hand = /obj/item/rogueweapon/woodstaff/implement/greater // TA EDIT (Реворк магических имплементов)
 	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
 		/obj/item/reagent_containers/glass/bottle/rogue/poison = 1,

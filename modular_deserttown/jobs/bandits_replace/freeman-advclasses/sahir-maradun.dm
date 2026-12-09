@@ -57,7 +57,7 @@
 	head = /obj/item/clothing/head/roguetown/turban/tan
 	id = /obj/item/mattcoin
 
-	choose_staff(H, /obj/item/roguegem/ruby, SLOT_HANDS)
+	r_hand = /obj/item/rogueweapon/woodstaff/implement/greater/ruby
 	if(H.age == AGE_OLD)
 		head = /obj/item/clothing/head/roguetown/turban/fancypurple
 	if(H.mind)

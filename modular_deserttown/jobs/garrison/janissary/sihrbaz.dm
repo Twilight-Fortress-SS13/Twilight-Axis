@@ -35,7 +35,7 @@
 	shirt = /obj/item/clothing/suit/roguetown/shirt/robe/bisht/red
 	head = /obj/item/clothing/head/roguetown/turban/red
 	r_hand = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine
-	choose_staff(H, /obj/item/roguegem/ruby, SLOT_BACK_L)
+	backl = /obj/item/rogueweapon/woodstaff/implement/greater/ruby
 	beltl = /obj/item/rogueweapon/scabbard/sword
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/special
 	backpack_contents = list(
