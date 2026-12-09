@@ -120,7 +120,7 @@
 	eyes = new /obj/item/organ/eyes/night_vision/zombie
 	eyes.Insert(H)
 	H.update_body()
-	H.update_hair()
+	H.rebuild_obscured_flags()
 	H.update_body_parts(redraw = TRUE)
 	for(var/datum/charflaw/cf in H.charflaws)
 		H.charflaws.Remove(cf)
