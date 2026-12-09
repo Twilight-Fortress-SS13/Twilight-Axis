@@ -9,7 +9,7 @@
 	subclass_choices = list(
 		/datum/class_choice/janissary_weapon,
 	)
-	cmode_music = 'sound/music/combat_desertrider.ogg'
+	cmode_music = sound("sound/music/combat_desertrider.ogg")
 	subclass_languages = list(/datum/language/raneshi)
 	traits_applied = list(TRAIT_MEDIUMARMOR)
 	subclass_stats = list(

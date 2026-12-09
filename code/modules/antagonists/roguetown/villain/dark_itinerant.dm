@@ -21,7 +21,7 @@
 			H.charflaws.Remove(cf)
 			QDEL_NULL(cf)
 	H.set_patron(/datum/patron/inhumen/zizo)
-	H.cmode_music = 'sound/music/combat_heretic.ogg'
+	H.cmode_music = sound("sound/music/combat_heretic.ogg")
 	H.faction = list(FACTION_UNDEAD)
 	to_chat(owner, span_danger("I'm a servant to the ALMIGHTY. They call it the UNSPEAKABLE. I SHALL WRECK HAVOK and SURVIVE."))
 	H.equip_outfit_async(outfit_path)
@@ -124,6 +124,7 @@
 
 /datum/outfit/job/dark_itinerant_knight
 	name = "Dark Itinerant Knight"
+	class_choices = list(/datum/class_choice/ta_helm_decor) // TA EDIT
 
 /datum/outfit/job/dark_itinerant_knight/pre_equip(mob/living/carbon/human/H)
 	..()

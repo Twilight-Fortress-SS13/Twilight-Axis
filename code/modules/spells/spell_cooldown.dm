@@ -303,7 +303,8 @@
 		if(!can_cast_spell(TRUE))
 			cancel_casting()
 			return PROCESS_KILL
-		if(is_held_ready())
+		/*
+		if(is_held_ready()) // TA EDIT START
 			if(!fully_charged_at)
 				fully_charged_at = world.time
 			var/held_for = world.time - fully_charged_at
@@ -327,6 +328,7 @@
 				cancel_casting(voluntary = is_held_ready())
 				return PROCESS_KILL
 			invoke_resource_cost(primary_resource_type, ramped_drain)
+		*/ // TA EDIT END
 		refresh_charge_intent()
 		return
 
@@ -827,7 +829,7 @@
 	var/turf/epicenter = get_turf(center)
 	if(!epicenter || isnull(impact_radius))
 		return
-	for(var/turf/affected in range(impact_radius, epicenter))
+	for(var/turf/affected in ta_oneway_magic_range(impact_radius, epicenter)) // TA EDIT
 		. += affected
 
 /proc/get_visible_area_turfs(turf/center, radius)
@@ -836,7 +838,7 @@
 		return
 	var/list/visible = get_hear(radius, center)
 	for(var/turf/T in range(radius, center))
-		if(T in visible)
+		if((T in visible) && !ta_oneway_blocks_magic(center, T)) // TA EDIT
 			. += T
 
 /**
@@ -864,11 +866,21 @@
 // Defer to any of the cast chain procs instead.
 /datum/action/cooldown/spell/Activate(atom/target)
 	SHOULD_NOT_OVERRIDE(TRUE)
+	// TA EDIT START
+	if(ta_oneway_blocks_magic(owner, target))
+		owner.balloon_alert(owner, "blocked by a magical barrier!")
+		if(charge_required)
+			cancel_casting()
+		return FALSE // TA EDIT END
 
 	// Pre-casting of the spell
 	// Pre-cast is the very last chance for a spell to cancel
 	// Stuff like target input can go here.
 	var/precast_result = before_cast(target)
+	// TA EDIT START
+	if(ta_oneway_blocks_magic(owner, target))
+		owner.balloon_alert(owner, "blocked by a magical barrier!")
+		precast_result |= SPELL_CANCEL_CAST // TA EDIT END
 	if(precast_result & SPELL_CANCEL_CAST)
 		if(charge_required)
 			cancel_casting()
@@ -918,6 +930,7 @@
 	// If cast() returns FALSE, the spell fizzled - skip cooldown, cost, and feedback
 	if(cast_result == FALSE)
 		weapon_penalty_active = FALSE
+		cancel_casting() // TA EDIT
 		if(charge_required && click_to_activate && !channel_cast && owner?.client)
 			UnregisterSignal(owner.client, list(COMSIG_CLIENT_MOUSEDOWN, COMSIG_CLIENT_MOUSEUP))
 			RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(start_casting))
@@ -1191,6 +1204,8 @@
 	SEND_SIGNAL(invoker, COMSIG_MOB_PRE_INVOCATION, src, invocation_list)
 	var/used_invocation_message = invocation_list[INVOCATION_MESSAGE]
 	var/used_invocation_type = invocation_list[INVOCATION_TYPE]
+	if((used_invocation_type == INVOCATION_SHOUT || used_invocation_type == INVOCATION_WHISPER) && (associated_skill == /datum/skill/magic/holy || primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION || devotion_cost > 0 || !isnull(get_miracle_tier(type)))) // TA EDIT
+		used_invocation_message = invoker.regionalize_miracle_invocation(used_invocation_message) // TA EDIT
 
 	switch(used_invocation_type)
 		if(INVOCATION_SHOUT)
@@ -1236,6 +1251,7 @@
 	show_cast_effect(owner)
 
 	// Spell glow light
+	QDEL_NULL(spell_glow_light)
 	if(glow_intensity && spell_color && isliving(owner))
 		if(spell_glow_light)
 			QDEL_NULL(spell_glow_light)
@@ -1277,6 +1293,10 @@
 
 /// End the charging cycle
 /datum/action/cooldown/spell/proc/end_charging()
+	QDEL_NULL(spell_glow_light)
+	if(!currently_charging)
+		return
+
 	currently_charging = FALSE
 	fully_charged = FALSE
 	fully_charged_at = 0
@@ -1383,7 +1403,7 @@
 	return charge_required && click_to_activate && !channel_cast && !npc_controlled()
 
 /datum/action/cooldown/spell/proc/has_hold_cap()
-	return is_held_ready() && !charge_then_click && hold_max_time > hold_grace_time
+	return FALSE // TA EDIT
 
 /datum/action/cooldown/spell/proc/handle_hold_instability(held_for)
 	if(!has_hold_cap())
@@ -1416,11 +1436,7 @@
 	cancel_casting(voluntary = TRUE, cost_mult_override = SPELL_HOLD_TEAR_COST)
 
 /datum/action/cooldown/spell/proc/is_cancel_penalized()
-	if(!cancel_penalty_mult)
-		return FALSE
-	if(!source_aspect || ispath(source_aspect, /datum/magic_aspect/pseudo))
-		return FALSE
-	return TRUE
+	return FALSE // TA EDIT
 
 /// Whether the charge window has elapsed. Credits real held time so tick lag can't eat a full charge.
 /datum/action/cooldown/spell/proc/charge_complete()
@@ -2163,6 +2179,8 @@
 			continue
 		if(!shares_fellowship(clicker, candidate))
 			continue
+		if(ta_oneway_blocks_magic(clicker, candidate)) // TA EDIT
+			continue // TA EDIT
 		var/dist = get_dist(clicker, candidate)
 		if(dist < nearest_dist)
 			nearest_dist = dist

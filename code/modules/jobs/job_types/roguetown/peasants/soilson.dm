@@ -8,14 +8,13 @@
 	display_order = JDO_SOILSON
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_DESPISED)
-	cmode_music = 'sound/music/cmode/towner/combat_towner2.ogg'
+	cmode_music = sound("sound/music/cmode/towner/combat_towner2.ogg")
 
 	tutorial = "It is a simple life you live, your basic understanding of life is something many would be envious of if they knew just how perfect it was. You know a good day's work, the sweat on your brow is yours: Famines and plague may take their toll, but you know how to celebrate life well. Till the soil and produce fresh food for those around you, and maybe you'll be more than an unsung hero someday."
 
 
 	f_title = "Soilbride"
 	outfit = /datum/outfit/job/roguetown/farmer
-	display_order = 24
 	give_bank_account = TRUE
 	min_pq = -10
 	max_pq = null
@@ -34,6 +33,7 @@
 	name = "Soilson"
 	tutorial = "It is a simple life you live, your basic understanding of life is something many would be envious of if they knew just how perfect it was. You know a good day's work, the sweat on your brow is yours: Famines and plague may take their toll, but you know how to celebrate life well. Till the soil and produce fresh food for those around you, and maybe you'll be more than an unsung hero someday."
 	outfit = /datum/outfit/job/roguetown/farmer/basic
+	subclass_choices = list(/datum/class_choice/ta_starting_seed_pack, /datum/class_choice/ta_starting_seed_pack/second) // TA EDIT
 	category_tags = list(CTAG_SOILBRIDE)
 	subclass_stats = list(
 		STATKEY_WIL = 2,
@@ -87,23 +87,6 @@
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_WORKING_CLASS, H)
 	if(H.mind)
-		var/seeds = list(
-			"Berry seeds" = /obj/item/storage/roguebag/farmer_berries,
-			"Rocknut seeds" = /obj/item/storage/roguebag/farmer_rocknut,
-			"Exotic fruit seeds" = /obj/item/storage/roguebag/farmer_fruits,
-			"Some extra smokes" = /obj/item/storage/roguebag/farmer_smokes,
-			"Seeds from Naledi" = /obj/item/storage/roguebag/farmer_naledi,
-		)
-		var/seedbag_names = list()
-		for (var/name in seeds)
-			seedbag_names += name
-		for (var/i = 1 to 2)
-			var/seed_choice = tgui_input_list(H, "Choose your starting seed packs", "Select", seedbag_names)
-			if (i == 1)
-				l_hand = seeds[seed_choice]
-			else
-				r_hand = seeds[seed_choice]
-		H.set_blindness(0)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/blesscrop/secular)
 
 /obj/item/storage/roguebag/farmer_berries
@@ -152,3 +135,20 @@
 		/obj/item/seeds/beans,
 		/obj/item/seeds/beans,
 	)
+
+// TA EDIT START
+/datum/class_choice/ta_starting_seed_pack
+	name = "First seed pack"
+	slot = "l_hand"
+	options = list(
+		"Berry seeds" = /obj/item/storage/roguebag/farmer_berries,
+		"Rocknut seeds" = /obj/item/storage/roguebag/farmer_rocknut,
+		"Exotic fruit seeds" = /obj/item/storage/roguebag/farmer_fruits,
+		"Some extra smokes" = /obj/item/storage/roguebag/farmer_smokes,
+		"Seeds from Naledi" = /obj/item/storage/roguebag/farmer_naledi,
+	)
+
+/datum/class_choice/ta_starting_seed_pack/second
+	name = "Second seed pack"
+	slot = "r_hand"
+// TA EDIT END

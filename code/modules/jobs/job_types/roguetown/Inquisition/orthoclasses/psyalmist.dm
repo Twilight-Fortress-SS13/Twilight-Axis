@@ -1,4 +1,4 @@
-/datum/advclass/psyaltrist
+/datum/advclass/inq/psyaltrist
 	name = "Psyaltrist"
 	tutorial = "You spent some time with cathedral choirs and psyaltrists. Now you spend your days applying the musical arts to the practical on behalf of His most Holy of Inquisitions."
 	allowed_sexes = list(MALE, FEMALE)
@@ -70,7 +70,7 @@
 	I.grant_inspiration(H, bard_tier = BARD_T2)
 	H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
 
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
+	//change_origin(H, /datum/virtue/origin/otava, "Holy order") // TA EDIT
 
 /datum/class_choice/psyaltrist_weapon
 	name = "Weapon"

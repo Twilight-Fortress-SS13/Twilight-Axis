@@ -57,10 +57,10 @@
 		/obj/item/flashlight/flare/torch = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1,
 		)
-	H.cmode_music = 'sound/music/cmode/adventurer/combat_outlander4.ogg'
+	H.cmode_music = sound("sound/music/cmode/adventurer/combat_outlander4.ogg")
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
-			H.cmode_music = 'sound/music/combat_heretic.ogg'
+			H.cmode_music = sound("sound/music/combat_heretic.ogg")
 
 /datum/advclass/mage/alchemist
 	name = "Alchemist"
@@ -187,7 +187,7 @@
 	H.cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
-			H.cmode_music = 'sound/music/combat_heretic.ogg'
+			H.cmode_music = sound("sound/music/combat_heretic.ogg")
 
 /datum/class_choice/spellblade_blade_weapon
 	name = "Blade Weapon"
@@ -336,10 +336,10 @@
 		H.mind.AddSpell(new /datum/action/cooldown/spell/arcyne_forge)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/conjure_instrument)
 
-	H.cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
+	H.cmode_music = sound("sound/music/cmode/adventurer/combat_outlander3.ogg")
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
-			H.cmode_music = 'sound/music/combat_heretic.ogg'
+			H.cmode_music = sound("sound/music/combat_heretic.ogg")
 
 /datum/advclass/mage/spellfist
 	name = "Spellfist"
@@ -428,7 +428,7 @@
 		if("knuckledusters")
 			H.put_in_hands(new /obj/item/clothing/gloves/roguetown/knuckles/bronze(H))
 
-	H.cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
+	H.cmode_music = sound("sound/music/cmode/adventurer/combat_outlander3.ogg")
 
 /datum/class_choice/spellfist_origin
 	name = "Origin"
@@ -446,7 +446,7 @@
 	tutorial = "You are an Arcyne Trickster, a thief and hooligan gifted in the arcyne arts."
 	outfit = /datum/outfit/job/roguetown/adventurer/spellthief
 	subclass_languages = list(/datum/language/thievescant)
-	cmode_music = 'sound/music/cmode/antag/combat_cutpurse.ogg'
+	cmode_music = sound("sound/music/cmode/antag/combat_cutpurse.ogg")
 	traits_applied = list(TRAIT_ARCYNE)
 	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8)
 	subclass_choices = list(
@@ -467,6 +467,7 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/stealing = SKILL_LEVEL_JOURNEYMAN, // TA EDIT
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/traps = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/magic/arcane = SKILL_LEVEL_APPRENTICE,

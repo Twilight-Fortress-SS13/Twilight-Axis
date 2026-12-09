@@ -6,7 +6,8 @@
 	forbidden_races = list(RACES_DESPISED)
 
 	outfit = /datum/outfit/job/roguetown/adventurer/peasant
-	cmode_music = 'sound/music/cmode/towner/combat_towner2.ogg'
+	subclass_choices = list(/datum/class_choice/ta_starting_seed_pack, /datum/class_choice/ta_starting_seed_pack/second) // TA EDIT
+	cmode_music = sound("sound/music/cmode/towner/combat_towner2.ogg")
 	category_tags = list(CTAG_PILGRIM, CTAG_TOWNER)
 	subclass_spells = list(
 		/obj/effect/proc_holder/spell/targeted/blesscrop/secular,
@@ -58,21 +59,3 @@
 	backr = /obj/item/rogueweapon/hoe
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_WORKING_CLASS, H)
-	if(H.mind)
-		var/seeds = list(
-			"Berry seeds" = /obj/item/storage/roguebag/farmer_berries,
-			"Rocknut seeds" = /obj/item/storage/roguebag/farmer_rocknut,
-			"Exotic fruit seeds" = /obj/item/storage/roguebag/farmer_fruits,
-			"Some extra smokes" = /obj/item/storage/roguebag/farmer_smokes,
-			"Seeds from Naledi" = /obj/item/storage/roguebag/farmer_naledi,
-		)
-		var/seedbag_names = list()
-		for (var/name in seeds)
-			seedbag_names += name
-		for (var/i = 1 to 2)
-			var/seed_choice = tgui_input_list(H, "Choose your starting seed packs", "Select", seedbag_names)
-			if (i == 1)
-				l_hand = seeds[seed_choice]
-			else
-				r_hand = seeds[seed_choice]
-		H.set_blindness(0)

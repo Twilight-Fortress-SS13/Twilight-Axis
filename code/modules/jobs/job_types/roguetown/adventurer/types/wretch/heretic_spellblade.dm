@@ -88,7 +88,7 @@
 	backr = /obj/item/rogueweapon/shield/heater
 
 	// Patron-specific bonuses
-	H.cmode_music = 'sound/music/combat_heretic.ogg'
+	H.cmode_music = sound("sound/music/combat_heretic.ogg")
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
 			H.grant_language(/datum/language/undead)
@@ -102,7 +102,7 @@
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_1, start_maxed = TRUE)
 	//Minor regen, T1 only. Cannot progress beyond that (hah). Mostly for self healing.
 	if(H.mind)
-		wanted_bounty = new /datum/wanted_bounty/wretch(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/spellblade(H) // TA EDIT
 
 /datum/class_choice/heretic_spellblade_blade_weapon
 	name = "Blade Weapon"

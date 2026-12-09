@@ -3,27 +3,28 @@
 	flag = MERCENARY
 	department_flag = SIDEFOLK
 	faction = "Station"
-	total_positions = 8
-	spawn_positions = 8
+	total_positions = 4
+	spawn_positions = 4
 	allowed_sexes = list(MALE, FEMALE)
 
 	tutorial = "Blood stains your hands and the coins you hold. You are a sell-sword, a mercenary, a contractor of war. Where you come from, what you are, who you serve.. none of it matters. What matters is that the mammon flows to your pocket."
 	display_order = JDO_MERCENARY
 	selection_color = JCOLOR_WANDERER
-	min_pq = 2		//Will be handled by classes if PQ limiting is needed. --But Until then, learn escalation, mercs.
+	min_pq = 25		//Will be handled by classes if PQ limiting is needed. --But Until then, learn escalation, mercs.
 	max_pq = null
-	round_contrib_points = 1
 	quest_claim_barred = TRUE
 	quest_claim_towner_allowed = TRUE
 	quest_claim_lowpop_allowed = TRUE
 	quest_claim_solo_allowed = TRUE
 	townie_contract_gate_exempt = TRUE
+	round_contrib_points = null
 	outfit = null	//Handled by classes
 	outfit_female = null
 	advclass_cat_rolls = list(CTAG_MERCENARY = 20)
 	job_traits = list(TRAIT_STEELHEARTED)
 	always_show_on_latechoices = TRUE
 	class_categories = TRUE
+	same_job_respawn_delay = 30 MINUTES
 	job_subclasses = list(
 		/datum/advclass/mercenary/anthrax,
 		/datum/advclass/mercenary/anthrax_assassin,
@@ -82,11 +83,8 @@
 	if(!C || !C.prefs)
 		return
 	var/list/roleprefs = get_roleprefs(C)
-	var/datum/advclass/favorite = roleprefs["favorite_advclass"]
-	var/favorite_name = favorite ? favorite::name : "Choose"
 	var/HTML = {"
-		<i>You can choose a favorite subclass here. You'll automatically select this subclass on roundstart if possible.</i><br/><br/>
-		<b>Selected class:</b> <a href="?src=[REF(src)];class=1">[favorite_name]</a><br/><br/>
+		[subprefs_subclass_html(C)]
 		<i>Set your advertisement here to automatically enroll with the mercenary statue on spawn. You'll be set to 'Available' status immediately if this is set.</i><br/>
 		<b>Mercenary advertisement:</b> <a href="?src=[REF(src)];merc_ad=1">Edit</a>
 		[roleprefs["merc_ad"] ? "<hr/>[roleprefs["merc_ad"]]<hr/>":""]
@@ -133,3 +131,20 @@
 	if(mercprefs["merc_ad"])
 		SSroguemachine.mercenary_statue.mercenary_status[H.real_name] = list("status" = "Available", "mob" = H, "message" = mercprefs["merc_ad"])
 		SSroguemachine.mercenary_statue.pending_registrations -= H.key
+
+/proc/calculate_mercenary_slots(player_count = null) // TA EDIT START
+	if(isnull(player_count))
+		player_count = get_dynamic_job_population()
+	var/slots = 4
+	if(player_count > 50)
+		slots += floor((player_count - 50) / 10)
+	return min(slots, 8)
+
+/proc/update_mercenary_slots(override_player_count = null)
+	var/datum/job/mercenary_job = SSjob.GetJob("Mercenary")
+	if(!mercenary_job || mercenary_job.admin_slot_override)
+		return
+
+	var/slots = calculate_mercenary_slots(override_player_count)
+	mercenary_job.total_positions = max(mercenary_job.current_positions, slots)
+	mercenary_job.spawn_positions = mercenary_job.total_positions // TA EDIT END

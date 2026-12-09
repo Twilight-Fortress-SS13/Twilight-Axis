@@ -11,7 +11,7 @@
 		/datum/class_choice/almah_phalangite_weapon,
 		/datum/class_choice/almah_macebearer_weapon,
 	)
-	cmode_music = 'sound/music/combat_desertrider.ogg'
+	cmode_music = sound("sound/music/combat_desertrider.ogg")
 	subclass_languages = list(/datum/language/raneshi)
 	traits_applied = list(TRAIT_ARCYNE, TRAIT_MEDIUMARMOR)
 	subclass_stats = list(

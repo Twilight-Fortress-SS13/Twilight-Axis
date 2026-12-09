@@ -10,7 +10,10 @@
 	var/leaf_variant
 
 /// No-op for flora that doesn't carry a leaf overlay (has_leaf_overlay stays FALSE). Overridden by newleaf. SSseason calls this on everything in GLOB.seasonal_flora_objs without needing to know which kind of flora it's touching.
-/obj/structure/flora/proc/apply_flora_season(season)
+/obj/proc/apply_flora_season(season) // TA EDIT START
+	return
+
+/obj/structure/flora/apply_flora_season(season) // TA EDIT END
 	if(!has_leaf_overlay)
 		return
 	base_state = "leaf-[season]-[leaf_variant]"
@@ -60,10 +63,9 @@
 			name = "burnt tree"
 			update_icon()
 
-/obj/structure/flora/newtree/attack_right(mob/user)
-	if(user.cmode)
-		return
+/obj/structure/flora/newtree/attack_right(mob/user) // TA EDIT START
 	handle_special_items_retrieval(user, src)
+	return // TA EDIT END
 
 /obj/structure/flora/newtree/obj_destruction(damage_flag)//this proc is stupidly long for a destruction proc
 	var/turf/NT = get_turf(src)

@@ -17,11 +17,12 @@
 
 	display_order = JDO_DRUID
 	give_bank_account = TRUE
-	min_pq = 0
+	min_pq = 5
 	max_pq = null
 	round_contrib_points = 2
 	quest_claim_barred = TRUE
-	cmode_music = 'sound/music/cmode/garrison/combat_warden.ogg' // this was originally druid music. i think its ok to have druids share it w/ wardens.
+	same_job_respawn_delay = 20 MINUTES // TA EDIT
+	cmode_music = sound("sound/music/cmode/garrison/combat_warden.ogg") // this was originally druid music. i think its ok to have druids share it w/ wardens.
 
 	//You're.. not REALLY a full-on church member, but being a druid implies you became a clergy-man of some sort; even if it's non-organized. So, still shouldn't be noble.
 	virtue_restrictions = list(/datum/virtue/utility/noble)
@@ -40,6 +41,7 @@
 	Your patron claims dominion over all nature--promising bounties to those who act in his name to bring balance to His domain. \
 	The forest is the most comfortable place for you, toiling alongside soilsons and soilbrides...although sometimes what lies beyond the gates fills your soul with a feral yearning."
 	outfit = /datum/outfit/job/roguetown/druid/basic
+	subclass_choices = list(/datum/class_choice/ta_druid_basic_headwear) // TA EDIT
 	category_tags = list(CTAG_DRUID)
 	traits_applied = list(TRAIT_ALCHEMY_EXPERT)
 	subclass_languages = list(/datum/language/beast)
@@ -55,7 +57,7 @@
 		/datum/skill/craft/tanning = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/alchemy = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/magic/holy = SKILL_LEVEL_MASTER, //You're the peak of Dendorite Miracle-Casting.
@@ -85,7 +87,6 @@
 
 /datum/outfit/job/roguetown/druid/basic/pre_equip(mob/living/carbon/human/H)
 	..()
-	H.adjust_blindness(-3)
 	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
 	neck = /obj/item/storage/belt/rogue/pouch/coins/poor
 	beltr = /obj/item/flashlight/flare/torch/lantern
@@ -98,22 +99,26 @@
 	shirt = /obj/item/clothing/suit/roguetown/shirt/robe/dendor
 	shoes = /obj/item/clothing/shoes/roguetown/sandals
 
-	var/helms = list("Briar Mask (Classic)","Saiga Skull","Antler Hood")
-	var/helm_choice = tgui_input_list(H, "Choose your HEADWEAR.", "DENDOR. FATHER. SPIRIT-GUIDE.", helms)
-	switch(helm_choice)
-		if("Briar Mask (Classic)")
-			head = /obj/item/clothing/head/roguetown/dendormask
-		if("Saiga Skull")
-			head = /obj/item/clothing/head/roguetown/helmet/leather/saiga/druid
-		if("Antler Hood")
-			head = /obj/item/clothing/head/roguetown/antlerhood
-
 	backpack_contents = list(/obj/item/ritechalk, /obj/item/storage/keyring/acolyte, /obj/item/needle/thorn)
 
 	H.ambushable = FALSE
 
 	H.AddComponent(/datum/component/wise_tree_alert)
+	H.mind.AddSpell(new /datum/action/cooldown/spell/conjure_arcyne_ward/druid)
+	H.AddSpell(new /obj/effect/proc_holder/spell/self/beast_claws)
+	H.AddSpell(new /obj/effect/proc_holder/spell/self/beast_rage)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)	//Starts off maxed out.
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_DESTITUTE, H, "Church Funding.", mint_new = TRUE, mint_label = "Church funding", income_acct = LEDGER_CITIZEN_ESTATE)
+
+// TA EDIT START
+
+/datum/class_choice/ta_druid_basic_headwear
+	name = "Headwear"
+	options = list(
+		"Briar Mask (Classic)" = list("head" = /obj/item/clothing/head/roguetown/dendormask),
+		"Saiga Skull" = list("head" = /obj/item/clothing/head/roguetown/helmet/leather/saiga/druid),
+		"Antler Hood" = list("head" = /obj/item/clothing/head/roguetown/antlerhood),
+	)
+// TA EDIT END

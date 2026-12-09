@@ -65,7 +65,8 @@ Balloon Alert / Floating Text defines
 	/datum/species/goblinp,\
 	/datum/species/dullahan,\
 	/datum/species/ooze,\
-	/datum/species/dwarf/gnome\
+	/datum/species/dwarf/gnome,\
+	/datum/species/aura,\
 )
 
 #define RACES_RESPECTED \
@@ -79,7 +80,8 @@ Balloon Alert / Floating Text defines
 	/datum/species/vulpkanin,\
 	/datum/species/moth,\
 	/datum/species/dracon,\
-	/datum/species/dwarf/gnome\
+	/datum/species/dwarf/gnome,\
+	/datum/species/aura,\
 
 #define RACES_RESPECTED_NO_AASIMAR \
 	/datum/species/human/northern,\
@@ -102,6 +104,8 @@ Balloon Alert / Floating Text defines
 	/datum/species/anthromorph,\
 	/datum/species/demihuman,\
 	/datum/species/halforc,\
+	/datum/species/aura,\
+
 
 #define RACES_SHUNNED \
 	/datum/species/anthromorphsmall,\
@@ -235,6 +239,7 @@ Balloon Alert / Floating Text defines
 	/datum/species/demihuman,\
 	/datum/species/halforc,\
 	/datum/species/dullahan,\
+	/datum/species/construct/metal,\
 
 
 // All but Dracon, Lizardfolk, Kobolds.
@@ -285,6 +290,8 @@ Balloon Alert / Floating Text defines
 	/datum/species/demihuman,\
 	/datum/species/kobold,\
 	/datum/species/goblinp,\
+	/datum/species/construct/metal,\
+	/datum/species/aura,\
 )
 
 #define CLOTHED_RACES_TYPES list(\
@@ -314,7 +321,8 @@ Balloon Alert / Floating Text defines
 	/datum/species/construct/metal,\
 	/datum/species/dullahan,\
 	/datum/species/dwarf/gnome,\
-	/datum/species/ooze\
+	/datum/species/ooze,\
+	/datum/species/aura,\
 )
 // Non-dwarf non-kobold non-goblin mostly
 #define NON_DWARVEN_RACE_TYPES list(\
@@ -339,6 +347,7 @@ Balloon Alert / Floating Text defines
 	/datum/species/construct/metal,\
 	/datum/species/dullahan,\
 	/datum/species/ooze,\
+	/datum/species/aura,\
 )
 // Non-elf non-dwarf non-kobold non-goblin mostly
 #define HUMANLIKE_RACE_TYPES list(\
@@ -357,6 +366,7 @@ Balloon Alert / Floating Text defines
 	/datum/species/construct/metal,\
 	/datum/species/dullahan,\
 	/datum/species/ooze,\
+	/datum/species/aura,\
 )
 
 /*Used for races that won't break the game completely if an NPC picks from this listing - Or look terrible like, really, really terrible.
@@ -489,6 +499,7 @@ GLOBAL_LIST_EMPTY(round_join_times)
 #define CTAG_ORTHODOXIST	"CAT_ORTHODOXIST"	// For Orthodoxist subclasses
 #define CTAG_INQUSITOR		"CAT_INQUISITOR"	// For Inquisitor subclasses
 #define CTAG_ABSOLVER		"CAT_ABSOLVER"		// For Absolver (sub)class
+#define CTAG_ORDINATOR		"CAT_ORDINATOR" // TA EDIT
 #define CTAG_COURTAGENT		"CAT_COURTAGENT"	// Court agent classes
 #define CTAG_WRETCH			"CAT_WRETCH"		// Wretch classes untethered from adventurer
 #define CTAG_TRADER			"CAT_TRADER"		// Trader classes untethered from adventurer
@@ -579,6 +590,7 @@ GLOBAL_LIST_EMPTY(round_join_times)
 // Suffix for a triumph entry so that it doesn't overlap
 #define TRIUMPH_STASH_SUFFIX " - TR"
 
+/* // TA EDIT START
 #define DONATOR_TIER_NONE 0
 #define DONATOR_TIER_ONE 1
 #define DONATOR_TIER_TWO 2
@@ -587,6 +599,7 @@ GLOBAL_LIST_EMPTY(round_join_times)
 #define DONATOR_LOADOUT_BONUS_T2 10
 #define DONATOR_TRIUMPH_DISCOUNT_T1 3
 #define DONATOR_TRIUMPH_DISCOUNT_T2 6
+*/ // TA EDIT END
 
 #define ARMOR_CLASS_NONE 0
 #define ARMOR_CLASS_LIGHT 1
@@ -613,6 +626,7 @@ GLOBAL_LIST_EMPTY(round_join_times)
 #define CLASS_CAT_BATTLEMAGE "Battlemage"
 
 //Mercenary categories
+#define CLASS_CAT_HEARTFELT "Heartfelt" //TA EDIT
 #define CLASS_CAT_ETRUSCA "Etrusca"
 #define CLASS_CAT_GRENZELHOFT "Grenzelhoft"
 #define CLASS_CAT_NALEDI "Naledi"
@@ -639,3 +653,22 @@ GLOBAL_LIST_EMPTY(round_join_times)
 #define ALTGRIP_ONE_INTENT 2
 #define ALTGRIP_TWO_INTENT 3
 #define ALTGRIP_THREE_INTENT 4
+
+/*
+	Formerly bitflags, now we are strings
+	Currently used for classes
+*/
+
+// ENIGMA - ROCKHILL ROLES
+
+#define CTAG_ROYALGUARD_ENIGMA "CAT_ROYALGUARD_ENIGMA"
+#define CTAG_ROYALKNIGHT "CAT_ROYALKNIGHT"
+#define CTAG_ROYALSERGEANT "CAT_ROYALSERGEANT"
+#define CTAG_SHERIFF "CAT_SHERIFF"
+#define CTAG_TOWN_WATCH "CAT_TOWN_WATCH"
+#define CTAG_VANGUARD "CAT_VANGUARD"
+#define CTAG_OVERSEER "CAT_OVERSEER"
+#define CTAG_DUNGEONEER "DUNGEONEER"
+#define CTAG_COURTPHYSICIAN "COURTPHYSICIAN"
+#define CTAG_MAYOR "MAYOR"
+#define CTAG_BAILIFF "BAILIFF"
