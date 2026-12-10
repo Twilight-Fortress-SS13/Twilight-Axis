@@ -1,4 +1,7 @@
 /proc/estate_choice_name(estate_id)
+	if(!istext(estate_id) || !length(estate_id)) // TA EDIT START
+		return null
+	// TA EDIT END
 	if(estate_id == ESTATE_LANDLESS)
 		return "Landless"
 	var/datum/economic_region/region = GLOB.economic_regions[estate_id]
@@ -139,7 +142,7 @@
 				shipment_options -= item_type
 			//TA EDIT END
 
-		var/datum/economic_region/region = manor.get_economic_region(H)
+		var/datum/economic_region/region = manor.get_economic_region(H) //TA EDIT
 		if(!region?.is_region_blockaded)
 			ship_manor_shipments(H, manor)
 		//TA EDIT START
@@ -155,7 +158,7 @@
 		var/datum/manor/manor = H.mind.get_owned_manor()
 		if(!manor)
 			continue
-		var/datum/economic_region/region = manor.get_economic_region(H)
+		var/datum/economic_region/region = manor.get_economic_region(H) //TA EDIT
 		if(region?.is_region_blockaded)
 			continue
 		manor.process_blocked_production(H)

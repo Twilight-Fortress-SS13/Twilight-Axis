@@ -29,6 +29,8 @@ GLOBAL_LIST_EMPTY(prayers)
 	var/list/mob_traits
 	/// Assoc list of miracles it grants. Type = Cleric_Tier
 	var/list/miracles = list()
+	/// Assoc list of rituals it grants. Type = Cleric_Tier (or 0 for no tier restriction)
+	var/list/rituals = list()
 	/// List of words that this god considers profane. (Master for all faiths. Inhumen have their own list.)
 	var/list/profane_words = list()
 
@@ -125,7 +127,9 @@ GLOBAL_LIST_EMPTY(prayers)
 	. = TRUE
 	GLOB.prayers |= prayer
 	record_round_statistic(STATS_PRAYERS_MADE)
-	for(var/patron_namerus in rusgodnames)
+	var/datum/patron/display_patron = follower.get_display_patron() // TA EDIT START
+	var/list/prayer_names = display_patron?.rusgodnames || rusgodnames
+	for(var/patron_namerus in prayer_names) // TA EDIT END
 		var/regex/p_name = regex("([patron_namerus])", "im")
 		if(p_name.Find(prayer))
 			reward_prayer(follower)

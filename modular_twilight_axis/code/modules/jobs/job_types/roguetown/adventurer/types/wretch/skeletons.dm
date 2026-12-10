@@ -9,6 +9,7 @@
 	name = "Undead Warrior"
 	tutorial = "You're a shkeleton! You already forgot how you got all these bones, but people fears you, they want to dig you down. Do it first."
 	outfit = /datum/outfit/job/roguetown/wretch/hero
+	subclass_choices = list(/datum/class_choice/ta_undead_warrior_archetype, /datum/class_choice/ta_undead_warrior_ranged, /datum/class_choice/ta_undead_warrior_melee)
 	allowed_sexes = list(MALE, FEMALE)
 	category_tags = list(CTAG_WRETCH)
 	class_select_category = CLASS_CAT_ACCURSED
@@ -57,7 +58,7 @@
 	eyes = new /obj/item/organ/eyes/night_vision/zombie
 	eyes.Insert(H)
 	H.update_body()
-	H.update_hair()
+	H.rebuild_obscured_flags()
 	H.update_body_parts(redraw = TRUE)
 	for(var/datum/charflaw/cf in H.charflaws)
 		H.charflaws.Remove(cf)
@@ -76,65 +77,30 @@
 		/obj/item/rogueweapon/huntingknife/idagger = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1
 	)
-	var/classes = list("Krieger", "Armbrustschütze", "Toter Aufrührer")
-	var/classchoice = input("Choose your archetypes", "Available archetypes") as anything in classes
 
-	switch(classchoice)
+	H.select_skeleton_features()
+
+/datum/class_choice/ta_undead_warrior_archetype
+	name = "Archetype"
+	options = list(
+		"Krieger" = list("head" = /obj/item/clothing/head/roguetown/roguehood/red, "backl" = /obj/item/storage/backpack/rogue/satchel, "cloak" = /obj/item/clothing/cloak/tabard, "armor" = /obj/item/clothing/suit/roguetown/armor/plate/full/iron, "shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy, "wrists" = /obj/item/clothing/wrists/roguetown/bracers/iron, "gloves" = /obj/item/clothing/gloves/roguetown/plate/iron, "pants" = /obj/item/clothing/under/roguetown/chainlegs/iron/kilt, "shoes" = /obj/item/clothing/shoes/roguetown/boots/armor/iron, "belt" = /obj/item/storage/belt/rogue/leather/battleskirt/black, "beltl" = /obj/item/storage/belt/rogue/pouch/coins/poor, "id" = /obj/item/clothing/ring/aalloy),
+		"Armbrustschütze" = list("backl" = /obj/item/storage/backpack/rogue/satchel, "neck" = /obj/item/clothing/neck/roguetown/leather, "shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/aalloy, "armor" = /obj/item/clothing/suit/roguetown/armor/plate/bronze, "cloak" = /obj/item/clothing/cloak/tabard/stabard/surcoat, "wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather, "gloves" = /obj/item/clothing/gloves/roguetown/angle, "pants" = /obj/item/clothing/under/roguetown/trou/leather, "shoes" = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced, "belt" = /obj/item/storage/belt/rogue/leather, "beltr" = /obj/item/rogueweapon/mace/cudgel),
+		"Toter Aufrührer" = list("head" = /obj/item/clothing/head/roguetown/duelhat/pretzel/skelet, "backl" = /obj/item/storage/backpack/rogue/satchel, "neck" = /obj/item/quiver/twilight_bullet/lead_ten, "shirt" = /obj/item/clothing/suit/roguetown/shirt/freifechter, "cloak" = /obj/item/clothing/suit/roguetown/armor/longcoat, "wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather, "gloves" = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves, "pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants, "shoes" = /obj/item/clothing/shoes/roguetown/grenzelhoft, "belt" = /obj/item/storage/belt/rogue/leather/double, "beltl" = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol),
+	)
+
+/datum/class_choice/ta_undead_warrior_archetype/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
 		if("Krieger")
 			ADD_TRAIT(H, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
-			head = /obj/item/clothing/head/roguetown/roguehood/red
-			backl = /obj/item/storage/backpack/rogue/satchel
-			cloak = /obj/item/clothing/cloak/tabard
-			armor = /obj/item/clothing/suit/roguetown/armor/plate/full/iron
-			shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
-			wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
-			gloves = /obj/item/clothing/gloves/roguetown/plate/iron
-			pants = /obj/item/clothing/under/roguetown/chainlegs/iron/kilt
-			shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
-			belt = /obj/item/storage/belt/rogue/leather/battleskirt/black
-			beltl = /obj/item/storage/belt/rogue/pouch/coins/poor
-			id = /obj/item/clothing/ring/aalloy
 		if("Armbrustschütze")
 			ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
 			H.adjust_skillrank(/datum/skill/combat/maces, 3, TRUE)
-			var/arch = list("Crossbow", "Bow")
-			var/archchoice = input("HOW YOU FOUGHT 1000 YILS AGO", "Choose your WEAPON") as anything in arch
-			switch(archchoice)
-				if("Crossbow")
-					H.adjust_skillrank(/datum/skill/combat/crossbows, 4, TRUE)
-					backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-					beltl = /obj/item/quiver/bolt/standard
-				if("Bow")
-					H.adjust_skillrank(/datum/skill/combat/bows, 4, TRUE)
-					backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-					beltl = /obj/item/quiver/arrows
-			backl = /obj/item/storage/backpack/rogue/satchel
-			neck = /obj/item/clothing/neck/roguetown/leather
-			shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/aalloy
-			armor = /obj/item/clothing/suit/roguetown/armor/plate/bronze
-			cloak =	/obj/item/clothing/cloak/tabard/stabard/surcoat
-			wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
-			gloves = /obj/item/clothing/gloves/roguetown/angle
-			pants = /obj/item/clothing/under/roguetown/trou/leather
-			shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
-			belt = /obj/item/storage/belt/rogue/leather
-			beltr = /obj/item/rogueweapon/mace/cudgel
 		if("Toter Aufrührer")
 			ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
 			H.adjust_skillrank(/datum/skill/combat/twilight_firearms, 3, TRUE)
 			H.adjust_skillrank(/datum/skill/combat/unarmed, 3, TRUE)
-			head = /obj/item/clothing/head/roguetown/duelhat/pretzel/skelet
-			backl = /obj/item/storage/backpack/rogue/satchel
-			neck = /obj/item/quiver/twilight_bullet/lead_ten
-			shirt = /obj/item/clothing/suit/roguetown/shirt/freifechter
-			cloak = /obj/item/clothing/suit/roguetown/armor/longcoat
-			wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
-			gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves
-			pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants
-			shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft
-			belt = /obj/item/storage/belt/rogue/leather/double
-			beltl = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol
-			backpack_contents = list(
+			outfit.backpack_contents = list(
 				/obj/item/recipe_book/survival = 1,
 				/obj/item/rogueweapon/huntingknife/idagger = 1,
 				/obj/item/rogueweapon/scabbard/sheath = 1,
@@ -142,30 +108,38 @@
 				/obj/item/clothing/gloves/roguetown/knuckles/ancient = 1
 			)
 
-	H.select_skeleton_features()
+/datum/class_choice/ta_undead_warrior_ranged
+	name = "Ranged weapon"
+	requires = list("Archetype" = "Armbrustschütze")
+	options = list(
+		"Crossbow" = list("backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, "beltl" = /obj/item/quiver/bolt/standard),
+		"Bow" = list("backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve, "beltl" = /obj/item/quiver/arrows),
+	)
 
-/datum/outfit/job/roguetown/wretch/hero/post_equip(mob/living/carbon/human/H)
+/datum/class_choice/ta_undead_warrior_ranged/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
 	..()
-	if(HAS_TRAIT(H, TRAIT_HEAVYARMOR))
-		var/weapon = list("Flameberge", "Flail and Shield", "Mace")
-		var/weaponchoice = input("HOW YOU FOUGHT 1000 YILS AGO", "Choose your WEAPON") as anything in weapon
-		switch(weaponchoice)
-			if("Flameberge")
-				H.adjust_skillrank(/datum/skill/combat/swords, 4, TRUE)
-				var/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/W = new(get_turf(H))
-				H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-				if(!H.put_in_hands(W))
-					W.forceMove(get_turf(H))
-			if("Flail and Shield")
-				H.adjust_skillrank(/datum/skill/combat/shields, 3, TRUE)
-				H.adjust_skillrank(/datum/skill/combat/whipsflails, 3, TRUE)
-				H.equip_to_slot_or_del(new /obj/item/rogueweapon/shield/iron/bone, SLOT_BACK_R, TRUE)
-				H.equip_to_slot_or_del(new /obj/item/rogueweapon/flail/sflail/paflail, SLOT_BELT_R, TRUE)
-			if("Mace")
-				H.adjust_skillrank(/datum/skill/combat/maces, 3, TRUE)
-				var/obj/item/rogueweapon/mace/goden/aalloy/W = new(get_turf(H))
-				H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-				if(!H.put_in_hands(W))
-					W.forceMove(get_turf(H))
+	switch(option)
+		if("Crossbow")
+			H.adjust_skillrank(/datum/skill/combat/crossbows, 4, TRUE)
+		if("Bow")
+			H.adjust_skillrank(/datum/skill/combat/bows, 4, TRUE)
 
-		//no castifico, you're a fucking skeleton. Life already punched you
+/datum/class_choice/ta_undead_warrior_melee
+	name = "Melee weapon"
+	requires = list("Archetype" = "Krieger")
+	options = list(
+		"Flameberge" = list("r_hand" = /obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy, "backr" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Flail and Shield" = list("backr" = /obj/item/rogueweapon/shield/iron/bone, "beltr" = /obj/item/rogueweapon/flail/sflail/paflail),
+		"Mace" = list("r_hand" = /obj/item/rogueweapon/mace/goden/aalloy, "backr" = /obj/item/rogueweapon/scabbard/gwstrap),
+	)
+
+/datum/class_choice/ta_undead_warrior_melee/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Flameberge")
+			H.adjust_skillrank(/datum/skill/combat/swords, 4, TRUE)
+		if("Flail and Shield")
+			H.adjust_skillrank(/datum/skill/combat/shields, 3, TRUE)
+			H.adjust_skillrank(/datum/skill/combat/whipsflails, 3, TRUE)
+		if("Mace")
+			H.adjust_skillrank(/datum/skill/combat/maces, 3, TRUE)

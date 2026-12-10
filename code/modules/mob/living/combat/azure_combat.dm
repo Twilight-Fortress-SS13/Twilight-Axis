@@ -237,7 +237,7 @@
 /mob/living/carbon/human/proc/try_guard()
 	if(stat || !(mobility_flags & MOBILITY_STAND) || !(mobility_flags & MOBILITY_MOVE))
 		return FALSE
-	if(has_status_effect(/datum/status_effect/buff/clash) || has_status_effect(/datum/status_effect/debuff/clashcd) || has_status_effect(/datum/status_effect/buff/clash/limbguard))
+	if(has_status_effect(/datum/status_effect/buff/clash) || has_status_effect(/datum/status_effect/debuff/clashcd) || has_status_effect(/datum/status_effect/buff/clash/limbguard) || has_status_effect(/datum/status_effect/buff/ta_serpents_bind)) // TA EDIT
 		return FALSE
 	if(!get_active_held_item())
 		if(get_skill_level(/datum/skill/combat/unarmed) < 3)

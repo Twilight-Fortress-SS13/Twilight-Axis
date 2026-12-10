@@ -1245,16 +1245,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	if(ishuman(owner))
 		H = owner
 	var/flags = slot_flags
-//	if(flags & ITEM_SLOT_OCLOTHING)
-//		owner.update_inv_wear_suit()
-//	if(flags & ITEM_SLOT_ICLOTHING)
-//		owner.update_inv_w_uniform()
 	if(flags & ITEM_SLOT_GLOVES)
 		owner.update_inv_gloves()
-//	if(flags & ITEM_SLOT_HEAD)
-//		owner.update_inv_glasses()
-//	if(flags & ITEM_SLOT_HEAD)
-//		owner.update_inv_ears()
 	if(flags & ITEM_SLOT_MASK)
 		owner.update_inv_wear_mask()
 	if(flags & ITEM_SLOT_SHOES)
@@ -1562,6 +1554,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 /obj/item/proc/clear_grip_state()
 	if(!wielded && !altgripped)
 		return FALSE
+	SEND_SIGNAL(src, COMSIG_ITEM_TA_GRIP_CHANGED) // TA EDIT
 	if(wielded)
 		wielded = FALSE
 		if(force_wielded)
@@ -1899,14 +1892,16 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return
 	looted = TRUE
 	item_quality = ITEM_QUALITY_LOOTED
-	name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
+	if(!no_looted_prefix) //anti metagame check
+		name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
 
 /obj/item/proc/unmark_as_looted()
 	if(!looted)
 		return
 	looted = FALSE
 	item_quality = ITEM_QUALITY_STANDARD
-	name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
+	if(!no_looted_prefix) //in case of fuckery
+		name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
 
 // Do not rename the item
 /obj/item/proc/mark_as_worn()

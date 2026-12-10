@@ -217,7 +217,13 @@
 	if(A == loc && pulling.density)
 		return FALSE
 	var/move_dir = get_dir(pulling.loc, A)
-	pulling.Move(get_step(pulling.loc, move_dir), move_dir, glide_size)
+	var/atom/movable/pullee = pulling // TA EDIT START
+	var/mob/living/previous_water_dragged_by = pullee.water_dragged_by
+	if(isliving(src) && isliving(pullee))
+		pullee.water_dragged_by = src
+	pullee.Move(get_step(pullee.loc, move_dir), move_dir, glide_size)
+	if(!QDELETED(pullee))
+		pullee.water_dragged_by = previous_water_dragged_by // TA EDIT END
 	return TRUE
 
 /mob/living/Move_Pulled(atom/A)

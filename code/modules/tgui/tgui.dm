@@ -109,11 +109,17 @@
 	else
 		window.send_message("ping")
 	send_assets()
-	window.send_message("update", get_payload(
+	if(QDELETED(src) || closing) // TA EDIT START
+		return FALSE
+	var/list/initial_payload = get_payload(
 		with_data = TRUE,
-		with_static_data = TRUE))
+		with_static_data = TRUE)
+	if(QDELETED(src) || closing)
+		return FALSE
+	window.send_message("update", initial_payload) // TA EDIT END
 	if(mouse_hooked)
 		window.set_mouse_macro()
+	opened_at = world.time // TA EDIT
 	SStgui.on_open(src)
 
 	return TRUE
@@ -318,8 +324,9 @@
 		close(can_be_suspended = FALSE)
 		return
 	// Validate ping
-	if(!initialized && world.time - opened_at > TGUI_PING_TIMEOUT)
-		log_tgui(user, "Error: Zombie window detected, closing.",
+	var/ping_timeout = isnewplayer(user) ? 30 SECONDS : TGUI_PING_TIMEOUT // TA EDIT START
+	if(!initialized && world.time - opened_at > ping_timeout)
+		log_tgui(user, "Error: Zombie window detected, closing. (interface=[interface], elapsed=[(world.time - opened_at) / 10]s, timeout=[ping_timeout / 10]s)", // TA EDIT END
 			window = window,
 			src_object = src_object)
 		close(can_be_suspended = FALSE)

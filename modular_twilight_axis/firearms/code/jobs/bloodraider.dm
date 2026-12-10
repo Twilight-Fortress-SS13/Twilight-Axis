@@ -75,7 +75,8 @@
 			/obj/item/chalk = 1,
 			/obj/item/rogueweapon/spellbook = 1
 			)
-	bountychoice_blood_raider(H)
+	if(H.mind)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/blood_raider(H)
 	H.set_patron(/datum/patron/inhumen/zizo)
 	ADD_TRAIT(H, TRAIT_NOHUNGER, "bloodraider")
 	ADD_TRAIT(H, TRAIT_NOBREATH, "bloodraider")
