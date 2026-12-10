@@ -108,10 +108,17 @@
 					player.prefs.virtue_origin = applied_origin
 
 /datum/outfit/job/roguetown/sultan
-	neck = /obj/item/storage/belt/rogue/pouch/coins/rich
+	neck = /obj/item/storage/belt/rogue/pouch/coins/veryrich
 	beltl = /obj/item/storage/keyring/lord
-	backpack_contents = list(/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1)
 	id = /obj/item/scomstone/garrison
+	backr = /obj/item/storage/backpack/rogue/satchel/black
+
+/datum/outfit/job/roguetown/sultan/armed
+	backpack_contents = list(
+		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
+		/obj/item/rogueweapon/scabbard/sheath/royal = 1,
+		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
+		)
 
 /datum/outfit/job/roguetown/sultan/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -181,11 +188,13 @@
 		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
 	)
 
+/datum/outfit/job/roguetown/sultan/warrior
+	parent_type = /datum/outfit/job/roguetown/sultan/armed
+
 /datum/outfit/job/roguetown/sultan/warrior/pre_equip(mob/living/carbon/human/H)
 	..()
 	if(H.age == AGE_OLD)
 		H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
-	backr = /obj/item/storage/backpack/rogue/satchel/black
 
 /**
 	Merchant Lord subclass. Consider this an evolution from Sheltered Aristocrat.
@@ -223,11 +232,13 @@
 		/datum/skill/misc/riding = SKILL_LEVEL_APPRENTICE,
 	)
 
+/datum/outfit/job/roguetown/sultan/merchant
+	parent_type = /datum/outfit/job/roguetown/sultan/armed
+
 /datum/outfit/job/roguetown/sultan/merchant/pre_equip(mob/living/carbon/human/H)
 	..()
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/appraise/secular)
-	backr = /obj/item/storage/backpack/rogue/satchel/black
 
 /**
 	Wizard duke! We still want the court mage to be the most powerful wizard,
@@ -239,7 +250,7 @@
 	outfit = /datum/outfit/job/roguetown/sultan/wizard
 	subclass_choices = list(/datum/class_choice/ta_dt_sultan_weapon)
 	category_tags = list(CTAG_SULTAN)
-	traits_applied = list(TRAIT_NOBLE, TRAIT_ARCYNE, TRAIT_MAGEARMOR, TRAIT_INTELLECTUAL, TRAIT_DNR)
+	traits_applied = list(TRAIT_NOBLE, TRAIT_ARCYNE, TRAIT_MAGEARMOR, TRAIT_INTELLECTUAL, TRAIT_ALCHEMY_EXPERT, TRAIT_DNR)
 	subclass_stats = list(
 		STATKEY_LCK = 5,
 		STATKEY_INT = 5,
@@ -247,8 +258,10 @@
 		STATKEY_SPD = 2,
 		STATKEY_WIL = 1,
 	)
-	subclass_mage_aspects = list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 4, "ward" = TRUE)
+	subclass_mage_aspects = list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 5, "ward" = TRUE)
 	subclass_skills = list(
+		/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/arcyne = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/polearms = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_NOVICE,
 		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
@@ -260,10 +273,20 @@
 		/datum/skill/craft/alchemy = SKILL_LEVEL_APPRENTICE,
 	)
 
+/datum/outfit/job/roguetown/sultan/wizard
+	parent_type = /datum/outfit/job/roguetown/sultan/armed
+
 /datum/outfit/job/roguetown/sultan/wizard/pre_equip(mob/living/carbon/human/H)
 	..()
-	backr = /obj/item/storage/backpack/rogue/satchel
-	backpack_contents = list(/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1, /obj/item/roguegem/amethyst = 1, /obj/item/rogueweapon/spellbook = 1)
+	backpack_contents = list(
+		/obj/item/roguegem/amethyst = 1,
+		/obj/item/storage/belt/rogue/pouch/coins/veryrich = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/arcyne = 1,
+		/obj/item/rogueweapon/scabbard/sheath/royal = 1,
+		/obj/item/blueprint/mace_mushroom = 1,
+		/obj/item/hunting_map/white_stag = 1,
+		/obj/item/rogueweapon/spellbook/greater = 1
+	)
 
 /**
 	Inbred Lord subclass. A joke class, evolution of the Inbred Wastrel.
@@ -295,12 +318,14 @@
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 	)
 
+/datum/outfit/job/roguetown/sultan/inbred
+	parent_type = /datum/outfit/job/roguetown/sultan/armed
+
 /datum/outfit/job/roguetown/sultan/inbred/pre_equip(mob/living/carbon/human/H)
 	..()
 	H.adjust_skillrank(/datum/skill/combat/crossbows, pick(0,1), TRUE)
 	H.adjust_skillrank(/datum/skill/misc/climbing, pick(0,0,1), TRUE)
 	H.adjust_skillrank(/datum/skill/misc/athletics, pick(0,1), TRUE)
-	backr = /obj/item/storage/backpack/rogue/satchel/black
 
 /datum/outfit/job/roguetown/sultan/visuals/pre_equip(mob/living/carbon/human/H)
 	..()
