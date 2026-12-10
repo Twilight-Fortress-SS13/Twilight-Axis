@@ -21,10 +21,6 @@
 		/datum/storyteller/gamemode/guaranteed_antag/low_wretch = 6,
 	)
 
-/datum/antagonist/bandit/freeman/on_gain()
-	. = ..()
-	owner.special_role = name
-
 /datum/antagonist/bandit/freeman/finalize_bandit()
 	owner.current.playsound_local(get_turf(owner.current), 'sound/music/traitor.ogg', 60, FALSE, pressure_affected = FALSE)
 	var/mob/living/carbon/human/H = owner.current
