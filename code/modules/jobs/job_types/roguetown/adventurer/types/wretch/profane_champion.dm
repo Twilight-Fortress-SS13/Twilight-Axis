@@ -83,7 +83,7 @@
 			H.cmode_music = sound("sound/music/combat_matthios.ogg")
 			H.equip_to_slot_or_del(new /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios, SLOT_RING, TRUE)
 		if(/datum/patron/inhumen/baotha)
-			H.cmode_music = sound("modular_twilight_axis/sound/music/combat/combat_baotha_new.ogg") //TA EDIT
+			H.cmode_music = sound("sound/music/combat_baotha.ogg")
 			H.equip_to_slot_or_del(new /obj/item/clothing/neck/roguetown/psicross/inhumen/baotha, SLOT_RING, TRUE)
 		if(/datum/patron/inhumen/graggar)
 			H.cmode_music = sound("sound/music/combat_graggar.ogg")
