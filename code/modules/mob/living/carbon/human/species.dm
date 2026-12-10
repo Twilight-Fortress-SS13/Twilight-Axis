@@ -522,6 +522,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			var/datum/organ_dna/new_dna = neworgan.create_organ_dna()
 			C.dna.organ_dna[slot] = new_dna
 
+	C.update_body()
+
 /datum/species/proc/random_character(mob/living/carbon/human/H)
 	H.real_name = random_name(H.gender,1)
 //	H.age = pick(possible_ages)
@@ -539,9 +541,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		H.dna.real_name = H.real_name
 		H.dna.features = get_random_features()
 		H.dna.body_markings = get_random_body_markings(H.dna.features)
-	H.update_body()
-	H.update_hair()
-	H.update_body_parts()
+	H.update_body(TRUE)
 
 
 /datum/species/proc/on_species_gain(mob/living/carbon/C, datum/species/old_species, datum/preferences/pref_load)
@@ -1085,11 +1085,15 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 	if(H.nutrition > 0 && H.stat != DEAD && !HAS_TRAIT(H, TRAIT_NOHUNGER))
 		var/hunger_rate = HUNGER_FACTOR
+		if(H.bodytemperature < BODYTEMP_NORMAL_MIN && !H.ta_climate_undead_temperature_immune()) // TA EDIT
+			hunger_rate *= 1.5 // TA EDIT
 		H.adjust_nutrition(-hunger_rate)
 
 	if(H.hydration > 0 && H.stat != DEAD && !HAS_TRAIT(H, TRAIT_NOHUNGER))
 
 		var/hydration_rate = HUNGER_FACTOR
+		if(H.bodytemperature > BODYTEMP_NORMAL_MAX && !H.ta_climate_undead_temperature_immune()) // TA EDIT
+			hydration_rate *= 1.5 // TA EDIT
 		H.adjust_hydration(-hydration_rate)
 
 	if(H.nutrition > NUTRITION_LEVEL_FULL)
@@ -1230,7 +1234,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	if(H.gender == FEMALE)
 		H.facial_hairstyle = "Nothing"
 	H.hairstyle = "Bald"
-	H.update_hair()
+	H.rebuild_obscured_flags()
 
 //////////////////
 // ATTACK PROCS //
@@ -2091,7 +2095,6 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 						H.update_inv_head()
 					if(H.glasses && prob(33))
 						H.glasses.add_mob_blood(H)
-						H.update_inv_glasses()
 
 			if(BODY_ZONE_CHEST)
 //				if(H.stat == CONSCIOUS && !I.get_sharpness() && armor_block < 50)

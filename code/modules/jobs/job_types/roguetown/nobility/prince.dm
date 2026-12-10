@@ -44,6 +44,7 @@
 	name = "Daring Twit"
 	tutorial = "You're a somebody, someone important. It only makes sense you want to make a name for yourself, to gain your own glory so people see how great you really are beyond your bloodline. Plus, if you're beloved by the people for your exploits you'll be chosen! Probably. Shame you're as useful and talented as a squire, despite your delusions to the contrary."
 	outfit = /datum/outfit/job/roguetown/heir/daring
+	subclass_choices = list(/datum/class_choice/ta_heir_daring_weapon) // TA EDIT
 	category_tags = list(CTAG_HEIR)
 	traits_applied = list(TRAIT_MEDIUMARMOR)
 	subclass_stats = list(
@@ -94,22 +95,6 @@
 		/obj/item/storage/keyring/heir = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/rich,
 	)
-
-/datum/outfit/job/roguetown/heir/daring/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/weapons = list( // All decorated/gilded weapons, rich pompous ass that you are.
-	"Sabre",
-	"Rapier",
-	"Arming Sword"
-	)
-	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO INVITE ENVY", weapons)
-	switch(weapon_choice)
-		if("Sabre")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/sabre/dec)
-		if("Rapier")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/rapier/dec)
-		if("Arming Sword")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/decorated)
 
 /datum/advclass/heir/bookworm
 	name = "Introverted Bookworm"
@@ -196,7 +181,7 @@
 		/datum/skill/craft/sewing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/hunting = SKILL_LEVEL_APPRENTICE,
 	)
-	noble_income = 80
+	//noble_income = 80 //TA EDIT
 
 /datum/outfit/job/roguetown/heir/aristocrat/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -460,3 +445,14 @@
 	if(champion && champion.mind)
 		champion.mind.ward = null
 		champion.remove_status_effect(/datum/status_effect/buff/champion)
+
+// TA EDIT START
+
+/datum/class_choice/ta_heir_daring_weapon
+	name = "Weapon"
+	options = list(
+		"Sabre" = list("r_hand" = /obj/item/rogueweapon/sword/sabre/dec),
+		"Rapier" = list("r_hand" = /obj/item/rogueweapon/sword/rapier/dec),
+		"Arming Sword" = list("r_hand" = /obj/item/rogueweapon/sword/decorated),
+	)
+// TA EDIT END

@@ -236,9 +236,10 @@
 	/obj/item/explosive/fused/bottle,
 	/obj/item/explosive/fused/bottle,
 	)
-	for(var/i in 1 to max_storage)
-		var/pickitem = pick(fill_list)
-		fill_list -= pickitem
+	while(length(fill_list) && length(tweps) < max_storage) // TA EDIT START
+		var/pick_index = rand(1, length(fill_list))
+		var/pickitem = fill_list[pick_index]
+		fill_list.Cut(pick_index, pick_index + 1) // TA EDIT END
 		var/obj/item/I = new pickitem(src)
 		I.forceMove(src)
 		tweps += I

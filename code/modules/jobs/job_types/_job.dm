@@ -102,9 +102,9 @@
 	var/show_in_credits = TRUE
 	var/announce_latejoin = TRUE
 	var/give_bank_account = FALSE
-	var/noble_income = FALSE //Passive income every day from noble estate
+	//var/noble_income = FALSE //Passive income every day from noble estate //TA EDIT
 	var/noble_rank = NOBLE_RANK_NONE
-	var/estate_pay_rank = NOBLE_RANK_NONE
+	//var/estate_pay_rank = NOBLE_RANK_NONE //TA EDIT
 	var/political_faction
 
 	var/can_random = TRUE
@@ -462,7 +462,7 @@
 				H.mind.i_know_person(MF)
 
 	// Ready up bonus
-	if(!H.islatejoin)
+	if(SSjob.claim_readyup_bonus(M?.ckey || H.ckey, H.islatejoin))
 		H.adjust_triumphs(1)
 		H.apply_status_effect(/datum/status_effect/buff/mealbuff)
 		H.hydration = HYDRATION_LEVEL_FULL
@@ -488,14 +488,17 @@
 		else
 			SStreasury.create_bank_account(H)
 
-		if(noble_rank || noble_income)
-			SSeconomy.register_estate(H, noble_rank, noble_income, TRUE, M?.client, estate_pay_rank)
+		if(noble_rank) //TA EDIT
+			SSeconomy.register_estate(H, noble_rank, M?.client) //TA EDIT
 
 	if(ishuman(H))
 		var/mob/living/carbon/human/human = H
-		if(political_faction)
-			human.political_faction = political_faction
-		var/datum/political_faction/faction = GLOB.political_factions[human.political_faction]
+		var/datum/political_faction/faction = get_forced_political_faction(political_faction) // TA EDIT START
+		if(!faction || !faction.allows_patron(human.patron))
+			faction = get_active_political_faction(human.political_faction)
+		if(!faction || !faction.allows_patron(human.patron))
+			faction = get_active_political_faction(POLITICAL_FACTION_NEUTRAL)
+		human.political_faction = faction.id // TA EDIT END
 		if(faction && faction.id != POLITICAL_FACTION_NEUTRAL && !HAS_TRAIT(human, TRAIT_OUTLAW))
 			record_featured_object_stat(FEATURED_STATS_POLITICAL_FACTIONS, faction.name)
 
@@ -527,6 +530,11 @@
 		H.mind.special_items["Metal Scrap (Repair kit)"] = /obj/item/repair_kit/metal/bad
 	else
 		H.mind.special_items["Fabric Patch (Repair kit)"] = /obj/item/repair_kit/bad
+
+/datum/job/proc/refresh_readyup_repair_kit(mob/living/carbon/human/H)
+	// Late joiners skip the readyup bonus entirely, so only refresh the kit when one was actually granted.
+	if(H?.mind && (H.mind.special_items["Fabric Patch (Repair kit)"] || H.mind.special_items["Metal Scrap (Repair kit)"]))
+		set_readyup_repair_kit(H)
 
 /// Called when a player permanently leaves the round (via returntolobby). Handles slot reopening and respawn delays.
 /datum/job/proc/on_round_removal(mob/M)
@@ -635,6 +643,12 @@
 	return FALSE
 
 
+/datum/job/proc/below_min_pq(player_ckey)
+	if(isnull(min_pq) || get_playerquality(player_ckey) >= min_pq)
+		return FALSE
+	var/client/player_client = GLOB.directory[player_ckey]
+	return !player_client?.testing_bypass(TESTING_BYPASS_PQ)
+
 /datum/job/proc/available_in_days(client/C)
 	if(!C)
 		return 0
@@ -721,6 +735,36 @@
 		return f_title
 
 	return display_title || title
+
+/datum/job/proc/get_preview_data()
+	var/list/stats = list()
+	for(var/stat in job_stats)
+		stats += list(list("name" = capitalize(stat), "value" = job_stats[stat]))
+	var/list/ceilings = list()
+	for(var/stat in stat_ceilings)
+		ceilings += list(list("name" = capitalize(stat), "value" = stat_ceilings[stat]))
+	var/list/traits = list()
+	for(var/trait in job_traits)
+		traits += list(list("name" = trait, "desc" = GLOB.roguetraits[trait]))
+	return list(
+		"title" = title,
+		"tutorial" = tutorial,
+		"stats" = stats,
+		"stat_ceilings" = ceilings,
+		"traits" = traits,
+	)
+
+/datum/job/proc/open_class_preview(mob/user)
+	if(!class_setup_examine)
+		to_chat(user, span_danger("[title] does not allow examining it!"))
+		return
+	var/list/classes = list()
+	for(var/datum/advclass/subclass_type as anything in job_subclasses)
+		var/datum/advclass/subclass = SSrole_class_handler.get_advclass_by_name(initial(subclass_type.name))
+		if(subclass)
+			classes += subclass
+	var/datum/class_preview/preview = new(title, classes, src)
+	preview.open(user)
 
 /datum/job/proc/show_explain(mob/user)
 	if(!class_setup_examine)
@@ -847,6 +891,11 @@
 							max_skills--
 					LAZYCLEARLIST(notable_skills)
 			dat += "</td></tr></table>"//Skill table end
+			if(length(adv_ref.subclass_choices))
+				dat += "<details><summary><i>Choices</i></summary>"
+				for(var/datum/class_choice/choice as anything in adv_ref.subclass_choices)
+					dat += choice.get_preview_string()
+				dat += "</details>"
 			if(adv_ref.extra_context)
 				dat += "<font color ='#a06c1e'>[adv_ref.extra_context]"
 				dat += "<br></font>"

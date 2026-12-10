@@ -59,7 +59,7 @@
 		to_chat(H, span_warning("I can't cast where I can't see!"))
 		return FALSE
 
-	for(var/turf/T in range(aoe_range, centerpoint))
+	for(var/turf/T in ta_oneway_magic_range(aoe_range, centerpoint)) // TA EDIT
 		new /obj/effect/temp_visual/gravity_trap(T)
 
 	playsound(centerpoint, 'sound/magic/gravity.ogg', 80, TRUE, soundping = FALSE)
@@ -69,7 +69,7 @@
 /datum/action/cooldown/spell/mass_crush/proc/mass_crush_strike(turf/centerpoint, mob/living/carbon/human/caster)
 	if(QDELETED(src) || QDELETED(owner))
 		return
-	for(var/turf/T in range(aoe_range, centerpoint))
+	for(var/turf/T in ta_oneway_magic_range(aoe_range, centerpoint)) // TA EDIT
 		new /obj/effect/temp_visual/kinetic_blast(T)
 		for(var/mob/living/L in T.contents)
 			if(L.anti_magic_check())

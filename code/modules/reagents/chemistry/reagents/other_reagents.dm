@@ -122,6 +122,8 @@
 			H.adjust_hydration(hydration)
 		if(M.blood_volume < BLOOD_VOLUME_NORMAL)
 			M.blood_volume = min(M.blood_volume+WATER_BLOOD_RESTORE, BLOOD_VOLUME_NORMAL)
+		if(M.bodytemperature > BODYTEMP_NORMAL_MIN + 5) // TA EDIT
+			M.adjust_bodytemperature(-5) // TA EDIT
 	..()
 #undef WATER_BLOOD_RESTORE
 
@@ -247,15 +249,12 @@
 	return TRUE
 
 /datum/reagent/water/reaction_turf(turf/T, reac_volume)
+	T.quench()
+
 	if(isopenturf(T))
 		var/turf/open/OT = T
 		if(reac_volume >= 5)
 			OT.add_water(reac_volume * 3) //nuprocet)
-
-		var/obj/effect/hotspot/hotspot = (locate(/obj/effect/hotspot) in T)
-		if(hotspot)
-			new /obj/effect/temp_visual/small_smoke(T)
-			qdel(hotspot)
 
 	if(iswallturf(T))
 		if(!T.color)
@@ -305,6 +304,10 @@
 	if(method == TOUCH)
 		M.adjust_fire_stacks(-(reac_volume / 10))
 		M.SoakMob(FULL_BODY)
+	if(method == TOUCH || method == VAPOR || method == PATCH) // TA EDIT
+		var/cooling = min(reac_volume * (100 / 120), max(0, M.bodytemperature - BODYTEMP_COLD_LEVEL_ONE_MAX)) // TA EDIT
+		if(cooling > 0) // TA EDIT
+			M.adjust_bodytemperature(-cooling) // TA EDIT
 //		for(var/obj/effect/decal/cleanable/blood/target in M)
 //			qdel(target)
 	..()
@@ -900,7 +903,7 @@
 						H.update_inv_armor()
 				else if(H.wear_pants)
 					if(SEND_SIGNAL(H.wear_pants, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_STRENGTH_BLOOD))
-						H.update_inv_w_uniform()
+						H.update_inv_pants()
 				if(H.shoes)
 					if(SEND_SIGNAL(H.shoes, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_STRENGTH_BLOOD))
 						H.update_inv_shoes()
@@ -1344,7 +1347,7 @@
 			var/mob/living/carbon/human/H = M
 			H.hair_color = pick(potential_colors)
 			H.facial_hair_color = pick(potential_colors)
-			H.update_hair()
+			H.rebuild_obscured_flags()
 
 /datum/reagent/barbers_aid
 	name = "Barber's Aid"

@@ -357,6 +357,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	special = /datum/special_intent/ground_smash/cult
 
 /datum/special_intent/ground_smash/cult
+	desc = "Мощный удар по земле, создающий широкую ударную волну перед собой. Отбрасывает пораженные цели в стороны, замедляет их и нарушает равновесие. Если цель уже потеряла равновесие, сбивает ее с ног и заставляет выронить предметы из рук. Делает пораженные цели уязвимыми. Удар направлен в грудь. Требует двуручного хвата."
 	requires_wielding = TRUE
 	cooldown = 60 SECONDS
 	tile_coordinates = list(list(0,0), list(0,1, 0.1 SECONDS), list(0,2, 0.2 SECONDS), list(1,0), list(1,1, 0.1 SECONDS), list(1,2, 0.1 SECONDS), list(-1,0), list(-1,1, 0.1 SECONDS), list(-1,2, 0.1 SECONDS))
@@ -431,8 +432,8 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	name = "cursed glaive"
 	desc = "A polearm reforged with cursed steel in the name of Zizo."
 	force = 20
-	force_wielded = 35
-	wdefense = 7
+	force_wielded = 30
+	wdefense = 5
 	max_blade_int = 400
 	smeltresult = /obj/item/ingot/steel/zizo
 	icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi'
@@ -448,14 +449,14 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 
 /datum/special_intent/zizo_soul_piercer
 	name = "Soul Piercer"
-	desc = "Thrusts through three tiles directly ahead while retreating one tile. Slows struck targets for two seconds. Can be used with one or both hands. Aims for the targeted zone."
+	desc = "Колющий удар по трем клеткам прямо перед собой с отступлением на одну клетку назад. Замедляет пораженные цели на 2 секунды. Можно использовать одной или двумя руками. Удар направлен в выбранную часть тела."
 	tile_coordinates = list(list(0,0), list(0,1), list(0,2))
 	post_icon_state = "stab"
 	sfx_pre_delay = 'sound/combat/polearm_woosh.ogg'
 	sfx_post_delay = 'sound/combat/parry/bladed/bladedsmall (3).ogg'
 	respect_adjacency = FALSE
 	delay = 0.5 SECONDS
-	cooldown = 45 SECONDS
+	cooldown = 20 SECONDS
 	stamcost = 15
 	var/dam
 
@@ -482,12 +483,13 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 			continue
 		apply_generic_weapon_damage(L, dam, "stab", get_aimed_zone(L), bclass = BCLASS_STAB, no_pen = TRUE)
 		if(!QDELETED(L))
-			L.apply_slowdown(2 SECONDS)
+			L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 2 SECONDS)
+			L.apply_slowdown(3 SECONDS)
 	..()
 
 /datum/special_intent/zizo_reaping_crescent
 	name = "Reaping Crescent"
-	desc = "Sweeps a wide arc up to two tiles ahead and to the sides, cutting foes and pushing them back one tile. Requires a two-handed grip. Aims for the targeted zone."
+	desc = "Широкий рубящий взмах по дуге перед собой и по сторонам на расстоянии до двух клеток. Отталкивает пораженные цели на одну клетку. Требует двуручного хвата. Удар направлен в выбранную часть тела."
 	tile_coordinates = list(list(-1,-1), list(1,-1), list(-2,0), list(-1,0), list(0,0), list(1,0), list(2,0), list(-1,1), list(0,1), list(1,1))
 	post_icon_state = "sweep_fx"
 	sfx_pre_delay = 'sound/combat/polearm_woosh.ogg'
@@ -998,7 +1000,9 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	armor_class = ARMOR_CLASS_LIGHT
 
 /obj/item/rogueweapon/greatsword/zizo
+	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
 	name = "cursed greatsword"
+	wdefense_wbonus = 3
 	desc = "A massive two-handed sword reforged with cursed steel in the name of Zizo."
 	icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi'
 	icon_state = "zgtsword"
@@ -1022,61 +1026,50 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 
 /datum/special_intent/zizo_ruinous_verdict
 	name = "Ruinous Verdict"
-	desc = "Deliver a heavy overhead cut against the first foe in a two-tile line ahead. High armor penetration. Requires a two-handed grip and staying on the starting tile until the strike lands. Aims for the targeted zone."
+	desc = "Тяжелый рубящий удар по первому противнику на расстоянии до двух клеток перед собой. Обладает высоким бронепробитием. Область удара следует за направлением взгляда и перемещением владельца. Требует двуручного хвата. Позволяет свободно перемещаться во время замаха. Удар направлен в выбранную часть тела."
 	tile_coordinates = list(list(0,0), list(0,1))
 	post_icon_state = "strike"
 	sfx_pre_delay = 'sound/combat/wooshes/bladed/wooshlarge (3).ogg'
 	sfx_post_delay = 'sound/combat/sp_gsword_hit.ogg'
 	requires_wielding = TRUE
 	special_armor_penetration = PEN_HEAVY
+	special_standard_penetration = TRUE
 	delay = 0.7 SECONDS
 	cooldown = 30 SECONDS
 	stamcost = 25
 	range = 2
-	var/turf/attack_origin
-	var/turf/attack_front
+	respect_adjacency = FALSE
 	var/has_hit = FALSE
 
 /datum/special_intent/zizo_ruinous_verdict/npc_use_chance(mob/living/user, atom/target)
 	return npc_line_chance(user, 2)
 
+/datum/special_intent/zizo_ruinous_verdict/check_reqs(mob/living/carbon/human/user, obj/item/I)
+	if(!..())
+		return FALSE
+	if(!ta_melee_ready(user, I))
+		to_chat(user, span_warning("I need to use the standard two-handed grip!"))
+		return FALSE
+	return TRUE
+
 /datum/special_intent/zizo_ruinous_verdict/on_create()
 	. = ..()
-	attack_origin = get_turf(howner)
-	attack_front = get_step(attack_origin, howner.dir)
 	has_hit = FALSE
 	howner.apply_status_effect(/datum/status_effect/debuff/clickcd, delay)
 
-/datum/special_intent/zizo_ruinous_verdict/post_delay(list/turfs)
-	var/turf/origin = attack_origin
-	var/turf/front = attack_front
-	attack_origin = null
-	attack_front = null
-	var/obj/item/rogueweapon/W = iparent
-	if(QDELETED(howner) || QDELETED(W) || howner.stat || howner.incapacitated() || !(howner.mobility_flags & MOBILITY_STAND))
-		return
-	if(howner.get_active_held_item() != W || !W.wielded || W.obj_broken || get_turf(howner) != origin)
-		return
-	if(!front || front.density || !(front in turfs))
-		return
-	var/list/visible_turfs = view(2, howner)
-	if(!(front in visible_turfs))
-		return
-	var/list/valid_turfs = list(front)
-	for(var/turf/T in turfs)
-		if(T != front && !T.density && (T in visible_turfs))
-			valid_turfs += T
-	. = ..(valid_turfs)
+/datum/special_intent/zizo_ruinous_verdict/_manage_grid()
+	var/datum/ta_following_melee_attack/attack = new(src, list(delay))
+	attack.start()
 
 /datum/special_intent/zizo_ruinous_verdict/apply_hit(turf/T)
 	var/obj/item/rogueweapon/W = iparent
-	var/dam = W.force_dynamic * 1.6 * max(howner.STASTR / 10, 0.5)
-	if(has_hit)
+	if(has_hit || cancelled || !ta_melee_ready(howner, W))
 		return ..()
+	var/dam = W.force_dynamic * 1.6 * max(howner.STASTR / 10, 0.5)
 	for(var/mob/living/L in T)
-		if(L == howner || L.stat == DEAD)
+		if(!ta_melee_valid_target(L) || !ta_melee_reachable(T))
 			continue
-		has_hit = TRUE
-		apply_generic_weapon_damage(L, dam, "slash", get_aimed_zone(L), bclass = BCLASS_CUT)
-		break
+		if(apply_generic_weapon_damage(L, dam, "slash", get_aimed_zone(L), bclass = BCLASS_CUT))
+			has_hit = TRUE
+			break
 	..()

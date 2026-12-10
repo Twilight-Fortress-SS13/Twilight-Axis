@@ -86,6 +86,14 @@
 	name = "Gift - Kit, Elegant Shield"
 	path = /obj/item/enchantingkit/donator_universal_shield
 
+/datum/loadout_item/donator/universal/woadshield
+	name = "Gift - Kit, Rossan Shield"
+	path = /obj/item/enchantingkit/donator_woadshield
+
+/datum/loadout_item/donator/universal/woadblade
+	name = "Gift - Kit, Heirloom Woadblade"
+	path = /obj/item/enchantingkit/weapon/donator_woadblade
+
 /datum/loadout_item/donator/universal/grenzshortsword
 	name = "Gift - Kit, Katzbalger Shortsword"
 	path = /obj/item/enchantingkit/weapon/donator_universal_grenzshortsword
@@ -512,7 +520,7 @@
 	ckeywhitelist = list("kitchifox")
 
 /datum/loadout_item/donator/mansa
-	name = "Donator Kit - Wortträger"
+	name = "Donator Kit - Worttr├дger"
 	path = /obj/item/enchantingkit/ryebread
 	ckeywhitelist = list("pepperoniplayboy")	//Byond maybe doesn't like spaces. If a name has a space, do it as one continious name.
 
@@ -709,7 +717,7 @@
 	path = /obj/item/clothing/head/roguetown/nyle/consortcrown/drd
 
 /datum/loadout_item/donator/drd/smallsword
-	name = "Donator Kit - 'Mære'"
+	name = "Donator Kit - 'M├жre'"
 	path = /obj/item/enchantingkit/drd_rapier
 
 /datum/loadout_item/donator/drd/caparison
@@ -863,7 +871,7 @@
 	ckeywhitelist = list("vakiova", "maesune", "astartee")
 
 /datum/loadout_item/donator/sakuyzo
-	name = "Donator Kit - Hævatein"
+	name = "Donator Kit - H├жvatein"
 	path = /obj/item/enchantingkit/weapon/sakuyzo
 	ckeywhitelist = list("sakuzyo")
 

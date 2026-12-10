@@ -67,20 +67,26 @@
 		if(I.force_dynamic)
 			return TRUE
 
+// TA EDIT START
+/mob/living/simple_animal/proc/get_barding_armor_rating(def_zone, type)
+	if(!type || !bbarding || bbarding.obj_broken)
+		return 0
+	var/armorval = bbarding.armor.getRating(type)
+	if(mount_initialized)
+		switch(check_zone(def_zone))
+			if(BODY_ZONE_HEAD)
+				armorval *= 0.85
+			if(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
+				armorval *= 0.45
+			else
+				armorval = min(100, armorval * 1.2)
+	return armorval
+
 /mob/living/simple_animal/getarmor(def_zone, type, damage, armor_penetration, blade_dulling, intdamfactor = 1, used_weapon)
 	if(!type)
 		return 0
-	var/armorval = 0
-	if(bbarding && !bbarding.obj_broken)
-		armorval = bbarding.armor.getRating(type)
-		if(mount_initialized) // TA EDIT START
-			switch(check_zone(def_zone))
-				if(BODY_ZONE_HEAD)
-					armorval *= 0.85
-				if(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
-					armorval *= 0.45
-				else
-					armorval = min(100, armorval * 1.2) // TA EDIT END
+	var/armorval = get_barding_armor_rating(def_zone, type)
+	if(bbarding && !bbarding.obj_broken) // TA EDIT END
 		var/intdamage = damage
 		if(type != "blunt")
 			if((damage + armor_penetration) > armorval)
@@ -254,8 +260,8 @@
 		var/selzone = resolve_melee_zone(M, null, M.a_intent)
 		var/hitlim = simple_limb_hit(selzone)
 		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
-		var/haha = M.d_type
-		var/armor = run_armor_check(selzone, haha, armor_penetration = M.armor_penetration, damage = damage) // TA EDIT
+		var/haha = M.a_intent.item_d_type
+		var/armor = run_armor_check(selzone, haha, armor_penetration = M.a_intent.penfactor, damage = damage) // TA EDIT
 		if(armor > 0)
 			next_attack_msg += VISMSG_ARMOR_BLOCKED
 		damage *= weakpoint_damage_mod(selzone)
@@ -339,15 +345,43 @@
 		user.do_attack_animation(target, ATTACK_EFFECT_DISARM)
 		playsound(target, 'sound/combat/hits/kick/kick.ogg', 100, TRUE, -1)
 
-		var/shove_dir = get_dir(user.loc, target.loc)
-		var/turf/target_shove_turf = get_step(target.loc, shove_dir)
+		var/turf/target_oldturf = target.loc
+		var/shove_dir = get_dir(user.loc, target_oldturf)
+		var/turf/target_shove_turf = get_step(target_oldturf, shove_dir)
+		var/mob/living/target_collateral_mob
+		for(var/mob/living/bystander in target_shove_turf)
+			if(bystander == user || bystander.stat == DEAD || !bystander.density)
+				continue
+			target_collateral_mob = bystander
+			break
 
 		target.Move(target_shove_turf, shove_dir)
 
-		target.visible_message(span_danger("[user.name] kicks [target.name]!"),
-						span_danger("I'm kicked by [user.name]!"), span_hear("I hear aggressive shuffling!"), COMBAT_MESSAGE_RANGE, user)
-		to_chat(user, span_danger("I kick [target.name]!"))
-		log_combat(user, target, "kicked")
+		var/stun_time = target.kick_stun_time()
+		if(get_turf(target) != target_oldturf || target.anchored || target.buckled || target.stat != CONSCIOUS)
+			stun_time = 0
+		if(stun_time && !target.Stun(stun_time))
+			stun_time = 0
+		if(stun_time && target_collateral_mob)
+			if(target_collateral_mob.mob_size <= target.mob_size)
+				if(isanimal(target_collateral_mob))
+					target_collateral_mob.Stun(KICK_STUN_ANIMAL_COLLATERAL)
+				else
+					target_collateral_mob.Knockdown(SHOVE_KNOCKDOWN_COLLATERAL)
+			target.visible_message(span_danger("[user.name] kicks [target.name] into [target_collateral_mob.name]!"),
+							span_danger("I'm kicked into [target_collateral_mob.name] by [user.name]!"), span_hear("I hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, user)
+			to_chat(user, span_danger("I kick [target.name] into [target_collateral_mob.name]!"))
+			log_combat(user, target, "kicked", "into [target_collateral_mob.name]")
+		else if(stun_time)
+			target.visible_message(span_danger("[user.name] kicks [target.name], stunning [target.p_them()]!"),
+							span_danger("I'm stunned by a kick from [user.name]!"), span_hear("I hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, user)
+			to_chat(user, span_danger("I kick [target.name], stunning [target.p_them()]!"))
+			log_combat(user, target, "kicked", "stunning them")
+		else
+			target.visible_message(span_danger("[user.name] kicks [target.name]!"),
+							span_danger("I'm kicked by [user.name]!"), span_hear("I hear aggressive shuffling!"), COMBAT_MESSAGE_RANGE, user)
+			to_chat(user, span_danger("I kick [target.name]!"))
+			log_combat(user, target, "kicked")
 		playsound(target, 'sound/combat/hits/kick/kick.ogg', 100, TRUE, -1)
 		target.lastattacker = user.real_name
 		target.lastattackerckey = user.ckey
@@ -355,6 +389,23 @@
 		if(target.mind)
 			target.mind.attackedme[user.real_name] = world.time
 		user.stamina_add(15)
+
+/mob/living/simple_animal/proc/kick_stun_time()
+	if(mob_size > KICK_STUN_MAX_SIZE)
+		return 0
+	return KICK_STUN_ANIMAL
+
+/mob/living/simple_animal/proc/get_size_name()
+	switch(mob_size)
+		if(MOB_SIZE_TINY)
+			return "tiny"
+		if(MOB_SIZE_SMALL)
+			return "small"
+		if(MOB_SIZE_HUMAN)
+			return "human-sized"
+		if(MOB_SIZE_LARGE)
+			return "large"
+	return "massive"
 
 /mob/living/simple_animal/proc/attack_threshold_check(damage, bodypart = null, damagetype = BRUTE, armorcheck = 0)
 	var/temp_damage = damage

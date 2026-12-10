@@ -278,7 +278,7 @@
 		logged_content = replacetext(logged_content, "<br>", "\\n")
 		logged_content = replacetext(logged_content, "<br/>", "\\n")
 		logged_content = replacetext(logged_content, "<br />", "\\n")
-		logged_content = html_decode(logged_content)
+		logged_content = UNLINT(html_decode(logged_content))
 		logged_content = replacetext(logged_content, "\n", "\\n")
 	else
 		logged_content = "(no text content)"
@@ -513,8 +513,8 @@
 /proc/mail_name_match(recipient, target)
 	if(!istext(recipient) || !istext(target))
 		return FALSE
-	var/r = html_decode(recipient)
-	var/t = html_decode(target)
+	var/r = UNLINT(html_decode(recipient))
+	var/t = UNLINT(html_decode(target))
 	r = replacetext(r, "'", "")
 	t = replacetext(t, "'", "")
 	return (strip_diacritics(r) == strip_diacritics(t)) // TA EDIT
@@ -579,8 +579,10 @@
 				to_chat(user, span_warning("I have no such name to sign with."))
 				return TRUE
 			var/obj/item/paper/P = build_sanitized_letter(user, params["recipient"], content, signed_as)
-			var/send2place = html_decode(P.mailedto) // TA EDIT END
-			P.mailedto = send2place // TA EDIT
+			var/send2place = P.mailedto // TA EDIT END
+			if(!send2place) // TA EDIT START
+				qdel(P)
+				return TRUE // TA EDIT END
 			var/free_send = check_free_send(user, send2place) // TA EDIT
 			var/is_free = free_send_ready(user)
 			if(!free_send && !is_free && coin_loaded < 1) // TA EDIT
@@ -1300,6 +1302,11 @@
 /obj/structure/roguemachine/mail/proc/inqlock()
 	inqonly = !inqonly
 
+/obj/structure/roguemachine/mail/proc/marquette_price(datum/inqports/PA, mob/user) // TA EDIT START
+	if(!istype(PA, /datum/inqports/supplies/litany) && SSmapping.map_adjustment?.map_file_name == "rockhill.dmm" && (user?.mind?.assigned_role in GLOB.inquisition_positions))
+		return max(1, round(PA.marquescost * 0.75))
+	return PA.marquescost // TA EDIT END
+
 /obj/structure/roguemachine/mail/proc/display_marquette(mob/user)
 	if(!inqcoins || !HAS_TRAIT(user, TRAIT_INQUISITION))
 		return
@@ -1373,7 +1380,7 @@
 			"ref" = "[PA.type]",
 			"name" = PA.name,
 			"category" = PA.category,
-			"cost" = PA.marquescost,
+			"cost" = host.marquette_price(PA, user), // TA EDIT
 			"remaining" = PA.remaining,
 			"maximum" = PA.maximum,
 		))
@@ -1409,8 +1416,11 @@
 			return TRUE
 		if("buy")
 			var/datum/inqports/PA = GLOB.inqsupplies[text2path(params["ref"])]
-			if(!PA?.name || host.inqcoins < PA.marquescost || (PA.maximum && PA.remaining <= 0)) // TA EDIT
+			if(!PA?.name) // TA EDIT START
 				return TRUE
+			var/price = host.marquette_price(PA, user)
+			if(host.inqcoins < price || (PA.maximum && PA.remaining <= 0))
+				return TRUE // TA EDIT END
 			if(host.inqonly && !HAS_TRAIT(user, TRAIT_PURITAN))
 				return TRUE
 			if(istype(PA, /datum/inqports/equipment/garrote) && !HAS_TRAIT(user, TRAIT_BLACKBAGGER)) // TA EDIT
@@ -1423,7 +1433,7 @@
 				turfs += T
 			if(!length(turfs) || !PA.can_purchase(user)) // TA EDIT
 				return TRUE // TA EDIT
-			host.inqcoins -= PA.marquescost
+			host.inqcoins -= price // TA EDIT
 			if(PA.maximum)
 				PA.remaining--
 			host.visible_message(span_warning("[user] sends something."))

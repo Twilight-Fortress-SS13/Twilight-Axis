@@ -24,13 +24,20 @@
 	H.cmode_music = sound("sound/music/combat_heretic.ogg")
 	H.faction = list(FACTION_UNDEAD)
 	to_chat(owner, span_danger("I'm a servant to the ALMIGHTY. They call it the UNSPEAKABLE. I SHALL WRECK HAVOK and SURVIVE."))
-	H.equipOutfit(outfit_path)
+	H.equip_outfit_async(outfit_path)
 
 /datum/antagonist/zizo_knight/squire
 	name = "Dark Itinerant Squire"
 	roundend_category = "Dark Itinerant Squire"
 	antagpanel_category = "Dark Itinerant Squire"
 	outfit_path = /datum/outfit/job/dark_itinerant_squire
+
+/datum/outfit/job/dark_itinerant_squire
+	name = "Dark Itinerant Squire"
+	class_choices = list(
+		/datum/class_choice/dark_itinerant_squire_weapon,
+		/datum/class_choice/dark_itinerant_squire_armor,
+	)
 
 /datum/outfit/job/dark_itinerant_squire/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -78,33 +85,46 @@
 		H.mind.AddSpell(new /datum/action/cooldown/spell/mindlink)
 		H.grant_language(/datum/language/undead)
 
-	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", list("Crossbow", "Bow", "Sling"))
-	var/armor_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMS", list("Light Armor", "Medium Armor"))
-	switch(weapon_choice)
-		if("Crossbow")
-			beltr = /obj/item/quiver/bolt/standard
-			backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-		if("Bow")
-			beltr = /obj/item/quiver/bodkin
-			backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-		if("Sling")
-			beltr = /obj/item/quiver/sling/iron
-			r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
-
-	switch(armor_choice)
-		if("Light Armor")
-			pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
-			armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat
-			ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-		if("Medium Armor")
-			pants = /obj/item/clothing/under/roguetown/chainlegs
-			armor = /obj/item/clothing/suit/roguetown/armor/brigandine
-			ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-
-	H.cmode_music = sound("sound/music/combat_heretic.ogg")
+	H.cmode_music = 'sound/music/combat_heretic.ogg'
 	ADD_TRAIT(H, TRAIT_SQUIRE_REPAIR, TRAIT_GENERIC)
 	ADD_TRAIT(H, TRAIT_STEELHEARTED, TRAIT_GENERIC)
-	wretch_select_bounty(H)
+	wanted_bounty = new /datum/wanted_bounty/wretch(H)
+
+/datum/class_choice/dark_itinerant_squire_weapon
+	name = "Weapon"
+	options = list(
+		"Crossbow" = list(
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+		"Bow" = list(
+			"beltr" = /obj/item/quiver/bodkin,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+		),
+		"Sling" = list(
+			"beltr" = /obj/item/quiver/sling/iron,
+			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
+		),
+	)
+
+/datum/class_choice/dark_itinerant_squire_armor
+	name = "Armor"
+	options = list(
+		"Light Armor" = list(
+			"traits" = list(TRAIT_DODGEEXPERT),
+			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat,
+		),
+		"Medium Armor" = list(
+			"traits" = list(TRAIT_MEDIUMARMOR),
+			"pants" = /obj/item/clothing/under/roguetown/chainlegs,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/brigandine,
+		),
+	)
+
+/datum/outfit/job/dark_itinerant_knight
+	name = "Dark Itinerant Knight"
+	class_choices = list(/datum/class_choice/ta_helm_decor) // TA EDIT
 
 /datum/outfit/job/dark_itinerant_knight/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -150,26 +170,6 @@
 	H.change_stat(STATKEY_CON, 2)
 	H.change_stat(STATKEY_WIL, 2)
 	H.change_stat(STATKEY_SPD, -1) // 11 weighted
-	var/onhelm = list( //TA EDIT START
-		"Horns" = /obj/item/clothing/head/roguetown/onhelm/tw_d_horns,
-		"Howers" = /obj/item/clothing/head/roguetown/onhelm/tw_d_castle_red,
-		"Afreet" = /obj/item/clothing/head/roguetown/onhelm/tw_d_efreet,
-		"Sun" = /obj/item/clothing/head/roguetown/onhelm/tw_d_sun,
-		"Astrata" = /obj/item/clothing/head/roguetown/onhelm/tw_d_peace,
-		"Graggar" = /obj/item/clothing/head/roguetown/onhelm/tw_d_graggar,
-		"Feathers" = /obj/item/clothing/head/roguetown/onhelm/tw_d_feathers,
-		"Lion" = /obj/item/clothing/head/roguetown/onhelm/tw_d_lion,
-		"Dragon" = /obj/item/clothing/head/roguetown/onhelm/tw_d_dragon_red,
-		"Swan" = /obj/item/clothing/head/roguetown/onhelm/tw_d_swan,
-		"Le Fishe" = /obj/item/clothing/head/roguetown/onhelm/tw_d_fish,
-		"Mighty Windmill" = /obj/item/clothing/head/roguetown/onhelm/tw_d_windmill,
-		"Oathkeeper" = /obj/item/clothing/head/roguetown/onhelm/tw_d_oathtaker,
-		"Skull" = /obj/item/clothing/head/roguetown/onhelm/tw_d_skull,
-		"None"
-		)
-	var/onhelmchoice = input(H, "Choose your decor.", "RAISE UP THE SYMBOL") as anything in onhelm
-	if(onhelmchoice != "None")
-		mask = onhelm[onhelmchoice] //TA EDIT END
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/mindlink)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/convertrole/zizosquire)
@@ -180,8 +180,8 @@
 	ADD_TRAIT(H, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
 	ADD_TRAIT(H, TRAIT_STEELHEARTED, TRAIT_GENERIC)
 	ADD_TRAIT(H, TRAIT_RITUALIST, TRAIT_GENERIC)
-	H.cmode_music = sound("sound/music/combat_heretic.ogg")
-	wretch_select_bounty(H)
+	H.cmode_music = 'sound/music/combat_heretic.ogg'
+	wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
 /obj/effect/proc_holder/spell/self/convertrole/zizosquire
 	name = "Recruit Squire"

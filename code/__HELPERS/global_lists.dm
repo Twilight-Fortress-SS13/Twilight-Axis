@@ -57,18 +57,25 @@
 	// Faiths
 	for(var/path in subtypesof(/datum/faith))
 		var/datum/faith/faith = new path()
-		GLOB.faithlist[path] = faith
+		if(!length(faith.required_origins)) // TA EDIT
+			GLOB.faithlist[path] = faith // TA EDIT
 		if(faith.preference_accessible)
 			GLOB.preference_faiths[path] = faith
 
 	// Patron Gods
 	for(var/path in subtypesof(/datum/patron))
 		var/datum/patron/patron = new path()
+		if(patron.mechanical_patron) // TA EDIT START
+			if(patron.preference_accessible)
+				GLOB.preference_patrons[path] = patron
+			continue // TA EDIT END
 		GLOB.patronlist[path] = patron
 		LAZYINITLIST(GLOB.patrons_by_faith[patron.associated_faith])
 		GLOB.patrons_by_faith[patron.associated_faith][path] = patron
 		if(patron.preference_accessible)
 			GLOB.preference_patrons[path] = patron
+
+	initialize_regional_patron_display() // TA EDIT
 
 	// Ported from Lethalstone
 	for (var/path in subtypesof(/datum/statpack))
@@ -118,6 +125,11 @@
 
 	for(var/mob/living/carbon/human/species/wildshape/shape as anything in subtypesof(/mob/living/carbon/human/species/wildshape))
 		GLOB.wildshapes[shape.name] = shape
+
+	// Abyssor dream fragments
+	for(var/path in subtypesof(/datum/component/dream_fragment))
+		if(!is_abstract(path))
+			GLOB.dream_fragments += path // these are stored as paths, and instantiated on mobs later; we need the list to pick from randomly
 
 //creates every subtype of prototype (excluding prototype) and adds it to list L.
 //if no list/L is provided, one is created.

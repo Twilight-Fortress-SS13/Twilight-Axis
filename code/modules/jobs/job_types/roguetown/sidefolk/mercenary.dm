@@ -132,22 +132,19 @@
 		SSroguemachine.mercenary_statue.mercenary_status[H.real_name] = list("status" = "Available", "mob" = H, "message" = mercprefs["merc_ad"])
 		SSroguemachine.mercenary_statue.pending_registrations -= H.key
 
-/proc/update_mercenary_slots()
+/proc/calculate_mercenary_slots(player_count = null) // TA EDIT START
+	if(isnull(player_count))
+		player_count = get_dynamic_job_population()
+	var/slots = 4
+	if(player_count > 50)
+		slots += floor((player_count - 50) / 10)
+	return min(slots, 8)
+
+/proc/update_mercenary_slots(override_player_count = null)
 	var/datum/job/mercenary_job = SSjob.GetJob("Mercenary")
-	if(!mercenary_job)
+	if(!mercenary_job || mercenary_job.admin_slot_override)
 		return
 
-	var/player_count = length(GLOB.joined_player_list)
-	var/ready_player_count = length(GLOB.ready_player_list)
-	var/slots = 4
-
-	var/current_players = (SSticker.current_state == GAME_STATE_PREGAME) ? ready_player_count : player_count
-	if(current_players > 50)
-		var/extra = floor((current_players - 50) / 10)
-		slots += extra
-
-	//4 slots minimum, 8 maximum.
-	slots = min(slots, 8)
-
-	mercenary_job.total_positions = slots
-	mercenary_job.spawn_positions = slots
+	var/slots = calculate_mercenary_slots(override_player_count)
+	mercenary_job.total_positions = max(mercenary_job.current_positions, slots)
+	mercenary_job.spawn_positions = mercenary_job.total_positions // TA EDIT END

@@ -82,7 +82,7 @@
 	update_accessory_colors()
 	STOP_PROCESSING(SSobj, src)
 
-	if(visible_organ && ishuman(M))
+	if(visible_organ && ishuman(M) && !special)
 		var/mob/living/carbon/human/humanized = M
 		humanized.update_body_parts(TRUE)
 
@@ -104,7 +104,7 @@
 		A.Remove(M)
 	update_icon()
 
-	if(visible_organ && ishuman(M))
+	if(visible_organ && ishuman(M) && !special)
 		var/mob/living/carbon/human/humanized = M
 		humanized.update_body_parts(TRUE)
 //	START_PROCESSING(SSobj, src)
@@ -173,7 +173,8 @@
 
 /obj/item/reagent_containers/food/snacks/organ/On_Consume(mob/living/eater)		//Graggarites looove eating organs, they loooove eating organs!
 	if(HAS_TRAIT(eater, TRAIT_ORGAN_EATER))
-		eat_effect = /datum/status_effect/buff/snackbuff
+		var/mob/living/carbon/human/H = eater //TA EDIT
+		eat_effect = (isgnoll(H) || (ishuman(H) && H.devotion?.level >= CLERIC_T1)) ? /datum/status_effect/buff/snackbuff : null //TA EDIT
 		food_quality = NONE
 	else
 		eat_effect = initial(eat_effect)
