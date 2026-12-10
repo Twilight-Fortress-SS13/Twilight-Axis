@@ -42,6 +42,8 @@
 	return sellprice
 
 /atom/movable/proc/get_real_price()
+	if(flags_1 & HOARDMASTER_SPAWNED_1) // TA EDIT
+		return 0 // TA EDIT
 	if (special_item)
 		return 0
 	if(isitem(src))

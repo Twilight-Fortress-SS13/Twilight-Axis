@@ -2,7 +2,6 @@
 /datum/magic_item/greater/implement/proc/add_bonus(obj/item/rogueweapon/implement)
 	return
 
-// Добавляем статы напрямую, ещё нет компонента зачарования для перерасчёта в update_gem_state()
 /datum/magic_item/greater/implement/on_apply(obj/item/i)
 	. = ..()
 	if(istype(i, /obj/item/rogueweapon))
@@ -14,7 +13,8 @@
 	glow_color = "#3D61FF"
 
 /datum/magic_item/greater/implement/focus_amplification/add_bonus(obj/item/rogueweapon/implement)
-	implement.implement_refund += 0.10
+	if(implement.base_implement_refund > 0)
+		implement.implement_refund = min(IMPLEMENT_REFUND_MAX, implement.base_implement_refund + 0.10)
 
 /datum/magic_item/greater/implement/rapid_concentration
 	name = "rapid concentration"
@@ -22,28 +22,19 @@
 	glow_color = "#FFD27A"
 
 /datum/magic_item/greater/implement/rapid_concentration/add_bonus(obj/item/rogueweapon/implement)
-	implement.implement_cast_speed += 0.05
+	if(implement.base_implement_cast_speed > 0)
+		implement.implement_cast_speed = min(IMPLEMENT_CAST_SPEED_MAX, implement.base_implement_cast_speed + 0.05)
 
-/obj/item/rogueweapon/update_gem_state()
-	. = ..()
+/obj/item/rogueweapon/proc/update_implement_bonuses()
+	implement_refund = clamp(base_implement_refund, 0, IMPLEMENT_REFUND_MAX)
+	implement_cast_speed = clamp(base_implement_cast_speed, 0, IMPLEMENT_CAST_SPEED_MAX)
+	if(gem_socketable && !socketed_gem)
+		return
 	var/datum/component/magic_item/M = GetComponent(/datum/component/magic_item)
 	if(!M)
 		return
 	for(var/datum/magic_item/greater/implement/effect in M.magical_effects)
 		effect.add_bonus(src)
-
-// Морф донатерским китом копирует статы, но не компонент зачарования
-// Поэтому пересчитываем статы перед копированием, чтобы не эксплойтили стакающиеся статы зачарований
-/obj/item/rogueweapon/transfer_implement_state(obj/item/rogueweapon/morphed, mob/user)
-	var/datum/component/magic_item/M = GetComponent(/datum/component/magic_item)
-	if(M)
-		qdel(M) // Морф теряет зачарования
-		if(gem_socketable)
-			update_gem_state() // Статы гема без бонуса.
-		else // У уникальных посохов статы заданы типом.
-			implement_refund = initial(implement_refund)
-			implement_cast_speed = initial(implement_cast_speed)
-	return ..()
 
 // Тинктуры
 
@@ -54,9 +45,19 @@
 /obj/item/enchantmentscroll/greater/implement/attack_obj(obj/item/O, mob/living/user)
 	if(!..())
 		return
-	if(!istype(O, implement_type))
+	var/obj/item/rogueweapon/implement = O
+	if(!istype(O, implement_type) || !istype(implement) || (implement.gem_socketable && !implement.socketed_gem) || (!implement.base_implement_refund && !implement.base_implement_cast_speed))
 		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
 		return
+	var/datum/component/magic_item/M = O.GetComponent(/datum/component/magic_item)
+	if(M)
+		for(var/datum/magic_item/effect in M.magical_effects)
+			if(effect.type == component)
+				to_chat(user, span_warning("[O] already has this enchantment."))
+				return
+		if(length(M.magical_effects) >= M.enchanting_capacity)
+			to_chat(user, span_warning("This item is already enchanted to its full capacity."))
+			return
 	to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
 	O.AddComponent(/datum/component/magic_item, new component)
 	qdel(src)

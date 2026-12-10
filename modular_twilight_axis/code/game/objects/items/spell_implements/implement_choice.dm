@@ -32,7 +32,7 @@
 // Если скины не будут работать, то его стоит проверять в первую очередь
 /datum/class_choice/implement/post_equip(mob/living/carbon/human/H, option)
 	var/obj/item/rogueweapon/woodstaff/implement/staff = H.get_item_by_slot(SLOT_BACK_R)
-	if(!staff)
+	if(!istype(staff) || !staff.get_skin_set())
 		return
 
 	var/key = get_staff_skin_choices(skin_set)[option]

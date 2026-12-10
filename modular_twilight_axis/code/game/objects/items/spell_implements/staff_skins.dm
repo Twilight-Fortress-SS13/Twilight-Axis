@@ -94,11 +94,11 @@ GLOBAL_LIST_INIT(staff_skins, list(
 	)
 	if(!do_after(user, 3 SECONDS, target = src))
 		return
-	if(QDELETED(dust) || dust.loc != user)
+	if(QDELETED(src) || QDELETED(dust) || !user.is_holding(dust) || !user.Adjacent(src))
 		return
-
+	if(!apply_staff_skin(choices[choice]))
+		return
 	qdel(dust)
-	apply_staff_skin(choices[choice])
 	user.visible_message(
 		span_notice("[user] finishes reshaping the staff into \a [src]."),
 		span_notice("I finish reshaping the staff into \a [src].")

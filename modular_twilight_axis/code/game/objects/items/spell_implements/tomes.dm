@@ -29,6 +29,7 @@
 	starting_gem_type = /obj/item/roguegem/yellow
 
 /obj/item/rogueweapon/spellbook/greater
+	implement_refund = 0
 	desc = "A well-bound arcyne tome with a setting for a focus-gem in its cover. It can rebind aspect spells and significantly hastens spell incantations."
 	starting_gem_type = /obj/item/roguegem/green
 	force = 25
@@ -45,6 +46,7 @@
 	starting_gem_type = /obj/item/roguegem/ruby
 
 /obj/item/rogueweapon/spellbook/grand
+	implement_refund = 0
 	desc = "A masterwork arcyne tome with a setting for a focus-gem in its cover. It can rebind aspect spells and greatly hastens spell incantations."
 	starting_gem_type = /obj/item/roguegem/diamond
 	force = 25
@@ -53,3 +55,21 @@
 
 /obj/item/rogueweapon/spellbook/riddle
 	starting_gem_type = /obj/item/riddleofsteel
+
+/obj/item/rogueweapon/spellbook/enduring_codex
+	gem_socketable = FALSE
+	starting_gem_type = null
+	implement_cast_speed = IMPLEMENT_CAST_SPEED_AMETHYST
+	implement_tier = 1
+
+/obj/item/rogueweapon/spellbook/greater/enduring_codex
+	gem_socketable = FALSE
+	starting_gem_type = null
+	implement_cast_speed = IMPLEMENT_CAST_SPEED_GEMERALD
+	implement_tier = 2
+
+/obj/item/rogueweapon/spellbook/grand/enduring_codex
+	gem_socketable = FALSE
+	starting_gem_type = null
+	implement_cast_speed = IMPLEMENT_CAST_SPEED_DORPEL
+	implement_tier = 3

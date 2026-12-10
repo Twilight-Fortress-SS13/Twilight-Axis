@@ -106,5 +106,6 @@ GLOBAL_LIST_INIT(socketable_staves, typecacheof(list(
 // Посох придворного мага считается черносталевым с загадкой стали по умолчанию,
 // однако было решено оставить его уникальным несоставным посохом.
 /obj/item/rogueweapon/woodstaff/implement/grand/magos
+	implement_refund = IMPLEMENT_REFUND_RIDDLE
 	force_wielded = 30
 	max_integrity = 300

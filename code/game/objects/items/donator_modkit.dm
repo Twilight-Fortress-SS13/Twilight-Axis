@@ -68,7 +68,7 @@
 
 	if(I.GetComponent(/datum/component/conjured_item))
 		to_chat(user, span_warning("[src] cannot morph conjured items."))
-		return TRUE
+		return FALSE // TA EDIT
 
 	if(I.loc == user)
 		user.temporarilyRemoveItemFromInventory(I, TRUE)
@@ -227,7 +227,8 @@
 		to_chat(user, span_warning("[src] doesn't know how to morph [I]."))
 		return TRUE
 
-	prepare_morph_target(I, user)
+	if(!prepare_morph_target(I, user)) // TA EDIT
+		return TRUE // TA EDIT
 
 	var/turf/T = get_turf(user)
 	if(!T)
