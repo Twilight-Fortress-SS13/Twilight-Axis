@@ -26,11 +26,13 @@
 		/obj/effect/proc_holder/spell/invoked/bless_food::name		=/obj/effect/proc_holder/spell/invoked/bless_food,
 		/obj/effect/proc_holder/spell/invoked/eora_blessing::name	=/obj/effect/proc_holder/spell/invoked/eora_blessing,
 		// Abyssor
+		/obj/effect/proc_holder/spell/invoked/aquatic_compulsion::name	= /obj/effect/proc_holder/spell/invoked/aquatic_compulsion,
 		/obj/effect/proc_holder/spell/invoked/abyssheal::name		=/obj/effect/proc_holder/spell/invoked/abyssheal,
 		/obj/effect/proc_holder/spell/self/abyssor_wind::name		=/obj/effect/proc_holder/spell/self/abyssor_wind,
 		/obj/effect/proc_holder/spell/invoked/abyssor_bends::name	=/obj/effect/proc_holder/spell/invoked/abyssor_bends,
 		/obj/effect/proc_holder/spell/invoked/abyssor_undertow::name 	=/obj/effect/proc_holder/spell/invoked/abyssor_undertow,
 		/datum/action/cooldown/spell/ink_presence::name				=/datum/action/cooldown/spell/ink_presence,
+		/datum/action/cooldown/spell/dreamwakers_bow::name			=/datum/action/cooldown/spell/dreamwakers_bow,
 		// Malum
 		/datum/action/cooldown/spell/malum/hammerfall::name			=/datum/action/cooldown/spell/malum/hammerfall,
 		/datum/action/cooldown/spell/arcyne_forge/miracle::name		=/datum/action/cooldown/spell/arcyne_forge/miracle,
