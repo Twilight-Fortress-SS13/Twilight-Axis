@@ -151,7 +151,7 @@
 	mask = /obj/item/clothing/mask/rogue/shepherd/shadowmask/delf
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle // TA EDIT
 	beltl = /obj/item/rogueweapon/scabbard/sword
-	r_hand = /obj/item/rogueweapon/sword/sabre/stalker
+	//r_hand = /obj/item/rogueweapon/sword/sabre/stalker // TA EDIT
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	belt = /obj/item/storage/belt/rogue/leather/black
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants
@@ -166,16 +166,19 @@
 	options = list(
 		"Bow & Poisoned Arrows" = list(
 			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER), // TA EDIT
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/stalker,
 			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short,
 			"beltr" = /obj/item/quiver/poisonarrows,
 		),
 		"Dual Sabres" = list(
 			"traits" = list(TRAIT_DUALWIELDER),
 			"l_hand" = /obj/item/rogueweapon/sword/sabre/stalker,
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/stalker,
 			"beltr" = /obj/item/rogueweapon/scabbard/sword,
 		),
 		"Crossbow & Smallsword" = list( // TA EDIT START
 			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/sword/rapier/stalker,
 			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/stalker,
 			"beltr" = /obj/item/quiver/bolt/standard,
 		) // TA EDIT END
