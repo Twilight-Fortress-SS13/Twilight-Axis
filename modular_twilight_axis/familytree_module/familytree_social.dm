@@ -5,55 +5,38 @@
 /proc/familytree_get_estate(mob/living/carbon/human/H)
 	if(!H)
 		return ESTATE_NONE
-
-	var/datum/job/job = SSfamilytree.get_familytree_job(H)
-	if(!job)
-		return ESTATE_NONE
-
-	if(SSfamilytree.is_noble_job(job))
+	if(is_political_noble(H) || H.noble_rank > NOBLE_RANK_NONE)
 		return ESTATE_NOBLE
-
 	return ESTATE_COMMONER
 
-/datum/controller/subsystem/familytree/proc/is_noble_job(datum/job/job)
-	if(!job)
-		return FALSE
-	if(istype(job, /datum/job/roguetown/lord))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/sultan))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/lady))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/prince))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/hand))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/vizier))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/suitor))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/sheikh))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/councillor))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/steward))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/knight))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/cataphract))
-		return TRUE
-	if(istype(job, /datum/job/roguetown/marshal))
-		return TRUE
-	return FALSE
-
 /proc/familytree_estates_compatible(mob/living/carbon/human/A, mob/living/carbon/human/B)
+	if(!A || !B)
+		return FALSE
 	var/estate_a = familytree_get_estate(A)
 	var/estate_b = familytree_get_estate(B)
-
-	if(estate_a == ESTATE_NONE || estate_b == ESTATE_NONE)
+	if(estate_a == estate_b)
 		return TRUE
+	var/mob/living/carbon/human/noble = estate_a == ESTATE_NOBLE ? A : B
+	return !familytree_is_court_role(noble) && noble.allow_cross_estate_marriage
 
-	return estate_a == estate_b
+/proc/familytree_house_relative_estates_compatible(datum/heritage/house, mob/living/carbon/human/seeker)
+	if(!house || !seeker)
+		return FALSE
+	for(var/datum/family_member/member as anything in house.members)
+		if(!member?.person || QDELETED(member.person) || member.cosmetic || member.phantom)
+			continue
+		if(!familytree_estates_compatible(member.person, seeker))
+			return FALSE
+	return TRUE
+
+/proc/familytree_is_court_role(mob/living/carbon/human/H)
+	if(!H)
+		return FALSE
+	var/datum/job/job = SSfamilytree.get_familytree_job(H)
+	return job?.department_flag == COURTIERS || job?.department_flag == NOBLEMEN || SSfamilytree.familytree_is_reserved_royal(H)
+
+/proc/familytree_spouse_estates_compatible(mob/living/carbon/human/A, mob/living/carbon/human/B)
+	return familytree_estates_compatible(A, B)
 
 #define ROLE_TIER_NONE 0
 #define ROLE_TIER_HIGH 1
@@ -67,16 +50,13 @@
 	var/datum/job/job = get_familytree_job(H)
 	return is_royal_monarch_job(job) || is_royal_consort_job(job) || is_royal_progeny_job(job) || is_royal_suitor_job(job)
 
-/proc/familytree_draft_estates_compatible(mob/living/carbon/human/A, mob/living/carbon/human/B)
+/proc/familytree_draft_estates_compatible(mob/living/carbon/human/A, mob/living/carbon/human/B, for_spouse = FALSE)
 	if(!A || !B)
 		return FALSE
 	if(SSfamilytree.familytree_is_reserved_royal(A) || SSfamilytree.familytree_is_reserved_royal(B))
 		return FALSE
-	var/datum/job/job_a = SSfamilytree.get_familytree_job(A)
-	var/datum/job/job_b = SSfamilytree.get_familytree_job(B)
-	if(job_a?.department_flag == COURTIERS || job_b?.department_flag == COURTIERS)
-		if(familytree_get_role_tier(A) != ROLE_TIER_LOW && familytree_get_role_tier(B) != ROLE_TIER_LOW)
-			return TRUE
+	if(for_spouse)
+		return familytree_spouse_estates_compatible(A, B)
 	return familytree_estates_compatible(A, B)
 
 /datum/controller/subsystem/familytree
@@ -277,31 +257,46 @@
 		return TRUE
 	return FALSE
 
+/proc/familytree_current_spouses(mob/living/carbon/human/H)
+	var/list/spouses = list()
+	if(!H)
+		return spouses
+	if(H.family_member_datum)
+		for(var/datum/family_member/member as anything in H.family_member_datum.get_spouse_members())
+			if(member?.person && member.person != H && !QDELETED(member.person))
+				spouses |= member.person
+	if(!spouses.len && H.spouse_mob && H.spouse_mob != H && !QDELETED(H.spouse_mob))
+		spouses += H.spouse_mob
+	return spouses
+
+/proc/familytree_can_accept_new_spouse(mob/living/carbon/human/H, list/spouses = null)
+	if(!H)
+		return FALSE
+	if(!islist(spouses))
+		spouses = familytree_current_spouses(H)
+	if(!spouses.len)
+		return TRUE
+	if(!familytree_can_have_multiple_spouses(H))
+		return FALSE
+	for(var/mob/living/carbon/human/spouse as anything in spouses)
+		if(!familytree_can_be_additional_spouse(spouse))
+			return FALSE
+	return TRUE
+
 /proc/familytree_polygamy_compatible(mob/living/carbon/human/seeker, mob/living/carbon/human/target)
-	if(!seeker || !target)
+	if(!seeker || !target || seeker == target || QDELETED(seeker) || QDELETED(target))
 		return FALSE
 
-	var/seeker_has_spouse = seeker.spouse_mob || (seeker.family_member_datum && seeker.family_member_datum.get_spouse_members().len)
-	var/target_has_spouse = target.spouse_mob || (target.family_member_datum && target.family_member_datum.get_spouse_members().len)
+	var/list/seeker_spouses = familytree_current_spouses(seeker)
+	var/list/target_spouses = familytree_current_spouses(target)
 
-	if(!seeker_has_spouse && !target_has_spouse)
-		return TRUE
-
-	if(seeker_has_spouse && target_has_spouse)
+	if(seeker_spouses.len && target_spouses.len)
 		return FALSE
 
-	if(seeker_has_spouse)
-		if(!familytree_can_have_multiple_spouses(seeker))
-			return FALSE
-		if(!familytree_can_be_additional_spouse(target))
-			return FALSE
-		return TRUE
+	if(seeker_spouses.len)
+		return familytree_can_accept_new_spouse(seeker, seeker_spouses) && familytree_can_be_additional_spouse(target)
 
-	if(target_has_spouse)
-		if(!familytree_can_have_multiple_spouses(target))
-			return FALSE
-		if(!familytree_can_be_additional_spouse(seeker))
-			return FALSE
-		return TRUE
+	if(target_spouses.len)
+		return familytree_can_accept_new_spouse(target, target_spouses) && familytree_can_be_additional_spouse(seeker)
 
-	return FALSE
+	return TRUE

@@ -34,11 +34,8 @@
 	return royal_partner_job_baselines["consort"] && royal_partner_job_baselines["suitor"]
 
 /datum/controller/subsystem/familytree/proc/get_royal_partner_mode_from_preferences(datum/preferences/P)
-	if(!P)
-		return "consort"
-
-	if(duke_forced_hetero_mode(P))
-		return "consort"
+	if(!P || !familytree_pref_enabled(P.family))
+		return "closed"
 
 	if(P.desired_relative_role == RELATIVE_SPOUSE)
 		return "consort"
@@ -46,7 +43,7 @@
 	if(familytree_pref_is_join(P.family) || familytree_pref_is_legacy_spouse(P.family))
 		return "suitor"
 
-	if(familytree_pref_is_create(P.family) || !familytree_pref_enabled(P.family))
+	if(familytree_pref_is_create(P.family))
 		return "consort"
 
 	return "consort"
@@ -459,40 +456,127 @@
 		stop_tracking_human(H, "royal assignment failed; member creation returned null")
 		return
 
-	if(!ruling_family.founder)
-		GenerateRoyalLineage(member, status)
-		familytree_admin_log_house_assignment(H, ruling_family, "generated ruling family lineage as [status]")
-		H.ShowFamilyUI(TRUE)
-		stop_tracking_human(H, "royal lineage generated")
-		ask_monarch_noble_permission(H)
+	var/generated_lineage = !ruling_family.founder
+	if(!familytree_link_royal_member(member, status))
+		stop_tracking_human(H, "royal assignment failed; lineage link failed")
 		return
-
-	switch(status)
-		if(FAMILY_FATHER, FAMILY_MOTHER)
-			var/datum/family_member/existing_monarch = GetCurrentMonarch()
-			member.generation = 12
-			if(existing_monarch)
-				ruling_family.MarryMembers(existing_monarch, member)
-
-		if(FAMILY_PROGENY)
-			var/datum/family_member/monarch = GetCurrentMonarch()
-			if(monarch)
-				member.generation = monarch.generation + 1
-				member.AddParent(monarch)
-				var/list/monarch_spouses = monarch.get_spouse_members()
-				if(monarch_spouses.len)
-					member.AddParent(monarch_spouses[1])
-
-		if(FAMILY_OMMER)
-			CreateBranchFamily(member)
-
-	familytree_admin_log_house_assignment(H, ruling_family, "joined ruling family as [status]")
+	familytree_admin_log_house_assignment(H, ruling_family, generated_lineage ? "generated ruling family lineage as [status]" : "joined ruling family as [status]")
 	H.ShowFamilyUI(TRUE)
 	stop_tracking_human(H, "royal assignment completed")
+	schedule_royal_spouse_search(H)
+	if(is_royal_monarch_job(get_familytree_job(H)))
+		ask_monarch_noble_permission(H)
+
+/datum/controller/subsystem/familytree/proc/familytree_add_royal_parent(datum/family_member/child, datum/family_member/parent)
+	if(!child?.person || !parent?.person || child == parent)
+		return FALSE
+	var/list/parents = child.get_parent_members()
+	if(parent in parents)
+		return TRUE
+	if(parents.len >= 2 || child.IsAncestorOf(parent))
+		return FALSE
+	var/datum/family_member/other_parent = parents.len ? parents[1] : null
+	var/biological = familytree_biological_parent_pair_allowed(parent.person, other_parent?.person, child.person, ruling_family)
+	var/was_adopted = child.adoption_status
+	if(!biological)
+		child.adoption_status = TRUE
+	if(!child.AddParent(parent))
+		child.adoption_status = was_adopted
+		return FALSE
+	if(child.adoption_status != was_adopted)
+		graph_sync_adoption_status(child.person, child.adoption_status)
+	return TRUE
+
+/datum/controller/subsystem/familytree/proc/familytree_replace_royal_placeholder(datum/family_member/monarch, datum/family_member/placeholder)
+	if(!monarch?.person || !placeholder?.royal_lineage_placeholder || monarch == placeholder)
+		return FALSE
+	monarch.generation = placeholder.generation
+	for(var/datum/family_member/parent as anything in placeholder.get_parent_members())
+		familytree_add_royal_parent(monarch, parent)
+	for(var/datum/family_member/child as anything in placeholder.get_child_members())
+		child.RemoveParent(placeholder)
+		familytree_add_royal_parent(child, monarch)
+	var/mob/living/carbon/human/old_person = placeholder.person
+	ruling_family.founder = monarch
+	ruling_family.house_leader = monarch
+	ruling_family.dominant_species = monarch.person.dna?.species?.type
+	ruling_family.RemoveFamilyMember(placeholder)
+	qdel(placeholder)
+	if(old_person)
+		qdel(old_person)
+	ta_apply_pending_royal_ancestor()
+	return TRUE
+
+/datum/controller/subsystem/familytree/proc/familytree_link_royal_member(datum/family_member/member, status)
+	if(!member?.person || member.family != ruling_family)
+		return FALSE
+	var/datum/job/job = get_familytree_job(member.person)
+	var/is_monarch = is_royal_monarch_job(job)
+	if(!ruling_family.founder)
+		if(is_monarch)
+			GenerateRoyalLineage(member, status)
+		else
+			var/mob/living/carbon/human/dummy/ancestor = new()
+			ancestor.age = AGE_OLD
+			ancestor.gender = MALE
+			ancestor.real_name = GenerateRoyalName(ancestor.gender, 12)
+			set_species_type(ancestor, member.person.dna?.species?.type)
+			var/datum/family_member/placeholder = ruling_family.CreateFamilyMember(ancestor)
+			if(!placeholder)
+				qdel(ancestor)
+				return FALSE
+			placeholder.royal_lineage_placeholder = TRUE
+			GenerateRoyalLineage(placeholder, FAMILY_FATHER)
+	if(is_monarch)
+		if(ruling_family.founder?.royal_lineage_placeholder)
+			familytree_replace_royal_placeholder(member, ruling_family.founder)
+		member.generation = 12
+		ruling_family.house_leader = member
+		for(var/datum/family_member/pending as anything in ruling_family.members)
+			if(pending == member || !pending.royal_spouse_pending || !pending.person || !is_royal_consort_job(get_familytree_job(pending.person)))
+				continue
+			var/list/existing_spouses = familytree_current_spouses(pending.person)
+			if(!existing_spouses.len && !ruling_family.MarryMembers(member, pending))
+				continue
+			pending.royal_spouse_pending = FALSE
+	else if(is_royal_consort_job(job))
+		member.generation = 12
+		var/datum/family_member/monarch = GetCurrentMonarch()
+		if(monarch && monarch != member)
+			var/list/existing_spouses = familytree_current_spouses(member.person)
+			if(!existing_spouses.len && !ruling_family.MarryMembers(monarch, member))
+				return FALSE
+		else
+			member.royal_spouse_pending = TRUE
+	else if(status == FAMILY_PROGENY)
+		var/datum/family_member/parent = GetCurrentMonarch() || ruling_family.founder
+		if(!familytree_add_royal_parent(member, parent))
+			return FALSE
+	else if(status == FAMILY_OMMER)
+		CreateBranchFamily(member)
+	familytree_complete_royal_parentage()
+	return TRUE
+
+/datum/controller/subsystem/familytree/proc/familytree_complete_royal_parentage()
+	var/datum/family_member/monarch = GetCurrentMonarch()
+	if(!monarch)
+		return
+	var/list/spouses = monarch.get_spouse_members()
+	for(var/datum/family_member/child as anything in ruling_family.members)
+		if(!child.person || !is_royal_progeny_job(get_familytree_job(child.person)))
+			continue
+		var/list/parents = child.get_parent_members()
+		if(!(monarch in parents) || parents.len >= 2)
+			continue
+		for(var/datum/family_member/spouse as anything in spouses)
+			if(!spouse.person || !is_royal_consort_job(get_familytree_job(spouse.person)))
+				continue
+			if(familytree_add_royal_parent(child, spouse))
+				break
 
 /datum/controller/subsystem/familytree/proc/GetCurrentMonarch()
-	for(var/datum/family_member/member as anything in ruling_family.members)
-		if(member.generation == 12 && is_royal_monarch_job(get_familytree_job(member.person)))
+	for(var/datum/family_member/member as anything in ruling_family?.members)
+		if(member?.person && !QDELETED(member.person) && !member.royal_lineage_placeholder && is_royal_monarch_job(get_familytree_job(member.person)))
 			return member
 	return null
 
@@ -758,3 +842,133 @@
 
 	var/list/roman_numerals = list("I", "II", "III", "IV", "V")
 	return "[title] [pick(names)] [pick(roman_numerals)]"
+
+/datum/controller/subsystem/familytree/proc/familytree_royal_spouse_search_allowed(mob/living/carbon/human/H)
+	if(!H || QDELETED(H) || !ruling_family || H.family_datum != ruling_family)
+		return FALSE
+	if(!familytree_pref_enabled(H.familytree_pref) || H.familytree_opted_out)
+		return FALSE
+	var/datum/job/job = get_familytree_job(H)
+	if(is_royal_monarch_job(job) || is_royal_consort_job(job) || is_royal_suitor_job(job))
+		return FALSE
+	if(H.desired_relative_role != RELATIVE_ANY && H.desired_relative_role != RELATIVE_SPOUSE)
+		return FALSE
+	if(familytree_get_estate(H) != ESTATE_NOBLE)
+		return FALSE
+	return familytree_can_accept_new_spouse(H)
+
+/datum/controller/subsystem/familytree/proc/familytree_royal_spouse_pair_valid(mob/living/carbon/human/royal, mob/living/carbon/human/candidate)
+	if(!familytree_royal_spouse_search_allowed(royal) || !candidate || QDELETED(candidate) || candidate == royal)
+		return FALSE
+	if(familytree_is_reserved_royal(candidate) || !familytree_has_round_prefs(candidate))
+		return FALSE
+	familytree_hydrate_round_state(candidate)
+	if(!familytree_pref_enabled(candidate.familytree_pref) || candidate.familytree_opted_out)
+		return FALSE
+	if(get_familytree_runtime_block_reason(royal, TRUE) || get_familytree_runtime_block_reason(candidate, TRUE))
+		return FALSE
+	if(!candidate.family_datum)
+		if(candidate.desired_relative_role != RELATIVE_ANY && candidate.desired_relative_role != RELATIVE_SPOUSE)
+			return FALSE
+		if(candidate.desired_relative_role == RELATIVE_ANY && familytree_pref_is_join_only(candidate.familytree_pref))
+			return FALSE
+	else
+		if(!familytree_relative_join_phase_open() || !candidate.family_member_datum || familytree_pref_is_join_only(candidate.familytree_pref))
+			return FALSE
+		if(candidate.family_datum.closed && !familytree_mutual_setspouse(royal, candidate))
+			return FALSE
+		var/relation = royal.family_member_datum?.GetRelationshipTo(candidate.family_member_datum)
+		if(relation && relation != "distant relative")
+			return FALSE
+	if(familytree_get_estate(candidate) != ESTATE_NOBLE || is_isolated(royal) != is_isolated(candidate))
+		return FALSE
+	if(!familytree_spouse_estates_compatible(royal, candidate) || !familytree_role_tiers_compatible(royal, candidate))
+		return FALSE
+	if(!familytree_polygamy_compatible(royal, candidate) || !familytree_name_lock_allows_pair(royal, candidate))
+		return FALSE
+	if(familytree_pair_blocked(royal, candidate) || familytree_pair_soft_pref_reject_mask(royal, candidate))
+		return FALSE
+	return TRUE
+
+/datum/controller/subsystem/familytree/proc/schedule_royal_spouse_search(mob/living/carbon/human/H, delay = 10 SECONDS)
+	if(round_disabled || !familytree_royal_spouse_search_allowed(H))
+		return
+	if(H.familytree_royal_spouse_timerid)
+		return
+	H.familytree_royal_spouse_timerid = addtimer(CALLBACK(src, PROC_REF(run_royal_spouse_search), H), delay, TIMER_STOPPABLE)
+
+/datum/controller/subsystem/familytree/proc/run_royal_spouse_search(mob/living/carbon/human/H)
+	if(!H || QDELETED(H))
+		return
+	H.familytree_royal_spouse_timerid = null
+	if(round_disabled || !familytree_royal_spouse_search_allowed(H))
+		return
+	if(get_familytree_unsubscribe_reason(H))
+		return
+	if(H.familytree_confirmation_pending || !H.client || H.stat == DEAD || !familytree_join_create_phase_open())
+		schedule_royal_spouse_search(H, 30 SECONDS)
+		return
+	familytree_tick_timeout_blocks(H)
+	var/list/matches = list()
+	var/best_priority = -1
+	for(var/mob/living/carbon/human/candidate in GLOB.player_list)
+		if(candidate.family_datum && !familytree_is_reserved_royal(candidate))
+			familytree_tick_timeout_block(candidate, H.ckey)
+		if(candidate.familytree_confirmation_pending || !familytree_royal_spouse_pair_valid(H, candidate))
+			continue
+		var/priority = 0
+		if(familytree_targets_name(H, candidate))
+			priority += 10
+		if(familytree_targets_name(candidate, H))
+			priority += 10
+		if(priority > best_priority)
+			matches.Cut()
+			best_priority = priority
+		if(priority == best_priority)
+			matches += candidate
+	if(matches.len)
+		var/mob/living/carbon/human/partner = pick(matches)
+		var/confirm_type = familytree_mutual_setspouse(H, partner) ? "targeted_spouse" : "spouse"
+		var/spouse_text = familytree_role_text_ru("spouse")
+		ftlog("FindRoyalSpouseMatch MATCH: seeker={[familytree_search_actor_summary(H)]} candidate={[familytree_search_actor_summary(partner)]} matches=[matches.len]", FTLOG_INFO)
+		request_mutual_confirmation(H, partner, CALLBACK(src, PROC_REF(do_execute_royal_spouse), H, partner), confirm_type, spouse_text, spouse_text)
+	else if(familytree_get_target_name(H))
+		if(!H.familytree_setspouse_wait_started)
+			H.familytree_setspouse_wait_started = world.time
+		if((world.time - H.familytree_setspouse_wait_started) >= FAMILYTREE_SETSPOUSE_TIMEOUT && !H.familytree_setspouse_timeout_offered)
+			H.familytree_setspouse_timeout_offered = TRUE
+			INVOKE_ASYNC(src, PROC_REF(offer_royal_spouse_target_reset), H)
+			return
+	schedule_royal_spouse_search(H, 30 SECONDS)
+
+/datum/controller/subsystem/familytree/proc/offer_royal_spouse_target_reset(mob/living/carbon/human/H)
+	if(!familytree_royal_spouse_search_allowed(H))
+		return
+	offer_setspouse_reset(H, H.familytree_pref, TRUE)
+	schedule_royal_spouse_search(H, 30 SECONDS)
+
+/datum/controller/subsystem/familytree/proc/do_execute_royal_spouse(mob/living/carbon/human/royal, mob/living/carbon/human/partner)
+	if(round_disabled || !familytree_royal_spouse_pair_valid(royal, partner) || !royal.family_member_datum)
+		if(partner && !QDELETED(partner) && !partner.family_datum)
+			retry_local_assignment(partner, "royal spouse no longer compatible")
+		return
+	var/partner_had_house = !!partner.family_datum
+	var/datum/heritage/house = royal.MarryTo(partner)
+	if(!house || !partner.family_member_datum || !(partner.family_member_datum in royal.family_member_datum.get_spouse_members()))
+		if(!partner.family_datum)
+			retry_local_assignment(partner, "royal spouse assignment failed")
+		return
+	if(!partner_had_house)
+		partner.family_member_datum.generation = royal.family_member_datum.generation
+	on_family_formed(house)
+	if(partner.family_datum != house)
+		on_family_formed(partner.family_datum)
+	introduce_pair(royal, partner)
+	bestow_wedding_rings(royal, partner)
+	familytree_admin_log_house_assignment(royal, house, "married [key_name(partner)] after royal assignment", partner.family_member_datum)
+	familytree_admin_log_house_assignment(partner, partner.family_datum, "married royal spouse [key_name(royal)]", royal.family_member_datum)
+	stop_tracking_human(partner, "royal spouse match completed")
+	schedule_royal_spouse_search(partner)
+	if(!familytree_royal_spouse_search_allowed(royal) && royal.familytree_royal_spouse_timerid)
+		deltimer(royal.familytree_royal_spouse_timerid)
+		royal.familytree_royal_spouse_timerid = null

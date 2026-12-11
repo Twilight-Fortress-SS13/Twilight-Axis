@@ -59,6 +59,8 @@
 /datum/heritage/proc/ConductWedding(datum/family_member/bride, datum/family_member/groom, mob/living/carbon/human/officiant)
 	if(!bride || !groom || !officiant)
 		return FALSE
+	if(!familytree_spouse_estates_compatible(bride.person, groom.person) || !familytree_polygamy_compatible(bride.person, groom.person))
+		return FALSE
 
 	if(!MarryMembers(bride, groom))
 		return FALSE
@@ -310,13 +312,10 @@
 	return new_member
 
 /datum/heritage/proc/MarryMembers(datum/family_member/person1, datum/family_member/person2)
-	if(!person1 || !person2)
+	if(!person1 || !person2 || person1 == person2)
 		return FALSE
-
-	if(person2 in person1.get_spouse_members())
+	if(!person1.AddSpouse(person2))
 		return FALSE
-
-	person1.AddSpouse(person2)
 
 	if(person1.person && person2.person)
 		pass()
