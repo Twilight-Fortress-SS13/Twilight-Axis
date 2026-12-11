@@ -45,6 +45,7 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/darksteel/light
 	pants = /obj/item/clothing/under/roguetown/platelegs/zizo/darksteel/light
 	gloves = /obj/item/clothing/gloves/roguetown/plate/zizo/darksteel
+	id = /obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel
 	r_hand = /obj/item/rogueweapon/sword/sabre/stalker/darksteel
 	belt = /obj/item/storage/belt/rogue/leather/black
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/zizo/darksteel/light
@@ -129,6 +130,7 @@
 	gloves = /obj/item/clothing/gloves/roguetown/plate/zizo/darksteel
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/zizo/darksteel
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/darksteel
+	id = /obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel
 	l_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/stalker/darksteel
 	backpack_contents = list(

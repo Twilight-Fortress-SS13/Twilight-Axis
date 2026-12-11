@@ -136,3 +136,46 @@
 			var/mob/living/carbon/H = user
 			H.update_inv_neck()
 			H.update_inv_head()
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel
+	name = "darksteel zcross"
+	desc = "'The last enemy that shall be destroyed is death.'"
+	icon_state = "zcross_blood"
+	item_state = "zcross_blood"
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel/Initialize()
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "CROSS")
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel/get_examine_highlight_status()
+	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ICON)
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
+	if(slot == SLOT_WRISTS || (wrist_display && slot != SLOT_NECK))
+		mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraidercross.dmi'
+		sleeved = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraidercross.dmi'
+	else
+		mob_overlay_icon = initial(mob_overlay_icon)
+		sleeved = initial(sleeved)
+
+	return ..()
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel/attack_right(mob/user)
+	if(!ismob(loc))
+		return ..()
+
+	wrist_display = !wrist_display
+	to_chat(user, span_info("You adjust \the [src] to [wrist_display ? "display on your wrists" : "display around your neck"]."))
+	if(wrist_display)
+		mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraidercross.dmi'
+		sleeved = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraidercross.dmi'
+	else
+		mob_overlay_icon = initial(mob_overlay_icon)
+		sleeved = initial(sleeved)
+
+	if(isliving(loc))
+		var/mob/living/L = loc
+		L.regenerate_clothes()
+	return ..()
