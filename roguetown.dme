@@ -4722,6 +4722,7 @@
 #include "modular_twilight_axis\manors\code\manor_tgui.dm"
 #include "modular_twilight_axis\manors\code\workstation.dm"
 #include "modular_twilight_axis\modular\Neu_food\code\cookware\cup.dm"
+#include "modular_twilight_axis\modules\virtues\devotee.dm"
 #include "modular_twilight_axis\Neu_Food\code\cooked\cooked_fruits.dm"
 #include "modular_twilight_axis\Neu_Food\code\raw\raw_fruit.dm"
 #include "modular_twilight_axis\code\datums\demir\twilight_axis.dm"
