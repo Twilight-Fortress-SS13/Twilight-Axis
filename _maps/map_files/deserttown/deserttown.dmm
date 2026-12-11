@@ -37111,10 +37111,6 @@
 /obj/item/bedsheet/rogue/pelt,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/under/dungeon/buried_galleon)
-"gkH" = (
-/obj/structure/large_pillar/damaged2,
-/turf/open/floor/rogue/darkpath,
-/area/rogue/under/dungeon/desertifrit)
 "gkJ" = (
 /obj/structure/table/wood{
 	dir = 5;
@@ -219503,7 +219499,7 @@ wgh
 lei
 oHY
 oHY
-oHY
+vGt
 wwZ
 wwZ
 wwZ
@@ -219815,7 +219811,7 @@ vXl
 sqV
 lei
 bLd
-oHY
+vGt
 wwZ
 wwZ
 wwZ
@@ -220106,7 +220102,7 @@ oHY
 oHY
 oHY
 oHY
-gkH
+vGt
 sqV
 lei
 oHY
@@ -220127,7 +220123,7 @@ oHY
 lei
 lei
 bLd
-oHY
+vGt
 wwZ
 wwZ
 wwZ
@@ -220435,11 +220431,11 @@ oHY
 oHY
 oLz
 oLz
-oHY
-oHY
-oHY
-oHY
-oHY
+vGt
+vGt
+vGt
+vGt
+vGt
 wwZ
 wwZ
 wwZ
