@@ -95,7 +95,7 @@
 /datum/status_effect/tranquility_shroud/proc/update_shroud_alert()
 	if(!linked_alert)
 		return
-	linked_alert.icon = 'modular_twilight_axis/icons/mob/actions/necramiracles.dmi'
+	linked_alert.icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
 	linked_alert.icon_state = get_shroud_alert_icon_state()
 
 /datum/status_effect/tranquility_shroud/proc/apply_shroud_stress()
@@ -109,7 +109,7 @@
 /atom/movable/screen/alert/status_effect/buff/shroud
 	name = "Cold Mist"
 	desc = "The mist clings to me. The dead will not attack me while it lasts."
-	icon = 'modular_twilight_axis/icons/mob/actions/necramiracles.dmi'
+	icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
 	icon_state = "shroud_t0"
 
 /atom/movable/screen/alert/status_effect/buff/shroud/Click(location, control, params)
