@@ -37111,6 +37111,12 @@
 /obj/item/bedsheet/rogue/pelt,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/under/dungeon/buried_galleon)
+"gkH" = (
+/obj/structure/roguemachine/scomm/r{
+	scom_tag = "Al-Ashur - West Gate"
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/outdoors/town/desert)
 "gkJ" = (
 /obj/structure/table/wood{
 	dir = 5;
@@ -46082,6 +46088,7 @@
 	pixel_x = 5;
 	pixel_y = -2
 	},
+/obj/item/flint,
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors/town/shop/desert)
 "hFb" = (
@@ -52326,6 +52333,10 @@
 	},
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/dwarfin/desert)
+"iGc" = (
+/obj/structure/fluff/walldeco/sign/trophy,
+/turf/open/floor/rogue/tile/harem1,
+/area/rogue/indoors/town/shop/desert)
 "iGd" = (
 /obj/item/cushion/desert2,
 /obj/effect/decal/cobbleedge{
@@ -99570,6 +99581,12 @@
 	},
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/dtsanctum)
+"qsU" = (
+/obj/structure/roguemachine/mail{
+	mailtag = "Azeb barracks"
+	},
+/turf/open/floor/rogue/lightpath,
+/area/rogue/outdoors/desert)
 "qsW" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
@@ -108174,6 +108191,17 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/sewer/alashur)
+"rPh" = (
+/obj/structure/rack/rogue/shelf{
+	pixel_x = 32;
+	pixel_y = 2
+	},
+/obj/item/reagent_containers/glass/bucket/pot{
+	pixel_x = 32;
+	pixel_y = 11
+	},
+/turf/open/floor/rogue/tile/harem,
+/area/rogue/indoors/town/shop/desert)
 "rPj" = (
 /obj/item/cushion/desert2{
 	pixel_x = 0;
@@ -137092,6 +137120,14 @@
 /obj/structure/flora/ausbushes/fernybush,
 /turf/open/floor/rogue/desert_grass,
 /area/rogue/outdoors/desert/river)
+"wzZ" = (
+/obj/structure/roguemachine/mail{
+	mailtag = "Azeb Tower"
+	},
+/turf/open/floor/rogue/herringbone{
+	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
+	},
+/area/rogue/indoors/town/desert/warden)
 "wAc" = (
 /obj/structure/roguewindow/openclose/reinforced{
 	dir = 8
@@ -143321,7 +143357,6 @@
 	icon_state = "tablewood1"
 	},
 /obj/item/reagent_containers/glass/cup/silver,
-/obj/structure/fluff/walldeco/sign/trophy,
 /turf/open/floor/rogue/carpet,
 /area/rogue/indoors/town/shop/desert)
 "xBj" = (
@@ -431240,7 +431275,7 @@ tud
 sYv
 tud
 tud
-ubn
+wzZ
 ubn
 tud
 tud
@@ -456533,7 +456568,7 @@ yjO
 tud
 tud
 tud
-cRY
+qsU
 fAf
 spn
 fhT
@@ -458940,7 +458975,7 @@ bYu
 icQ
 rMD
 bat
-bep
+gkH
 bep
 iZc
 bep
@@ -477965,7 +478000,7 @@ icQ
 icQ
 bYu
 bep
-iiI
+pHR
 xBf
 oWC
 pAU
@@ -479526,8 +479561,8 @@ fUV
 icQ
 bep
 iiI
-pHR
-atu
+iiI
+iGc
 nPY
 oWW
 oWW
@@ -598093,7 +598128,7 @@ iiI
 nUq
 xRL
 aEQ
-oWW
+rPh
 kwK
 atX
 eQv
