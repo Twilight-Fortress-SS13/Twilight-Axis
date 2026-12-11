@@ -2170,6 +2170,17 @@
 	},
 /turf/closed/wall/mineral/rogue/sandbrick,
 /area/rogue/indoors/town/desert)
+"atg" = (
+/obj/effect/wisp/prestidigitation{
+	desc = "A small, fiery ball of light made up of mystical energy.";
+	name = "Will-o'-the-wisp";
+	pixel_x = -9;
+	pixel_y = 15
+	},
+/turf/open/floor/rogue/dunes{
+	color = "#e3edff"
+	},
+/area/rogue/outdoors/desertdeep)
 "ath" = (
 /obj/structure/table/wood/poor,
 /obj/item/rogueweapon/huntingknife/cleaver{
@@ -7834,6 +7845,15 @@
 /obj/structure/composter,
 /turf/open/floor/rogue/dirt/desert,
 /area/rogue/druidsgrove)
+"bpF" = (
+/obj/effect/wisp/prestidigitation{
+	desc = "A small, fiery ball of light made up of mystical energy.";
+	name = "Will-o'-the-wisp";
+	pixel_x = -12;
+	pixel_y = 29
+	},
+/turf/open/floor/rogue/dunes,
+/area/rogue/outdoors/desertdeep)
 "bpH" = (
 /turf/closed/wall/mineral/rogue/pipe/line,
 /area/rogue/under/desertdark/north)
@@ -24899,6 +24919,15 @@
 /obj/machinery/light/rogue/candle/l,
 /turf/open/floor/carpet/stellar,
 /area/rogue/indoors/town/magician/desert)
+"efA" = (
+/obj/effect/wisp/prestidigitation{
+	desc = "A small, fiery ball of light made up of mystical energy.";
+	name = "Will-o'-the-wisp";
+	pixel_x = -4;
+	pixel_y = 26
+	},
+/turf/open/floor/rogue/dunes,
+/area/rogue/outdoors/desert)
 "efF" = (
 /obj/effect/decal/duneedge{
 	dir = 1
@@ -39333,6 +39362,11 @@
 /obj/item/reagent_containers/glass/cup/wooden,
 /turf/open/floor/carpet/purple,
 /area/rogue/indoors/town/tavern/desert)
+"gCA" = (
+/turf/open/floor/rogue/dunes{
+	color = "#e3edff"
+	},
+/area/rogue/outdoors/desert)
 "gCC" = (
 /obj/structure/flora/roguegrass/bush,
 /turf/open/floor/rogue/grassred,
@@ -42910,6 +42944,12 @@
 	},
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/indoors/town/church)
+"heU" = (
+/obj/structure/roguesand/dune/two,
+/turf/open/floor/rogue/dunes{
+	color = "#e3edff"
+	},
+/area/rogue/outdoors/desertdeep)
 "heV" = (
 /obj/structure/mineral_door/wood/towner,
 /turf/open/floor/rogue/tile/harem1,
@@ -52575,6 +52615,12 @@
 	},
 /turf/open/floor/rogue/darkpath,
 /area/rogue/indoors/town/manor/desert)
+"iIQ" = (
+/obj/structure/roguesand/dune/six,
+/turf/open/floor/rogue/dunes{
+	color = "#e3edff"
+	},
+/area/rogue/outdoors/desertdeep)
 "iIU" = (
 /obj/item/natural/stone{
 	pixel_x = 15;
@@ -77458,6 +77504,15 @@
 /obj/machinery/light/rogue/candle/blue/r,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/desertdark)
+"mPw" = (
+/obj/effect/wisp/prestidigitation{
+	desc = "A small, fiery ball of light made up of mystical energy.";
+	name = "Will-o'-the-wisp";
+	pixel_x = 22;
+	pixel_y = -1
+	},
+/turf/open/floor/rogue/dunes,
+/area/rogue/outdoors/desert)
 "mPy" = (
 /obj/structure/table/optable,
 /obj/structure/curtain,
@@ -88273,6 +88328,11 @@
 /obj/structure/fermentation_keg/sandpot/random/water,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/town/desert)
+"oBM" = (
+/turf/open/floor/rogue/dunes{
+	color = "#b1aeb5"
+	},
+/area/rogue/outdoors/desertdeepwest/above)
 "oBO" = (
 /obj/machinery/light/rogue/candle/blue/l,
 /turf/open/water/bath,
@@ -114966,6 +115026,15 @@
 /obj/effect/spawner/lootdrop/general_loot_low,
 /turf/open/floor/rogue/church,
 /area/rogue/under/town/sewer/alashur)
+"sTk" = (
+/obj/effect/wisp/prestidigitation{
+	desc = "A small, fiery ball of light made up of mystical energy.";
+	name = "Will-o'-the-wisp";
+	pixel_x = -12;
+	pixel_y = 5
+	},
+/turf/open/floor/rogue/dunes,
+/area/rogue/outdoors/desert)
 "sTp" = (
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/sandbrick,
@@ -116979,6 +117048,12 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/under/town/basement/desert/keep)
+"tkB" = (
+/obj/structure/leyline/powerful,
+/turf/open/floor/rogue/dunes{
+	color = "#b1aeb5"
+	},
+/area/rogue/outdoors/desertdeepwest/above)
 "tkE" = (
 /obj/structure/table/wood/decorativefolding,
 /turf/open/floor/rogue/tile/harem,
@@ -122250,6 +122325,11 @@
 /obj/structure/underworld/carriage_normal,
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desertdeep)
+"uaW" = (
+/turf/open/floor/rogue/dunes{
+	color = "#e3edff"
+	},
+/area/rogue/outdoors/desertdeep)
 "ubc" = (
 /obj/item/natural/rock,
 /turf/open/floor/rogue/blocks,
@@ -123688,6 +123768,12 @@
 	color = "#636363"
 	},
 /area/rogue/under/cave/bizbaz)
+"umV" = (
+/obj/structure/leyline/powerful,
+/turf/open/floor/rogue/dunes{
+	color = "#b1aeb5"
+	},
+/area/rogue/outdoors/desertdeep)
 "umW" = (
 /obj/structure/fluff/railing/corner,
 /turf/open/floor/rogue/concrete{
@@ -134110,6 +134196,17 @@
 "vZr" = (
 /turf/closed/wall/mineral/rogue/pipe/line/four,
 /area/rogue/under/town/sewer/alashur)
+"vZt" = (
+/obj/effect/wisp/prestidigitation{
+	desc = "A small, fiery ball of light made up of mystical energy.";
+	name = "Will-o'-the-wisp";
+	pixel_x = -9;
+	pixel_y = 17
+	},
+/turf/open/floor/rogue/dunes{
+	color = "#e3edff"
+	},
+/area/rogue/outdoors/desertdeep)
 "vZy" = (
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 5
@@ -490477,8 +490574,8 @@ mVA
 mVA
 mVA
 xRZ
-wNL
-mVA
+heU
+bpF
 mVA
 mVA
 mVA
@@ -490788,10 +490885,10 @@ mVA
 mVA
 mVA
 uuA
-wNL
-mVA
-mVA
-mVA
+heU
+uaW
+uaW
+uaW
 mVA
 sIJ
 mVA
@@ -491100,10 +491197,10 @@ mVA
 mVA
 mVA
 ydN
-mVA
-mVA
-mVA
-mVA
+atg
+iCu
+umV
+uaW
 xRZ
 wNL
 mVA
@@ -491413,9 +491510,9 @@ mVA
 mVA
 ydN
 ydN
-mVA
-mVA
-uuA
+uaW
+iCu
+iIQ
 wNL
 mVA
 mVA
@@ -491726,8 +491823,8 @@ ydN
 ydN
 ydN
 ydN
-mVA
-mVA
+uaW
+vZt
 mVA
 mVA
 mVA
@@ -541204,7 +541301,7 @@ mQK
 mQK
 mQK
 mQK
-xUA
+boQ
 xUA
 xUA
 xUA
@@ -541515,9 +541612,9 @@ mQK
 mQK
 mQK
 mQK
-xUA
-eMy
-eMy
+oBM
+gCA
+efA
 eMy
 eMy
 eMy
@@ -541825,11 +541922,11 @@ mQK
 mQK
 mQK
 xUA
-xUA
-xUA
-xUA
-eMy
-eMy
+boQ
+oBM
+tkB
+wEX
+gCA
 eMy
 eMy
 eMy
@@ -542137,10 +542234,10 @@ mQK
 xUA
 xUA
 xUA
-xUA
-xUA
-xUA
-eMy
+boQ
+oBM
+oBM
+gCA
 eMy
 eMy
 eMy
@@ -542450,10 +542547,10 @@ eMy
 eMy
 eMy
 eMy
-eMy
-eMy
-eMy
-eMy
+gCA
+wEX
+gCA
+mPw
 eMy
 eMy
 eMy
@@ -542762,8 +542859,8 @@ eMy
 eMy
 eMy
 eMy
-eMy
-eMy
+sTk
+gCA
 eMy
 eMy
 vIM

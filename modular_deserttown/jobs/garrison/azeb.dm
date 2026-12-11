@@ -158,7 +158,7 @@
 	backpack_contents = list(
 		/obj/item/storage/keyring/azeb = 1,
 		/obj/item/flashlight/flare/torch/lantern = 1,
-		/obj/item/rogueweapon/scabbard/sheath = 1,,
+		/obj/item/rogueweapon/scabbard/sheath = 1,
 		)
 	H.verbs |= /mob/proc/haltyell
 	H.set_blindness(0)
