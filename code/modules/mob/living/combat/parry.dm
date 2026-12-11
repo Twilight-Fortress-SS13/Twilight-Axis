@@ -152,8 +152,6 @@
 		if(used_weapon.wbalance == WBALANCE_SWIFT)
 			if(mainhand && !offhand && def_swift_capable) // We're one-handing a swift-balanced weapon (rapiers, sabres, etc). Small parry boost (1 wdef equiv.)
 				prob2defend += 10
-		if(used_weapon.wbalance == WBALANCE_HEAVY && used_weapon.wielded)
-			prob2defend += 10 //TA EDIT
 
 	var/obj/item/attacker_weapon = attack_intent.masteritem
 	if(attacker_weapon)
@@ -186,54 +184,10 @@
 						//TA EDIT
 						finalmod = clamp(spdmod, 0, ceilclamp)
 					prob2defend -= finalmod
-		//TA EDIT START
-		if(attacker_weapon.wbalance == WBALANCE_HEAVY && user.STASTR > src.STASTR && !HAS_TRAIT(attacker, TRAIT_FREEBLADE))
-			if(!has_status_effect(/datum/status_effect/buff/weapon_binded))
-				var/strmod = ((user.STASTR - src.STASTR) * 10)
-				var/wilmod = ((src.STAWIL - user.STAWIL) * 3)
-				var/conmod = ((src.STACON - user.STACON) * 7)
-				var/finalmod = strmod
-				if(mind)
-					var/ceilclamp = SWIFTCAP_CHEST
-
-					if(wilmod > 0)
-						strmod -= wilmod
-					if(conmod > 0)
-						strmod -= conmod
-
-					if(user.zone_selected != check_zone(user.zone_selected))
-						ceilclamp = SWIFTCAP_PRECISE
-
-					else if((check_zone(user.zone_selected) == user.zone_selected) && user.zone_selected != BODY_ZONE_CHEST)
-						ceilclamp = SWIFTCAP_LIMBS
-					finalmod = clamp(strmod, 0, ceilclamp)
-				prob2defend -= finalmod
-		// TA EDIT END
 	else
 		attacker_skill = attacker.get_skill_level(/datum/skill/combat/unarmed)
 		prob2defend -= (attacker_skill * PARRY_PER_SKILL_LEVEL)
-		//TA EDIT START
-		if(attacker.unarmed_balance == WBALANCE_HEAVY)
-			if(user.STASTR > src.STASTR && !HAS_TRAIT(attacker, TRAIT_FREEBLADE))
-				if(!has_status_effect(/datum/status_effect/buff/weapon_binded))
-					var/strmod = ((user.STASTR - src.STASTR) * 10)
-					var/wilmod = ((src.STAWIL - user.STAWIL) * 3)
-					var/conmod = ((src.STACON - user.STACON) * 7)
-					var/finalmod = strmod
-					if(mind)
-						var/ceilclamp = SWIFTCAP_CHEST
-						if(wilmod > 0)
-							strmod -= wilmod
-						if(conmod > 0)
-							strmod -= conmod
-						if(user.zone_selected != check_zone(user.zone_selected))
-							ceilclamp = SWIFTCAP_PRECISE
-						else if((check_zone(user.zone_selected) == user.zone_selected) && user.zone_selected != BODY_ZONE_CHEST)
-							ceilclamp = SWIFTCAP_LIMBS
-						finalmod = clamp(strmod, 0, ceilclamp)
-					prob2defend -= finalmod
-		else if(user.STASPD > src.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE)) //unarmed is inherently swift
-		// TA EDIT END
+		if(user.STASPD > src.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE)) //unarmed is inherently swift
 			var/spdmod = ((user.STASPD - src.STASPD) * 10)
 			var/permod = ((src.STAPER - user.STAPER) * 10)
 			var/intmod = ((src.STAINT - user.STAINT) * 3)
@@ -417,6 +371,22 @@
 					intdam *= attack_intent.intent_intdamage_factor
 				used_weapon.take_damage(intdam, BRUTE, used_weapon.d_type)
 				used_weapon.remove_bintegrity(sharp_loss, defender)
+			// TA EDIT START
+			var/heavy_hit = FALSE
+			if(attacker_weapon)
+				if(attacker_weapon.wbalance == WBALANCE_HEAVY)
+					heavy_hit = TRUE
+			else if(attacker.unarmed_balance == WBALANCE_HEAVY)
+				heavy_hit = TRUE
+			if(heavy_hit && used_weapon && !has_status_effect(/datum/status_effect/buff/weapon_binded))
+				var/heavy_str = min(user.STASTR, 15)
+				var/heavy_pct = max(heavy_str - 10, 0) * 0.3
+				if(heavy_pct)
+					if(used_weapon.max_integrity)
+						used_weapon.take_damage(min(max(round(used_weapon.max_integrity * heavy_pct * 0.01), 1), 10), BRUTE, used_weapon.d_type)
+					if(used_weapon.max_blade_int)
+						used_weapon.remove_bintegrity(max(round(used_weapon.max_blade_int * heavy_pct * 0.007), 1), defender)
+			// TA EDIT END
 			if(mind)
 				dodgetime = CLAMP(dodgetime - 2, 0, CLICK_CD_DODGE)
 				changeMaxDodge(2)

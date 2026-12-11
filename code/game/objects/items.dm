@@ -579,7 +579,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		to_chat(usr, output)
 
 	if(href_list["explainbalance"])
-		var/output = span_red("A <b>heavy</b> weapon reduces the enemy's parry chance depending on STR difference, countered by the defender's WIL and CON if higher. Capped at <b>[SWIFTCAP_CHEST]%</b> against the chest, <b>[SWIFTCAP_LIMBS]%</b> against large limbs and <b>[SWIFTCAP_PRECISE]%</b> against precise zones. Having a heavy weapon in both hands increases your parry chance.\n") //TA EDIT
+		var/output = span_red("A <b>heavy</b> weapon: when an enemy parries your blow, each of your STR points above 10 damages their weapon's integrity by <b>0.30%</b> (up to <b>1.5%</b> at STR 15) and its sharpness by 70% of that.\n") //TA EDIT
 
 		output += span_nicegreen("A <b>swift</b> balance weapon reduces the enemy's parry chance depending on SPD difference. \n\
 		Targeting harder to hit zones such as hands, feet, stomach or face zones has a defense reduction cap at [SWIFTCAP_PRECISE]%</b>. \n\

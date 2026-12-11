@@ -256,7 +256,7 @@
 		if(attacker_weapon && defender_mainhand)	//Skilldiff applies extra stamloss, tentative
 			drained += (attacker_human.get_wskill(attacker_weapon) - defender_human.get_wskill(defender_mainhand)) * 2
 
-			if(istype(attacker.rmb_intent, /datum/rmb_intent/swift) && attacker_weapon.wbalance != WBALANCE_HEAVY)
+			if(attacker_weapon.wbalance == WBALANCE_HEAVY || istype(attacker.rmb_intent, /datum/rmb_intent/swift)) // TA EDIT
 				// We drain extra stam if we're being attacked by swift stance, inversely based on our dodgetime
 				// This is quite tentative and the numbers can be whatever, but this is meant to make Swift a good option
 				// Without allowing "just spam them down" to work all that well.
