@@ -270,6 +270,7 @@ GLOBAL_LIST_INIT(roguetown_areas_typecache, typecacheof(list(/area/rogue/indoors
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
 	detail_text = DETAIL_TEXT_LICH_DOMAIN
+	var/hallowed_against_undead_disguise = TRUE // TA EDIT - Tranquility Shroud
 
 /area/rogue/under/cave/licharena/bossroom
 	name = "the lich's lair"
