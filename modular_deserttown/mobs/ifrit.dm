@@ -282,7 +282,7 @@
 /obj/item/roguekey/mage/ifrit
 	name = "drakian key"
 	desc = "An ancient drakian key. Once embedded in an ifrit matriarch's flame, now no more than a trophy."
-	icon_state = "voidkey"
+	icon_state = "eyekey"
 	lockid = "ifrit"
 
 /obj/effect/oneway/ifrit
