@@ -12,7 +12,7 @@
 #define TRANQUILITY_SHROUD_RETALIATION_FIRE_STACKS 6
 #define TRANQUILITY_SHROUD_RETALIATION_DURATION 5 SECONDS
 
-/datum/action/cooldown/spell/touch/shroud_of_tranquility
+/datum/action/cooldown/spell/touch/TAshroud_of_tranquility
 	name = "Shroud of Tranquility"
 	desc = "Lays a shroud upon the target that hides them from the gaze of the undead. It lasts until it expires; violence and the touch of the undead will not tear it."
 
@@ -45,19 +45,19 @@
 	attunement_school = null
 	sound = 'sound/magic/necra_sight.ogg'
 
-/datum/action/cooldown/spell/touch/shroud_of_tranquility/on_hand_deleted(datum/source)
+/datum/action/cooldown/spell/touch/TAshroud_of_tranquility/on_hand_deleted(datum/source)
 	remove_hand(null, FALSE)
 
-/datum/action/cooldown/spell/touch/shroud_of_tranquility/on_hand_dropped(datum/source, mob/living/dropper)
+/datum/action/cooldown/spell/touch/TAshroud_of_tranquility/on_hand_dropped(datum/source, mob/living/dropper)
 	remove_hand(dropper, FALSE)
 
-/datum/action/cooldown/spell/touch/shroud_of_tranquility/cast(mob/living/carbon/cast_on)
+/datum/action/cooldown/spell/touch/TAshroud_of_tranquility/cast(mob/living/carbon/cast_on)
 	if(!QDELETED(attached_hand) && (attached_hand in cast_on.held_items))
 		remove_hand(cast_on, FALSE)
 		return FALSE
 	return ..()
 
-/datum/action/cooldown/spell/touch/shroud_of_tranquility/proc/get_available_shroud_tier(mob/living/carbon/caster)
+/datum/action/cooldown/spell/touch/TAshroud_of_tranquility/proc/get_available_shroud_tier(mob/living/carbon/caster)
 	var/applied_shroud_tier = spell_tier
 	if(ishuman(caster))
 		var/mob/living/carbon/human/human_caster = caster
@@ -65,7 +65,7 @@
 			applied_shroud_tier = max(applied_shroud_tier, human_caster.devotion.level)
 	return applied_shroud_tier
 
-/datum/action/cooldown/spell/touch/shroud_of_tranquility/proc/choose_tranquility_shroud_mode(mob/living/carbon/caster, mob/living/living_target, applied_shroud_tier)
+/datum/action/cooldown/spell/touch/TAshroud_of_tranquility/proc/choose_tranquility_shroud_mode(mob/living/carbon/caster, mob/living/living_target, applied_shroud_tier)
 	var/restless_choice = "Restless Veil"
 	var/deadite_choice = "Deadite Guise"
 	var/vampire_choice = "Vampire Guise"
@@ -87,7 +87,7 @@
 	var/choice = tgui_input_list(caster, "Which mist shall I pass to [living_target]?", "Shroud of Tranquility", options, options[1], descriptions = descriptions)
 	return shroud_modes_by_choice[choice]
 
-/datum/action/cooldown/spell/touch/shroud_of_tranquility/proc/canShroudTarget(mob/living/carbon/caster, mob/living/living_target)
+/datum/action/cooldown/spell/touch/TAshroud_of_tranquility/proc/canShroudTarget(mob/living/carbon/caster, mob/living/living_target)
 	if(QDELETED(living_target) || living_target.stat != CONSCIOUS)
 		to_chat(caster, span_warning("The mist will not settle on those who are not aware."))
 		return FALSE
@@ -106,7 +106,7 @@
 
 	return TRUE
 
-/datum/action/cooldown/spell/touch/shroud_of_tranquility/cast_on_hand_hit(obj/item/melee/new_touch_attack/hand, atom/victim, mob/living/carbon/caster, list/modifiers)
+/datum/action/cooldown/spell/touch/TAshroud_of_tranquility/cast_on_hand_hit(obj/item/melee/new_touch_attack/hand, atom/victim, mob/living/carbon/caster, list/modifiers)
 	if(QDELETED(hand) || QDELETED(caster))
 		return FALSE
 
@@ -168,6 +168,6 @@
 /obj/item/melee/new_touch_attack/shroud/afterattack(atom/target, mob/living/carbon/user, proximity)
 	if(!proximity)
 		return
-	var/datum/action/cooldown/spell/touch/shroud_of_tranquility/spell = spell_which_made_us?.resolve()
+	var/datum/action/cooldown/spell/touch/TAshroud_of_tranquility/spell = spell_which_made_us?.resolve()
 	if(spell)
 		spell.cast_on_hand_hit(src, target, user)
