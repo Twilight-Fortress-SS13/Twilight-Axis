@@ -42,7 +42,7 @@
 /datum/outfit/job/roguetown/mercenary/speardancer/pre_equip(mob/living/carbon/human/H)
 	..()
 	H.adjust_blindness(-3)
-	head = /obj/item/clothing/head/roguetown/helmet/kettle/azure
+	head = /obj/item/clothing/head/roguetown/helmet/kettle/azure/cap
 	neck = /obj/item/clothing/neck/roguetown/chaincoif
 	l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/rondel/azure
 	r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying/azure
@@ -292,3 +292,10 @@
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/boots.dmi'
 	icon_state = "bowboots"
 	item_state = "bowboots"
+
+/obj/item/clothing/head/roguetown/helmet/kettle/azure/cap
+	name = "azure cap"
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/head.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/head.dmi'
+	icon_state = "azurecap"
+	item_state = "azurecap"

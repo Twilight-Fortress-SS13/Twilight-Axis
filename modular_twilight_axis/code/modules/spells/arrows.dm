@@ -93,10 +93,16 @@
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/arcane_snare
 	effectedstats = list(STATKEY_SPD = -3)
 	duration = 10 SECONDS
+	var/norun_duration = 3 SECONDS
 
 /datum/status_effect/debuff/arcane_snare/on_apply()
 	. = ..()
 	ADD_TRAIT(owner, TRAIT_NORUN, id)
+	addtimer(CALLBACK(src, PROC_REF(end_norun)), norun_duration)
+
+/datum/status_effect/debuff/arcane_snare/proc/end_norun()
+	if(owner)
+		REMOVE_TRAIT(owner, TRAIT_NORUN, id)
 
 /datum/status_effect/debuff/arcane_snare/on_remove()
 	REMOVE_TRAIT(owner, TRAIT_NORUN, id)
