@@ -555,7 +555,7 @@
 // TA EDIT START
 
 /obj/effect/proc_holder/spell/invoked/gnoll_track_flock
-	name = "Culling of the Unworthy"
+	name = "Cull the Unworthy"
 	desc = "You are Graggar's favoured predator, and the weak of his flock reek of fear and unspent potential. \
 	Cast to catch the scent of any follower of Graggar and track them — so you may judge their worth, \
 	test their strength, or simply remind them who stands above them. Cast on yourself to choose a new quarry. \
