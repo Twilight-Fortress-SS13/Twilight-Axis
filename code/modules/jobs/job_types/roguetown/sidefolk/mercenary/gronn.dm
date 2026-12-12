@@ -6,6 +6,7 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/gronn
 	class_select_category = CLASS_CAT_GRONN
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
+	traits_applied = list(TRAIT_HAROFENGI, TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN) // TA EDIT
 	subclass_choices = list(
 		/datum/class_choice/gronn_archetype,
 		/datum/class_choice/gronn_ravager_weapon,
@@ -63,8 +64,7 @@
 		else
 			id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/special //Failsafe. Gives a specially-fluffed version of Zizo's talisman, which can be reinterpreted as needed.
 
-	H.adjust_blindness(-3)
-	H.set_blindness(0)
+	H.set_blindness(0) // TA EDIT
 	H.merctype = 1
 
 /datum/class_choice/gronn_archetype
@@ -140,7 +140,9 @@
 	options = list(
 		"Iron Hound Claws" = list(
 			"skills" = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT),
+			"traits" = list(TRAIT_DUALWIELDER), // TA EDIT
 			"l_hand" = /obj/item/rogueweapon/handclaw, //You dont get the insane fucking steel or the special Iskarn ones
+			"r_hand" = /obj/item/rogueweapon/handclaw, // TA EDIT
 		),
 		"Dual Hatchets" = list(
 			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
@@ -150,6 +152,19 @@
 		),
 	)
 
+/datum/class_choice/gronn_heavy_weapon // TA EDIT START
+	name = "Weapon"
+	options = list(
+		"Maul" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/maul,
+		),
+		"Oath" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/oath,
+		),
+	) // TA EDIT END
+
 /datum/advclass/mercenary/gronn_heavy
 	name = "Fjall Járnklæddur"
 	tutorial = "Even within Fjall, few bear witness to the Horned Visages of the Járnklæddur; Ironclad warriors who stand against the undead armies that rise out of the 'Red Blizzard'. Those who do not have the blessing of the Iskarn Shamans within the Northern Empty oft-seek the protection of the Járnklæddur, despite their steep costs."
@@ -157,19 +172,21 @@
 
 	maximum_possible_slots = 1 //Hopefully this works.
 	outfit = /datum/outfit/job/roguetown/mercenary/gronn_heavy
-	subclass_choices = list(/datum/class_choice/ta_gronn_talisman) // TA EDIT
+	subclass_choices = list(
+		/datum/class_choice/gronn_heavy_weapon,
+		/datum/class_choice/ta_gronn_talisman, // TA EDIT
+	)
 	class_select_category = CLASS_CAT_GRONN
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BULWARK)
 	traits_applied = list(TRAIT_HEAVYARMOR)
 	cmode_music = sound("sound/music/combat_vagarian.ogg")
 	subclass_languages = list(/datum/language/gronnic)
 	subclass_stats = list(
-		STATKEY_WIL = 3, //People see big numbers and start shitting their pants, but their weighted stats are 7 and it's limited to one, singular slot. This is fine.
-		STATKEY_STR = 3, //TO WIELD THE MAUL. THEY CAN'T USE ANY OTHER WEAPON TYPE BUT MACES ANYWAY.
-		STATKEY_INT = 2,
+		STATKEY_WIL = 3, //People see big numbers and start shitting their pants, but their weighted stats are 11 and it's limited to one, singular slot. This is fine. //TA EDIT
+		STATKEY_STR = 3, //TO WIELD THE MAUL OR THE GREATAXE. //TA EDIT
+		STATKEY_INT = 3, //TA EDIT
 		STATKEY_CON = 3,
-		STATKEY_PER = -1, //CAN'T SEE SHIT OUTTA THIS THING!!
-		STATKEY_SPD = -3 //SLOW AND UNWIELDY
+		STATKEY_SPD = -2 //SLOW AND UNWIELDY //TA EDIT
 	)
 	subclass_skills = list(
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
@@ -180,7 +197,7 @@
 		/datum/skill/misc/swimming = SKILL_LEVEL_EXPERT, //All of you can suck my dick they're SEAMEN
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
-		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
+		//TA EDIT
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
@@ -198,10 +215,9 @@
 	gloves = /obj/item/clothing/gloves/roguetown/plate/iron/gronn
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/iron/gronn
 	cloak = /obj/item/clothing/cloak/volfmantle			//Aura farming.
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron //Weakspot.
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron/gronn //Weakspot. //TA EDIT
 	pants = /obj/item/clothing/under/roguetown/platelegs/iron/gronn
-	r_hand = /obj/item/rogueweapon/mace/maul //this is literally the only weapon type they'll get to use. No alternatives.
-	neck = /obj/item/clothing/neck/roguetown/bevor/iron //Their weakspot. Go replace it if you're a chud I guess
+	neck = /obj/item/clothing/neck/roguetown/bevor/iron/gronn //Their weakspot. Go replace it if you're a chud I guess // TA EDIT
 	backl = /obj/item/storage/backpack/rogue/satchel/black
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
 	belt = /obj/item/storage/belt/rogue/leather
