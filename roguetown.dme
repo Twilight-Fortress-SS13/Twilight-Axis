@@ -3776,6 +3776,7 @@
 #include "modular_twilight_axis\code\modules\clothing\rogueclothes\gloves\plate.dm"
 #include "modular_twilight_axis\code\modules\erp_panels\genitals.dm"
 #include "modular_twilight_axis\code\modules\library\lib_items.dm"
+#include "modular_twilight_axis\code\modules\lockpicking\lockpick_minigame.dm"
 #include "code\modules\surgery\surgeries\amputation.dm"
 #include "code\modules\surgery\surgeries\bloodletting.dm"
 #include "code\modules\surgery\surgeries\dislocation.dm"
