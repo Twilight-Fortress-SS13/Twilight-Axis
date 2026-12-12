@@ -2,7 +2,7 @@
 
 /mob/living/carbon/human/species/wildshape/death(gibbed, nocutscene = FALSE)
 	if(untransform_on_death)
-		wildshape_untransform(TRUE, gibbed)
+		wildshape_untransform(FALSE, gibbed) // TA EDIT
 	else
 		. = ..()
 
@@ -80,31 +80,13 @@
 		var/obj/item/bodypart/bp = W.get_bodypart(old_wound.bodypart_owner.body_zone)
 		bp?.remove_wound(old_wound.type)
 
-	var/list/datum/wound/woundlist = src.get_wounds()
-	if(woundlist.len)
-		for(var/datum/wound/wound in woundlist)
-			if (istype(wound, /datum/wound/dismemberment))
-				continue
-			var/target_zone = wound.bodypart_owner.body_zone
-			if (target_zone == BODY_ZONE_TAUR)
-				target_zone = pick(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
+	// TA EDIT START
+	W.stored_wounds = list()
+	for(var/datum/wound/wound in get_wounds())
+		W.stored_wounds[wound] = list(wound.bodypart_owner.body_zone, wound.bleed_rate)
+		wound.remove_from_bodypart()
+	// TA EDIT END
 
-			var/bleedrate = wound.bleed_rate
-			var/obj/item/bodypart/w_bp = W.get_bodypart(target_zone)
-
-			wound.apply_to_bodypart(w_bp, silent = TRUE, crit_message = FALSE)
-			wound.set_bleed_rate(bleedrate) // restore bleed rate, since apply_to_bodypart resets it.
-
-
-	W.adjustBruteLoss(getBruteLoss())
-	W.adjustFireLoss(getFireLoss())
-	W.adjustOxyLoss(getOxyLoss())
-
-	src.adjustBruteLoss(-src.getBruteLoss())
-	src.adjustFireLoss(-src.getFireLoss())
-	src.adjustOxyLoss(-src.getOxyLoss())
-
-	W.blood_volume = blood_volume
 	W.set_nutrition(nutrition)
 	W.set_hydration(hydration)
 
@@ -180,29 +162,16 @@
 	if(dead)
 		W.death()
 
-	for(var/datum/wound/old_wound in W.get_wounds())
-		var/obj/item/bodypart/bp = W.get_bodypart(old_wound.bodypart_owner.body_zone)
-		bp?.remove_wound(old_wound.type)
-
-	var/list/datum/wound/woundlist = get_wounds()
-	if(woundlist.len)
-		for(var/datum/wound/wound in woundlist)
-			var/target_zone = wound.bodypart_owner.body_zone
-
-			var/bleedrate = wound.bleed_rate
-			var/obj/item/bodypart/w_bp = W.get_bodypart(target_zone)
-
-			wound.apply_to_bodypart(w_bp, silent = TRUE, crit_message = FALSE)
-			wound.set_bleed_rate(bleedrate)
-
-	W.adjustBruteLoss(getBruteLoss())
-	W.adjustFireLoss(getFireLoss())
-	W.adjustOxyLoss(getOxyLoss())
-
-	src.adjustBruteLoss(-src.getBruteLoss())
-	src.adjustFireLoss(-src.getFireLoss())
-	src.adjustOxyLoss(-src.getOxyLoss())
-	W.blood_volume = blood_volume
+	// TA EDIT START
+	for(var/datum/wound/wound in WA.stored_wounds)
+		var/list/wound_data = WA.stored_wounds[wound]
+		var/obj/item/bodypart/w_bp = W.get_bodypart(wound_data[1])
+		if(!w_bp)
+			continue
+		wound.apply_to_bodypart(w_bp, silent = TRUE, crit_message = FALSE)
+		wound.set_bleed_rate(wound_data[2])
+	WA.stored_wounds = null
+	// TA EDIT END
 
 	W.set_nutrition(nutrition)
 	W.set_hydration(hydration)
@@ -213,6 +182,7 @@
 
 	W.forceMove(get_turf(src))
 	mind.transfer_to(W)
+	W.set_resting(FALSE) // TA EDIT - stand up after revert if possible
 
 	W.copy_known_languages_from(WA.stored_language)
 	skills?.known_skills = WA.stored_skills.Copy()
