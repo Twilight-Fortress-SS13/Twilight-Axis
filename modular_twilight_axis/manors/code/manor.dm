@@ -130,7 +130,11 @@
 				var/datum/workstation/fish/new_fish = new /datum/workstation/fish()
 				workstations += new_fish
 				max_workers += new_fish.workstation_size
-		if(/datum/patron/divine/astrata, /datum/patron/divine/ravox)
+		if(/datum/patron/divine/eora, /datum/patron/divine/necra, /datum/patron/divine/pestra)
+			var/datum/workstation/hospital/new_hospital = new /datum/workstation/hospital()
+			workstations += new_hospital
+			max_workers += new_hospital.workstation_size
+		if(/datum/patron/divine/astrata, /datum/patron/divine/ravox, /datum/patron/divine/undivided)
 			var/has_outpost = FALSE
 			for(var/datum/workstation/ws in workstations)
 				if(istype(ws, /datum/workstation/outpost))
@@ -267,6 +271,7 @@
 		workers_limit += new_workstation.workstation_size
 
 	workers_limit = set_up_patron_bonuses(workers_limit)
+	grant_estate_levy_spell(owner)
 
 	if(workers_limit < min_workers)
 		workers_limit = min_workers
@@ -280,6 +285,7 @@
 		on_creation(owner)
 	if(total_workers < min_workers)
 		total_workers = min_workers
+	grant_estate_levy_spell(owner)
 	return src
 
 /datum/manor/proc/get_assigned_workers()
@@ -297,6 +303,45 @@
 			total["workers"] += ws.workers_employed
 			total["production_modifier"] = ws.production_modifier
 	return total
+
+/datum/manor/proc/get_outpost_delivery_chance()
+	var/list/outpost_data = get_outpost_workers()
+	return min(outpost_data["workers"] * 10, 70)
+
+/proc/get_blockaded_estate_patrol_data()
+	var/list/patrol_data = list(
+		"workers" = 0,
+		"reduction" = 0,
+		"estates" = list(),
+	)
+	for(var/mob/living/carbon/human/owner as anything in SSeconomy.get_manor_owners())
+		if(QDELETED(owner) || !owner.mind)
+			continue
+		var/datum/manor/manor = owner.mind.get_owned_manor()
+		if(!manor)
+			continue
+		var/datum/economic_region/region = manor.get_economic_region(owner)
+		if(!region?.is_region_blockaded)
+			continue
+		manor.ensure_initialized(owner)
+		var/list/outpost_data = manor.get_outpost_workers()
+		var/workers = outpost_data["workers"]
+		if(workers <= 0)
+			continue
+		patrol_data["workers"] += workers
+		patrol_data["estates"] += list("[manor.manor_name] ([owner.real_name], [region.name]): [workers] soldiers")
+	patrol_data["reduction"] = floor(patrol_data["workers"] / 3)
+	return patrol_data
+
+/datum/manor/proc/grant_estate_levy_spell(mob/living/carbon/human/owner)
+	if(!owner?.mind)
+		return
+	for(var/datum/workstation/workstation in workstations)
+		if(!istype(workstation, /datum/workstation/outpost))
+			continue
+		if(!locate(/datum/action/cooldown/spell/manor/estate_levy) in owner.mind.spell_list)
+			owner.mind.AddSpell(new /datum/action/cooldown/spell/manor/estate_levy)
+		return
 
 /datum/manor/proc/get_stockpile_entry_for_good(good_path)
 	if(!good_path)
@@ -368,12 +413,20 @@
 		return null
 	var/datum/economic_region/region = get_economic_region(owner)
 	if(region?.is_region_blockaded)
+		var/outpost_chance = get_outpost_delivery_chance()
+		if(outpost_chance && prob(outpost_chance))
+			if(owner.client)
+				to_chat(owner, span_notice("Ополчение поместья успешно сопроводило доход через блокаду."))
+			return produce_resources_cycle(owner, is_dawn, is_dusk)
 		if(is_dawn)
 			undelivered_dawn_cycles++
 		else if(is_dusk)
 			undelivered_dusk_cycles++
 		if(owner.client)
-			to_chat(owner, span_notice("Ваше имение не отчиталось о доходах - блокада региона не позволяет выполнить поставку."))
+			if(outpost_chance)
+				to_chat(owner, span_warning("Ополчению поместья не удалось сопроводить доход через блокаду; поставка задержана."))
+			else
+				to_chat(owner, span_notice("Ваше имение не отчиталось о доходах - блокада региона не позволяет выполнить поставку."))
 		return null
 	process_blocked_production(owner)
 	return produce_resources_cycle(owner, is_dawn, is_dusk)
@@ -529,6 +582,105 @@
 		"products" = produced_summary,
 		"money" = total_profit_money
 	)
+
+/datum/targetting_datum/basic/estate_levy/can_attack(mob/living/living_mob, atom/the_target)
+	if(!isliving(the_target))
+		return FALSE
+	var/mob/living/target = the_target
+	if(target.client || target.mind)
+		return FALSE
+	if(!(HAS_TRAIT(target, TRAIT_CONTRACT_HOSTILE) || istype(target, /mob/living/simple_animal/hostile) || (FACTION_BANDITS in target.faction) || (FACTION_HOSTILE in target.faction) || ("quest" in target.faction)))
+		return FALSE
+	return ..()
+
+/mob/living/carbon/human/species/human/northern/highwayman/estate_levy
+	name = "Estate Levy"
+	npc_archetype = /datum/npc_archetype/highwayman/light
+	faction = list("estate_levy")
+	ambushable = FALSE
+
+/mob/living/carbon/human/species/human/northern/highwayman/estate_levy/after_creation()
+	..()
+	name = "Estate Levy"
+	job = "Estate Levy"
+	faction = list("estate_levy")
+	if(ai_controller)
+		ai_controller.set_blackboard_key(BB_TARGETTING_DATUM, new /datum/targetting_datum/basic/estate_levy())
+	AddElement(/datum/element/relay_attackers)
+	RegisterSignal(src, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_attacked_by_player))
+	ADD_TRAIT(src, TRAIT_DUSTABLE, TRAIT_GENERIC)
+	ADD_TRAIT(src, TRAIT_DUST_DELETE_GEAR, TRAIT_GENERIC)
+	QDEL_IN(src, 5 MINUTES)
+
+/mob/living/carbon/human/species/human/northern/highwayman/estate_levy/proc/flee_from_player(mob/living/attacker)
+	if(!attacker?.client || !ai_controller)
+		return
+	ai_controller.CancelActions()
+	ai_controller.set_blackboard_key(BB_BASIC_MOB_FLEEING, TRUE)
+	ai_controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, attacker)
+	ai_controller.wake_for_combat()
+
+/mob/living/carbon/human/species/human/northern/highwayman/estate_levy/proc/on_attacked_by_player(mob/living/source, atom/attacker, damage)
+	SIGNAL_HANDLER
+	if(!isliving(attacker))
+		return
+	var/mob/living/living_attacker = attacker
+	flee_from_player(living_attacker)
+
+/datum/action/cooldown/spell/manor/estate_levy
+	name = "Rally Estate Levy"
+	desc = "Call one lightly equipped estate soldier for every two workers serving at your outpost. The levy attacks hostile creatures and villains, but flees from strong-willed enemies."
+	button_icon_state = "warriors"
+	click_to_activate = TRUE
+	cast_range = SPELL_RANGE_GROUND
+	charge_required = TRUE
+	charge_time = 2 SECONDS
+	cooldown_time = 10 MINUTES
+	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
+
+/datum/action/cooldown/spell/manor/estate_levy/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/carbon/human/user = owner
+	if(!istype(user) || !user.mind)
+		return FALSE
+	var/datum/manor/manor = user.mind.get_owned_manor()
+	if(!manor)
+		to_chat(user, span_warning("I have no estate outpost to call upon."))
+		return FALSE
+	var/list/outpost_data = manor.get_outpost_workers()
+	var/summon_count = floor(outpost_data["workers"] / 2)
+	if(summon_count <= 0)
+		to_chat(user, span_warning("At least two workers must serve at your outpost to summon the levy."))
+		return FALSE
+	var/turf/target_turf = get_turf(cast_on)
+	if(!isopenturf(target_turf) || target_turf.is_blocked_turf())
+		to_chat(user, span_warning("The targeted location is blocked."))
+		return FALSE
+	var/list/spawn_turfs = list()
+	for(var/turf/open/open_turf in range(2, target_turf))
+		if(!open_turf.is_blocked_turf())
+			spawn_turfs += open_turf
+	if(!length(spawn_turfs))
+		to_chat(user, span_warning("There is no room for the levy to assemble."))
+		return FALSE
+	var/faction_tag = "[user.mind.current.real_name]_faction"
+	if(!(faction_tag in user.faction))
+		user.faction |= faction_tag
+	var/spawned = 0
+	while(spawned < summon_count && length(spawn_turfs))
+		var/turf/spawn_turf = pick(spawn_turfs)
+		spawn_turfs -= spawn_turf
+		var/mob/living/carbon/human/species/human/northern/highwayman/estate_levy/levy = new(spawn_turf)
+		levy.faction |= faction_tag
+		levy.pet_passive = FALSE
+		if(levy.ai_controller)
+			levy.ai_controller.set_blackboard_key(BB_FOLLOW_TARGET, user)
+			levy.ai_controller.nudge_target_scan()
+		spawned++
+	if(!spawned)
+		return FALSE
+	to_chat(user, span_notice("[spawned] estate [spawned == 1 ? "soldier answers" : "soldiers answer"] the call."))
+	return TRUE
 
 /obj/structure/roguemachine/mail/proc/can_open_manor_panel(mob/living/carbon/human/user)
 	if(!istype(user) || !user.mind)

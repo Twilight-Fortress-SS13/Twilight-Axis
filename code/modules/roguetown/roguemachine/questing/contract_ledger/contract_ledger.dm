@@ -174,6 +174,11 @@
 		data["crown_purse_balance"] = SStreasury?.discretionary_fund?.balance || 0
 		add_defense_types(data)
 		data["blockade_region_labels"] = build_blockade_region_labels()
+		//TA EDIT START
+		var/list/patrol_data = get_blockaded_estate_patrol_data()
+		data["blockade_patrol_reduction"] = patrol_data["reduction"]
+		data["blockade_patrol_estates"] = patrol_data["estates"]
+		//TA EDIT END
 		data["writ_base_pay"] = build_writ_base_pay()
 		data["defense_log"] = SStreasury.defense_log
 		data["active_writ_regions"] = build_active_writ_regions()

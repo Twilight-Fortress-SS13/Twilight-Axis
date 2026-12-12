@@ -411,6 +411,13 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q)
 		return null
 	Q.blockade_ref = WEAKREF(B)
+	//TA EDIT START
+	var/list/patrol_data = get_blockaded_estate_patrol_data()
+	Q.estate_patrol_workers = patrol_data["workers"]
+	Q.estate_patrol_reduction = patrol_data["reduction"]
+	Q.estate_patrol_reduction_remaining = patrol_data["reduction"]
+	Q.estate_patrol_estates = patrol_data["estates"].Copy()
+	//TA EDIT END
 	Q.base_reward = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
 	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	if(!place_quest(Q, TR))
