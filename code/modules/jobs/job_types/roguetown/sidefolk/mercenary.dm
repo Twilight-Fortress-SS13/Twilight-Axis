@@ -51,7 +51,7 @@
 		/datum/advclass/mercenary/rumaclan,
 		/datum/advclass/mercenary/rumaclan_sasu,
 		/datum/advclass/mercenary/hangyaku,
-		/datum/advclass/mercenary/chonin,
+//		/datum/advclass/mercenary/chonin,
 		/datum/advclass/mercenary/steppesman,
 		/datum/advclass/mercenary/warscholar,
 		/datum/advclass/mercenary/warscholar_pontifex,

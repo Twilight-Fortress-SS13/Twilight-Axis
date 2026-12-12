@@ -44,7 +44,7 @@
 	head = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan //Literally Etruscan. You don't get a choice, you're wearing this, sire.
 	armor = /obj/item/clothing/suit/roguetown/armor/brigandine //It's THE Etruscan armor, come on!
 	backl = /obj/item/storage/backpack/rogue/satchel
-	shirt = /obj/item/clothing/suit/roguetown/shirt/shadowshirt //padded is too strong I guess.
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/lord/heavy //TA EDIT, одеваем.
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	neck = /obj/item/clothing/neck/roguetown/chaincoif
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/brigandine
@@ -74,7 +74,7 @@
 			"beltr" = /obj/item/rogueweapon/scabbard/sword,
 		),
 		"Calculating Tactician - Crossbow + Shortsword" = list(
-			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER),
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER, /datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
 			"beltr" = /obj/item/quiver/bolt/standard,
 			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
 			"beltl" = /obj/item/rogueweapon/scabbard/sword,

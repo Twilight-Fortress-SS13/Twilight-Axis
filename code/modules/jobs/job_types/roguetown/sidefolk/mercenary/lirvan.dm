@@ -27,7 +27,7 @@
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/athletics = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/misc/climbing = SKILL_LEVEL_NOVICE,
+		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN, //TA EDIT
 		/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/carpentry = SKILL_LEVEL_NOVICE, //pity. your staff is incredibly fragile
 		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
@@ -276,7 +276,7 @@ third; SUNSET, little neat ability. it may be buggy. don't quote me on that. it 
 	desc = "WEALTH TO POWER; the drakkyr's maw opens. Turn thy gluttony to wrath. Damage scales with wealth."
 	antimagic_allowed = TRUE
 	clothes_req = FALSE
-	recharge_time = 120 SECONDS
+	recharge_time = 10 SECONDS
 	ignore_armor_penalty = TRUE
 	invocations = list("draws 'pon DRAKKYRMAW.")
 	invocation_type = "emote"

@@ -17,11 +17,12 @@
 	subclass_skills = list(
 	//Universal skills
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
-		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 		/datum/skill/craft/crafting = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/tanning = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/labor/fishing = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/swimming = SKILL_LEVEL_EXPERT, //All of you can suck my dick they're SEAMEN
+		/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 	)
@@ -35,6 +36,7 @@
 	//Universal gear
 	backl = /obj/item/storage/backpack/rogue/satchel/black
 	belt = /obj/item/storage/belt/rogue/leather
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy //TA EDIT
 	beltl = /obj/item/storage/belt/rogue/pouch/coins/poor
 	backpack_contents = list(
 		/obj/item/flashlight/flare/torch/metal = 1,
@@ -78,7 +80,7 @@
 				/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 				/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
-				/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN, //TA EDIT, всем более-менее силовым классам, надо выдавать тройку в анармеде.
 			),
 			"stats" = list(
 				STATKEY_STR = 2,
@@ -98,15 +100,15 @@
 			"backr" = /obj/item/rogueweapon/shield/iron,
 			"beltr" = /obj/item/rogueweapon/scabbard/sword,
 			"l_hand" = /obj/item/rogueweapon/sword/short/gronn, //New heavy shortsword.
-			"neck" = /obj/item/clothing/neck/roguetown/leather,
+			"neck" = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle, // TA EDIT, одеваем.
 			"desc" = "Clad in their unique leatherbound chainmaille and shortsword, The Danheim Leðurháls - roughly translated in Imperial to 'Leatherneck' due to their choice of leather gorgets over forged metal - are known for their harsh dogmatisms and steady personalities.",
 		),
 		"Skemmdarvargur - Ravager" = list( //Light armor, beast claws or dual handaxes.
 			"skills" = list(
 				/datum/skill/combat/axes = SKILL_LEVEL_APPRENTICE,
 				/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN,
-				/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
-				/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+				//datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN, //TA EDIT, мне показалось странным что доджер имеет щит.
+				/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN, //TA EDIT
 				/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 				/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
@@ -140,7 +142,9 @@
 	options = list(
 		"Iron Hound Claws" = list(
 			"skills" = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT),
-			"l_hand" = /obj/item/rogueweapon/handclaw, //You dont get the insane fucking steel or the special Iskarn ones
+			"traits" = list(TRAIT_DUALWIELDER), //TA EDIT
+			"l_hand" = /obj/item/rogueweapon/handclaw/gronn, //TA EDIT
+			"r_hand" = /obj/item/rogueweapon/handclaw/gronn, //TA EDIT, clawS. Двойные железные когти.
 		),
 		"Dual Hatchets" = list(
 			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
@@ -169,7 +173,7 @@
 		STATKEY_INT = 2,
 		STATKEY_CON = 3,
 		STATKEY_PER = -1, //CAN'T SEE SHIT OUTTA THIS THING!!
-		STATKEY_SPD = -3 //SLOW AND UNWIELDY
+		STATKEY_SPD = -2 //SLOW AND UNWIELDY //TA EDIT
 	)
 	subclass_skills = list(
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
@@ -177,7 +181,7 @@
 		/datum/skill/craft/crafting = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/tanning = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/labor/fishing = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/misc/swimming = SKILL_LEVEL_EXPERT, //All of you can suck my dick they're SEAMEN
+		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN, //TA EDIT, no fishman in heavy armor
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
@@ -197,10 +201,11 @@
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/gronn
 	gloves = /obj/item/clothing/gloves/roguetown/plate/iron/gronn
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/iron/gronn
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy //TA EDIT
 	cloak = /obj/item/clothing/cloak/volfmantle			//Aura farming.
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron //Weakspot.
 	pants = /obj/item/clothing/under/roguetown/platelegs/iron/gronn
-	r_hand = /obj/item/rogueweapon/mace/maul //this is literally the only weapon type they'll get to use. No alternatives.
+	r_hand = /obj/item/rogueweapon/mace/maul/grand //this is literally the only weapon type they'll get to use. No alternatives. //TA EDIT
 	neck = /obj/item/clothing/neck/roguetown/bevor/iron //Their weakspot. Go replace it if you're a chud I guess
 	backl = /obj/item/storage/backpack/rogue/satchel/black
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
