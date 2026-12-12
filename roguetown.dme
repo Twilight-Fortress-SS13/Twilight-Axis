@@ -3796,6 +3796,7 @@
 #include "modular_twilight_axis\code\modules\clothing\rogueclothes\clock.dm"
 #include "modular_twilight_axis\code\modules\clothing\rogueclothes\gloves\plate.dm"
 #include "modular_twilight_axis\code\modules\erp_panels\genitals.dm"
+#include "modular_twilight_axis\code\modules\jobs\job_types\roguetown\adventurer\types\wretch\heretic.dm"
 #include "modular_twilight_axis\code\modules\library\lib_items.dm"
 #include "code\modules\surgery\surgeries\amputation.dm"
 #include "code\modules\surgery\surgeries\bloodletting.dm"
