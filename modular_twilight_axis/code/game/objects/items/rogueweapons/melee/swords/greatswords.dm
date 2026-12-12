@@ -96,7 +96,7 @@
 	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords64.dmi'
 	icon_state = "bloodflamberge"
 	force = 20
-	force_wielded = 40
+	force_wielded = 45
 	max_blade_int = 350
 	max_integrity = 400
 	smeltresult = /obj/item/ingot/component/zizo
@@ -106,7 +106,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "FLAMBERGE")
 
 /obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/rogueweapon/greatsword/grenz/flamberge/spiderflamberge
 	name = "spider flamberge"
