@@ -88,25 +88,6 @@
 			pic.color = get_detail_color()
 		add_overlay(pic)
 
-/obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate
-	name = "scourge pouncer"
-	desc = "Segmented armour set consisting of overlapping avantyne plates riveted inside a Drow-crafted hide garment. While less sophisticated than the armor of Her true champions, this set is favoured by the Drow legionnaires who venture into the surface world."
-	icon = 'modular_twilight_axis/icons/roguetown/clothing/armor.dmi'
-	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/armor.dmi'
-	icon_state = "shadowfullplate"
-	item_state = "shadowfullplate"
-
-/obj/item/clothing/suit/roguetown/armor/plate/twilight_shadowplate
-	name = "scourge half-plate"
-	desc = "As close as most Dark Elves are willing to get to actual plate armor. This set consists of an avantyne cuirass and pauldrons with an underlying layer of sturdy Drow-crafted leather."
-	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/armor.dmi'
-	icon_state = "shadowplate"
-	item_state = "shadowplate"
-	allowed_race = NON_DWARVEN_RACE_TYPES
-	smeltresult = /obj/item/ingot/drow
-	smelt_bar_num = 2
-	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
-
 /obj/item/clothing/head/roguetown/helmet/baotha_ta
 	name = "saccharine sallet"
 	desc = "Lo', the Last Empress of the Elves; the one who was destined to take the throne of Holy Celestia, yet rejected it mere minutes after her ascention.."
@@ -339,25 +320,28 @@
 	icon_state = "legionplate"
 	item_state = "legionplate"
 
-/obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/bloodraider
-	name = "raider's cuirass"
-	desc = "An elegant cuirass that doesn't restrict movement, intimidates enemies, and is simply beautiful. What more could you need?"
-	icon = 'modular_twilight_axis/icons/clothing/bloodraider.dmi'
-	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/bloodraider.dmi'
+/obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/darksteel
+	name = "darksteel half-plate"
+	desc = "Fluted darksteel plate wrought in the deep forges of the Underdark, its channels etched to draw blood away from the \
+	wearer's heart and back toward the blade. Worn by those who march in the Spider Queen's debt."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
+	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
+	icon_state = "bloodhalfplate"
+	item_state = "bloodhalfplate"
+	allowed_race = list(/datum/species/elf/wood, /datum/species/human/halfelf, /datum/species/elf/dark)
+
+/obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/darksteel/light
+	name = "darksteel cuirass"
+	desc = "A darksteel cuirass fluted like a spider's carapace, light enough for a raider who strikes and vanishes into the dark. \
+	The surface-dwellers call its craft beautiful, right up until they learn what it was forged for."
 	icon_state = "bloodcuirass"
 	item_state = "bloodcuirass"
-	allowed_race = list(/datum/species/elf/wood, /datum/species/human/halfelf, /datum/species/elf/dark)
-	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
+	body_parts_covered = COVERAGE_VEST
 	max_integrity = ARMOR_INT_CHEST_PLATE_ANTAG - 400
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
 	smelt_bar_num = 1
-
-/obj/item/clothing/suit/roguetown/armor/plate/cuirass/bloodraider/ComponentInitialize()
-	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
-
-/obj/item/clothing/suit/roguetown/armor/plate/cuirass/bloodraider/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
 
 /obj/item/clothing/suit/roguetown/armor/plate/scale/inqcoat/overseer
 	name = "confessor coat"
@@ -386,3 +370,10 @@
 	worn_x_dimension = 32
 	worn_y_dimension = 36
 	allowed_race = NON_DWARVEN_RACE_TYPES
+
+/obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate/shadowhalfplate
+	name = "scourge half-plate"
+	desc = "Less gilding, more darksteel. This is armor made for the front of the line, not the center of the court."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/armor.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/armor.dmi'
+	icon_state = "shadowhalfplate"

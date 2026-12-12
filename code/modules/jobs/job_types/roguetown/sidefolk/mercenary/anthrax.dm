@@ -1,6 +1,9 @@
 /datum/advclass/mercenary/anthrax
-	name = "Underdark Pursuer" //TA EDIT
-	tutorial = "Frontline shock troopers of Her blessed legions, Pursuers are clad in darksteel armor and are first to march into the fray when the Spider Queen demands it. You have been chosen for a mission to the surface, and while out there, you will have to earn coin to sustain yourself. Regardless of whom you work for, never forget where your true allegiance lies." //TA EDIT
+	name = "\"Scourge\" Pursuer" // TA EDIT
+	tutorial = "Raised in the war halls of Underdark, Pursuers are the shield-wall of the noble Houses. Clad in darksteel, \
+	armed with flails and shields, they march first into the fray when a Matriarch commands it. \
+	You have been chosen for a mission to the surface, and while you are out there, you must earn coin to sustain yourself. \
+	Regardless of whom you work for, never forget where your true allegiance lies." // TA EDIT
 	forbidden_races = list(RACES_ANTHRAX)
 	outfit = /datum/outfit/job/roguetown/mercenary/anthrax
 	class_select_category = CLASS_CAT_RACIAL
@@ -12,7 +15,7 @@
 
 	cmode_music = sound("sound/music/combat_delf.ogg")
 
-	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_ANTHRAXI, TRAIT_ALCHEMY_EXPERT) //TA EDIT
+	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_ANTHRAXI, TRAIT_ALCHEMY_EXPERT) // TA EDIT
 	subclass_stats = list(
 		STATKEY_STR = 2,
 		STATKEY_CON = 2,
@@ -50,7 +53,7 @@
 	belt = /obj/item/storage/belt/rogue/leather/black
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants
 	backl = /obj/item/storage/backpack/rogue/satchel/black
-	head = /obj/item/clothing/neck/roguetown/chaincoif/full/black
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage // TA EDIT
 	backpack_contents = list(
 		/obj/item/roguekey/mercenary = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
@@ -60,15 +63,14 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe
 	gloves = /obj/item/clothing/gloves/roguetown/plate/shadowgauntlets
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/shadowbracers // TA EDIT
 	mask = /obj/item/clothing/mask/rogue/facemask/shadowfacemask
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle // TA EDIT
 	backr = /obj/item/rogueweapon/shield/tower/spidershield
 	beltr = /obj/item/rogueweapon/whip/spiderwhip
-	beltl = /obj/item/rope/chain
+	beltl = /obj/item/rogueweapon/flail/sflail/spiderflail // TA EDIT
 
-
-	//H.faction += "spider_lowers" //TA EDIT
+	//H.faction += FACTION_SPIDER_LOWERS // TA EDIT
 
 	H.merctype = 15
 
@@ -86,23 +88,22 @@
 	)
 
 /datum/advclass/mercenary/anthrax_assassin
-	name = "Anthraxi Assassin" //TA EDIT
-	tutorial = "Black Venom's infamous killers for hire. It is said a single cut \
-	from their poison tipped blades is enough to send their victim to an early grave. You are one \
-	of those assassins, use your trusty bow and arrow to bring your targets' demise \
-	from afar or take a second sabre and weave a beautiful dance of death. All that matters is \
-	that your contract is fulfilled and your pockets heavy with mammon."
+	name = "\"Anthraxi\" Assassin" // TA EDIT
+	tutorial = "Every noble House keeps its knives in the dark, and you are one of them. Trained in the shadowed streets of Underdark, \
+	where success is measured by a massacre that leaves no witnesses, you kill with bolts from afar or with a pair of sabres up close. \
+	You have been chosen for a mission to the surface, and while you sell your blade to the highest bidder, you quietly listen for whispers your House will pay dearly to hear. \
+	Whatever the contract, never forget who holds your leash." // TA EDIT
 	outfit = /datum/outfit/job/roguetown/mercenary/anthrax_assassin
 	forbidden_races = list(RACES_ANTHRAX)
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BRAVO)
 	subclass_choices = list(
-		/datum/class_choice/anthrax_assassin_weapon,
 		/datum/class_choice/anthrax_faction, // TA EDIT
+		/datum/class_choice/anthrax_assassin_weapon,
 		/datum/class_choice/anthrax_travelboon,
 	)
 	class_select_category = CLASS_CAT_RACIAL
 	cmode_music = sound("sound/music/combat_delf.ogg")
-	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_ANTHRAXI, TRAIT_ALCHEMY_EXPERT) //TA EDIT
+	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_ANTHRAXI, TRAIT_ALCHEMY_EXPERT) // TA EDIT
 	subclass_stats = list(
 		STATKEY_WIL = 2,
 		STATKEY_PER = 2,
@@ -134,7 +135,7 @@
 
 /datum/outfit/job/roguetown/mercenary/anthrax_assassin/pre_equip(mob/living/carbon/human/H)
 	..()
-	head = /obj/item/clothing/neck/roguetown/chaincoif/full/black
+	head = /obj/item/clothing/neck/roguetown/chaincoif/full/shadowcoif // TA EDIT
 	backl = /obj/item/storage/backpack/rogue/satchel/black
 	backpack_contents = list(
 		/obj/item/roguekey/mercenary = 1,
@@ -148,14 +149,14 @@
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless/shadowgloves/elflock
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
 	mask = /obj/item/clothing/mask/rogue/shepherd/shadowmask/delf
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle // TA EDIT
 	beltl = /obj/item/rogueweapon/scabbard/sword
-	r_hand = /obj/item/rogueweapon/sword/sabre/stalker
+	//r_hand = /obj/item/rogueweapon/sword/sabre/stalker // TA EDIT
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	belt = /obj/item/storage/belt/rogue/leather/black
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants
 
-	//H.faction += "spider_lowers" //TA EDIT
+	//H.faction += FACTION_SPIDER_LOWERS // TA EDIT
 
 	H.merctype = 15
 
@@ -164,19 +165,26 @@
 	desc = "PICK YOUR INSTRUMENTS."
 	options = list(
 		"Bow & Poisoned Arrows" = list(
-			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT),
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER), // TA EDIT
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/stalker,
 			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short,
 			"beltr" = /obj/item/quiver/poisonarrows,
 		),
 		"Dual Sabres" = list(
 			"traits" = list(TRAIT_DUALWIELDER),
-			"backr" = null, // TA EDIT
 			"l_hand" = /obj/item/rogueweapon/sword/sabre/stalker,
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/stalker,
 			"beltr" = /obj/item/rogueweapon/scabbard/sword,
 		),
+		"Crossbow & Smallsword" = list( // TA EDIT START
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/sword/rapier/stalker,
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/stalker,
+			"beltr" = /obj/item/quiver/bolt/standard,
+		) // TA EDIT END
 	)
 
-/datum/advclass/mercenary/anthrax_paladin //TA EDIT START
+/datum/advclass/mercenary/anthrax_paladin // TA EDIT START
 	name = "Spider Queen Baneblade"
 	tutorial = "Hailing primarily from the Undercity of Faerlin, the Baneblades are the Spider Queen's warrior-priests, wielding both Her blades and Her gifts with great proficiency. You have been chosen for a mission to the surface, and while you earn your bread and gather the information your clan requires, you are also expected to ensure the thoughts of your comrades stay true to the cause."
 	forbidden_races = list(RACES_ANTHRAX)
@@ -185,12 +193,11 @@
 	category_tags = list(CTAG_MERCENARY)
 	subclass_choices = list(
 		/datum/class_choice/anthrax_faction,
-		/datum/class_choice/anthrax_paladin_helm,
-		/datum/class_choice/anthrax_travelboon,
 	)
 
 	cmode_music = sound("sound/music/combat_delf.ogg")
 
+	maximum_possible_slots = 2
 	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_ANTHRAXI, TRAIT_ALCHEMY_EXPERT)
 	subclass_stats = list(
 		STATKEY_CON = 3,
@@ -219,28 +226,29 @@
 		/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN,
 	)
 	subclass_languages = list(/datum/language/undercommon)
-	extra_context = "This subclass is race-restricted to the Dark Elf species. Pick your side in the Underdark Feud Wars, and choose between Spidertamer and Shroomwalker travelboons."
+	extra_context = "This subclass is race-restricted to the Dark Elf species. Pick your side in the Underdark Feud Wars."
 
 /datum/outfit/job/roguetown/mercenary/anthrax_paladin/pre_equip(mob/living/carbon/human/H)
 	..()
-	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/twilight_drow
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage/shadowsavoyard
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	belt = /obj/item/storage/belt/rogue/leather/black
-	pants = /obj/item/clothing/under/roguetown/chainlegs/twilight_drow
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants/shadowskirt
 	backr = /obj/item/storage/backpack/rogue/satchel/black
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
 	backpack_contents = list(
 		/obj/item/roguekey/mercenary = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
-		/obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk = 1,
 		/obj/item/reagent_containers/glass/bottle/rogue/strongpoison = 1,
 		/obj/item/rogueweapon/scabbard/sheath)
-	armor = /obj/item/clothing/suit/roguetown/armor/plate/twilight_shadowplate
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate/shadowhalfplate
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe
 	gloves = /obj/item/clothing/gloves/roguetown/plate/shadowgauntlets
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle
-	l_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge/relevement
-	beltl = /obj/item/rope/chain
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/shadowbracers
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/shadowfacemask/shadowjawmask
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle
+	l_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge/spiderflamberge
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk
 
 	H.merctype = 15
 
@@ -251,19 +259,6 @@
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_2)
 
-/datum/class_choice/anthrax_paladin_helm
-	name = "Helm"
-	desc = "CONCEAL YOUR VISAGE."
-	options = list(
-		"Anthraxi War Mask" = list(
-			"mask" = /obj/item/clothing/mask/rogue/facemask/shadowfacemask,
-			"head" = /obj/item/clothing/neck/roguetown/chaincoif/full/black,
-		),
-		"Scourge Barbute" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow),
-		"Razormaw Helm" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow/volf),
-	) // TA EDIT END
-
-// TA EDIT START
 /datum/class_choice/anthrax_faction
 	name = "Allegiance"
 	desc = "The Underdark stands divided. Which side do you fight for?"
@@ -282,7 +277,7 @@
 	..()
 	switch(option)
 		if("Zizite Loyalists")
-			H.faction += "spider_lowers"
+			H.faction += FACTION_SPIDER_LOWERS
 			to_chat(H, span_warning("Her Chosen priestesses have dictated that I must scout these lands, pretending to be a mere stray. For now, I stay my hand. The time of our salvation will come."))
 		if("Tenebrite Rebels")
 			if(H.mind)

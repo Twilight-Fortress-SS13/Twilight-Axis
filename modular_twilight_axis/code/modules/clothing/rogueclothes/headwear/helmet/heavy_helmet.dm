@@ -178,29 +178,6 @@
 	icon_state = "sheriff_helm"
 	item_state = "sheriff_helm"
 
-/obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow
-	name = "scourge barbute"
-	desc = "This helmet is a reluctant concession to the reality of modern warfare. No self-respecting Dark Elf would ever wear this into battle unless absolutely necessary. Naturally, it is usually donned by Drow males."
-	icon = 'modular_twilight_axis/icons/roguetown/clothing/head.dmi'
-	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/head.dmi'
-	icon_state = "shadowbarbute"
-	item_state = "shadowbarbute"
-	smeltresult = /obj/item/ingot/drow
-	adjustable = CAN_CADJUST
-	material_category = ARMOR_MAT_PLATE
-	toggle_icon_state = TRUE
-	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDESNOUT
-
-/obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/adjustable_clothing, (HEAD|EARS|HAIR), (HIDEEARS|HIDEHAIR), null, 'sound/items/visor.ogg', null, UPD_HEAD)	//Standard helmet
-
-/obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow/volf
-	name = "razormaw helm"
-	desc = "As if facing a Dark Elf raider was not intimidating enough by itself, this helmet, designed to resemble the head of a giant lizard hailing from the Underdark, is meant to invoke primal terror in men and creechers alike."
-	icon_state = "shadowvolf"
-	item_state = "shadowvolf"
-
 /obj/item/clothing/head/roguetown/helmet/heavy/barbute/legion
 	name = "elyrian coolus"
 	desc = "Проверенный временем шлем, любимый легионерами и преторианцами за удобную защиту: он закрывает уязвимые места, не сильно загораживая обзор."
@@ -240,3 +217,61 @@
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/head.dmi'
 	desc = "A battle-forged helm of Kazengun make, constructed from layered steel plates and reinforced along the head. Darkened to mute its shine, it is built for endurance rather than ceremony."
 	icon_state = "kazengunmediumhelm"
+
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/darksteel
+	name = "darksteel armet"
+	desc = "A darksteel armet that closes around the face like a spider's carapace, its crest swept back into a horned ridge. \
+	Those who have faced it in the Underdark remember only the eyes, and the faint hiss of the visor being lowered."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraiderhelmet.dmi'
+	bloody_icon = 'icons/effects/blood64.dmi'
+	worn_x_dimension = 64
+	worn_y_dimension = 64
+	icon_state = "bloodarmet"
+	item_state = "bloodarmet"
+
+/obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage
+	name = "scourge visage"
+	desc = "Gilded horns, darkened iron; a warning of the venom not held by itself, but by the one who has taken up this visage."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/head.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/head.dmi'
+	icon_state = "shadowvisage"
+	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDESNOUT
+	adjustable = CAN_CADJUST
+	max_integrity = ARMOR_INT_HELMET_HEAVY_STEEL - ARMOR_INT_HELMET_HEAVY_ADJUSTABLE_PENALTY
+	smeltresult = /obj/item/ingot/drow
+	stack_fovs = FALSE
+
+/obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage/ComponentInitialize()
+	..()
+	AddComponent(/datum/component/adjustable_clothing, (HEAD|EARS|HAIR), (HIDEEARS), null, 'sound/items/visor.ogg', null, UPD_HEAD)
+	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
+	AddComponent(/datum/component/armour_filtering/negative, TRAIT_FENCERDEXTERITY)
+
+/obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage/attackby(obj/item/W, mob/living/user, params)
+	..()
+	if(!(istype(W, /obj/item/natural/feather) && !detail_tag))
+		return
+	user.visible_message(span_warning("[user] adds [W] to [src]."))
+	user.transferItemToLoc(W, src, FALSE, FALSE)
+	detail_color = COLOR_WHITE
+	detail_tag = "_detail"
+	update_icon()
+	if(loc == user && ishuman(user))
+		var/mob/living/carbon/H = user
+		H.update_inv_head()
+
+/obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage/update_icon()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[get_detail_state(icon_state)][detail_tag]"))
+		pic.appearance_flags = RESET_COLOR
+		if(get_detail_color())
+			pic.color = get_detail_color()
+		add_overlay(pic)
+
+/obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage/shadowsavoyard
+	name = "scourge savoyard"
+	desc = "A helmet forged in the great Underdark, no doubt a Duergar had a hand in making this. The material has started to lose its color under Astrata's gaze, yet one feature stands above all - a combination \
+	of a visor and gold that inspires happiness, or tries to. Lighten up, will you?"
+	icon_state = "shadowsavoyard"

@@ -3,7 +3,8 @@
 	job_subclasses += list(
 		/datum/advclass/wretch/twilight_corsair,
 		/datum/advclass/wretch/lunacyembracer,
-		/datum/advclass/wretch/twilight_blood_raider,
+		/datum/advclass/wretch/twilight_bloodraider,
+		/datum/advclass/wretch/twilight_bloodraider_paladin,
 		/datum/advclass/wretch/gudsklor,
 		/datum/advclass/wretch/thehero,
 		/datum/advclass/tat_class/wretch,
@@ -94,29 +95,6 @@
 			wretch_select_bounty(H)
 			H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
 			H.adjust_skillrank(/datum/skill/misc/athletics, SKILL_LEVEL_NOVICE, TRUE)
-
-/proc/bountychoice_blood_raider(mob/living/carbon/human/H)
-	var/crimes = list("I'm nobody", "They fear me")
-	var/crimeschoice = input(H, "Who is me", "How much have I done?") as anything in crimes
-	if(istype(H.dna.species, /datum/species/elf/dark))
-		switch(crimeschoice)
-			if("I'm nobody")
-				to_chat(H, span_warning("Моя прошлая жизнь не даёт мне покоя по ночам. Кошмары заставляют меня оглядываться назад чаще..."))
-			if("They fear me")
-				wretch_select_bounty(H)
-				ADD_TRAIT(H, TRAIT_ANTHRAXI, TRAIT_GENERIC)
-				H.change_stat(STATKEY_SPD, 1)
-				H.change_stat(STATKEY_PER, 1)
-				to_chat(H, span_warning("Они боятся меня. Моя ловкость и зоркость не подводили ни разу на рейдах мерзких чужеземцев."))
-	else
-		switch(crimeschoice)
-			if("I'm nobody")
-				to_chat(H, span_warning("Антракс идут по мою душу, я не могу быть уверенным в завтрашнем дне..."))
-			if("They fear me")
-				wretch_select_bounty(H)
-				H.change_stat(STATKEY_WIL, 1)
-				H.change_stat(STATKEY_CON, 1)
-				to_chat(H, span_warning("Приспособившись к новому оружию, мне стало легче избегать охотников за головой."))
 
 /datum/wanted_bounty/wretch/ta_optional
 	opt_in_question = "Wanted"
@@ -214,18 +192,18 @@
 	H.adjust_skillrank(/datum/skill/misc/athletics, SKILL_LEVEL_NOVICE, TRUE)
 
 /datum/wanted_bounty/wretch/ta_optional/blood_raider/apply_unknown(mob/living/carbon/human/H)
-	if(istype(H.dna.species, /datum/species/elf/dark))
-		to_chat(H, span_warning("Моя прошлая жизнь не даёт мне покоя по ночам. Кошмары заставляют меня оглядываться назад чаще..."))
-	else
-		to_chat(H, span_warning("Антракс идут по мою душу, я не могу быть уверенным в завтрашнем дне..."))
+	to_chat(H, span_warning("Поверхность не знает моего лица. Но мёртвые из рейдов приходят ко мне по ночам, и я всё чаще оборачиваюсь."))
 
 /datum/wanted_bounty/wretch/ta_optional/blood_raider/apply_wanted_bonus(mob/living/carbon/human/H, list/answers)
-	if(istype(H.dna.species, /datum/species/elf/dark))
-		ADD_TRAIT(H, TRAIT_ANTHRAXI, TRAIT_GENERIC)
-		H.change_stat(STATKEY_SPD, 1)
-		H.change_stat(STATKEY_PER, 1)
-		to_chat(H, span_warning("Они боятся меня. Моя ловкость и зоркость не подводили ни разу на рейдах мерзких чужеземцев."))
-	else
-		H.change_stat(STATKEY_WIL, 1)
-		H.change_stat(STATKEY_CON, 1)
-		to_chat(H, span_warning("Приспособившись к новому оружию, мне стало легче избегать охотников за головой."))
+	H.change_stat(STATKEY_SPD, 1)
+	H.change_stat(STATKEY_PER, 1)
+	to_chat(H, span_warning("Они шепчут моё имя и запирают двери. Мой глаз и мой шаг ни разу не подводили меня на рейдах."))
+
+/datum/wanted_bounty/wretch/ta_optional/blood_raider_paladin/apply_unknown(mob/living/carbon/human/H)
+	H.change_stat(STATKEY_SPD, -1)
+	to_chat(H, span_warning("Здесь меня никто не знает. Но паутина, которой жрицы связали мою кровь, уже тянет меня вперёд, и я иду, не оглядываясь."))
+
+/datum/wanted_bounty/wretch/ta_optional/blood_raider_paladin/apply_wanted_bonus(mob/living/carbon/human/H, list/answers)
+	H.change_stat(STATKEY_PER, 1)
+	H.change_stat(STATKEY_WIL, 1)
+	to_chat(H, span_warning("Они шепчутся о воине, который не знает усталости и не истекает кровью, как все. Паутина держит меня на ногах, пока не падёт последний враг."))

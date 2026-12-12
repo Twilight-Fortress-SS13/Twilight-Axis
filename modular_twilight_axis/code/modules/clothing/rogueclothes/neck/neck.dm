@@ -74,17 +74,108 @@
 	icon_state = "gronnspider"
 	item_state = "gronnspider"
 
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/bloodraider
-	name = "raider's chain mantle"
-	desc = "A thicker and more durable piece of neck protection that also covers the mouth when pulled up."
+/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/darksteel
+	name = "darksteel chain mantle"
+	desc = "A heavy mantle of blackened darksteel rings that guards the neck and shoulders, and can be drawn up to cover the \
+	mouth. A raider's throat is the one place no hunter in the Underdark forgives leaving bare."
 	icon_state = "bloodchainmantle"
 	item_state = "bloodchainmantle"
-	icon = 'modular_twilight_axis/icons/clothing/bloodraider.dmi'
-	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/bloodraider.dmi'
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
 
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/bloodraider/Initialize(mapload)
+/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/darksteel/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/bloodraider/get_examine_highlight_status()
+/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/darksteel/get_examine_highlight_status()
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+
+/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle
+	name = "darkplate mantle"
+	desc = "A mantle of lightless links, heavy across the shoulders. A fitting weight for those who answer to something greater."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/neck.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/neck.dmi'
+	icon_state = "shadowmantle"
+	smeltresult = /obj/item/ingot/drow
+
+/obj/item/clothing/neck/roguetown/chaincoif/full/shadowcoif
+	name = "full darkplate coif"
+	desc = "A hood of blackened rings that shrouds the head and throat. Whatever stares out from behind it is of no concern to the metal."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/neck.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/neck.dmi'
+	icon_state = "fshadowcoif"
+	smeltresult = /obj/item/ingot/drow
+
+/obj/item/clothing/neck/roguetown/chaincoif/full/shadowcoif/AdjustClothes(mob/user)
+	if(loc == user)
+		if(adjustable == CAN_CADJUST)
+			adjustable = CADJUSTED
+			if(toggle_icon_state)
+				icon_state = "shadowcoif"
+			flags_inv = HIDEEARS|HIDEHAIR
+			body_parts_covered = NECK|HAIR|EARS|HEAD
+			body_parts_covered_dynamic = body_parts_covered
+			if(ishuman(user))
+				var/mob/living/carbon/H = user
+				H.update_inv_neck()
+				H.update_inv_head()
+		else if(adjustable == CADJUSTED)
+			adjustable = CADJUSTED_MORE
+			if(toggle_icon_state)
+				icon_state = "shadowcoif_t"
+			flags_inv = null
+			body_parts_covered = NECK
+			body_parts_covered_dynamic = body_parts_covered
+			if(ishuman(user))
+				var/mob/living/carbon/H = user
+				H.update_inv_neck()
+				H.update_inv_head()
+		else if(adjustable == CADJUSTED_MORE)
+			ResetAdjust(user)
+		if(ishuman(user))
+			var/mob/living/carbon/H = user
+			H.update_inv_neck()
+			H.update_inv_head()
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel
+	name = "darksteel zcross"
+	desc = "'The last enemy that shall be destroyed is death.'"
+	icon_state = "zcross_blood"
+	item_state = "zcross_blood"
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel/Initialize()
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "CROSS")
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel/get_examine_highlight_status()
+	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ICON)
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
+	if(slot == SLOT_WRISTS || (wrist_display && slot != SLOT_NECK))
+		mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraidercross.dmi'
+		sleeved = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraidercross.dmi'
+	else
+		mob_overlay_icon = initial(mob_overlay_icon)
+		sleeved = initial(sleeved)
+
+	return ..()
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel/attack_right(mob/user)
+	if(!ismob(loc))
+		return ..()
+
+	wrist_display = !wrist_display
+	to_chat(user, span_info("You adjust \the [src] to [wrist_display ? "display on your wrists" : "display around your neck"]."))
+	if(wrist_display)
+		mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraidercross.dmi'
+		sleeved = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraidercross.dmi'
+	else
+		mob_overlay_icon = initial(mob_overlay_icon)
+		sleeved = initial(sleeved)
+
+	if(isliving(loc))
+		var/mob/living/L = loc
+		L.regenerate_clothes()
+	return ..()
