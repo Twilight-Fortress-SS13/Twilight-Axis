@@ -204,6 +204,8 @@
 	var/datum/asset/spritesheet/spritesheet = get_asset_datum(/datum/asset/spritesheet/anvil_recipes)
 
 	for(var/datum/anvil_recipe/R in GLOB.anvil_recipes)
+		if(!R.can_be_used_by(user))
+			continue
 		UNTYPED_LIST_ADD(recipes, list(
 			"name" = R.name,
 			"category" = R.display_category || ITEM_CAT_SMITHING_MISC,
@@ -238,6 +240,9 @@
 		if("choose_recipe")
 			var/datum/anvil_recipe/recipe = locate(params["ref"])
 			if(!istype(recipe))
+				return TRUE
+			if(!recipe.can_be_used_by(user))
+				to_chat(user, span_warning("You don't meet the patron or skill requirements for [recipe.name]."))
 				return TRUE
 
 			if(!istype(hingot, recipe.req_bar))

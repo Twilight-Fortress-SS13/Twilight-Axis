@@ -98,6 +98,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	neck = /obj/item/clothing/neck/roguetown/psicross/silver/undivided
 	pants = /obj/item/clothing/under/roguetown/tights/black
 	shoes = /obj/item/clothing/shoes/roguetown/boots/nobleboot
+	r_hand = /obj/item/flashlight/flare/torch/lantern/tennite_censer
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold
 	beltl = /obj/item/storage/keyring/church
 	beltr = /obj/item/storage/belt/rogue/pouch/coins/rich
