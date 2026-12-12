@@ -290,6 +290,7 @@
 	icon_state = "shaman"
 	max_integrity = 400
 	auto_repair_mode_base = 90
+	armor = ARMOR_GNOLL_WEAK
 
 /obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll_armor/templar
 	icon_state = "templar"
