@@ -545,8 +545,19 @@
 		if(istype(target.patron, /datum/patron/divine))
 			target.apply_status_effect(/datum/status_effect/buff/ten_united)
 			continue
-		else
+		// TA ADDITION START
+		if(istype(target.patron, /datum/patron/old_god) || istype(target.patron, /datum/patron/inhumen))
+			to_chat(target, span_undivided("The divine light leaves me as abruptly as it came."))
 			continue
+		if(!owner.faction_check_mob(target))
+			continue
+		if(target.mob_biotypes & MOB_UNDEAD)
+			target.apply_status_effect(/datum/status_effect/debuff/dazed/smite)
+			continue
+		// TA ADDITION END
+		// TA REMOVAL: else
+
+			// TA REMOVAL: continue
 	return TRUE
 
 /datum/status_effect/buff/ten_united
