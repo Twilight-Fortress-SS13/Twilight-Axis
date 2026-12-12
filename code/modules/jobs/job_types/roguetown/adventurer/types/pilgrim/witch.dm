@@ -69,6 +69,7 @@
 			H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE)
 			if(H.mind)
 				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 8, "ward" = TRUE))
+
 			if (H.age == AGE_OLD)
 				H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE)
 		if("Godsblood")
@@ -127,7 +128,7 @@
 				/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN,
 			),
 			"backpack_contents" = list(
-				/obj/item/rogueweapon/spellbook = 1,
+				/obj/item/rogueweapon/spellbook/toper = 1,
 				/obj/item/chalk = 1,
 				/obj/item/trans_table_upgrade = 1,
 			),

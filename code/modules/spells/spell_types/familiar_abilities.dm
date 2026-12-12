@@ -420,7 +420,7 @@
 	desc = "A mage's staff crowned with the spirit-gem of a familiar. The gem captures excess energy dissipated into the air when a spell is cast, giving a generous share of it back to the wielder."
 	icon_state = "sapphirestaff"
 	gem_socketable = FALSE
-	implement_upgradable = FALSE
+//	implement_upgradable = FALSE // TA REMOVAL (Тинктуры апгрейдов)
 
 /obj/item/rogueweapon/woodstaff/implement/greater/infernal // note that this is not marked as heretical here: it can only be summoned via the infernal possession spell, which adds a possessed item component to it - which marks it heretical. fancy that
 	name = "\improper Staff of the Daemonbinder"
@@ -428,7 +428,7 @@
 	desc = "A mage's staff that shimmers with eternal malice. It is perpetually warm to the touch; holding it inspires an urge to unleash one's most powerful magic. Merely a touch from it is enough to spark flame. It captures excess energy dissipated into the air when a spell is cast, giving a generous share of it back to the wielder."
 	icon_state = "rubystaff"
 	gem_socketable = FALSE
-	implement_upgradable = FALSE
+//	implement_upgradable = FALSE // TA REMOVAL (Тинктуры апгрейдов)
 	var/sparkcd = 0
 
 /obj/item/rogueweapon/woodstaff/implement/greater/infernal/afterattack(atom/movable/A, mob/user, proximity)

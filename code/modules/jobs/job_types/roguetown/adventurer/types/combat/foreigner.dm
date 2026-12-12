@@ -275,7 +275,7 @@
 			"r_hand" = /obj/item/rogueweapon/woodstaff/implement,
 			"head" = /obj/item/clothing/head/roguetown/roguehood/hierophant,
 			"cloak" = /obj/item/clothing/cloak/hierophant,
-			"backpack_contents" = list(/obj/item/rogueweapon/spellbook = 1, /obj/item/chalk = 1),
+			"backpack_contents" = list(/obj/item/rogueweapon/spellbook/toper = 1, /obj/item/chalk = 1),
 		),
 		"Wandering Yogi (Vizier)" = list(
 			"skills" = list(

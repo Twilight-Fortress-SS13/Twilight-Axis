@@ -1028,13 +1028,13 @@
 		var/require_no_move = (spell_requirements & SPELL_REQUIRES_NO_MOVE)
 		on_start_charge()
 		charge_started_at = world.time
-		charge_target_time = charge_time
+		charge_target_time = round(charge_time * get_implement_charge_mult()) // TA EDIT (Гримуары ускоряют каст)
 		apply_charge_intent()
 		var/kick_cancels = npc_controlled()
 		if(kick_cancels)
 			RegisterSignal(owner, COMSIG_MOB_KICKED_SUCCESSFUL, PROC_REF(signal_cancel), TRUE)
 		var/success = TRUE
-		if(!do_after(owner, charge_time, needhand = FALSE, extra_checks = CALLBACK(src, PROC_REF(do_after_checks), owner, cast_on), no_interrupt = !require_no_move, allow_movement = !require_no_move))
+		if(!do_after(owner, charge_target_time, needhand = FALSE, extra_checks = CALLBACK(src, PROC_REF(do_after_checks), owner, cast_on), no_interrupt = !require_no_move, allow_movement = !require_no_move)) // TA EDIT (Гримуары ускоряют каст)
 			success = FALSE
 			sig_return |= SPELL_CANCEL_CAST
 		if(kick_cancels && owner)
@@ -1737,18 +1737,26 @@
 	else
 		stats += span_info("Range: Self")
 
-	var/display_charge = charge_time
-	if(user && HAS_TRAIT(user, TRAIT_SWIFTCAST))
-		display_charge = 0
+	var/display_charge = charge_required ? charge_time : 0 // TA EDIT START
+	var/hold_charge = is_held_ready()
+	if(user && hold_charge)
+		if(HAS_TRAIT(user, TRAIT_SWIFTCAST))
+			display_charge = 0
+		else if(HAS_TRAIT(user, TRAIT_LEYLINE_HASTE))
+			display_charge *= 0.75
+	var/implement_mult = get_implement_charge_mult()
+	display_charge = round(display_charge * implement_mult) // TA EDIT END
 
 	// Charge time
 	if(display_charge > 0)
 		stats += span_info("Charge time: [DisplayTimeText(display_charge)]")
-		if(HAS_TRAIT(user, TRAIT_LEYLINE_HASTE))
+		if(user && hold_charge && HAS_TRAIT(user, TRAIT_LEYLINE_HASTE)) // TA EDIT
 			stats += span_info(" <font color='#00e1ff'>Ley Lines (-25%)</font>")
+		if(implement_mult < 1) // TA EDIT
+			stats += span_info("Focus-gem: -[round((1 - implement_mult) * 100)]% charge time") // TA EDIT
 	else
 		stats += span_info("Charge time: Instant")
-		if(HAS_TRAIT(user, TRAIT_SWIFTCAST))
+		if(user && hold_charge && HAS_TRAIT(user, TRAIT_SWIFTCAST)) // TA EDIT
 			stats += span_info(" <font color='#8c00ff'>(Swiftcast)</font>")
 
 	if(display_charge > 0 && has_hold_cap())
@@ -1944,6 +1952,7 @@
 		charge_target_time = charge_time * 0.75
 	else
 		charge_target_time = charge_time
+	charge_target_time = round(charge_target_time * get_implement_charge_mult()) // TA EDIT (Гримуары ускоряют каст)
 
 	return COMPONENT_CLIENT_MOUSEDOWN_INTERCEPT
 

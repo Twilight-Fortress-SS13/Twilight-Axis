@@ -28,14 +28,17 @@
 		/datum/skill/misc/tracking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/tracking = SKILL_LEVEL_JOURNEYMAN
 	)
+	subclass_choices = list(/datum/class_choice/implement/ruby)
 
 /datum/outfit/job/roguetown/janissary/sihrbaz
 	parent_type = /datum/outfit/job/roguetown/janissary/armed
+	backr = null  // Заполнится посохом с помощью subclass_choices
+	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
 		/obj/item/rope/chain = 1,
 		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
 		/obj/item/storage/keyring/manatarms = 1,
-		/obj/item/rogueweapon/spellbook = 1,
+		/obj/item/rogueweapon/spellbook/ruby = 1,
 		/obj/item/chalk = 1,
 		)
 
@@ -47,9 +50,9 @@
 	shirt = /obj/item/clothing/suit/roguetown/shirt/robe/bisht/red
 	head = /obj/item/clothing/head/roguetown/turban/red
 	r_hand = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine
-	l_hand = /obj/item/rogueweapon/woodstaff/implement/grand
 	beltl = /obj/item/rogueweapon/scabbard/sword
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/special
+
 	H.adjust_blindness(-3)
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/ballistic_mortar)
