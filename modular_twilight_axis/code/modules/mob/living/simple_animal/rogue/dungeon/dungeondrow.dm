@@ -27,7 +27,6 @@
 	projectiletype =/obj/projectile/magic/aoe/fireball/drowmage
 	check_friendly_fire = 1
 	food_type = list()
-	pooptype = null
 	STACON = 8
 	STASTR = 8
 	STAINT = 16

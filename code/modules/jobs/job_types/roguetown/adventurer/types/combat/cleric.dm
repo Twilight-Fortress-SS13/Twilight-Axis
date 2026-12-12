@@ -303,12 +303,6 @@
 /datum/outfit/job/roguetown/adventurer/missionary/pre_equip(mob/living/carbon/human/H)
 	..()
 	to_chat(H, span_warning("You are a devout worshipper of the divine with a strong connection to your patron god. You've spent years studying scriptures and serving your deity - now you wander into foreign lands, spreading the word of your faith."))
-	if(istype(H.patron, /datum/patron/divine))
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
-	if(istype(H.patron, /datum/patron/inhumen))
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
-	if(istype(H.patron, /datum/patron/old_god))
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //99% rock chance, 1% boulder, hilarious.
 	backl = /obj/item/storage/backpack/rogue/satchel
 	pants = /obj/item/clothing/under/roguetown/trou/leather
 	backpack_contents = list(
@@ -497,6 +491,16 @@
 			shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T3, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_3)	//Minor regen, capped to T3, parity with other Holy and/or Arcyne caster - no others spend 15 minutes idling only to unlock their entire potencial.
+	if(istype(H.patron, /datum/patron/divine))
+		if(HAS_TRAIT(H, TRAIT_INK_AFFINITY))
+			H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/painter)
+		else
+			H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+	if(istype(H.patron, /datum/patron/inhumen))
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+	if(istype(H.patron, /datum/patron/old_god))
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //99% rock chance, 1% boulder, hilarious.
+
 	neck = apply_cleric_pre_equip(H)
 	if(istype(H.patron, /datum/patron/divine/dendor)) // ONLY missionary gets this, its meant to be a limited language.
 		H.grant_language (/datum/language/beast)
@@ -773,6 +777,15 @@
 	options = list(
 		"Woodstaff" = list("r_hand" = /obj/item/rogueweapon/woodstaff),
 		"Quarterstaff" = list("r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/iron),
+		"Healing Paintbrush" = list("r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint_heal, "desc" = "Requires Paint Affinity."),
+		"Offensive Paintbrush" = list("r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint, "desc" = "Requires Paint Affinity."),
 	)
+
+/datum/class_choice/ta_cleric_missionary_weapon/option_allowed(mob/living/carbon/human/H, option)
+	if(!..())
+		return FALSE
+	if(option == "Healing Paintbrush" || option == "Offensive Paintbrush")
+		return HAS_TRAIT(H, TRAIT_INK_AFFINITY)
+	return TRUE
 
 // TA EDIT END

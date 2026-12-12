@@ -29,9 +29,10 @@
 		else if(I.has_armor_value()) //Drop armor
 			dropItemToGround(I)
 
-/mob/living/carbon/human/proc/wildshape_transformation(shapepath, list/allowed_equipment, list/disallowed_equipment, preserve_equipment = FALSE) // TA EDIT
+/mob/living/carbon/human/proc/wildshape_transformation(shapepath, list/allowed_equipment, list/disallowed_equipment, preserve_equipment = FALSE, grant_devotion = TRUE) // TA EDIT
 	if(!mind)
 		log_runtime("NO MIND ON [src.name] WHEN TRANSFORMING")
+		return FALSE // TA EDIT
 	Paralyze(1, ignore_canstun = TRUE)
 
 	// TA edit start - new ERP SYSTEM
@@ -63,6 +64,10 @@
 	if (W.dna.species?.gibs_on_shapeshift)
 		playsound(W.loc, pick('sound/combat/gib (1).ogg','sound/combat/gib (2).ogg'), 200, FALSE, 3)
 		W.spawn_gibs(FALSE)
+	if (TRAIT_DODGEEXPERT in W.dna.species?.inherent_traits)
+		W.d_intent = INTENT_DODGE
+	else
+		W.d_intent = INTENT_PARRY
 	playsound(W.loc, 'sound/body/shapeshift-start.ogg', 100, FALSE, 3)
 	src.forceMove(W)
 	W.after_creation()
@@ -114,8 +119,10 @@
 
 	mind.transfer_to(W)
 	ADD_TRAIT(W, TRAIT_SPELLCOCKBLOCK, TRAIT_SOURCE_WILDSHAPE)
-	skills?.known_skills = list()
-	skills?.skill_experience = list()
+	// TA EDIT START
+	W.ensure_skills().known_skills = list()
+	W.ensure_skills().skill_experience = list()
+	// TA EDIT END
 	W.grant_language(/datum/language/beast)
 	W.base_intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB)
 	W.update_a_intents()
@@ -143,9 +150,14 @@
 	src.status_flags |= GODMODE // so they won't die by any means
 	invisibility = oldinv
 
+	if(grant_devotion)
+		W.grant_wildshape_devotion()
 	W.gain_inherent_skills()
-	W.ta_copy_wildshape_devotion_from(src) // TA EDIT
-	W.ta_enable_wildshape_miracles(src) // TA EDIT
+	// TA EDIT START
+	if(grant_devotion)
+		W.ta_copy_wildshape_devotion_from(src)
+		W.ta_enable_wildshape_miracles(src)
+	// TA EDIT END
 
 /mob/living/carbon/human/proc/wildshape_untransform(dead,gibbed)
 	if(!stored_mob)
@@ -215,8 +227,10 @@
 	mind.transfer_to(W)
 
 	W.copy_known_languages_from(WA.stored_language)
-	skills?.known_skills = WA.stored_skills.Copy()
-	skills?.skill_experience = WA.stored_experience.Copy()
+	// TA EDIT START
+	W.ensure_skills().known_skills = WA.stored_skills.Copy()
+	W.ensure_skills().skill_experience = WA.stored_experience.Copy()
+	// TA EDIT END
 	playsound(W.loc, 'sound/body/shapeshift-end.ogg', 100, FALSE, 3)
 	for(var/datum/spell as anything in W.mind.spell_list.Copy())
 		if(!(spell in WA.stored_spells))

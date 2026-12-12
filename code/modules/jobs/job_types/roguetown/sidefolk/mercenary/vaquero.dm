@@ -64,7 +64,8 @@
 					/obj/item/lockpick = 1,
 					/obj/item/flashlight/flare/torch/lantern = 1,
 					/obj/item/roguekey/mercenary = 1,
-					/obj/item/rogueweapon/scabbard/sheath = 1
+					/obj/item/rogueweapon/scabbard/sheath = 1,
+					/obj/item/leash = 1, // TA EDIT
 					)
 	H.set_blindness(0)
 	H.mind?.AddSpell(new /obj/effect/proc_holder/spell/self/choose_riding_virtue_mount/vaquero)

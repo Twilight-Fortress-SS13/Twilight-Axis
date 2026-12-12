@@ -54,7 +54,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_OATHBREAKER, "SWORD")
 
 /obj/item/rogueweapon/sword/long/oathbreaker_matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_WEAPON))
 
 /datum/special_intent/kingslayer_peoples_judgement
 	name = "People's Judgement"

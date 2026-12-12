@@ -40,7 +40,6 @@
 	melee_damage_lower = 19
 	melee_damage_upper = 29
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	milkies = FALSE
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/wolf // TA EDIT
 	food_type = list(/obj/item/reagent_containers/food/snacks,
 					//obj/item/bodypart,
@@ -51,7 +50,6 @@
 	tame_chance = 0
 	bonus_tame_chance = 0 // TA EDIT END
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 7
 	STASTR = 7
 	STASPD = 12
