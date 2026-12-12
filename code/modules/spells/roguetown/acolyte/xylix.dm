@@ -29,7 +29,7 @@
 	return FALSE
 
 
-/obj/effect/proc_holder/spell/invoked/mastersillusion
+/obj/effect/proc_holder/spell/self/mastersillusion // TA EDIT
 	name = "Set Decoy"
 	desc = "Creates a body double of yourself and makes you invisible, after a delay your clone explodes into smoke."
 	mechanics_desc = "After its one-time setup cast, the next cast creates a 20-HP double that expires after 7 seconds and drops a smoke bomb that detonates immediately. The caster is invisible for the same 7 seconds. It has no Holy-skill scaling."
@@ -49,7 +49,7 @@
 	var/firstcast = TRUE
 	ignore_combat_tag = TRUE
 
-/obj/effect/proc_holder/spell/invoked/mastersillusion/cast(list/targets, mob/living/carbon/human/user = usr)
+/obj/effect/proc_holder/spell/self/mastersillusion/cast(list/targets, mob/living/carbon/human/user = usr) // TA EDIT
 	if(firstcast)
 		to_chat(user, span_italics("...Oh, oh, thy visage is so grand! Let us prepare it for tricks!"))
 		firstcast = FALSE
@@ -306,14 +306,14 @@
 	overlay_state = "abscond"
 	chargedrain = 1
 	chargetime = 0 SECONDS
-	recharge_time = 60 SECONDS
+	recharge_time = 20 SECONDS // TA EDIT
 	hide_charge_effect = TRUE
 	gesture_required = FALSE // Slippery
-	devotion_cost = 100
+	devotion_cost = 60 // TA EDIT
 	miracle = TRUE
 	ignore_los = TRUE
 	var/area_of_effect = 1
-	var/max_range = 4
+	var/max_range = 5 // TA EDIT
 	var/turf/destination_turf
 	var/turf/user_turf
 	var/mutable_appearance/tile_effect
@@ -392,17 +392,14 @@
 					to_chat(user, span_info("Too close!"))
 					revert_cast()
 					return FALSE
-				to_chat(user, span_info("I begin to slip away!"))
+				// TA EDIT START
+				to_chat(user, span_info("I slip away!"))
 				lockon(T, user)
-				if(do_after(user, 3 SECONDS))
-					S.set_up(1, O)
-					S.start()
-					tp(user)
-					return TRUE
-				else
-					reset(silent = TRUE)
-					revert_cast()
-				return FALSE
+				S.set_up(1, O)
+				S.start()
+				tp(user)
+				return TRUE
+				// TA EDIT END
 			else
 				to_chat(user, span_info("The path is blocked!"))
 				revert_cast()
@@ -845,7 +842,7 @@
 /obj/effect/proc_holder/spell/invoked/xylixlian_luck/Initialize(mapload)
 	. = ..()
 
-	last_used = world.time	
+	last_used = world.time
 
 /obj/effect/proc_holder/spell/invoked/xylixlian_luck/cast(list/targets,mob/living/carbon/human/user = usr)
 	user.play_overhead_indicator('modular_twilight_axis/icons/mob/overhead_effects.dmi', "xylix_fortune", 30, MUTATIONS_LAYER, soundin = 'modular_twilight_axis/sound/slotmachine.ogg', y_offset = 24)
@@ -855,9 +852,9 @@
 	luck_bonus -= used_times * 5
 	luck_bonus += 1.9444 * ((world.time - last_used) / bonus_luck_threshould)
 	var/list/patronChances = list(
-								XYLIX = 100 - luck_bonus,			RAVOX = 60 -luck_bonus/2, 
-								EORA = 70 - luck_bonus/2,			NOTHING = 80 - luck_bonus, 
-								MALUM = 50 - luck_bonus/2,			NOC = 50 - luck_bonus, 
+								XYLIX = 100 - luck_bonus,			RAVOX = 60 -luck_bonus/2,
+								EORA = 70 - luck_bonus/2,			NOTHING = 80 - luck_bonus,
+								MALUM = 50 - luck_bonus/2,			NOC = 50 - luck_bonus,
 								ASTRATA = 15 + luck_bonus * 1.5,	ZIZO = ceil(10-luck_bonus)
 								)
 
