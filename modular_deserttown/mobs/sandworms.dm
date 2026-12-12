@@ -23,7 +23,6 @@
 	environment_smash = ENVIRONMENT_SMASH_NONE
 
 	footstep_type = null
-	pooptype = null
 
 	faction = list("sandworm")
 

@@ -174,7 +174,6 @@
 	see_in_dark = 6
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	health = 500
 	maxHealth = 500
 	food_type = list(

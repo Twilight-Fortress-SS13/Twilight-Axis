@@ -271,17 +271,17 @@
 
 /obj/item/leash/proc/human_distance()
 	var/turf/from = get_turf(leash_pet)
-	var/turf/to = get_turf(src)
-	if(!from || !to || from.z != to.z)
+	var/turf/destination = get_turf(src)
+	if(!from || !destination || from.z != destination.z)
 		return INFINITY
-	return get_dist(from, to)
+	return get_dist(from, destination)
 
 /obj/item/leash/proc/pull_human(atom/towards)
 	if(!leash_pet || !towards || QDELETED(human_link) || moving_human)
 		return FALSE
 	var/turf/from = get_turf(leash_pet)
-	var/turf/to = get_turf(towards)
-	if(!from || !to || !isturf(leash_pet.loc) || from.z != to.z || from == to)
+	var/turf/destination = get_turf(towards)
+	if(!from || !destination || !isturf(leash_pet.loc) || from.z != destination.z || from == destination)
 		return FALSE
 	for(var/mob/M in from)
 		if(M.density && M != leash_pet && M != leash_master)
