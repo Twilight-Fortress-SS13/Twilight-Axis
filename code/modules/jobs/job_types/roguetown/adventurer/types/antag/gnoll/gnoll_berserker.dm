@@ -38,5 +38,8 @@
 		// TA REMOVAL: H.AddComponent(/datum/component/vampiric_striker, shard_threshold, shard_repair_value, max_fury_stacks)
 		neck = /obj/item/storage/belt/rogue/pouch/healing
 		backr = /obj/item/storage/backpack/rogue/satchel/gnoll
-		H.mind?.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll/mace) // TA EDIT
+		// TA EDIT START
+		H.mind?.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll/mace)
+		REMOVE_TRAIT(H, TRAIT_BLOOD_RESISTANCE, SPECIES_TRAIT)
+		// TA EDIT END
 		don_pelt(H)
