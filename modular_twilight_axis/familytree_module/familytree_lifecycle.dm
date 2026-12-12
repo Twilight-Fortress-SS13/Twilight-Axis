@@ -91,7 +91,7 @@
 		return FALSE
 	if(!H || H.family_datum)
 		return FALSE
-	if(!HAS_TRAIT(H, TRAIT_NOBLE))
+	if(!HAS_TRAIT(H, TRAIT_NOBLE) || is_royal_suitor_job(get_familytree_job(H)))
 		return FALSE
 
 	var/block = get_familytree_runtime_block_reason(H)
@@ -134,6 +134,7 @@
 	familytree_admin_log_house_assignment(H, ruling_family, "joined ruling family through noble dynasty", monarch)
 	to_chat(H, span_love("Вы были приняты в герцогскую семью!"))
 	stop_tracking_human(H, "assigned to ruling family as noble")
+	schedule_royal_spouse_search(H)
 
 /datum/controller/subsystem/familytree/proc/notify_family_head_departure(mob/living/carbon/human/departed)
 	if(!departed?.family_datum)
@@ -158,7 +159,7 @@
 	to_chat(head, span_warning("Ваш [relation] [departed.real_name] покинул эти земли. Вы чувствуете тревогу."))
 	ftlog("NOTIFY: [head.real_name] notified about [departed.real_name] departure ([relation])")
 
-/datum/controller/subsystem/familytree/proc/offer_setspouse_reset(mob/living/carbon/human/H, status)
+/datum/controller/subsystem/familytree/proc/offer_setspouse_reset(mob/living/carbon/human/H, status, royal_spouse_search = FALSE)
 	if(round_disabled)
 		return
 	if(!H?.client)
@@ -197,13 +198,15 @@
 			H.familytree_setspouse_retries = 0
 			H.familytree_setspouse_timeout_offered = FALSE
 			H.familytree_setspouse_wait_started = 0
-		H.familytree_assignment_scheduled = FALSE
-		run_local_assignment(H, status)
+		if(!royal_spouse_search)
+			H.familytree_assignment_scheduled = FALSE
+			run_local_assignment(H, status)
 	else
 		var/reset_result = result ? result : "timeout"
 		ftlog("SETSPOUSE KEEP: [H.real_name] continues waiting for '[offered_target]' result=[reset_result]")
-		H.familytree_assignment_scheduled = TRUE
-		addtimer(CALLBACK(src, PROC_REF(run_local_assignment), H, status), 60 SECONDS)
+		if(!royal_spouse_search)
+			H.familytree_assignment_scheduled = TRUE
+			addtimer(CALLBACK(src, PROC_REF(run_local_assignment), H, status), 60 SECONDS)
 
 #define MUTUAL_CONFIRM_TIMEOUT 2 MINUTES
 #define CONFIRM_PENDING 0
