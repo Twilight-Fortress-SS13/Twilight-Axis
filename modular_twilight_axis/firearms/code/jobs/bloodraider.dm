@@ -94,6 +94,10 @@
 		STATKEY_STR = 2,
 		STATKEY_PER = 1,
 	)
+	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 4)
+	subclass_virtues = list(
+		/datum/virtue/utility/riding
+	)
 	subclass_languages = list(/datum/language/undercommon, /datum/language/undead)
 	subclass_skills = list(
 		/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE,
@@ -113,7 +117,6 @@
 		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 		/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN,
 	)
-	subclass_choices = list(/datum/class_choice/bloodraider_travelboon)
 	extra_context = "This subclass is race-restricted to the Dark Elf species, and can pick between two bonuses; an extra level to Athletics, or a rideable mount."
 
 /datum/outfit/job/roguetown/wretch/twilight_bloodraider_paladin/pre_equip(mob/living/carbon/human/H)
@@ -145,18 +148,5 @@
 
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_2)	//Capped to T2 miracles.
-
-/datum/class_choice/bloodraider_travelboon
-	name = "Travelboon"
-	desc = "ROAM ABROAD AND ROAM FAR."
-	options = list(
-		"Spidertamer" = list(
-			"virtues" = list(/datum/virtue/utility/riding),
-			"desc" = "Tameable Spider Mount",
-		),
-		"Shroomwalker" = list(
-			"skills" = list(/datum/skill/misc/athletics = SKILL_LEVEL_MASTER),
-		),
-	)
 
 #undef VITAE_PER_DRINK

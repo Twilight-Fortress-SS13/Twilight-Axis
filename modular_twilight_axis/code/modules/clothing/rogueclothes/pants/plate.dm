@@ -7,7 +7,6 @@
 	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
 	icon_state = "bloodplatelegs"
 	item_state = "bloodplatelegs"
-	armor = ARMOR_PLATE
 
 /obj/item/clothing/under/roguetown/platelegs/zizo/darksteel/light
 	name = "darksteel splinted leggings"

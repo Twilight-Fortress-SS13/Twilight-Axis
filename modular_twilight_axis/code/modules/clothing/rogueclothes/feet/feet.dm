@@ -79,7 +79,6 @@
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
 	icon_state = "bloodplateboots"
 	item_state = "bloodplateboots"
-	armor = ARMOR_PLATE
 
 /obj/item/clothing/shoes/roguetown/boots/armor/zizo/darksteel/light
 	name = "darksteel boots"
@@ -87,6 +86,7 @@
 	Underdark's hunters. They have climbed cavern walls that the sun has never touched."
 	icon_state = "bloodboots"
 	item_state = "bloodboots"
+	armor = ARMOR_PLATE
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
 
