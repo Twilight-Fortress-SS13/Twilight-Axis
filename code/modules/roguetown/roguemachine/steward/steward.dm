@@ -56,6 +56,7 @@
 		daily_payments["Mayor"] = 40
 		daily_payments["Bailiff"] = 10
 	else if(SSmapping.config.map_name == "Desert Town") //TA EDIT
+		daily_payments["Marshal"] = 60 //TA EDIT
 		daily_payments["Cataphract"] = 40 //TA EDIT
 		daily_payments["Azeb Agha"] = 40 //TA EDIT
 		daily_payments["Azeb"] = 20 //TA EDIT

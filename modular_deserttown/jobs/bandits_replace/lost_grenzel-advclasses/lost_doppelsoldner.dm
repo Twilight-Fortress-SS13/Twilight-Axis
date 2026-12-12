@@ -4,6 +4,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 	
 	outfit = /datum/outfit/job/roguetown/lost_grenzel/lost_doppelsoldner
+	subclass_choices = list(/datum/class_choice/ta_dt_lost_doppelsoldner_weapon)
 	category_tags = list(CTAG_LOSTGRENZEL)
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	traits_applied = list(TRAIT_HEAVYARMOR)
@@ -35,16 +36,6 @@
 	to_chat(H, span_warning("You are a Doppelsoldner - \"Double-pay Mercenary\" - an experienced frontline swordsman trained by the Zenitstadt fencing guild."))
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
-	if(H.mind)
-		var/weapons = list("Zweihander", "Kriegmesser & Buckler")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		switch(weapon_choice)
-			if("Zweihander")
-				r_hand = /obj/item/rogueweapon/greatsword/grenz
-			if("Kriegmesser & Buckler")
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/long/kriegmesser
-				l_hand = /obj/item/rogueweapon/shield/buckler
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	belt = /obj/item/storage/belt/rogue/leather/cloth/sash
 	neck = /obj/item/clothing/neck/roguetown/gorget/steel
@@ -63,3 +54,11 @@
 		/obj/item/rogueweapon/huntingknife = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
+
+
+/datum/class_choice/ta_dt_lost_doppelsoldner_weapon
+	name = "Weapon"
+	options = list(
+		"Zweihander" = list("r_hand" = /obj/item/rogueweapon/greatsword/grenz),
+		"Kriegmesser & Buckler" = list("beltr" = /obj/item/rogueweapon/scabbard/sword, "r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser, "l_hand" = /obj/item/rogueweapon/shield/buckler),
+	)

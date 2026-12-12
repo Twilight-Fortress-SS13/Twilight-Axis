@@ -1069,9 +1069,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 			delay -= 5 + amt/6
 		else
 			delay -= 3
-	if(mount_fear_enabled) // TA EDIT START
-		delay += mount_movement_penalty()
-	return max(delay, 1) + mount_health_movement_penalty() // TA EDIT END
+	delay += mount_movement_penalty() // TA EDIT
+	return max(delay, 1) + mount_health_movement_penalty() // TA EDIT
 
 /mob/living/simple_animal/user_unbuckle_mob(mob/living/M, mob/user)
 	if(user != M)

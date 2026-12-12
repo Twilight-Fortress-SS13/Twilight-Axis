@@ -172,8 +172,13 @@ SUBSYSTEM_DEF(tgui)
 	if(isnull(ui))
 		ui = get_open_ui(user, src_object)
 	// Couldn't find a UI.
-	if(isnull(ui))
-		return null
+	if(isnull(ui)) // TA EDIT START
+		for(var/window_id in user?.client?.tgui_windows)
+			var/datum/tgui_window/pending_window = user.client.tgui_windows[window_id]
+			var/datum/tgui/pending_ui = pending_window?.locked_by
+			if(pending_ui && !QDELETED(pending_ui) && !pending_ui.closing && pending_ui.user == user && pending_ui.src_object == src_object)
+				return pending_ui
+		return null // TA EDIT END
 	ui.process_status()
 	// UI ended up with the closed status
 	// or is actively trying to close itself.

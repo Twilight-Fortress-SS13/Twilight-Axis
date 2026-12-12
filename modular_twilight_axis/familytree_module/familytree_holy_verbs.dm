@@ -112,17 +112,15 @@
 
 	var/list/valid_second = list()
 	for(var/mob/living/carbon/human/candidate in candidates)
+		if(bond_type_is_marriage(bond_type) && (!familytree_spouse_estates_compatible(person1, candidate) || !familytree_polygamy_compatible(person1, candidate)))
+			continue
 		if(can_bypass)
 			valid_second += candidate
 			continue
 		if(bond_type_is_marriage(bond_type))
 			if(SSfamilytree.GetSpeciesCompatibilityFailureReason(person1, candidate))
 				continue
-			if(!familytree_estates_compatible(person1, candidate))
-				continue
 			if(!familytree_role_tiers_compatible(person1, candidate))
-				continue
-			if(!familytree_polygamy_compatible(person1, candidate))
 				continue
 		else
 			if(SSfamilytree.is_isolated(person1) || SSfamilytree.is_isolated(candidate))
@@ -142,8 +140,8 @@
 		to_chat(priest, span_warning("Они уже состоят в браке."))
 		return
 
-	if(!can_bypass && bond_type_is_marriage(bond_type) && !familytree_polygamy_compatible(person1, person2))
-		to_chat(priest, span_warning("РЈС‡Р°СЃС‚РЅРёРєРё РЅРµ РіРѕС‚РѕРІС‹ Рє С‚Р°РєРѕРјСѓ Р±СЂР°РєСѓ."))
+	if(bond_type_is_marriage(bond_type) && !familytree_polygamy_compatible(person1, person2))
+		to_chat(priest, span_warning("Настройки полигамии участников или их супругов не позволяют заключить этот брак."))
 		return
 
 	var/instr = bond_type_instrumental(bond_type)
@@ -173,6 +171,12 @@
 	var/success = FALSE
 
 	if(bond_type_is_marriage(bond_type))
+		if(!familytree_spouse_estates_compatible(person1, person2))
+			to_chat(priest, span_warning("Сословия участников несовместимы."))
+			return
+		if(!familytree_polygamy_compatible(person1, person2))
+			to_chat(priest, span_warning("Настройки полигамии участников или их супругов не позволяют заключить этот брак."))
+			return
 		var/datum/heritage/family = person1.MarryTo(person2)
 		if(family)
 			success = TRUE

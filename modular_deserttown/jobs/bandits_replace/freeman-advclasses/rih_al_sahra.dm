@@ -11,6 +11,7 @@
 	tutorial = "«... Они, что были сломлены однажды, сломились вновь под ударами судьбы. Вернейшие из воинов Султана - стали его злейшими врагами ...»"
 	allowed_sexes = list(MALE, FEMALE)
 	outfit = /datum/outfit/job/roguetown/freeman/rih_al_sahra
+	subclass_choices = list(/datum/class_choice/ta_rih_al_sahra_style, /datum/class_choice/ta_rih_al_sahra_firearm, /datum/class_choice/ta_rih_al_sahra_ammunition)
 	category_tags = list(CTAG_FREEMAN)
 	maximum_possible_slots = 3
 	traits_applied = list(TRAIT_FIREARMS_MARKSMAN, TRAIT_STEELHEARTED)
@@ -55,64 +56,35 @@
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
 	id = /obj/item/mattcoin
-	var/classes = list("Jannisary Deserter", "Desert Raider")
-	var/classchoice = input(H, "Choose your archetypes", "Available archetypes") as anything in classes
-	switch(classchoice)
+
+/datum/class_choice/ta_rih_al_sahra_style
+	name = "Archetype"
+	options = list(
+		"Jannisary Deserter" = list("mask" = /obj/item/clothing/mask/rogue/ragmask/red, "cloak" = /obj/item/clothing/cloak/dunestalker, "pants" = /obj/item/clothing/under/roguetown/sirwal/brown, "armor" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/janissary, "beltr" = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine, "backl" = /obj/item/storage/backpack/rogue/satchel, "shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/chargah, "head" = /obj/item/clothing/head/roguetown/turban/brown, "wrists" = /obj/item/clothing/wrists/roguetown/bracers/brigandine, "belt" = /obj/item/storage/belt/rogue/leather/cloth/sash/brown, "neck" = /obj/item/clothing/neck/roguetown/gorget/steel, "backpack_contents" = list( /obj/item/twilight_powderflask = 1, /obj/item/rogueweapon/huntingknife = 1, /obj/item/flint = 1, /obj/item/bedroll = 1, /obj/item/needle/thorn = 1, /obj/item/natural/cloth/bandage = 1, /obj/item/flashlight/flare/torch = 1 )),
+		"Desert Raider" = list("mask" = /obj/item/clothing/mask/rogue/ragmask/red, "armor" = /obj/item/clothing/suit/roguetown/armor/leather/jacket/artijacket/freeman, "cloak" = /obj/item/clothing/cloak/dunestalker, "shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/chargah, "beltr" = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol, "backl" = /obj/item/storage/backpack/rogue/satchel, "wrists" = /obj/item/rogueweapon/katar/punchdagger, "pants" = /obj/item/clothing/under/roguetown/sirwal/brown, "belt" = /obj/item/storage/belt/rogue/leather/twilight_holsterbelt, "head" = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen, "backpack_contents" = list( /obj/item/twilight_powderflask = 1, /obj/item/needle/thorn = 1, /obj/item/natural/cloth/bandage = 1, /obj/item/flashlight/flare/torch = 1, /obj/item/rogueweapon/huntingknife/idagger/steel = 1, /obj/item/rogueweapon/scabbard/sheath = 1 ), "skills" = list(/datum/skill/combat/knives = 4, /datum/skill/misc/riding = 5, /datum/skill/craft/alchemy = 1)),
+	)
+
+/datum/class_choice/ta_rih_al_sahra_style/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
 		if("Jannisary Deserter")
 			ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-			mask = /obj/item/clothing/mask/rogue/ragmask/red
-			cloak = /obj/item/clothing/cloak/dunestalker
-			var/list/firearm_choices = list("Arquebus Rifle", "Culverin")
-			var/firearm_choice = input(H, "Choose your firearm", "Available firearms") as anything in firearm_choices
-			if(firearm_choice == "Culverin")
-				backr = /obj/item/gun/ballistic/twilight_firearm/handgonne
-				var/list/ammo_choices = list("Lead Cannonballs", "Lead Grapeshot")
-				var/ammo_choice = input(H, "Choose your ammunition", "Available ammunition") as anything in ammo_choices
-				if(ammo_choice == "Lead Grapeshot")
-					beltl = /obj/item/quiver/twilight_bullet/cannonball/grapeshot
-				else
-					beltl = /obj/item/quiver/twilight_bullet/cannonball/lead
-			else
-				backr = /obj/item/gun/ballistic/twilight_firearm/arquebus
-				beltl = /obj/item/quiver/twilight_bullet/lead
-			pants = /obj/item/clothing/under/roguetown/sirwal/brown
-			armor = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/janissary
-			beltr = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine
-			backl = /obj/item/storage/backpack/rogue/satchel
-			shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/chargah
-			head = /obj/item/clothing/head/roguetown/turban/brown
-			wrists = /obj/item/clothing/wrists/roguetown/bracers/brigandine
-			belt = /obj/item/storage/belt/rogue/leather/cloth/sash/brown
-			neck = /obj/item/clothing/neck/roguetown/gorget/steel
-			backpack_contents = list(
-				/obj/item/twilight_powderflask = 1,
-				/obj/item/rogueweapon/huntingknife = 1,
-				/obj/item/flint = 1, /obj/item/bedroll = 1,
-				/obj/item/needle/thorn = 1,
-				/obj/item/natural/cloth/bandage = 1,
-				/obj/item/flashlight/flare/torch = 1
-			)
 		if("Desert Raider")
 			ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-			mask = /obj/item/clothing/mask/rogue/ragmask/red
-			armor = /obj/item/clothing/suit/roguetown/armor/leather/jacket/artijacket/freeman
-			cloak = /obj/item/clothing/cloak/dunestalker
-			shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/chargah
-			beltr = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol
-			backl = /obj/item/storage/backpack/rogue/satchel
-			wrists = /obj/item/rogueweapon/katar/punchdagger
-			pants = /obj/item/clothing/under/roguetown/sirwal/brown
-			belt = /obj/item/storage/belt/rogue/leather/twilight_holsterbelt
-			head = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen
-			backpack_contents = list(
-				/obj/item/twilight_powderflask = 1,
-				/obj/item/needle/thorn = 1,
-				/obj/item/natural/cloth/bandage = 1,
-				/obj/item/flashlight/flare/torch = 1,
-				/obj/item/rogueweapon/huntingknife/idagger/steel = 1,
-				/obj/item/rogueweapon/scabbard/sheath = 1
-			)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, 4, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/misc/riding, 5, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/alchemy, 1, TRUE)
 			apply_virtue(H, new /datum/virtue/utility/riding)
+
+/datum/class_choice/ta_rih_al_sahra_firearm
+	name = "Firearm"
+	requires = list("Archetype" = "Jannisary Deserter")
+	options = list(
+		"Arquebus Rifle" = list("backr" = /obj/item/gun/ballistic/twilight_firearm/arquebus, "beltl" = /obj/item/quiver/twilight_bullet/lead),
+		"Culverin" = list("backr" = /obj/item/gun/ballistic/twilight_firearm/handgonne),
+	)
+
+/datum/class_choice/ta_rih_al_sahra_ammunition
+	name = "Ammunition"
+	requires = list("Archetype" = "Jannisary Deserter", "Firearm" = "Culverin")
+	options = list(
+		"Lead Cannonballs" = list("beltl" = /obj/item/quiver/twilight_bullet/cannonball/lead),
+		"Lead Grapeshot" = list("beltl" = /obj/item/quiver/twilight_bullet/cannonball/grapeshot),
+	)

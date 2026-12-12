@@ -56,7 +56,7 @@
 		/area/rogue/indoors/town/physician = list("Head Physician", "Apothecary", "Court Physician"), // TA EDIT
 		/area/rogue/indoors/town = list("Guild Handler") // TA EDIT
 	)
-	return area_jobs[area_type] || list("Steward", "Merchant")
+	return area_jobs[area_type] || list("Steward", "Vizier", "Merchant") //TA EDIT
 
 /obj/item/parcel/attackby(obj/item/I, mob/user)
 	if(istype(I, /obj/item/parcel) || I.w_class > WEIGHT_CLASS_BULKY || length(contained_items))
