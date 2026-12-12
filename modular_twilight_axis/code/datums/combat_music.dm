@@ -41,6 +41,19 @@
 	credits = "Metal Gear Rising Revengeance - The Only Thing I Know For Real (Acoustic + Demo)"
 	musicpath = list('modular_twilight_axis/sound/music/combat_yohei.ogg')
 
+/datum/combat_music/heretic_baotha_new
+	name = "Heretic - Baotha new"
+	desc = "MY LIFE FOR FIGHTS!!!"
+	shortname = "Baotha new"
+	credits = "Aiobahn +81 - OMEN (https://www.youtube.com/watch?v=tjLqlpcyf_4)"
+	musicpath = list(sound("modular_twilight_axis/sound/music/combat/combat_baotha_new.ogg"))
+
+/datum/combat_music/heretic_herald_of_salvation
+	name = "Heretic - Herald of salvation"
+	desc = "This music is radiate SALVATION!!!"
+	shortname = "Herald of salvation"
+	musicpath = list(sound("modular_twilight_axis/sound/music/combat/combatheraldprogress.ogg"))
+
 /datum/combat_music/heishi
 	name = "Heishi"
 	desc = "Blades cross, sparks fly."
