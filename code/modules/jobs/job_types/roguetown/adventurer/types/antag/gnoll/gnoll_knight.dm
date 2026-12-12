@@ -9,10 +9,11 @@
 
 	reset_stats = FALSE // TAEDIT - ORIGINAL: reset_stats = TRUE
 	subclass_stats = list(
-		STATKEY_WIL = 5,
-		STATKEY_CON = 5,
+		STATKEY_WIL = 4, // TA EDIT
+		STATKEY_CON = 4, // TA EDIT
 		STATKEY_SPD = 2,
-		STATKEY_INT = 1
+		STATKEY_INT = 1, // TA EDIT
+		STATKEY_STR = 3 // TA EDIT
 	)
 	subclass_skills = list(
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
@@ -43,4 +44,5 @@
 		// TA REMOVAL: H.AddComponent(/datum/component/vampiric_striker, shard_threshold, shard_repair_value, max_fury_stacks)
 		neck = /obj/item/storage/belt/rogue/pouch/healing
 		backr = /obj/item/storage/backpack/rogue/satchel/gnoll
+		H.mind?.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll/axe) // TA EDIT
 		don_pelt(H)

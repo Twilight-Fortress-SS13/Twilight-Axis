@@ -149,6 +149,143 @@
 /obj/item/rogueweapon/werewolf_claw/gnoll/light/left
 	icon_state = "claw_l"
 
+// mace
+
+/datum/intent/mace/strike/gnoll_claw
+	name = "claw strike"
+	miss_text = "strikes the air!"
+	miss_sound = "bluntwooshlarge"
+	attack_verb = list("clubs", "strikes", "bashes")
+
+/datum/intent/mace/smash/gnoll_claw
+	name = "claw smash"
+	miss_text = "smashes the air!"
+	miss_sound = "bluntwooshlarge"
+	attack_verb = list("smashes", "crushes", "pounds")
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/mace
+	name = "Gnoll Bludgeon Claw"
+	desc = "A blunt, heavy claw grown from lycan muscle and bone. Crushes plate and bone alike."
+	possible_item_intents = list(/datum/intent/mace/strike/gnoll_claw, /datum/intent/mace/strike/dislocate)
+	gripped_intents = list(/datum/intent/mace/strike/gnoll_claw, /datum/intent/mace/smash/gnoll_claw, /datum/intent/effect/daze, /datum/intent/mace/strike/dislocate)
+	associated_skill = /datum/skill/combat/unarmed
+	wdefense = 5
+	wdefense_wbonus = 2
+	force = 20
+	force_wielded = 32
+	sharpness = IS_BLUNT
+	wbalance = WBALANCE_HEAVY
+	special = /datum/special_intent/ground_smash
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/mace/right
+	icon_state = "claw_r"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/mace/left
+	icon_state = "claw_l"
+
+// axe
+
+/datum/intent/axe/cut/gnoll_claw
+	name = "claw cut"
+	miss_text = "slashes the air!"
+	miss_sound = "bluntwooshlarge"
+	attack_verb = list("slashes", "cleaves", "rends")
+
+/datum/intent/axe/chop/gnoll_claw
+	name = "claw chop"
+	miss_text = "chops the air!"
+	miss_sound = "bluntwooshlarge"
+	attack_verb = list("chops", "cleaves", "splits")
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/axe
+	name = "Gnoll Cleaver Claw"
+	desc = "A jagged, crystalline claw fit for anointed strength. Cuts through armour and flesh with savage efficiency."
+	possible_item_intents = list(/datum/intent/axe/cut/gnoll_claw, /datum/intent/axe/chop/gnoll_claw)
+	gripped_intents = list(/datum/intent/axe/cut/long, /datum/intent/axe/chop/long, /datum/intent/axe/sweep)
+	associated_skill = /datum/skill/combat/unarmed
+	wdefense = 5
+	wdefense_wbonus = 2
+	force = 20
+	force_wielded = 30
+	wbalance = WBALANCE_HEAVY
+	special = /datum/special_intent/wave_swing/vicious
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/axe/right
+	icon_state = "claw_r"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/axe/left
+	icon_state = "claw_l"
+
+// longsword
+
+/datum/intent/sword/cut/gnoll_claw
+	name = "claw cut"
+	miss_text = "slashes the air!"
+	miss_sound = "bluntwooshlarge"
+	attack_verb = list("cuts", "slashes", "rends")
+
+/datum/intent/sword/thrust/long/gnoll_claw
+	name = "claw thrust"
+	miss_text = "thrusts the air!"
+	miss_sound = "bluntwooshlarge"
+	attack_verb = list("pierces", "stabs", "skewers")
+
+/datum/intent/sword/chop/long/gnoll_claw
+	name = "claw chop"
+	miss_text = "chops the air!"
+	miss_sound = "bluntwooshlarge"
+	attack_verb = list("chops", "cleaves")
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/longsword
+	name = "Gnoll Longclaw"
+	desc = "A long, balanced claw grown for duelling."
+	possible_item_intents = list(/datum/intent/sword/cut/gnoll_claw, /datum/intent/sword/thrust/long/gnoll_claw)
+	gripped_intents = list(/datum/intent/sword/cut/gnoll_claw, /datum/intent/sword/thrust/long/gnoll_claw, /datum/intent/sword/chop/long/gnoll_claw)
+	associated_skill = /datum/skill/combat/unarmed
+	wbalance = WBALANCE_NORMAL
+	wdefense = 5
+	wdefense_wbonus = 3
+	force = 23
+	force_wielded = 27
+	special = /datum/special_intent/side_sweep
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/longsword/right
+	icon_state = "claw_r"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/longsword/left
+	icon_state = "claw_l"
+
+// dagger
+
+/datum/intent/dagger/thrust/gnoll_claw
+	name = "claw thrust"
+	miss_text = "thrusts the air!"
+	miss_sound = "bluntwooshlarge"
+	attack_verb = list("pierces", "stabs")
+
+/datum/intent/dagger/cut/gnoll_claw
+	name = "claw cut"
+	miss_text = "slashes the air!"
+	miss_sound = "bluntwooshlarge"
+	attack_verb = list("cuts", "slashes")
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/dagger
+	name = "Gnoll Piercing Claw"
+	desc = "A short, wicked claw built for rapid thrusts. Lightweight and well-balanced for shucking grapplers like oysters."
+	possible_item_intents = list(/datum/intent/dagger/thrust/gnoll_claw, /datum/intent/dagger/thrust/pick, /datum/intent/dagger/cut/gnoll_claw, /datum/intent/dagger/sucker_punch)
+	wbalance = WBALANCE_SWIFT
+	wdefense = 4
+	force = 22
+	associated_skill = /datum/skill/combat/unarmed
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/dagger/right
+	icon_state = "claw_r"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/dagger/left
+	icon_state = "claw_l"
+
+// spells
+
 /obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll_armor/shaman
 	icon_state = "shaman"
 	max_integrity = 400

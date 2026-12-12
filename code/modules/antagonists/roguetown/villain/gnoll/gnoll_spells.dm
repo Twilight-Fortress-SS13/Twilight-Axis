@@ -6,6 +6,24 @@
 	name = "Gnoll Claws"
 	claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll
 
+// TA EDIT START
+/obj/effect/proc_holder/spell/self/claws/gnoll/mace
+	name = "Gnoll Bludgeon Claws"
+	claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/mace
+
+/obj/effect/proc_holder/spell/self/claws/gnoll/axe
+	name = "Gnoll Cleaver Claws"
+	claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/axe
+
+/obj/effect/proc_holder/spell/self/claws/gnoll/longsword
+	name = "Gnoll Longclaws"
+	claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/longsword
+
+/obj/effect/proc_holder/spell/self/claws/gnoll/dagger
+	name = "Gnoll Piercing Claws"
+	claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/dagger
+//TA EDIT END
+
 /obj/effect/proc_holder/spell/self/howl/gnoll
 	howl_sounds = list('sound/vo/mobs/gnoll/yeen_howl.ogg')
 	howl_sounds_far = list('sound/vo/mobs/hyena/gnoll_distant.ogg')
@@ -533,3 +551,88 @@
 
 	if(skin_armor.obj_broken && skin_armor.obj_integrity > 0)
 		skin_armor.obj_fix(null, FALSE)
+
+// TA EDIT START
+
+/obj/effect/proc_holder/spell/invoked/gnoll_track_flock
+	name = "Culling of the Unworthy"
+	desc = "You are Graggar's favoured predator, and the weak of his flock reek of fear and unspent potential. \
+	Cast to catch the scent of any follower of Graggar and track them — so you may judge their worth, \
+	test their strength, or simply remind them who stands above them. Cast on yourself to choose a new quarry. \
+	Does not break stealth on use."
+	recharge_time = 0.5 SECONDS
+	chargetime = 0
+	overlay_icon = 'icons/mob/actions/gnollmiracles.dmi'
+	action_icon = 'icons/mob/actions/gnollmiracles.dmi'
+	overlay_state = "sniff"
+	invocation_type = "emote"
+	action_icon_state = "sniff"
+	invocation_emote_self = "<span class='notice'>I sniff the air, tasting the fear of Graggar's lesser flock.</span>"
+	var/mob/living/tracked_target = null
+	breaks_invisibility = FALSE
+
+/obj/effect/proc_holder/spell/invoked/gnoll_track_flock/cast(list/targets, mob/user)
+	var/mob/living/target = targets[1]
+
+	if(user.m_intent != MOVE_INTENT_SNEAK)
+		user.emote("sniff")
+
+	if(target == user)
+		select_new_target(user)
+		return TRUE
+
+	if(tracked_target && !QDELETED(tracked_target) && tracked_target.stat != DEAD)
+		give_tracking_directions(user)
+		return TRUE
+
+	select_new_target(user)
+	return TRUE
+
+/obj/effect/proc_holder/spell/invoked/gnoll_track_flock/proc/select_new_target(mob/user)
+	var/list/possible_targets = list()
+
+	for(var/mob/living/carbon/human/H in GLOB.player_list)
+		if(H == user || istype(H, /mob/living/carbon/human/dummy) || !H.mind)
+			continue
+		if(!H.patron || !istype(H.patron, /datum/patron/inhumen/graggar))
+			continue
+		possible_targets[H.real_name] = H
+
+	if(!length(possible_targets))
+		to_chat(user, span_warning("The air is stale. No followers of Graggar are nearby."))
+		return
+
+	var/selection = tgui_input_list(user, "Whose scent shall we follow?", "Culling of the Unworthy", sort_list(possible_targets))
+	if(!selection)
+		return
+
+	tracked_target = possible_targets[selection]
+	to_chat(user, span_notice("You focus your senses on [tracked_target.real_name]. Graggar's favour grants you this hunt."))
+	give_tracking_directions(user)
+
+/obj/effect/proc_holder/spell/invoked/gnoll_track_flock/proc/give_tracking_directions(mob/user)
+	if(!tracked_target || QDELETED(tracked_target) || tracked_target.stat == DEAD)
+		to_chat(user, span_warning("The scent has gone cold... your quarry is no more."))
+		tracked_target = null
+		return
+
+	var/turf/user_turf = get_turf(user)
+	var/turf/target_turf = get_turf(tracked_target)
+	var/area/target_area = get_area(target_turf)
+	if(target_area && target_area.area_sniff_message)
+		to_chat(user, span_notice("[target_area.area_sniff_message]"))
+
+	if(user_turf.z != target_turf.z)
+		to_chat(user, span_notice("The scent of [tracked_target.real_name] drifts from [user_turf.z > target_turf.z ? "below" : "above"] you."))
+	else
+		var/dist = get_dist(user, tracked_target)
+		var/dir_text = dir2text(get_dir(user, tracked_target))
+
+		if(dist <= 1)
+			to_chat(user, span_boldnotice("The flock is right here!"))
+		else if(dist < 10)
+			to_chat(user, span_notice("The scent is thick to the [dir_text]. They are very close."))
+		else
+			to_chat(user, span_notice("You catch a faint whiff of [tracked_target.real_name] to the [dir_text]."))
+
+// TA EDIT END

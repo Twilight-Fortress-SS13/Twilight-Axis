@@ -9,10 +9,10 @@
 	traits_applied = list(TRAIT_UNCONVERTIBLE, TRAIT_CRITICAL_RESISTANCE) // TA EDIT - ORIGINAL: traits_applied = list(TRAIT_UNCONVERTIBLE)
 	reset_stats = FALSE // TAEDIT - ORIGINAL: reset_stats = TRUE
 	subclass_stats = list(
-		STATKEY_STR = 3,
-		STATKEY_CON = 4, // TA EDIT - ORIGINAL: 3
+		STATKEY_STR = 5, // TA EDIT
+		STATKEY_CON = 4, // TA EDIT
 		STATKEY_WIL = 3,
-		STATKEY_SPD = 4, // TA EDIT - ORIGINAL: 3
+		STATKEY_SPD = 2, // TA EDIT
 		STATKEY_INT = -3,
 		STATKEY_PER = -1
 	)
@@ -38,4 +38,5 @@
 		// TA REMOVAL: H.AddComponent(/datum/component/vampiric_striker, shard_threshold, shard_repair_value, max_fury_stacks)
 		neck = /obj/item/storage/belt/rogue/pouch/healing
 		backr = /obj/item/storage/backpack/rogue/satchel/gnoll
+		H.mind?.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll/mace) // TA EDIT
 		don_pelt(H)
