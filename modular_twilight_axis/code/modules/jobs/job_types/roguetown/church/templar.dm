@@ -252,7 +252,7 @@
 		"Devilsknives" = list("patron" = /datum/patron/divine/xylix, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/devilsknife, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/devilsknife, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
 		"Recurve Bow + Cackle Lash" = list("patron" = /datum/patron/divine/xylix, "r_hand" = /obj/item/rogueweapon/whip/xylix, "l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve, "beltl" = /obj/item/quiver/arrows, "stats" = list(STATKEY_PER = 3, STATKEY_SPD = 1), "skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER, /datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)),
 		"Slurbow + Cackle Lash" = list("patron" = /datum/patron/divine/xylix, "r_hand" = /obj/item/rogueweapon/whip/xylix, "l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow, "beltl" = /obj/item/quiver/bolt/light, "stats" = list(STATKEY_PER = 3, STATKEY_SPD = 1), "skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER, /datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)),
-		"The Heartstring and Misericorde" = list("patron" = /datum/patron/divine/eora, "r_hand" = /obj/item/rogueweapon/sword/rapier/eora, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying/eora, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN), "stats" = list(STATKEY_PER = 2, STATKEY_SPD = 1, STATKEY_INT = 1)),
+		"The Heartstring and Misericorde" = list("patron" = /datum/patron/divine/eora, "r_hand" = /obj/item/rogueweapon/sword/rapier/eora, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying/eora, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_PER = 2, STATKEY_SPD = 1, STATKEY_INT = 1)),
 		"Twilight Fangs" = list("patron" = /datum/patron/divine/noc, "r_hand" = /obj/item/rogueweapon/huntingknife/throwingknife/steel/noc, "l_hand" = /obj/item/rogueweapon/huntingknife/throwingknife/steel/noc, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
 		"Dawnbringers" = list("patron" = /datum/patron/divine/astrata, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/astrata, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/astrata, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
 		"Echoes of Triumph" = list("patron" = /datum/patron/divine/ravox, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/ravox, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/ravox, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
@@ -262,6 +262,31 @@
 		"The Equipoise" = list("patron" = /datum/patron/divine/necra, "r_hand" = /obj/item/rogueweapon/halberd/bardiche/twilight_necrascythe/preblessed, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_STR = 2, STATKEY_SPD = 1, STATKEY_PER = 1)),
 		"Embertongues" = list("patron" = /datum/patron/divine/malum, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/malum, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/malum, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
 	)
+	var/static/list/patron_daggers = list(
+		/datum/patron/divine/malum = /obj/item/rogueweapon/huntingknife/idagger/steel/malum,
+		/datum/patron/divine/necra = /obj/item/rogueweapon/huntingknife/idagger/steel/necra,
+		/datum/patron/divine/dendor = /obj/item/rogueweapon/huntingknife/idagger/steel/dendor,
+		/datum/patron/divine/abyssor = /obj/item/rogueweapon/huntingknife/idagger/steel/abyssor,
+		/datum/patron/divine/ravox = /obj/item/rogueweapon/huntingknife/idagger/steel/ravox,
+		/datum/patron/divine/astrata = /obj/item/rogueweapon/huntingknife/idagger/steel/astrata,
+		/datum/patron/divine/noc = /obj/item/rogueweapon/huntingknife/throwingknife/steel/noc,
+		/datum/patron/divine/eora = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying/eora,
+		/datum/patron/divine/xylix = /obj/item/rogueweapon/huntingknife/idagger/steel/devilsknife,
+		/datum/patron/divine/pestra = /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle,
+	)
+
+/datum/class_choice/ta_templar_pathfinder_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Dagger + Parrying Dagger")
+			if(H.patron && patron_daggers[H.patron.type])
+				outfit.r_hand = patron_daggers[H.patron.type]
+		if("Recurve Bow + Dagger")
+			if(H.patron && patron_daggers[H.patron.type])
+				outfit.r_hand = patron_daggers[H.patron.type]
+		if("Slurbow + Dagger")
+			if(H.patron && patron_daggers[H.patron.type])
+				outfit.r_hand = patron_daggers[H.patron.type]
 
 /datum/class_choice/ta_templar_pathfinder_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
 	..()
