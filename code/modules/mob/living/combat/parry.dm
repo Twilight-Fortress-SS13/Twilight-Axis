@@ -181,8 +181,7 @@
 
 						else if((check_zone(user.zone_selected) == user.zone_selected) && user.zone_selected != BODY_ZONE_CHEST)
 							ceilclamp = SWIFTCAP_LIMBS
-						if(used_weapon?.wbalance == WBALANCE_NORMAL)
-							ceilclamp -= 10
+						//TA EDIT
 						finalmod = clamp(spdmod, 0, ceilclamp)
 					prob2defend -= finalmod
 	else
@@ -199,10 +198,8 @@
 					spdmod -= intmod
 			var/finalmod = spdmod
 			if(mind)
-				if(used_weapon?.wbalance == WBALANCE_NORMAL)
-					finalmod = clamp(spdmod, 0, 20)
-				else
-					finalmod = clamp(spdmod, 0, 30)
+				//TA EDIT
+				finalmod = clamp(spdmod, 0, 30)
 			prob2defend -= finalmod
 
 	// --- Weapon binding! ---
@@ -270,15 +267,7 @@
 
 	var/parry_status = prob(prob2defend)
 
-	if(parry_status)
-		if(!has_status_effect(/datum/status_effect/buff/weapon_binded))
-			if(attacker_weapon)
-				if(attacker_weapon.wbalance == WBALANCE_HEAVY && user.STASTR > src.STASTR) //enemy weapon is heavy, so get a bonus scaling on strdiff
-					var/heavy_weapon_drain = min(( attacker_weapon.wbalance * ((user.STASTR - src.STASTR) * STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL) ), 20)
-					if(used_weapon?.wbalance == WBALANCE_NORMAL)
-						heavy_weapon_drain -= STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL
-					drained += max(heavy_weapon_drain, 0)
-	else
+	if(!parry_status) //TA EDIT
 		text += span_warning(" The enemy defeated my parry!")
 	if(src.client?.prefs.showrolls)
 		to_chat(src, span_info("[text]"))
@@ -382,6 +371,22 @@
 					intdam *= attack_intent.intent_intdamage_factor
 				used_weapon.take_damage(intdam, BRUTE, used_weapon.d_type)
 				used_weapon.remove_bintegrity(sharp_loss, defender)
+			// TA EDIT START
+			var/heavy_hit = FALSE
+			if(attacker_weapon)
+				if(attacker_weapon.wbalance == WBALANCE_HEAVY)
+					heavy_hit = TRUE
+			else if(attacker.unarmed_balance == WBALANCE_HEAVY)
+				heavy_hit = TRUE
+			if(heavy_hit && used_weapon && !has_status_effect(/datum/status_effect/buff/weapon_binded))
+				var/heavy_str = min(user.STASTR, 15)
+				var/heavy_pct = max(heavy_str - 10, 0) * 0.3
+				if(heavy_pct)
+					if(used_weapon.max_integrity)
+						used_weapon.take_damage(min(max(round(used_weapon.max_integrity * heavy_pct * 0.01), 1), 10), BRUTE, used_weapon.d_type)
+					if(used_weapon.max_blade_int)
+						used_weapon.remove_bintegrity(max(round(used_weapon.max_blade_int * heavy_pct * 0.007), 1), defender)
+			// TA EDIT END
 			if(mind)
 				dodgetime = CLAMP(dodgetime - 2, 0, CLICK_CD_DODGE)
 				changeMaxDodge(2)
