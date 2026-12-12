@@ -36,6 +36,7 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/stealing = SKILL_LEVEL_APPRENTICE, // TA EDIT
 		/datum/skill/misc/music = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
@@ -165,7 +166,7 @@
 		H.mind.special_items["Tuneful Instrument"] = pick(subtypesof(/obj/item/rogue/instrument))
 		H.mind.special_items["Fishing Rod"] = /obj/item/fishingrod
 		H.mind.special_items["Pan for Frying"] = /obj/item/cooking/pan
-		H.mind.special_items["Halter"] = /obj/item/halter
+		H.mind.special_items["Leash"] = /obj/item/leash // TA EDIT
 
 		H.adaptive_name_title = "Homesteader"
 		add_verb(H, /datum/advclass/homesteader/proc/choose_homesteader_title)

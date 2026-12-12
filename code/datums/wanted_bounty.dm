@@ -83,6 +83,8 @@
 	apply(H, answers)
 
 /datum/wanted_bounty/proc/apply(mob/living/carbon/human/H, list/answers)
+	if(posted) // TA EDIT
+		return
 	if(opt_in_question && answers?[opt_in_question] != opt_in_options[1])
 		return
 
@@ -104,7 +106,7 @@
 	crime ||= default_crime
 
 	if(severity_key in outlawing_severities)
-		if(poster_key == "AZURIA")
+		if(poster_key in list("AZURIA", "ENIGMA")) // TA EDIT
 			GLOB.outlawed_players += H.real_name
 		else
 			GLOB.excommunicated_players += H.real_name

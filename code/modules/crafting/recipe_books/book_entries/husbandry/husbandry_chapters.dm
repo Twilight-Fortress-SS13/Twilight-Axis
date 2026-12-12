@@ -103,7 +103,7 @@
 	category = "Guide"
 	book_priority = 90
 
-/datum/book_entry/husbandry/tools/inner_book_html(mob/user)
+/datum/book_entry/husbandry/tools/inner_book_html(mob/user) // TA EDIT
 	return {"
 		<div>
 		<h3>Sickle, Scythe and Pitchfork</h3>
@@ -111,8 +111,8 @@
 		<p>Pitchfork can be used to gather a bunch of hay at once.</p>
 		<p>You can create hay bale, which can be pulled along or loaded into cart, so going out to harvest hay is a good way to acquire inexpensive feed for grazing animals.</p>
 
-		<h3>Halter</h3>
-		<p>A halter is created from a piece of rope, and can tie up to [HALTER_MAX_LED] (herds) of animals at once, letting you control them or tie them to a fence or tree. It is useful for leading them securely to graze.</p>
+		<h3>Rope Leash</h3>
+		<p>A rope leash is created from a piece of rope, and can lead up to [HALTER_MAX_LED] (herds) of animals at once, letting you control them or tie them to a fence or tree. It is useful for leading them securely to graze.</p>
 
 		<h3>Knife</h3>
 		<p>Using the butcher intent on a knife will allow you to BUTCHER an animal, so long as you have sufficient skill. If there's a meathook nearby, it will hang them onto the meathook and butcher them there.</p>

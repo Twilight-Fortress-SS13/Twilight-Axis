@@ -70,7 +70,7 @@
 
 	user.Stun(30)
 	user.Knockdown(30)
-	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob/living/carbon/human, wildshape_transformation), shapes_by_name[chosen_name], allowed_equipment_type, disallowed_equipment_type)
+	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob/living/carbon/human, wildshape_transformation), shapes_by_name[chosen_name], allowed_equipment_type, disallowed_equipment_type, TRUE) // TA EDIT
 
 	return TRUE
 
@@ -84,18 +84,20 @@
 	var/wildshape_icon
 	var/wildshape_icon_state
 	var/untransform_on_death = TRUE
+	var/give_miracles = TRUE // TA ADDITION
 	can_do_sex = FALSE
 
 /mob/living/carbon/human/species/wildshape/proc/gain_inherent_skills()
 	return
 
 /mob/living/carbon/human/species/wildshape/proc/grant_wildshape_devotion()
-	if(!mind)
+	if(!mind || !patron)
 		return
 	adjust_skillrank(/datum/skill/magic/holy, 3, TRUE) //Any dendorite using this should be a holy magic user
 
 	var/datum/devotion/C = new /datum/devotion(src, patron) //If we don't do this, Dendorites can't be clerics and they can't revert back to their true forms
-	C.grant_miracles(src, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MAJOR)	//Major regen as no matter the previous level, it gets reset on transform. More connection to dendor I guess? Can level up to T4.
+	if(give_miracles) // TA EDIT
+		C.grant_miracles(src, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MAJOR) // TA EDIT
 
 /mob/living/carbon/human/species/wildshape/update_inv_gloves() //Prevents weird blood overlays
 	remove_overlay(GLOVES_LAYER)

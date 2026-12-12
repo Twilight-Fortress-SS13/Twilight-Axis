@@ -197,8 +197,7 @@
 
 /obj/item/clothing/shoes/roguetown/simpleshoes/heels/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_HEELS, 2)
-	stepnoise_flag = STEPNOISE_HEELS // This will prevent default footstep noise from being made by the heels (sounds odd)
+	stepnoise_flag = STEPNOISE_HEELS // TA EDIT
 
 /obj/item/clothing/shoes/roguetown/simpleshoes/heels/update_icon()
 	cut_overlays()
@@ -345,8 +344,8 @@
 	name = "bronze heartplate"
 	desc = "A curious - and particularly revealing - variant of a bronze cuirass. It's said that the intentionally provocative design \
 	excels at diverting strikes that'd otherwise pierce the wearer's unprotected regions."
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
 	item_state = "heartplateb"
 	icon_state = "heartplateb"
 
@@ -611,15 +610,6 @@
 	req_table = TRUE
 	bypass_dupe_test = TRUE
 
-/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer/donator_gothic
-	name = "gothic chestplate"
-	desc = "A magnificent steel cuirass, assembled by an Azurian mastersmith. The intricate fluting and interlocked plates are clear \
-	signs of its Grenzelhoftian heritage; expensive, but second-to-none when it comes to what truly matters in life."
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	item_state = "gcuirass"
-	icon_state = "gcuirass"
-
 /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer/ornate/donator_gothic
 	name = "gothic chestplate"
 	desc = "A magnificent ornate cuirass, assembled by an Azurian mastersmith. The intricate fluting and interlocked plates are clear \
@@ -858,9 +848,9 @@
 	desc = "A pair of interlocked steel plate arm harnesses, composed of pauldrons, rerebraces, couters, and vambraces - all snugly latched around the limb and secured to one another thanks to a series of leather straps, metal aglets, and sliding rivets. The engineering is so meticulous that flexibility of the limb is hardly impeded."
 	item_state = "armharness"
 	icon_state = "armharness"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_sleeves_armor.dmi'
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/donor_sleeves_armor.dmi'
 
 /obj/item/clothing/wrists/roguetown/bracers/iron/armharness
 	name = "iron plate arm harness"
@@ -924,8 +914,11 @@
 /obj/item/clothing/head/roguetown/decoration/orle/donator_oathkeeper/crest
 	name = "oathkeeper's noble crest"
 	desc = "A decoration that takes the form of a golden winged shield; an unofficial coat-of-arms used to represent Azuria's many noble houses. To wear such garments is to command respect from those that've come after you; hopefully, not undue."
-	item_state = "d_oathtaker_lone"
-	icon_state = "d_oathtaker_lone"
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/onhelm.dmi' // TA EDIT START
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/32х48/onhelm.dmi'
+	item_state = "d_oathtaker"
+	icon_state = "d_oathtaker"
+	worn_offsets = list("x" = 0, "y" = 0) // TA EDIT END
 
 /obj/item/clothing/head/roguetown/decoration/orle/donator_dyeable
 	name = "orle"
@@ -1094,6 +1087,9 @@
 /obj/item/clothing/suit/roguetown/shirt/apothshirt/donator
 	name = "doublet"
 	desc = "A snug-fitting tunic, favored by Azurians during the chillier daes of autumn. It has been dyed with a pale, green tone."
+	icon_state = "jadehalfmask"
+	item_state = "jadehalfmask"
+	smeltresult = /obj/item/ingot/aaslag
 
 /obj/item/clothing/cloak/donator_greatcoat
 	name = "greatcoat"
@@ -1865,7 +1861,7 @@
 	name = "Wortträger"
 	desc = "An imported Grenzelhoftian panzerstecher, a superbly crafted implement devoid of armory marks- merely bearing a maker's mark and the Zenitstadt seal. This one has a grip of walnut wood, and a pale saffira set within the crossguard. The ricasso is engraved with Ravoxian scripture."
 	icon_state = "mansa"
-	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon = 'modular_twilight_axis/icons/obj/items/donor_weapons_64.dmi'
 
 // Srusu
 /obj/item/clothing/suit/roguetown/shirt/dress/emerald
@@ -1931,7 +1927,7 @@
 	boobed = FALSE
 	flags_inv = HIDECROTCH|HIDEBOOB
 	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK|ITEM_SLOT_ARMOR
-	icon = 'icons/clothing/donor_clothes.dmi'
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	sleeved = null
 	nodismemsleeves = TRUE
@@ -1989,7 +1985,7 @@
 	icon_state = "formfit"
 	item_state = "formfit"
 	color = "#ffffff"
-	icon = 'icons/clothing/donor_clothes.dmi'
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
 //Bat
@@ -3049,7 +3045,6 @@
 
 /obj/item/clothing/shoes/roguetown/boots/tabi/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_HEELS, 2) //Slay, sire.
 	stepnoise_flag = STEPNOISE_HEELS
 
 /obj/item/clothing/shoes/roguetown/boots/tabi/otavan
@@ -3501,6 +3496,7 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "chiv_adeathmask"
+	item_state = "chiv_adeathmask" // TA EDIT
 	smeltresult = /obj/item/ingot/aaslag
 	chunkcolor = "#532e25"
 	worn_offsets = list("x" = 0, "y" = 1) //Offset to account for the adjustable aura.
@@ -3519,6 +3515,7 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "chiv_abevor"
+	item_state = "chiv_abevor" // TA EDIT
 	smeltresult = /obj/item/ingot/aaslag
 	chunkcolor = "#532e25"
 
@@ -3529,6 +3526,9 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "chiv_acuirass"
+	item_state = "chiv_acuirass" // TA EDIT
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi' // TA EDIT
+	sleevetype = "chiv_acuirass" // TA EDIT
 	smeltresult = /obj/item/ingot/aaslag
 	chunkcolor = "#532e25"
 	allowed_sex = list(FEMALE) //Donator-exclusive to a Female Aasimar character. Applies to all other non-headpieces in the '/aasimar' branch.
@@ -3540,6 +3540,9 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "chiv_acuirass"
+	item_state = "chiv_acuirass" // TA EDIT
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi' // TA EDIT
+	sleevetype = "chiv_acuirass" // TA EDIT
 	smeltresult = /obj/item/ingot/aaslag
 	chunkcolor = "#532e25"
 	allowed_sex = list(FEMALE) //Donator-exclusive to a Female Aasimar character. Applies to all other non-headpieces in the '/aasimar' branch.
@@ -3551,6 +3554,9 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "chiv_achaussus"
+	item_state = "chiv_achaussus" // TA EDIT
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi' // TA EDIT
+	sleevetype = "chiv_achaussus" // TA EDIT
 	smeltresult = /obj/item/ingot/aaslag
 	chunkcolor = "#532e25"
 	allowed_sex = list(FEMALE)
@@ -3562,6 +3568,7 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "chiv_aboots"
+	item_state = "chiv_aboots" // TA EDIT
 	smeltresult = /obj/item/ingot/aaslag
 	chunkcolor = "#532e25"
 	allowed_sex = list(FEMALE)
@@ -3573,6 +3580,7 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "chiv_agauntlets"
+	item_state = "chiv_agauntlets" // TA EDIT
 	smeltresult = /obj/item/ingot/aaslag
 	chunkcolor = "#532e25"
 	allowed_sex = list(FEMALE)
@@ -3584,6 +3592,7 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "chiv_abracers"
+	item_state = "chiv_abracers" // TA EDIT
 	smeltresult = /obj/item/ingot/aaslag
 	chunkcolor = "#532e25"
 	allowed_sex = list(FEMALE)
@@ -3692,6 +3701,7 @@
 	icon = 'icons/obj/items/donor_weapons.dmi'
 	icon_state = "stalkerino_crossbowalt0"
 	item_state = "stalkerino_crossbowalt"
+	hasloadedsprite = FALSE // TA EDIT
 	smeltresult = /obj/item/ingot/drow
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/donator_stalkerino
@@ -3701,6 +3711,7 @@
 	icon = 'icons/obj/items/donor_weapons.dmi'
 	icon_state = "stalkerino_crossbowalt0"
 	item_state = "stalkerino_crossbowalt"
+	hasloadedsprite = FALSE // TA EDIT
 	smeltresult = /obj/item/ingot/drow
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/donator_stalkerino
@@ -4148,8 +4159,8 @@
 	Let the world, through my deeds, once more see Your favor!" //A bit messy, but it works. Might be worth revisiting to properly optimize, later.
 	item_state = "apostleburgeonet"
 	icon_state = "apostleburgeonet"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
 	adjustable = CAN_CADJUST
 	emote_environment = 3
 	body_parts_covered = FULL_HEAD
@@ -4296,20 +4307,6 @@
 
 /obj/item/clothing/mask/rogue/facemask/steel/maille/birdmask/ComponentInitialize()
 	pass() // *flips the bird at you* (this isnt meant to be adjustable)
-
-/obj/item/clothing/head/roguetown/wizhat/bighat
-	name = "Eryn’s archwyzardly hat"
-	desc = "In the oldest days, a magos’s mastery of the Arcyne was documented by the size of their hat. This one is comically large."
-	icon = 'icons/clothing/donor_clothes.dmi'
-	icon_state = "bighat"
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes64.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
-	detail_tag = "_detail"
-	altdetail_tag = "_detailalt"
-	dynamic_hair_suffix = "+generic"
-	color = "#660fcc"
-	detail_color = CLOTHING_GOLD
-	altdetail_color = CLOTHING_GOLD
 
 /obj/item/clothing/neck/roguetown/psicross/eora/rosecollar
 	name = "rosestone clasped collar"
@@ -4930,7 +4927,7 @@
 
 // RezaTheDwarf
 /obj/item/clothing/cloak/half/donator_rezathedwarf
-	name = "Noah's glimmering cloak"
+	name = "Glimmering Cloak"
 	desc = "Cloak from the infamous Redcloaks, said to have dyed their cloaks in the blood of their first kills. Even now, it pulses \
 	and brightens with magical energy of wild color, perhaps of the dead souls that are rumored to be within it. If the old stories \
 	are true, anyone who wears this is sure to go insane."
@@ -5011,6 +5008,7 @@
 	icon_state = "radiantgoldmask"
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	armor = null
 
 /obj/item/clothing/mask/rogue/lordmask/naledi/radiant
 	name = "radiant gold mask"
@@ -5430,11 +5428,6 @@
 	var/leaf_season = FLORA_SEASON_SPRING
 	var/has_leaf_overlay = TRUE
 
-/obj/item/clothing/cloak/raincloak/leaf/proc/apply_flora_season(season)
-	if(!has_leaf_overlay)
-		return
-	update_icon()
-
 /obj/item/clothing/cloak/raincloak/leaf/proc/register_seasonal_flora(mapload)
 	GLOB.seasonal_flora_objs |= src
 	if(!mapload)
@@ -5446,7 +5439,7 @@
 	update_icon()
 
 /obj/item/clothing/cloak/raincloak/leaf/apply_flora_season(season)
-	if(leaf_season == season)
+	if(!has_leaf_overlay || leaf_season == season) // TA EDIT
 		return
 	leaf_season = season
 	refresh_leaf_icon()
@@ -5455,6 +5448,10 @@
 	. = ..()
 	refresh_leaf_icon()
 	register_seasonal_flora(mapload)
+
+/obj/item/clothing/cloak/raincloak/leaf/Destroy() // TA EDIT START
+	GLOB.seasonal_flora_objs -= src
+	return ..() // TA EDIT END
 
 /obj/item/clothing/cloak/raincloak/leaf/summer
 	leaf_season = FLORA_SEASON_SUMMER
@@ -5481,11 +5478,6 @@
 	var/leaf_season = FLORA_SEASON_SPRING
 	var/has_leaf_overlay = TRUE
 
-/obj/item/clothing/head/hooded/rainhood/leaf/proc/apply_flora_season(season)
-	if(!has_leaf_overlay)
-		return
-	update_icon()
-
 /obj/item/clothing/head/hooded/rainhood/leaf/proc/register_seasonal_flora(mapload)
 	GLOB.seasonal_flora_objs |= src
 	if(!mapload)
@@ -5496,7 +5488,7 @@
 	update_icon()
 
 /obj/item/clothing/head/hooded/rainhood/leaf/apply_flora_season(season)
-	if(leaf_season == season)
+	if(!has_leaf_overlay || leaf_season == season) // TA EDIT
 		return
 	leaf_season = season
 	refresh_leaf_icon()
@@ -5505,6 +5497,10 @@
 	. = ..()
 	refresh_leaf_icon()
 	register_seasonal_flora(mapload)
+
+/obj/item/clothing/head/hooded/rainhood/leaf/Destroy() // TA EDIT START
+	GLOB.seasonal_flora_objs -= src
+	return ..() // TA EDIT END
 
 /obj/item/clothing/head/hooded/rainhood/leaf/summer
 	leaf_season = FLORA_SEASON_SUMMER

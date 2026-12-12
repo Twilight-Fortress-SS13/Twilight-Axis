@@ -14,7 +14,7 @@
 	a_intent = INTENT_HELP
 	d_intent = INTENT_PARRY
 	possible_mmb_intents = list(INTENT_SPECIAL, INTENT_JUMP, INTENT_KICK, INTENT_BITE)
-	cmode_music = 'sound/music/combat_weird.ogg'
+	cmode_music = sound("sound/music/combat_weird.ogg")
 	taints_loot = TRUE
 
 /mob/living/carbon/human/species/skeleton/npc

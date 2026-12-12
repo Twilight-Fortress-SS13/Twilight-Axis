@@ -32,6 +32,8 @@
 		devotion.holder = original
 		original.devotion = devotion
 	devotion = estranged_lux.vessel_devotion													// swap the devotion objs back around
+	regional_patron = estranged_lux.vessel_regional_patron // TA EDIT
+	patron_culture = estranged_lux.vessel_patron_culture // TA EDIT
 	patron = estranged_lux.vessel_patron														// and reset their patron
 	mind.transfer_to(original) 																	// then transfer the mind back
 	custom_descriptors[9] = estranged_lux.original_identity.custom_voice 						// reset the vessel's voice to the non-possessed one
@@ -98,6 +100,10 @@
 		return FALSE
 	dsoul.vessel_devotion = vessel.devotion
 	dsoul.vessel_patron = vessel.patron
+	dsoul.vessel_regional_patron = vessel.regional_patron // TA EDIT START
+	dsoul.vessel_patron_culture = vessel.patron_culture
+	vessel.regional_patron = regional_patron
+	vessel.patron_culture = patron_culture // TA EDIT END
 	vessel.patron = src.patron
 	if(devotion)					// this is nigh-useless for the case of hags specifically. however, given that this is a generic proc...
 		devotion.holder = vessel

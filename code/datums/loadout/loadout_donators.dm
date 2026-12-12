@@ -1,4 +1,4 @@
-//Donator Section
+/*//Donator Section
 
 // All these items are stored in the donator_fluff.dm in the azure modular folder for simplicity.
 // All should be subtypes of existing weapons/clothes/armor/gear, whatever, to avoid balance issues I guess. Idk, I'm not your boss.
@@ -1515,3 +1515,5 @@
 	name = "Donator Item - Stately Coat"
 	path = /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
 	ckeywhitelist = list("teoti")
+
+*/

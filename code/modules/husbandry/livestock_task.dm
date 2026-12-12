@@ -83,6 +83,8 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 		sibling.gender = adult.gender
 		sibling.tame = adult.tame
 		sibling.inherit_friends(adult)
+		if(adult.genetics && !ispath(adult.genetics)) // TA EDIT START
+			adult.genetics.copy_to(sibling) // TA EDIT END
 		var/datum/component/domestic_animal/sibling_animal = sibling.GetComponent(/datum/component/domestic_animal)
 		if(sibling_animal)
 			sibling_animal.tried_joining = TRUE
@@ -122,8 +124,14 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 	var/mob/living/simple_animal/pawn = animal.parent
 	var/list/born = list()
 	var/list/plurals = list()
-	for(var/i in 1 to animal.breed_counts * animal.profile.young_per_birth)
-		var/mob/living/simple_animal/child = pawn.give_birth()
+	var/mob/living/simple_animal/partner = pawn.find_breeding_partner() // TA EDIT START
+	var/birth_count = animal.breed_counts * animal.profile.young_per_birth
+	if(pawn.genetic_max_extra_litter > 0)
+		birth_count += animal.breed_counts * (pawn.get_genetic_litter_size(3) - 1)
+	for(var/i in 1 to birth_count)
+		if(animal.population_full())
+			break
+		var/mob/living/simple_animal/child = pawn.give_birth(partner) // TA EDIT END
 		if(!child)
 			continue
 		born[child.name]++

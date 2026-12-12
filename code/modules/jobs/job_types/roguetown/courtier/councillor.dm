@@ -20,10 +20,10 @@
 
 	give_bank_account = TRUE
 	noble_rank = NOBLE_RANK_PEER
-	min_pq = 1 //Probably a bad idea to have a complete newbie advising the monarch
+	min_pq = 5 //Probably a bad idea to have a complete newbie advising the monarch
 	max_pq = null
 	round_contrib_points = 2
-	cmode_music = 'sound/music/combat_noble.ogg'
+	cmode_music = sound("sound/music/combat_noble.ogg")
 	job_traits = list(TRAIT_NOBLE)
 	vice_restrictions = list(/datum/charflaw/mute, /datum/charflaw/unintelligible, /datum/charflaw/wanted) //Needs to use the throat - sometimes
 	job_subclasses = list(
@@ -165,7 +165,7 @@
 	belt = /obj/item/storage/belt/rogue/leather/plaquesilver
 	beltl = /obj/item/rogueweapon/scabbard/sheath/noble
 	cloak = /obj/item/clothing/cloak/half/azuria //What peak is it sire? what do you think it is?
-	id = /obj/item/clothing/ring/silver
+	id = /obj/item/scomstone/bad //TA EDIT
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
 		/obj/item/storage/keyring/manorbase = 1,
@@ -197,7 +197,7 @@
 	beltl = /obj/item/rogueweapon/scabbard/sheath/royal
 	neck = /obj/item/clothing/neck/roguetown/ornateamulet/noble
 	cloak = /obj/item/clothing/cloak/half/azuria //What peak is it sire? what do you think it is?
-	id = /obj/item/clothing/ring/gold
+	id = /obj/item/scomstone/bad //TA EDIT
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
 		/obj/item/storage/keyring/steward,
@@ -222,7 +222,7 @@
 	beltl = /obj/item/rogueweapon/scabbard/sheath/noble
 	beltr = /obj/item/quiver/arrows
 	cloak = /obj/item/clothing/cloak/half/azuria //What peak is it sire? what do you think it is?
-	id = /obj/item/clothing/ring/silver
+	id = /obj/item/scomstone/bad //TA EDIT
 	backpack_contents = list(
 		/obj/item/hunting_map/white_stag = 1,
 		/obj/item/hunting_map/boars = 1,
@@ -251,7 +251,7 @@
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold/noble
 	beltl = /obj/item/rogueweapon/scabbard/sheath/noble
 	cloak = /obj/item/clothing/cloak/half/azuria //What peak is it sire? what do you think it is?
-	id = /obj/item/clothing/ring/silver
+	id = /obj/item/scomstone/bad //TA EDIT
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
 		/obj/item/storage/keyring/manorbase = 1,

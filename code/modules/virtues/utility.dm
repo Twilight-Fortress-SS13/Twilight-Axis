@@ -6,7 +6,7 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 	ui_fa_icon = "crown"
 	restricted = TRUE
 	max_choices = 1
-	races = list(/datum/species/construct, /datum/species/dullahan)
+	races = list(/datum/species/construct, /datum/species/dullahan, /datum/species/ooze) //TA EDIT
 	added_traits = list(TRAIT_NOBLE, TRAIT_EXPERT_HUNTER)
 	added_skills = list(list(/datum/skill/misc/reading, 1, 6))
 	added_stashed_items = list("Hefty Coinpurse" = /obj/item/storage/belt/rogue/pouch/coins/virtuepouch)
@@ -87,6 +87,7 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 			if(NOTABLE_RESIDENCY)
 				ADD_TRAIT(recipient, TRAIT_RESIDENT, TRAIT_VIRTUE)
 				ADD_TRAIT(recipient, TRAIT_WELLKNOWN, TRAIT_VIRTUE)
+				recipient.mind?.special_items["Грамота горожанина"] = /obj/item/book/granter/resident_manuscript/commoner
 				if(recipient.mind)
 					for(var/X in (GLOB.peasant_positions + GLOB.burgher_positions + GLOB.retinue_positions + GLOB.garrison_positions + GLOB.noble_positions + GLOB.inquisition_positions))
 						for(var/datum/mind/MF in get_minds(X))
@@ -151,7 +152,7 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 	choice_costs = list(0, 0, 0, 2, 4)
 	extra_choices = list(
 	SOCIALITE_BEAUTIFUL,
-	SOCIALITE_MASSAGE,
+//	SOCIALITE_MASSAGE,
 	SOCIALITE_NUTCRACKER,
 	SOCIALITE_EMPATH,
 	SOCIALITE_PERFORMER,
@@ -190,6 +191,9 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 	..()
 	for(var/choice in picked_choices)
 		switch(choice)
+		//	if(SOCIALITE_MASSAGE)
+		//		if(recipient.mind)
+		//			recipient.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/massage)
 			if(SOCIALITE_BEAUTIFUL)
 				if(isdullahan(recipient))
 					ADD_TRAIT(recipient, TRAIT_BEAUTIFUL_UNCANNY, TRAIT_VIRTUE)
@@ -202,9 +206,6 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 				ADD_TRAIT(recipient, TRAIT_EMPATH, TRAIT_VIRTUE)
 			if(SOCIALITE_PERFORMER)
 				recipient.adjust_skillrank_up_to(/datum/skill/misc/music, SKILL_LEVEL_EXPERT, silent = TRUE)
-			if(SOCIALITE_MASSAGE)
-				if(recipient.mind)
-					recipient.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/massage)
 			else
 				recipient.mind.special_items[choice] = extra_choices[choice]
 
@@ -253,8 +254,9 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 		"Orcish" = /datum/language/orcish,
 		"Infernal" = /datum/language/hellspeak,
 		"Draconic" = /datum/language/draconic,
-		"Celestial" = /datum/language/celestial,
-		"Ranesheni" = /datum/language/raneshi,
+		"Valorian" = /datum/language/valorian, //TA EDIT
+		"Sama'glos" = /datum/language/raneshi, //TA EDIT
+		"Gyedzenese" = /datum/language/gyedzenese, //TA EDIT
 		"Grenzelhoftian" = /datum/language/grenzelhoftian,
 		"Kazengunese" = /datum/language/kazengunese,
 		"Lingyuese" = /datum/language/lingyuese,
@@ -334,7 +336,6 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 			else if(choice == "Alter Ego")
 				add_verb(recipient, /mob/living/carbon/human/proc/alterego_color)
 				add_verb(recipient, /mob/living/carbon/human/proc/alterego_voice)
-				add_verb(recipient, /mob/living/carbon/human/proc/alterego_bark)
 				add_verb(recipient, /mob/living/carbon/human/proc/alterego_looks)
 				add_verb(recipient, /mob/living/carbon/human/proc/alterego_swap)
 				recipient.AddComponent(/datum/component/alter_ego)
@@ -373,8 +374,7 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 /datum/virtue/utility/homesteader
 	name = "Pilgrim (-3 TRI)"
 	added_traits = list(TRAIT_HOMESTEAD_EXPERT)
-	softcap = TRUE
-	hardcapped_skills = list(/datum/skill/misc/athletics, /datum/skill/combat/knives)
+	softcap = FALSE // TA EDIT
 	desc= "As they say, 'hearth is where the heart is'. You are intimately familiar with the labors of lyfe, and have stowed away everything necessary to start anew: a hunting dagger, your trusty hoe, and a sack of assorted supplies."
 	ui_fa_icon = "house-fire"
 	triumph_cost = 3
@@ -482,9 +482,14 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 // DEVOTION NOTE - it'll be touching this later to add a bit more to it to justify the statnuke n its presence as a virtue over the quirk form. do not remove
 /datum/virtue/utility/feytouched
 	name = "Feybound"
+	// TA EDIT - ORIGINAL:
+	/*
 	desc = "A vessel or creation of the Mossmother, or perhaps a puppet of the past. You are sympathetic to the hag's cause. Your connection to the fey allows you to offer lux or bloated leechticks and traverse the roots, or pure lux to gain the bog's blessing, though your mortal form is frail (-1 INT, -2 STR). The hag is aware of you; your lux is corrupted. You may know of old events, but as the decades lengthen, so does your recollection of them fade. Choice between Pactbound (can receive 30 points of boons; not choosable by certain antags like lyckers) or Vessel (the hag can possess you; use the verb in the RoleUnique tab to toggle)."
+	*/
+	// ORIGINAL END
+	desc = "A vessel or creation of the Mossmother, or perhaps a puppet of the past. You are sympathetic to the hag's cause. Your connection to the fey allows you to offer lux or bloated leechticks and traverse the roots, or pure lux to gain the bog's blessing. The hag is aware of you; your lux is corrupted. You may know of old events, but as the decades lengthen, so does your recollection of them fade. You are limited when getting boons and can be vessel (the hag can possess you; use the verb in the RoleUnique tab to toggle)."
 	ui_fa_icon = "ghost"
-	added_stats = list(STATKEY_INT = -1, STATKEY_STR = -2)
+	// TA REMOVAL: added_stats = list(STATKEY_INT = -1, STATKEY_STR = -2)
 	added_traits = list(TRAIT_FEYBOUND)
 	added_skills = list(list(/datum/skill/misc/medicine, 1, 4),
 						list(/datum/skill/craft/alchemy, 1, 4)
@@ -495,6 +500,8 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 	..() // Apply traits, stats, and languages first
 	if(!recipient.mind)
 		return
+	// TA EDIT - ORIGINAL - We deletes feytouched, but makes feybound really useful, cuz it's sucks... Why vessel is even plus?:
+	/*
 	var/list/choices = list(
 		"Pactbound" = "In exchange for your service, you've received some of the hag's power. You gain a 30 point budget and can be given boons - but not cursed.",
 		"Vessel" = "Shirking personal power, you are bound much more tightly to service. The hag can possess you at will, allowing them to speak and act through you."
@@ -530,7 +537,13 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 			hag_message = "A familiar rhythm pulses in the roots... [recipient.real_name], a pactbound, is walking the lands this week."
 	else
 		hag_message = "A familiar rhythm pulses in the roots... [recipient.real_name] is walking the lands this week."
-
+	*/
+	// ORIGINAL END
+	GLOB.fey_vessels[recipient] = TRUE
+	var/hag_message = "A familiar rhythm pulses in the roots... [recipient.real_name], a feybound, is walking the lands this week."
+	add_verb(recipient, /mob/living/carbon/human/proc/toggle_vessel)
+	recipient.extra_boon_budget = 120
+	// TA EDIT END
 	for(var/mob/living/hag_mob in GLOB.active_hags)
 		var/datum/mind/hag_mind = hag_mob.mind
 		if(!hag_mind)

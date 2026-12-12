@@ -25,6 +25,8 @@
 		/datum/language/grenzelhoftian,
 		/datum/language/kazengunese,
 		/datum/language/lingyuese,
+		/datum/language/gyedzenese, //TA EDIT
+		/datum/language/valorian, //TA EDIT
 		/datum/language/otavan,
 		/datum/language/etruscan,
 		/datum/language/gronnic,
@@ -259,6 +261,8 @@
 		/mob/living/carbon/human/proc/emote_lizard_hiss,
 		/mob/living/carbon/human/proc/emote_lizard_squeal,
 		/mob/living/carbon/human/proc/emote_lizard_thump,
+		/mob/living/carbon/human/proc/emote_lmeow,	//TA EDIT ADD
+		/mob/living/carbon/human/proc/emote_cpurr,	//TA EDIT ADD
 	)
 
 /obj/item/organ/tongue/moth

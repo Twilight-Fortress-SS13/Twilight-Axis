@@ -101,9 +101,13 @@
 								if(GLOB.animal_to_undead[M])
 									if(prob(75))
 										M = GLOB.animal_to_undead[M]
-							var/mob/living/spawned = new M(T)
-							var/datum/component/domestic_animal/domestic = spawned.GetComponent(/datum/component/domestic_animal)
-							domestic?.fatten_all()
+							if(istype(src, /obj/item/bait/bloody) && M == /mob/living/simple_animal/hostile/retaliate/rogue/wolf && prob(20)) // TA EDIT START
+								for(var/wolf_family_type in get_wolf_family_types())
+									new wolf_family_type(T)
+							else
+								var/mob/living/spawned = new M(T)
+								var/datum/component/domestic_animal/domestic = spawned.GetComponent(/datum/component/domestic_animal)
+								domestic?.fatten_all() // TA EDIT END
 							if(refund_bag)
 								if(prob(66))
 									new /obj/item/storage/roguebag/crafted(T)

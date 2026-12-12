@@ -8,6 +8,7 @@
 #define NOTICEBOARD_NAME_MAX_LENGTH 50
 #define NOTICEBOARD_ROLE_MAX_LENGTH 50
 
+//TA EDIT: added Vizier, Sultan
 #define NOTICEBOARD_LISTING_ROLES list( \
 	"Bathmaster", \
 	"Merchant", \
@@ -16,6 +17,8 @@
 	"Keeper", \
 	"Steward", \
 	"Grand Duke", \
+	"Vizier", \
+	"Sultan", \
 	"Guildmaster", \
 	"Head Physician", \
 )
@@ -27,6 +30,7 @@
 	"Sergeant", \
 	"Orthodoxist", \
 	"Absolver", \
+	"Ordinator", /* TA EDIT */ \
 	"Marshal", \
 	"Hand", \
 	"Grand Duke", \

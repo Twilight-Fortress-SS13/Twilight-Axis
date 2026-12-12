@@ -7,6 +7,8 @@
 	experimental_inhand = TRUE
 	alternate_worn_layer = NECK_LAYER
 	var/overarmor
+	equip_delay_self = 2.5 SECONDS
+	unequip_delay_self = 2.5 SECONDS
 
 /obj/item/clothing/neck/roguetown/MiddleClick(mob/user, params)
 	. = ..()
@@ -35,6 +37,8 @@
 	adjustable = CAN_CADJUST
 	toggle_icon_state = TRUE
 	sewrepair = TRUE
+	equip_delay_self = 3 SECONDS
+	unequip_delay_self = 3 SECONDS
 
 
 /obj/item/clothing/neck/roguetown/coif/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state = null, female = FALSE, customi = null, sleeveindex, boobed_overlay = FALSE, icon/clip_mask = null)
@@ -72,6 +76,8 @@
 	adjustable = CAN_CADJUST
 	toggle_icon_state = TRUE
 	sewrepair = TRUE
+	equip_delay_self = 3.5 SECONDS
+	unequip_delay_self = 3.5 SECONDS
 
 /obj/item/clothing/neck/roguetown/coif/heavypadding
 	name = "heavy padded coif"
@@ -88,6 +94,8 @@
 	adjustable = CAN_CADJUST
 	toggle_icon_state = TRUE
 	sewrepair = TRUE
+	equip_delay_self = 4 SECONDS
+	unequip_delay_self = 4 SECONDS
 
 /obj/item/clothing/neck/roguetown/coif/heavypadding/AdjustClothes(mob/user)
 	if(loc == user)
@@ -137,6 +145,8 @@
 	max_integrity = ARMOR_INT_SIDE_HARDLEATHER + ARMOR_INT_SIDE_COVERAGE_BONUS
 	salvage_result = /obj/item/natural/hide/cured
 	salvage_amount = 1
+	equip_delay_self = 4 SECONDS
+	unequip_delay_self = 4 SECONDS
 
 /obj/item/clothing/neck/roguetown/chaincoif
 	name = "chain coif"
@@ -158,6 +168,8 @@
 	anvilrepair = /datum/skill/craft/armorsmithing
 	smeltresult = /obj/item/ingot/steel
 	dynamic_hair_suffix = "+generic"
+	equip_delay_self = 5 SECONDS // TA EDIT
+	unequip_delay_self = 5 SECONDS // TA EDIT
 
 /obj/item/clothing/neck/roguetown/chaincoif/ComponentInitialize()
 	AddComponent(/datum/component/adjustable_clothing, NECK, null, null, "sound/foley/equip/chain_equip.ogg", null, (UPD_HEAD|UPD_MASK|UPD_NECK))	//Chain coif.
@@ -281,6 +293,8 @@
 	resistance_flags = FIRE_PROOF
 	body_parts_covered = NECK|MOUTH|NOSE|HAIR|EARS|HEAD
 	adjustable = CAN_CADJUST
+	equip_delay_self = 6 SECONDS
+	unequip_delay_self = 6 SECONDS
 
 /obj/item/clothing/neck/roguetown/chaincoif/full/AdjustClothes(mob/user)
 	if(loc == user)
@@ -336,6 +350,8 @@
 	adjustable = CAN_CADJUST
 	toggle_icon_state = TRUE
 	blocksound = PLATEHIT
+	equip_delay_self = 6 SECONDS
+	unequip_delay_self = 6 SECONDS
 
 /obj/item/clothing/neck/roguetown/bevor/ComponentInitialize()
 	AddComponent(/datum/component/adjustable_clothing, NECK, null, null, "sound/items/visor.ogg", null, (UPD_HEAD|UPD_MASK|UPD_NECK)) // adjustable falling buffe for the bevor
@@ -374,6 +390,8 @@
 	slot_flags = ITEM_SLOT_NECK
 	body_parts_covered = NECK
 	blocksound = PLATEHIT
+	equip_delay_self = 6 SECONDS
+	unequip_delay_self = 6 SECONDS
 
 /obj/item/clothing/neck/roguetown/gorget/ComponentInitialize()
 	AddComponent(/datum/component/armour_filtering/negative, TRAIT_FENCERDEXTERITY)
@@ -445,6 +463,8 @@
 	color = "#5058c1"
 	detail_color = "#e98738"
 	var/picked = FALSE
+	equip_delay_self = 8 SECONDS
+	unequip_delay_self = 8 SECONDS
 
 /obj/item/clothing/neck/roguetown/fencerguard/attack_right(mob/user)
 	..()
@@ -489,6 +509,8 @@
 	smeltresult = /obj/item/ingot/steel
 	max_integrity = ARMOR_INT_SIDE_STEEL + ARMOR_INT_SIDE_COVERAGE_BONUS
 	icon_state = "sgorget"
+	equip_delay_self = 8 SECONDS
+	unequip_delay_self = 8 SECONDS
 
 /obj/item/clothing/neck/roguetown/gorget/gold
 	name = "golden gorget"
@@ -601,7 +623,7 @@
 
 /obj/item/clothing/neck/roguetown/psicross/reform
 	name = "reformist psycross"
-	desc = "'It occured to me that our God had left us, but not our ability to endure hardship. We shall make something out of this world, I said, before we pass onto the next.'"
+	desc = "'It matters not whether Psydon is alive or has been slain by the Archenemy—for the gods, life and death do not hold the same meaning as they do for mortals, and the Almighty Father's influence on the world endures so long as there are those who believe in Him.'" //TA EDIT
 	sellprice = 0	//Heresy of the highest order. Unless...
 	icon_state = "reformistcross"
 
@@ -862,7 +884,7 @@
 
 /obj/item/clothing/neck/roguetown/psicross/noc/g
 	name = "golden amulet of Noc"
-	desc = "His sister's radiance would mean nothing without comparison - or more importantly, the capacity to compare at all."
+	desc = "Her sister's radiance would mean nothing without comparison - or more importantly, the capacity to compare at all." //TA EDIT
 	icon_state = "noc_g"
 	resistance_flags = FIRE_PROOF
 
@@ -1318,14 +1340,14 @@
 	desc = "A old reminder. A lighter version often used more as a status symbol for slaves. Then and now."
 	icon_state = "iwolfcollaralt"
 
-/obj/item/clothing/neck/roguetown/collar/bell_collar
+/* /obj/item/clothing/neck/roguetown/collar/bell_collar TA EDIT START
 	name = "bell collar"
 	desc = "A band of leather with a bell that protects the local zads from the local catfolk."
 	icon_state = "bell_collar"
 
 /obj/item/clothing/neck/roguetown/collar/bell_collar/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_JINGLE_BELLS)
+	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_JINGLE_BELLS) */ // TA EDIT END
 
 /obj/item/clothing/neck/roguetown/collar/feldcollar
 	name = "feldsher's collar"

@@ -23,6 +23,7 @@
 	var/heraldry_preview = null
 	var/heraldry_x_offset = 0
 	var/heraldry_y_offset = 0
+	var/bullet_damage_mult = 1 //TA EDIT
 	parrysound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
 	parrysound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
 	max_integrity = 100
@@ -63,6 +64,26 @@
 		var/obj/projectile/P = hitby
 		if(P?.firer)
 			attacker = P.firer
+		if(istype(P, /obj/projectile/bullet) && P.flag == "bullet") //TA EDIT START
+			var/obj/projectile/bullet/B = P
+			if(attacker && istype(attacker))
+				if (!owner.can_see_cone(attacker))
+					return FALSE
+				if(obj_broken)
+					return FALSE
+				if((owner.client?.chargedprog == 100 && owner.used_intent?.tranged) || prob(coverage))
+					if(bullet_damage_mult == 0)
+						owner.visible_message(span_danger("[owner] expertly blocks [hitby] with [src]!"))
+						src.take_damage(floor(damage / 4))
+						return TRUE
+					else
+						src.take_damage(floor(damage / 6))
+						B.damage = floor(B.damage * bullet_damage_mult)
+						if(B.secondary_damage)
+							B.secondary_damage = floor(B.secondary_damage * bullet_damage_mult)
+						owner.visible_message(span_danger("[src] is pierced by [hitby]!"))
+						return FALSE
+			return FALSE //TA EDIT END
 	if(attacker && istype(attacker))
 		if (!owner.can_see_cone(attacker))
 			return FALSE
@@ -123,6 +144,7 @@
 	hitsound = list('sound/combat/parry/shield/metalshield (1).ogg')
 
 /obj/item/rogueweapon/shield/wood
+	bullet_damage_mult = 0.7 // TA EDIT
 	name = "wooden shield"
 	desc = "A sturdy wooden shield. Will block anything you can imagine."
 	icon_state = "woodsh"
@@ -356,6 +378,7 @@
 	var/swapped = FALSE
 	wdefense = 10
 	coverage = 55
+	bullet_damage_mult = 0 //TA EDIT
 	parrysound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
 	max_integrity = 280
 	anvilrepair = /datum/skill/craft/weaponsmithing
@@ -403,6 +426,7 @@
 				return list("shrink" = 0.6,"sx" = 1,"sy" = 4,"nx" = 1,"ny" = 2,"wx" = 3,"wy" = 3,"ex" = -3,"ey" = 3,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
 
 /obj/item/rogueweapon/shield/tower/metal
+	bullet_damage_mult = 0 // TA EDIT
 	name = "kite shield"
 	desc = "A kite-shaped steel shield. Reliable and sturdy."
 	icon_state = "kitesh"
@@ -566,6 +590,7 @@
 	possible_item_intents = list(SHIELD_BASH_METAL, SHIELD_BLOCK, SHIELD_SMASH_METAL)
 	wdefense = 9
 	coverage = 10
+	bullet_damage_mult = 0.6 //TA EDIT
 	attacked_sound = list('sound/combat/parry/shield/metalshield (1).ogg','sound/combat/parry/shield/metalshield (2).ogg','sound/combat/parry/shield/metalshield (3).ogg')
 	parrysound = list('sound/combat/parry/shield/metalshield (1).ogg','sound/combat/parry/shield/metalshield (2).ogg','sound/combat/parry/shield/metalshield (3).ogg')
 	max_integrity = 130
@@ -629,6 +654,7 @@
 	smeltresult = /obj/item/ingot/blacksteel
 
 /obj/item/rogueweapon/shield/heater
+	bullet_damage_mult = 0.7 // TA EDIT
 	name = "heater shield"
 	desc = "A sturdy wood and leather shield. Made to not be too encumbering while still providing good protection."
 	icon_state = "heatersh"
@@ -651,6 +677,7 @@
 				return list("shrink" = 0.6,"sx" = 1,"sy" = 4,"nx" = 1,"ny" = 2,"wx" = 3,"wy" = 3,"ex" = -3,"ey" = 3,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
 
 /obj/item/rogueweapon/shield/iron
+	bullet_damage_mult = 0.5 // TA EDIT
 	name = "iron shield"
 	desc = "A heavy iron shield. It's cheaper than steel, but more encumbering."
 	icon_state = "ironsh"
@@ -701,6 +728,7 @@
 #undef SHIELD_BANG_COOLDOWN
 
 /obj/item/rogueweapon/shield/bronze
+	bullet_damage_mult = 0.55 // TA EDIT
 	name = "hoplon shield"
 	desc = "The finest companion to a javelin, gladius, and warclub; a thick-yet-sturdy shield of bronze."
 	icon_state = "bronzeshield"
@@ -766,6 +794,7 @@
 	throwforce = 10
 	dropshrink = 0.8
 	coverage = 60
+	bullet_damage_mult = 0.7 //TA EDIT
 	attacked_sound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
 	parrysound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
 	max_integrity = 200
@@ -850,3 +879,4 @@
 	possible_item_intents = list(/datum/intent/shield/bash/metal, /datum/intent/shield/block, /datum/intent/mace/smash/shield/metal, /datum/intent/effect/daze)
 	minstr = 11
 	wdefense = 13
+

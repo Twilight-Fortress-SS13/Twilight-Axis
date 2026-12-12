@@ -292,6 +292,8 @@
 	job = target.job
 	advjob = target.advjob
 	patron = target.patron
+	regional_patron = target.regional_patron // TA EDIT
+	patron_culture = target.patron_culture // TA EDIT
 	political_faction = target.political_faction
 	noble_rank = target.noble_rank
 	pronouns = target.pronouns

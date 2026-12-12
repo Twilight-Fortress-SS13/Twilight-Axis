@@ -372,6 +372,8 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	losing_animals = FALSE
 	var/mob/living/simple_animal/single = spawn_member()
 	single.tame = pawn.tame
+	if(pawn.owner && !single.gallops) // TA EDIT START
+		single.assign_livestock_owner(pawn.owner) // TA EDIT END
 	var/datum/component/domestic_animal/single_animal = single.GetComponent(/datum/component/domestic_animal)
 	if(single_animal)
 		single_animal.tried_joining = TRUE
@@ -578,10 +580,17 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		add_food(units)
 
 /datum/component/domestic_animal/proc/task_food(datum/livestock_task/task)
-	return tasks[task.type][LIVESTOCK_TASK_FOOD]
+	var/mob/living/simple_animal/pawn = parent // TA EDIT START
+	return max(0, round(tasks[task.type][LIVESTOCK_TASK_FOOD] * pawn.genetic_food_consumption_multiplier)) // TA EDIT END
 
 /datum/component/domestic_animal/proc/task_time(datum/livestock_task/task)
-	return tasks[task.type][LIVESTOCK_TASK_TIME]
+	var/mob/living/simple_animal/pawn = parent // TA EDIT START
+	var/time = tasks[task.type][LIVESTOCK_TASK_TIME]
+	if(istype(task, /datum/livestock_task/reproduce) && !istype(task, /datum/livestock_task/reproduce/lay_eggs))
+		return max(10 SECONDS, time * pawn.genetic_breed_multiplier)
+	if(istype(task, /datum/livestock_task/produce))
+		return max(10 SECONDS, time / max(0.1, pawn.genetic_production_multiplier))
+	return time // TA EDIT END
 
 /datum/component/domestic_animal/proc/task_output(datum/livestock_task/task)
 	return profile.task_output(task.type)
@@ -807,6 +816,8 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	var/mob/living/simple_animal/other_pawn = other.parent
 	if(other_pawn.gender != pawn.gender || other_pawn.adult_growth != pawn.adult_growth || other_pawn.stat || other_pawn.client)
 		return FALSE
+	if(pawn.owner != other_pawn.owner || pawn.GetComponent(/datum/component/leash) || other_pawn.GetComponent(/datum/component/leash)) // TA EDIT START
+		return FALSE // TA EDIT END
 	return !other_pawn.buckled && !other_pawn.has_buckled_mobs() && !other_pawn.ssaddle && !other_pawn.bbarding && !other_pawn.ccaparison
 
 /datum/component/domestic_animal/proc/can_lead_herd()
@@ -914,7 +925,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	max_food_unit = profile.max_food_unit * count
 	food_unit = min(food_unit, max_food_unit)
 	fleece = min(fleece, max_fleece())
-	pawn.maxHealth = initial(pawn.maxHealth) * count
+	pawn.maxHealth = max(5, round(initial(pawn.maxHealth) * pawn.genetic_health_multiplier)) * count // TA EDIT
 	pawn.updatehealth()
 	var/attack_delay = 1 / (1 + LIVESTOCK_HERD_ATTACK_SPEED_PER_DOUBLING * log(2, count))
 	pawn.next_move_modifier *= attack_delay / herd_attack_delay
@@ -942,7 +953,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	var/mob/living/simple_animal/pawn = parent
 	if(count <= 1 || losing_animals || pawn.stat == DEAD)
 		return
-	var/per_animal = initial(pawn.maxHealth)
+	var/per_animal = max(5, round(initial(pawn.maxHealth) * pawn.genetic_health_multiplier)) // TA EDIT
 	var/lost = 0
 	while(count - lost > 1 && pawn.health <= per_animal * (count - lost - 1))
 		lost++
@@ -987,6 +998,8 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	member.gender = pawn.gender
 	member.adult_growth = pawn.adult_growth
 	member.inherit_friends(pawn)
+	if(pawn.genetics && !ispath(pawn.genetics)) // TA EDIT START
+		pawn.genetics.copy_to(member) // TA EDIT END
 	var/datum/component/domestic_animal/member_animal = member.GetComponent(/datum/component/domestic_animal)
 	member_animal?.set_brand(brand)
 	if(look)

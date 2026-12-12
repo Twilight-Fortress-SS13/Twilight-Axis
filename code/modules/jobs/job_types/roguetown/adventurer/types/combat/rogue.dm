@@ -4,7 +4,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/adventurer/rogue
-	cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
+	cmode_music = sound("sound/music/cmode/adventurer/combat_outlander3.ogg")
 	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_SEEPRICES, TRAIT_GRAVEROBBER)
 	category_tags = list(CTAG_ADVENTURER, CTAG_COURTAGENT, CTAG_LICKER_WRETCH)
 	townie_contract_gate_exempt = TRUE
@@ -34,6 +34,7 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/stealing = SKILL_LEVEL_JOURNEYMAN, // TA EDIT
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/traps = SKILL_LEVEL_JOURNEYMAN,
 	)
@@ -80,8 +81,8 @@
 	tutorial = "You are a scoundrel and a thief. A master in getting into places you shouldn't be and taking things that aren't rightfully yours."
 	outfit = /datum/outfit/job/roguetown/adventurer/thief
 	subclass_languages = list(/datum/language/thievescant)
-	cmode_music = 'sound/music/cmode/antag/combat_cutpurse.ogg'
-	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_DARKVISION) //intended to be the only adv rogue that gets darkvision 4 free
+	cmode_music = sound("sound/music/cmode/antag/combat_cutpurse.ogg")
+	traits_applied = list(TRAIT_DODGEEXPERT)
 	subclass_stats = list(
 		STATKEY_STR = -1,
 		STATKEY_INT = 1,
@@ -95,7 +96,7 @@
 		"Wax Putty II" = /obj/item/waxputty,
 		"Wax Putty III" = /obj/item/waxputty,
 	)
-	subclass_choices = list()
+	subclass_choices = list(/datum/class_choice/ta_adventurer_thief_tools) // TA EDIT
 	subclass_skills = list(
 		/datum/skill/misc/tracking = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
@@ -107,6 +108,7 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_LEGENDARY,
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/stealing = SKILL_LEVEL_EXPERT, // TA EDIT
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_EXPERT,
 		/datum/skill/craft/traps = SKILL_LEVEL_EXPERT,
 	)
@@ -131,28 +133,12 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1
 		)
-	if(H.mind)
-		var/tools = list("Water arrows","Climbing Gear","Beltpack + Padded Mask")
-		var/tools_choice = tgui_input_list(H, "Choose your tools of trade.", "A GLIMMER IN THE NITE", tools)
-		switch(tools_choice)
-			if("Water arrows") //we really need to buff water arrows
-				beltl = /obj/item/quiver/Warrows
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_APPRENTICE, TRUE) // keep it low, we're not a ranger
-				cloak = /obj/item/clothing/cloak/raincloak/mortus
-			if("Climbing Gear")
-				backr = /obj/item/clothing/climbing_gear
-				cloak = /obj/item/clothing/cloak/raincloak/mortus
-			if("Beltpack + Padded Mask")
-				cloak = /obj/item/storage/backpack/rogue/satchel/beltpack
-				mask = /obj/item/clothing/mask/rogue/facemask/padded
-				head = /obj/item/clothing/head/roguetown/roguehood/black
 
 /datum/advclass/rogue/bard
 	name = "Bard"
 	tutorial = "You make your fortune in brothels, flop houses, and taverns – gaining fame for your songs and legends. If there is any truth to them, that is."
 	outfit = /datum/outfit/job/roguetown/adventurer/bard
-	cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
+	cmode_music = sound("sound/music/cmode/adventurer/combat_outlander3.ogg")
 	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_GOODLOVER, TRAIT_EMPATH)
 	subclass_stats = list(
 		STATKEY_INT = 2,
@@ -175,6 +161,7 @@
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/stealing = SKILL_LEVEL_JOURNEYMAN, // TA EDIT
 		/datum/skill/misc/music = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/traps = SKILL_LEVEL_APPRENTICE,
@@ -209,7 +196,7 @@
 	name = "Swashbuckler"
 	tutorial = "You are a daring rogue of the seas! Swashbucklers wield agile swordplay and acrobatic prowess - fighting dirty to outmaneuver foes with flair."
 	outfit = /datum/outfit/job/roguetown/adventurer/swashbuckler
-	cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
+	cmode_music = sound("sound/music/cmode/adventurer/combat_outlander3.ogg")
 	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_NUTCRACKER, TRAIT_LEAPER)
 	subclass_virtues = list(
 		/datum/virtue/combat/guarded
@@ -234,6 +221,7 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/stealing = SKILL_LEVEL_JOURNEYMAN, // TA EDIT
 		/datum/skill/misc/music = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/traps = SKILL_LEVEL_APPRENTICE,
@@ -265,7 +253,7 @@
 	name = "Antiquarian"
 	tutorial = "Your scholarship and connections allow you to find wealth where others do not care to look. You're unpracticed in direct combat, but knowledge and preparation leaves a few tricks up your sleeve."
 	outfit = /datum/outfit/job/roguetown/adventurer/antiquarian
-	cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
+	cmode_music = sound("sound/music/cmode/adventurer/combat_outlander3.ogg")
 	traits_applied = list(TRAIT_SEEPRICES, TRAIT_GRAVEROBBER, TRAIT_INTELLECTUAL, TRAIT_ALCHEMY_EXPERT)
 	category_tags = list(CTAG_ADVENTURER, CTAG_COURTAGENT)
 	subclass_choices = list(
@@ -379,3 +367,14 @@
 		"Rosa Ring" = list("patron" = /datum/patron/inhumen/baotha, "id" = /obj/item/clothing/ring/griefflower),
 		"Ring of Wisdom" = /obj/item/clothing/ring/statamythortz/antiquarian, //same effect but nearly worthless instead of 222 mammons
 	)
+
+// TA EDIT START
+
+/datum/class_choice/ta_adventurer_thief_tools
+	name = "Tools"
+	options = list(
+		"Water arrows" = list("beltl" = /obj/item/quiver/Warrows, "backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow, "skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE), "cloak" = /obj/item/clothing/cloak/raincloak/mortus),
+		"Climbing Gear" = list("backr" = /obj/item/clothing/climbing_gear, "cloak" = /obj/item/clothing/cloak/raincloak/mortus),
+		"Beltpack + Padded Mask" = list("cloak" = /obj/item/storage/backpack/rogue/satchel/beltpack, "mask" = /obj/item/clothing/mask/rogue/facemask/padded, "head" = /obj/item/clothing/head/roguetown/roguehood/black),
+	)
+// TA EDIT END

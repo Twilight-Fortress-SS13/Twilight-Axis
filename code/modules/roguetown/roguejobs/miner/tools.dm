@@ -13,7 +13,7 @@
 	max_integrity = 400
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_BACK
 	toolspeed = 1
-	associated_skill = /datum/skill/labor/mining
+	associated_skill = null
 	smeltresult = /obj/item/ingot/iron
 	grid_width = 64
 	grid_height = 64

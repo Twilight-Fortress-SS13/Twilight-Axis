@@ -101,7 +101,7 @@
 			return
 	if(user)
 		friends |= user
-	..()
+	..(user) // TA EDIT
 
 /mob/living/simple_animal/hostile/retaliate/rogue/Life()
 	. = ..()
@@ -115,6 +115,14 @@
 		else
 			if(prob(2)) //Plays an idle sound
 				emote("idle")
+
+			if(!GetComponent(/datum/component/domestic_animal) && !client && !ckey) // TA EDIT START
+				if(adult_growth)
+					growth_prog += 0.5
+					if(growth_prog >= 100 && grow_up())
+						return
+				else if(childtype)
+					make_babies() // TA EDIT END
 
 /mob/living/simple_animal/hostile/retaliate/rogue/attackby(obj/item/O, mob/user, params)
 	if(!stat && istype(O, /obj/item/reagent_containers/glass))

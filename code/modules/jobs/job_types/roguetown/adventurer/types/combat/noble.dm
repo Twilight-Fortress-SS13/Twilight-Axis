@@ -35,6 +35,7 @@
 	extra_context = "This subclass has different regional loadouts with some locked behind species (drow), your skills + traits + stats further differ based on proficiency picked."
 	subclass_choices = list(
 		/datum/class_choice/noble_style,
+		/datum/class_choice/ta_gronn_talisman/noble, // TA EDIT
 		/datum/class_choice/noble_proficiency,
 		/datum/class_choice/noble_crown,
 	)
@@ -301,6 +302,10 @@
 			H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/warrior] //Barbaric nobles
 			H.dna.species.soundpack_f = GLOB.voice_packs[/datum/voicepack/female/warrior]
 			outfit.neck = H.patron ? gronn_necks[H.patron.type] : null //fallback is nothing, heretic
+			if(istype(H.patron, /datum/patron/inhumen/zizo)) // TA EDIT START
+				if(H.get_gronn_amulet())
+					outfit.neck = H.get_gronn_amulet()
+			// TA EDIT END
 		if("Naledi")
 			outfit.change_origin(H, /datum/virtue/origin/naledi) //so you get the mask pick + it just makes sense.
 

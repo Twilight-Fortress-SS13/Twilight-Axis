@@ -1,8 +1,74 @@
+// TA EDIT
 import { useEffect, useMemo, useState } from 'react';
 import { resolveAsset } from 'tgui/assets';
 import { useBackend } from 'tgui/backend';
+import { sanitizeText } from 'tgui/sanitize';
 import { Box, Button, Image, Section, Stack } from 'tgui-core/components';
 import type { ExaminePanelData } from './data';
+
+const isValidAssetValue = (value?: string | null) =>
+  !!value && value !== '0' && value !== '00';
+
+const sanitizeMarkupValue = (value?: string | null) => {
+  if (!value || value === '0' || value === '00') {
+    return '';
+  }
+  return value;
+};
+
+const ExamineMarkup = ({ text }: { text: string }) => {
+  const html = sanitizeText(text, false, [
+    'a',
+    'b',
+    'blockquote',
+    'br',
+    'center',
+    'code',
+    'del',
+    'div',
+    'em',
+    'font',
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'hr',
+    'i',
+    'li',
+    'ol',
+    'p',
+    'pre',
+    's',
+    'span',
+    'strong',
+    'u',
+    'ul',
+  ]);
+  return (
+    <Box>
+      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
+      <span className="Chat" dangerouslySetInnerHTML={{ __html: html }} />
+    </Box>
+  );
+};
+
+// TA EDIT START
+const ExamineMedia = ({ url }: { url: string }) => {
+  if (/\.mp4(?:[?#]|$)/i.test(url)) {
+    return (
+      <video
+        src={url}
+        controls
+        preload="metadata"
+        style={{ maxWidth: '100%' }}
+      />
+    );
+  }
+  return <Image fixBlur={false} maxWidth="100%" src={url} />;
+};
+// TA EDIT END
 
 export const FlavorTextPage = () => {
   const { data } = useBackend<ExaminePanelData>();
@@ -17,61 +83,67 @@ export const FlavorTextPage = () => {
     is_naked,
     ooc_extra_image,
     nsfw_ooc_extra_image,
+    nsfw_examine_always,
   } = data;
+
   const [oocNotesIndex, setOocNotesIndex] = useState('SFW');
   const [flavorTextIndex, setFlavorTextIndex] = useState('SFW');
-  const canViewNsfwFlavorText = is_naked && !!flavor_text_nsfw;
 
+  const safeHeadshot = isValidAssetValue(headshot) ? headshot : null;
+  const safeFlavorText = sanitizeMarkupValue(flavor_text);
+  const safeFlavorTextNsfw = sanitizeMarkupValue(flavor_text_nsfw);
+  const safeOocNotes = sanitizeMarkupValue(ooc_notes);
+  const safeOocNotesNsfw = sanitizeMarkupValue(ooc_notes_nsfw);
+  const canShowNsfwFlavor =
+    (Boolean(safeFlavorTextNsfw) || // TA EDIT START
+      isValidAssetValue(nsfw_ooc_extra_image)) &&
+    Boolean(is_naked || nsfw_examine_always); // TA EDIT END
+
+  // TA EDIT START
   useEffect(() => {
-    if (flavorTextIndex === 'NSFW' && !canViewNsfwFlavorText) {
+    if (flavorTextIndex === 'NSFW' && !canShowNsfwFlavor) {
       setFlavorTextIndex('SFW');
     }
-  }, [canViewNsfwFlavorText, flavorTextIndex]);
-
-  const flavorHTML = useMemo(
-    () => ({
-      __html: `<span className='Chat'>${flavor_text}</span>`,
-    }),
-    [flavor_text],
-  );
-
-  const nsfwHTML = useMemo(
-    () => ({
-      __html: `<span className='Chat'>${flavor_text_nsfw}</span>`,
-    }),
-    [flavor_text_nsfw],
-  );
-
-  const oocHTML = useMemo(
-    () => ({
-      __html: `<span className='Chat'>${ooc_notes}</span>`,
-    }),
-    [ooc_notes],
-  );
-
-  const oocnsfwHTML = useMemo(
-    () => ({
-      __html: `<span className='Chat'>${ooc_notes_nsfw}</span>`,
-    }),
-    [ooc_notes_nsfw],
-  );
+  }, [canShowNsfwFlavor, flavorTextIndex]);
+  // TA EDIT END
 
   return (
     <Stack fill>
       <Stack fill vertical>
         <Stack.Item align="center">
-          <img src={resolveAsset(headshot)} width="350px" height="350px" />
+          {safeHeadshot ? (
+            <img
+              src={resolveAsset(safeHeadshot)}
+              width="350px"
+              height="350px"
+            />
+          ) : (
+            <Box
+              width="350px"
+              height="350px"
+              align="center"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+              color="gray"
+            >
+              No headshot available.
+            </Box>
+          )}
         </Stack.Item>
         <Stack.Item align="center">
-          {artist_credit && (artist_link ?
-            <a href={artist_link}><Button tooltip={artist_link} width="350px">
-              Headshot by {artist_credit}
-            </Button></a>
-            :
-            <Button width="350px">
-              Headshot by {artist_credit}
-            </Button>
-          )}
+          {artist_credit &&
+            (artist_link ? (
+              <a href={artist_link}>
+                <Button tooltip={artist_link} width="350px">
+                  Headshot by {artist_credit}
+                </Button>
+              </a>
+            ) : (
+              <Button width="350px">Headshot by {artist_credit}</Button>
+            ))}
         </Stack.Item>
         <Stack.Item grow>
           <Stack fill>
@@ -94,7 +166,7 @@ export const FlavorTextPage = () => {
                     </Button>
                     <Button
                       selected={oocNotesIndex === 'NSFW'}
-                      disabled={!ooc_notes_nsfw}
+                      disabled={!safeOocNotesNsfw}
                       bold={oocNotesIndex === 'NSFW'}
                       onClick={() => setOocNotesIndex('NSFW')}
                       textAlign="center"
@@ -105,19 +177,25 @@ export const FlavorTextPage = () => {
                   </>
                 }
               >
-                {oocNotesIndex === 'SFW' && (
-                  // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
-                  <Box dangerouslySetInnerHTML={oocHTML} />
-                )}
-                {oocNotesIndex === 'NSFW' && (
-                  // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
-                  <Box dangerouslySetInnerHTML={oocnsfwHTML} />
-                )}
+                {oocNotesIndex === 'SFW' &&
+                  (safeOocNotes ? (
+                    <ExamineMarkup text={safeOocNotes} />
+                  ) : (
+                    <Box color="gray">No OOC notes available.</Box>
+                  ))}
+
+                {oocNotesIndex === 'NSFW' &&
+                  (safeOocNotesNsfw ? (
+                    <ExamineMarkup text={safeOocNotesNsfw} />
+                  ) : (
+                    <Box color="gray">No NSFW OOC notes available.</Box>
+                  ))}
               </Section>
             </Stack.Item>
           </Stack>
         </Stack.Item>
       </Stack>
+
       <Stack.Item grow>
         <Section
           scrollable
@@ -137,7 +215,7 @@ export const FlavorTextPage = () => {
               </Button>
               <Button
                 selected={flavorTextIndex === 'NSFW'}
-                disabled={!canViewNsfwFlavorText}
+                disabled={!canShowNsfwFlavor}
                 bold={flavorTextIndex === 'NSFW'}
                 onClick={() => setFlavorTextIndex('NSFW')}
                 textAlign="center"
@@ -150,27 +228,27 @@ export const FlavorTextPage = () => {
         >
           {flavorTextIndex === 'SFW' && (
             <>
-              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
-              <Box dangerouslySetInnerHTML={flavorHTML} />
-              {ooc_extra_image && (
+              <ExamineMarkup text={safeFlavorText} />
+              {/* TA EDIT START */}
+              {isValidAssetValue(ooc_extra_image) && (
                 <Box mt={1} textAlign="center">
-                  <Image maxWidth="100%" src={resolveAsset(ooc_extra_image)} />
+                  <ExamineMedia url={ooc_extra_image} />
                 </Box>
               )}
+              {/* TA EDIT END */}
             </>
           )}
+
           {flavorTextIndex === 'NSFW' && (
             <>
-              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
-              <Box dangerouslySetInnerHTML={nsfwHTML} />
-              {canViewNsfwFlavorText && nsfw_ooc_extra_image && (
+              <ExamineMarkup text={safeFlavorTextNsfw} />
+              {/* TA EDIT START */}
+              {canShowNsfwFlavor && isValidAssetValue(nsfw_ooc_extra_image) && (
                 <Box mt={1} textAlign="center">
-                  <Image
-                    maxWidth="100%"
-                    src={resolveAsset(nsfw_ooc_extra_image)}
-                  />
+                  <ExamineMedia url={nsfw_ooc_extra_image} />
                 </Box>
               )}
+              {/* TA EDIT END */}
             </>
           )}
         </Section>
@@ -181,65 +259,86 @@ export const FlavorTextPage = () => {
 
 export const ImageGalleryPage = () => {
   const { data } = useBackend<ExaminePanelData>();
-  const { img_gallery, nsfw_img_gallery, is_naked } = data;
-  const [galleryIndex, setGalleryIndex] = useState('SFW');
-  const canViewNsfwGallery = is_naked && nsfw_img_gallery.length > 0;
+  const {
+    img_gallery,
+    nsfw_img_gallery,
+    is_naked,
+    nsfw_examine_always,
+  } = data;
 
+  const [galleryMode, setGalleryMode] = useState<'SFW' | 'NSFW'>('SFW');
+
+  const safeSfwGallery = useMemo(
+    () => (img_gallery || []).filter(isValidAssetValue),
+    [img_gallery],
+  );
+
+  const safeNsfwGallery = useMemo(
+    () => (nsfw_img_gallery || []).filter(isValidAssetValue),
+    [nsfw_img_gallery],
+  );
+
+  const images = galleryMode === 'NSFW' ? safeNsfwGallery : safeSfwGallery;
+  const canShowNsfwGallery =
+    safeNsfwGallery.length > 0 && Boolean(is_naked || nsfw_examine_always);
+
+  // TA EDIT START
   useEffect(() => {
-    if (galleryIndex === 'NSFW' && !canViewNsfwGallery) {
-      setGalleryIndex('SFW');
+    if (galleryMode === 'NSFW' && !canShowNsfwGallery) {
+      setGalleryMode('SFW');
     }
-  }, [canViewNsfwGallery, galleryIndex]);
-
-  const activeGallery =
-    galleryIndex === 'NSFW' && canViewNsfwGallery
-      ? nsfw_img_gallery
-      : img_gallery;
+  }, [canShowNsfwGallery, galleryMode]);
+  // TA EDIT END
 
   return (
     <Section
+      title="Image Gallery"
       fill
       scrollable
-      title="Image Gallery"
       buttons={
         <>
           <Button
-            selected={galleryIndex === 'SFW'}
-            bold={galleryIndex === 'SFW'}
-            onClick={() => setGalleryIndex('SFW')}
+            selected={galleryMode === 'SFW'}
+            bold={galleryMode === 'SFW'}
+            onClick={() => setGalleryMode('SFW')}
             textAlign="center"
-            width="60px"
+            minWidth="60px"
           >
             SFW
           </Button>
           <Button
-            selected={galleryIndex === 'NSFW'}
-            disabled={!canViewNsfwGallery}
-            bold={galleryIndex === 'NSFW'}
-            onClick={() => setGalleryIndex('NSFW')}
+            selected={galleryMode === 'NSFW'}
+            disabled={!canShowNsfwGallery}
+            bold={galleryMode === 'NSFW'}
+            onClick={() => setGalleryMode('NSFW')}
             textAlign="center"
-            width="60px"
+            minWidth="60px"
           >
             NSFW
           </Button>
         </>
       }
     >
-      <Stack fill justify="space-evenly">
-        {activeGallery.length
-          ? activeGallery.map((val) => (
-              <Stack.Item grow key={val}>
-                <Section align="center">
-                  <Image
-                    maxHeight="100%"
-                    maxWidth="100%"
-                    src={resolveAsset(val)}
-                  />
-                </Section>
-              </Stack.Item>
-            ))
-          : 'No images in this gallery!'}
-      </Stack>
+      {images.length === 0 ? (
+        <Box align="center" color="gray">
+          No images available.
+        </Box>
+      ) : (
+        <Stack fill justify="space-evenly">
+          {images.map((val) => (
+            <Stack.Item grow key={val}>
+              <Section align="center">
+                <Image
+                  fixBlur={false} // TA EDIT
+                  maxHeight="100%"
+                  maxWidth="100%"
+                  src={resolveAsset(val)}
+                />
+              </Section>
+            </Stack.Item>
+          ))}
+        </Stack>
+      )}
     </Section>
   );
 };

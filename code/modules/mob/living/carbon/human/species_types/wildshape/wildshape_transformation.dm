@@ -29,17 +29,21 @@
 		else if(I.has_armor_value()) //Drop armor
 			dropItemToGround(I)
 
-/mob/living/carbon/human/proc/wildshape_transformation(shapepath, list/allowed_equipment, list/disallowed_equipment, grant_devotion = TRUE)
+/mob/living/carbon/human/proc/wildshape_transformation(shapepath, list/allowed_equipment, list/disallowed_equipment, preserve_equipment = FALSE, grant_devotion = TRUE) // TA EDIT
 	if(!mind)
 		log_runtime("NO MIND ON [src.name] WHEN TRANSFORMING")
+		return FALSE // TA EDIT
 	Paralyze(1, ignore_canstun = TRUE)
-	//before we shed our items, save our neck and ring, if we have any, so we can quickly rewear them
-	var/obj/item/stored_neck = wear_neck
-	var/obj/item/stored_ring = wear_ring
-	dropItemToGround(stored_neck)
-	dropItemToGround(stored_ring)
 
-	wildshape_drop_items(allowed_equipment, disallowed_equipment)
+	// TA edit start - new ERP SYSTEM
+	if(istype(src, /mob/living/carbon/human/species/wildshape))
+		var/mob/living/carbon/human/species/wildshape/WA = src
+		WA.remove_form_sex_organs()
+	// TA edit end - new ERP SYSTEM
+
+
+	if(!preserve_equipment) // TA EDIT
+		wildshape_drop_items(allowed_equipment, disallowed_equipment) // TA EDIT
 
 	regenerate_icons()
 	icon = null
@@ -55,7 +59,7 @@
 	W.gender = gender
 	W.regenerate_icons()
 	W.stored_mob = src
-	W.cmode_music = 'sound/music/cmode/garrison/combat_warden.ogg'
+	W.cmode_music = sound("sound/music/cmode/garrison/combat_warden.ogg")
 	playsound(W.loc, pick('sound/combat/gib (1).ogg','sound/combat/gib (2).ogg'), 200, FALSE, 3)
 	if (W.dna.species?.gibs_on_shapeshift)
 		playsound(W.loc, pick('sound/combat/gib (1).ogg','sound/combat/gib (2).ogg'), 200, FALSE, 3)
@@ -66,13 +70,8 @@
 		W.d_intent = INTENT_PARRY
 	playsound(W.loc, 'sound/body/shapeshift-start.ogg', 100, FALSE, 3)
 	src.forceMove(W)
-	// re-equip our stored neck and ring items, if we have them
-	if (stored_ring)
-		W.equip_to_slot_if_possible(stored_ring, SLOT_RING) // have to do this because we can wear psycrosses as rings even though we shouldn't be able to
-
-	if (stored_neck)
-		W.equip_to_slot_if_possible(stored_neck, SLOT_NECK)
 	W.after_creation()
+	src.ta_transfer_wildshape_worn_items(W) // TA EDIT
 	W.stored_language = new
 	W.stored_language.copy_known_languages_from(src)
 	W.stored_skills = ensure_skills().known_skills.Copy()
@@ -119,11 +118,26 @@
 		W.apply_status_effect(/datum/status_effect/debuff/sleepytime)
 
 	mind.transfer_to(W)
-	skills?.known_skills = list()
-	skills?.skill_experience = list()
+	ADD_TRAIT(W, TRAIT_SPELLCOCKBLOCK, TRAIT_SOURCE_WILDSHAPE)
+	// TA EDIT START
+	W.ensure_skills().known_skills = list()
+	W.ensure_skills().skill_experience = list()
+	// TA EDIT END
 	W.grant_language(/datum/language/beast)
 	W.base_intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB)
 	W.update_a_intents()
+
+	// TA edit start - new ERP SYSTEM
+	// if(getorganslot(ORGAN_SLOT_PENIS))
+	// 	W.internal_organs_slot[ORGAN_SLOT_PENIS] = /obj/item/organ/penis/knotted/big
+	// if(getorganslot(ORGAN_SLOT_TESTICLES))
+	// 	W.internal_organs_slot[ORGAN_SLOT_TESTICLES] = /obj/item/organ/testicles
+	// if(getorganslot(ORGAN_SLOT_BREASTS))
+	// 	W.internal_organs_slot[ORGAN_SLOT_BREASTS] = /obj/item/organ/breasts
+	// if(getorganslot(ORGAN_SLOT_VAGINA))
+	// 	W.internal_organs_slot[ORGAN_SLOT_VAGINA] = /obj/item/organ/vagina
+	W.ensure_form_sex_organs_from_original(src)
+	// TA edit end - new ERP SYSTEM
 
 	// temporal traits so our body won't die or snore
 	ADD_TRAIT(src, TRAIT_NOSLEEP, TRAIT_SOURCE_WILDSHAPE)
@@ -139,6 +153,11 @@
 	if(grant_devotion)
 		W.grant_wildshape_devotion()
 	W.gain_inherent_skills()
+	// TA EDIT START
+	if(grant_devotion)
+		W.ta_copy_wildshape_devotion_from(src)
+		W.ta_enable_wildshape_miracles(src)
+	// TA EDIT END
 
 /mob/living/carbon/human/proc/wildshape_untransform(dead,gibbed)
 	if(!stored_mob)
@@ -146,16 +165,14 @@
 	if(!mind)
 		log_runtime("NO MIND ON [src.name] WHEN UNTRANSFORMING")
 	Paralyze(1, ignore_canstun = TRUE)
-	// as before, save our worn stuff and prepare to move it back to the mob
-	var/obj/item/stored_neck = wear_neck
-	var/obj/item/stored_ring = wear_ring
-	dropItemToGround(stored_neck)
-	dropItemToGround(stored_ring)
-
-	wildshape_drop_items()
-
 	icon = null
 	invisibility = INVISIBILITY_MAXIMUM
+
+	//TA addition start - new ERP SYSTEM
+	if(istype(src, /mob/living/carbon/human/species/wildshape))
+		var/mob/living/carbon/human/species/wildshape/WA_rm = src
+		WA_rm.remove_form_sex_organs()
+	//TA addition end - new ERP SYSTEM
 
 	var/mob/living/carbon/human/W = stored_mob
 	stored_mob = null
@@ -168,12 +185,10 @@
 	REMOVE_TRAIT(W, TRAIT_NOMOOD, TRAIT_SOURCE_WILDSHAPE)
 	REMOVE_TRAIT(W, TRAIT_PACIFISM, TRAIT_SOURCE_WILDSHAPE)
 	W.status_flags &= ~GODMODE
-	// re-equip our stored neck and ring items, if we have them
-	if (stored_ring)
-		W.equip_to_slot_if_possible(stored_ring, SLOT_RING) // have to do this because we can wear psycrosses as rings even though we shouldn't be able to
-
-	if (stored_neck)
-		W.equip_to_slot_if_possible(stored_neck, SLOT_NECK)
+	var/mob/living/carbon/human/species/wildshape/WA = src // TA EDIT
+	WA.ta_transfer_wildshape_worn_items(W) // TA EDIT
+	WA.ta_restore_wildshape_miracles() // TA EDIT
+	wildshape_drop_items()
 	if(dead)
 		W.death()
 
@@ -211,19 +226,19 @@
 	W.forceMove(get_turf(src))
 	mind.transfer_to(W)
 
-	var/mob/living/carbon/human/species/wildshape/WA = src
 	W.copy_known_languages_from(WA.stored_language)
-	skills?.known_skills = WA.stored_skills.Copy()
-	skills?.skill_experience = WA.stored_experience.Copy()
+	// TA EDIT START
+	W.ensure_skills().known_skills = WA.stored_skills.Copy()
+	W.ensure_skills().skill_experience = WA.stored_experience.Copy()
+	// TA EDIT END
 	playsound(W.loc, 'sound/body/shapeshift-end.ogg', 100, FALSE, 3)
-	//Compares the list of spells we had before transformation with those we do now. If there are any that don't match, we remove them
-	for(var/obj/effect/proc_holder/spell/self/originspell in WA.stored_spells)
-		for(var/obj/effect/proc_holder/spell/self/wildspell in W.mind.spell_list)
-			if(wildspell != originspell)
-				W.RemoveSpell(wildspell)
+	for(var/datum/spell as anything in W.mind.spell_list.Copy())
+		if(!(spell in WA.stored_spells))
+			W.mind.RemoveSpell(spell)
 
 	W.regenerate_icons()
 	to_chat(W, span_userdanger("I return to my old form."))
+	W.ta_copy_wildshape_devotion_from(src) // TA EDIT
 
 	qdel(src)
 

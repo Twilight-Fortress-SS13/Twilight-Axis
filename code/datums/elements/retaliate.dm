@@ -21,4 +21,6 @@
 	var/mob/living/simple_animal/animal = victim
 	if(HAS_TRAIT(victim, TRAIT_DOMESTIC_ANIMAL) && istype(animal) && animal.is_animal_friend(attacker))
 		return
+	if(istype(animal) && animal.mount_initialized) // TA EDIT START
+		return // TA EDIT END
 	victim.ai_controller?.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, attacker)

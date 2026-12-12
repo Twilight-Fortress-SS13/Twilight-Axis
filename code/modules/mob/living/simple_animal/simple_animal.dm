@@ -1,3 +1,5 @@
+GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
+
 // How long it takes to start butchering as an unskilled person
 #define BUTCHERING_UNSKILLED_PRE_TIME 0.5 SECONDS
 // Time pre calculations
@@ -117,6 +119,9 @@
 	///Sorry, no spider+corgi buttbabies.
 	var/animal_species
 	var/adult_growth
+	var/growth_prog = 0 // TA EDIT START
+	var/breedchildren = 3
+	var/ta_counted_wild_birth = FALSE // TA EDIT END
 	var/breedcd = LIVESTOCK_BREED_COOLDOWN
 	// Used to enforce global breeding limit, per kind
 	var/livestock_profile
@@ -157,6 +162,8 @@
 	var/list/diet
 	///A typecache used for faster lookups of food_type.
 	var/list/food_typecache
+	var/list/tame_food_type // TA EDIT
+	var/list/tame_food_typecache // TA EDIT
 	///Starting success chance for taming.
 	var/tame_chance
 	///Added success chance after every failed tame attempt.
@@ -207,25 +214,39 @@
 	if(domestic)
 		. += domestic.mechanics_examine()
 	var/datum/component/riding/R = GetComponent(/datum/component/riding)
-	if(!R || !can_buckle || !max_buckled_mobs)
-		return
-	. += span_info("This can carry up to [max_buckled_mobs] rider[max_buckled_mobs == 1 ? "" : "s"].")
-	. += span_info("Drag yourself onto the mount to ride it, and press the 'RESIST' hotkey to get off. Riding skill shortens mounting, and Expert riders mount instantly.")
-	. += span_info("The first conscious rider takes the reins. If the driver gets off, passengers keep their seats, and a passenger who steers takes the empty reins.")
-	. += span_info("Mounts start slow and reach full speed after [R.ramp] tiles of travel. Turning around or running into something loses all speed, and while galloping any turn sheds speed.")
-	. += span_info("Riders can parry, but cannot dodge.")
-	. += span_info("Riders below Journeyman in Riding may be thrown off whenever they or their mount take damage. The harder the hit and the lower the skill, the likelier the fall.")
-	. += span_info("Riding a mount that is not bonded to you counts your Riding skill as Apprentice at most. Feeding a mount until it takes to you bonds it to you.")
-	. += span_info("Riding through a door that is not wide enough throws off anyone without the Saddleborn virtue.")
-	if(gallops)
-		. += span_info("Activate the 'RUN' button to gallop after a short wind-up that skill shortens. Galloping riders below Master are thrown off when they or their mount are hurt.")
-		. += span_info("A person can own only one steed at a time. Taming a new one is only possible once the old one has died, and it eases the grief of a lost Saddleborn mount.")
-	. += span_info("Drag an incapacitated or tied up mob onto the mount to load them as a passenger.")
-	. += span_info("Click the mount on help intent to pull an incapacitated or tied up passenger off.")
-	if(ssaddle)
-		. += span_info("Use middle-mouse button on the mount to open its inventory.")
-	if(owner && user != owner)
-		. += span_warning("This mount belongs to [owner.real_name].")
+	if(R && can_buckle && max_buckled_mobs) // TA EDIT START
+		. += span_info("This can carry up to [max_buckled_mobs] rider[max_buckled_mobs == 1 ? "" : "s"].")
+		. += span_info("Drag yourself onto the mount to ride it, and press the 'RESIST' hotkey to get off. Riding skill shortens mounting, and Expert riders mount instantly.")
+		. += span_info("The first conscious rider takes the reins. If the driver gets off, passengers keep their seats, and a passenger who steers takes the empty reins.")
+		. += span_info("Mounts start slow and reach full speed after [R.ramp] tiles of travel. Turning around or running into something loses all speed, and while galloping any turn sheds speed.")
+		. += span_info("Riders can parry, but cannot dodge.")
+		. += span_info("Riders below Journeyman in Riding may be thrown off whenever they or their mount take damage. The harder the hit and the lower the skill, the likelier the fall.")
+		. += span_info("Riding a mount that is not bonded to you counts your Riding skill as Apprentice at most. Feeding a mount until it takes to you bonds it to you.")
+		. += span_info("Riding through a door that is not wide enough throws off anyone without the Saddleborn virtue.")
+		if(gallops)
+			. += span_info("Activate the 'RUN' button to gallop after a short wind-up that skill shortens. Injuries can make a galloping mount panic or throw an inexperienced rider off.")
+			. += span_info("A person can tame only one steed at a time. Taming a new one eases the grief of a lost Saddleborn mount.")
+		. += span_info("Drag an incapacitated or tied up mob onto the mount to load them as a passenger.")
+		. += span_info("Click the mount on help intent to pull an incapacitated or tied up passenger off.")
+		if(ssaddle)
+			. += span_info("Use middle-mouse button on the mount to open its inventory.")
+		if(owner && user != owner)
+			. += span_warning("This mount belongs to [owner.real_name].") // TA EDIT END
+	// TA EDIT START
+	if(generate_genetics)
+		if(gender == MALE)
+			. += span_info("Sex: Male.")
+		else if(gender == FEMALE)
+			. += span_info("Sex: Female.")
+	var/genetics_text = get_genetics_examine()
+	if(genetics_text)
+		. += genetics_text
+	if(can_receive_livestock_commands)
+		if(owner == user)
+			. += span_info("Alt-click this animal to issue livestock commands.")
+		else if(tame && !owner && !adult_growth)
+			. += span_info("This animal has no recognized handler. Alt-click it while adjacent to bond with it.")
+	// TA EDIT END
 
 /mob/living/simple_animal/get_blood_color()
 	return blood_color
@@ -247,6 +268,9 @@
 		food_typecache = feed_typecache(diet)
 	else if(length(food_type))
 		food_typecache = typecacheof(food_type)
+	if(length(tame_food_type)) // TA EDIT
+		tame_food_typecache = typecacheof(tame_food_type) // TA EDIT
+	initialize_animal_genetics() // TA EDIT
 //	if(dextrous)
 //		AddComponent(/datum/component/personal_crafting)
 	for(var/spell in inherent_spells)
@@ -255,6 +279,8 @@
 	initial_butcher_count = length(butcher_results)
 	if(livestock_profile)
 		AddComponent(/datum/component/domestic_animal, livestock_profile, livestock_herd_size)
+	if(mount_fear_enabled) // TA EDIT
+		mount_initialize() // TA EDIT
 	add_verb(src, list(
 		/mob/living/proc/emote_squeak,
 		/mob/living/proc/emote_mrrp,
@@ -263,6 +289,9 @@
 	))
 
 /mob/living/simple_animal/Destroy()
+	if(ta_counted_wild_birth) // TA EDIT START
+		GLOB.ta_wild_bred_animals = max(0, GLOB.ta_wild_bred_animals - 1)
+		ta_counted_wild_birth = FALSE // TA EDIT END
 	if(nest)
 		nest.spawned_mobs -= src
 		nest = null
@@ -272,6 +301,8 @@
 	QDEL_NULL(ccaparison)
 	QDEL_NULL(bbarding)
 
+	if(genetics && !ispath(genetics)) // TA EDIT
+		QDEL_NULL(genetics) // TA EDIT
 	return ..()
 
 /mob/living/simple_animal/proc/drop_tack()
@@ -305,6 +336,7 @@
 			user.visible_message(span_info("[user] hand-feeds [O] to [src]."), span_notice("I hand-feed [O] to [src]."))
 			playsound(loc,'sound/misc/eat.ogg', rand(30,60), TRUE)
 			var/obj/item/natural/bundle/bundle = O
+			var/feed_type = istype(bundle) ? bundle.stacktype : O.type // TA EDIT
 			if(domestic)
 				domestic.hand_feed(O, user)
 			else if(istype(bundle))
@@ -313,13 +345,14 @@
 				qdel(O)
 			food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 			adjustHealth(-rand(10,20))
-			if(tame && owner == user)
+			if(tame) // TA EDIT
 				return
 			var/mob/living/simple_animal/steed = user.mind?.steed?.resolve()
 			if(gallops && steed && steed != src && steed.stat != DEAD)
 				to_chat(user, span_warning("I already have a steed in [steed]."))
 				return
-			var/realchance = tame_chance
+			var/can_tame_with_food = !length(tame_food_typecache) || tame_food_typecache[feed_type] // TA EDIT
+			var/realchance = can_tame_with_food && tame_chance > 0 && !client && !ckey ? clamp(tame_chance + genetic_tame_chance_bonus, 0, 95) : 0 // TA EDIT
 			if(realchance)
 				var/handling_bonus = 0
 				if(HAS_TRAIT(user, TRAIT_MONSTER_HUNTER) || domestic?.is_specialist(user))
@@ -330,7 +363,7 @@
 					tamed(user)
 					record_round_statistic(STATS_ANIMALS_TAMED)
 				else
-					tame_chance += bonus_tame_chance
+					tame_chance += max(0, bonus_tame_chance + genetic_bonus_tame_bonus) // TA EDIT
 					if(!tame && prob(tame_assault_chance - (handling_bonus ? TAMING_ASSAULT_REDUCTION : 0)))
 						taming_assault(user)
 
@@ -423,13 +456,15 @@
 
 ///Extra effects to add when the mob is tamed, such as adding a riding component
 /mob/living/simple_animal/proc/tamed(mob/user)
+	if(tame && owner && user && owner != user) // TA EDIT
+		return // TA EDIT
 	INVOKE_ASYNC(src, PROC_REF(emote), "lower_head", null, null, null, TRUE)
 	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
 	if(!tame && domestic)
 		domestic.local_count = domestic.count
 	tame = TRUE
 	if(user)
-		claim(user)
+		assign_livestock_owner(user) // TA EDIT
 		var/mob/living/carbon/human/tamer = user
 		if(istype(tamer) && domestic && !domestic.brand)
 			domestic.set_brand(tamer.get_livestock_brand())
@@ -437,6 +472,11 @@
 			user.remove_stress(/datum/stressevent/precious_mob_died)
 		SEND_SIGNAL(user, COMSIG_ANIMAL_TAMED, src)
 	pet_passive = TRUE
+	if(ai_controller) // TA EDIT START
+		ai_controller.clear_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET)
+		ai_controller.clear_blackboard_key(BB_BASIC_MOB_RETALIATE_LIST)
+		ai_controller.set_blackboard_key(BB_BASIC_MOB_TAMED, TRUE)
+	setup_livestock_commands() // TA EDIT END
 
 /mob/living/simple_animal/proc/taming_assault(mob/living/user)
 	if(!ai_controller)
@@ -461,6 +501,7 @@
 	..()
 	update_damage_overlays()
 	show_damage_stage()
+	mount_update_health_movement() // TA EDIT
 	if(istype(hud_used, /datum/hud/dextrous/oozeling))
 		var/datum/hud/dextrous/oozeling/oozeling_hud = hud_used
 		oozeling_hud.update_health_indicator(src)
@@ -646,7 +687,7 @@
 	var/normal_count = 0
 
 	for(var/path in butcher_results)
-		var/amount = butcher_results[path]
+		var/amount = max(1, round(butcher_results[path] * genetic_butcher_scale)) // TA EDIT
 		if(!do_after(user, time_per_cut, target = src))
 			if(botch_count || normal_count || perfect_count)
 				to_chat(user, "<span class='notice'>I stop butchering: [butcher_summary(botch_count, normal_count, perfect_count, botch_chance, perfect_chance)].</span>")
@@ -658,13 +699,13 @@
 		if(prob(botch_chance))
 			botch_count++
 			if(length(botched_butcher_results) && (path in botched_butcher_results))
-				amount = botched_butcher_results[path]
+				amount = max(1, round(botched_butcher_results[path] * genetic_butcher_scale)) // TA EDIT
 			else
 				amount = 0
 
 		// Otherwise check for perfect
 		else if(length(perfect_butcher_results) && (path in perfect_butcher_results) && prob(perfect_chance))
-			amount = perfect_butcher_results[path]
+			amount = max(1, round(perfect_butcher_results[path] * genetic_butcher_scale)) // TA EDIT
 			perfect_count++
 			if(hook_extra && ispath(path, /obj/item/reagent_containers/food/snacks))
 				var/raw_extra = amount * hook_extra
@@ -737,11 +778,11 @@
 		rotstuff = TRUE
 
 	for(var/path in butcher_results)
-		var/amount = butcher_results[path]
+		var/amount = max(1, round(butcher_results[path] * genetic_butcher_scale)) // TA EDIT
 
 		if(prob(botch_chance))
 			if(length(botched_butcher_results) && (path in botched_butcher_results))
-				amount = botched_butcher_results[path]
+				amount = max(1, round(botched_butcher_results[path] * genetic_butcher_scale)) // TA EDIT
 			else
 				amount = 0
 
@@ -814,6 +855,7 @@
 
 /mob/living/simple_animal/proc/get_move_base_delay()
 	var/base = isnull(move_base_delay) ? SIMPLEMOB_DEFAULT_MOVE_DELAY : move_base_delay
+	base += genetic_speed_delta // TA EDIT
 	return clamp(base, SIMPLEMOB_MINIMUM_MOVE_DELAY, SIMPLEMOB_MAXIMUM_MOVE_DELAY)
 
 /mob/living/simple_animal/update_move_intent_slowdown()
@@ -827,6 +869,7 @@
 	var/spd = get_effective_speed()
 	if(spd < 10)
 		mod += (10 - spd) * SPEED_MOVSPD_MOD
+	mod += mount_health_movement_penalty() + mount_limb_movement_penalty() // TA EDIT
 	add_movespeed_modifier(MOVESPEED_ID_MOB_WALK_RUN_CONFIG_SPEED, TRUE, 100, override = TRUE, multiplicative_slowdown = mod)
 
 /mob/living/simple_animal/update_movespeed(resort = TRUE)
@@ -890,30 +933,33 @@
 		setMovetype(initial(movement_type))
 
 /mob/living/simple_animal/proc/make_babies() // <3 <3 <3
-	if(next_scan_time > world.time || food < 10)
+	if(GetComponent(/datum/component/domestic_animal) || gender != FEMALE || stat || client || ckey || adult_growth || !childtype || !animal_species || !SSticker.IsRoundInProgress()) // TA EDIT START
+		return
+	if(next_scan_time > world.time || food < 10 || GLOB.ta_wild_bred_animals >= get_max_wild_bred_animals() || breedchildren <= 0) // TA EDIT END
 		return
 	if(next_scan_time == 0)
-		next_scan_time = world.time + breedcd
+		next_scan_time = world.time + get_genetic_breed_cooldown()
 		return
-	next_scan_time = world.time + breedcd
-	if(can_breed())
-		return give_birth()
+	var/mob/living/simple_animal/partner = find_breeding_partner() // TA EDIT START
+	if(partner && make_babies_with(partner))
+		return
+	next_scan_time = world.time + get_genetic_breed_cooldown() // TA EDIT END
 
 /mob/living/simple_animal/proc/can_breed()
 	return !breeding_blocker()
 
 /mob/living/simple_animal/proc/breeding_blocker()
-	if(gender != FEMALE || stat || !childtype || !animal_species || !SSticker.IsRoundInProgress())
+	if(gender != FEMALE || stat || client || ckey || adult_growth || !childtype || !animal_species || !SSticker.IsRoundInProgress())
 		return "breeding is not possible"
 	var/children = 0
 	var/has_partner = FALSE
-	for(var/mob/M in view(7, src))
+	for(var/mob/living/simple_animal/M in view(7, src))
 		if(M.stat != CONSCIOUS)
 			continue
 		if(is_type_in_list(M, childtype))
 			var/datum/component/domestic_animal/young_herd = M.GetComponent(/datum/component/domestic_animal)
 			children += young_herd ? young_herd.count : 1
-		else if(istype(M, animal_species) && !M.ckey && M.gender == MALE && !(M.flags_1 & HOLOGRAM_1))
+		else if(istype(M, animal_species) && !M.ckey && !M.client && M.gender == MALE && !(M.flags_1 & HOLOGRAM_1) && !M.adult_growth) // TA EDIT
 			has_partner = TRUE
 	if(children >= LIVESTOCK_MAX_YOUNG_NEARBY && !HAS_TRAIT(src, TRAIT_DOMESTIC_ANIMAL))
 		return "there are too many young nearby"
@@ -921,13 +967,28 @@
 		return "there is no mate nearby"
 	return null
 
-/mob/living/simple_animal/proc/give_birth()
+/mob/living/simple_animal/proc/find_breeding_partner() // TA EDIT START
+	for(var/mob/living/simple_animal/candidate in view(7, src))
+		if(candidate == src || candidate.stat != CONSCIOUS || candidate.ckey || candidate.client || candidate.adult_growth || candidate.gender != MALE || (candidate.flags_1 & HOLOGRAM_1))
+			continue
+		if(istype(candidate, animal_species) && (GetComponent(/datum/component/domestic_animal) || !candidate.GetComponent(/datum/component/domestic_animal)))
+			return candidate
+	return null // TA EDIT END
+
+/mob/living/simple_animal/proc/give_birth(mob/living/simple_animal/partner)
 	var/turf/target = get_turf(src)
 	if(!target)
 		return
 	var/childspawn = pickweight(childtype)
 	var/mob/living/simple_animal/child = new childspawn(target)
 	child.inherit_friends(src)
+	if(genetics && !ispath(genetics)) // TA EDIT START
+		genetics.inherit_to(child, partner)
+	if(partner)
+		child.inherit_friends(partner)
+	if(tame || partner?.tame)
+		var/mob/living/inherited_owner = (tame && owner) ? owner : partner?.owner
+		child.tamed(child.gallops ? null : inherited_owner) // TA EDIT END
 	return child
 
 /mob/living/simple_animal/proc/animal_friends()
@@ -961,9 +1022,15 @@
 	if(!adult_growth || !isturf(loc))
 		return FALSE
 	var/mob/living/simple_animal/adult = new adult_growth(loc)
+	if(genetics && !ispath(genetics)) // TA EDIT START
+		genetics.copy_to(adult)
 	if(tame)
-		adult.tame = TRUE
+		adult.tamed(adult.gallops ? null : owner)
 	adult.inherit_friends(src)
+	if(ta_counted_wild_birth)
+		if(!adult.GetComponent(/datum/component/domestic_animal))
+			adult.ta_counted_wild_birth = TRUE
+			ta_counted_wild_birth = FALSE // TA EDIT END
 	qdel(src)
 	return adult
 
@@ -974,9 +1041,9 @@
 	if(be_close && !in_range(M, src))
 		to_chat(src, span_warning("I am too far away!"))
 		return FALSE
-	if(!(no_dexterity || dextrous))
-		to_chat(src, span_warning("I don't have the dexterity to do this!"))
-		return FALSE
+	// if(!(no_dexterity || dextrous))
+	// 	to_chat(src, span_warning("I don't have the dexterity to do this!"))
+	// 	return FALSE
 	return TRUE
 
 /mob/living/simple_animal/stripPanelUnequip(obj/item/what, mob/who, where)
@@ -1170,11 +1237,23 @@
 /mob/living/simple_animal/proc/can_gallop()
 	return gallops && !is_herd()
 
+/mob/living/simple_animal/proc/get_riding_datum()
+	var/datum/component/riding/riding_datum = GetComponent(/datum/component/riding/no_ocean)
+	if(!riding_datum)
+		riding_datum = GetComponent(/datum/component/riding)
+	return riding_datum
+
 /mob/living/simple_animal/proc/adjust_speed(mob/living/driver)
 	if(is_herd())
 		return LIVESTOCK_HERD_RIDE_DELAY
-	var/delay = ride_move_delay
-	if(driver?.m_intent == MOVE_INTENT_RUN)
+	var/delay = ride_move_delay // TA EDIT
+	if(!isnum(delay))
+		delay = 3
+	if(!can_buckle && !HAS_TRAIT(src, TRAIT_RIGIDMOVEMENT) && !HAS_TRAIT(src, TRAIT_IGNOREDAMAGESLOWDOWN)) // TA EDIT
+		var/health_deficiency = getBruteLoss() + getFireLoss()
+		if(health_deficiency >= (maxHealth - (maxHealth * 0.50)))
+			delay += 2
+	if(driver?.m_intent == MOVE_INTENT_RUN && !mount_has_broken_leg() && world.time >= mount_slow_until) // TA EDIT
 		delay -= 1
 	if(driver?.mind)
 		var/amt = ride_skill(driver)
@@ -1182,7 +1261,8 @@
 			delay -= 5 + amt/6
 		else
 			delay -= 3
-	return max(delay, 1)
+	delay += mount_movement_penalty() // TA EDIT
+	return max(delay, 1) + mount_health_movement_penalty() // TA EDIT
 
 /mob/living/simple_animal/user_unbuckle_mob(mob/living/M, mob/user)
 	if(user != M)
@@ -1230,12 +1310,22 @@
 	var/datum/component/riding/riding_datum = GetComponent(/datum/component/riding)
 	if(stat == DEAD || !tame || !riding_datum)
 		return
+	if(riding_datum.driver && riding_datum.driver != user && !riding_datum.driver.incapacitated()) // TA EDIT START
+		return
+	if(mount_initialized)
+		if(world.time < mount_fear_until && prob(65))
+			return
+		if(BODY_ZONE_HEAD in broken_parts && prob(35))
+			direction = turn(direction, pick(-90, 90, 180))
+			if(world.time >= mount_confusion_notice_until)
+				mount_confusion_notice_until = world.time + 3 SECONDS
+				to_chat(user, span_warning("My mount is disoriented and veers the wrong way!")) // TA EDIT END
 	var/oldloc = loc
 	riding_datum.vehicle_move_delay = adjust_speed(user)
 	if(!riding_datum.handle_ride(user, direction) || loc == oldloc)
 		return
 	var/turf/open/T = loc
-	if(do_footstep || !T.footstep)
+	if(do_footstep || !istype(T) || !T.footstep) // TA EDIT
 		do_footstep = FALSE
 	else
 		do_footstep = TRUE
@@ -1255,6 +1345,11 @@
 		if(rider.restrained(TRUE) || rider.incapacitated(FALSE, TRUE))
 			continue
 		var/skill = ride_skill(rider)
+		if(mount_initialized && can_gallop() && rider.m_intent == MOVE_INTENT_RUN) // TA EDIT START
+			if(source == rider && damage >= 15 && skill < SKILL_LEVEL_MASTER && world.time >= mount_next_hit_fear && world.time >= mount_fear_until)
+				if(mount_startle(rider, 3 SECONDS, max(4, 16 - skill * 2)))
+					mount_next_hit_fear = world.time + 12 SECONDS
+			continue // TA EDIT END
 		if(can_gallop() && rider.m_intent == MOVE_INTENT_RUN && skill < SKILL_LEVEL_MASTER)
 			violent_dismount(rider)
 		else if((source == src || source == rider) && skill < SKILL_LEVEL_JOURNEYMAN && prob(min(damage, 25) * (SKILL_LEVEL_JOURNEYMAN - skill)))
@@ -1288,7 +1383,22 @@
 /mob/living/simple_animal/Move(NewLoc, Dir, step_x, step_y)
 	if(binded)
 		return FALSE
-	return ..()
+	var/oldloc = loc
+	. = ..()
+	if(. && loc != oldloc)
+		if(client)
+			// client/Move re-sets glide from cached_multiplicative_slowdown right after this; mirror the same cadence so any path bypassing it stays in step
+			set_glide_size(DELAY_TO_GLIDE_SIZE(max(cached_multiplicative_slowdown, world.tick_lag)))
+		else
+			var/datum/component/riding/riding_datum = get_riding_datum()
+			if(riding_datum && has_buckled_mobs())
+				set_glide_size(DELAY_TO_GLIDE_SIZE(riding_datum.current_move_delay || riding_datum.vehicle_move_delay)) // TA EDIT
+			else if(ai_controller)
+				// ai_movement gates steps on ai_controller.movement_delay (cached_multiplicative_slowdown ceiled to SSai_movement.wait), not the raw modifier sum
+				set_glide_size(DELAY_TO_GLIDE_SIZE(ai_controller.movement_delay))
+			else
+				set_glide_size(DELAY_TO_GLIDE_SIZE(get_move_base_delay())) // TA EDIT
+	return .
 
 /mob/living/simple_animal/proc/hold_still()
 	if(!ai_controller || ai_controller.has_aggro())
@@ -1325,8 +1435,8 @@
 		if(stat == CONSCIOUS && ai_controller?.ai_status == AI_STATUS_ON)
 			handle_automated_speech()
 		if(food > 0)
-			food--
-			production++
+			food = max(0, food - genetic_food_consumption_multiplier) // TA EDIT
+			production += genetic_production_multiplier // TA EDIT
 			production = min(production, 100)
 
 //Flight related procs foy flying simple_animals

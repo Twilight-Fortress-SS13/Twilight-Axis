@@ -31,15 +31,34 @@
 		"I unravel the veil I have spun.",
 		"Illusio, me relinquere!",
 	)
-	pointbuy_budget = 3
-	pointbuy_spells = list(
-		/datum/action/cooldown/spell/phase,
+	// pointbuy_budget = 3 // TA EDIT
+	fixed_spells = list(
 		/datum/action/cooldown/spell/invisibility,
-		// 1-cost utility filler
-		/datum/action/cooldown/spell/light,
-		/datum/action/cooldown/spell/nondetection,
-		/datum/action/cooldown/spell/projectile/waterbolt,
+		// /datum/action/cooldown/spell/light, // TA EDIT
+		/datum/action/cooldown/spell/mirror_transform, // TA EDIT
+		/datum/action/cooldown/spell/nondetection
+		// /datum/action/cooldown/spell/projectile/waterbolt, // TA EDIT
 	)
+
+/datum/magic_aspect/displacement // TA EDIT - START
+	name = "Displacement"
+	latin_name = "Minor Aspectus Translationis"
+	desc = "TODO"
+	aspect_type = ASPECT_MINOR
+	school_color = GLOW_COLOR_DISPLACEMENT
+	binding_chants = list(
+		"Let me step between the spaces between the realms.",
+		"Translatio, mihi adesse!",
+	)
+	unbinding_chants = list(
+		"I close the paths I have opened. I walk the realms no longer.",
+		"Translatio, me relinquere!",
+	)
+	fixed_spells = list(
+		/datum/action/cooldown/spell/phase,
+		/datum/action/cooldown/spell/blink,
+	)
+	// TA EDIT - END
 
 /datum/magic_aspect/autowardry
 	name = "Autowardry"

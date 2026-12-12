@@ -14,10 +14,11 @@
 	outfit = /datum/outfit/job/roguetown/monk
 	display_order = JDO_PAINTER
 	give_bank_account = TRUE
-	min_pq = 1
+	min_pq = 5
 	max_pq = null
 	round_contrib_points = 3
 	quest_claim_barred = TRUE
+	same_job_respawn_delay = 30 MINUTES // TA EDIT
 
 	job_traits = list(TRAIT_WATERBREATHING, TRAIT_RITUALIST, TRAIT_CLERGY)
 
@@ -26,7 +27,7 @@
 		/datum/advclass/voice,
 	)
 
-// Compared to acolyte, trades utility skills for ever so slightly more stats, combat skills and equipment. T3.
+// Trades utility skills for ever so slightly more stats, combat skills and equipment. T3.
 // Basically the world's worst leader just to not pump church's combat capabilities too much.
 /datum/advclass/voice
 	name = "Voice of the Seas"
@@ -84,7 +85,7 @@
 		/obj/item/mini_flagpole/church,
 		/obj/item/storage/keyring/acolyte
 		)
-	H.cmode_music = 'sound/music/combat_holy.ogg' //on-par w/ monks
+	H.cmode_music = sound("sound/music/combat_holy.ogg") //on-par w/ monks
 	ADD_TRAIT(H, TRAIT_INK_AFFINITY, ROUNDSTART_TRAIT)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_4)
@@ -100,7 +101,7 @@
 		"Knuckledusters" = list(
 			"r_hand" = /obj/item/clothing/gloves/roguetown/knuckles,
 		),
-		"Otherworldly Trident" = list(
+		"Sylveric Trident" = list( // TA EDIT
 			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
 			"r_hand" = /obj/item/rogueweapon/spear/trident/dreamscape_trident,
 			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,

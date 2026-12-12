@@ -21,6 +21,11 @@
 	var/datum/callback/break_callback
 	var/duration
 	var/tight = FALSE
+	// TA EDIT START
+	var/manual_follow = FALSE
+	var/datum/beam/manual_beam
+	var/datum/component/connect_containers/owner_connections
+	// TA EDIT END
 
 	var/list/beams = list()
 
@@ -43,6 +48,7 @@
 	duration,
 	beam_color,
 	snap_distance,
+	manual_follow = FALSE, // TA EDIT
 )
 	. = ..()
 
@@ -77,6 +83,7 @@
 	src.force_teleports = force_teleports
 	src.break_callback = break_callback
 	src.duration = duration
+	src.manual_follow = manual_follow // TA EDIT
 
 	RegisterSignal(owner, COMSIG_QDELETING, PROC_REF(remove_leash))
 
@@ -84,31 +91,40 @@
 		COMSIG_MOVABLE_MOVED = PROC_REF(on_moved),
 	)
 
-	AddComponent(/datum/component/connect_containers, owner, container_connections)
+	if(!manual_follow) // TA EDIT
+		owner_connections = AddComponent(/datum/component/connect_containers, owner, container_connections) // TA EDIT
 	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
 	RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
-	RegisterSignal(parent, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_parent_pre_move))
+	if(!manual_follow) // TA EDIT
+		RegisterSignal(parent, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_parent_pre_move)) // TA EDIT
 
 	if(isnum(duration) && duration > 0)
 		addtimer(CALLBACK(src, PROC_REF(remove_leash)), duration)
 
-	check_distance()
+	addtimer(CALLBACK(src, PROC_REF(check_distance)), 1, TIMER_UNIQUE) // TA EDIT
 
 /datum/component/leash/UnregisterFromParent()
 	. = ..()
-	UnregisterSignal(parent, COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_PRE_MOVE)
-	UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
+	// TA EDIT START
+	UnregisterSignal(parent, list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_PRE_MOVE))
+	if(owner)
+		UnregisterSignal(owner, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
+	// TA EDIT END
 
 /datum/component/leash/Destroy()
+	// TA EDIT START
+	QDEL_NULL(owner_connections)
+	QDEL_NULL(manual_beam)
+	QDEL_LIST(beams)
+	. = ..()
 	owner = null
 	break_callback = null
-	QDEL_LIST(beams)
-	return ..()
+	// TA EDIT END
 
 /datum/component/leash/proc/set_distance(distance)
 	ASSERT(isnum(distance))
 	src.distance = distance
-	check_distance()
+	addtimer(CALLBACK(src, PROC_REF(check_distance)), 1, TIMER_UNIQUE) // TA EDIT
 
 /datum/component/leash/proc/remove_leash()
 	SIGNAL_HANDLER
@@ -123,7 +139,7 @@
 	SIGNAL_HANDLER
 	PRIVATE_PROC(TRUE)
 
-	check_distance()
+	addtimer(CALLBACK(src, PROC_REF(check_distance)), 1, TIMER_UNIQUE) // TA EDIT
 
 /datum/component/leash/proc/on_parent_pre_move(atom/movable/source, atom/new_location)
 	SIGNAL_HANDLER
@@ -150,9 +166,17 @@
 	set waitfor = FALSE
 	PRIVATE_PROC(TRUE)
 
-	if (QDELETED(src))
+	if (QDELETED(src) || QDELETED(owner)) // TA EDIT
 		return
 
+	// TA EDIT START
+	if(manual_follow)
+		redraw_manual_beam()
+		return
+	if(!force_teleports && snap_distance && distance_to_owner(parent) > snap_distance)
+		force_teleport_back("leash snapped")
+		return
+	// TA EDIT END
 	if (beam_icon && beam_icon_state)
 		var/list/true_path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), 33, 250, 1, TYPE_PROC_REF(/turf, reachableTurftest_ignoring_mobs))
 		if (QDELETED(src))
@@ -165,6 +189,9 @@
 
 	var/atom/movable/atom_parent = parent
 	if (isnull(owner.loc))
+		if(!force_teleports) // TA EDIT
+			force_teleport_back("owner in nullspace") // TA EDIT
+			return // TA EDIT
 		atom_parent.moveToNullspace() // If our parent is in nullspace I guess we gotta go there too
 		return
 	if (isnull(atom_parent.loc))
@@ -277,8 +304,9 @@
 
 	if(!force_teleports)
 		if(break_callback)
-			break_callback.Invoke()
-		qdel(src)
+			break_callback.InvokeAsync() // TA EDIT
+		if(!QDELETED(src)) // TA EDIT
+			qdel(src) // TA EDIT
 		return
 
 	var/atom/movable/movable_parent = parent
@@ -321,3 +349,27 @@
 		beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY, beam_color = beam_color, emissive = FALSE, beam_plane = GAME_PLANE_FOV_HIDDEN)
 		normal_direction = get_dir(new_host, to_move)
 		new_host = to_move
+
+// TA EDIT START
+/datum/component/leash/proc/redraw_manual_beam()
+	if(!manual_follow || QDELETED(src))
+		return
+	var/atom/movable/subject = parent
+	if(QDELETED(subject) || QDELETED(owner))
+		QDEL_NULL(manual_beam)
+		return
+	var/atom/endpoint = owner
+	if(ismob(owner.loc))
+		endpoint = owner.loc
+	else if(!isturf(owner.loc))
+		endpoint = get_turf(owner)
+	var/turf/here = get_turf(subject)
+	var/turf/there = get_turf(endpoint)
+	if(!here || !there || !isturf(subject.loc) || (ismob(endpoint) && !isturf(endpoint.loc)) || here.z != there.z || (snap_distance && get_dist(here, there) > snap_distance) || endpoint == subject)
+		QDEL_NULL(manual_beam)
+		return
+	if(!QDELETED(manual_beam) && manual_beam.target == endpoint)
+		return
+	QDEL_NULL(manual_beam)
+	manual_beam = subject.Beam(endpoint, beam_icon_state, beam_icon, time = INFINITY, max_distance = (snap_distance ? snap_distance + 1 : 10), beam_color = beam_color, emissive = FALSE, beam_plane = GAME_PLANE_FOV_HIDDEN, override_origin_pixel_y = 5, render_on_z_levels = FALSE)
+// TA EDIT END

@@ -4,12 +4,14 @@
 Inqusitor - the leader of Inquisition has the highest chance to persuade other, I removed their underlings because they are unlikely to succeed
 It also includes Bishop (but not underling), and all of the "Burghers leaders" which has a lot of sway and financial resources and might actually pull it off.
 */
+//TA EDIT: added Vizier
 #define ASPIRANT_ELIGIBLE_POSITIONS \
 	"Consort",\
 	"Suitor",\
 	"Prince",\
 	"Hand",\
 	"Steward",\
+	"Vizier",\
 	"Councillor",\
 	"Marshal",\
 	"Inquisitor",\

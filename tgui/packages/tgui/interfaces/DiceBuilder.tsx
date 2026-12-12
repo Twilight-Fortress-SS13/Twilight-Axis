@@ -113,35 +113,36 @@ function Help(props: { maxCount: number; maxSides: number; maxAdded: number }) {
   const { maxCount, maxSides, maxAdded } = props;
   return (
     <Box className="DiceBuilder__Help">
-      <Box className="DiceBuilder__HelpTitle">Typing a roll</Box>
+      <Box className="DiceBuilder__HelpTitle">Быстрый бросок</Box>
       <p>
-        After a star: <b>*d20</b>, <b>*2d6+3</b>, <b>*d20+SPD+SNEAK/DC15</b>
+        Введите в чат: <b>*d20</b>, <b>*2d6+3</b>, <b>*d20+SPD+SNEAK/DC15</b>.
       </p>
       <ul>
         <li>
-          <b>2d6</b>: dice and faces, up to {maxCount}d{maxSides}.
+          <b>2d6</b>: число костей и граней, до {maxCount}d{maxSides}.
         </li>
         <li>
-          <b>+3</b>, <b>-2</b>: a flat bonus.
+          <b>+3</b>, <b>-2</b>: числовой модификатор.
         </li>
         <li>
-          <b>+STR +PER +INT +CON +WIL +SPD +FOR +CHA</b>: stats.
+          <b>+STR +PER +INT +CON +WIL +SPD +FOR +CHA</b>: характеристики.
         </li>
         <li>
-          <b>+ATHLETICS</b>, <b>+SNEAK</b>: skills, by name or a unique start.
+          <b>+ATHLETICS</b>, <b>+SNEAK</b>: навыки по английскому названию
+          или однозначному началу названия.
         </li>
         <li>
-          <b>/DC15</b>: difficulty to reach. <b>/NOCRIT</b>: no criticals.
+          <b>/DC15</b>: сложность. <b>/NOCRIT</b>: без критических результатов.
         </li>
       </ul>
-      <Box className="DiceBuilder__HelpTitle">Quirks</Box>
+      <Box className="DiceBuilder__HelpTitle">Правила</Box>
       <ul>
-        <li>CHA uses the higher of WIL and FOR.</li>
-        <li>Up to {maxAdded} stats and skills in all.</li>
-        <li>A skill adds its level, 0 to 6.</li>
-        <li>A difficulty is met by reaching it, not only beating it.</li>
-        <li>Lowercase letter are acceptable for typing a roll.</li>
-        <li>Only rolls as rare as a d20 can crit.</li>
+        <li>CHA использует большее из значений WIL и FOR.</li>
+        <li>До {maxAdded} характеристик и навыков в сумме.</li>
+        <li>Навык добавляет свой уровень (от 0 до 6).</li>
+        <li>Для успеха достаточно достичь сложности.</li>
+        <li>Регистр букв не имеет значения.</li>
+        <li>Критический результат возможен при вероятности не выше 1 к 20.</li>
       </ul>
     </Box>
   );
@@ -252,7 +253,7 @@ export function DiceBuilder() {
                   </Button>
                 ))}
               </Box>
-              <Row label="Dice">
+              <Row label="Кости">
                 <Stepper
                   autoFocus
                   value={count}
@@ -261,10 +262,10 @@ export function DiceBuilder() {
                   onChange={setCount}
                 />
               </Row>
-              <Row label="Faces">
+              <Row label="Грани">
                 <Stepper value={sides} min={2} max={maxSides} onChange={setSides} />
               </Row>
-              <Row label="Bonus">
+              <Row label="Модификатор">
                 <Stepper
                   value={bonus}
                   min={-maxBonus}
@@ -272,21 +273,21 @@ export function DiceBuilder() {
                   onChange={setBonus}
                 />
               </Row>
-              <Row label="Criticals">
+              <Row label="Критические">
                 <Button.Checkbox
                   checked={crits}
                   onClick={() => setCrits(!crits)}
                 >
-                  Crits
+                  Учитывать
                 </Button.Checkbox>
               </Row>
               {allowDifficulty && (
-                <Row label="Against">
+                <Row label="Проверка">
                   <Button.Checkbox
                     checked={useDifficulty}
                     onClick={() => setUseDifficulty(!useDifficulty)}
                   >
-                    Difficulty
+                    Сложность
                   </Button.Checkbox>
                   {useDifficulty && (
                     <Stepper
@@ -298,14 +299,14 @@ export function DiceBuilder() {
                   )}
                 </Row>
               )}
-              <Box className="DiceBuilder__Heading">Add stats</Box>
+              <Box className="DiceBuilder__Heading">Добавить характеристики</Box>
               <Box className="DiceBuilder__Stats">
                 <Button
                   className="DiceBuilder__Stat"
                   selected={!statKeys.length}
                   onClick={() => setStatKeys([])}
                 >
-                  None
+                  Нет
                 </Button>
                 {stats.map((option) => (
                   <Button
@@ -320,14 +321,14 @@ export function DiceBuilder() {
                   </Button>
                 ))}
               </Box>
-              <Box className="DiceBuilder__Heading">Add skills</Box>
+              <Box className="DiceBuilder__Heading">Добавить навыки</Box>
               <Dropdown
                 fluid
                 className="DiceBuilder__Skill"
                 options={skillOptions}
                 selected={null}
                 disabled={atCap}
-                displayText={atCap ? `At most ${maxAdded} added` : 'Add a skill'}
+                displayText={atCap ? `Не более ${maxAdded}` : 'Добавить навык'}
                 onSelected={(value) => setSkillPaths([...skillPaths, value])}
               />
               {!!chosenSkills.length && (
@@ -364,7 +365,7 @@ export function DiceBuilder() {
                   className="DiceBuilder__Roll"
                   onClick={roll}
                 >
-                  Roll
+                  Бросить
                 </Button>
               </Stack.Item>
               <Stack.Item>
@@ -373,7 +374,7 @@ export function DiceBuilder() {
                   className="DiceBuilder__Cancel"
                   onClick={() => act('cancel')}
                 >
-                  Cancel
+                  Отмена
                 </Button>
               </Stack.Item>
             </Stack>
