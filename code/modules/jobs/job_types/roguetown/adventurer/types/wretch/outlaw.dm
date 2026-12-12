@@ -71,7 +71,7 @@
 		)
 	if(H.mind)
 		H.set_blindness(0)
-		wanted_bounty = new /datum/wanted_bounty/wretch(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/stats(H)
 
 /datum/class_choice/outlaw_weapon
 	name = "Weapon"

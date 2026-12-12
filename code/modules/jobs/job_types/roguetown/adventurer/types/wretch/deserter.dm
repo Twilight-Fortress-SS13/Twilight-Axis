@@ -13,9 +13,9 @@
 	// Deserter are the knight-equivalence. They get a balanced, straightforward 2 2 3 statspread to endure and overcome.
 	subclass_stats = list(
 		STATKEY_WIL = 3,
-		STATKEY_CON = 2,
+		STATKEY_CON = 1, // TA EDIT - ORIGINAL: 2
 		STATKEY_STR = 2,
-		STATKEY_PER = 2,
+		STATKEY_PER = 1, // TA EDIT - ORIGINAL: 2
 		STATKEY_LCK = 1
 	)
 	subclass_skills = list(
@@ -81,7 +81,7 @@
 		H.mind.AddSpell(new /datum/action/cooldown/spell/order/onfeet)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/convertrole/brotherhood)
 		H.set_blindness(0)
-		wanted_bounty = new /datum/wanted_bounty/wretch(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/stats(H)
 
 /datum/class_choice/deserter_knight_weapon
 	name = "Weapon"
@@ -218,7 +218,7 @@
 		H.mind.AddSpell(new /datum/action/cooldown/spell/order/hold)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/order/onfeet)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/convertrole/brotherhood)
-		wanted_bounty = new /datum/wanted_bounty/wretch(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/stats(H)
 
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
 	pants = /obj/item/clothing/under/roguetown/chainlegs

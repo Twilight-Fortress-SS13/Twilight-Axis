@@ -62,7 +62,7 @@
 	beltl = /obj/item/rogueweapon/huntingknife
 	if(H.mind)
 		H.set_patron(/datum/patron/inhumen/zizo)
-		wanted_bounty = new /datum/wanted_bounty/wretch(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/stats(H)
 	H.grant_language(/datum/language/undead)
 
 // Discretion (lighter robes, subtle similar to rogue mage) vs Progress (open armored necromancer robes) with better protection potental and unique drip

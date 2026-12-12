@@ -14,7 +14,7 @@
 	subclass_stats = list(
 		STATKEY_STR = 2,
 		STATKEY_PER = 1,
-		STATKEY_INT = 3,
+		STATKEY_INT = 2, // TA EDIT - ORIGINAL: 3
 		STATKEY_CON = 1,
 		STATKEY_WIL = 2,
 	)
@@ -58,7 +58,7 @@
 		/obj/item/rogueweapon/huntingknife/idagger/steel/parrying = 1
 		)
 	if(H.mind)
-		wanted_bounty = new /datum/wanted_bounty/wretch(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/stats(H)
 
 /datum/class_choice/freeblade_weapon
 	name = "Weapon"
