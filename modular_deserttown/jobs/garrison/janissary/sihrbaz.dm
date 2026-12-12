@@ -32,6 +32,8 @@
 
 /datum/outfit/job/roguetown/janissary/sihrbaz
 	parent_type = /datum/outfit/job/roguetown/janissary/armed
+	backr = null  // Заполнится посохом с помощью subclass_choices
+	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
 		/obj/item/rope/chain = 1,
 		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
