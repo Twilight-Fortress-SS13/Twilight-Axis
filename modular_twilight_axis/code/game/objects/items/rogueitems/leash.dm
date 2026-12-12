@@ -166,7 +166,7 @@
 	leash_pet = C
 	leash_attachment = attachment
 	human_generation++
-	human_link = C.AddComponent(/datum/component/leash, src, 1, null, null, "fishing_line", 'icons/effects/beam.dmi', FALSE, null, null, rope_color, 7, TRUE)
+	human_link = C.AddComponent(/datum/component/leash, src, HALTER_LEAD_DISTANCE, null, null, "fishing_line", 'icons/effects/beam.dmi', FALSE, null, null, rope_color, 7, TRUE)
 	if(QDELETED(human_link))
 		release_human(FALSE)
 		return TRUE
@@ -307,7 +307,7 @@
 		release_human()
 		return
 	if(leash_master || tied_to)
-		if(dist > (tied_to ? HALTER_TIE_DISTANCE : 1))
+		if(dist > (tied_to ? HALTER_TIE_DISTANCE : HALTER_LEAD_DISTANCE))
 			pull_human(leash_master ? leash_master : src)
 			if(leash_master && leash_pet?.cmode && leash_master.m_intent == MOVE_INTENT_RUN)
 				leash_master.stamina_add(1)
