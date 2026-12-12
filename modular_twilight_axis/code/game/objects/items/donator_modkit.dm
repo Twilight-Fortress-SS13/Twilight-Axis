@@ -598,3 +598,13 @@
 	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Rapier"
 	target_items = list(/obj/item/rogueweapon/sword/rapier)
 	result_item = /obj/item/rogueweapon/sword/rapier/aisu
+
+/obj/item/enchantingkit/donator_armored_shorts
+	name = "'Armored Shorts' morphing elixir"
+	desc = "A small container of special morphing dust. It can turn Hardened Leather Trousers into Hardened Leather Shorts or Steel Chain Chausses into a steel brayette without changing their protection."
+	target_items = list(
+		/obj/item/clothing/under/roguetown/heavy_leather_pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts,
+		/obj/item/clothing/under/roguetown/chainlegs = /obj/item/clothing/under/roguetown/chainlegs/donator_brayette
+	)
+	result_item = null
+	icon_loadout = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts
