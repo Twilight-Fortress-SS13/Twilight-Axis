@@ -9,7 +9,11 @@
 		return COMPONENT_INCOMPATIBLE
 	required_trait = god_trait
 
-	RegisterSignal(parent, COMSIG_ITEM_EQUIPPED, PROC_REF(on_equip))
+/datum/component/church_weapon/RegisterWithParent()
+    RegisterSignal(parent, COMSIG_ITEM_EQUIPPED, PROC_REF(on_equip))
+
+/datum/component/church_weapon/UnregisterFromParent()
+    UnregisterSignal(parent, COMSIG_ITEM_EQUIPPED)
 
 /datum/component/church_weapon/proc/on_equip()
     SIGNAL_HANDLER
