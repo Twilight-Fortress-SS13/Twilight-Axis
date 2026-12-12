@@ -1660,3 +1660,15 @@
 	icon = 'modular_twilight_axis/icons/obj/items/donor_weapons_64.dmi'
 	icon_state = "drowflamberge"
 	item_state = "drowflamberge"
+
+/obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts
+	name = "hardened leather shorts"
+	desc = "A pair of hardened leather trousers enchanted to take the appearance of shorts without sacrificing protection."
+	icon_state = "rogueshorts"
+	item_state = "rogueshorts"
+
+/obj/item/clothing/under/roguetown/chainlegs/donator_brayette
+	name = "steel brayette"
+	desc = "A set of steel chain chausses enchanted to take the appearance of a brayette without sacrificing protection."
+	icon_state = "chain_bootyshorts"
+	item_state = "chain_bootyshorts"

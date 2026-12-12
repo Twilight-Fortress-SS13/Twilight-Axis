@@ -153,6 +153,7 @@ GLOBAL_LIST_INIT(ftdebug_age_pool, list(
 	ftdebug_ensure_mind(H, H.ckey || H.key)
 	H.mind.assigned_role = J
 	H.job = J.title
+	H.noble_rank = J.noble_rank
 
 /datum/controller/subsystem/familytree/proc/ftdebug_result_string(mob/living/carbon/human/H)
 	if(!H)
@@ -575,6 +576,7 @@ GLOBAL_LIST_INIT(ftdebug_age_pool, list(
 	spouse1.pronouns = SHE_HER
 	spouse1.familytree_pref = FAMILY_NEWLYWED
 	spouse1.gender_choice_pref = ANY_GENDER
+	spouse1.polygamy_mode = POLYGAMY_DISABLED
 
 	poly_hub.MarryTo(spouse1)
 	results += "6a. Polygamy hub married: [ftdebug_result_string(poly_hub)]"
@@ -585,14 +587,17 @@ GLOBAL_LIST_INIT(ftdebug_age_pool, list(
 	spouse2.pronouns = SHE_HER
 	spouse2.polygamy_mode = POLYGAMY_ALLOW_BE_SECOND
 
+	var/blocked_compat = familytree_polygamy_compatible(poly_hub, spouse2)
+	results += "6b. Polygamy with monogamous existing spouse: [blocked_compat] (should be FALSE)"
+	spouse1.polygamy_mode = POLYGAMY_ALLOW_BE_SECOND
 	var/compat = familytree_polygamy_compatible(poly_hub, spouse2)
-	results += "6b. Polygamy compat hub+spouse2: [compat] (should be TRUE)"
+	results += "6c. Polygamy compat hub+spouse2: [compat] (should be TRUE)"
 
 	var/mob/living/carbon/human/no_poly = ftdebug_spawn_entity(spawn_loc)
 	ftdebug_apply_random_props(no_poly, /datum/species/human/northern)
 	no_poly.polygamy_mode = POLYGAMY_DISABLED
 	var/no_compat = familytree_polygamy_compatible(poly_hub, no_poly)
-	results += "6c. Polygamy compat hub+nopoly: [no_compat] (should be FALSE)"
+	results += "6d. Polygamy compat hub+nopoly: [no_compat] (should be FALSE)"
 
 	var/mob/living/carbon/human/noble = ftdebug_spawn_entity(spawn_loc)
 	ftdebug_apply_random_props(noble, /datum/species/human/northern)

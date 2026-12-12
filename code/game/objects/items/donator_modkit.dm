@@ -68,7 +68,7 @@
 
 	if(I.GetComponent(/datum/component/conjured_item))
 		to_chat(user, span_warning("[src] cannot morph conjured items."))
-		return TRUE
+		return FALSE // TA EDIT
 
 	if(I.loc == user)
 		user.temporarilyRemoveItemFromInventory(I, TRUE)
@@ -227,7 +227,8 @@
 		to_chat(user, span_warning("[src] doesn't know how to morph [I]."))
 		return TRUE
 
-	prepare_morph_target(I, user)
+	if(!prepare_morph_target(I, user)) // TA EDIT
+		return TRUE // TA EDIT
 
 	var/turf/T = get_turf(user)
 	if(!T)
@@ -237,26 +238,41 @@
 		return TRUE
 
 	var/old_name = I.name
-	var/obj/item/new_item = new result_type(T)
+	var/obj/item/new_item = I // TA EDIT START
+	var/morphed_name
+	if(istype(I, /obj/item/rogueweapon/greataxe) && ispath(result_type, /obj/item/rogueweapon/greataxe))
+		var/obj/item/rogueweapon/greataxe/axe = I
+		var/obj/item/rogueweapon/greataxe/appearance = result_type
+		axe.icon = appearance::icon
+		axe.icon_state = appearance::icon_state
+		axe.item_state = appearance::item_state
+		axe.override_state = appearance::icon_state
+		axe.lefthand_file = appearance::lefthand_file
+		axe.righthand_file = appearance::righthand_file
+		axe.desc = appearance::desc
+		morphed_name = appearance::name
+	else
+		new_item = new result_type(T)
+		inherit_item_mechanics(I, new_item)
+		if(istype(I, /obj/item/rogueweapon) && istype(new_item, /obj/item/rogueweapon))
+			var/obj/item/rogueweapon/old_weapon = I
+			old_weapon.transfer_implement_state(new_item, user)
+		transfer_item_contents(I, new_item)
+		morphed_name = initial(new_item.name)
 
-	inherit_item_mechanics(I, new_item)
-	if(istype(I, /obj/item/rogueweapon) && istype(new_item, /obj/item/rogueweapon)) // TA EDIT
-		var/obj/item/rogueweapon/old_weapon = I // TA EDIT
-		old_weapon.transfer_implement_state(new_item, user) // TA EDIT
-	transfer_item_contents(I, new_item)
-
-	to_chat(user, span_notice("You apply the [src] to [I], using the enchanting dust and tools to turn it into [new_item]."))
+	to_chat(user, span_notice("You apply the [src] to [I], using the enchanting dust and tools to turn it into [morphed_name]."))
 	if(custom_name == FALSE)
-		new_item.name = "[initial(new_item.name)] <font size = 1>([old_name])</font>"
+		new_item.name = "[morphed_name] <font size = 1>([old_name])</font>"
 	else
-		new_item.name = initial(new_item.name)
-	if(I.polished == 4) // TA EDIT START
-		new_item.apply_full_polish()
-	else
-		new_item.polished = I.polished
-	if(I.has_item_quality)
-		new_item.item_quality = I.item_quality // TA EDIT END
-	qdel(I)
+		new_item.name = morphed_name
+	if(new_item != I)
+		if(I.polished == 4)
+			new_item.apply_full_polish()
+		else
+			new_item.polished = I.polished
+		if(I.has_item_quality)
+			new_item.item_quality = I.item_quality
+		qdel(I) // TA EDIT END
 
 	if(!user.put_in_hands(new_item))
 		new_item.forceMove(get_turf(user))

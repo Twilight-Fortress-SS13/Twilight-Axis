@@ -515,6 +515,44 @@ GLOBAL_LIST_INIT(zone_translations, list(
 
 	emote("moan", intentional = TRUE)
 
+/datum/emote/living/cpurr
+	key = "cpurr"
+	key_third_person = "мурчит!"
+	message = "мурчит!"
+	emote_type = EMOTE_AUDIBLE | EMOTE_VISIBLE
+	message_muffled = "makes a muffled sound!"
+	vary = TRUE
+	show_runechat = FALSE
+	is_animal = TRUE
+
+/mob/living/carbon/human/proc/emote_cpurr()
+	set name = TA_EMOTE_NAME_EMOTE_CPURR
+	set category = "Emotes.Wildtongue"
+	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
+	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
+		to_chat(src, span_warning("Your tongue doesn't do that"))
+		return
+	emote("cpurr", intentional = TRUE, animal = TRUE)
+
+/datum/emote/living/lmeow
+	key = "lmeow"
+	key_third_person = "громко мяукает!"
+	message = "громко мяукает!"
+	emote_type = EMOTE_AUDIBLE | EMOTE_VISIBLE
+	message_muffled = "makes a muffled sound!"
+	vary = TRUE
+	show_runechat = FALSE
+	is_animal = TRUE
+
+/mob/living/carbon/human/proc/emote_lmeow()
+	set name = TA_EMOTE_NAME_EMOTE_LMEOW
+	set category = "Emotes.Wildtongue"
+	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
+	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
+		to_chat(src, span_warning("Your tongue doesn't do that"))
+		return
+	emote("lmeow", intentional = TRUE, animal = TRUE)
+
 /datum/emote/living/pat
 	key = "pat"
 	key_third_person = "гладит по голове"

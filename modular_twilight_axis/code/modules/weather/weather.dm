@@ -255,12 +255,14 @@
 /datum/particle_weather/sand_gentle/tick()
 	if(!running || ta_climate_winding_down || severity <= 0)
 		return
+	if(!next_dust_devil)
+		next_dust_devil = world.time + rand(60, 120) SECONDS
+		return
 	if(world.time < next_dust_devil)
 		return
-	next_dust_devil = world.time + rand(15, 40) SECONDS
-	if(prob(30))
-		for(var/i in 1 to 2)
-			ta_climate_spawn_wind_hazard(/obj/effect/weather/ta_climate_tornado/dust_devil, 5, 2, 7, 30, 3, src)
+	next_dust_devil = world.time + rand(60, 120) SECONDS
+	if(prob(5))
+		ta_climate_spawn_wind_hazard(/obj/effect/weather/ta_climate_tornado/dust_devil, 2, 2, 7, 30, 3, src)
 
 /datum/particle_weather/sandstorm/weather_act(mob/living/L)
 	if(HAS_TRAIT(L, "sandstorm_immune") || HAS_TRAIT(L, TRAIT_WEATHER_PROTECTED) || HAS_TRAIT(L, TRAIT_WEATHER_IMMUNE))
@@ -278,12 +280,14 @@
 /datum/particle_weather/sandstorm/tick()
 	if(!running || ta_climate_winding_down || severity <= 0)
 		return
+	if(!next_dust_devil)
+		next_dust_devil = world.time + rand(60, 120) SECONDS
+		return
 	if(world.time < next_dust_devil)
 		return
-	next_dust_devil = world.time + rand(15, 40) SECONDS
-	if(prob(50))
-		for(var/i in 1 to 2)
-			ta_climate_spawn_wind_hazard(/obj/effect/weather/ta_climate_tornado/dust_devil, 10, 2, 7, 30, 3, src)
+	next_dust_devil = world.time + rand(60, 120) SECONDS
+	if(prob(15))
+		ta_climate_spawn_wind_hazard(/obj/effect/weather/ta_climate_tornado/dust_devil, 3, 2, 7, 30, 3, src)
 
 /datum/particle_weather/dry_thunderstorm
 	var/next_lightning = 0
@@ -291,10 +295,14 @@
 /datum/particle_weather/dry_thunderstorm/tick()
 	if(!running || ta_climate_winding_down || severity <= 0)
 		return
+	var/desert_climate = ta_climate_is_desert_climate()
+	if(desert_climate && !next_lightning)
+		next_lightning = world.time + rand(60, 120) SECONDS
+		return
 	if(world.time < next_lightning)
 		return
-	next_lightning = world.time + rand(5, 40) SECONDS
-	ta_climate_spawn_lightning(src, 10)
+	next_lightning = world.time + (desert_climate ? rand(60, 120) : rand(5, 40)) SECONDS
+	ta_climate_spawn_lightning(src, desert_climate ? 2 : 10)
 
 /datum/particle_weather/ashstorm/weather_act(mob/living/L)
 	if((HAS_TRAIT(L, TRAIT_WEATHER_PROTECTED) || HAS_TRAIT(L, TRAIT_WEATHER_IMMUNE)))
@@ -444,14 +452,20 @@
 	layer = CRIT_LAYER
 	plane = FULLSCREEN_PLANE
 
+/obj/item/clothing
+	var/ta_climate_sandstorm_headwear = FALSE
+
 /mob/living/proc/ta_climate_has_sandstorm_hood()
 	if(!ishuman(src))
 		return FALSE
 	var/mob/living/carbon/human/H = src
+	var/obj/item/clothing/mask = H.wear_mask
+	if(istype(mask) && !mask.obj_broken && mask.ta_climate_sandstorm_headwear)
+		return TRUE
 	var/obj/item/clothing/head = H.head
-	if(!head || head.obj_broken)
+	if(!istype(head) || head.obj_broken)
 		return FALSE
-	return istype(head, /obj/item/clothing/head/roguetown/roguehood) || istype(head, /obj/item/clothing/head/roguetown/menacing) || istype(head, /obj/item/clothing/head/roguetown/necromhood) || istype(head, /obj/item/clothing/head/roguetown/necrahood)
+	return head.ta_climate_sandstorm_headwear || istype(head, /obj/item/clothing/head/roguetown/roguehood) || istype(head, /obj/item/clothing/head/roguetown/menacing) || istype(head, /obj/item/clothing/head/roguetown/necromhood) || istype(head, /obj/item/clothing/head/roguetown/necrahood)
 
 /mob/living/proc/ta_climate_set_sandstorm_exposure(exposed)
 	if(exposed && stat != DEAD)

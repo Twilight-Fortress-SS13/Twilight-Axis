@@ -3,6 +3,8 @@ GLOBAL_LIST_INIT(political_factions, init_political_factions())
 /proc/init_political_factions()
 	var/list/result = list()
 	for(var/datum/political_faction/faction_type as anything in subtypesof(/datum/political_faction))
+		if(initial(faction_type.id) == POLITICAL_FACTION_NEUTRAL && initial(faction_type.faction_set)) // TA EDIT
+			continue // TA EDIT
 		var/datum/political_faction/faction = new faction_type()
 		result[faction.id] = faction
 	return result

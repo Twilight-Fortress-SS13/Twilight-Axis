@@ -184,12 +184,10 @@
 	addtimer(CALLBACK(src, PROC_REF(mount_fear_tick)), max(4, round(initial(ride_move_delay) + mount_movement_penalty() + mount_health_movement_penalty())))
 
 /mob/living/simple_animal/proc/mount_movement_penalty()
-	if(!mount_initialized)
-		return 0
 	return (world.time < mount_slow_until ? 4 : 0) + mount_limb_movement_penalty()
 
 /mob/living/simple_animal/proc/mount_stumble()
-	if(!mount_initialized || stat != CONSCIOUS)
+	if(!can_buckle || stat != CONSCIOUS)
 		return
 	if(world.time >= mount_slow_until)
 		visible_message(span_warning("[src] stumbles over a boulder and slows down!"))

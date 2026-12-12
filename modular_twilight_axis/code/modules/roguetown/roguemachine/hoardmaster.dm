@@ -17,15 +17,15 @@
 	switch(usr.advjob)
 		if("Brigand", "Sayyaf-Hurr")
 			unlocked_cats+="Brigand"
-		if("Sellsword")
+		if("Sellsword", "Murtaziq")
 			unlocked_cats+="Sellsword"
-		if("Hedge Alchemist")
+		if("Hedge Alchemist", "Avicenna")
 			unlocked_cats+="Alchemist"
 		if("Hedge Knight", "Fāris-šārid")
 			unlocked_cats+="Knight"
 		if("Hedge Mage", "Sahir-maradun")
 			unlocked_cats+="Mage"
-		if("Knave")
+		if("Knave", "Harāmi")
 			unlocked_cats+="Knave"
 		if("Iconoclast", "Mujizat-Musaid")
 			unlocked_cats+="Iconoclast"

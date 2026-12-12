@@ -42,6 +42,7 @@
 
 /datum/outfit/job/roguetown/sultan
 	job_bitflag = BITFLAG_ROYALTY
+	class_choices = list(/datum/class_choice/ta_dt_sultan_weapon)
 
 /datum/job/roguetown/sultan/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
 	. = ..()
@@ -107,13 +108,21 @@
 					player.prefs.virtue_origin = applied_origin
 
 /datum/outfit/job/roguetown/sultan
-	neck = /obj/item/storage/belt/rogue/pouch/coins/rich
+	neck = /obj/item/storage/belt/rogue/pouch/coins/veryrich
 	beltl = /obj/item/storage/keyring/lord
-	backpack_contents = list(/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1)
 	id = /obj/item/scomstone/garrison
+	backr = /obj/item/storage/backpack/rogue/satchel/black
+
+/datum/outfit/job/roguetown/sultan/armed
+	backpack_contents = list(
+		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
+		/obj/item/rogueweapon/scabbard/sheath/royal = 1,
+		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
+		)
 
 /datum/outfit/job/roguetown/sultan/pre_equip(mob/living/carbon/human/H)
 	..()
+
 	if(SSroguemachine.crown == null || (QDELETED(SSroguemachine.crown)))
 		SSroguemachine.crown = null
 		head = /obj/item/clothing/head/roguetown/crown/serpcrown
@@ -153,6 +162,7 @@
 	name = "Sultan Warrior"
 	tutorial = "С детства вы росли среди катафрактов Базилевса, с детства вы видели эти сияющие доспехи и стальное оружие, тяжёлая кавалерия воспитала в вас непоколебимый дух. Вы можете - и вы готовы - дать отпор любому, кто покусится на ваши права занимать престол Аль-Ашура."
 	outfit = /datum/outfit/job/roguetown/sultan/warrior
+	subclass_choices = list(/datum/class_choice/ta_dt_sultan_weapon)
 	category_tags = list(CTAG_SULTAN)
 	traits_applied = list(TRAIT_NOBLE, TRAIT_HEAVYARMOR)
 	subclass_stats = list(
@@ -178,6 +188,9 @@
 		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
 	)
 
+/datum/outfit/job/roguetown/sultan/warrior
+	parent_type = /datum/outfit/job/roguetown/sultan/armed
+
 /datum/outfit/job/roguetown/sultan/warrior/pre_equip(mob/living/carbon/human/H)
 	..()
 	if(H.age == AGE_OLD)
@@ -194,6 +207,7 @@
 	name = "Wise Dealer"
 	tutorial = "С детства вы росли в среде великих базаров и великих торговцев Зибантии. С детства вы знаете запахи всех сортов специй, умеете отличать качественный шёлк от некачественного, умеете обхитрить своей харизмой любого сомневающегося, способны продавать камни по цене золотых самородков. Вы выстроили вокруг своего престола многочисленные схемы и деловые операции, ваша торговая хватка позволила увеличить поступающие в казну богатства."
 	outfit = /datum/outfit/job/roguetown/sultan/merchant
+	subclass_choices = list(/datum/class_choice/ta_dt_sultan_weapon)
 	category_tags = list(CTAG_SULTAN)
 	traits_applied = list(TRAIT_NOBLE, TRAIT_SEEPRICES, TRAIT_CICERONE, TRAIT_KEENEARS, TRAIT_MEDIUMARMOR)
 	subclass_stats = list(
@@ -218,6 +232,9 @@
 		/datum/skill/misc/riding = SKILL_LEVEL_APPRENTICE,
 	)
 
+/datum/outfit/job/roguetown/sultan/merchant
+	parent_type = /datum/outfit/job/roguetown/sultan/armed
+
 /datum/outfit/job/roguetown/sultan/merchant/pre_equip(mob/living/carbon/human/H)
 	..()
 	if(H.mind)
@@ -231,8 +248,9 @@
 	name = "Sorcerous Sultan"
 	tutorial = "С детства вы росли в среде волшебников двора Базилевса. Быть может, вы были учеником у кого-то из выживших членов ордена Новолуния - или были удостоены чести учиться в Башне Нок? Так или иначе вы отточили своё мастерство арканной магии до весьма выдающихся успехов... К Вашему сожалению, глубокая связь с арканным мастерством ослабило ваш люкс - и теперь всякая смерть будет необратимой."
 	outfit = /datum/outfit/job/roguetown/sultan/wizard
+	subclass_choices = list(/datum/class_choice/ta_dt_sultan_weapon)
 	category_tags = list(CTAG_SULTAN)
-	traits_applied = list(TRAIT_NOBLE, TRAIT_ARCYNE, TRAIT_MAGEARMOR, TRAIT_INTELLECTUAL, TRAIT_DNR)
+	traits_applied = list(TRAIT_NOBLE, TRAIT_ARCYNE, TRAIT_MAGEARMOR, TRAIT_INTELLECTUAL, TRAIT_ALCHEMY_EXPERT, TRAIT_DNR)
 	subclass_stats = list(
 		STATKEY_LCK = 5,
 		STATKEY_INT = 5,
@@ -240,8 +258,10 @@
 		STATKEY_SPD = 2,
 		STATKEY_WIL = 1,
 	)
-	subclass_mage_aspects = list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 4, "ward" = TRUE)
+	subclass_mage_aspects = list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 5, "ward" = TRUE)
 	subclass_skills = list(
+		/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/arcyne = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/polearms = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_NOVICE,
 		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
@@ -253,10 +273,20 @@
 		/datum/skill/craft/alchemy = SKILL_LEVEL_APPRENTICE,
 	)
 
+/datum/outfit/job/roguetown/sultan/wizard
+	parent_type = /datum/outfit/job/roguetown/sultan/armed
+
 /datum/outfit/job/roguetown/sultan/wizard/pre_equip(mob/living/carbon/human/H)
 	..()
-	backr = /obj/item/storage/backpack/rogue/satchel
-	backpack_contents = list(/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1, /obj/item/roguegem/amethyst = 1, /obj/item/rogueweapon/spellbook = 1)
+	backpack_contents = list(
+		/obj/item/roguegem/amethyst = 1,
+		/obj/item/storage/belt/rogue/pouch/coins/veryrich = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/arcyne = 1,
+		/obj/item/rogueweapon/scabbard/sheath/royal = 1,
+		/obj/item/blueprint/mace_mushroom = 1,
+		/obj/item/hunting_map/white_stag = 1,
+		/obj/item/rogueweapon/spellbook/greater = 1
+	)
 
 /**
 	Inbred Lord subclass. A joke class, evolution of the Inbred Wastrel.
@@ -269,6 +299,7 @@
 	name = "Inbred Sultan"
 	tutorial = "О горе, горе вам! Вы - дегенерат! Должно быть, сама Иблис прокляла вашу душу, или это лишь результат каких-то куда менее прозаичных событий?.. Так или иначе вы жалки, едва ли ваших сил хватит чтобы сражаться, однако само по себе выживание в вашем положении - признак расположения богов или удачи."
 	outfit = /datum/outfit/job/roguetown/sultan/inbred
+	subclass_choices = list(/datum/class_choice/ta_dt_sultan_weapon)
 	category_tags = list(CTAG_SULTAN)
 	traits_applied = list(TRAIT_NOBLE, TRAIT_CRITICAL_WEAKNESS, TRAIT_NORUN, TRAIT_HEAVYARMOR, TRAIT_GOODLOVER)
 	subclass_stats = list(
@@ -286,6 +317,9 @@
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 	)
+
+/datum/outfit/job/roguetown/sultan/inbred
+	parent_type = /datum/outfit/job/roguetown/sultan/armed
 
 /datum/outfit/job/roguetown/sultan/inbred/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -424,3 +458,10 @@
 	recruiter.say("I HEREBY GRANT YOU, [uppertext(recruit.name)], NOBILITY!")
 	ADD_TRAIT(recruit, TRAIT_NOBLE, TRAIT_GENERIC)
 	return TRUE
+
+/datum/class_choice/ta_dt_sultan_weapon
+	name = "Weapon"
+	options = list(
+		"Heavy Skimitar" = list("beltr" = /obj/item/rogueweapon/scabbard/sword/royal, "l_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine/blacksteel/sultan),
+		"Shamshir" = list("beltr" = /obj/item/rogueweapon/scabbard/sword/royal, "l_hand" = /obj/item/rogueweapon/sword/sabre/shamshir/blacksteel/sultan),
+	)
