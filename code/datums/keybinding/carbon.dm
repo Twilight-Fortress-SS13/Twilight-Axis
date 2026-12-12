@@ -152,7 +152,7 @@
 /datum/keybinding/carbon/special //TA EDIT - START
 	hotkey_keys = list("Y")
 	name = "special"
-	full_name = "Spectial"
+	full_name = "Special"
 	description = "Use your weapon special attack while in combat mode and your weapon skill at least journeyman"
 	category = CATEGORY_CARBON
 
