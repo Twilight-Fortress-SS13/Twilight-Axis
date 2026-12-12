@@ -149,6 +149,24 @@
 	H.try_guard()
 	return TRUE
 
+/datum/keybinding/carbon/special //TA EDIT - START
+	hotkey_keys = list("Y")
+	name = "special"
+	full_name = "Spectial"
+	description = "Use your weapon special attack while in combat mode and your weapon skill at least journeyman"
+	category = CATEGORY_CARBON
+
+/datum/keybinding/carbon/special/down(client/user, atom/target)
+	if(!ishuman(user.mob))
+		return FALSE
+	var/mob/living/carbon/human/H = user.mob
+	if(!H.cmode)
+		to_chat(H, span_warning("I need to be in combat mode to use my weapon special attack"))
+		return FALSE
+	if(H.incapacitated())
+		return FALSE
+	H.try_special(target) // TA EDIT - END
+
 /datum/keybinding/carbon/bite_intent
 	hotkey_keys = list("H")
 	name = "intent_bite"
