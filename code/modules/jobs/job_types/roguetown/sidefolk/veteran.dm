@@ -46,6 +46,13 @@
 			S.name = "veteran cloak ([index])"
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/vetprotege)
 
+/obj/item/roguekey/guildmasterkey
+	name = "guild master Key"
+	desc = "This key will open guild master doors."
+	icon_state = "brownkey"
+	lockid = "cheesekey"
+
+// TA ADDITION END
 
 /datum/advclass/veteran/battlemaster
 	name = "Veteran Battlemaster"
