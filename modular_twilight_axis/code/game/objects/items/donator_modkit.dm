@@ -605,7 +605,7 @@
 	target_items = list(
 		/obj/item/clothing/under/roguetown/heavy_leather_pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts,
 		/obj/item/clothing/under/roguetown/chainlegs = /obj/item/clothing/under/roguetown/chainlegs/donator_brayette,
-		/obj/item/clothing/under/roguetown/trou/leather = /obj/item/clothing/under/roguetown/trou/leather/donator_shorts
+		/obj/item/clothing/under/roguetown/trou/leather = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts
 	)
 	result_item = null
 	icon_loadout = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts
