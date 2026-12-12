@@ -209,9 +209,14 @@
 			return
 		H.ambushable = FALSE
 
+/datum/outfit/job/roguetown/lost_grenzel
+	name_role = "LOST GRENZEL"
+
 /datum/outfit/job/roguetown/lost_grenzel/pre_equip(mob/living/carbon/human/H)
 	. = ..()
 	H.verbs |= /mob/proc/haltyell_exhausting
+	if(H.mind)
+		wanted_bounty = new /datum/wanted_bounty/bandit(H)
 
 /datum/outfit/job/roguetown/lost_grenzel/post_equip(mob/living/carbon/human/H)
 	..()
@@ -219,15 +224,7 @@
 		var/datum/antagonist/new_antag = new /datum/antagonist/bandit/lost_grenzel()
 		H.mind.add_antag_datum(new_antag)
 		H.grant_language(/datum/language/thievescant)
-		addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, choose_name_popup), "LOST GRENZEL"), 5 SECONDS)
-		var/wanted = list("I am a notorious criminal", "I am a nobody")
-		var/wanted_choice = input("Are you a known criminal?") as anything in wanted
-		switch(wanted_choice)
-			if("I am a notorious criminal") //Extra challenge for those who want it
-				bandit_select_bounty(H)
-				ADD_TRAIT(H, TRAIT_KNOWNCRIMINAL, TRAIT_GENERIC)
-			if("I am a nobody") //Nothing ever happens
-				return
+
 
 /datum/migrant_role/lost_grenzel
 	name = "Lost Grenzel"

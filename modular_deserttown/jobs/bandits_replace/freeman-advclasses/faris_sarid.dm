@@ -4,6 +4,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED)
 	outfit = /datum/outfit/job/roguetown/freeman/faris_sarid
+	subclass_choices = list(/datum/class_choice/ta_dt_faris_sarid_weapon)
 	category_tags = list(CTAG_FREEMAN)
 	maximum_possible_slots = 2
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_NOBLE)
@@ -55,29 +56,14 @@
 					)
 
 	H.adjust_blindness(-3)
-	var/weapons = list("Flameberge", "Polemace", "Poleaxe", "Polehammer")
-	var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
 	H.set_blindness(0)
-	switch(weapon_choice)
-		if("Flameberge")
-			r_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, 5, TRUE)
-		if("Polemace")
-			beltr = /obj/item/rogueweapon/mace/goden/steel
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, 5, TRUE)
-		if("Poleaxe")
-			beltr = /obj/item/rogueweapon/greataxe/steel/knight
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, 5, TRUE)
-		if("Polehammer")
-			r_hand = /obj/item/rogueweapon/eaglebeak
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 5, TRUE)			
-		if("Lance + Scimitar")
-			r_hand = /obj/item/rogueweapon/spear/lance
-			backl = /obj/item/rogueweapon/scabbard/gwstrap				
-			l_hand = /obj/item/rogueweapon/sword/long/kriegmesser/zybantine
-			beltl = /obj/item/rogueweapon/scabbard/sword
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_MASTER, TRUE)
 
+
+/datum/class_choice/ta_dt_faris_sarid_weapon
+	name = "Weapon"
+	options = list(
+		"Flameberge" = list("r_hand" = /obj/item/rogueweapon/greatsword/grenz/flamberge, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/swords = 5)),
+		"Polemace" = list("beltr" = /obj/item/rogueweapon/mace/goden/steel, "skills" = list(/datum/skill/combat/maces = 5)),
+		"Poleaxe" = list("beltr" = /obj/item/rogueweapon/greataxe/steel/knight, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/axes = 5)),
+		"Polehammer" = list("r_hand" = /obj/item/rogueweapon/eaglebeak, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = 5)),
+	)
