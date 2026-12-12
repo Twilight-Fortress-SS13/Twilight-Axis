@@ -173,7 +173,14 @@
 	var/clickcd = CLICK_CD_MELEE
 	if(M.mind && M != user)
 		clickcd = CLICK_CD_WRESTLING
-	user.changeNext_move(clickcd)
+	// TA EDIT START
+	var/skip_clickcd = FALSE
+	if(user.used_intent.type == /datum/intent/grab/upgrade && iscarbon(M) && !HAS_TRAIT(M, TRAIT_NOPAIN))
+		var/mob/living/carbon/pain_src = M
+		skip_clickcd = pain_src.pain_threshold > 0 && pain_src.get_complex_pain() >= pain_src.pain_threshold
+	if(!skip_clickcd)
+		user.changeNext_move(clickcd)
+	// TA EDIT END
 
 	var/skill_diff = 0
 	var/combat_modifier = 1
