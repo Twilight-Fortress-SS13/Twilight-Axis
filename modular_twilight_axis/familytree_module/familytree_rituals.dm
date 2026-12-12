@@ -123,6 +123,8 @@
 			continue
 		if(!house_race_compatible(house, our_race, our_isolated, H))
 			continue
+		if(!familytree_house_relative_estates_compatible(house, H))
+			continue
 
 		for(var/datum/family_member/member as anything in house.members)
 			if(!member.person || !member.person.client)
@@ -155,6 +157,8 @@
 		if(!house.housename || !house.member_nodes.len)
 			continue
 		if(!house_race_compatible(house, our_race, our_isolated, H))
+			continue
+		if(!familytree_house_relative_estates_compatible(house, H))
 			continue
 
 		for(var/datum/family_member/member as anything in house.members)

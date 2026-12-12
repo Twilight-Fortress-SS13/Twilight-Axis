@@ -9,6 +9,7 @@
 	var/polygamy_mode
 	var/desired_relative_role = RELATIVE_ANY
 	var/allow_low_status_marriage = FALSE
+	var/allow_cross_estate_marriage = FALSE
 	var/allow_relatives_in_family = FALSE
 	var/know_your_fate = FALSE
 	var/father_name = ""
@@ -32,6 +33,7 @@
 	polygamy_mode = P.polygamy_mode
 	desired_relative_role = P.desired_relative_role
 	allow_low_status_marriage = P.allow_low_status_marriage
+	allow_cross_estate_marriage = P.allow_cross_estate_marriage
 	allow_relatives_in_family = P.allow_relatives_in_family
 	know_your_fate = P.know_your_fate
 	father_name = istext(P.familytree_father_name) ? P.familytree_father_name : ""
@@ -58,6 +60,7 @@
 	H.polygamy_mode = polygamy_mode
 	H.desired_relative_role = desired_relative_role
 	H.allow_low_status_marriage = allow_low_status_marriage
+	H.allow_cross_estate_marriage = allow_cross_estate_marriage
 	H.allow_relatives_in_family = allow_relatives_in_family
 	H.know_your_fate = know_your_fate
 	H.familytree_father_name = father_name
@@ -90,6 +93,7 @@
 	polygamy_mode = H.polygamy_mode
 	desired_relative_role = H.desired_relative_role
 	allow_low_status_marriage = H.allow_low_status_marriage
+	allow_cross_estate_marriage = H.allow_cross_estate_marriage
 	allow_relatives_in_family = H.allow_relatives_in_family
 	know_your_fate = H.know_your_fate
 	return TRUE
@@ -122,7 +126,7 @@
 		var/list/species_names = islist(stored.preferred_species_types) ? stored.preferred_species_types : list()
 		var/species_text = species_names.len ? species_names.Join(", ") : "none"
 		var/species_mode = stored.species_preference_mode || "ANY"
-		ftlog("ROUND_PREFS: SEARCH_START search_id=[familytree_search_id(H)] name='[H.real_name]' ckey='[H.ckey]' sex=[familytree_sex_label(H)] self_pronouns=[familytree_pronouns_label(H)] self_anatomy=[familytree_anatomy_label(H)] seeks_sex=[familytree_seeks_sex_label(H, stored.gender_choice_pref)] seeks_pronouns=[familytree_seeks_pronouns_label(H, stored.gender_choice_pref)] seeks_anatomy=[familytree_anatomy_pref_label(stored.preferred_species_anatomy)] pronouns_pref=[familytree_gender_pref_label(stored.gender_choice_pref)] pref=[stored.family_pref] role=[familytree_relative_pref_label(stored.desired_relative_role)]([stored.desired_relative_role]) target='[stored.setspouse]' polygamy=[familytree_polygamy_pref_label(stored.polygamy_mode)] species_mode=[species_mode] species='[species_text]' anatomy_pref=[stored.preferred_species_anatomy] low_status=[stored.allow_low_status_marriage] relatives=[stored.allow_relatives_in_family]", FTLOG_INFO)
+		ftlog("ROUND_PREFS: SEARCH_START search_id=[familytree_search_id(H)] name='[H.real_name]' ckey='[H.ckey]' sex=[familytree_sex_label(H)] self_pronouns=[familytree_pronouns_label(H)] self_anatomy=[familytree_anatomy_label(H)] seeks_sex=[familytree_seeks_sex_label(H, stored.gender_choice_pref)] seeks_pronouns=[familytree_seeks_pronouns_label(H, stored.gender_choice_pref)] seeks_anatomy=[familytree_anatomy_pref_label(stored.preferred_species_anatomy)] pronouns_pref=[familytree_gender_pref_label(stored.gender_choice_pref)] pref=[stored.family_pref] role=[familytree_relative_pref_label(stored.desired_relative_role)]([stored.desired_relative_role]) target='[stored.setspouse]' polygamy=[familytree_polygamy_pref_label(stored.polygamy_mode)] species_mode=[species_mode] species='[species_text]' anatomy_pref=[stored.preferred_species_anatomy] low_status=[stored.allow_low_status_marriage] cross_estate=[stored.allow_cross_estate_marriage] relatives=[stored.allow_relatives_in_family]", FTLOG_INFO)
 	if(stored)
 		H.familytree_round_prefs = stored
 	return stored

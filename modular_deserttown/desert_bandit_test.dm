@@ -102,7 +102,7 @@
 	
 	equipOutfit(new outfit_type)
 	
-	update_hair()
+	rebuild_obscured_flags()
 	update_body()
 
 	var/obj/item/bodypart/head/mob_head = get_bodypart(BODY_ZONE_HEAD)

@@ -54,6 +54,22 @@ const ExamineMarkup = ({ text }: { text: string }) => {
   );
 };
 
+// TA EDIT START
+const ExamineMedia = ({ url }: { url: string }) => {
+  if (/\.mp4(?:[?#]|$)/i.test(url)) {
+    return (
+      <video
+        src={url}
+        controls
+        preload="metadata"
+        style={{ maxWidth: '100%' }}
+      />
+    );
+  }
+  return <Image fixBlur={false} maxWidth="100%" src={url} />;
+};
+// TA EDIT END
+
 export const FlavorTextPage = () => {
   const { data } = useBackend<ExaminePanelData>();
   const {
@@ -79,7 +95,9 @@ export const FlavorTextPage = () => {
   const safeOocNotes = sanitizeMarkupValue(ooc_notes);
   const safeOocNotesNsfw = sanitizeMarkupValue(ooc_notes_nsfw);
   const canShowNsfwFlavor =
-    Boolean(safeFlavorTextNsfw) && Boolean(is_naked || nsfw_examine_always);
+    (Boolean(safeFlavorTextNsfw) || // TA EDIT START
+      isValidAssetValue(nsfw_ooc_extra_image)) &&
+    Boolean(is_naked || nsfw_examine_always); // TA EDIT END
 
   // TA EDIT START
   useEffect(() => {
@@ -211,25 +229,26 @@ export const FlavorTextPage = () => {
           {flavorTextIndex === 'SFW' && (
             <>
               <ExamineMarkup text={safeFlavorText} />
-              {ooc_extra_image && (
+              {/* TA EDIT START */}
+              {isValidAssetValue(ooc_extra_image) && (
                 <Box mt={1} textAlign="center">
-                  <Image maxWidth="100%" src={resolveAsset(ooc_extra_image)} />
+                  <ExamineMedia url={ooc_extra_image} />
                 </Box>
               )}
+              {/* TA EDIT END */}
             </>
           )}
 
           {flavorTextIndex === 'NSFW' && (
             <>
               <ExamineMarkup text={safeFlavorTextNsfw} />
-              {canShowNsfwFlavor && nsfw_ooc_extra_image && (
+              {/* TA EDIT START */}
+              {canShowNsfwFlavor && isValidAssetValue(nsfw_ooc_extra_image) && (
                 <Box mt={1} textAlign="center">
-                  <Image
-                    maxWidth="100%"
-                    src={resolveAsset(nsfw_ooc_extra_image)}
-                  />
+                  <ExamineMedia url={nsfw_ooc_extra_image} />
                 </Box>
               )}
+              {/* TA EDIT END */}
             </>
           )}
         </Section>
@@ -310,6 +329,7 @@ export const ImageGalleryPage = () => {
             <Stack.Item grow key={val}>
               <Section align="center">
                 <Image
+                  fixBlur={false} // TA EDIT
                   maxHeight="100%"
                   maxWidth="100%"
                   src={resolveAsset(val)}

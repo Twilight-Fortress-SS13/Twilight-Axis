@@ -4,6 +4,10 @@
 	
 	outfit = /datum/outfit/job/roguetown/freeman/avicenna
 	category_tags = list(CTAG_FREEMAN)
+	subclass_choices = list(
+		/datum/class_choice/ta_dt_avicenna_armor,
+		/datum/class_choice/ta_dt_avicenna_path,
+	)
 	traits_applied = list(TRAIT_CICERONE, TRAIT_NOSTINK, TRAIT_MEDICINE_EXPERT, TRAIT_ALCHEMY_EXPERT)
 	maximum_possible_slots = 1
 	extra_context = "Класс получает набор отравляемых кинжалов и отравленные стрелы, вместе с этим он имеет кое-какие... Особенные вещи."
@@ -80,3 +84,24 @@
 		H.mind.teach_crafting_recipe(/datum/crafting_recipe/roguetown/alchemy/unique/ichor)
 		H.mind.teach_crafting_recipe(/datum/crafting_recipe/roguetown/alchemy/unique/ichor_big)
 	..()
+
+/datum/class_choice/ta_dt_avicenna_armor
+	name = "Armor"
+	options = list(
+		"Light Armor" = list("traits" = list(TRAIT_DODGEEXPERT)),
+		"Medium Armor" = list("traits" = list(TRAIT_MEDIUMARMOR)),
+	)
+
+/datum/class_choice/ta_dt_avicenna_path
+	name = "Path"
+	options = list(
+		"Poisoner" = list("desc" = "Специалист по ядам и скрытому устранению"),
+		"Alchemist-Sapper" = list(
+			"traits" = list(TRAIT_EXPLOSIVE_SUPPLY, TRAIT_BOMBER_EXPERT),
+			"skills" = list(
+				/datum/skill/craft/traps = SKILL_LEVEL_MASTER,
+				/datum/skill/craft/engineering = SKILL_LEVEL_JOURNEYMAN,
+			),
+			"desc" = "Мастер взрывчатки, ловушек и инженерного дела",
+		),
+	)

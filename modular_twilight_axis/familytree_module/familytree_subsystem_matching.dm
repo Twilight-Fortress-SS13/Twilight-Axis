@@ -317,7 +317,7 @@
 		return FALSE
 	var/relation = familytree_new_family_pair_relation(H, match)
 	if(relation == "spouse")
-		if(H.spouse_mob && !familytree_can_have_multiple_spouses(H))
+		if(!familytree_polygamy_compatible(H, match))
 			return FALSE
 		ftlog("AddLocal: [H.real_name] newlywed match=[match.real_name], requesting mutual confirm")
 		var/confirm_type = familytree_mutual_setspouse(H, match) ? "targeted_spouse" : "spouse"
@@ -350,7 +350,7 @@
 	if(familytree_new_family_pair_pref_reject_mask(H, spouse))
 		retry_local_assignment(H, "spouse no longer matches creator preferences")
 		return
-	if(!familytree_draft_estates_compatible(H, spouse))
+	if(!familytree_draft_estates_compatible(H, spouse, TRUE))
 		retry_local_assignment(H, "spouse estate no longer compatible")
 		return
 	if(!familytree_polygamy_compatible(H, spouse))
@@ -362,20 +362,23 @@
 	var/mob/living/carbon/human/founder = familytree_new_family_founder(H, spouse)
 	var/mob/living/carbon/human/partner = founder == H ? spouse : H
 	var/datum/heritage/family = founder.MarryTo(partner)
-	if(family)
-		family.closed = FALSE
-		if(!family.house_leader)
-			family.house_leader = founder.family_member_datum || family.founder
-		GenerateCommonerParents(family, founder.family_member_datum)
-		GenerateCommonerParents(family, partner.family_member_datum)
-		GenerateRandomSiblings(family, founder.family_member_datum, founder.familytree_random_siblings)
-		GenerateRandomSiblings(family, partner.family_member_datum, partner.familytree_random_siblings)
-		GenerateRandomChildren(family, founder.family_member_datum, founder.familytree_random_children)
-		GenerateRandomChildren(family, partner.family_member_datum, partner.familytree_random_children)
-		on_family_formed(family)
-		wake_waiting_relative_seekers(family)
-		familytree_admin_log_house_assignment(H, family, "created new house with spouse [key_name(spouse)]", spouse.family_member_datum)
-		familytree_admin_log_house_assignment(spouse, family, "created new house with spouse [key_name(H)]", H.family_member_datum)
+	if(!family)
+		retry_local_assignment(H, "spouse family creation failed")
+		retry_local_assignment(spouse, "spouse family creation failed")
+		return
+	family.closed = FALSE
+	if(!family.house_leader)
+		family.house_leader = founder.family_member_datum || family.founder
+	GenerateCommonerParents(family, founder.family_member_datum)
+	GenerateCommonerParents(family, partner.family_member_datum)
+	GenerateRandomSiblings(family, founder.family_member_datum, founder.familytree_random_siblings)
+	GenerateRandomSiblings(family, partner.family_member_datum, partner.familytree_random_siblings)
+	GenerateRandomChildren(family, founder.family_member_datum, founder.familytree_random_children)
+	GenerateRandomChildren(family, partner.family_member_datum, partner.familytree_random_children)
+	on_family_formed(family)
+	wake_waiting_relative_seekers(family)
+	familytree_admin_log_house_assignment(H, family, "created new house with spouse [key_name(spouse)]", spouse.family_member_datum)
+	familytree_admin_log_house_assignment(spouse, family, "created new house with spouse [key_name(H)]", H.family_member_datum)
 	introduce_pair(H, spouse)
 	bestow_wedding_rings(H, spouse)
 	stop_tracking_human(H, "newlywed flow matched spouse")
@@ -464,7 +467,7 @@
 	if(soft_reject_mask & FTREJ_N_SPECIES)
 		retry_local_assignment(H, "partner species or anatomy no longer compatible")
 		return
-	if(!familytree_draft_estates_compatible(H, partner_member.person))
+	if(!familytree_draft_estates_compatible(H, partner_member.person, TRUE))
 		retry_local_assignment(H, "partner estate no longer compatible")
 		return
 	if(!familytree_role_tiers_compatible(H, partner_member.person))
@@ -532,23 +535,17 @@
 				return "skip"
 			if(familytree_pair_soft_pref_reject_mask(H, favorite))
 				return "skip"
-			if(!familytree_draft_estates_compatible(H, favorite) || !familytree_role_tiers_compatible(H, favorite))
+			if(!familytree_draft_estates_compatible(H, favorite, TRUE) || !familytree_role_tiers_compatible(H, favorite))
 				return "skip"
 			var/spouse_text = familytree_role_text_ru("spouse")
 			request_mutual_confirmation(H, favorite, CALLBACK(src, PROC_REF(do_execute_family), H, house, favorite.family_member_datum), "family", spouse_text, spouse_text)
 			return "assigned"
 		if(status_mode & FAMILYTREE_MODE_LEGACY_SPOUSE)
-			var/favorite_has_dummy_spouse = FALSE
-			var/list/favorite_spouses = favorite.family_member_datum?.get_spouse_members()
-			if(favorite_spouses?.len)
-				var/datum/family_member/existing_spouse_member = favorite_spouses[1]
-				if(existing_spouse_member?.person && istype(existing_spouse_member.person, /mob/living/carbon/human/dummy))
-					favorite_has_dummy_spouse = TRUE
-			if(!favorite_has_dummy_spouse && !familytree_polygamy_compatible(H, favorite))
+			if(!familytree_polygamy_compatible(H, favorite))
 				return "skip"
 			if(familytree_pair_soft_pref_reject_mask(H, favorite))
 				return "skip"
-			if(!familytree_draft_estates_compatible(H, favorite) || !familytree_role_tiers_compatible(H, favorite))
+			if(!familytree_draft_estates_compatible(H, favorite, TRUE) || !familytree_role_tiers_compatible(H, favorite))
 				return "skip"
 			var/spouse_text = familytree_role_text_ru("spouse")
 			request_mutual_confirmation(H, favorite, CALLBACK(src, PROC_REF(do_execute_family), H, house, favorite.family_member_datum), "family", spouse_text, spouse_text)
@@ -565,7 +562,7 @@
 			return "skip"
 		if(familytree_new_family_pair_pref_reject_mask(H, favorite))
 			return "skip"
-		if(!familytree_draft_estates_compatible(H, favorite))
+		if(!familytree_draft_estates_compatible(H, favorite, relation == "spouse"))
 			return "skip"
 		if(relation == "spouse")
 			if(!familytree_polygamy_compatible(H, favorite))
@@ -716,7 +713,7 @@
 		return FALSE
 	if(familytree_new_family_pair_pref_reject_mask(H, favorite))
 		return FALSE
-	if(!familytree_draft_estates_compatible(H, favorite))
+	if(!familytree_draft_estates_compatible(H, favorite, TRUE))
 		return FALSE
 	if(familytree_pair_blocked(H, favorite))
 		return FALSE
@@ -960,7 +957,7 @@
 	return real_members > 0
 
 /datum/controller/subsystem/familytree/proc/familytree_pick_random_relative_assignment(datum/heritage/house, mob/living/carbon/human/person, forced_role = null, adopted = FALSE)
-	if(!house || !person)
+	if(!familytree_house_relative_estates_compatible(house, person))
 		return null
 	var/list/eligible_assignments_by_role = list()
 	for(var/datum/family_member/member as anything in house.members)
@@ -1079,6 +1076,8 @@
 
 /datum/controller/subsystem/familytree/proc/familytree_apply_relative_role_to_anchor(datum/heritage/house, mob/living/carbon/human/person, datum/family_member/anchor, role, adopted = FALSE)
 	if(!house || !person || !anchor?.person || !role)
+		return null
+	if(!familytree_house_relative_estates_compatible(house, person))
 		return null
 
 	var/datum/family_member/new_member = house.CreateFamilyMember(person)
@@ -1284,7 +1283,7 @@
 						continue
 					if(candidate_soft_reject_mask & FTREJ_N_SPECIES)
 						continue
-					if(!familytree_draft_estates_compatible(H, member.person))
+					if(!familytree_draft_estates_compatible(H, member.person, TRUE))
 						continue
 					if(!familytree_role_tiers_compatible(H, member.person))
 						continue
@@ -1310,7 +1309,7 @@
 					continue
 				if(!member.person.setspouse || !length(member.person.setspouse) || familytree_targets_name(member.person, H))
 					var/final_soft_reject_mask = familytree_pair_soft_pref_reject_mask(H, member.person)
-					if(!final_soft_reject_mask && familytree_draft_estates_compatible(H, member.person) && familytree_role_tiers_compatible(H, member.person))
+					if(!final_soft_reject_mask && familytree_draft_estates_compatible(H, member.person, TRUE) && familytree_role_tiers_compatible(H, member.person))
 						var/datum/family_member/new_member = house.CreateFamilyMember(H)
 						if(new_member)
 							house.MarryMembers(new_member, member)
@@ -1365,6 +1364,8 @@
 /datum/controller/subsystem/familytree/proc/familytree_new_family_any_relation_options(mob/living/carbon/human/A, mob/living/carbon/human/B, include_spouse = TRUE)
 	var/list/relations = list()
 	if(!A || !B)
+		return relations
+	if(!familytree_estates_compatible(A, B))
 		return relations
 	if(include_spouse && familytree_polygamy_compatible(A, B))
 		relations += "spouse"
@@ -1460,6 +1461,8 @@
 
 /datum/controller/subsystem/familytree/proc/familytree_new_family_relation_valid(mob/living/carbon/human/A, mob/living/carbon/human/B, relation)
 	if(!A || !B || familytree_is_reserved_royal(A) || familytree_is_reserved_royal(B))
+		return FALSE
+	if(!familytree_estates_compatible(A, B))
 		return FALSE
 	if(relation != "spouse" && (!A.allow_relatives_in_family || !B.allow_relatives_in_family))
 		return FALSE
@@ -1826,7 +1829,7 @@
 				familytree_reject_count_add(reject_counts, "tier")
 			familytree_consider_closest_candidate(closest_state, candidate, null, 11, ftreject_decode_newlywed(pref_reject_mask))
 			continue
-		if(!familytree_draft_estates_compatible(H, candidate))
+		if(!familytree_draft_estates_compatible(H, candidate, relation == "spouse"))
 			reject_mask |= FTREJ_N_ESTATE
 			familytree_reject_count_add(reject_counts, "estate")
 			familytree_consider_closest_candidate(closest_state, candidate, null, 12, "estate")
@@ -1922,7 +1925,7 @@
 				familytree_reject_count_add(reject_counts, "species")
 				familytree_consider_closest_candidate(closest_state, member.person, house, 6, "species")
 				continue
-			if(!familytree_draft_estates_compatible(H, member.person))
+			if(!familytree_draft_estates_compatible(H, member.person, TRUE))
 				reject_mask |= FTREJ_F_ESTATE
 				familytree_reject_count_add(reject_counts, "estate")
 				familytree_consider_closest_candidate(closest_state, member.person, house, 7, "estate")
@@ -2166,7 +2169,7 @@
 /datum/controller/subsystem/familytree/proc/house_allows_relatives(datum/heritage/house, mob/living/carbon/human/seeker = null)
 	if(!house || house == ruling_family || familytree_is_reserved_royal(seeker))
 		return FALSE
-	if(seeker && !seeker.allow_relatives_in_family)
+	if(seeker && (!seeker.allow_relatives_in_family || !familytree_house_relative_estates_compatible(house, seeker)))
 		return FALSE
 	for(var/datum/family_member/member as anything in house.members)
 		if(!member?.person || member.cosmetic || member.phantom)

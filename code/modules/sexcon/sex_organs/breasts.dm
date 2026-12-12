@@ -11,3 +11,18 @@
 
 /obj/item/organ/breasts/get_cache_key()
 	return "[..()]-[breast_size]"
+
+/obj/item/organ/breasts/update_overlays() // TA EDIT START
+	. = ..()
+	if(icon_state != "breasts")
+		return .
+
+	var/list/colors = color_string_to_list(accessory_colors)
+	var/mutable_appearance/detail_overlay = mutable_appearance(icon, "breasts_detail")
+	detail_overlay.color = length(colors) ? colors[1] : "#FFFFFF"
+	. += detail_overlay
+
+/obj/item/organ/breasts/update_accessory_colors()
+	. = ..()
+	update_icon()
+// TA EDIT END

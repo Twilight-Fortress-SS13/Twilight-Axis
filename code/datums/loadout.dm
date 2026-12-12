@@ -1772,6 +1772,13 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	donatitem = TRUE
 	donat_tier = 3
 
+/datum/loadout_item/donator_armored_shorts
+	name = "Donator Kit - Armored Shorts - Required: Hardened Leather Trousers or Steel Chain Chausses"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/donator_armored_shorts
+	donatitem = TRUE
+	donat_tier = 3
+
 /datum/loadout_item/triumph_armorkit_valoriansteelhelm
 	name = "Donator Kit - Valorian Steel Helmet - Required: Steel Sallet, Steel Visored Sallet, Steel Kettlehelm or Steel Knight's Armet"
 	category = list("Броня", "Донат")
