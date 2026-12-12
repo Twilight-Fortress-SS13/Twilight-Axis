@@ -512,7 +512,8 @@
 	var/mob/living/carbon/human/first = ft_spawn_player()
 	var/mob/living/carbon/human/second = ft_spawn_player()
 	hub.polygamy_mode = POLYGAMY_DISABLED
-	hub.patron = allocate(/datum/patron/inhumen/baotha)
+	hub.patron = GLOB.patronlist[/datum/patron/inhumen/baotha]
+	FT_ASSERT_NOTNULL(hub.patron, "Baotha must be present in the global patron registry")
 	first.polygamy_mode = POLYGAMY_DISABLED
 	second.polygamy_mode = POLYGAMY_ALLOW_BOTH
 	hub.spouse_mob = first
