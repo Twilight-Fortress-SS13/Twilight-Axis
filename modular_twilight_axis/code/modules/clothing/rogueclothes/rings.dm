@@ -23,8 +23,9 @@
 	realicon = icon
 
 /obj/item/clothing/ring/baotha/get_examine_highlight_status()
-	if(baotha_disguised)
-		return
+	. = ..()
+	if(. || baotha_disguised)
+		return .
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_BAOTHA_RELIC)
 
 /obj/item/clothing/ring/baotha/examine(var/mob/living/carbon/human/user)
