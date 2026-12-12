@@ -231,6 +231,7 @@
 		/obj/item/storage/belt/rogue/pouch/medicine = 1
 		)
 	if(H.mind)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/touch/asperges)
 		H.mind.RemoveSpell(/datum/action/cooldown/spell/psydon/respite)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/persist)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/lux/weep/oblate)
