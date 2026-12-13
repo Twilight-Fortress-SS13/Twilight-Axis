@@ -209,6 +209,7 @@
 	equip_delay_other = 5 SECONDS // TA EDIT - ORIGINAL: 10 SECONDS
 	// Pretty fragile
 	max_integrity = 150
+	var/debuffing_aura = FALSE
 
 /obj/item/clothing/head/peaceflower/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
@@ -219,8 +220,18 @@
 		// TA ADDITION START
 		else
 			if(user.devotion?.level >= CLERIC_T1)
-				user.apply_status_effect(/datum/status_effect/buff/mass_eora_bond)
-		// TA ADDITION END
+				user.apply_status_effect(/datum/status_effect/buff/mass_eora_bond, debuffing_aura)
+
+/obj/item/clothing/head/peaceflower/AltRightClick(mob/user)
+	. = ..()
+	if(user.devotion?.level >= CLERIC_T1)
+		if(debuffing_aura)
+			debuffing_aura = FALSE
+			to_chat(user, span_eora("If equiped on head, this flower will absorb damage from everyone around, and make them weak..."))
+		else
+			debuffing_aura = TRUE
+			to_chat(user, span_eora("If equiped on head, this flower will absorb damage from everyone around..."))
+// TA ADDITION END
 
 /obj/item/clothing/head/peaceflower/dropped(mob/living/carbon/human/user)
 	..()

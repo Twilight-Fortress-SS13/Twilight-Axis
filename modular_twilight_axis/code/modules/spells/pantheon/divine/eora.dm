@@ -116,7 +116,12 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_creation
 	duration = -1
 	effectedstats = list(STATKEY_CON = 3, STATKEY_WIL = 3) // We gain big amount of con and wil, cuz we gonna SUFFER
+	var/debuffing = FALSE
 	var/heal_amount = 1.35
+
+/datum/status_effect/buff/mass_eora_bond/on_creation(mob/living/new_owner, debuffing_effect)
+	debuffing = debuffing_effect
+	return ..()
 
 /datum/status_effect/buff/mass_eora_bond/tick()
 	if(!HAS_TRAIT(owner, TRAIT_PACIFISM))
@@ -161,7 +166,7 @@
 			continue
 		if(HAS_TRAIT(H, TRAIT_PSYDONITE))
 			continue
-		H.apply_status_effect(/datum/status_effect/buff/mass_eora_bond_effect, owner)
+		H.apply_status_effect(/datum/status_effect/buff/mass_eora_bond_effect, owner, debuffing)
 
 /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_creation
 	name = "Eora's Aura"
@@ -174,7 +179,9 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eoran_aura_effect
 	var/mob/living/carbon/human/caster
 
-/datum/status_effect/buff/mass_eora_bond_effect/on_creation(mob/living/new_owner, new_caster)
+/datum/status_effect/buff/mass_eora_bond_effect/on_creation(mob/living/new_owner, new_caster, debuffing)
+	if(debuffing)
+		effectedstats = list(STATKEY_STR = -4, STATKEY_PER = -2)
 	caster = new_caster
 	return ..()
 
