@@ -28,7 +28,6 @@
 	)
 	var/list/disallowed_equipment_type = list(/obj/item/storage, /obj/item/rogueweapon)
 	var/list/allowed_equipment_type = list(/obj/item/rogueweapon/woodstaff, /obj/item/storage/belt)
-	var/last_transform_time = 0 // TA EDIT
 
 /obj/effect/proc_holder/spell/self/wildshape/cast(list/targets, mob/living/carbon/human/user = usr)
 	. = ..()
@@ -44,7 +43,7 @@
 
 	if(istype(user, /mob/living/carbon/human/species/wildshape))
 		user.wildshape_untransform() // TA EDIT START
-		charge_counter = recharge_time - max((last_transform_time + recharge_time) - world.time, 30 SECONDS)
+		charge_counter = 0
 		return FALSE // TA EDIT END
 
 	var/list/choices = list()
@@ -70,7 +69,6 @@
 		revert_cast()
 		return FALSE // TA EDIT START
 
-	last_transform_time = world.time
 	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob/living/carbon/human, wildshape_transformation), shapes_by_name[chosen_name], allowed_equipment_type, disallowed_equipment_type, TRUE) // TA EDIT END
 
 	return TRUE
@@ -78,6 +76,14 @@
 /obj/effect/proc_holder/spell/self/wildshape/charge_check(mob/user, feedback = TRUE) // TA EDIT START
 	if(istype(user, /mob/living/carbon/human/species/wildshape))
 		return TRUE
+	return ..() // TA EDIT END
+
+/obj/effect/proc_holder/spell/self/wildshape/process() // TA EDIT START
+	var/mob/M = action?.owner
+	if(istype(M, /mob/living/carbon/human/species/wildshape))
+		last_process_time = world.time
+		charge_counter = 0
+		return
 	return ..() // TA EDIT END
 
 // Mob itself
