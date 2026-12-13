@@ -42,9 +42,9 @@
 	musicpath = list('modular_twilight_axis/sound/music/combat_yohei.ogg')
 
 /datum/combat_music/heretic_baotha_new
-	name = "Heretic - Baotha new"
+	name = "Heretic - Baotha rage"
 	desc = "MY LIFE FOR FIGHTS!!!"
-	shortname = "RAGE"
+	shortname = "Baotha rage"
 	credits = "Aiobahn +81 - OMEN (https://www.youtube.com/watch?v=tjLqlpcyf_4)"
 	musicpath = list(sound("modular_twilight_axis/sound/music/combat/combat_baotha_new.ogg"))
 
