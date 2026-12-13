@@ -67,7 +67,7 @@
 	if(observer_privilege)
 		obscure_name = FALSE
 
-	. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
+	var/list/main_examine = generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
 
 	if(user != src && HAS_TRAIT(user, TRAIT_MATTHIOS_EYES) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 		var/atom/item = get_most_expensive()
@@ -871,6 +871,11 @@
 					. += "<span style='color:#3F5C6D'>The profane dagger</span> whispers, " + span_cult("<i>\"That's [src.real_name]! Successfully claimed!\"</i>")
 				else if(src.stat != DEAD)
 					. += "<span style='color:#3F5C6D'>The profane dagger</span> whispers, " + span_cult("<i>\"That's [src.real_name]! SLAY THEM!\"</i>")
+
+	if(user.client?.prefs?.top_examine)
+		. = main_examine + .
+	else
+		. += main_examine
 
 	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)
 
