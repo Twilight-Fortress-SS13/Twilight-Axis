@@ -2510,7 +2510,7 @@ export const TATBuild = () => {
   const searchPlaceholder = tab === 'control' ? 'Search legacy presets...' : `Search in ${tab}...`;
 
   return (
-    <Window title="TAT Build" width={1040} height={900}>
+    <Window title="Character Build" width={1040} height={900}>
       <Window.Content scrollable>
         <Stack vertical>
           <Section title="Search">

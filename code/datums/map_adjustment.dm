@@ -12,7 +12,7 @@
 	/// key of map_adjustment. It is used to check if '/datum/map_config/var/map_file' is matched
 	var/map_file_name
 	/// Name of the realm/location for announcements (e.g., "Azure Peak", "Azure Bleak", etc.)
-	var/realm_name = "Twilight Axis"
+	var/realm_name = "New Dawn"
 	/// Formal realm type (e.g. "Grand Duchy", "Most Serene Republic"). Changed by usurpation rites. (TA EDIT START)
 	var/realm_type = "Grand Duchy"
 	/// Short form for casual references (e.g. "Duchy", "Republic"). Changed by usurpation rites.)

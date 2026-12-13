@@ -583,9 +583,9 @@
 		if(V.special_role == "Zizoid Lackey")
 			possible |= V.current
 
-	var/mob/living/carbon/human/choice = input(src, "Whom do you no longer have use for?", "TWILIGHT AXIS") as null|anything in possible
+	var/mob/living/carbon/human/choice = input(src, "Whom do you no longer have use for?", "NEW DAWN") as null|anything in possible
 	if(choice)
-		var/alert = alert(src, "Are you sure?", "TWILIGHT AXIS", "Yes", "Cancel")
+		var/alert = alert(src, "Are you sure?", "NEW DAWN", "Yes", "Cancel")
 		if(alert == "Yes")
 			visible_message(span_danger("[src] reaches out, ripping up [choice]'s soul!</span>"))
 			to_chat(choice, span_danger("I HAVE FAILED MY LEADER! I HAVE FAILED ZIZO! NOTHING ELSE BUT DEATH REMAINS FOR ME NOW!"))

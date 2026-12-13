@@ -161,7 +161,7 @@ const REALM_TYPES_RU: Record<string, string> = {
 };
 
 const REALM_NAMES_RU: Record<string, string> = {
-  'Twilight Axis': 'Сумеречная Ось',
+  'New Dawn': 'Новый Рассвет',
   Enigma: 'Энигма',
   'Al-Ashur': 'Аль-Ашур',
   'Azure Peak': 'Лазурный Пик',
@@ -511,7 +511,7 @@ const makeCourtTexts = (flavor: {
 const COURT_TEXT_PACKS: Record<CourtLocale, CourtTexts> = {
   duchy: makeCourtTexts({
     court: 'Герцогский двор',
-    subtitle: 'Правьте землями с трона Сумеречной Оси',
+    subtitle: 'Правьте землями с трона Нового Рассвета',
     authority: 'Герцогская власть',
     commands: 'Команды герцога',
     decreeDesc: 'Провозгласить герцогский указ.',

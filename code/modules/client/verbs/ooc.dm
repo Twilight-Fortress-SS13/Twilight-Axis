@@ -136,7 +136,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 
 	mob.log_talk(raw_msg, LOG_OOC)
 
-	var/anonymize_sender = ckey in GLOB.anonymize
+	var/anonymize_sender = (ckey in GLOB.anonymize)
 	var/keyname = anonymize_sender ? get_display_ckey(key) : key
 	// var/badge = donator_chat_badge(ckey) // TA EDIT
 	//The linkify span classes and linkify=TRUE below make ooc text get clickable chat href links if you pass in something resembling a url
@@ -252,7 +252,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 
 	mob.log_talk(raw_msg, LOG_OOC)
 
-	var/anonymize_sender = ckey in GLOB.anonymize
+	var/anonymize_sender = (ckey in GLOB.anonymize)
 	var/keyname = anonymize_sender ? get_display_ckey(key) : key
 	// var/badge = donator_chat_badge(ckey) // TA EDIT
 	//The linkify span classes and linkify=TRUE below make ooc text get clickable chat href links if you pass in something resembling a url

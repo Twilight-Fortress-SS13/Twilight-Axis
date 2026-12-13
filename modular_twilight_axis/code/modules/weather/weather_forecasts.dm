@@ -58,7 +58,7 @@
 	forecast_tag = "hail"
 
 SUBSYSTEM_DEF(ta_climate_weather)
-	name = "Twilight Seasonal Climate"
+	name = "Seasonal Climate"
 	flags = SS_BACKGROUND
 	wait = 30 SECONDS
 	runlevels = RUNLEVEL_GAME

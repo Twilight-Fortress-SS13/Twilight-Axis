@@ -373,7 +373,7 @@
 		target.demir_apply_light()
 
 	ui(atom/target)
-		if(!imgui_begin("Twilight Axis"))
+		if(!imgui_begin("New Dawn"))
 			imgui_end()
 			return
 

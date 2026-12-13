@@ -220,7 +220,7 @@
 	config_entry_value = ""
 
 /datum/config_entry/string/discordurl
-	config_entry_value = ""
+	config_entry_value = "https://discord.gg/pNnBTzev88"
 
 /datum/config_entry/string/rulesurl
 	config_entry_value = ""

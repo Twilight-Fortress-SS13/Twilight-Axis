@@ -13,7 +13,7 @@
 #define ROCKHILL_MASQUERADE_CLAN_CHOICE_TICK_TIME 1 MINUTES
 
 SUBSYSTEM_DEF(ta_rockhill_masquerade)
-	name = "TA Rockhill Masquerade"
+	name = "Rockhill Masquerade"
 	flags = SS_NO_FIRE
 	init_order = INIT_ORDER_DEFAULT
 	var/attempted = FALSE
