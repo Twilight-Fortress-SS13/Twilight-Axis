@@ -71,7 +71,7 @@
 		return FALSE // TA EDIT START
 
 	last_transform_time = world.time
-	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob/living/carbon/human, wildshape_transformation), GLOB.wildshapes[new_wildshape_type], allowed_equipment_type, disallowed_equipment_type, TRUE) // TA EDIT END
+	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob/living/carbon/human, wildshape_transformation), shapes_by_name[chosen_name], allowed_equipment_type, disallowed_equipment_type, TRUE) // TA EDIT END
 
 	return TRUE
 
