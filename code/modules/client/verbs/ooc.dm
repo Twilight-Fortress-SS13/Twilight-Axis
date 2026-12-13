@@ -136,7 +136,8 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 
 	mob.log_talk(raw_msg, LOG_OOC)
 
-	var/keyname = key
+	var/anonymize_sender = ckey in GLOB.anonymize
+	var/keyname = anonymize_sender ? get_display_ckey(key) : key
 	// var/badge = donator_chat_badge(ckey) // TA EDIT
 	//The linkify span classes and linkify=TRUE below make ooc text get clickable chat href links if you pass in something resembling a url
 	var/color2use = prefs.voice_color
@@ -158,15 +159,16 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 			if(C.holder && !C.show_lobby_ooc && !istype(C.mob, /mob/dead/new_player))
 				continue
 		var/real_key = "" // TA EDIT START
-		if(C.holder && keyname != key)
-			real_key = "([key])" // TA EDIT END
+		if(C.holder && anonymize_sender)
+			real_key = " ([key])" // TA EDIT END
 		// Precedence: sender-admin (blue) > recipient-admin non-lobby (green/small) > default gray
 		var/is_admin_nonlobby = (C.holder && !istype(C.mob, /mob/dead/new_player) && !post_round)
-		var/name_color = get_ooc_name_color(color2use) // TA EDIT START
-		var/message_color = get_ooc_message_color(chat_color)
+		var/hide_sender_details = anonymize_sender && !C.holder
+		var/name_color = hide_sender_details ? "#FFFFFF" : get_ooc_name_color(color2use) // TA EDIT START
+		var/message_color = hide_sender_details ? chat_color : get_ooc_message_color(chat_color)
 		if(is_admin_nonlobby && message_color == chat_color)
 			message_color = "#4CAF50"
-		var/badge_html = get_ooc_badge_html(C)
+		var/badge_html = hide_sender_details ? "" : get_ooc_badge_html(C)
 		var/base_msg = "[badge_html]<font color='[name_color]'><EM>[keyname][real_key]:</EM></font> <font color='[message_color]'><span class='message linkify'>[msg]</span></font>" // TA EDIT END
 		// Apply size reduction only if recipient is admin spectating (not in lobby)
 		if(is_admin_nonlobby)
@@ -250,7 +252,8 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 
 	mob.log_talk(raw_msg, LOG_OOC)
 
-	var/keyname = key
+	var/anonymize_sender = ckey in GLOB.anonymize
+	var/keyname = anonymize_sender ? get_display_ckey(key) : key
 	// var/badge = donator_chat_badge(ckey) // TA EDIT
 	//The linkify span classes and linkify=TRUE below make ooc text get clickable chat href links if you pass in something resembling a url
 	var/color2use = prefs.voice_color
@@ -269,15 +272,16 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 			if(C.holder && !C.show_lobby_ooc && !istype(C.mob, /mob/dead/new_player))
 				continue
 		var/real_key = "" // TA EDIT START
-		if(C.holder && keyname != key)
-			real_key = "([key])" // TA EDIT END
+		if(C.holder && anonymize_sender)
+			real_key = " ([key])" // TA EDIT END
 		// Precedence: sender-admin (blue) > recipient-admin non-lobby (green/small) > default gray
 		var/is_admin_nonlobby = (C.holder && !istype(C.mob, /mob/dead/new_player) && !post_round) // TA EDIT START
-		var/name_color = get_ooc_name_color(color2use)
-		var/message_color = get_ooc_message_color(chat_color)
+		var/hide_sender_details = anonymize_sender && !C.holder
+		var/name_color = hide_sender_details ? "#FFFFFF" : get_ooc_name_color(color2use)
+		var/message_color = hide_sender_details ? chat_color : get_ooc_message_color(chat_color)
 		if(is_admin_nonlobby && message_color == chat_color)
 			message_color = "#4CAF50"
-		var/badge_html = get_ooc_badge_html(C)
+		var/badge_html = hide_sender_details ? "" : get_ooc_badge_html(C)
 		var/base_msg = "[badge_html]<font color='[name_color]'><EM>[keyname][real_key]:</EM></font> <font color='[message_color]'><span class='message linkify'>[msg]</span></font>"  // TA EDIT END
 		// Apply size reduction only if recipient is admin spectating (not in lobby)
 		if(is_admin_nonlobby)
@@ -329,7 +333,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 /client/verb/toggle_ooc_anonymize()
 	set name = "Toggle OOC Anonymize"
 	set category = "OOC"
-	set desc = "Use a random anonymized handle or show your real ckey in Lobby OOC."
+	set desc = "Toggle your anonymous handle in OOC, the public player list, and the round-end report."
 	if(!mob)
 		return
 	// Flip preference
