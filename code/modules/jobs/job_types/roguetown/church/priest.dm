@@ -63,11 +63,11 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	category_tags = list(CTAG_BISHOP)
 	traits_applied = list(TRAIT_ALCHEMY_EXPERT)
 	subclass_stats = list(
-		STATKEY_INT = 4,
-		STATKEY_WIL = 2,
-		STATKEY_STR = -1,
-		STATKEY_CON = -1,
-		STATKEY_SPD = -1
+		STATKEY_INT = 5,
+		STATKEY_WIL = 3,
+		STATKEY_SPD = 2,
+		STATKEY_PER = 2,
+		STATKEY_LCK = 2,
 	)
 	age_mod = /datum/class_age_mod/priest
 	subclass_skills = list(
