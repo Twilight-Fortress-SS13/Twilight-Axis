@@ -76,9 +76,7 @@
 //				WL = TRUE
 //			if(C.holder)
 //				continue
-			var/usedkey = C.key
-			/*if(C.ckey in GLOB.anonymize)
-				usedkey = get_fake_key(C.ckey)*/
+			var/usedkey = (C.ckey in GLOB.anonymize) ? get_display_ckey(C.key) : C.key
 /*			if(WL)
 				Lines += span_biginfo("[usedkey]")
 			else
