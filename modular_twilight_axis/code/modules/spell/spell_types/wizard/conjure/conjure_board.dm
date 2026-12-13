@@ -7,9 +7,9 @@
 	name = "Conjure Board"
 	desc = "Conjure an arcane folded game board in your hand.\n\
 	The board will be unsummoned should you conjure a new one or unbind the spell."
-	button_icon = 'icons/mob/actions/mage_conjure.dmi' // icons/mob/actions/roguespells.dmi - test | old and what should be - icons/mob/actions/mage_conjure.dmi
-	button_icon_state = "conjboard" // grimace_box, old - conjinstrum
-	sound = 'sound/chess/rage_chess.ogg' // alternative - sound/chess/rage_chess.ogg | sound/magic/cosmic_expansion.ogg
+	button_icon = 'icons/mob/actions/mage_conjure.dmi'
+	button_icon_state = "conjboard"
+	sound = 'sound/chess/rage_chess.ogg'
 	spell_color = GLOW_COLOR_METAL
 	glow_intensity = GLOW_INTENSITY_LOW
 
