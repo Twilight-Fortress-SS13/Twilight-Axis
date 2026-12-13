@@ -206,7 +206,6 @@
 	w_class = WEIGHT_CLASS_TINY
 	throw_speed = 1
 	throw_range = 3
-	equip_delay_other = 5 SECONDS // TA EDIT - ORIGINAL: 10 SECONDS
 	// Pretty fragile
 	max_integrity = 150
 	var/debuffing_aura = FALSE
@@ -287,7 +286,7 @@
 	if(istype(target, /mob/living/carbon/human)) //Putting flower on head check
 		var/mob/living/carbon/human/C = target
 		if(!C.get_item_by_slot(SLOT_HEAD))
-			if(!do_after_mob(user, target, 10 SECONDS))
+			if(!do_after_mob(user, target, 5 SECONDS)) // TA EDIT - ORIGINAL: 10 SECONDS
 				to_chat(user, span_warning("Both of you have to stand still for this to work!"))
 				revert_cast()
 				return FALSE
