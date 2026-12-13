@@ -148,6 +148,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 /obj/effect/proc_holder/spell
 	name = "Spell"
 	desc = ""
+	var/mechanics_desc = ""
 	panel = "Spells"
 	var/sound = null //The sound the spell makes when it is cast
 	anchored = TRUE // Crap like fireball projectiles are proc_holders, this is needed so fireballs don't get blown back into your face via atmos etc.
@@ -503,6 +504,8 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 		return
 
 	var/chosen_invocation = pick(invocations)
+	if((invocation_type == INVOCATION_SHOUT || invocation_type == INVOCATION_WHISPER) && (miracle || associated_skill == /datum/skill/magic/holy || !isnull(get_miracle_tier(type)) || istype(src, /obj/effect/proc_holder/spell/invoked/summon_rift))) // TA EDIT
+		chosen_invocation = user.regionalize_miracle_invocation(chosen_invocation) // TA EDIT
 	switch(invocation_type)
 		if("shout")
 			if(prob(50))//Auto-mute? Fuck that noise
@@ -583,6 +586,17 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 		SA?.update_all_maptext(recharge_time - charge_counter)
 
 /obj/effect/proc_holder/spell/proc/perform(list/targets, recharge = TRUE, mob/user = usr) //if recharge is started is important for the trigger spells
+	// TA EDIT START
+	if(length(targets))
+		var/list/allowed_targets = targets.Copy()
+		for(var/atom/target in targets)
+			if(ta_oneway_blocks_magic(user, target))
+				allowed_targets -= target
+		if(!length(allowed_targets))
+			to_chat(user, span_warning("A magical barrier blocks my spell!"))
+			revert_cast(user)
+			return FALSE
+		targets = allowed_targets // TA EDIT END
 	if(!ignore_los)
 		if(length(targets))
 			var/radius
@@ -978,6 +992,10 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 	if(length(invocations))
 		s_invocations = invocations.Join(", ")
 
+	var/s_mechanics_html = ""
+	if(mechanics_desc)
+		s_mechanics_html = "<details><summary>Full Description</summary><br>[mechanics_desc]</details>"
+
 	var/html = {"
 		<h2>[name]</h2>
 		[desc ? "<div class='recipe-desc'>[desc]</div>" : ""]
@@ -990,6 +1008,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 			<tr><th>Invocations</th><td>[s_invocations]</td></tr>
 			<tr><th>Invocation Type</th><td>[s_invocation_type]</td></tr>
 		</table>
+		[s_mechanics_html]
 	"}
 	return html
 

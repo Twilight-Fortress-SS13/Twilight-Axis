@@ -100,7 +100,6 @@
 
 						head.remove_bodypart_feature(current_hair)
 						head.add_bodypart_feature(new_hair)
-						H.update_hair()
 						should_update = TRUE
 
 		if("Hair Primary Color")
@@ -130,11 +129,6 @@
 
 						head.remove_bodypart_feature(current_hair)
 						head.add_bodypart_feature(new_hair)
-
-						H.dna.species.handle_body(H)
-						H.update_body()
-						H.update_hair()
-						H.update_body_parts()
 						should_update = TRUE
 
 		if("Facial Hair Color")
@@ -177,7 +171,6 @@
 				H.eye_color = new_eye_color
 				H.dna.features["eye_color"] = new_eye_color
 				H.dna.update_ui_block(DNA_EYE_COLOR_BLOCK)
-				H.update_body_parts()
 				should_update = TRUE
 
 		if("Skin Color")
@@ -195,15 +188,15 @@
 			var/new_skin_color = color_pick_sanitized(H, "Choose your skin color", "Skin Color", H.dna.features["mcolor2"])
 			if(new_skin_color)
 				H.dna.features["mcolor2"] = sanitize_hexcolor(new_skin_color, 6, FALSE)
-			H.update_body_parts()
-			should_update = TRUE
+				H.update_body_parts()
+				should_update = TRUE
 
 		if("Skin Color 3")
 			var/new_skin_color = color_pick_sanitized(H, "Choose your skin color", "Skin Color", H.dna.features["mcolor3"])
 			if(new_skin_color)
 				H.dna.features["mcolor3"] = sanitize_hexcolor(new_skin_color, 6, FALSE)
-			H.update_body_parts()
-			should_update = TRUE
+				H.update_body_parts()
+				should_update = TRUE
 
 		if("Hair Secondary Gradient")
 			var/datum/customizer_choice/bodypart_feature/hair/head/humanoid/hair_choice = CUSTOMIZER_CHOICE(/datum/customizer_choice/bodypart_feature/hair/head/humanoid)
@@ -356,7 +349,6 @@
 
 						head.remove_bodypart_feature(current_facial)
 						head.add_bodypart_feature(new_facial)
-						H.update_hair()
 						should_update = TRUE
 
 		if("Accessory")
@@ -465,7 +457,6 @@
 					if(penis)
 						penis.Remove(H)
 						qdel(penis)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/selected_type = valid_penis_organs[new_style]
@@ -522,7 +513,6 @@
 					if(testicles)
 						testicles.Remove(H)
 						qdel(testicles)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/testicles/testicles = H.getorganslot(ORGAN_SLOT_TESTICLES)
@@ -532,7 +522,6 @@
 					testicles.accessory_type = valid_testicle_types[new_style]
 					var/datum/sprite_accessory/testicles/testicles_type = SPRITE_ACCESSORY(testicles.accessory_type)
 					testicles_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Breast Quantity")
@@ -549,7 +538,6 @@
 					if(breasts)
 						breasts.Remove(H)
 						qdel(breasts)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/breasts/breasts = H.getorganslot(ORGAN_SLOT_BREASTS)
@@ -589,7 +577,6 @@
 					if(vagina)
 						vagina.Remove(H)
 						qdel(vagina)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/vagina/vagina = H.getorganslot(ORGAN_SLOT_VAGINA)
@@ -605,7 +592,6 @@
 						var/datum/sprite_accessory/vagina/vag_type = SPRITE_ACCESSORY(vagina.accessory_type)
 						vagina.color = mirror_pick_accessory_colors(H, vag_type, vagina.color) //TA edit - new ERP SYSTEM
 
-					H.update_body()
 					should_update = TRUE
 
 		if("Breast Size")
@@ -639,7 +625,6 @@
 							size_num = 9
 										TA EDIT END */
 					breasts.breast_size = size_num
-					H.update_body()
 					should_update = TRUE
 
 		if("Penis Size")
@@ -658,7 +643,6 @@
 							size_num = 3
 
 					penis.penis_size = size_num
-					H.update_body()
 					should_update = TRUE
 
 		if("Testicle Size")
@@ -677,7 +661,6 @@
 							size_num = 3
 
 					testicles.ball_size = size_num
-					H.update_body()
 					should_update = TRUE
 
 		if("Tail")
@@ -693,7 +676,6 @@
 					if(tail)
 						tail.Remove(H)
 						qdel(tail)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/tail/tail = H.getorganslot(ORGAN_SLOT_TAIL)
@@ -703,7 +685,6 @@
 					tail.accessory_type = valid_tails[new_style]
 					var/datum/sprite_accessory/tail/tail_type = SPRITE_ACCESSORY(tail.accessory_type)
 					tail.accessory_colors = tail_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Tail Color One")
@@ -721,7 +702,6 @@
 					tail.accessory_colors = color_list_to_string(colors)
 					tail.Insert(H, TRUE, FALSE)
 					H.dna.features["tail_color"] = colors[1]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have a tail!"))
@@ -741,7 +721,6 @@
 					tail.accessory_colors = color_list_to_string(colors)
 					tail.Insert(H, TRUE, FALSE)
 					H.dna.features["tail_color2"] = colors[2]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have a tail!"))
@@ -761,7 +740,6 @@
 					tail.accessory_colors = color_list_to_string(colors)
 					tail.Insert(H, TRUE, FALSE)
 					H.dna.features["tail_color2"] = colors[3]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have a tail!"))
@@ -779,7 +757,6 @@
 					if(snout)
 						snout.Remove(H)
 						qdel(snout)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/snout/snout = H.getorganslot(ORGAN_SLOT_SNOUT)
@@ -789,7 +766,6 @@
 					snout.accessory_type = valid_snouts[new_style]
 					var/datum/sprite_accessory/snout/snout_type = SPRITE_ACCESSORY(snout.accessory_type)
 					snout.accessory_colors = snout_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Snout Color One")
@@ -807,7 +783,6 @@
 					snout.accessory_colors = color_list_to_string(colors)
 					snout.Insert(H, TRUE, FALSE)
 					H.dna.features["snout_color"] = colors[1]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have a snout!"))
@@ -827,7 +802,6 @@
 					snout.accessory_colors = color_list_to_string(colors)
 					snout.Insert(H, TRUE, FALSE)
 					H.dna.features["snout_color2"] = colors[2]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have a snout!"))
@@ -847,7 +821,6 @@
 					snout.accessory_colors = color_list_to_string(colors)
 					snout.Insert(H, TRUE, FALSE)
 					H.dna.features["snout_color2"] = colors[3]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have a snout!"))
@@ -865,7 +838,6 @@
 					if(neck_feature)
 						neck_feature.Remove(H)
 						qdel(neck_feature)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/neck_feature/neck_feature = H.getorganslot(ORGAN_SLOT_NECK_FEATURE)
@@ -875,7 +847,6 @@
 					neck_feature.accessory_type = valid_neck_features[new_style]
 					var/datum/sprite_accessory/neck_feature/neck_feature_type = SPRITE_ACCESSORY(neck_feature.accessory_type)
 					neck_feature.accessory_colors = neck_feature_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Fluff Color One")
@@ -893,7 +864,6 @@
 					neck_feature.accessory_colors = color_list_to_string(colors)
 					neck_feature.Insert(H, TRUE, FALSE)
 					H.dna.features["neck_feature_color"] = colors[1]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have fluff!"))
@@ -913,7 +883,6 @@
 					neck_feature.accessory_colors = color_list_to_string(colors)
 					neck_feature.Insert(H, TRUE, FALSE)
 					H.dna.features["neck_feature_color2"] = colors[2]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have fluff!"))
@@ -943,7 +912,6 @@
 					ears.accessory_type = valid_ears[new_style]
 					var/datum/sprite_accessory/ears/ears_type = SPRITE_ACCESSORY(ears.accessory_type)
 					ears.accessory_colors = ears_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Ear Color One")
@@ -961,7 +929,6 @@
 					ears.accessory_colors = color_list_to_string(colors)
 					ears.Insert(H, TRUE, FALSE)
 					H.dna.features["ears_color"] = colors[1]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have ears!"))
@@ -981,7 +948,6 @@
 					ears.accessory_colors = color_list_to_string(colors)
 					ears.Insert(H, TRUE, FALSE)
 					H.dna.features["ears_color2"] = colors[2]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have ears!"))
@@ -999,7 +965,6 @@
 					if(horns)
 						horns.Remove(H)
 						qdel(horns)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/horns/horns = H.getorganslot(ORGAN_SLOT_HORNS)
@@ -1009,7 +974,6 @@
 					horns.accessory_type = valid_horns[new_style]
 					var/datum/sprite_accessory/horns/horns_type = SPRITE_ACCESSORY(horns.accessory_type)
 					horns.accessory_colors = horns_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Horn Color")
@@ -1027,7 +991,6 @@
 					horns.accessory_colors = color_list_to_string(colors)
 					horns.Insert(H, TRUE, FALSE)
 					H.dna.features["horns_color"] = colors[1]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have horns!"))
@@ -1045,7 +1008,6 @@
 					if(wings)
 						wings.Remove(H)
 						qdel(wings)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/wings/wings = H.getorganslot(ORGAN_SLOT_WINGS)
@@ -1055,7 +1017,6 @@
 					wings.accessory_type = valid_wings[new_style]
 					var/datum/sprite_accessory/wings/wings_type = SPRITE_ACCESSORY(wings.accessory_type)
 					wings.accessory_colors = wings_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Wing Color")
@@ -1073,7 +1034,6 @@
 					wings.accessory_colors = color_list_to_string(colors)
 					wings.Insert(H, TRUE, FALSE)
 					H.dna.features["wings_color"] = colors[1]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have wings!"))
@@ -1105,7 +1065,6 @@
 				should_update = TRUE
 
 	if(should_update)
-		H.update_hair()
 		H.update_body()
 		H.update_body_parts()
 		erp_mark_actor_organs_dirty(H)

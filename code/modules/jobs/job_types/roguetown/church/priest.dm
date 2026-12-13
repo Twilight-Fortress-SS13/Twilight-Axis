@@ -58,6 +58,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	The Weeping God abandoned us, and in his stead the TEN rule over us mortals--and you will preach their wisdom to any who still heed their will. The faithless are growing in number. \
 	It is up to you to shepherd them toward a Gods-fearing future; for you are the Bishop of Azuria, the leader of the faithful."
 	outfit = /datum/outfit/job/roguetown/priest/basic
+	subclass_choices = list(/datum/class_choice/ta_priest_basic_armor) // TA EDIT
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	category_tags = list(CTAG_BISHOP)
 	traits_applied = list(TRAIT_ALCHEMY_EXPERT)
@@ -94,7 +95,6 @@ GLOBAL_LIST_EMPTY(heretical_players)
 
 /datum/outfit/job/roguetown/priest/basic/pre_equip(mob/living/carbon/human/H)
 	..()
-	H.adjust_blindness(-3)
 	neck = /obj/item/clothing/neck/roguetown/psicross/silver/undivided
 	pants = /obj/item/clothing/under/roguetown/tights/black
 	shoes = /obj/item/clothing/shoes/roguetown/boots/nobleboot
@@ -127,19 +127,6 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	H.mind.special_items["Bishop Robe"] = /obj/item/clothing/suit/roguetown/shirt/robe/bishop
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_UPPER_CLASS, H)
-		var/bishop_drip = list("Traditional Astratan Outfit", "Holy See Outfit")
-		var/bishop_drip_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMS", bishop_drip)
-		switch(bishop_drip_choice)
-			if("Traditional Astratan Outfit")
-				head = /obj/item/clothing/head/roguetown/priestmask
-				armor = /obj/item/clothing/suit/roguetown/shirt/robe/priest
-				shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/priest
-			if("Holy See Outfit")
-				head = /obj/item/clothing/head/roguetown/priesthat/bishop
-				cloak = /obj/item/clothing/cloak/stole/bishop
-				armor = /obj/item/clothing/suit/roguetown/shirt/dress/silkdress/bishop
-				shirt = /obj/item/clothing/suit/roguetown/shirt/tunic/silktunic
-
 	switch(H.patron?.type)
 		if(/datum/patron/divine/undivided)
 			wrists = /obj/item/clothing/neck/roguetown/psicross/undivided/g
@@ -623,3 +610,19 @@ code\modules\admin\verbs\divinewrath.dm has a variant with all the gods so keep 
 #undef PRIEST_EXCOMMUNICATION_COOLDOWN
 #undef PRIEST_CURSE_COOLDOWN
 #undef PRIEST_SWAP_COOLDOWN
+
+// TA EDIT START
+
+/datum/class_choice/ta_priest_basic_armor
+	name = "Armor"
+	options = list(
+		"Traditional Astratan Outfit" = list("head" = /obj/item/clothing/head/roguetown/priestmask, "armor" = /obj/item/clothing/suit/roguetown/shirt/robe/priest, "shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/priest),
+		"Holy See Outfit" = list("head" = /obj/item/clothing/head/roguetown/priesthat/bishop, "cloak" = /obj/item/clothing/cloak/stole/bishop, "armor" = /obj/item/clothing/suit/roguetown/shirt/dress/silkdress/bishop, "shirt" = /obj/item/clothing/suit/roguetown/shirt/tunic/silktunic),
+	)
+
+/datum/class_choice/ta_priest_basic_armor/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	var/old_armor = outfit.armor
+	..()
+	if(istype(H.patron, /datum/patron/divine/xylix))
+		outfit.armor = old_armor
+// TA EDIT END

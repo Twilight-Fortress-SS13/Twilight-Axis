@@ -247,6 +247,7 @@ export type IdentityData = {
   species_base_name: string;
   species_sub_name: string;
   species_check: BooleanLike;
+  race_title: string | null;
   race_bonus: string | null; // null indicates no race bonus
 
   nickname: string;
@@ -263,6 +264,8 @@ export type IdentityData = {
   domhand: number;
   combat_music: string;
   defiant: BooleanLike;
+  show_enslavement_preference: BooleanLike; // TA EDIT
+  enslavement_preference: BooleanLike; // TA EDIT
 
   favorite_cuisine: number; // bitflag
   favorite_dish: number; // bitflag

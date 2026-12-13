@@ -4,6 +4,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/mercenary/atgervi
+	subclass_choices = list(/datum/class_choice/ta_gronn_talisman) // TA EDIT
 	subclass_languages = list(/datum/language/gronnic)
 	cmode_music = sound("sound/music/combat_vagarian.ogg")
 	class_select_category = CLASS_CAT_GRONN
@@ -55,14 +56,9 @@
 
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
-			if(H.mind) //TA EDIT START
-				var/talismans = list("The Wolf, Plotting", "The Spider, Rising")
-				var/talismanschoice = input(H, "Choose your path", "Beasts of the North") as anything in talismans
-				switch(talismanschoice)
-					if("The Wolf, Plotting")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn
-					if("The Spider, Rising")
-						id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/spider
+			if(H.get_gronn_amulet()) // TA EDIT START
+				id = H.get_gronn_amulet() // TA EDIT END
+			// TA EDIT START
 			else
 				id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn //TA EDIT END
 		if(/datum/patron/inhumen/graggar)
@@ -141,7 +137,9 @@
 
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
-			if(H.mind) //TA EDIT START
+			if(H.get_gronn_amulet()) // TA EDIT START
+				id = H.get_gronn_amulet() // TA EDIT END
+			else if(H.mind) //TA EDIT START
 				var/talismans = list("The Wolf, Plotting", "The Spider, Rising")
 				var/talismanschoice = input(H, "Choose your path", "Beasts of the North") as anything in talismans
 				switch(talismanschoice)
@@ -299,7 +297,7 @@
 	icon_state = "gronnzizo"
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN))
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/baothagronn
 	name = "relishing talisman" //relishing talisma
@@ -307,7 +305,7 @@
 	icon_state = "gronnbaotha"
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/baothagronn/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN))
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gronn
 	name = "starving talisman" //starving talisman
@@ -315,7 +313,7 @@
 	icon_state = "gronnmatthios"
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gronn/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN))
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/graggar/gronn
 	name = "grinning talisman" //grinning talisman
@@ -323,7 +321,7 @@
 	icon_state = "gronngraggar"
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/graggar/gronn/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN))
 
 /obj/item/clothing/neck/roguetown/psicross/dendor/gronn
 	name = "volfskinned talisman" //volfskinned talisman
@@ -331,7 +329,7 @@
 	icon_state = "gronndendor"
 
 /obj/item/clothing/neck/roguetown/psicross/dendor/gronn/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN))
 
 /obj/item/clothing/neck/roguetown/psicross/abyssor/gronn
 	name = "hadal talisman" //hadal talisman
@@ -339,14 +337,14 @@
 	icon_state = "gronnabyssor"
 
 /obj/item/clothing/neck/roguetown/psicross/abyssor/gronn/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN))
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/special
 	name = "familial talisman" //familial talisman
 	desc = "'The memories of the past, and the dreams of the future. A fetish of a beaste, and the carvings of a force that no one beyond your homeland could understand. Sail gracefully, countryman.'"
 
 /obj/item/clothing/neck/roguetown/psicross/abyssor/gronn/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN))
 
 /// Generic version of the matthios gronn necklace that has no examine highlights. Purely for loadout drip
 /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gronn/generic
@@ -354,6 +352,6 @@
 	desc = "A necklace with a large fanged tooth. Or is that a particularly large claw?"
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gronn/generic/get_examine_highlight_status()
-	return null
+	return (..() || null)
 
 //

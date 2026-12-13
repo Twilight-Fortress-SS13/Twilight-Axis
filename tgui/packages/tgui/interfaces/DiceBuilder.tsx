@@ -1,7 +1,14 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
-import { Box, Button, Input, Section, Stack } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Dropdown,
+  Input,
+  Section,
+  Stack,
+} from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
 import { DiceIcon } from './common/DiceIcon';
 import { godClass } from './common/statGods';
@@ -15,13 +22,20 @@ type StatOption = {
   code: string;
 };
 
+type SkillOption = {
+  name: string;
+  path: string;
+};
+
 type Data = {
   title: string;
   allowDifficulty: boolean;
   stats: StatOption[];
+  skills: SkillOption[];
   maxCount: number;
   maxSides: number;
   maxBonus: number;
+  maxAdded: number;
 };
 
 type StepperProps = {
@@ -32,10 +46,8 @@ type StepperProps = {
   onChange: (value: number) => void;
 };
 
-/** A typeable number with a nudge button either side. Anything out of range is put right on blur. */
 function Stepper(props: StepperProps) {
   const { value, min, max, onChange } = props;
-  // Half-typed text, such as a lone minus. Null when not typing.
   const [draft, setDraft] = useState<string | null>(null);
 
   const clamp = (number: number) => Math.min(max, Math.max(min, number));
@@ -97,55 +109,93 @@ function Row(props: { label: string; children: React.ReactNode }) {
   );
 }
 
-/** Everything the window and the *roll shorthand do, for anyone who hovers the question mark. */
-function Help() {
+function Help(props: { maxCount: number; maxSides: number; maxAdded: number }) {
+  const { maxCount, maxSides, maxAdded } = props;
   return (
     <Box className="DiceBuilder__Help">
-      <Box className="DiceBuilder__HelpTitle">Броски костей</Box>
-      <p>Выберите кости, характеристику и модификатор. Результат увидят все поблизости.
-        Порядок суммы: характеристика, особенности, модификатор, кости.
-        CHA использует большее из значений воли и удачи.</p>
-      <Box className="DiceBuilder__HelpTitle">Сложность</Box>
-      <p>Для успеха сумма должна достичь сложности. Без неё бросок не считается ни успешным, ни провальным.</p>
-      <Box className="DiceBuilder__HelpTitle">Критические результаты</Box>
-      <p>Максимум на всех костях даёт критический успех, единицы — критический провал.
-        Они определяют исход независимо от суммы. Действуют только для бросков с вероятностью
-        такого результата не больше 1 к 20: например, d20, 2d10 или 3d6. Их можно отключить.</p>
-      <Box className="DiceBuilder__HelpTitle">Быстрый ввод</Box>
-      <p>Введите в чат: <b>*d20</b>, <b>*2d6+3</b>, <b>*d20+STR</b> или <b>*3d6+STR+1/DC12</b>.</p>
+      <Box className="DiceBuilder__HelpTitle">Быстрый бросок</Box>
+      <p>
+        Введите в чат: <b>*d20</b>, <b>*2d6+3</b>, <b>*d20+SPD+SNEAK/DC15</b>.
+      </p>
       <ul>
-        <li><b>2d6</b>: число костей и граней. Число костей можно опустить.</li>
-        <li>Модификаторы: <b>+3</b>, <b>-2</b> или характеристика: <b>+STR +PER +INT +CON +WIL +SPD +FOR +CHA</b>.</li>
-        <li><b>/DC15</b> задаёт сложность, <b>/NOCRIT</b> отключает критические результаты.</li>
-        <li>До 24 костей, от 2 до 100 граней; модификатор — в пределах значения в поле.</li>
+        <li>
+          <b>2d6</b>: число костей и граней, до {maxCount}d{maxSides}.
+        </li>
+        <li>
+          <b>+3</b>, <b>-2</b>: числовой модификатор.
+        </li>
+        <li>
+          <b>+STR +PER +INT +CON +WIL +SPD +FOR +CHA</b>: характеристики.
+        </li>
+        <li>
+          <b>+ATHLETICS</b>, <b>+SNEAK</b>: навыки по английскому названию
+          или однозначному началу названия.
+        </li>
+        <li>
+          <b>/DC15</b>: сложность. <b>/NOCRIT</b>: без критических результатов.
+        </li>
       </ul>
-      <Box className="DiceBuilder__HelpTitle">Состязания</Box>
-      <p>Вариант «Свои кости» открывает это окно без сложности. Критический результат важнее суммы; равные результаты дают ничью.</p>
+      <Box className="DiceBuilder__HelpTitle">Правила</Box>
+      <ul>
+        <li>CHA использует большее из значений WIL и FOR.</li>
+        <li>До {maxAdded} характеристик и навыков в сумме.</li>
+        <li>Навык добавляет свой уровень (от 0 до 6).</li>
+        <li>Для успеха достаточно достичь сложности.</li>
+        <li>Регистр букв не имеет значения.</li>
+        <li>Критический результат возможен при вероятности не выше 1 к 20.</li>
+      </ul>
     </Box>
   );
 }
 
 export function DiceBuilder() {
   const { act, data } = useBackend<Data>();
-  const { title, stats = [], maxCount, maxSides, maxBonus } = data;
-  // BYOND sends TRUE as 1 and FALSE as 0, and a 0 in a condition would be drawn on the page.
+  const {
+    title,
+    stats = [],
+    skills = [],
+    maxCount,
+    maxSides,
+    maxBonus,
+    maxAdded,
+  } = data;
   const allowDifficulty = !!data.allowDifficulty;
 
   const [count, setCount] = useState(1);
   const [sides, setSides] = useState(20);
   const [bonus, setBonus] = useState(0);
-  const [stat, setStat] = useState('');
+  const [statKeys, setStatKeys] = useState<string[]>([]);
+  const [skillPaths, setSkillPaths] = useState<string[]>([]);
   const [useDifficulty, setUseDifficulty] = useState(false);
   const [difficulty, setDifficulty] = useState(20);
   const [crits, setCrits] = useState(true);
 
-  const chosen = stats.find((option) => option.key === stat);
+  const chosenStats = stats.filter((option) => statKeys.includes(option.key));
+  const sortedSkills = useMemo(
+    () => [...skills].sort((a, b) => a.name.localeCompare(b.name)),
+    [skills],
+  );
+  const atCap = statKeys.length + skillPaths.length >= maxAdded;
+  const chosenSkills = sortedSkills.filter((option) =>
+    skillPaths.includes(option.path),
+  );
   const rollsAgainst = allowDifficulty && useDifficulty;
+  const skillOptions = sortedSkills
+    .filter((option) => !skillPaths.includes(option.path))
+    .map((option) => ({ value: option.path, displayText: option.name }));
 
-  // The roll as it will be written in chat, so the window and the *2d10+STR/DC15 shorthand agree.
+  function toggleStat(key: string) {
+    setStatKeys(
+      statKeys.includes(key)
+        ? statKeys.filter((other) => other !== key)
+        : [...statKeys, key],
+    );
+  }
+
   const preview =
     `${count}D${sides}` +
-    (chosen ? ` + ${chosen.code}` : '') +
+    chosenStats.map((option) => ` + ${option.code}`).join('') +
+    chosenSkills.map((option) => ` + ${option.name}`).join('') +
     (bonus ? ` ${bonus > 0 ? '+' : '-'} ${Math.abs(bonus)}` : '') +
     (rollsAgainst ? ` vs DC ${difficulty}` : '');
 
@@ -154,7 +204,8 @@ export function DiceBuilder() {
       count,
       sides,
       bonus,
-      stat,
+      stats: chosenStats.map((option) => option.key),
+      skills: chosenSkills.map((option) => option.path),
       dc: rollsAgainst ? difficulty : '',
       crits: crits ? 1 : 0,
     });
@@ -163,21 +214,28 @@ export function DiceBuilder() {
   return (
     <Window
       width={440}
-      height={allowDifficulty ? 545 : 505}
+      height={allowDifficulty ? 640 : 610}
       title={title}
       titleClassName="DiceBuilder__Title"
       buttons={
         <Button
           icon="question-circle"
           color="transparent"
-          tooltip={<Help />}
+          tooltip={
+            <Help maxCount={maxCount} maxSides={maxSides} maxAdded={maxAdded} />
+          }
           tooltipPosition="bottom-start"
         />
       }
     >
       <Window.Content>
         <Stack fill vertical>
-          <Stack.Item>
+          {/* Only as tall as its content, so the preview below takes the rest, until it has to scroll. */}
+          <Stack.Item
+            basis="auto"
+            shrink
+            style={{ minHeight: 0, overflowY: 'auto' }}
+          >
             <Section>
               <Box className="DiceBuilder__Dice">
                 {COMMON_SIDES.map((faces) => (
@@ -241,12 +299,12 @@ export function DiceBuilder() {
                   )}
                 </Row>
               )}
-              <Box className="DiceBuilder__Heading">Добавить характеристику</Box>
+              <Box className="DiceBuilder__Heading">Добавить характеристики</Box>
               <Box className="DiceBuilder__Stats">
                 <Button
                   className="DiceBuilder__Stat"
-                  selected={stat === ''}
-                  onClick={() => setStat('')}
+                  selected={!statKeys.length}
+                  onClick={() => setStatKeys([])}
                 >
                   Нет
                 </Button>
@@ -254,20 +312,47 @@ export function DiceBuilder() {
                   <Button
                     key={option.key}
                     className={classes(['DiceBuilder__Stat', godClass(option.key)])}
-                    selected={stat === option.key}
+                    selected={statKeys.includes(option.key)}
+                    disabled={atCap && !statKeys.includes(option.key)}
                     tooltip={option.name}
-                    onClick={() => setStat(option.key)}
+                    onClick={() => toggleStat(option.key)}
                   >
                     {option.code}
                   </Button>
                 ))}
               </Box>
+              <Box className="DiceBuilder__Heading">Добавить навыки</Box>
+              <Dropdown
+                fluid
+                className="DiceBuilder__Skill"
+                options={skillOptions}
+                selected={null}
+                disabled={atCap}
+                displayText={atCap ? `Не более ${maxAdded}` : 'Добавить навык'}
+                onSelected={(value) => setSkillPaths([...skillPaths, value])}
+              />
+              {!!chosenSkills.length && (
+                <Box className="DiceBuilder__Skills">
+                  {chosenSkills.map((option) => (
+                    <Button
+                      key={option.path}
+                      icon="times"
+                      onClick={() =>
+                        setSkillPaths(
+                          skillPaths.filter((path) => path !== option.path),
+                        )
+                      }
+                    >
+                      {option.name}
+                    </Button>
+                  ))}
+                </Box>
+              )}
             </Section>
           </Stack.Item>
-          {/* Takes the space left over and centres the roll in it, between the stats and the buttons. */}
           <Stack.Item grow className="DiceBuilder__PreviewSlot">
             <Box className="DiceBuilder__Preview">
-              <DiceIcon sides={sides} label={String(sides)} size={40} />
+              <DiceIcon sides={sides} label={String(sides)} size={32} />
               <span>{preview}</span>
             </Box>
           </Stack.Item>

@@ -336,17 +336,7 @@
 	if(!isliving(user.mob))
 		return FALSE
 	var/mob/living/C = user.mob
-	var/datum/hud/H = C.hud_used
-	if(H?.rearrange_mode || H?.free_position_mode) // TA EDIT
-		H.rearrange_hint(C)
-		return TRUE
-	var/count = 0
-	for(var/datum/action/A as anything in C.actions)
-		count++
-		if(count == action_taken)
-			A.Trigger()
-			return TRUE
-	return FALSE
+	return C.trigger_hotbar_action(action_taken) // TA EDIT
 
 /datum/keybinding/living/actions/action_1
 	hotkey_keys = list("Alt1")

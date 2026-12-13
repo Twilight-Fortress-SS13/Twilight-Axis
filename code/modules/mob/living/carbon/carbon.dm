@@ -294,7 +294,7 @@
 		visible_message("<span class='danger'>[src] throws [thrown_thing].</span>", \
 						"<span class='danger'>I toss [thrown_thing].</span>")
 		log_message("has thrown [thrown_thing]", LOG_ATTACK)
-		thrown_thing.safe_throw_at(target, thrown_range, thrown_speed, src, null, null, null, move_force)
+		thrown_thing.safe_throw_at(target, thrown_range, thrown_speed, src, spin = isitem(thrown_thing), force = move_force)
 		changeNext_move(CLICK_CD_MELEE)
 		if(!used_sound)
 			used_sound = pick(PUNCHWOOSH)
@@ -440,17 +440,6 @@
 /mob/living/carbon/proc/check_try_extinguish()
 	if(!has_status_effect(/datum/status_effect/fire_handler))
 		extinguish_mob(TRUE)
-
-/mob/living/carbon/resist_leash()
-	to_chat(src, span_notice("I reach for the hook on my collar..."))
-	//Determine how long it takes to remove the leash
-	var/deleash = 15
-	if(src.handcuffed)
-		deleash = 60
-	if(move_after(src, deleash, 0, target = src))
-		if(!QDELETED(src))
-			to_chat(src, "<span class='warning'>[src] has removed their leash!</span>")
-			src.remove_status_effect(/datum/status_effect/leash_pet)
 
 /mob/living/carbon/resist_restraints()
 	if(IsStun())
@@ -1464,16 +1453,17 @@
 	if(istype(loc, /turf/open/water) && !(mobility_flags & MOBILITY_STAND))
 		return FALSE
 
+// TA EDIT START
 /mob/living/carbon/resist_leash()
+	var/datum/component/leash/link = GetComponent(/datum/component/leash)
+	if(!link || !istype(link.owner, /obj/item/leash))
+		return
 	to_chat(src, span_notice("I reach for the hook on my collar..."))
-	//Determine how long it takes to remove the leash
-	var/deleash = 5 SECONDS
-	if(src.handcuffed)
-		deleash = 20 SECONDS
-	if(move_after(src, deleash, 0, target = src))
-		if(!QDELETED(src))
-			to_chat(src, "<span class='warning'>[src] has removed their leash!</span>")
-			src.remove_status_effect(/datum/status_effect/leash_pet)
+	var/deleash = handcuffed ? 20 SECONDS : 5 SECONDS
+	if(move_after(src, deleash, 0, target = src) && !QDELETED(src) && !QDELETED(link) && GetComponent(/datum/component/leash) == link)
+		visible_message(span_warning("[src] removes their leash!"), span_notice("I remove my leash."))
+		remove_status_effect(/datum/status_effect/leash_pet)
+// TA EDIT END
 
 /mob/living/carbon/can_buckle()
 	if((cmode) && (mind) && (!handcuffed) && (stat == CONSCIOUS))

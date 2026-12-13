@@ -282,7 +282,7 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 	if(job.plevel_req > client.patreonlevel())
 		return JOB_UNAVAILABLE_GENERIC
 	#ifdef USES_PQ
-	if(!isnull(job.min_pq) && (get_playerquality(ckey) < job.min_pq))
+	if(job.below_min_pq(ckey))
 		return JOB_UNAVAILABLE_PQ
 	if(!isnull(job.max_pq) && (get_playerquality(ckey) > job.max_pq))
 		return JOB_UNAVAILABLE_PQ
@@ -308,7 +308,7 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 		return JOB_UNAVAILABLE_PATRON
 	// Check if the player is on cooldown for the hiv+ role
 	if((job.same_job_respawn_delay) && (ckey in GLOB.job_respawn_delays))
-		if(world.time < GLOB.job_respawn_delays[ckey])
+		if(world.time < GLOB.job_respawn_delays[ckey] && !client.testing_bypass(TESTING_BYPASS_RESPAWN_DELAY))
 			return JOB_UNAVAILABLE_JOB_COOLDOWN
 	if((job.current_positions >= job.total_positions) && job.total_positions != -1)
 		if(job.title == "Assistant")
@@ -339,6 +339,8 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 	return JOB_AVAILABLE
 
 /mob/dead/new_player/proc/AttemptLateSpawn(rank)
+	if(SSticker.IsRoundInProgress() && (rank == "Wretch" || rank == "Mercenary")) // TA EDIT
+		update_dynamic_job_slots() // TA EDIT
 	var/datum/job/selected_job = SSjob.GetJob(rank)
 	// TA EDIT: only force latejoin-specific checks for familytree-controlled royal partner jobs.
 	var/familytree_force_latejoin_check = istype(selected_job, /datum/job/roguetown/lady) || istype(selected_job, /datum/job/roguetown/suitor)
@@ -405,10 +407,14 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 		SSrole_class_handler.setup_class_handler(humanc)
 		try_apply_character_post_equipment(humanc)
 	log_manifest(character.mind.key,character.mind,character,latejoin = TRUE)
+	if(SSticker.IsRoundInProgress()) // TA EDIT
+		update_dynamic_job_slots() // TA EDIT
 	if(character.client)
 		character.client.update_ooc_verb_visibility()
 
 /mob/dead/new_player/proc/LateChoices()
+	if(SSticker.IsRoundInProgress()) // TA EDIT
+		update_dynamic_job_slots() // TA EDIT
 	if(SSticker?.HasRoundStarted() && SSgamemode?.current_storyteller)
 		gnollslot_update()
 //		update_scaling_slots()

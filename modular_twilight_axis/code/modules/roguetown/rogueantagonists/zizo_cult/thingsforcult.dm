@@ -52,7 +52,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "EYE")
 
 /obj/item/scrying/eye/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_RELIC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_RELIC))
 
 
 /obj/item/clothing/cloak/shadowcloak/cult
@@ -69,7 +69,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "CLOAK")
 
 /obj/item/clothing/cloak/shadowcloak/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/leather/studded/cult
 	name = "ascension's robe"
@@ -87,7 +87,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ROBE")
 
 /obj/item/clothing/suit/roguetown/armor/leather/studded/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/leather/studded/cult/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
@@ -117,7 +117,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "HOOD")
 
 /obj/item/clothing/head/roguetown/helmet/skullcap/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 //коса культа.. дайте две
 /obj/item/rogueweapon/zizo/neant
 	name = "ascend's neant"
@@ -168,7 +168,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "NEANT")
 
 /obj/item/rogueweapon/zizo/neant/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/rogueweapon/zizo/neant/attack(mob/living/M, mob/living/user)
 	if(user.used_intent.tranged)
@@ -294,7 +294,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/lifesteal, 15)
 
 /obj/item/rogueweapon/sword/sabre/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/cursed
 	name = "cursed dagger"
@@ -313,7 +313,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddElement(/datum/element/envenomed_blade)
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/cursed/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/rogueweapon/stoneaxe/battle/zizo
 	icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone.dmi'
@@ -344,7 +344,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "AXE")
 
 /obj/item/rogueweapon/stoneaxe/battle/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/rogueweapon/mace/steel/zizo
 	icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone.dmi'
@@ -357,6 +357,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	special = /datum/special_intent/ground_smash/cult
 
 /datum/special_intent/ground_smash/cult
+	desc = "Мощный удар по земле, создающий широкую ударную волну перед собой. Отбрасывает пораженные цели в стороны, замедляет их и нарушает равновесие. Если цель уже потеряла равновесие, сбивает ее с ног и заставляет выронить предметы из рук. Делает пораженные цели уязвимыми. Удар направлен в грудь. Требует двуручного хвата."
 	requires_wielding = TRUE
 	cooldown = 60 SECONDS
 	tile_coordinates = list(list(0,0), list(0,1, 0.1 SECONDS), list(0,2, 0.2 SECONDS), list(1,0), list(1,1, 0.1 SECONDS), list(1,2, 0.1 SECONDS), list(-1,0), list(-1,1, 0.1 SECONDS), list(-1,2, 0.1 SECONDS))
@@ -366,7 +367,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "MACE")
 
 /obj/item/rogueweapon/mace/steel/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/rogueweapon/shield/tower/zizo
 	icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone.dmi'
@@ -385,7 +386,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "SHIELD")
 
 /obj/item/rogueweapon/shield/tower/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/rogueweapon/spear/zizo
 	name = "cursed spear"
@@ -405,7 +406,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddElement(/datum/element/envenomed_blade)
 
 /obj/item/rogueweapon/spear/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/rogueweapon/greataxe/steel/doublehead/zizo
 	name = "cursed greataxe"
@@ -425,7 +426,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "AXE")
 
 /obj/item/rogueweapon/greataxe/steel/doublehead/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/rogueweapon/halberd/glaive/zizo
 	name = "cursed glaive"
@@ -444,11 +445,11 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "GLAIVE")
 
 /obj/item/rogueweapon/halberd/glaive/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /datum/special_intent/zizo_soul_piercer
 	name = "Soul Piercer"
-	desc = "Thrusts through three tiles directly ahead while retreating one tile. Slows struck targets for two seconds. Can be used with one or both hands. Aims for the targeted zone."
+	desc = "Колющий удар по трем клеткам прямо перед собой с отступлением на одну клетку назад. Замедляет пораженные цели на 2 секунды. Можно использовать одной или двумя руками. Удар направлен в выбранную часть тела."
 	tile_coordinates = list(list(0,0), list(0,1), list(0,2))
 	post_icon_state = "stab"
 	sfx_pre_delay = 'sound/combat/polearm_woosh.ogg'
@@ -488,7 +489,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 
 /datum/special_intent/zizo_reaping_crescent
 	name = "Reaping Crescent"
-	desc = "Sweeps a wide arc up to two tiles ahead and to the sides, cutting foes and pushing them back one tile. Requires a two-handed grip. Aims for the targeted zone."
+	desc = "Широкий рубящий взмах по дуге перед собой и по сторонам на расстоянии до двух клеток. Отталкивает пораженные цели на одну клетку. Требует двуручного хвата. Удар направлен в выбранную часть тела."
 	tile_coordinates = list(list(-1,-1), list(1,-1), list(-2,0), list(-1,0), list(0,0), list(1,0), list(2,0), list(-1,1), list(0,1), list(1,1))
 	post_icon_state = "sweep_fx"
 	sfx_pre_delay = 'sound/combat/polearm_woosh.ogg'
@@ -541,7 +542,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	sellprice = 0
 
 /obj/item/ingot/steel/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_MISC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_MISC))
 
 /// Fully randomizes everything in the character.
 // Reflect changes in [datum/preferences/proc/randomise_appearance_prefs]
@@ -724,7 +725,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "CROSS")
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_ICON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_ICON))
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy/cult/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
@@ -798,7 +799,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/heavy/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/heavy/cult/attack_right(mob/user)
 	return
@@ -825,7 +826,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/cult/attack_right(mob/user)
 	return
@@ -852,7 +853,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/under/roguetown/chainlegs/cult
 	name = "cursed chain chausses"
@@ -872,7 +873,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/under/roguetown/chainlegs/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/light/cult
 	name = "cursed lightweight brigandine"
@@ -896,7 +897,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/light/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/light/cult/attack_right(mob/user)
 	return
@@ -923,7 +924,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/suit/roguetown/armor/chainmail/besilked/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/under/roguetown/brigandinelegs/cult
 	name = "cursed brigandine chausses"
@@ -943,7 +944,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/under/roguetown/brigandinelegs/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/neck/roguetown/gorget/steel/cult
 	name = "cursed gorget"
@@ -962,7 +963,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/neck/roguetown/gorget/steel/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/neck/roguetown/chaincoif/cult
 	name = "cursed chain coif"
@@ -985,7 +986,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/neck/roguetown/chaincoif/cult/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 
 /obj/item/clothing/shoes/roguetown/boots/armor/zizo/rite_light
@@ -999,7 +1000,9 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	armor_class = ARMOR_CLASS_LIGHT
 
 /obj/item/rogueweapon/greatsword/zizo
+	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
 	name = "cursed greatsword"
+	wdefense_wbonus = 3
 	desc = "A massive two-handed sword reforged with cursed steel in the name of Zizo."
 	icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi'
 	icon_state = "zgtsword"
@@ -1019,65 +1022,54 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "SWORD")
 
 /obj/item/rogueweapon/greatsword/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /datum/special_intent/zizo_ruinous_verdict
 	name = "Ruinous Verdict"
-	desc = "Deliver a heavy overhead cut against the first foe in a two-tile line ahead. High armor penetration. Requires a two-handed grip and staying on the starting tile until the strike lands. Aims for the targeted zone."
+	desc = "Тяжелый рубящий удар по первому противнику на расстоянии до двух клеток перед собой. Обладает высоким бронепробитием. Область удара следует за направлением взгляда и перемещением владельца. Требует двуручного хвата. Позволяет свободно перемещаться во время замаха. Удар направлен в выбранную часть тела."
 	tile_coordinates = list(list(0,0), list(0,1))
 	post_icon_state = "strike"
 	sfx_pre_delay = 'sound/combat/wooshes/bladed/wooshlarge (3).ogg'
 	sfx_post_delay = 'sound/combat/sp_gsword_hit.ogg'
 	requires_wielding = TRUE
 	special_armor_penetration = PEN_HEAVY
+	special_standard_penetration = TRUE
 	delay = 0.7 SECONDS
 	cooldown = 30 SECONDS
 	stamcost = 25
 	range = 2
-	var/turf/attack_origin
-	var/turf/attack_front
+	respect_adjacency = FALSE
 	var/has_hit = FALSE
 
 /datum/special_intent/zizo_ruinous_verdict/npc_use_chance(mob/living/user, atom/target)
 	return npc_line_chance(user, 2)
 
+/datum/special_intent/zizo_ruinous_verdict/check_reqs(mob/living/carbon/human/user, obj/item/I)
+	if(!..())
+		return FALSE
+	if(!ta_melee_ready(user, I))
+		to_chat(user, span_warning("I need to use the standard two-handed grip!"))
+		return FALSE
+	return TRUE
+
 /datum/special_intent/zizo_ruinous_verdict/on_create()
 	. = ..()
-	attack_origin = get_turf(howner)
-	attack_front = get_step(attack_origin, howner.dir)
 	has_hit = FALSE
 	howner.apply_status_effect(/datum/status_effect/debuff/clickcd, delay)
 
-/datum/special_intent/zizo_ruinous_verdict/post_delay(list/turfs)
-	var/turf/origin = attack_origin
-	var/turf/front = attack_front
-	attack_origin = null
-	attack_front = null
-	var/obj/item/rogueweapon/W = iparent
-	if(QDELETED(howner) || QDELETED(W) || howner.stat || howner.incapacitated() || !(howner.mobility_flags & MOBILITY_STAND))
-		return
-	if(howner.get_active_held_item() != W || !W.wielded || W.obj_broken || get_turf(howner) != origin)
-		return
-	if(!front || front.density || !(front in turfs))
-		return
-	var/list/visible_turfs = view(2, howner)
-	if(!(front in visible_turfs))
-		return
-	var/list/valid_turfs = list(front)
-	for(var/turf/T in turfs)
-		if(T != front && !T.density && (T in visible_turfs))
-			valid_turfs += T
-	. = ..(valid_turfs)
+/datum/special_intent/zizo_ruinous_verdict/_manage_grid()
+	var/datum/ta_following_melee_attack/attack = new(src, list(delay))
+	attack.start()
 
 /datum/special_intent/zizo_ruinous_verdict/apply_hit(turf/T)
 	var/obj/item/rogueweapon/W = iparent
-	var/dam = W.force_dynamic * 1.6 * max(howner.STASTR / 10, 0.5)
-	if(has_hit)
+	if(has_hit || cancelled || !ta_melee_ready(howner, W))
 		return ..()
+	var/dam = W.force_dynamic * 1.6 * max(howner.STASTR / 10, 0.5)
 	for(var/mob/living/L in T)
-		if(L == howner || L.stat == DEAD)
+		if(!ta_melee_valid_target(L) || !ta_melee_reachable(T))
 			continue
-		has_hit = TRUE
-		apply_generic_weapon_damage(L, dam, "slash", get_aimed_zone(L), bclass = BCLASS_CUT)
-		break
+		if(apply_generic_weapon_damage(L, dam, "slash", get_aimed_zone(L), bclass = BCLASS_CUT))
+			has_hit = TRUE
+			break
 	..()

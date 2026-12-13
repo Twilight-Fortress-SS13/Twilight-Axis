@@ -6,8 +6,8 @@
 	outfit = /datum/outfit/job/roguetown/gnoll/berserker
 	cmode_music = sound("sound/music/combat_graggar.ogg")
 	category_tags = list(CTAG_GNOLL)
-	traits_applied = list(TRAIT_UNCONVERTIBLE)
-	reset_stats = TRUE
+	traits_applied = list(TRAIT_UNCONVERTIBLE, TRAIT_CRITICAL_RESISTANCE) // TA EDIT - ORIGINAL: traits_applied = list(TRAIT_UNCONVERTIBLE)
+	reset_stats = FALSE // TAEDIT - ORIGINAL: reset_stats = TRUE
 	subclass_stats = list(
 		STATKEY_STR = 3,
 		STATKEY_CON = 4, // TA EDIT - ORIGINAL: 3

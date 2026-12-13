@@ -1,3 +1,14 @@
+GLOBAL_LIST_INIT(political_neutral_factions, init_political_neutral_factions())
+
+/proc/init_political_neutral_factions()
+	var/list/result = list()
+	for(var/datum/political_faction/neutral/faction_type as anything in subtypesof(/datum/political_faction/neutral))
+		if(!initial(faction_type.faction_set))
+			continue
+		var/datum/political_faction/neutral/faction = new faction_type()
+		result[faction.faction_set] = faction
+	return result
+
 /datum/political_faction
 	var/faction_set
 
@@ -106,9 +117,14 @@
 	var/datum/political_faction/faction = GLOB.political_factions[faction_id]
 	if(!faction)
 		return null
+	var/faction_set = SSmapping?.map_adjustment?.political_faction_set
 	if(faction.id == POLITICAL_FACTION_NEUTRAL)
+		if(faction_set)
+			var/datum/political_faction/neutral/map_neutral = GLOB.political_neutral_factions[faction_set]
+			if(map_neutral)
+				return map_neutral
 		return faction
-	if(faction.faction_set && faction.faction_set == SSmapping?.map_adjustment?.political_faction_set)
+	if(faction.faction_set && faction.faction_set == faction_set)
 		return faction
 	return null
 

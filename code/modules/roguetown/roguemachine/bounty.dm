@@ -138,7 +138,7 @@
 				return "church"
 		if("Inquisitor", "Absolver")
 			return "inquisition"
-		if("Orthodoxist")
+		if("Orthodoxist", "Ordinator") // TA EDIT
 			if(!bounty_faction_has_primary_leader(list("Inquisitor", "Absolver")))
 				return "inquisition"
 
@@ -150,9 +150,9 @@
 
 /proc/get_bounty_faction_for_employer(employer)
 	switch(employer)
-		if("The Justiciary of Azuria")
+		if("The Justiciary of Azuria", "The Sultanate of Al-Ashur", "The Justiciary of Enigma") // TA EDIT
 			return "crown"
-		if("The Valorian Holy See") // TA EDIT
+		if("The Valorian Holy See", "The Exalted Church of Zybantia") // TA EDIT
 			return "church"
 		if("The Otavan Orthodoxy")
 			return "inquisition"

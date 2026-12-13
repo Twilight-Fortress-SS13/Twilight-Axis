@@ -91,6 +91,7 @@
 	name = "Grenadier"
 	tutorial = "You are a professional soldier of the realm, specializing in revolutionary gunpowder weaponry. There are many men who can block a blade, but you're yet to find one who can block a bullet."
 	outfit = /datum/outfit/job/roguetown/manorguard/twilight_grenadier
+	subclass_choices = list(/datum/class_choice/ta_grenadier_weapon, /datum/class_choice/ta_grenadier_armor, /datum/class_choice/ta_grenadier_helmet)
 	maximum_possible_slots = 2
 	category_tags = list(CTAG_MENATARMS)
 	traits_applied = list(TRAIT_ARTILLERY_EXPERT)
@@ -125,48 +126,7 @@
 
 	H.adjust_blindness(-3)
 	if(H.mind)
-		var/weapons = list("Arquebus Rifle","Culverin")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		var/armor_options = list("Leather Armor", "Fluted Cuirass Armor")
-		var/armor_choice = input(H, "Choose your armor.", "TAKE UP ARMS") as anything in armor_options
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Arquebus Rifle")
-				beltr = /obj/item/quiver/twilight_bullet/lead
-				backl = /obj/item/gun/ballistic/twilight_firearm/arquebus/bayonet
-			if("Culverin")
-				beltr = /obj/item/quiver/twilight_bullet/cannonball/grapeshot
-				backl = /obj/item/gun/ballistic/twilight_firearm/handgonne
-				backpack_contents += list(/obj/item/natural/bundle/fibers/full = 1)
-
-		switch(armor_choice)
-			if("Leather Armor")
-				head = /obj/item/clothing/head/roguetown/roguehood/studded/retinue
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy
-				beltl = /obj/item/rogueweapon/scabbard/sheath
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/special
-				H.adjust_skillrank(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-			if("Fluted Cuirass Armor") //Leather pants, so we give him fluted cuirass
-				armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted
-				beltl = /obj/item/rogueweapon/scabbard
-				r_hand = /obj/item/rogueweapon/sword/short
-				H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-
-		var/helmets = list(
-		"Simple Helmet" = /obj/item/clothing/head/roguetown/helmet,
-		"Kettle Helmet" = /obj/item/clothing/head/roguetown/helmet/kettle,
-		"Bascinet Helmet"	= /obj/item/clothing/head/roguetown/helmet/bascinet,
-		"Sallet Helmet"		= /obj/item/clothing/head/roguetown/helmet/sallet,
-		"Winged Helmet" = /obj/item/clothing/head/roguetown/helmet/winged,
-		"Skull Cap"			= /obj/item/clothing/head/roguetown/helmet/skullcap,
-		"None"
-		)
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
-
 		backpack_contents = list(
 			/obj/item/rope/chain = 1,
 			/obj/item/storage/keyring/manatarms = 1,
@@ -177,3 +137,44 @@
 
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_LOWER_MIDDLE_CLASS, H, "Savings.")
+
+/datum/class_choice/ta_grenadier_weapon
+	name = "Firearm"
+	options = list(
+		"Arquebus Rifle" = list("beltr" = /obj/item/quiver/twilight_bullet/lead, "backl" = /obj/item/gun/ballistic/twilight_firearm/arquebus/bayonet),
+		"Culverin" = list("beltr" = /obj/item/quiver/twilight_bullet/cannonball/grapeshot, "backl" = /obj/item/gun/ballistic/twilight_firearm/handgonne),
+	)
+
+/datum/class_choice/ta_grenadier_armor
+	name = "Armor"
+	options = list(
+		"Leather Armor" = list(
+			"head" = /obj/item/clothing/head/roguetown/roguehood/studded/retinue,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy,
+			"beltl" = /obj/item/rogueweapon/scabbard/sheath,
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/special,
+		),
+		"Fluted Cuirass Armor" = list("armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted, "beltl" = /obj/item/rogueweapon/scabbard, "r_hand" = /obj/item/rogueweapon/sword/short),
+	)
+
+/datum/class_choice/ta_grenadier_armor/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Leather Armor")
+			H.adjust_skillrank(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
+			ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
+		if("Fluted Cuirass Armor")
+			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
+			ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
+
+/datum/class_choice/ta_grenadier_helmet
+	name = "Helmet"
+	options = list(
+		"Simple Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet),
+		"Kettle Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/kettle),
+		"Bascinet Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/bascinet),
+		"Sallet Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/sallet),
+		"Winged Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/winged),
+		"Skull Cap" = list("head" = /obj/item/clothing/head/roguetown/helmet/skullcap),
+		"None" = list(),
+	)

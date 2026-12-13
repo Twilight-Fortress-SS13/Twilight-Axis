@@ -49,6 +49,7 @@
 	name = "Pathfinder"
 	tutorial = "You are a pathfinder of the Church, the secretive counterspies of the Holy See. Your underhanded methods earn you the scorn of some of your brothers, but they know not of the wars you fight away from their gaze."
 	outfit = /datum/outfit/job/roguetown/templar/pathfinder
+	subclass_choices = list(/datum/class_choice/ta_pathfinder_undivided_cloak, /datum/class_choice/ta_pathfinder_noc_style, /datum/class_choice/ta_templar_pathfinder_weapon)
 	subclass_languages = list(/datum/language/valorian)
 	traits_applied = list(TRAIT_DODGEEXPERT)
 	subclass_stats = list(
@@ -99,17 +100,6 @@
 	switch(H.patron?.type)
 		if(/datum/patron/divine/undivided)
 			wrists = /obj/item/clothing/neck/roguetown/psicross/undivided
-			var/cloaks = list("Cloak", "Tabard", "Clerical Cloak", "Clerical Tabard")
-			var/cloakchoice = input(H,"Choose your covering", "TAKE UP FASHION") as anything in cloaks
-			switch(cloakchoice)
-				if("Cloak")
-					cloak = /obj/item/clothing/cloak/undivided
-				if("Tabard")
-					cloak = /obj/item/clothing/cloak/templar/undivided
-				if("Clerical Cloak")
-					cloak = /obj/item/clothing/cloak/undividedcleric
-				if("Clerical Tabard")
-					cloak = /obj/item/clothing/cloak/templar/undividedcleric
 			mask = /obj/item/clothing/mask/rogue/facemask/steel
 		if(/datum/patron/divine/astrata)
 			head = /obj/item/clothing/head/roguetown/roguehood/astrata
@@ -148,21 +138,6 @@
 			head = /obj/item/clothing/head/roguetown/eoramask
 			wrists = /obj/item/clothing/neck/roguetown/psicross/eora
 			cloak = /obj/item/clothing/suit/roguetown/shirt/robe/eora
-		if(/datum/patron/divine/noc)
-			var/clothestype = list("Classic", "Zybantian")
-			var/clothestypechoice = input(H,"Choose your covering", "TAKE UP FASHION") as anything in clothestype
-			switch(clothestypechoice)
-				if("Classic")
-					head = /obj/item/clothing/head/roguetown/roguehood/nochood
-					wrists = /obj/item/clothing/neck/roguetown/psicross/noc
-					cloak = /obj/item/clothing/cloak/tabard/crusader/noc
-					mask = /obj/item/clothing/mask/rogue/facemask/steel
-				if("Zybantian")
-					head = /obj/item/clothing/head/roguetown/roguehood/stargazer
-					wrists = /obj/item/clothing/neck/roguetown/psicross/noc
-					mask = /obj/item/clothing/mask/rogue/facemask/steel/owlmask
-					cloak = /obj/item/clothing/suit/roguetown/shirt/robe/noc/stargazer
-					H.cmode_music = sound("sound/music/combat_desertrider.ogg")
 		if(/datum/patron/divine/ravox)
 			head = /obj/item/clothing/head/roguetown/roguehood
 			mask = /obj/item/clothing/head/roguetown/roguehood/ravoxgorget
@@ -192,182 +167,6 @@
 
 /datum/outfit/job/roguetown/templar/pathfinder/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
-	var/weapons = list("Dagger + Parrying Dagger","Rapier + Parrying Dagger","Recurve Bow + Dagger","Slurbow + Dagger")
-	switch(H.patron?.type)
-		if(/datum/patron/divine/pestra)
-			weapons += "Plaguebringer Sickles"
-		if(/datum/patron/divine/xylix)
-			weapons += "Devilsknives"
-			weapons += "Recurve Bow + Cackle Lash"
-			weapons += "Slurbow + Cackle Lash"
-		if(/datum/patron/divine/eora)
-			weapons += "The Heartstring and Misericorde"
-		if(/datum/patron/divine/noc)
-			weapons += "Twilight Fangs"
-		if(/datum/patron/divine/astrata)
-			weapons += "Dawnbringers"
-		if(/datum/patron/divine/ravox)
-			weapons += "Echoes of Triumph"
-		if(/datum/patron/divine/abyssor)
-			weapons += "Darkwater Rippers"
-		if(/datum/patron/divine/dendor)
-			weapons += "Madenning Thorns"
-		if(/datum/patron/divine/necra)
-			weapons += "Osteotomes"
-			weapons += "The Equipoise"
-		if(/datum/patron/divine/malum)
-			weapons += "Embertongues"
-
-	var/weapon_choice = input(H,"Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-	switch(weapon_choice)
-		if("Dagger + Parrying Dagger")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/parrying(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-			H.change_stat(STATKEY_SPD, 2)
-			H.change_stat(STATKEY_INT, 2)
-			H.change_stat(STATKEY_PER, 1)
-		if("Rapier + Parrying Dagger")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/rapier(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/parrying(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.change_stat(STATKEY_PER, 2)
-			H.change_stat(STATKEY_SPD, 1)
-			H.change_stat(STATKEY_INT, 1)
-		if("Recurve Bow + Dagger")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/special(H), TRUE)
-			H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/quiver/arrows, SLOT_BELT_L, TRUE)
-			H.change_stat(STATKEY_PER, 3)
-			H.change_stat(STATKEY_SPD, 1)
-			H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_MASTER, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-		if("Slurbow + Dagger")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/special(H), TRUE)
-			H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/quiver/bolt/light, SLOT_BELT_L, TRUE)
-			H.change_stat(STATKEY_PER, 3)
-			H.change_stat(STATKEY_SPD, 1)
-			H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_MASTER, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-		if("Plaguebringer Sickles")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-			H.change_stat(STATKEY_SPD, 2)
-			H.change_stat(STATKEY_INT, 2)
-			H.change_stat(STATKEY_PER, 1)
-		if("Devilsknives")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/devilsknife(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/devilsknife(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-			H.change_stat(STATKEY_SPD, 2)
-			H.change_stat(STATKEY_INT, 2)
-			H.change_stat(STATKEY_PER, 1)
-		if("Recurve Bow + Cackle Lash")
-			H.put_in_hands(new /obj/item/rogueweapon/whip/xylix(H), TRUE)
-			H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/quiver/arrows, SLOT_BELT_L, TRUE)
-			H.change_stat(STATKEY_PER, 3)
-			H.change_stat(STATKEY_SPD, 1)
-			H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_MASTER, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-		if("Slurbow + Cackle Lash")
-			H.put_in_hands(new /obj/item/rogueweapon/whip/xylix(H), TRUE)
-			H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/quiver/bolt/light, SLOT_BELT_L, TRUE)
-			H.change_stat(STATKEY_PER, 3)
-			H.change_stat(STATKEY_SPD, 1)
-			H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_MASTER, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-		if("The Heartstring and Misericorde")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/rapier/eora(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/parrying/eora(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.change_stat(STATKEY_PER, 2)
-			H.change_stat(STATKEY_SPD, 1)
-			H.change_stat(STATKEY_INT, 1)
-		if("Twilight Fangs")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/throwingknife/steel/noc(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/throwingknife/steel/noc(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-			H.change_stat(STATKEY_SPD, 2)
-			H.change_stat(STATKEY_INT, 2)
-			H.change_stat(STATKEY_PER, 1)
-		if("Dawnbringers")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/astrata(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/astrata(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-			H.change_stat(STATKEY_SPD, 2)
-			H.change_stat(STATKEY_INT, 2)
-			H.change_stat(STATKEY_PER, 1)
-		if("Echoes of Triumph")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/ravox(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/ravox(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-			H.change_stat(STATKEY_SPD, 2)
-			H.change_stat(STATKEY_INT, 2)
-			H.change_stat(STATKEY_PER, 1)
-		if("Darkwater Rippers")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/abyssor(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/abyssor(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-			H.change_stat(STATKEY_SPD, 2)
-			H.change_stat(STATKEY_INT, 2)
-			H.change_stat(STATKEY_PER, 1)
-		if("Madenning Thorns")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/dendor(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/dendor(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-			H.change_stat(STATKEY_SPD, 2)
-			H.change_stat(STATKEY_INT, 2)
-			H.change_stat(STATKEY_PER, 1)
-		if("Osteotomes")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/necra(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/necra(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-			H.change_stat(STATKEY_SPD, 2)
-			H.change_stat(STATKEY_INT, 2)
-			H.change_stat(STATKEY_PER, 1)
-		if("The Equipoise")
-			H.put_in_hands(new /obj/item/rogueweapon/halberd/bardiche/twilight_necrascythe/preblessed(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/gwstrap(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-			H.change_stat(STATKEY_STR, 2)
-			H.change_stat(STATKEY_SPD, 1)
-			H.change_stat(STATKEY_PER, 1)
-		if("Embertongues")
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/malum(H), TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/malum(H), TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-			H.change_stat(STATKEY_SPD, 2)
-			H.change_stat(STATKEY_INT, 2)
-			H.change_stat(STATKEY_PER, 1)
-
 	// -- Start of section for god specific bonuses --
 	if(H.patron?.type == /datum/patron/divine/undivided)
 		H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
@@ -412,37 +211,78 @@
 		H.adjust_skillrank(/datum/skill/misc/sneaking, SKILL_LEVEL_NOVICE, TRUE)
 		H.adjust_skillrank(/datum/skill/misc/music, SKILL_LEVEL_APPRENTICE, TRUE)
 
-//Кусок с зибантийской хней для темпларов
-/datum/outfit/job/roguetown/templar/monk/pre_equip(mob/living/carbon/human/H)
-	. = ..()
-	if(istype(H.patron, /datum/patron/divine/noc))
-		var/clothestype = list("Classic", "Zybantian")
-		var/clothestypechoice = input(H,"Choose your covering", "TAKE UP FASHION") as anything in clothestype
-		switch(clothestypechoice)
-			if("Classic")
-				neck = /obj/item/clothing/neck/roguetown/psicross/noc
-				cloak = /obj/item/clothing/cloak/tabard/crusader/noc
-				head = /obj/item/clothing/head/roguetown/headband/monk
-			if("Zybantian")
-				head = /obj/item/clothing/head/roguetown/roguehood/stargazer
-				neck = /obj/item/clothing/neck/roguetown/psicross/noc
-				mask = /obj/item/clothing/mask/rogue/facemask/steel/owlmask
-				cloak = /obj/item/clothing/suit/roguetown/shirt/robe/noc/stargazer
-				H.cmode_music = sound("sound/music/combat_desertrider.ogg")
+/datum/class_choice/ta_pathfinder_undivided_cloak
+	name = "Covering"
+	options = list(
+		"Cloak" = list("cloak" = /obj/item/clothing/cloak/undivided, "patron" = /datum/patron/divine/undivided),
+		"Tabard" = list("cloak" = /obj/item/clothing/cloak/templar/undivided, "patron" = /datum/patron/divine/undivided),
+		"Clerical Cloak" = list("cloak" = /obj/item/clothing/cloak/undividedcleric, "patron" = /datum/patron/divine/undivided),
+		"Clerical Tabard" = list("cloak" = /obj/item/clothing/cloak/templar/undividedcleric, "patron" = /datum/patron/divine/undivided),
+	)
 
-/datum/outfit/job/roguetown/templar/crusader/pre_equip(mob/living/carbon/human/H)
-	. = ..()
-	if(istype(H.patron, /datum/patron/divine/noc))
-		var/clothestype = list("Classic", "Zybantian")
-		var/clothestypechoice = input(H,"Choose your covering", "TAKE UP FASHION") as anything in clothestype
-		switch(clothestypechoice)
-			if("Classic")
-				wrists = /obj/item/clothing/neck/roguetown/psicross/noc
-				head = /obj/item/clothing/head/roguetown/helmet/heavy/nochelm
-				cloak = /obj/item/clothing/cloak/tabard/crusader/noc
-			if("Zybantian")
-				head = /obj/item/clothing/head/roguetown/roguehood/stargazer
-				wrists = /obj/item/clothing/neck/roguetown/psicross/noc
-				mask = /obj/item/clothing/mask/rogue/facemask/steel/owlmask
-				cloak = /obj/item/clothing/suit/roguetown/shirt/robe/noc/stargazer
-				H.cmode_music = sound("sound/music/combat_desertrider.ogg")
+/datum/class_choice/ta_pathfinder_noc_style
+	name = "Regional vestments"
+	options = list(
+		"Classic" = list("head" = /obj/item/clothing/head/roguetown/roguehood/nochood, "wrists" = /obj/item/clothing/neck/roguetown/psicross/noc, "cloak" = /obj/item/clothing/cloak/tabard/crusader/noc, "mask" = /obj/item/clothing/mask/rogue/facemask/steel, "patron" = /datum/patron/divine/noc),
+		"Zybantian" = list("head" = /obj/item/clothing/head/roguetown/roguehood/stargazer, "wrists" = /obj/item/clothing/neck/roguetown/psicross/noc, "mask" = /obj/item/clothing/mask/rogue/facemask/steel/owlmask, "cloak" = /obj/item/clothing/suit/roguetown/shirt/robe/noc/stargazer, "patron" = /datum/patron/divine/noc, "cmode_music" = sound("sound/music/combat_desertrider.ogg")),
+	)
+
+/datum/class_choice/ta_templar_monk_noc_style
+	name = "Regional vestments"
+	options = list(
+		"Classic" = list("neck" = /obj/item/clothing/neck/roguetown/psicross/noc, "cloak" = /obj/item/clothing/cloak/tabard/crusader/noc, "head" = /obj/item/clothing/head/roguetown/headband/monk, "patron" = /datum/patron/divine/noc),
+		"Zybantian" = list("head" = /obj/item/clothing/head/roguetown/roguehood/stargazer, "neck" = /obj/item/clothing/neck/roguetown/psicross/noc, "mask" = /obj/item/clothing/mask/rogue/facemask/steel/owlmask, "cloak" = /obj/item/clothing/suit/roguetown/shirt/robe/noc/stargazer, "patron" = /datum/patron/divine/noc, "cmode_music" = sound("sound/music/combat_desertrider.ogg")),
+	)
+
+/datum/class_choice/ta_templar_crusader_noc_style
+	name = "Regional vestments"
+	options = list(
+		"Classic" = list("wrists" = /obj/item/clothing/neck/roguetown/psicross/noc, "head" = /obj/item/clothing/head/roguetown/helmet/heavy/nochelm, "cloak" = /obj/item/clothing/cloak/tabard/crusader/noc, "patron" = /datum/patron/divine/noc),
+		"Zybantian" = list("head" = /obj/item/clothing/head/roguetown/roguehood/stargazer, "wrists" = /obj/item/clothing/neck/roguetown/psicross/noc, "mask" = /obj/item/clothing/mask/rogue/facemask/steel/owlmask, "cloak" = /obj/item/clothing/suit/roguetown/shirt/robe/noc/stargazer, "patron" = /datum/patron/divine/noc, "cmode_music" = sound("sound/music/combat_desertrider.ogg")),
+	)
+
+/datum/class_choice/ta_templar_pathfinder_weapon
+	name = "Weapon"
+	options = list(
+		"Dagger + Parrying Dagger" = list("r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
+		"Rapier + Parrying Dagger" = list("r_hand" = /obj/item/rogueweapon/sword/rapier, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN), "stats" = list(STATKEY_PER = 2, STATKEY_SPD = 1, STATKEY_INT = 1)),
+		"Recurve Bow + Dagger" = list("r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/special, "l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve, "beltl" = /obj/item/quiver/arrows, "stats" = list(STATKEY_PER = 3, STATKEY_SPD = 1), "skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER, /datum/skill/combat/knives = SKILL_LEVEL_EXPERT)),
+		"Slurbow + Dagger" = list("r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/special, "l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow, "beltl" = /obj/item/quiver/bolt/light, "stats" = list(STATKEY_PER = 3, STATKEY_SPD = 1), "skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER, /datum/skill/combat/knives = SKILL_LEVEL_EXPERT)),
+		"Plaguebringer Sickles" = list("patron" = /datum/patron/divine/pestra, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
+		"Devilsknives" = list("patron" = /datum/patron/divine/xylix, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/devilsknife, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/devilsknife, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
+		"Recurve Bow + Cackle Lash" = list("patron" = /datum/patron/divine/xylix, "r_hand" = /obj/item/rogueweapon/whip/xylix, "l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve, "beltl" = /obj/item/quiver/arrows, "stats" = list(STATKEY_PER = 3, STATKEY_SPD = 1), "skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER, /datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)),
+		"Slurbow + Cackle Lash" = list("patron" = /datum/patron/divine/xylix, "r_hand" = /obj/item/rogueweapon/whip/xylix, "l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow, "beltl" = /obj/item/quiver/bolt/light, "stats" = list(STATKEY_PER = 3, STATKEY_SPD = 1), "skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER, /datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)),
+		"The Heartstring and Misericorde" = list("patron" = /datum/patron/divine/eora, "r_hand" = /obj/item/rogueweapon/sword/rapier/eora, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying/eora, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN), "stats" = list(STATKEY_PER = 2, STATKEY_SPD = 1, STATKEY_INT = 1)),
+		"Twilight Fangs" = list("patron" = /datum/patron/divine/noc, "r_hand" = /obj/item/rogueweapon/huntingknife/throwingknife/steel/noc, "l_hand" = /obj/item/rogueweapon/huntingknife/throwingknife/steel/noc, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
+		"Dawnbringers" = list("patron" = /datum/patron/divine/astrata, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/astrata, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/astrata, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
+		"Echoes of Triumph" = list("patron" = /datum/patron/divine/ravox, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/ravox, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/ravox, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
+		"Darkwater Rippers" = list("patron" = /datum/patron/divine/abyssor, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/abyssor, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/abyssor, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
+		"Madenning Thorns" = list("patron" = /datum/patron/divine/dendor, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/dendor, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/dendor, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
+		"Osteotomes" = list("patron" = /datum/patron/divine/necra, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/necra, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/necra, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
+		"The Equipoise" = list("patron" = /datum/patron/divine/necra, "r_hand" = /obj/item/rogueweapon/halberd/bardiche/twilight_necrascythe/preblessed, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_STR = 2, STATKEY_SPD = 1, STATKEY_PER = 1)),
+		"Embertongues" = list("patron" = /datum/patron/divine/malum, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/malum, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/malum, "beltl" = /obj/item/rogueweapon/scabbard/sheath, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "stats" = list(STATKEY_SPD = 2, STATKEY_INT = 2, STATKEY_PER = 1)),
+	)
+
+/datum/class_choice/ta_templar_pathfinder_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Dagger + Parrying Dagger")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+		if("Plaguebringer Sickles")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+		if("Devilsknives")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+		if("Twilight Fangs")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+		if("Dawnbringers")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+		if("Echoes of Triumph")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+		if("Darkwater Rippers")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+		if("Madenning Thorns")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+		if("Osteotomes")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+		if("Embertongues")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)

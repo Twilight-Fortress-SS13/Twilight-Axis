@@ -199,10 +199,12 @@ GLOBAL_PROTECT(admin_verbs_server)
 	/client/proc/toggle_random_events,
 	/client/proc/adminchangemap,
 	/client/proc/panicbunker,
+	/client/proc/toggle_testing_bypass,
 //	/datum/admins/proc/BC_WhitelistKeyVerb,
 //	/datum/admins/proc/BC_RemoveKeyVerb,
 //	/datum/admins/proc/admin_add_donator_verb,
 //	/datum/admins/proc/admin_remove_donator_verb,
+//	/datum/admins/proc/manage_donators, // TA EDIT
 	/client/proc/toggle_hub,
 	/client/proc/download_player_save
 	)
@@ -327,6 +329,7 @@ GLOBAL_LIST_INIT(admin_verbs_hideable, list(
 	/proc/release,
 //	/client/proc/reload_whitelist,
 	/client/proc/panicbunker,
+	/client/proc/toggle_testing_bypass,
 //	/client/proc/admin_change_sec_level,
 	/client/proc/cmd_display_del_log,
 	/client/proc/toggle_combo_hud,

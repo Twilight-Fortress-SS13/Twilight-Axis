@@ -110,6 +110,9 @@ GLOBAL_LIST_EMPTY(playerquality_cache)
 			return "<span style='color: #ff00ff;'>Shitter</span>"
 		return "Normal"
 
+/proc/qualifies_for_pq_sapling(pq) //TA EDIT
+	return isnum(pq) && pq <= 5 //TA EDIT
+
 /proc/adjust_playerquality(amt, key, admin, reason)
 	var/client/admin_client = playerquality_admin_client(admin)
 	if(admin_client && !can_adjust_playerquality(admin_client, TRUE))
@@ -127,6 +130,9 @@ GLOBAL_LIST_EMPTY(playerquality_cache)
 	fdel(json_file)
 	WRITE_FILE(json_file, json_encode(json))
 	GLOB.playerquality_cache -= key
+	var/client/pq_client = GLOB.directory[key] //TA EDIT START
+	if(pq_client)
+		pq_client.has_pq_sapling = qualifies_for_pq_sapling(curpq) //TA EDIT END
 
 	if(reason || admin)
 		var/thing = ""

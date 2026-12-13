@@ -22,6 +22,12 @@
 			missing_organs += initial(organ_type.name)
 	return missing_organs
 
+/mob/living/carbon/human/proc/get_livestock_brand()
+	if(!livestock_brand)
+		livestock_brand = new(real_name)
+	livestock_brand.max_herds = HAS_TRAIT(src, TRAIT_HERDSMAN) ? LIVESTOCK_BRAND_MAX_HERDS_HERDSMAN : LIVESTOCK_BRAND_MAX_HERDS
+	return livestock_brand
+
 /mob/living/carbon/human/proc/change_name(new_name)
 	new_name = reject_bad_name(new_name, max_length = MAX_NAME_LEN)
 	if(!new_name)
@@ -104,6 +110,11 @@
 	if(ID)
 		return ID.identity.name
 	return real_name
+
+/mob/living/carbon/human/proc/can_show_pq_sapling(mob/viewer) //TA EDIT
+	if(!client?.has_pq_sapling || !viewer || name != real_name || istype(src, /mob/living/carbon/human/species/wildshape))
+		return FALSE
+	return get_face_name("") == real_name
 
 /// Checks whether a viewer belongs to a Secret audience.
 /// Identity only; remote relationships are checked separately.

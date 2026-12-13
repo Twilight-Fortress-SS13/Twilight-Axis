@@ -526,23 +526,20 @@ GLOBAL_LIST_INIT(familytree_title_prefixes, list(
 	familytree_retry_suppressed[state_key] = 0
 
 /datum/controller/subsystem/familytree/proc/familytree_spouse_count(mob/living/carbon/human/H)
-	if(!H)
-		return 0
-	var/spouse_count = 0
-	if(H.family_member_datum)
-		var/list/spouses = H.family_member_datum.get_spouse_members()
-		if(islist(spouses))
-			spouse_count = spouses.len
-	if(!spouse_count && H.spouse_mob)
-		spouse_count = 1
-	return spouse_count
+	var/list/spouses = familytree_current_spouses(H)
+	return spouses.len
 
 /datum/controller/subsystem/familytree/proc/familytree_incoming_spouse_status(mob/living/carbon/human/H)
-	if(!H || H.familytree_opted_out || !familytree_pref_enabled(H.familytree_pref))
+	if(!H || QDELETED(H) || H.familytree_opted_out || !familytree_pref_enabled(H.familytree_pref))
 		return "blocked"
-	if(!familytree_spouse_count(H))
-		return "possible"
-	return familytree_can_have_multiple_spouses(H) ? "possible" : "blocked"
+	if(familytree_is_reserved_royal(H) && !familytree_royal_spouse_search_allowed(H))
+		return "blocked"
+	return familytree_can_accept_new_spouse(H) ? "possible" : "blocked"
+
+/datum/controller/subsystem/familytree/proc/familytree_log_spouse_status(mob/living/carbon/human/H, reason)
+	if(!H || QDELETED(H) || istype(H, /mob/living/carbon/human/dummy))
+		return
+	ftlog("SPOUSE_STATUS: [familytree_search_actor_summary(H)] reason=[reason] spouse_count=[familytree_spouse_count(H)] incoming_spouse=[familytree_incoming_spouse_status(H)] can_have_multiple=[familytree_can_have_multiple_spouses(H)] can_be_additional=[familytree_can_be_additional_spouse(H)]", FTLOG_INFO)
 
 /datum/controller/subsystem/familytree/proc/familytree_polygamy_pref_label(polygamy_pref)
 	switch(polygamy_pref)
@@ -587,6 +584,8 @@ GLOBAL_LIST_INIT(familytree_title_prefixes, list(
 	parts += "seeks_pronouns=[familytree_seeks_pronouns_label(H, H.gender_choice_pref)]"
 	parts += "gender=[familytree_gender_pref_label(H.gender_choice_pref)]"
 	parts += "polygamy=[familytree_polygamy_pref_label(H.polygamy_mode)]"
+	parts += "estate=[familytree_get_estate(H)]"
+	parts += "cross_estate=[H.allow_cross_estate_marriage]"
 	parts += familytree_species_pref_summary(H)
 	if(H.setspouse && length(H.setspouse))
 		parts += "favorite='[H.setspouse]'"
@@ -642,7 +641,8 @@ GLOBAL_LIST_INIT(familytree_title_prefixes, list(
 	ftlog(message, FTLOG_INFO)
 	var/spouse_count = familytree_spouse_count(H)
 	var/result = spouse_count ? "spouse_assigned" : (H.desired_relative_role == RELATIVE_SPOUSE ? "solo_house" : "family_assigned")
-	ftlog("SEARCH_RESULT: [familytree_search_actor_summary(H)] result=[result] house='[house_name]' spouse_count=[spouse_count] outgoing_search=closed incoming_spouse=[familytree_incoming_spouse_status(H)] can_have_multiple=[familytree_can_have_multiple_spouses(H)] can_be_additional=[familytree_can_be_additional_spouse(H)]", FTLOG_INFO)
+	var/outgoing_status = familytree_royal_spouse_search_allowed(H) ? "open" : "closed"
+	ftlog("SEARCH_RESULT: [familytree_search_actor_summary(H)] result=[result] house='[house_name]' spouse_count=[spouse_count] outgoing_search=[outgoing_status] incoming_spouse=[familytree_incoming_spouse_status(H)] can_have_multiple=[familytree_can_have_multiple_spouses(H)] can_be_additional=[familytree_can_be_additional_spouse(H)]", FTLOG_INFO)
 
 /datum/controller/subsystem/familytree/proc/is_job_of_type(datum/job/job, list/type_list)
 	if(!job || !type_list)
@@ -860,12 +860,17 @@ GLOBAL_LIST_INIT(familytree_title_prefixes, list(
 	if(!H || !islist(H.familytree_timeout_blocks) || !H.familytree_timeout_blocks.len)
 		return
 	for(var/blocked_ckey in H.familytree_timeout_blocks.Copy())
-		var/left = H.familytree_timeout_blocks[blocked_ckey] - 1
-		if(left > 0)
-			H.familytree_timeout_blocks[blocked_ckey] = left
-			continue
-		H.familytree_timeout_blocks -= blocked_ckey
-		ftlog("TIMEOUT_BLOCK: [H.real_name] may be matched with [blocked_ckey] again")
+		familytree_tick_timeout_block(H, blocked_ckey)
+
+/datum/controller/subsystem/familytree/proc/familytree_tick_timeout_block(mob/living/carbon/human/H, blocked_ckey)
+	if(!H || !blocked_ckey || !islist(H.familytree_timeout_blocks) || !(blocked_ckey in H.familytree_timeout_blocks))
+		return
+	var/left = H.familytree_timeout_blocks[blocked_ckey] - 1
+	if(left > 0)
+		H.familytree_timeout_blocks[blocked_ckey] = left
+		return
+	H.familytree_timeout_blocks -= blocked_ckey
+	ftlog("TIMEOUT_BLOCK: [H.real_name] may be matched with [blocked_ckey] again")
 
 /proc/familytree_donator_relatives_enabled(ckey)
 	if(!ckey)
