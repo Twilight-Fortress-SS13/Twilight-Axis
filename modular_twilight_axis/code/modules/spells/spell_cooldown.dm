@@ -1,10 +1,13 @@
 /datum/action/cooldown/spell/can_cast_spell(feedback = TRUE)
 	if(!owner)
 		CRASH("[type] - can_cast_spell called on a spell without an owner!")
-////////////////////////////////////////
-	if(!iscarbon(owner)) //TA EDIT
-		return FALSE
-////////////////////////////////////////
+	// Undine projections can cast only the two spells granted to that form.
+	if(!iscarbon(owner))
+		if(!istype(owner, /mob/living/simple_animal/undine))
+			return FALSE
+		if(type != /datum/action/cooldown/spell/undine_teleport && type != /datum/action/cooldown/spell/projectile/waterbolt/undine)
+			return FALSE
+
 	if(!(spell_flags & SPELL_IGNORE_SPELLBLOCK) && (HAS_TRAIT(owner, TRAIT_SPELLBLOCK) || HAS_TRAIT(owner, TRAIT_SPELLCOCKBLOCK)))
 		if(feedback)
 			owner.balloon_alert(owner, "Can't focus on casting...")
