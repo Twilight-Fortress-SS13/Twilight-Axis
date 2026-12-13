@@ -17,6 +17,8 @@
 	var/mob/living/carbon/human/original = estranged_lux.possessor
 	if(!SEND_SIGNAL(src, COMSIG_MOB_POSSESS_RELEASE, estranged_lux, original, dying))			// handle things like HCT transfer
 		return FALSE
+	clear_possession_input()
+	original.clear_possession_input()
 	if(devotion)
 		devotion.holder = original
 		original.devotion = devotion
@@ -49,13 +51,8 @@
 		return FALSE
 	var/datum/mind/vessel_orig_mind = vessel.mind // save this reference early incase make_observer fucks with it
 	vessel.mind.current = null // don't do anything funky while we execute
-	// if an ability is activated before the mind transfer, it'll be "phantom activated" after the transfer. this means it will appear activated, and clicking it will deactivate it, but the click intercept is still on the old mob. that's bad, so we manually deactivate it here
-	for(var/mob/living/carbon/human/H in list(src, vessel))
-		if(H.ranged_ability)
-			H.ranged_ability.deactivate(H)
-		var/datum/action/cooldown/active_cooldown = H.click_intercept
-		if(istype(active_cooldown))
-			active_cooldown.unset_click_ability(H, refund_cooldown = FALSE)
+	clear_possession_input()
+	vessel.clear_possession_input()
 	// before ANYTHING else we need to clear the mob's spells so the hag won't have access to them. they'll get re-added when the hag
 	// goes back to their original body and the vessel's original mind transfers back in
 	if(remove_spells)
@@ -117,6 +114,14 @@
 	add_verb(vessel, /mob/living/carbon/human/proc/release_vessel_verb) // failsafe: if a possession method doesn't add a revert method, they'll have a verb for it
 	add_verb(dsoul, /mob/dead/observer/eye/screye/displaced_soul/proc/resist_possession) // failsafe: if a possessor is badfaithing/afk, or in certain ic circumstances, you can resist. what that does depends on the possession source
 	return dsoul
+
+/// Clear held attacks and click intercepts while the current client is still attached.
+/mob/living/carbon/human/proc/clear_possession_input()
+	stop_attack()
+	ranged_ability?.deactivate(src)
+	var/datum/action/cooldown/active_cooldown = click_intercept
+	if(istype(active_cooldown))
+		active_cooldown.unset_click_ability(src, refund_cooldown = FALSE)
 
 /// removes all actions not belonging to a spell in the mind's spell list. good way to 'reset' actionlists after mind transfers
 /mob/proc/clear_orphaned_actions()

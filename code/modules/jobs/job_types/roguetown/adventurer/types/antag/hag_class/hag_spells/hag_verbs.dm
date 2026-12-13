@@ -10,18 +10,25 @@
 	to_chat(src, span_notice("You press your feet to the earth, seeking the Mother's pulse..."))
 
 	if(do_after(src, 1 SECONDS, target = src))
-		var/obj/structure/roguemachine/mossmother/closest_tree
-		var/min_dist = INFINITY
 		var/turf/my_turf = get_turf(src)
+		if(!my_turf)
+			return
 
-		for(var/obj/structure/roguemachine/mossmother/tree in GLOB.hag_trees)
+		var/obj/structure/roguemachine/mossmother/travel/closest_tree
+		var/min_dist = INFINITY
+		var/closest_on_level = FALSE
+		for(var/obj/structure/roguemachine/mossmother/travel/tree in GLOB.hag_trees)
 			var/turf/tree_turf = get_turf(tree)
 			if(!tree_turf)
 				continue
 
-			var/dist = get_dist_euclidean(my_turf, tree_turf)
-			if(dist < min_dist)
+			var/on_level = tree_turf.z == my_turf.z
+			if(closest_on_level && !on_level)
+				continue
+			var/dist = get_dist_euclidean_squared(my_turf, tree_turf)
+			if((on_level && !closest_on_level) || dist < min_dist)
 				min_dist = dist
+				closest_on_level = on_level
 				closest_tree = tree
 
 		if(closest_tree)
