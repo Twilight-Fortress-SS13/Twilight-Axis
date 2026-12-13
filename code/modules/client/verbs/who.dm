@@ -100,13 +100,8 @@
 	set name = "Adminwho"
 	set desc = "Lists all admins currently online."
 
-	var/datum/admins/A = GLOB.deadmins[ckey]
-	if(!A)
-		if(!check_rights(R_ADMIN))
-			return
-
 	var/msg = "<b>Current Admins:</b>\n"
-	if(holder)
+	if(holder && check_rights(R_ADMIN, FALSE))
 		for(var/client/C in GLOB.admins)
 			msg += "\t[C] is a [C.holder.rank]"
 
