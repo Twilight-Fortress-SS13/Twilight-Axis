@@ -14,11 +14,9 @@
 	return TRUE
 
 /mob/living/carbon/human/proc/MarryTo(mob/living/carbon/human/spouse)
-	if(!ishuman(spouse))
+	if(!ishuman(spouse) || !familytree_spouse_estates_compatible(src, spouse) || !familytree_polygamy_compatible(src, spouse))
 		return null
 
-	spouse_mob = spouse
-	spouse.spouse_mob = src
 
 	var/datum/heritage/primary_family = null
 	var/datum/family_member/primary_member = null
@@ -55,11 +53,12 @@
 		if(primary_family.founder && !primary_family.house_leader)
 			primary_family.house_leader = primary_family.founder
 
-	if(primary_member && secondary_member && primary_family)
-		primary_family.MarryMembers(primary_member, secondary_member)
+	if(!primary_member || !secondary_member || !primary_family || !primary_family.MarryMembers(primary_member, secondary_member))
+		return null
 
-	if(primary_family)
-		SSfamilytree.register_family(primary_family)
+	spouse_mob = spouse
+	spouse.spouse_mob = src
+	SSfamilytree.register_family(primary_family)
 
 	return primary_family
 

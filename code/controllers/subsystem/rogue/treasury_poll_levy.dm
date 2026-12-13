@@ -3,7 +3,7 @@
 		return null
 	if(user == SSticker.rulermob || user == SSticker.regentmob)
 		return "duke"
-	if(user.job == "Steward")
+	if(user.job == "Steward" || user.job == "Vizier") //TA EDIT
 		return "steward"
 	return null
 

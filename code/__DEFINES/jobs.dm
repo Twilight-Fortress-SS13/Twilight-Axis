@@ -286,6 +286,7 @@
 #define BITFLAG_CITYWATCH (1<<5)
 #define BITFLAG_VANGUARD (1<<6)
 
+//TA EDIT: added Vizier, Sultan
 #define ANNOUNCE_ON_FAR_TRAVEL_ROLES list( \
 	"Grand Duke", \
 	"Marshal", \
@@ -293,6 +294,8 @@
 	"Bathmaster", \
 	"Court Magician", \
 	"Steward", \
+	"Vizier", \
+	"Sultan", \
 	"Guildsman", \
 	"Guildmaster", \
 	"Hand", \

@@ -8,6 +8,7 @@
 	var/preferred_species_anatomy = 0
 	var/desired_relative_role = RELATIVE_ANY
 	var/allow_low_status_marriage = FALSE
+	var/allow_cross_estate_marriage = FALSE
 	var/tmp/familytree_module_loaded_slot
 	var/tmp/familytree_module_loaded_path
 	var/allow_relatives_in_family = TRUE
@@ -33,8 +34,10 @@
 	var/datum/family_member/family_member_datum
 	var/desired_relative_role = RELATIVE_ANY
 	var/allow_low_status_marriage = FALSE
+	var/allow_cross_estate_marriage = FALSE
 	var/tmp/familytree_module_signal_bound = FALSE
 	var/tmp/familytree_assignment_scheduled = FALSE
+	var/tmp/familytree_royal_spouse_timerid
 	var/tmp/familytree_wake_timerid
 	var/tmp/familytree_next_wake_time = 0
 	var/tmp/datum/familytree_prefs/familytree_round_prefs
@@ -151,6 +154,7 @@
 			"polygamy_mode" = "polygamy_mode",
 			"desired_relative_role" = "desired_relative_role",
 			"allow_low_status_marriage" = "allow_low_status_marriage",
+			"allow_cross_estate_marriage" = "allow_cross_estate_marriage",
 			"allow_relatives_in_family" = "allow_relatives_in_family",
 			"know_your_fate" = "know_your_fate",
 			"familytree_father_name" = "familytree_father_name",
@@ -190,6 +194,7 @@
 	polygamy_mode = initial(polygamy_mode)
 	desired_relative_role = initial(desired_relative_role)
 	allow_low_status_marriage = initial(allow_low_status_marriage)
+	allow_cross_estate_marriage = initial(allow_cross_estate_marriage)
 	allow_relatives_in_family = initial(allow_relatives_in_family)
 	know_your_fate = initial(know_your_fate)
 	familytree_father_name = initial(familytree_father_name)
@@ -246,6 +251,7 @@
 	if(!familytree_pref_uses_relative_role(family))
 		desired_relative_role = RELATIVE_ANY
 	allow_low_status_marriage = sanitize_integer(allow_low_status_marriage, 0, 1, 0)
+	allow_cross_estate_marriage = sanitize_integer(allow_cross_estate_marriage, 0, 1, 0)
 	allow_relatives_in_family = sanitize_integer(allow_relatives_in_family, 0, 1, TRUE)
 	know_your_fate = sanitize_integer(know_your_fate, 0, 1, 0)
 
@@ -448,6 +454,7 @@
 		return data
 
 	P.familytree_module_load_character()
+	var/mob/living/carbon/human/H = ishuman(user) ? user : null
 
 	data["familySettings"] = list(
 		"familyType" = _family_to_ui(P.family),
@@ -460,6 +467,8 @@
 		"polygamyMode" = P.polygamy_mode,
 		"desiredRelativeRole" = P.desired_relative_role,
 		"allowLowStatusMarriage" = P.allow_low_status_marriage,
+		"allowCrossEstateMarriage" = P.allow_cross_estate_marriage,
+		"crossEstateMarriageLocked" = H && familytree_is_court_role(H),
 		"allowRelativesInFamily" = P.allow_relatives_in_family,
 		"knowYourFate" = P.know_your_fate,
 		"fatherName" = istext(P.familytree_father_name) ? P.familytree_father_name : "",
@@ -515,6 +524,7 @@
 			P.polygamy_mode = text2num("[params["polygamyMode"]]")
 			P.desired_relative_role = text2num("[params["desiredRelativeRole"]]")
 			P.allow_low_status_marriage = text2num("[params["allowLowStatusMarriage"]]")
+			P.allow_cross_estate_marriage = text2num("[params["allowCrossEstateMarriage"]]")
 			P.allow_relatives_in_family = text2num("[params["allowRelativesInFamily"]]")
 			P.know_your_fate = text2num("[params["knowYourFate"]]")
 			P.familytree_father_name = istext(params["fatherName"]) ? params["fatherName"] : ""
