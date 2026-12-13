@@ -242,7 +242,7 @@
 
 /// Возвращает размер лодаута для указанного ника игрока
 /datum/preferences/proc/get_loadout_size(mob/user)
-	var/loadout_size = 3
+	var/loadout_size = 10
 	var/modifiers = 0
 
 	var/plevel = check_patreon_lvl(user.ckey)
