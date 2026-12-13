@@ -135,7 +135,7 @@
 	day_weather = list(
 		/datum/particle_weather/sand_gentle = 25,
 		/datum/particle_weather/sandstorm = 20,
-		/datum/particle_weather/dry_thunderstorm = 20,
+		/datum/particle_weather/dry_thunderstorm = 5,
 		/datum/particle_weather/heatwave = 20,
 
 		/datum/particle_weather/fireflies = 5,
@@ -143,7 +143,7 @@
 	dawn_weather = list(
 		/datum/particle_weather/sand_gentle = 25,
 		/datum/particle_weather/sandstorm = 20,
-		/datum/particle_weather/dry_thunderstorm = 20,
+		/datum/particle_weather/dry_thunderstorm = 5,
 		/datum/particle_weather/heatwave = 15,
 
 		/datum/particle_weather/fireflies = 15,
@@ -151,7 +151,7 @@
 	dusk_weather = list(
 		/datum/particle_weather/sand_gentle = 25,
 		/datum/particle_weather/sandstorm = 20,
-		/datum/particle_weather/dry_thunderstorm = 20,
+		/datum/particle_weather/dry_thunderstorm = 5,
 		/datum/particle_weather/heatwave = 15,
 
 		/datum/particle_weather/fireflies = 15,
@@ -159,7 +159,7 @@
 	night_weather =  list(
 		/datum/particle_weather/sand_gentle = 25,
 		/datum/particle_weather/sandstorm = 20,
-		/datum/particle_weather/dry_thunderstorm = 20,
+		/datum/particle_weather/dry_thunderstorm = 5,
 
 		/datum/particle_weather/fireflies = 15,
 	)

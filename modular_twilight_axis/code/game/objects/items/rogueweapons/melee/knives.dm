@@ -118,7 +118,7 @@
 	wdefense = 4
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/baotha/poison/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_WEAPON))
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/baotha/poison/Initialize()
 	. = ..()

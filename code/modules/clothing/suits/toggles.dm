@@ -96,6 +96,8 @@
 	new_hood.connected_cloak = src
 	src.connected_hood = new_hood
 	new_hood.color = src.color
+	new_hood.detail_color = src.get_detail_color() // TA EDIT
+	new_hood.altdetail_color = src.get_altdetail_color() // TA EDIT
 	// Copy the cloak's overlays to the new hood.
 	for(var/mutable_appearance/O in src.overlays)
 		new_hood.add_overlay(O)

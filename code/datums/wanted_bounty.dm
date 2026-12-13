@@ -106,7 +106,7 @@
 	crime ||= default_crime
 
 	if(severity_key in outlawing_severities)
-		if(poster_key == "AZURIA")
+		if(poster_key in list("AZURIA", "ENIGMA")) // TA EDIT
 			GLOB.outlawed_players += H.real_name
 		else
 			GLOB.excommunicated_players += H.real_name

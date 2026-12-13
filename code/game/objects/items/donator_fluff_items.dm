@@ -5329,6 +5329,20 @@
 /obj/item/clothing/mask/rogue/lunarmuzzle/ComponentInitialize()
 	AddComponent(/datum/component/adjustable_clothing, NECK, null, null, 'sound/foley/equip/rummaging-03.ogg', null, (UPD_HEAD|UPD_MASK))	//Standard mask
 
+/obj/item/clothing/mask/rogue/cmuzzle
+	name = "muzzle"
+	desc = "A common old muzzle for aggressive individuals, keeps them from biting you, offers no protection."
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	icon_state = "clemmuzzle"
+	item_state = "clemmuzzle"
+	resistance_flags = FIRE_PROOF
+	flags_inv = HIDEFACE
+	body_parts_covered = FACE
+	block2add = FOV_DEFAULT
+	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD|ITEM_SLOT_MOUTH
+	experimental_onhip = TRUE
+
 /obj/item/clothing/mask/cigarette/pipe/donator_eastern
 	name = "ornate eastern pipe"
 	desc = "\"More evil gets done in the name of righteousness than any other way.\""
@@ -5534,3 +5548,24 @@
 	icon_state = "visoredburgeonetdec"
 	item_state = "visoredburgeonetdec"
 	anvilrepair = /datum/skill/craft/armorsmithing
+
+// Grasshand
+/obj/item/rogueweapon/example/goblinstaff
+	name = "goblin warstaff"
+	desc = "Hewn from a heartwood branch and topped with the skull of a giant zaw, this warstaff bares all the hallmarks \
+	of craftmanship from those who tread within the Terrorbog."
+	icon_state = "grasshand_gobstaff"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+
+// PurplePineapple
+/obj/item/rogueweapon/sword/long/litepurple
+	name = "swept-hilt longsword"
+	desc = "A lethal, perfectly balanced weapon, the longsword is the hero of countless tales and myths \
+	across Psydonia. This one has a side ring to help with parries and a knuckle bow to guard the \
+	wielder's dominant hand. Notably, the guard is set for a left-handed swordsman. \
+	</br></br>\
+	<i>'I have seen one hundred men who would call themselves Masters, yet if you took all their skills added together, \
+	you would not have the makings of three good students, let alone one Master.'</i>"
+	icon_state = "litepurple_longsword"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	sheathe_icon = "litepurple_longsword"
