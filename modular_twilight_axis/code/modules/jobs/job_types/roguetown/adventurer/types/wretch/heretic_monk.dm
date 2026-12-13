@@ -248,7 +248,7 @@
 	. = ..()
 	switch(option)
 		if("Unarmed")
-			outfit.beltr = /obj/item/rogueweapon/handclaw/gronn
+			outfit.l_hand = /obj/item/rogueweapon/handclaw/gronn
 		if("Glaive")
 			outfit.l_hand = /obj/item/rogueweapon/halberd/glaive
 		if("Quarterstaff")
@@ -272,7 +272,7 @@
 	. = ..()
 	switch(option)
 		if("Unarmed")
-			outfit.beltr = /obj/item/clothing/gloves/roguetown/knuckles/silver/psy
+			outfit.l_hand = /obj/item/clothing/gloves/roguetown/knuckles/silver/psy
 		if("Glaive")
 			outfit.l_hand = /obj/item/rogueweapon/halberd/glaive
 		if("Quarterstaff")
@@ -296,7 +296,7 @@
 	. = ..()
 	switch(option)
 		if("Unarmed")
-			outfit.beltr = /obj/item/clothing/gloves/roguetown/knuckles
+			outfit.l_hand = /obj/item/clothing/gloves/roguetown/knuckles
 		if("Glaive")
 			outfit.l_hand = /obj/item/rogueweapon/halberd/glaive
 		if("Quarterstaff")
