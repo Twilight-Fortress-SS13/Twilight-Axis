@@ -191,9 +191,10 @@
 		First enter the poll question details and press Initialize Question.
 		<br>
 		Then add poll options and press Submit Poll to save and create the question and options. No options are required for Text Reply polls.
-		<br>
-		<a href='[CONFIG_GET(string/wikiurl)]/Guide_to_poll_types'>Which poll type should I use?</a>
 		"}
+		var/wiki_url = CONFIG_GET(string/wikiurl)
+		if(wiki_url)
+			output += "<br><a href='[wiki_url]/Guide_to_poll_types'>Which poll type should I use?</a>"
 	else
 		output += "<input type='hidden' name='submitpoll' value='[REF(poll)]'><input type='submit' value='Submit poll'>"
 		if(poll.edit_ready)

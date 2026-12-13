@@ -9,7 +9,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED RACES_OOZE) // TA EDIT
 	advclass_cat_rolls = list(CTAG_SUITOR = 20)
-	tutorial = "You are a noble from a foreign house who has travelled to Twilight Axis in order to win favour of the court nobles and secure a political ally for your house — your aim is a political marriage with one of the courtiers, sealing the union of your houses. Competition is fierce, and it seems you're not the only one vying for the courts favor..." // TA EDIT
+	tutorial = "You are a noble from a foreign house who has travelled to New Dawn in order to win favour of the court nobles and secure a political ally for your house — your aim is a political marriage with one of the courtiers, sealing the union of your houses. Competition is fierce, and it seems you're not the only one vying for the courts favor..." // TA EDIT
 
 	outfit = /datum/outfit/job/roguetown/suitor
 

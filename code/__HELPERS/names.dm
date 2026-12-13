@@ -48,13 +48,10 @@ GLOBAL_VAR(command_name)
 /proc/set_station_name(newname)
 	GLOB.station_name = newname
 
-#ifdef ROGUEWORLD
-	world.name = "Twilight Axis"
-#else
-	world.name = "Twilight Axis"
-#endif
 #ifdef TESTSERVER
-	world.name = "Twilight Axis (TESTING)"
+	world.name = "New Dawn (TESTING)"
+#else
+	world.name = "New Dawn"
 #endif
 
 

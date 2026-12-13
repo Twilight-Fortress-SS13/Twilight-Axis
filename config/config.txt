@@ -15,7 +15,7 @@ $include resources.txt
 # There are various options which are hard-locked for security reasons.
 
 ## Server name: This appears at the top of the screen in-game and in the BYOND hub. Uncomment and replace 'tgstation' with the name of your choice.
-SERVERNAME AZURE PEAK
+SERVERNAME New Dawn
 
 ## Server tagline: This will appear right below the server's title.
 # SERVERTAGLINE 18+ HRP Fantasy Server.
@@ -24,7 +24,7 @@ SERVERNAME AZURE PEAK
 # SERVERSQLNAME tgstation
 
 ## Station name: The name of the station as it is referred to in-game. If commented out, the game will generate a random name instead.
-STATIONNAME AZURE PEAK
+STATIONNAME New Dawn
 
 ## Put on byond hub: Uncomment this to put your server on the byond hub.
 #HUB
@@ -270,17 +270,17 @@ USEBLACKLIST
 ## Don't set this to the same server, BYOND will automatically restart players to the server when it has restarted.
 # SERVER ss13.example.com:2506
 
-## Discod address
-DISCORDURL https://discord.gg/bx9c7ha5Qk
+## Discord address
+DISCORDURL https://discord.gg/pNnBTzev88
 
 ## Wiki address
-WIKIURL https://wiki.moviesfreepremium.xyz/blackstone
+# WIKIURL
 
 ## Rules address
-RULESURL https://wiki.moviesfreepremium.xyz/blackstone/rules
+# RULESURL
 
 ## Github address
-GITHUBURL https://github.com/Blackstone-SS13/BLACKSTONE
+GITHUBURL https://github.com/ghostezlarin/NewDawn-Twilight
 
 ## Round specific stats address
 ## Link to round specific parsed logs; IE statbus. It is appended with the RoundID automatically by ticker/Reboot()
