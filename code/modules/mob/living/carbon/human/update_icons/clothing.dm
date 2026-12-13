@@ -1022,10 +1022,8 @@ generate/load female uniform sprites matching all previously decided variables
 				return TRUE
 			if(wear_wrists && (wear_wrists.body_parts_covered & ARMS) && !wear_wrists.has_worn_sleeves(src))
 				return TRUE
-		if(ARMORSLEEVE_LAYER)
+		if(ARMORSLEEVE_LAYER) // TA EDIT
 			if(wear_armor && (wear_armor.body_parts_covered & ARMS) && !wear_armor.has_worn_sleeves(src))
-				return TRUE
-			if(wear_shirt && (wear_shirt.body_parts_covered & ARMS) && !wear_shirt.has_worn_sleeves(src))
 				return TRUE
 		if(WRISTSLEEVE_LAYER)
 			if(wear_armor && (wear_armor.body_parts_covered & ARMS) && !wear_armor.has_worn_sleeves(src))
