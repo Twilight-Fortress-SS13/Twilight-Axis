@@ -307,14 +307,16 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 	stackable = TRUE	//It's OK to take Virtuous and get everything here.
 	choice_tooltips = list(
 		"Light Steps" = "My steps are light and swift. I make less noise while sneaking and wearing armor, and can sneak much quicker. I can toggle this in the Virtue tab.",
-		"Alter Ego" = "I am me, yet I crave to be someone else. I can adjust my voice and physical posture at will - though the latter will need me to cover myself. (RoleUnique tab)."
+		"Alter Ego" = "I am me, yet I crave to be someone else. I can adjust my voice and physical posture at will - though the latter will need me to cover myself. (RoleUnique tab).",
+		"Night Eye" = "Grants darkvision and the Toggle Nightvision verb, which deepens your night vision at the cost of color. With the Colorblindness vice, the enhanced vision is always active.",
 	)
 	extra_choices = list(
 		"Light Steps" = TRAIT_LIGHT_STEP,
 		"Stashed Lockpick Ring" = /obj/item/lockpickring/mundane,
 		"Sneak Skill (+2, Up to Legendary)" = /datum/skill/misc/sneaking,
 		"Lockpick Skill (+3, Up to Legendary)" = /datum/skill/misc/lockpicking,
-		"Alter Ego"
+		"Alter Ego",
+		"Night Eye",
 		)
 
 /datum/virtue/utility/prowler/apply_to_human(mob/living/carbon/human/recipient)
@@ -339,20 +341,25 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 				add_verb(recipient, /mob/living/carbon/human/proc/alterego_looks)
 				add_verb(recipient, /mob/living/carbon/human/proc/alterego_swap)
 				recipient.AddComponent(/datum/component/alter_ego)
+			else if(choice == "Night Eye")
+				recipient.apply_night_eye()
 
+// Keep this path available for old savefiles.
 /datum/virtue/utility/nighteye
 	name = "Night Eye"
-	desc = "My eyes are able to see through cloying darkness."
-	custom_text = "Grants a verb to enhance your darksight at the cost of seeing colors, but if you have Colorblindness as a vice, you cannot toggle this off."
-	ui_fa_icon = "eye"
-	added_traits = list(TRAIT_DARKVISION)
+	unlisted = TRUE
 
 /datum/virtue/utility/nighteye/apply_to_human(mob/living/carbon/human/recipient)
-	if(recipient.has_flaw(/datum/charflaw/colorblind))
-		to_chat(recipient, "Your eyes have become permanently colorblind.")
-		ADD_TRAIT(recipient, TRAIT_NITEVISION, "monochrome_sight")
+	recipient.apply_night_eye()
+
+/mob/living/carbon/human/proc/apply_night_eye()
+	ADD_TRAIT(src, TRAIT_DARKVISION, TRAIT_VIRTUE)
+	if(has_flaw(/datum/charflaw/colorblind))
+		if(!HAS_TRAIT_FROM(src, TRAIT_NITEVISION, "monochrome_sight"))
+			to_chat(src, "Your eyes have become permanently colorblind.")
+		ADD_TRAIT(src, TRAIT_NITEVISION, "monochrome_sight")
 	else
-		add_verb(recipient, /mob/living/carbon/human/proc/toggle_nitesight)
+		add_verb(src, /mob/living/carbon/human/proc/toggle_nitesight)
 
 // Grim fandango
 /datum/virtue/utility/granary

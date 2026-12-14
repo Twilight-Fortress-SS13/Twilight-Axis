@@ -93,7 +93,8 @@ const PopupVirtueSelectorInner = (props: {
     }))
     .sort((a, b) => a.constantVirtue.name.localeCompare(b.constantVirtue.name));
   const { query, setQuery, results } = useFuzzySearch({
-    getSearchString: (s) => s.constantVirtue.name,
+    getSearchString: ({ constantVirtue }) =>
+      [constantVirtue.name, ...(constantVirtue.choice_names ?? [])].join(' '),
     searchArray: virtues_to_show,
   });
 

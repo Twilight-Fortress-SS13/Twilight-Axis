@@ -335,6 +335,7 @@ export type ConstantTaurType = {
 /** {@link ConstantData.virtues} */
 export type ConstantVirtue = {
   name: string;
+  choice_names?: string[];
   desc: TrustedHTML;
   icon: string | null;
   softcap: BooleanLike;
