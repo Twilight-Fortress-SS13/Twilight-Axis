@@ -103,6 +103,8 @@
 	var/avgping = 0
 	///world.time they connected
 	var/connection_time
+	/// Whether this connection reached the end of client setup with Discord logging enabled.
+	var/discord_connection_logged = FALSE
 	///world.realtime they connected
 	var/connection_realtime
 	///world.timeofday they connected

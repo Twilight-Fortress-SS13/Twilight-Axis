@@ -700,6 +700,7 @@ GLOBAL_VAR(build_rsc_url) // TA EDIT
 		if (menuitem)
 			menuitem.Load_checked(src)
 
+	discord_connection_logged = log_discord_connection("подключился")
 	Master.UpdateTickRate()
 
 //////////////
@@ -708,6 +709,8 @@ GLOBAL_VAR(build_rsc_url) // TA EDIT
 
 /client/Del()
 	log_access("Logout: [key_name(src)]")
+	if(discord_connection_logged)
+		log_discord_connection("отключился")
 
 	if(holder)
 		for(var/I in GLOB.clients)
@@ -747,6 +750,14 @@ GLOBAL_VAR(build_rsc_url) // TA EDIT
 	QDEL_NULL(tgui_panel)
 	Master.UpdateTickRate()
 	return ..()
+
+/client/proc/log_discord_connection(action)
+	var/channel_tag = CONFIG_GET(string/chat_connection_log)
+	if(!length(channel_tag) || !ckey || !world.TgsAvailable())
+		return FALSE
+
+	send2chat(new /datum/tgs_message_content("BYOND: `[ckey]` [action]."), channel_tag, admin_only = TRUE)
+	return TRUE
 
 /client/Destroy()
 	SSmouse_entered.hovers -= src

@@ -24,7 +24,7 @@
 
 /datum/tgs_chat_command/irccheck
 	name = "check"
-	help_text = "Gets the playercount, gamemode, and address of the server"
+	help_text = "Gets the map, player count, round status, elapsed time, and server address"
 	var/last_irc_check = 0
 
 /datum/tgs_chat_command/irccheck/Run(datum/tgs_chat_user/sender, params)
@@ -33,7 +33,10 @@
 		return
 	last_irc_check = rtod
 	var/server = CONFIG_GET(string/server)
-	return "[GLOB.round_id ? "Round #[GLOB.round_id]: " : ""][GLOB.clients.len] players on [SSmapping.config.map_name], Mode: [GLOB.master_mode]; Round [SSticker.HasRoundStarted() ? (SSticker.IsRoundInProgress() ? "Active" : "Finishing") : "Starting"] -- [server ? server : "[world.internet_address]:[world.port]"]"
+	var/round_started = SSticker.HasRoundStarted()
+	var/round_state = round_started ? (SSticker.IsRoundInProgress() ? "Active" : "Finishing") : "Starting"
+	var/elapsed = round_started ? " ([gameTimestamp("hh:mm:ss", world.time - SSticker.round_start_time)] elapsed)" : ""
+	return "[GLOB.round_id ? "Round #[GLOB.round_id]: " : ""][GLOB.clients.len] players on [SSmapping.config.map_name], Mode: [GLOB.master_mode]; Round [round_state][elapsed] -- [server ? server : "[world.internet_address]:[world.port]"]"
 
 /datum/tgs_chat_command/ahelp
 	name = "ahelp"

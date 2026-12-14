@@ -524,7 +524,9 @@ GLOBAL_VAR(restart_counter)
 
 	var/datum/tgs_chat_embed/structure/embed = new()
 	embed.title = "История началась!"
-	embed.description = GLOB.rogue_round_id
+	var/map_name = SSmapping?.config?.map_name || "Неизвестно"
+	embed.description = "Карта: **[map_name]**\nИгроков онлайн: [length(GLOB.clients)]"
+	embed.footer = new(GLOB.rogue_round_id)
 	embed.colour = "#79ac78"
 
 	var/datum/tgs_message_content/message = new("")
