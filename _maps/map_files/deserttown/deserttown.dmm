@@ -17707,7 +17707,16 @@
 /area/rogue/under/desertdark/north)
 "cUd" = (
 /obj/effect/decal/cleanable/sigil,
-/mob/living/simple_animal/hostile/retaliate/rogue/dragon/broodmother,
+/mob/living/simple_animal/hostile/retaliate/rogue/dragon/broodmother{
+	faction = list("wolfs");
+	icon = 'icons/roguetown/mob/monster/cow.dmi';
+	icon_state = "piedcow";
+	name = "Odd Cow";
+	pixel_x = 2;
+	pixel_y = 2;
+	icon_living = "piedcow";
+	icon_dead = "piedcow_dead"
+	},
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/dungeon/desert_pyramid)
 "cUf" = (
@@ -139852,10 +139861,12 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/dragon/broodmother{
 	faction = list("wolfs");
 	icon = 'icons/roguetown/mob/monster/cow.dmi';
-	icon_state = "cow";
+	icon_state = "piedcow";
 	name = "Odd Cow";
 	pixel_x = 2;
-	pixel_y = 2
+	pixel_y = 2;
+	icon_living = "piedcow";
+	icon_dead = "piedcow_dead"
 	},
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/dungeon/desertarena)
