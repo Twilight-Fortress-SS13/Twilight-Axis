@@ -185,7 +185,7 @@
 /datum/class_choice/ta_wretch_heretic_monk_subtype/get_options(mob/living/carbon/human/H)
 	. = ..()
 	var/client/player = H?.client
-	if(!H.dna.species.type in NON_DWARVEN_RACE_TYPES)
+	if(!(H.dna.species.type in NON_DWARVEN_RACE_TYPES))
 		. -= "Eastern Custodian"
 	if(!istype(player.prefs.virtue_origin, /datum/virtue/origin/gronn))
 		. -= "Atgervi Shaman"
