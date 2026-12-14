@@ -231,6 +231,15 @@
 		else
 			debuffing_aura = TRUE
 			to_chat(H, span_eora("If equiped on head, this flower will absorb damage from everyone around, and make them weak..."))
+
+/obj/item/clothing/head/peaceflower/examine(mob/user)
+	. = ..()
+	if(iscarbon(user))
+		var/mob/living/carbon/c = user
+		if(c.patron.type == /datum/patron/divine/eora)
+			. += skill_check_text("Eora", TRUE, "Alt-Clicking on it before equipping on head will create/remove debuffing effect.")
+		else
+			. += skill_check_text("Eora", FALSE, "My devotion to Eora is too weak, the whispers of the void remain silent.")
 // TA ADDITION END
 
 /obj/item/clothing/head/peaceflower/dropped(mob/living/carbon/human/user)
