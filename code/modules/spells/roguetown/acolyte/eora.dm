@@ -227,10 +227,10 @@
 	if(H.devotion?.level >= CLERIC_T1)
 		if(debuffing_aura)
 			debuffing_aura = FALSE
-			to_chat(H, span_eora("If equiped on head, this flower will absorb damage from everyone around, and make them weak..."))
+			to_chat(H, span_eora("If equiped on head, this flower will absorb damage from everyone around..."))
 		else
 			debuffing_aura = TRUE
-			to_chat(H, span_eora("If equiped on head, this flower will absorb damage from everyone around..."))
+			to_chat(H, span_eora("If equiped on head, this flower will absorb damage from everyone around, and make them weak..."))
 // TA ADDITION END
 
 /obj/item/clothing/head/peaceflower/dropped(mob/living/carbon/human/user)
