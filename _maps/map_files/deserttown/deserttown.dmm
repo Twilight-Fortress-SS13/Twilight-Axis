@@ -138873,9 +138873,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/dragon/broodmother{
 	faction = list("wolfs");
 	icon = 'icons/roguetown/mob/monster/cow.dmi';
-	icon_state = "piedcow";
-	icon_living = "piedcow";
-	icon_dead = "piedcow_dead";
+	icon_state = "cow";
 	name = "Odd Cow";
 	pixel_x = 2;
 	pixel_y = 2
