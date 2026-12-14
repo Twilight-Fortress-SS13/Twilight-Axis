@@ -321,4 +321,9 @@ GLOBAL_LIST_EMPTY(virtues)
 		UNTYPED_LIST_ADD(added_languages_data, initial(lang.name))
 	data["added_languages"] = added_languages_data
 
+	var/list/choice_names = list()
+	for(var/choice in extra_choices)
+		choice_names += "[choice]"
+	data["choice_names"] = choice_names
+
 	return data

@@ -533,6 +533,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		choices = copy_virtue_choices(loaded_virtue.picked_choices)
 		qdel(loaded_virtue)
 
+	if(virtue_type == /datum/virtue/utility/nighteye)
+		return list(/datum/virtue/utility/prowler, list("Night Eye"))
+
 	return list(virtue_type, choices)
 
 /datum/preferences/proc/validate_virtue_choices(datum/virtue/clean_virtue, list/choices)
