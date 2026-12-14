@@ -2,6 +2,10 @@ name: Collect Data
 
 on:
   workflow_call:
+    inputs:
+      pull_request_base:
+        description: "Base commit of the pull request, or empty for a full map run"
+        type: string
     outputs:
       maps:
         description: "The maps that were found"
@@ -28,9 +32,23 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: Find Maps
         id: map_finder
+        env:
+          PR_BASE: ${{ inputs.pull_request_base }}
         run: |
+          if [[ -n "$PR_BASE" ]] && git diff --quiet --no-renames "$PR_BASE" HEAD -- \
+            _maps ':(glob)**/*.dmm' ':(glob)**/mapping/**' ':(glob)**/mapgen/**' \
+            ':(glob)code/**/world.dm' ':(glob)**/controllers/**' config \
+            .github/workflows .github/actions tools/ci tools/build roguetown.dme; then
+            echo 'Maps: dun_world'
+            echo 'maps={"paths":["dun_world"]}' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Use the full matrix if there is no PR base or Git cannot compare it.
           > maps_output.txt
           for file in _maps/*.json; do
             if ! jq -e '.exclude_from_ci == true' "$file" >/dev/null 2>&1; then
