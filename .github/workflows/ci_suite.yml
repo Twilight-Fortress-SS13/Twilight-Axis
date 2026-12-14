@@ -8,6 +8,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 env:
   BYOND_MAJOR: 516
   BYOND_MINOR: 1687
