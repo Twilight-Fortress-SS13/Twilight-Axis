@@ -33,7 +33,8 @@
 	region.subroute = subroute
 	region.threat_region_id = get_subroute_threat_region(subroute)
 	region.associated_marker_id = "[region_id]_blockade"
-	region.region_types = list(region_type = REGION_SIZE_MEDIUM)
+	region.region_types = list()
+	region.region_types[region_type] = REGION_SIZE_MEDIUM
 	region.build_trade_lists()
 	return region
 
