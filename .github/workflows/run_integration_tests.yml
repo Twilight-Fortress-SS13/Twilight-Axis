@@ -29,8 +29,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write
-      pull-requests: write
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
