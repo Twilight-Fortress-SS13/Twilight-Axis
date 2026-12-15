@@ -391,7 +391,8 @@
 	ensure_genetic_baselines()
 	var/old_max_health = max(1, maxHealth)
 	var/health_ratio = clamp(health / old_max_health, 0, 1)
-	maxHealth = max(5, round(initial(maxHealth) * genetic_health_multiplier))
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	maxHealth = max(5, round(initial(maxHealth) * genetic_health_multiplier)) * (domestic ? domestic.count : 1)
 	health = min(maxHealth, round(maxHealth * health_ratio))
 	melee_damage_lower = max(0, round(initial(melee_damage_lower) * genetic_melee_multiplier))
 	melee_damage_upper = max(melee_damage_lower, round(initial(melee_damage_upper) * genetic_melee_multiplier))
@@ -405,6 +406,9 @@
 	if(ai_controller && length(food_type))
 		ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
 	update_move_intent_slowdown()
+
+/proc/get_max_wild_bred_animals()
+	return 20
 
 /mob/living/simple_animal/proc/get_genetic_breed_cooldown()
 	return max(10 SECONDS, breedcd * genetic_breed_multiplier)
@@ -424,6 +428,10 @@
 	return span_notice("Genetic traits: [english_list(genetics.get_gene_names())].")
 
 /mob/living/simple_animal/proc/get_breeding_failure_reason(mob/living/simple_animal/partner, maximum_local_children = 3)
+	if(GetComponent(/datum/component/domestic_animal) || partner?.GetComponent(/datum/component/domestic_animal))
+		return "Domestic animals breed through their herd management menu."
+	if(client || ckey)
+		return "Player-controlled animals cannot breed."
 	if(gender != FEMALE)
 		return "Only a female can give birth."
 	if(adult_growth)
@@ -448,15 +456,15 @@
 		return "[src] has no compatible breeding species."
 	if(!SSticker.IsRoundInProgress())
 		return "Animals can only breed during an active round."
-	if(GLOB.farm_animals >= get_max_farm_animals())
-		return "There are already too many farm animals in the world."
+	if(GLOB.ta_wild_bred_animals >= get_max_wild_bred_animals())
+		return "There are already too many naturally bred wild animals in the world."
 	if(food < 10)
 		return "[src] is too hungry to breed."
 	if(breedchildren <= 0)
 		return "[src] can no longer breed."
 	if(partner.breedchildren <= 0)
 		return "[partner] can no longer breed."
-	if(partner.ckey)
+	if(partner.ckey || partner.client)
 		return "[partner] is currently player-controlled and cannot breed."
 	if(partner.flags_1 & HOLOGRAM_1)
 		return "Holograms cannot breed."
@@ -495,7 +503,7 @@
 				break
 
 	var/available_local = maximum_local_children - nearby_children
-	var/available_global = get_max_farm_animals() - GLOB.farm_animals
+	var/available_global = get_max_wild_bred_animals() - GLOB.ta_wild_bred_animals
 	var/available_lifetime = max(0, breedchildren)
 	var/wanted = get_genetic_litter_size(min(available_local, min(available_global, available_lifetime)))
 	var/turf/target = get_turf(src)
@@ -505,17 +513,14 @@
 	next_scan_time = world.time + get_genetic_breed_cooldown()
 	var/spawned = 0
 	for(var/i in 1 to wanted)
-		if(GLOB.farm_animals >= get_max_farm_animals())
+		if(GLOB.ta_wild_bred_animals >= get_max_wild_bred_animals())
 			break
-		var/childspawn = pickweight(childtype)
-		var/mob/living/simple_animal/baby = new childspawn(target)
+		var/mob/living/simple_animal/baby = give_birth(partner)
 		if(!baby)
 			continue
-		if(genetics && !ispath(genetics))
-			genetics.inherit_to(baby, partner)
-		if(tame || partner.tame)
-			var/mob/living/inherited_owner = (tame && owner) ? owner : (partner.tame ? partner.owner : null)
-			baby.tamed(inherited_owner)
+		if(!baby.GetComponent(/datum/component/domestic_animal))
+			baby.ta_counted_wild_birth = TRUE
+			GLOB.ta_wild_bred_animals++
 		spawned++
 	if(spawned)
 		breedchildren = max(0, breedchildren - spawned)

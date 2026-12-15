@@ -121,7 +121,7 @@
 		languages += initial(language.name)
 	var/list/spells = list()
 	for(var/datum/action/spell as anything in subclass_spells)
-		spells += initial(spell.name)
+		spells += list(list("name" = initial(spell.name), "desc" = initial(spell.desc)))
 	var/list/virtues = list()
 	for(var/datum/virtue/virtue as anything in subclass_virtues)
 		virtues += initial(virtue.name)
@@ -306,17 +306,18 @@
 			var/datum/charflaw/cf = GLOB.character_flaws_singletons[cf_type]
 			. += cf.name
 
-/datum/advclass/proc/get_prefs_restriction_names(client/player)
+/datum/advclass/proc/get_prefs_restriction_names(client/player, datum/preferences/prefs = player?.prefs) // TA EDIT START
 	. = list()
-	if(!player?.prefs)
+	if(!prefs)
 		return
 	if(length(virtue_limits))
 		for(var/virtuetype in virtue_limits)
-			if(istype(player.prefs.virtue, virtuetype))
-				. += player.prefs.virtue.name
-			if(istype(player.prefs.virtuetwo, virtuetype))
-				. += player.prefs.virtuetwo.name
-	. += get_limited_vice_names(player.prefs.charflaws, get_prefs_vice_limits(player))
+			if(istype(prefs.virtue, virtuetype))
+				. += prefs.virtue.name
+			if(istype(prefs.virtuetwo, virtuetype))
+				. += prefs.virtuetwo.name
+	var/list/current_vice_limits = player?.prefs == prefs ? get_prefs_vice_limits(player) : vice_limits
+	. += get_limited_vice_names(prefs.charflaws, current_vice_limits) // TA EDIT END
 //===
 /datum/advclass/proc/post_equip(mob/living/carbon/human/H)
 	if(H.ckey)
