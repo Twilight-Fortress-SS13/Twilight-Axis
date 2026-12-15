@@ -1430,30 +1430,30 @@ GLOBAL_VAR(build_rsc_url) // TA EDIT
 		return FALSE
 	return TRUE
 
-/client/proc/commendsomeone(forced = FALSE)
+/client/proc/commendsomeone(forced = FALSE) // TA EDIT START
 	if(!can_commend(forced))
 		return
-	if(alert(src,"Was there a character during this round that you would like to anonymously commend?", "Commendation", "YES", "NO") != "YES")
+	if(!mob)
 		return
-	var/list/selections = GLOB.character_ckey_list.Copy()
-	if(!selections.len)
+	if(tgui_alert(mob, "Was there a character during this round that you would like to anonymously commend?", "Commendation", list("YES", "NO")) != "YES")
 		return
-	var/selection = input(src,"Which Character?") as null|anything in sortList(selections)
+	var/list/selections = list()
+	for(var/name in GLOB.character_ckey_list)
+		if(GLOB.character_ckey_list[name] != ckey)
+			selections += name
+	var/selection = tgui_input_list(mob, "Which Character?", "Commendation", sortList(selections))
 	if(!selection)
 		return
-	var/theykey = selections[selection]
-	if(theykey == ckey)
-		to_chat(src,"You can't commend yourself.")
+	var/theykey = GLOB.character_ckey_list[selection]
+	if(!theykey || theykey == ckey)
 		return
-	if(!can_commend(forced))
+	if(!can_commend(TRUE))
 		return
-	if(theykey)
-		prefs.commendedsomeone = TRUE
-		add_commend(theykey, ckey)
-		to_chat(src,"[selection] commended.")
-		log_game("COMMEND: [ckey] commends [theykey].")
-		log_admin("COMMEND: [ckey] commends [theykey].")
-	return
+	prefs.commendedsomeone = TRUE
+	add_commend(theykey, ckey)
+	to_chat(src, "[html_encode(selection)] commended.")
+	log_game("COMMEND: [ckey] commends [theykey].")
+	log_admin("COMMEND: [ckey] commends [theykey].") // TA EDIT END
 
 /**
  * Ensures the OOC verb is only present for lobby (new_player) mobs or admins.
