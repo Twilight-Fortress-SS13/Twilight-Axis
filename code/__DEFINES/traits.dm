@@ -1,6 +1,9 @@
 #define SIGNAL_ADDTRAIT(trait_ref) ("addtrait " + trait_ref)
 #define SIGNAL_REMOVETRAIT(trait_ref) ("removetrait " + trait_ref)
 
+/// Items supplied by the church cannot be donated to its altar.
+#define TRAIT_CHURCH_IMPORTED "church_imported"
+
 // ROGUETRAITS (description when rmb skills button)
 #define TRAIT_WEBWALK "Webwalker"
 #define TRAIT_WEBSPINNER "Webspinner"
@@ -92,6 +95,7 @@
 
 //Combat Buff Conditionals
 #define TRAIT_JOURNEYS_END "Journey's End"
+#define TRAIT_HAROFENGI "Harðfengi" // TA EDIT
 #define TRAIT_RAGE "Rage"
 
 //Health Related
@@ -184,6 +188,7 @@
 
 //AREA BASED STATBOONS/MALUSES
 #define TRAIT_GUARDSMAN "Vigilant Guardsman"
+#define TRAIT_SACRED_GROUNDS "Sacred Grounds"
 #define TRAIT_GUARDSMAN_DISGRACED "Disgraced Guardsman"
 #define TRAIT_WOODSMAN "Talented Woodsman" //warden/poacher
 #define TRAIT_TAVERN_FIGHTER "Tavern Fighter"
@@ -558,6 +563,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_RALLIED = span_info("I have been encouraged to keep myself together, I will not falter in face of the terrors of Psydonia."),
 	TRAIT_TAVERN_FIGHTER = span_info("I am vigilant in my duties. The Tavern is my home, none shall dare oppose me or skip out on payment."),
 	TRAIT_GUARDSMAN = span_info("I am vigilant in my duties. In the town, my abilities are sharper due to my routine and familiarity."), // TA EDIT
+	TRAIT_SACRED_GROUNDS = span_info("The Ten strengthen me within their church's consecrated halls."),
 	TRAIT_GUARDSMAN_DISGRACED = span_warning("I have betrayed my oath. My vigilance falters in the town. I must beg forgiveness to restore my honor, or see my betrayal through to the end."),
 	TRAIT_WOODSMAN = span_info("I am vigilant in my duties. In the grove and coast, my abilities are sharper due to my routine and familiarity."), // TA EDIT
 	TRAIT_ANTHRAXI = span_info("I am the deadliest being in the underdark. No beast or foe can ever hope to match me in the caves."),
@@ -627,6 +633,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_TOUGH_COOKIE = span_info("Maneaters struggle to bite through my natural armor."),
 	TRAIT_BLOOD_RESISTANCE = span_info("My body is taut, and my blood runs slower. I bleed far less than others."),
 	TRAIT_JOURNEYS_END = span_info ("As the lyfe ebbs from my veins, my resolve hardens to push through. Do not go quietly into that good nite."),
+	TRAIT_HAROFENGI = span_info ("The more they try to kill me, the more my grit grows."), // TA EDIT
 	TRAIT_RAGE = span_info ("PAIN AND INJURY FUELS MY BATTLERAGE!"),
 	TRAIT_CRITICAL_WEAKNESS = span_danger("I am weak to wounds that others could survive."),
 	TRAIT_SHATTER_KILL = span_danger("My form is vulnerable to chest fractures and paralysis, I will be crippled if my ribs shatter or die if I am paralysed."),
@@ -1028,6 +1035,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_DEATHCOMA			"Death Coma" //Causes death-like unconsciousness
 #define TRAIT_FRESHSPAWN "freshspawn"
 #define TRAIT_CONTRACT_HOSTILE "contract_hostile"
+#define TRAIT_CONTRACT_SPAWNED "contract_spawned"
 #define TRAIT_RELAYING_ATTACKER "relaying_attacker"
 #define TRAIT_CHARGE_AIRBORNE "charge_airborne"
 #define TRAIT_FAKEDEATH			"Fake Death" //Makes the owner appear as dead to most forms of medical examination
@@ -1101,6 +1109,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_NODROP_LITE		"nodroplite" // prevents the item from being removed from your hands while unconscious, i.e. by sleeping/crit
 #define TRAIT_NOEMBED			"noembed"
 #define TRAIT_NO_TELEPORT		"no-teleport" //you just can't
+#define TRAIT_CONTRACT_GEAR		"contract_gear" // spawn gears from a contract mob. If it despawns it will be deleted.
 
 //quirk traits
 #define TRAIT_AGEUSIA			"ageusia"
@@ -1132,6 +1141,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define EYE_DAMAGE "eye_damage"
 #define GENETIC_MUTATION "genetic"
 #define MAGIC_TRAIT "magic"
+#define CHURCH_MIRACLES_TRAIT "church_miracles"
 #define TRAUMA_TRAIT "trauma"
 #define SPECIES_TRAIT "species"
 #define ORGAN_TRAIT "organ"
