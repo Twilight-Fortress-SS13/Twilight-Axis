@@ -2577,6 +2577,41 @@
 	. = ..()
 	to_chat(owner, span_warning("Not yet, not here... your search continues."))
 
+// TA EDIT START - escalating buffs on bleed out tied to TRAIT_HAROFENGI
+/atom/movable/screen/alert/status_effect/buff/harofengi_t1
+	name = "Harðfengi smoulders"
+	desc = "Stay your ground!"
+	icon_state = "buff"
+
+/atom/movable/screen/alert/status_effect/buff/harofengi_t2
+	name = "Harðfengi surges"
+	desc = "Face the storm!"
+	icon_state = "buff"
+
+/atom/movable/screen/alert/status_effect/buff/harofengi_t3
+	name = "Harðfengi ascendant"
+	desc = "BRING THEM DOWN!"
+	icon_state = "buff"
+
+/datum/status_effect/buff/harofengi_t1
+	id = "harofengi_t1"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/harofengi_t1
+	effectedstats = list(STATKEY_CON = 3, STATKEY_WIL = 1)
+	duration = -1
+
+/datum/status_effect/buff/harofengi_t2
+	id = "harofengi_t2"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/harofengi_t2
+	effectedstats = list(STATKEY_STR = 1, STATKEY_SPD = 2, STATKEY_CON = 4)
+	duration = -1
+
+/datum/status_effect/buff/harofengi_t3
+	id = "harofengi_t3"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/harofengi_t3
+	effectedstats = list(STATKEY_STR = 4, STATKEY_SPD = 5, STATKEY_CON = 6)
+	duration = -1
+// TA EDIT END
+
 /datum/status_effect/buff/stagehands_silence
 	id = "Stagehand"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/stagehands_silence
