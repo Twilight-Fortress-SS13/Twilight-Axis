@@ -20,7 +20,7 @@
 		STATKEY_STR = 2,
 		STATKEY_CON = 2,
 		STATKEY_WIL = 2,
-		STATKEY_PER = 1,
+		STATKEY_PER = 2, // TA EDIT - 10 weighted, because it's racelocked
 	)
 
 	subclass_skills = list(
@@ -29,7 +29,7 @@
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		//datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN, // TA EDIT
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
@@ -164,10 +164,10 @@
 	name = "Weapon"
 	desc = "PICK YOUR INSTRUMENTS."
 	options = list(
-		"Bow & Poisoned Arrows" = list(
-			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER), // TA EDIT
+		"Recurve Bow & Poisoned Arrows" = list( // TA EDIT START
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER),
 			"r_hand" = /obj/item/rogueweapon/sword/sabre/stalker,
-			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short,
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/stalker, // TA EDIT END
 			"beltr" = /obj/item/quiver/poisonarrows,
 		),
 		"Dual Sabres" = list(

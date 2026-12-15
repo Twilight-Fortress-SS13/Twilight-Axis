@@ -398,6 +398,9 @@
 	icon_state = "spidersmallsword"
 	sheathe = 'modular_twilight_axis/icons/obj/items/scabbard.dmi'
 	sheathe_icon = "spidersmallsword"
+	force = 23
+	force_wielded = 23
+	wdefense = 8
 	grid_width = 32
 	grid_height = 64
 	dropshrink = 0
