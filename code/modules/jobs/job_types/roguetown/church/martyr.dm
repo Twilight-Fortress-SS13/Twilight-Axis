@@ -7,7 +7,7 @@
 	var/list/allowed_patrons = list()
 	var/cooldown = 30 MINUTES
 	var/last_activation = 0
-	var/next_activation = 0
+	var/static/next_activation = 0 // TA EDIT
 	var/end_activation = 0
 	var/ignite_chance = 2
 	var/traits_applied = list(TRAIT_NOPAIN, TRAIT_NOPAINSTUN, TRAIT_NOMOOD, TRAIT_NOHUNGER, TRAIT_NOBREATH, TRAIT_DEATHLESS, TRAIT_BLOODLOSS_IMMUNE, TRAIT_LONGSTRIDER, TRAIT_STRONGBITE, TRAIT_STRENGTH_UNCAPPED, TRAIT_GRABIMMUNE, TRAIT_TEMPO, TRAIT_STUNIMMUNE)
@@ -527,6 +527,7 @@
 	name = "Martyr"
 	tutorial = "Martyrs are hand-picked among the most devout of the Holy See. They are given one of the See's cherished relics to protect the Church, and to inspire hope and lead by example of grace, kindness and vicious intolerance to any who do not share the belief of the Ten. They have sworn an Oath in the sight of the gods, and will fulfill it to the bitter end."
 	outfit = /datum/outfit/job/roguetown/martyr/basic
+	subclass_choices = list(/datum/class_choice/ta_martyr_basic_helmet) // TA EDIT
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	category_tags = list(CTAG_MARTYR)
 	subclass_stats = list(
@@ -567,7 +568,6 @@
 
 /datum/outfit/job/roguetown/martyr/basic/pre_equip(mob/living/carbon/human/H)
 	..()
-	H.adjust_blindness(-3)
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/holysee
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold
 	beltr = /obj/item/storage/keyring/church
@@ -590,15 +590,6 @@
 		)
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/knight]
 	H.AddComponent(/datum/component/wise_tree_alert)
-	if(H.mind)
-		var/helmets = list("Holy Silver Bascinet","Holy Silver Armet")
-		var/helmets_choice = input(H, "Choose your helmet.", "TAKE UP ARMS") as anything in helmets
-		H.set_blindness(0)
-		switch(helmets_choice)
-			if("Holy Silver Bascinet")
-				head = /obj/item/clothing/head/roguetown/helmet/heavy/holysee
-			if("Holy Silver Armet")
-				head = /obj/item/clothing/head/roguetown/helmet/heavy/holysee/alt
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_UPPER_CLASS, H)
 		var/obj/effect/proc_holder/spell/targeted/martyr_select_weapon/sel = new
@@ -854,7 +845,7 @@
 	force_wielded = 30
 	wdefense = 6
 	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/bash/ranged) // TA EDIT
-	gripped_intents = list(/datum/intent/mace/strike/grand, /datum/intent/mace/smash/grand, /datum/intent/mace/rangedthrust/short, /datum/intent/effect/daze, /datum/intent/effect/hobble) // TA EDIT
+	gripped_intents = list(/datum/intent/mace/strike/grand, /datum/intent/mace/smash/grand, /datum/intent/mace/thrust, /datum/intent/effect/daze, /datum/intent/effect/hobble) // TA EDIT
 	icon_state = "martyrmace"
 	icon = 'icons/roguetown/weapons/blunt64.dmi'
 	item_state = "martyrmace"
@@ -897,7 +888,7 @@
 	item_d_type = "fire"
 	blade_class = BCLASS_SMASH // TA EDIT END
 
-/datum/intent/mace/rangedthrust/short/martyr // TA EDIT START
+/datum/intent/mace/thrust/martyr // TA EDIT START
 	item_d_type = "fire"
 	blade_class = BCLASS_STAB // TA EDIT END
 
@@ -919,7 +910,7 @@
 		SSroguemachine.martyrweapon = src
 	if(!gc_destroyed)
 		var/list/active_intents = list(/datum/intent/mace/strike/martyr, /datum/intent/mace/bash/ranged/martyr) // TA EDIT
-		var/list/active_intents_wielded = list(/datum/intent/mace/strike/grand/martyr, /datum/intent/mace/smash/grand/martyr, /datum/intent/mace/rangedthrust/short/martyr, /datum/intent/effect/daze/martyr, /datum/intent/effect/hobble/martyr) // TA EDIT
+		var/list/active_intents_wielded = list(/datum/intent/mace/strike/grand/martyr, /datum/intent/mace/smash/grand/martyr, /datum/intent/mace/thrust/martyr, /datum/intent/effect/daze/martyr, /datum/intent/effect/hobble/martyr) // TA EDIT
 		var/safe_damage = 20
 		var/safe_damage_wielded = 30
 		AddComponent(/datum/component/martyrweapon, active_intents, active_intents_wielded, safe_damage, safe_damage_wielded)
@@ -1346,7 +1337,6 @@
 	boobed = TRUE
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK
 	flags_inv = HIDECROTCH|HIDEBOOB
-	storage = TRUE
 	sellprice = 300
 
 // Helpers
@@ -1377,3 +1367,13 @@
 #undef STATE_SAFE
 #undef STATE_MARTYR
 #undef STATE_MARTYRULT
+
+// TA EDIT START
+
+/datum/class_choice/ta_martyr_basic_helmet
+	name = "Helmet"
+	options = list(
+		"Holy Silver Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/holysee),
+		"Holy Silver Armet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/holysee/alt),
+	)
+// TA EDIT END

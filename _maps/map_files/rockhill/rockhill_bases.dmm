@@ -2423,7 +2423,7 @@
 /turf/open/floor/rogue/carpet,
 /area/rogue/indoors/wretchcamp)
 "ko" = (
-/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/psila/pile,
 /obj/structure/ritualcircle/matthios,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/wretchcamp)
@@ -3552,7 +3552,7 @@
 "pi" = (
 /obj/machinery/light/rogue/candle/r,
 /obj/structure/ritualcircle/matthios,
-/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/psila/pile,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/wretchcamp)
 "pj" = (
@@ -7659,7 +7659,7 @@
 "GI" = (
 /obj/machinery/light/rogue/candle/l,
 /obj/structure/ritualcircle/matthios,
-/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/psila/pile,
 /obj/effect/decal/cobbleedge{
 	dir = 9
 	},

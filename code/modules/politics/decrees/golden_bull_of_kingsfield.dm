@@ -3,7 +3,7 @@
 	name = "Золотая булла Кингсфилда"
 	category = DECREE_CATEGORY_ANCIENT
 	mechanical_text = "Burghers and residents are capped at 25% balance on taxes/fines, with daily fine ceiling at 50m and a poll levy cap."
-	flavor_text = {"This Golden Bull of Kingsfield, sealed under Astrata's Sun and with Ravox as witness, witnesseth the ancient compact between the Crown of Azuria and the makers of her wealth.
+	flavor_text = {"This Golden Bull of Kingsfield, sealed under Astrata's Sun and with Ravox as witness, witnesseth the compact between the Crown of Azuria and the makers of her wealth.
 
 It is attested, by name of the Grand Duke of Azuria, and by the Councils of the Notables and Burghers of Azure Peak duly assembled to set this seal, that the said Councils do hereby assent, in this yil and in perpetuity, that the Crown shall levy upon the Burghers no greater portion than one quarter part of their meister account, and shall exact in fine no more than fifty mammon by the day, nor poll-levy beyond fifty mammon by the week; such being the limits deemed meet in time of peace, of war, and of necessite alike. Beyond these bounds no Burgher shall be taxed, nor deprived of their wealth, save by the law of the land.
 
@@ -16,7 +16,7 @@ And should the Crown exceed these ratified bounds, or otherwise violate this Cha
 	restore_text = "Правитель сиих земель восстановил Золотую буллу Кингсфилда. Соглашение вновь вступило в силу, и горожане возобновили уплату взносов на нужды общей обороны."
 
 /datum/decree/golden_bull/roll_initial_year()
-	return CALENDAR_EPOCH_YEAR - rand(40, 100)
+	return 1315
 
 /datum/decree/golden_bull/apply_rate_cap(mob/living/payer, tax_category, current_cap)
 	if(!is_protected_by_bull(payer))

@@ -669,7 +669,6 @@ will handle it, but:
 
 	if(M.glasses && !(SLOT_GLASSES in obscured))
 		wash_obj(M.glasses, clean)
-		M.update_inv_glasses()
 
 	if(M.wear_mask && !(SLOT_WEAR_MASK in obscured))
 		wash_obj(M.wear_mask, clean)
@@ -677,7 +676,6 @@ will handle it, but:
 
 	if(M.ears && !(HIDEEARS in obscured))
 		wash_obj(M.ears, clean)
-		M.update_inv_ears()
 
 	if(M.wear_neck && !(SLOT_NECK in obscured))
 		wash_obj(M.wear_neck, clean)
@@ -1579,3 +1577,21 @@ GLOBAL_LIST_INIT(duplicate_forbidden_vars,list(
 
 	return sorted_ckey_to_actor_data
 
+/proc/has_ghost_protection(atom/target)
+	if(!isliving(target))
+		return FALSE
+	var/mob/living/living_target = target
+	return !!(living_target.client?.prefs.ghost_toggles & TOGGLE_ANTIGHOST)
+
+/mob/dead/observer/proc/bypasses_ghost_protection()
+	return !!check_rights_for(client, R_ADMIN)
+
+/mob/dead/observer/eye/bypasses_ghost_protection()
+	return TRUE
+
+/proc/is_hidden_from_ghosts(atom/target, mob/dead/observer/viewer)
+	if(!isobserver(viewer))
+		return FALSE
+	if(viewer.bypasses_ghost_protection())
+		return FALSE
+	return has_ghost_protection(target)

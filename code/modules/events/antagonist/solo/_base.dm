@@ -31,6 +31,8 @@
 /datum/round_event_control/antagonist/solo/proc/candidate_is_antag_banned(mob/M)
 	if(!M || QDELETED(M) || !M.ckey)
 		return TRUE
+	if(ispath(antag_datum, /datum/antagonist/vampire) && ta_vampire_species_blocked(M)) // TA EDIT
+		return TRUE // TA EDIT
 
 	var/list/ban_checks = list(ROLE_SYNDICATE)
 	if(antag_flag)
@@ -177,6 +179,8 @@
 
 	if(!M || QDELETED(M) || !M.ckey)
 		return TRUE
+	if(ispath(antag_datum, /datum/antagonist/vampire) && ta_vampire_species_blocked(M)) // TA EDIT
+		return TRUE // TA EDIT
 
 	var/list/ban_checks = list(ROLE_SYNDICATE)
 	if(antag_flag)

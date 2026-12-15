@@ -53,8 +53,8 @@
 		SStreasury.create_bank_account(H, defer_levies = FALSE)
 		if(H.mind)
 			var/datum/job/target_job = SSjob.GetJob(H.mind.assigned_role)
-			if(target_job && target_job.noble_income)
-				SStreasury.noble_incomes[H] = target_job.noble_income
+			if(target_job && target_job.noble_rank) //TA EDIT
+				SSeconomy.register_estate(H, target_job.noble_rank) //TA EDIT
 		var/levy_summary = SStreasury.apply_past_poll_levies(H, announce = FALSE)
 		spawn(5)
 			say(levy_summary ? "New account created. [levy_summary]" : "New account created.")
@@ -72,11 +72,11 @@
 
 /obj/structure/roguemachine/atm/attackby(obj/item/P, mob/user, params)
 	if(ishuman(user))
-		if(istype(P, /obj/item/roguecoin/aalloy))	
-			return	
-		
+		if(istype(P, /obj/item/roguecoin/aalloy))
+			return
+
 		if(istype(P, /obj/item/roguecoin/inqcoin))
-			return		
+			return
 
 		if(istype(P, /obj/item/roguecoin))
 			var/mob/living/carbon/human/H = user
@@ -95,7 +95,7 @@
 				return
 			var/can_anyone_know = FALSE
 			for(var/mob/living/carbon/human/HJ in GLOB.player_list)
-				if(HJ.job == "Steward" || HJ.job == "Grand Duke")
+				if(HJ.job in list("Steward", "Grand Duke", "Sultan", "Vizier")) //TA EDIT
 					can_anyone_know = TRUE
 			if(!can_anyone_know)
 				to_chat(user, span_info("There is no one important for the transaction to flow through."))
@@ -150,7 +150,7 @@
 		drilling = FALSE
 		has_reported = FALSE
 		return
-	if(mammonsiphoned >199) // The cap variable for siphoning. 
+	if(mammonsiphoned >199) // The cap variable for siphoning.
 		new /obj/item/coveter(loc)
 		loc.visible_message(span_warning("Maximum withdrawal reached! The meister weeps."))
 		playsound(src, 'sound/misc/DrillDone.ogg', 70, TRUE)
@@ -255,7 +255,7 @@
 								is_active = FALSE
 								to_chat(H,span_info("<font color ='red'>You feel very drained.</font>"))
 								if(sum)
-									send_ooc_note("A parasite of the Freefolk has siphoned [H.real_name] of [sum] from the Nervemaster's veins.", job = list("Grand Duke", "Steward", "Clerk"))
+									send_ooc_note("A parasite of the Freefolk has siphoned [H.real_name] of [sum] from the Nervemaster's veins.", job = list("Grand Duke", "Steward", "Clerk", "Sultan", "Vizier")) //TA EDIT
 								break
 							sum += coins * 10
 							new /obj/item/roguecoin/gold(T, coins)
@@ -289,7 +289,7 @@
 							if(coins <= 0 || !SStreasury.burn(SStreasury.get_account(H), coins * 10, "Covetous Crown - Freefolk"))
 								is_active = FALSE
 								if(sum)
-									send_ooc_note("A parasite of the Freefolk has siphoned [H.real_name] of [sum] from the Nervemaster's veins.", job = list("Grand Duke", "Steward", "Clerk"))
+									send_ooc_note("A parasite of the Freefolk has siphoned [H.real_name] of [sum] from the Nervemaster's veins.", job = list("Grand Duke", "Steward", "Clerk", "Sultan", "Vizier")) //TA EDIT
 								break
 							sum += coins * 10
 							new /obj/item/roguecoin/gold(T, coins)

@@ -1,6 +1,7 @@
 /datum/workstation
 	var/workstation_name = "Угодье"
 	var/list/produce = list()
+	var/list/shipment_items = list() // Item type paths keyed by selection weight.
 	var/workstation_size = 5
 	var/workers_employed = 0
 	var/type_of_produce = "Goods"

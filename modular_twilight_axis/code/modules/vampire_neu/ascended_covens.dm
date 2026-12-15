@@ -598,7 +598,7 @@
 	victim.ta_begin_demonic_resurrection_embrace(lord_body)
 
 /mob/living/carbon/human/proc/ta_begin_demonic_resurrection_embrace(mob/living/carbon/human/lord_body)
-	if(ta_demonic_embrace_active || stat == DEAD || !mind || mind.has_antag_datum(/datum/antagonist/vampire))
+	if(ta_demonic_embrace_active || stat == DEAD || !mind || mind.has_antag_datum(/datum/antagonist/vampire) || ta_vampire_species_blocked(src))
 		return FALSE
 	if(!istype(lord_body))
 		return FALSE
@@ -664,7 +664,7 @@
 	return TRUE
 
 /mob/living/carbon/human/proc/ta_make_demonic_vampire(mob/living/carbon/human/lord_body)
-	if(!mind || mind.has_antag_datum(/datum/antagonist/vampire))
+	if(!mind || mind.has_antag_datum(/datum/antagonist/vampire) || ta_vampire_species_blocked(src))
 		return FALSE
 	if(!istype(lord_body))
 		return FALSE

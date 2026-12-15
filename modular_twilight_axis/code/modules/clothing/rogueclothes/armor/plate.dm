@@ -131,7 +131,7 @@
 	max_integrity = 50
 //TA Addition end
 /obj/item/clothing/head/roguetown/helmet/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/neck/roguetown/coif/baotha_ta
 	name = "saccharine veil"
@@ -163,7 +163,7 @@
 	qdel(src)
 
 /obj/item/clothing/neck/roguetown/coif/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/plate/fluted/baotha_ta
 	name = "saccharine plate armor"
@@ -189,13 +189,12 @@
 	qdel(src)
 
 /obj/item/clothing/suit/roguetown/armor/plate/fluted/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/baotha_ta
 	name = "saccharine vestments"
 	desc = "So upon her lover's deathbed, she had declared that no soul must live in suffering, for life exists to bring joy, not sorrow.."
 	icon_state = "baothagamb"
-	armor_class = ARMOR_CLASS_LIGHT
 	armor = ARMOR_BRIGANDINE
 	color = null
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 150
@@ -219,7 +218,7 @@
 	qdel(src)
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/wrists/roguetown/bracers/leather/baotha_ta
 	name = "saccharine cuffs"
@@ -243,7 +242,7 @@
 	qdel(src)
 
 /obj/item/clothing/wrists/roguetown/bracers/leather/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/under/roguetown/skirt/baotha_ta
 	name = "saccharine fauldcoat"
@@ -269,7 +268,7 @@
 	qdel(src)
 
 /obj/item/clothing/under/roguetown/skirt/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/gloves/roguetown/plate/baotha_ta
 	name = "saccharine gauntlets"
@@ -293,7 +292,7 @@
 	qdel(src)
 
 /obj/item/clothing/gloves/roguetown/plate/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/shoes/roguetown/boots/armor/baotha_ta
 	name = "saccharine heels"
@@ -307,8 +306,7 @@
 
 /obj/item/clothing/shoes/roguetown/boots/armor/baotha_ta/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_HEELS, 2)
-	stepnoise_flag = STEPNOISE_HEELS // This will prevent default footstep noise from being made by the heels (sounds odd)
+	stepnoise_flag = STEPNOISE_HEELS
 
 /obj/item/clothing/shoes/roguetown/boots/armor/baotha_ta/Initialize()
 	. = ..()
@@ -322,7 +320,7 @@
 	qdel(src)
 
 /obj/item/clothing/shoes/roguetown/boots/armor/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/plate/cuirass/legion
 	name = "elyrian lorica masculata"
@@ -359,7 +357,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/suit/roguetown/armor/plate/cuirass/bloodraider/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/plate/scale/inqcoat/overseer
 	name = "confessor coat"
@@ -371,3 +369,20 @@
 	item_state = "viceseercoat"
 	color = null
 	boobed = TRUE
+
+/obj/item/clothing/suit/roguetown/armor/plate/hussar
+	name = "hussar's plate harness"
+	desc = "An ornate suit of plate armour made with Aavnr's finest Vyšvou steel, meant to be used by the Potentate's elite cavalry. A frame is attached to the back of the cuirass, and raptor feathers create the illusion of an angel's wings."
+	icon_state = "hussar"
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/32х48/armor.dmi'
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/armor.dmi'
+	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	equip_delay_self = 5 SECONDS
+	unequip_delay_self = 5 SECONDS
+	equip_delay_other = 2 SECONDS
+	strip_delay = 4 SECONDS
+	smelt_bar_num = 2
+	boobed = FALSE
+	worn_x_dimension = 32
+	worn_y_dimension = 36
+	allowed_race = NON_DWARVEN_RACE_TYPES

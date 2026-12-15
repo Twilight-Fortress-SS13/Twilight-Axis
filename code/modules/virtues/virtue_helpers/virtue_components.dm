@@ -127,6 +127,7 @@
 	to_chat(src, span_notice("Alter ego voice set."))
 	remove_verb(src, /mob/living/carbon/human/proc/alterego_voice)
 
+
 /mob/living/carbon/human/proc/alterego_looks()
 	set name = "Alter Ego: Descriptors (Can only use Once!)"
 	set category = "RoleUnique.Virtue"

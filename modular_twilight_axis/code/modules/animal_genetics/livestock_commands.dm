@@ -322,7 +322,7 @@
 		"Aggressive" = image(icon = 'modular_twilight_axis/icons/hud/animal_commands.dmi', icon_state = "aggro"),
 		"Calm" = image(icon = 'modular_twilight_axis/icons/hud/animal_commands.dmi', icon_state = "calm"),
 	)
-	if(animal.generate_genetics && !animal.adult_growth && animal.childtype && animal.animal_species && animal.breedchildren > 0)
+	if(animal.generate_genetics && !animal.adult_growth && animal.childtype && animal.animal_species && animal.breedchildren > 0 && !animal.GetComponent(/datum/component/domestic_animal))
 		commands["Breed"] = image(icon = 'modular_twilight_axis/icons/hud/animal_commands.dmi', icon_state = "breed")
 	var/choice = show_radial_menu(user, animal, commands, custom_check = CALLBACK(src, PROC_REF(check_menu), user), tooltips = TRUE)
 	if(!choice || !check_menu(user))
@@ -332,6 +332,9 @@
 /datum/component/ta_livestock_commands/proc/handle_command(mob/living/commander, command_name)
 	var/mob/living/simple_animal/animal = parent
 	if(!animal || owner_ref?.resolve() != commander)
+		return
+	if(command_name == "Breed" && animal.GetComponent(/datum/component/domestic_animal))
+		to_chat(commander, span_notice("Domestic animals breed through their herd management menu."))
 		return
 	cancel_targeting()
 	sync_friends()
@@ -474,7 +477,7 @@
 /mob/living/simple_animal/proc/assign_livestock_owner(mob/living/new_owner)
 	if(!new_owner || QDELETED(new_owner))
 		return FALSE
-	owner = new_owner
+	claim(new_owner)
 	if(istype(src, /mob/living/simple_animal/hostile))
 		var/mob/living/simple_animal/hostile/hostile_animal = src
 		hostile_animal.friends |= new_owner

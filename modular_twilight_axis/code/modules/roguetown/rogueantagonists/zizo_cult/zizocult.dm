@@ -206,7 +206,7 @@
 
 	if(stat >= UNCONSCIOUS || !can_speak_vocal())
 		return
-	record_round_statistic(STATS_ZIZO_PRAISED)
+	record_round_statistic(STATS_ZIZO_SAID)
 	audible_message("\The [src] praises <span class='bold'>Zizo</span>!")
 	playsound(src.loc, pick('modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sounds/zizo1.ogg', 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sounds/zizo2.ogg','modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sounds/zizo3.ogg','modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sounds/zizo4.ogg','modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sounds/zizo5.ogg','modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sounds/zizo6.ogg'), 100)
 	log_say("[key_name(src)] has praised zizo! (zizo cultist verb) [loc_name(src)]")

@@ -14,7 +14,7 @@
 	restore_text = "Правитель сиих земель возобновил Статут Гильдии наемников. Особый налоговый статус Гильдии восстановлен, и она вновь присоединяется к Обету Горожан."
 
 /datum/decree/guild_charter_of_arms/roll_initial_year()
-	return CALENDAR_EPOCH_YEAR - rand(30, 80)
+	return 1424
 
 /// Returns TRUE if the payer is a chartered mercenary under this charter.
 /datum/decree/guild_charter_of_arms/proc/is_protected(mob/living/payer)

@@ -381,6 +381,7 @@ SUBSYSTEM_DEF(ticker)
 		if(player.ready != PLAYER_READY_TO_PLAY || !player.client?.prefs)
 			continue
 		roundstart_character_slots[player.ckey] = player.client.prefs.loaded_slot // TA EDIT END
+	update_dynamic_job_slots() // TA EDIT
 	can_continue = can_continue && SSjob.DivideOccupations(list()) 				//Distribute jobs
 
 	CHECK_TICK
@@ -478,6 +479,7 @@ SUBSYSTEM_DEF(ticker)
 
 /datum/controller/subsystem/ticker/proc/PostSetup()
 	set waitfor = FALSE
+	SSta_climate_weather?.ta_climate_roll_round_weather_modifier() // TA EDIT
 
 	SSgamemode.current_storyteller?.process(STORYTELLER_WAIT_TIME * 0.1) // we want this asap
 	SSgamemode.current_storyteller?.round_started = TRUE
@@ -538,8 +540,6 @@ SUBSYSTEM_DEF(ticker)
 			continue
 		if(player.ready == PLAYER_READY_TO_PLAY)
 			GLOB.joined_player_list += player.ckey
-			update_wretch_slots()
-			update_mercenary_slots()
 			update_adventurer_slots()
 			player.create_character(FALSE)
 		CHECK_TICK

@@ -54,6 +54,7 @@
 	panel = "Spells"
 	click_to_activate = TRUE
 	unset_after_click = FALSE
+	selectable_on_cooldown = TRUE
 
 	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION
 	var/primary_resource_type = SPELL_COST_STAMINA
@@ -211,6 +212,7 @@
 	var/freeze_cast = FALSE
 	/// Sounds played as the wind-up begins. One is picked at random.
 	var/list/telegraph_sound
+	var/is_ranged_attack = FALSE
 	/// If TRUE, faction allies of the caster are skipped by this spell's area effects.
 	var/spare_allies = FALSE
 	/// Extra offsets for mob_charge_effect, on top of the rune's own. For oversized casters.
@@ -226,6 +228,8 @@
 
 	/// Lore/flavor text. Shown on hover in spell lists, always shown in detailed examine.
 	var/fluff_desc = ""
+	/// Detailed numerical mechanics shown in the encyclopedia and spell examine.
+	var/mechanics_desc = ""
 
 	/// If the spell creates visual effects.
 	var/has_visual_effects = TRUE
@@ -245,6 +249,13 @@
 
 	/// A parent variable to store devotion cost. -- Kuan's Note: This is kinda needed if we want to shift Miracles from proc_holder to spell/cooldown
 	var/devotion_cost = null
+
+	/// Modes: from 1 to the length of modes.
+	var/current_mode = 1
+	/// Spell modes: list of lists. Each entry is a list of properties for a mode, the only mandatory ones are 'tag' which controls the maptext overlaid on the spell button, and 'name' which is printed to chat. Plenty of other supported properties, see apply_mode.
+	var/modes
+	/// Default maptext_x for the mode text. Generally, 2 is good for 4-5 character modes and 5 is good for 3-character modes. So you can set it per mode, or if they're all the same, just change this variable.
+	var/default_maptext_x = 2
 
 /datum/action/cooldown/spell/New(Target)
 	. = ..()
@@ -292,7 +303,8 @@
 		if(!can_cast_spell(TRUE))
 			cancel_casting()
 			return PROCESS_KILL
-		if(is_held_ready())
+		/*
+		if(is_held_ready()) // TA EDIT START
 			if(!fully_charged_at)
 				fully_charged_at = world.time
 			var/held_for = world.time - fully_charged_at
@@ -316,6 +328,7 @@
 				cancel_casting(voluntary = is_held_ready())
 				return PROCESS_KILL
 			invoke_resource_cost(primary_resource_type, ramped_drain)
+		*/ // TA EDIT END
 		refresh_charge_intent()
 		return
 
@@ -373,6 +386,7 @@
 	// TODO: COMSIG_MOB_EQUIPPED_ITEM doesn't exist in AP yet — need to port for garb/antimagic updates
 
 	// TODO: devotion/blood cost signal updates for button status
+	apply_mode() // does nothing on spells with no modes, required to initialize those that do have modes
 
 /datum/action/cooldown/spell/Remove(mob/living/remove_from)
 	UnregisterSignal(remove_from, list(
@@ -815,7 +829,7 @@
 	var/turf/epicenter = get_turf(center)
 	if(!epicenter || isnull(impact_radius))
 		return
-	for(var/turf/affected in range(impact_radius, epicenter))
+	for(var/turf/affected in ta_oneway_magic_range(impact_radius, epicenter)) // TA EDIT
 		. += affected
 
 /proc/get_visible_area_turfs(turf/center, radius)
@@ -824,7 +838,7 @@
 		return
 	var/list/visible = get_hear(radius, center)
 	for(var/turf/T in range(radius, center))
-		if(T in visible)
+		if((T in visible) && !ta_oneway_blocks_magic(center, T)) // TA EDIT
 			. += T
 
 /**
@@ -852,11 +866,21 @@
 // Defer to any of the cast chain procs instead.
 /datum/action/cooldown/spell/Activate(atom/target)
 	SHOULD_NOT_OVERRIDE(TRUE)
+	// TA EDIT START
+	if(ta_oneway_blocks_magic(owner, target))
+		owner.balloon_alert(owner, "blocked by a magical barrier!")
+		if(charge_required)
+			cancel_casting()
+		return FALSE // TA EDIT END
 
 	// Pre-casting of the spell
 	// Pre-cast is the very last chance for a spell to cancel
 	// Stuff like target input can go here.
 	var/precast_result = before_cast(target)
+	// TA EDIT START
+	if(ta_oneway_blocks_magic(owner, target))
+		owner.balloon_alert(owner, "blocked by a magical barrier!")
+		precast_result |= SPELL_CANCEL_CAST // TA EDIT END
 	if(precast_result & SPELL_CANCEL_CAST)
 		if(charge_required)
 			cancel_casting()
@@ -1180,6 +1204,8 @@
 	SEND_SIGNAL(invoker, COMSIG_MOB_PRE_INVOCATION, src, invocation_list)
 	var/used_invocation_message = invocation_list[INVOCATION_MESSAGE]
 	var/used_invocation_type = invocation_list[INVOCATION_TYPE]
+	if((used_invocation_type == INVOCATION_SHOUT || used_invocation_type == INVOCATION_WHISPER) && (associated_skill == /datum/skill/magic/holy || primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION || devotion_cost > 0 || !isnull(get_miracle_tier(type)))) // TA EDIT
+		used_invocation_message = invoker.regionalize_miracle_invocation(used_invocation_message) // TA EDIT
 
 	switch(used_invocation_type)
 		if(INVOCATION_SHOUT)
@@ -1208,6 +1234,9 @@
 			owner.nodirchange = TRUE
 		owner.channeling_spell = src
 		announce_telegraph(owner)
+		if(is_ranged_attack && isliving(owner))
+			var/mob/living/caster = owner
+			caster.notify_ranged_windup(charge_time)
 		apply_cast_freeze(owner, charge_time)
 	STOP_PROCESSING(SSfastprocess, src)
 	START_PROCESSING(SSmousecharge, src)
@@ -1364,12 +1393,17 @@
 	if(SW && SW.duration != -1)
 		SW.duration = max(SW.duration, world.time + (charge_swingdelay_duration || 20))
 
+/datum/action/cooldown/spell/proc/is_committed_channel()
+	if(charge_swingdelay_type == SWINGDELAY_NORMAL)
+		return FALSE
+	return currently_charging || charged
+
 /// Bypass the straining / mouse hold mechanics for NPC
 /datum/action/cooldown/spell/proc/is_held_ready()
 	return charge_required && click_to_activate && !channel_cast && !npc_controlled()
 
 /datum/action/cooldown/spell/proc/has_hold_cap()
-	return is_held_ready() && !charge_then_click && hold_max_time > hold_grace_time
+	return FALSE // TA EDIT
 
 /datum/action/cooldown/spell/proc/handle_hold_instability(held_for)
 	if(!has_hold_cap())
@@ -1402,11 +1436,7 @@
 	cancel_casting(voluntary = TRUE, cost_mult_override = SPELL_HOLD_TEAR_COST)
 
 /datum/action/cooldown/spell/proc/is_cancel_penalized()
-	if(!cancel_penalty_mult)
-		return FALSE
-	if(!source_aspect || ispath(source_aspect, /datum/magic_aspect/pseudo))
-		return FALSE
-	return TRUE
+	return FALSE // TA EDIT
 
 /// Whether the charge window has elapsed. Credits real held time so tick lag can't eat a full charge.
 /datum/action/cooldown/spell/proc/charge_complete()
@@ -1524,6 +1554,10 @@
 	if(displayed_damage)
 		s_damage = "<tr><th>Damage</th><td>[displayed_damage]</td></tr>"
 
+	var/s_mechanics_html = ""
+	if(mechanics_desc)
+		s_mechanics_html = "<details><summary>Full Description</summary><br>[mechanics_desc]</details>"
+
 	var/html = {"
 		<h2>[name]</h2>
 		[desc ? "<div class='recipe-desc'>[desc]</div>" : ""]
@@ -1537,6 +1571,7 @@
 			<tr><th>Invocations</th><td>[s_invocations]</td></tr>
 			<tr><th>Invocation Type</th><td>[s_invocation_type]</td></tr>
 		</table>
+		[s_mechanics_html]
 	"}
 	return html
 
@@ -1675,6 +1710,8 @@
 		inspec += "\n[desc]"
 	if(fluff_desc)
 		inspec += "<br><details><summary><small>Learn More</small></summary><br>[span_notice(fluff_desc)]</details>"
+	if(mechanics_desc)
+		inspec += "<br><details><summary><small>Full Description</small></summary><br>[span_notice(mechanics_desc)]</details>"
 	var/list/stats = get_spell_statistics(user)
 	if(length(stats))
 		inspec += "<br>" + stats.Join("<br>")
@@ -2077,18 +2114,56 @@
 	vis_contents |= wave
 	wave.color = spell_color
 
-/// Override on spells that have an alt mode (e.g. cycling ward types). Called by the Alt Mode keybind (Shift+G).
+/// Called by the Alt Mode keybind (Shift+G). Do NOT add a spell that has both fellowship-snap and multiple modes to cycle through; they use the same key.
 /// Return TRUE if handled.
 /datum/action/cooldown/spell/proc/toggle_alt_mode(mob/user)
-	if(!supports_fellowship_snap)
-		return FALSE
-	fellowship_snap = !fellowship_snap
-	if(fellowship_snap)
-		to_chat(user, span_notice("[name]: Fellowship Mode enabled - an off-target cast snaps to your nearest fellowship member in range."))
-	else
-		to_chat(user, span_notice("[name]: Fellowship Mode disabled."))
-	update_snap_maptext()
-	return TRUE
+	if(supports_fellowship_snap) // fellowship snap spell
+		fellowship_snap = !fellowship_snap
+		if(fellowship_snap)
+			to_chat(user, span_notice("[name]: Fellowship Mode enabled - an off-target cast snaps to your nearest fellowship member in range."))
+		else
+			to_chat(user, span_notice("[name]: Fellowship Mode disabled."))
+		update_snap_maptext()
+		return TRUE
+	if(LAZYLEN(modes)) // spell with alt modes
+		current_mode = (current_mode % LAZYLEN(modes)) + 1
+		to_chat(user, span_notice("[name]: [modes[current_mode]["name"]] mode."))
+		apply_mode()
+		return TRUE
+	return FALSE // if it's neither, the keybind does nothing
+
+/datum/action/cooldown/spell/proc/update_mode_maptext()
+	for(var/datum/hud/hud as anything in viewers)
+		var/atom/movable/screen/movable/action_button/B = viewers[hud]
+		var/atom/movable/screen/arc_maptext_holder/holder
+		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
+			holder = existing
+			break
+		if(!holder)
+			holder = new(B)
+			B.vis_contents.Add(holder)
+		holder.maptext = MAPTEXT(modes[current_mode]["tag"])
+		holder.color = (modes[current_mode]["color"] || spell_color) // sane fallback
+		holder.maptext_x = (modes[current_mode]["maptext_x"] || holder.maptext_x)
+
+/// Called on mode change, and also on grant. Applies various properties from the modes alists; if you need more properties, either add them here (preferred) or override this if you're sure it's a one-time thing.
+/datum/action/cooldown/spell/proc/apply_mode()
+	SHOULD_CALL_PARENT(TRUE)
+	if(!LAZYLEN(modes))
+		return
+	var/list/mode = modes[current_mode]
+	if(mode["invocation"])
+		invocations = (islist(mode["invocation"]) ? mode["invocation"] : list(mode["invocation"]))
+	invocation_type = (mode["invocation_type"] || invocation_type)
+	button_icon_state = (mode["icon"] || button_icon_state)
+	primary_resource_cost = (mode["cost"] || primary_resource_cost)
+	cooldown_time = (mode["cooldown"] || cooldown_time)
+	charge_time = (mode["charge"] || charge_time)
+	charge_slowdown = (mode["slowdown"] || charge_slowdown)
+	sound = (mode["sound"] || sound)
+	build_all_button_icons()
+	update_mode_maptext()
+	return
 
 /datum/action/cooldown/spell/proc/get_snap_target(mob/living/clicker)
 	if(!clicker.current_fellowship)
@@ -2104,6 +2179,8 @@
 			continue
 		if(!shares_fellowship(clicker, candidate))
 			continue
+		if(ta_oneway_blocks_magic(clicker, candidate)) // TA EDIT
+			continue // TA EDIT
 		var/dist = get_dist(clicker, candidate)
 		if(dist < nearest_dist)
 			nearest_dist = dist

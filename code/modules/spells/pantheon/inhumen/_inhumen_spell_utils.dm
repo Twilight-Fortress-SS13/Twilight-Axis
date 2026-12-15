@@ -164,7 +164,7 @@
 			)
 
 	for(var/i in 1 to length(chant_lines))
-		user.say(chant_lines[i], forced = "spell", language = /datum/language/common)
+		user.say(user.regionalize_miracle_invocation(chant_lines[i]), forced = "spell", language = /datum/language/common) // TA EDIT
 		user.adjustBruteLoss(15)
 		user.emote(pick("Progress" ? list("whimper", "painmoan", "gag", "choke") : list("painscream", "superagony", "paincrit", "choke")))
 		if(i > 1)

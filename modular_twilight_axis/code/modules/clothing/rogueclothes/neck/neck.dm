@@ -47,6 +47,8 @@
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/neck.dmi'
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/moneta
+	examine_highlight_severity = EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD
+	examine_highlight_desc = "Странный талисман"
 	name = "pierced coin amulet"
 	desc = "A simple luck charm - a zenny, pierced by a blade and hanging on a thin iron chain. A tiny inscription upon the amulet's edge reads: «All tyrants will die alone.»"
 	icon_state = "matthios"
@@ -62,9 +64,6 @@
 		else
 			desc = "A simple luck charm - a zenny, pierced by a blade and hanging on a thin iron chain. A tiny inscription upon the amulet's edge reads: «All tyrants will die alone.»"
 	. = ..()
-
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/moneta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, "Strange luck charm")
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/spider
 	name = "carved talisman" //rising spider
@@ -181,3 +180,4 @@
 
 /datum/action/cooldown/spell/mending/malum
 	required_items = list(/obj/item/clothing/neck/roguetown/psicross/malum, /obj/item/clothing/neck/roguetown/psicross/silver/malum, /obj/item/clothing/neck/roguetown/psicross/undivided, /obj/item/clothing/neck/roguetown/psicross/silver/undivided)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))

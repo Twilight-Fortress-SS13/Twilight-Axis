@@ -86,7 +86,7 @@ const OfferingList = (props: {
         <Box
           key={offering.id}
           mb={0.5}
-          color={showProgress && Boolean(offering.fulfilled) ? 'good' : undefined}
+          color={showProgress && offering.fulfilled ? 'good' : undefined}
         >
           <Stack align="center">
             <Stack.Item>
@@ -95,7 +95,7 @@ const OfferingList = (props: {
             <Stack.Item grow>
               {showProgress ? (
                 <>
-                  <Icon name={Boolean(offering.fulfilled) ? 'check' : 'circle'} />{' '}
+                  <Icon name={offering.fulfilled ? 'check' : 'circle'} />{' '}
                   {offering.name}: {offering.current}/{offering.required}
                 </>
               ) : (
@@ -152,8 +152,8 @@ export const SanctifiedTree = () => {
             <Stack.Item grow>
               <Box bold>Druidic Trickery: {druidic_level_name}</Box>
               <Box color="label">
-                Обереги: {Boolean(slow_aura) ? 'Оплот' : 'Нет'} ·{' '}
-                {Boolean(heal_aura) ? 'Живой свет' : 'Нет лечебной ауры'}
+                Обереги: {slow_aura ? 'Оплот' : 'Нет'} ·{' '}
+                {heal_aura ? 'Живой свет' : 'Нет лечебной ауры'}
               </Box>
             </Stack.Item>
             <Stack.Item>
@@ -162,7 +162,7 @@ export const SanctifiedTree = () => {
           </Stack>
         </Section>
 
-        {Boolean(wedding_active) ? (
+        {wedding_active ? (
           <Section title="Союз природы">
             <NoticeBox info>
               Обряд бракосочетания активен. Оба партнёра должны по одному разу
@@ -207,7 +207,7 @@ export const SanctifiedTree = () => {
                       border: `1px solid ${selected ? '#ffffff' : 'rgba(255,255,255,0.15)'}`,
                       borderRadius: '4px',
                       cursor: 'pointer',
-                      opacity: Boolean(ritual.completed) ? 0.65 : 1,
+                      opacity: ritual.completed ? 0.65 : 1,
                     }}
                     onClick={() => setSelectedRitualId(ritual.id)}
                   >
@@ -216,16 +216,16 @@ export const SanctifiedTree = () => {
                         <Box bold>{ritual.name}</Box>
                         <Box
                           fontSize="0.9em"
-                          color={Boolean(ritual.available) ? 'good' : 'label'}
+                          color={ritual.available ? 'good' : 'label'}
                         >
-                          {Boolean(ritual.completed)
+                          {ritual.completed
                             ? 'Завершён'
                             : ritual.blocked_reason || 'Доступен'}
                         </Box>
                       </Stack.Item>
                       <Stack.Item>
                         <Box color="label">
-                          {Boolean(ritual.repeatable)
+                          {ritual.repeatable
                             ? 'Повторяемый'
                             : 'Один раз на древо'}
                         </Box>
@@ -249,7 +249,7 @@ export const SanctifiedTree = () => {
                     </Box>
                     <Box color="label">
                       Ограничение:{' '}
-                      {Boolean(selectedRitual.repeatable)
+                      {selectedRitual.repeatable
                         ? 'Можно повторять'
                         : 'Один раз на освящённое древо'}
                     </Box>
@@ -267,7 +267,7 @@ export const SanctifiedTree = () => {
                     fluid
                     color="good"
                     icon="leaf"
-                    disabled={!Boolean(selectedRitual.available) || ritualLocked}
+                    disabled={!selectedRitual.available || ritualLocked}
                     onClick={() =>
                       act('start_ritual', { ritual_id: selectedRitual.id })
                     }
