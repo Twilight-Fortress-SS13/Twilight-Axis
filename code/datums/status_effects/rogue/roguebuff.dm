@@ -25,6 +25,17 @@
 			qdel(loser) // Destroy() handles list cleanup + on_remove
 	return ..()
 
+/datum/status_effect/buff/altar_divine_favor
+	id = "altar_divine_favor"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	duration = 10 MINUTES
+	effectedstats = list(STATKEY_WIL = 1, STATKEY_LCK = 1)
+
+/atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	name = "Divine Favor"
+	desc = "The Ten have accepted my offering. I am blessed."
+	icon_state = "stressvg"
+
 
 /datum/status_effect/buff/drunk
 	id = "drunk"
@@ -1744,7 +1755,7 @@
 
 	var/protected_zone
 	var/obj/shield_origin
-	var/start_delay = 0.5 SECONDS
+	var/start_delay = 0.6 SECONDS
 	var/is_active = FALSE
 
 	mob_effect_dur = 9999 SECONDS	//It's a toggle, so we'll try to delete this manually when we can.
@@ -2576,6 +2587,41 @@
 /datum/status_effect/buff/journey_end_final/on_remove()
 	. = ..()
 	to_chat(owner, span_warning("Not yet, not here... your search continues."))
+
+// TA EDIT START - escalating buffs on bleed out tied to TRAIT_HAROFENGI
+/atom/movable/screen/alert/status_effect/buff/harofengi_t1
+	name = "Harðfengi smoulders"
+	desc = "Stay your ground!"
+	icon_state = "buff"
+
+/atom/movable/screen/alert/status_effect/buff/harofengi_t2
+	name = "Harðfengi surges"
+	desc = "Face the storm!"
+	icon_state = "buff"
+
+/atom/movable/screen/alert/status_effect/buff/harofengi_t3
+	name = "Harðfengi ascendant"
+	desc = "BRING THEM DOWN!"
+	icon_state = "buff"
+
+/datum/status_effect/buff/harofengi_t1
+	id = "harofengi_t1"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/harofengi_t1
+	effectedstats = list(STATKEY_CON = 3, STATKEY_WIL = 1)
+	duration = -1
+
+/datum/status_effect/buff/harofengi_t2
+	id = "harofengi_t2"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/harofengi_t2
+	effectedstats = list(STATKEY_STR = 1, STATKEY_SPD = 2, STATKEY_CON = 4)
+	duration = -1
+
+/datum/status_effect/buff/harofengi_t3
+	id = "harofengi_t3"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/harofengi_t3
+	effectedstats = list(STATKEY_STR = 4, STATKEY_SPD = 5, STATKEY_CON = 6)
+	duration = -1
+// TA EDIT END
 
 /datum/status_effect/buff/stagehands_silence
 	id = "Stagehand"
