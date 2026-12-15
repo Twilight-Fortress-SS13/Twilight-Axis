@@ -317,7 +317,11 @@
 	icon_state = "gronnmatthios"
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gronn/get_examine_highlight_status()
-	..()
+	//reimplementing this due to inheritance issue with ..()
+	SHOULD_CALL_PARENT(FALSE)
+	var/datum/component/possessed_item/cursed = GetComponent(/datum/component/possessed_item)
+	if(cursed && cursed.heresy_severity && cursed.heresy_desc)
+		return list(cursed.heresy_severity, cursed.heresy_desc)
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/graggar/gronn
@@ -326,7 +330,11 @@
 	icon_state = "gronngraggar"
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/graggar/gronn/get_examine_highlight_status()
-	..()
+	//reimplementing this due to inheritance issue with ..()
+	SHOULD_CALL_PARENT(FALSE)
+	var/datum/component/possessed_item/cursed = GetComponent(/datum/component/possessed_item)
+	if(cursed && cursed.heresy_severity && cursed.heresy_desc)
+		return list(cursed.heresy_severity, cursed.heresy_desc)
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
 
 /obj/item/clothing/neck/roguetown/psicross/dendor/gronn
