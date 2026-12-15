@@ -9240,6 +9240,11 @@
 	icon_state = "tiledrab2"
 	},
 /area/rogue/under/cavewet)
+"bBl" = (
+/obj/structure/handcart,
+/obj/item/storage/belt/rogue/leather/shalal,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/outdoors/town/desert)
 "bBp" = (
 /obj/item/clothing/head/roguetown/headband,
 /turf/open/floor/rogue/citybrick/citybrick1,
@@ -26705,6 +26710,10 @@
 /obj/item/clothing/neck/roguetown/psicross/eora,
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/indoors/town/church)
+"erY" = (
+/obj/structure/flora/roguegrass,
+/turf/open/floor/rogue/grass/desert,
+/area/rogue/outdoors/town/roofs/desert)
 "esb" = (
 /obj/structure/flora/roguegrass,
 /obj/structure/flora/roguetree/palm,
@@ -65601,6 +65610,10 @@
 "kHE" = (
 /turf/closed/wall/mineral/rogue/sandbrick,
 /area/rogue/indoors/inq/office)
+"kHK" = (
+/obj/effect/decal/desertgrassedge,
+/turf/open/floor/rogue/dunes,
+/area/rogue/outdoors/town/roofs/desert)
 "kHN" = (
 /obj/structure/bed/rogue/shit,
 /turf/open/floor/rogue/twig,
@@ -66049,6 +66062,15 @@
 	},
 /turf/open/floor/rogue/desert_grass,
 /area/rogue/outdoors/town/roofs/desert/tavern)
+"kMe" = (
+/obj/structure/fluff/canopy/side{
+	dir = 1
+	},
+/obj/machinery/light/rogue/torchholder/l{
+	dir = 8
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/outdoors/town/desert)
 "kMl" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -90156,6 +90178,13 @@
 /obj/structure/fluff/statue/knight/interior,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/kingtomb)
+"oCQ" = (
+/obj/effect/decal/desertgrassedge,
+/obj/effect/decal/desertgrassedge{
+	dir = 4
+	},
+/turf/open/floor/rogue/dunes,
+/area/rogue/outdoors/town/roofs/desert)
 "oCT" = (
 /obj/effect/decal/duneedge{
 	dir = 1
@@ -92975,6 +93004,12 @@
 	},
 /turf/open/floor/rogue/lightpath,
 /area/rogue/outdoors/rtfield/eora)
+"oZX" = (
+/obj/effect/decal/desertgrassedge{
+	dir = 4
+	},
+/turf/open/floor/rogue/sandbrick,
+/area/rogue/outdoors/town/roofs/desert)
 "oZZ" = (
 /obj/machinery/light/rogue/torchholder/l,
 /obj/effect/decal/desertgrassedge,
@@ -101969,6 +102004,12 @@
 /obj/structure/curtain/green,
 /turf/open/floor/rogue/woodturned,
 /area/rogue/indoors/town/desert/warden)
+"qwF" = (
+/obj/effect/decal/desertgrassedge{
+	dir = 8
+	},
+/turf/open/floor/rogue/lightpath,
+/area/rogue/outdoors/town/roofs/desert)
 "qwH" = (
 /obj/structure/flora/roguegrass/water,
 /obj/structure/flora/roguegrass/water/reeds,
@@ -106167,11 +106208,10 @@
 /area/rogue/outdoors/town/manor/desert/roofs)
 "rdW" = (
 /obj/structure/fluff/canopy/side,
-/obj/item/storage/belt/rogue/leather/shalal,
 /obj/effect/decal/duneedge{
 	dir = 8
 	},
-/obj/structure/handcart,
+/obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/outdoors/town/desert)
 "reh" = (
@@ -142092,12 +142132,8 @@
 /turf/open/floor/rogue/darkpath,
 /area/rogue/indoors/town/garrison/desert/cell)
 "wSM" = (
-/obj/machinery/light/rogue/torchholder/l{
-	dir = 8
-	},
-/obj/structure/handcart,
-/turf/open/floor/rogue/darkpath,
-/area/rogue/outdoors/town/desert)
+/turf/open/floor/rogue/grass/desert,
+/area/rogue/outdoors/town/roofs/desert)
 "wSQ" = (
 /obj/structure/flora/roguegrass/water,
 /turf/open/floor/rogue/desert_grass,
@@ -143936,6 +143972,13 @@
 /obj/item/bedsheet/rogue/fabric,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/dungeon/buried_galleon)
+"xhQ" = (
+/obj/effect/decal/desertgrassedge{
+	dir = 4
+	},
+/obj/effect/decal/desertgrassedge,
+/turf/open/floor/rogue/lightpath,
+/area/rogue/outdoors/town/roofs/desert)
 "xhZ" = (
 /obj/effect/decal/cleanable/blood{
 	icon_state = "floor6-old"
@@ -476435,8 +476478,8 @@ bep
 xww
 bLe
 bLe
-bLe
-wSM
+kMe
+vvp
 bep
 bLe
 bLe
@@ -484243,7 +484286,7 @@ nba
 nba
 fcG
 jDN
-bep
+bBl
 gyM
 ntY
 ntY
@@ -700455,7 +700498,7 @@ vBS
 dqj
 kOu
 kOu
-kOu
+oZX
 dqj
 nMe
 kdC
@@ -700765,8 +700808,8 @@ aYw
 vBS
 aYw
 aYw
-vBS
-vBS
+pSy
+xhQ
 jyM
 dwz
 kdC
@@ -701076,8 +701119,8 @@ vBS
 vBS
 vBS
 aYw
-aYw
-aIE
+oCQ
+wSM
 aIE
 vgu
 dqj
@@ -701387,10 +701430,10 @@ vBS
 vBS
 vBS
 vBS
-aYw
-aIE
-aIE
-vgu
+kHK
+wSM
+wSM
+erY
 dqj
 nMe
 kdC
@@ -701700,9 +701743,9 @@ vBS
 vBS
 bXO
 fxL
-vBS
-vBS
-vBS
+qwF
+qwF
+qwF
 kOu
 kdC
 kdC
