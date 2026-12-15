@@ -275,21 +275,109 @@
 	noble.mind.assigned_role = allocate(/datum/job/roguetown/councillor)
 	knight.mind.assigned_role = allocate(/datum/job/roguetown/knight)
 	outlaw.mind.assigned_role = allocate(/datum/job/roguetown/wretch)
+	ADD_TRAIT(noble, TRAIT_NOBLE, FT_SOURCE)
+	knight.noble_rank = NOBLE_RANK_GENTRY
 
-	FT_ASSERT_EQUAL(familytree_get_estate(mage), ESTATE_COMMONER, "court magician must not be classified as noble")
-	FT_ASSERT_EQUAL(familytree_get_estate(noble), ESTATE_NOBLE, "councillor must remain noble")
-	FT_ASSERT(familytree_draft_estates_compatible(mage, commoner), "court magician must match ordinary players")
-	FT_ASSERT(familytree_draft_estates_compatible(commoner, mage), "courtier matching must be symmetric")
-	FT_ASSERT(familytree_draft_estates_compatible(noble, commoner), "noble courtiers must be eligible for ordinary draft")
-	FT_ASSERT(!familytree_estates_compatible(noble, commoner), "ordinary estate rules must remain intact outside the draft")
-	FT_ASSERT(!familytree_draft_estates_compatible(knight, commoner), "non-court estate rules must remain intact")
+	FT_ASSERT_EQUAL(familytree_get_estate(mage), ESTATE_COMMONER, "court magician is a commoner")
+	FT_ASSERT_EQUAL(familytree_get_estate(noble), ESTATE_NOBLE, "noble trait must determine estate")
+	FT_ASSERT_EQUAL(familytree_get_estate(knight), ESTATE_NOBLE, "noble rank must determine estate")
+	FT_ASSERT(familytree_draft_estates_compatible(mage, commoner, TRUE), "court commoners can marry commoners")
+	FT_ASSERT(familytree_draft_estates_compatible(commoner, mage, TRUE), "matching must be symmetric")
+	FT_ASSERT(familytree_draft_estates_compatible(noble, knight, TRUE), "court nobles can marry non-court nobles")
+	FT_ASSERT(!familytree_draft_estates_compatible(noble, commoner, TRUE), "court noble cannot marry commoner")
+	FT_ASSERT_NULL(noble.MarryTo(commoner), "direct marriage must enforce estate rules")
+	FT_ASSERT_NULL(noble.spouse_mob, "rejected marriage must not mutate noble spouse pointer")
+	FT_ASSERT_NULL(commoner.spouse_mob, "rejected marriage must not mutate commoner spouse pointer")
+	noble.allow_cross_estate_marriage = TRUE
+	FT_ASSERT(!familytree_draft_estates_compatible(commoner, noble, TRUE), "court noble cannot bypass estate check")
+	FT_ASSERT(!familytree_draft_estates_compatible(knight, commoner, TRUE), "non-court noble defaults to noble-only")
+	commoner.allow_cross_estate_marriage = TRUE
+	FT_ASSERT(!familytree_draft_estates_compatible(knight, commoner, TRUE), "commoner cannot override noble preference")
+	knight.allow_cross_estate_marriage = TRUE
+	FT_ASSERT(familytree_draft_estates_compatible(knight, commoner, TRUE), "non-court noble can allow mixed marriage")
+	FT_ASSERT(familytree_draft_estates_compatible(commoner, knight, TRUE), "mixed marriage must be symmetric")
+	FT_ASSERT(familytree_draft_estates_compatible(knight, commoner), "cross estate option must allow mixed relatives")
+	FT_ASSERT(familytree_draft_estates_compatible(commoner, knight), "mixed relative matching must be symmetric")
+	FT_ASSERT(!familytree_draft_estates_compatible(commoner, noble), "court nobles must not allow mixed relatives")
 	FT_ASSERT(!familytree_role_tiers_compatible(mage, outlaw), "high and low status roles must remain incompatible")
-	FT_ASSERT(!familytree_draft_estates_compatible(noble, outlaw), "courtier exception must not bypass low status restrictions")
+	FT_ASSERT(!familytree_draft_estates_compatible(noble, outlaw, TRUE), "court nobles cannot marry outlaws outside their estate")
 
 	mage.mind.assigned_role = allocate(/datum/job/roguetown/seneschal)
-	FT_ASSERT_EQUAL(familytree_get_estate(mage), ESTATE_COMMONER, "seneschal must not be classified as noble")
+	FT_ASSERT_EQUAL(familytree_get_estate(mage), ESTATE_COMMONER, "seneschal without nobility is a commoner")
 	mage.mind.assigned_role = allocate(/datum/job/roguetown/archivist)
-	FT_ASSERT_EQUAL(familytree_get_estate(mage), ESTATE_COMMONER, "archivist must not be classified as noble")
+	FT_ASSERT_EQUAL(familytree_get_estate(mage), ESTATE_COMMONER, "archivist without nobility is a commoner")
+	commoner.mind.assigned_role = allocate(/datum/job/roguetown/mercenary)
+	ADD_TRAIT(commoner, TRAIT_DEFILED_NOBLE, FT_SOURCE)
+	FT_ASSERT_EQUAL(familytree_get_estate(commoner), ESTATE_NOBLE, "defiled nobles must retain political nobility")
+	REMOVE_TRAIT(commoner, TRAIT_DEFILED_NOBLE, FT_SOURCE)
+	ADD_TRAIT(commoner, TRAIT_NOBLE, FT_SOURCE)
+	FT_ASSERT_EQUAL(familytree_get_estate(commoner), ESTATE_NOBLE, "noble subclass or virtue must count regardless of job")
+
+/datum/unit_test/familytree/house_relative_estates/Run()
+	var/mob/living/carbon/human/noble = ft_spawn_player()
+	var/mob/living/carbon/human/commoner = ft_spawn_player()
+	var/mob/living/carbon/human/noble_relative = ft_spawn_player()
+	var/mob/living/carbon/human/commoner_relative = ft_spawn_player()
+	noble.mind.assigned_role = allocate(/datum/job/roguetown/mercenary)
+	noble_relative.mind.assigned_role = allocate(/datum/job/roguetown/mercenary)
+	ADD_TRAIT(noble, TRAIT_NOBLE, FT_SOURCE)
+	ADD_TRAIT(noble_relative, TRAIT_NOBLE, FT_SOURCE)
+	noble.allow_relatives_in_family = TRUE
+	commoner.allow_relatives_in_family = TRUE
+	noble_relative.allow_relatives_in_family = TRUE
+	commoner_relative.allow_relatives_in_family = TRUE
+	commoner_relative.allow_cross_estate_marriage = TRUE
+	noble.age = AGE_ADULT
+	commoner_relative.age = AGE_ADULT
+
+	var/datum/heritage/house = SSfamilytree.familytree_found_new_house(noble, "unit test noble house")
+	ft_track_house(house)
+	FT_ASSERT_NOTNULL(house, "noble house must exist")
+	FT_ASSERT(SSfamilytree.house_allows_relatives(house, noble_relative), "noble relatives must be allowed")
+	FT_ASSERT(!SSfamilytree.house_allows_relatives(house, commoner_relative), "commoner cannot override noble preference")
+	for(var/role in list("child", "parent", "sibling", "uncle_aunt"))
+		FT_ASSERT_NULL(SSfamilytree.familytree_pick_random_relative_assignment(house, commoner_relative, role), "strict noble house must reject every commoner relative role")
+		FT_ASSERT_NULL(SSfamilytree.familytree_apply_relative_role_to_anchor(house, commoner_relative, noble.family_member_datum, role), "final assignment must enforce estate rules")
+	FT_ASSERT(!SSfamilytree.familytree_new_family_relation_valid(noble, commoner_relative, "sibling"), "mixed siblings require noble opt-in")
+	noble.allow_cross_estate_marriage = TRUE
+	FT_ASSERT(SSfamilytree.house_allows_relatives(house, commoner_relative), "opted-in noble can accept commoner relatives")
+	FT_ASSERT(SSfamilytree.familytree_new_family_relation_valid(noble, commoner_relative, "sibling"), "mixed siblings must be allowed after opt-in")
+	FT_ASSERT_NOTNULL(SSfamilytree.familytree_pick_random_relative_assignment(house, commoner_relative, "sibling"), "opted-in house must offer mixed sibling role")
+	FT_ASSERT_NOTNULL(SSfamilytree.familytree_pick_random_relative_assignment(house, commoner_relative, "uncle_aunt"), "opted-in house must offer mixed uncle/aunt role")
+	noble.age = AGE_MIDDLEAGED
+	FT_ASSERT_NOTNULL(SSfamilytree.familytree_pick_random_relative_assignment(house, commoner_relative, "child"), "opted-in house must offer mixed child role")
+	noble.age = AGE_ADULT
+	commoner_relative.age = AGE_MIDDLEAGED
+	FT_ASSERT_NOTNULL(SSfamilytree.familytree_pick_random_relative_assignment(house, commoner_relative, "parent"), "opted-in house must offer mixed parent role")
+	commoner_relative.age = AGE_ADULT
+	FT_ASSERT_EQUAL(noble.MarryTo(commoner), house, "mixed marriage must remain possible")
+	FT_ASSERT_EQUAL(familytree_get_estate(commoner), ESTATE_COMMONER, "marriage must not grant nobility")
+	FT_ASSERT(SSfamilytree.house_allows_relatives(house, commoner_relative), "mixed house can accept commoner relatives after opt-in")
+	var/datum/family_member/strict_member = house.CreateFamilyMember(noble_relative)
+	FT_ASSERT_NOTNULL(strict_member, "second noble must join the test house")
+	FT_ASSERT(!SSfamilytree.house_allows_relatives(house, commoner_relative), "one noble cannot override another noble's preference")
+	noble_relative.allow_cross_estate_marriage = TRUE
+	FT_ASSERT(SSfamilytree.house_allows_relatives(house, commoner_relative), "all opted-in nobles allow mixed relatives")
+	noble_relative.mind.assigned_role = allocate(/datum/job/roguetown/councillor)
+	FT_ASSERT(!SSfamilytree.house_allows_relatives(house, commoner_relative), "court noble cannot opt into mixed relative draft")
+
+	var/datum/heritage/commoner_house = SSfamilytree.familytree_found_new_house(commoner_relative, "unit test commoner house")
+	ft_track_house(commoner_house)
+	FT_ASSERT_NOTNULL(commoner_house, "commoner house must exist")
+	FT_ASSERT(familytree_house_relative_estates_compatible(commoner_house, commoner), "commoner relatives must remain compatible with commoner houses")
+	FT_ASSERT(familytree_house_relative_estates_compatible(commoner_house, noble), "opted-in noble can join commoner house as relative")
+	noble.allow_cross_estate_marriage = FALSE
+	FT_ASSERT(!familytree_house_relative_estates_compatible(commoner_house, noble), "strict noble cannot join commoner house as relative")
+
+/datum/unit_test/familytree/cross_estate_round_prefs/Run()
+	var/mob/living/carbon/human/H = ft_spawn_player()
+	H.allow_cross_estate_marriage = TRUE
+	var/datum/familytree_prefs/locked = SSfamilytree.familytree_get_round_prefs(H, TRUE)
+	FT_ASSERT_NOTNULL(locked, "round preference snapshot required")
+	FT_ASSERT(locked.allow_cross_estate_marriage, "snapshot must capture estate preference")
+	H.allow_cross_estate_marriage = FALSE
+	locked.apply_to(H)
+	FT_ASSERT(H.allow_cross_estate_marriage, "snapshot must restore estate preference")
 
 /datum/unit_test/familytree/royal_draft_exclusion/Run()
 	var/mob/living/carbon/human/courtier = ft_spawn_player(FAMILY_PARTIAL, RELATIVE_SIBLING)
@@ -305,10 +393,243 @@
 		FT_ASSERT(!familytree_draft_estates_compatible(courtier, royal), "courtier exception must not include royal jobs")
 		FT_ASSERT(!SSfamilytree.familytree_new_family_relation_valid(courtier, royal, "sibling"), "royal job must not enter local sibling flow")
 
+	royal.mind.assigned_role = allocate(/datum/job/roguetown/suitor)
+	royal.noble_rank = NOBLE_RANK_GENTRY
+	courtier.noble_rank = NOBLE_RANK_GENTRY
+	royal.allow_cross_estate_marriage = TRUE
+	royal.desired_relative_role = RELATIVE_SPOUSE
+	FT_ASSERT(!familytree_draft_estates_compatible(royal, courtier, TRUE), "suitor cannot enter ordinary spouse draft even with compatible estates")
+	FT_ASSERT(!familytree_draft_estates_compatible(courtier, royal, TRUE), "suitor cannot be an incoming spouse candidate")
+	FT_ASSERT_EQUAL(SSfamilytree.familytree_incoming_spouse_status(royal), "blocked", "suitor must be logged as unavailable")
+	var/datum/heritage/old_house = royal.family_datum
+	royal.family_datum = SSfamilytree.ruling_family
+	var/suitor_search_allowed = SSfamilytree.familytree_royal_spouse_search_allowed(royal)
+	royal.family_datum = old_house
+	FT_ASSERT(!suitor_search_allowed, "suitor cannot start royal spouse search after joining royal house")
+	royal.desired_relative_role = RELATIVE_SIBLING
+
 	royal.mind.assigned_role = allocate(/datum/job/roguetown/hand)
 	FT_ASSERT(!SSfamilytree.familytree_is_reserved_royal(royal), "hand must remain eligible for local fallback after declining royal offer")
 	FT_ASSERT(SSfamilytree.familytree_is_new_family_candidate(royal), "hand must retain local fallback")
 	FT_ASSERT(!SSfamilytree.house_allows_relatives(SSfamilytree.ruling_family, courtier), "ruling family must not be available in ordinary draft")
+
+/datum/unit_test/familytree/royal_spouse_search/Run()
+	var/mob/living/carbon/human/prince = ft_spawn_player(FAMILY_PARTIAL, RELATIVE_SPOUSE)
+	prince.mind.assigned_role = allocate(/datum/job/roguetown/prince)
+	prince.noble_rank = NOBLE_RANK_ROYAL
+	FT_ASSERT(!SSfamilytree.familytree_royal_spouse_search_allowed(prince), "must not search before royal lineage is assigned")
+	var/datum/heritage/old_house = prince.family_datum
+	prince.family_datum = SSfamilytree.ruling_family
+	var/allowed = SSfamilytree.familytree_royal_spouse_search_allowed(prince)
+	prince.desired_relative_role = RELATIVE_SIBLING
+	var/sibling_allowed = SSfamilytree.familytree_royal_spouse_search_allowed(prince)
+	prince.desired_relative_role = RELATIVE_SPOUSE
+	prince.familytree_opted_out = TRUE
+	var/optout_allowed = SSfamilytree.familytree_royal_spouse_search_allowed(prince)
+	prince.familytree_opted_out = FALSE
+	prince.familytree_pref = FAMILY_NONE
+	var/disabled_allowed = SSfamilytree.familytree_royal_spouse_search_allowed(prince)
+	prince.family_datum = old_house
+	FT_ASSERT(allowed, "royal prince can search for a spouse after lineage assignment")
+	FT_ASSERT(!sibling_allowed, "royal relative role must not create an additional marriage search")
+	FT_ASSERT(!optout_allowed, "royal spouse search must honor opt-out")
+	FT_ASSERT(!disabled_allowed, "royal spouse search must honor disabled FamilyTree")
+
+/datum/unit_test/familytree/monarch_spouse_draft_exclusion/Run()
+	var/mob/living/carbon/human/monarch = ft_spawn_player(FAMILY_PARTIAL, RELATIVE_SPOUSE)
+	monarch.noble_rank = NOBLE_RANK_ROYAL
+	monarch.polygamy_mode = POLYGAMY_ALLOW_BOTH
+	var/mob/living/carbon/human/candidate = ft_spawn_player(FAMILY_PARTIAL, RELATIVE_SPOUSE)
+	candidate.mind.assigned_role = allocate(/datum/job/roguetown/knight)
+	candidate.noble_rank = NOBLE_RANK_GENTRY
+	var/mob/living/carbon/human/old_owner = SSfamilytree.current_royal_partner_owner
+	var/old_mode = SSfamilytree.current_royal_partner_mode
+	var/datum/heritage/old_house = monarch.family_datum
+	var/all_modes_blocked = TRUE
+	for(var/job_type in list(/datum/job/roguetown/lord, /datum/job/roguetown/sultan))
+		monarch.mind.assigned_role = allocate(job_type)
+		monarch.family_datum = SSfamilytree.ruling_family
+		SSfamilytree.current_royal_partner_owner = monarch
+		for(var/mode in list("closed", "consort", "suitor", "harem"))
+			SSfamilytree.current_royal_partner_mode = mode
+			if(SSfamilytree.familytree_royal_spouse_search_allowed(monarch) || SSfamilytree.familytree_royal_spouse_pair_valid(monarch, candidate) || SSfamilytree.familytree_incoming_spouse_status(monarch) != "blocked" || familytree_draft_estates_compatible(candidate, monarch, TRUE))
+				all_modes_blocked = FALSE
+	SSfamilytree.current_royal_partner_owner = old_owner
+	SSfamilytree.current_royal_partner_mode = old_mode
+	monarch.family_datum = old_house
+	FT_ASSERT(all_modes_blocked, "monarchs cannot enter automatic spouse draft in any royal partner mode")
+	FT_ASSERT_EQUAL(SSfamilytree.get_royal_partner_mode_from_preferences(null), "closed", "missing preferences must not open consort slots")
+
+/datum/unit_test/familytree/royal_lineage_role_mapping/Run()
+	var/mob/living/carbon/human/royal = ft_spawn_player(FAMILY_NONE, RELATIVE_ANY)
+	for(var/job_type in list(/datum/job/roguetown/lord, /datum/job/roguetown/sultan, /datum/job/roguetown/lady, /datum/job/roguetown/harem))
+		royal.mind.assigned_role = allocate(job_type)
+		var/status = SSfamilytree.get_royal_status(royal)
+		FT_ASSERT(status == FAMILY_FATHER || status == FAMILY_MOTHER, "monarch and special spouses retain royal assignment even with FamilyTree disabled")
+	royal.mind.assigned_role = allocate(/datum/job/roguetown/prince)
+	FT_ASSERT_EQUAL(SSfamilytree.get_royal_status(royal), FAMILY_PROGENY, "princes retain automatic royal lineage with FamilyTree disabled")
+
+/datum/unit_test/familytree/polygamy_existing_spouse_consent/Run()
+	var/mob/living/carbon/human/hub = ft_spawn_player()
+	var/mob/living/carbon/human/first = ft_spawn_player()
+	var/mob/living/carbon/human/second = ft_spawn_player()
+	var/mob/living/carbon/human/third = ft_spawn_player()
+	hub.polygamy_mode = POLYGAMY_ALLOW_MULTIPLE
+	first.polygamy_mode = POLYGAMY_DISABLED
+	second.polygamy_mode = POLYGAMY_ALLOW_BE_SECOND
+	third.polygamy_mode = POLYGAMY_ALLOW_BE_SECOND
+
+	FT_ASSERT(familytree_polygamy_compatible(hub, first), "a monogamous character can marry an unmarried poly character")
+	var/datum/heritage/house = hub.MarryTo(first)
+	ft_track_house(house)
+	FT_ASSERT_NOTNULL(house, "first marriage must succeed")
+	FT_ASSERT_EQUAL(SSfamilytree.familytree_spouse_count(hub), 1, "first spouse must be recorded")
+	FT_ASSERT(!familytree_can_accept_new_spouse(hub), "first spouse's monogamy must block another marriage")
+	FT_ASSERT_EQUAL(SSfamilytree.familytree_incoming_spouse_status(hub), "blocked", "incoming spouse status must respect first spouse")
+	FT_ASSERT(!familytree_polygamy_compatible(hub, second), "consenting newcomer cannot override first spouse")
+	FT_ASSERT(!familytree_polygamy_compatible(second, hub), "veto must be symmetric")
+	FT_ASSERT_NULL(hub.MarryTo(second), "direct marriage must not bypass the veto")
+	FT_ASSERT_NULL(second.family_datum, "rejected marriage must not add the newcomer to a family")
+	FT_ASSERT_EQUAL(hub.spouse_mob, first, "rejected marriage must not change the existing spouse reference")
+
+	first.polygamy_mode = POLYGAMY_ALLOW_BE_SECOND
+	FT_ASSERT(familytree_polygamy_compatible(hub, second), "all spouses allow polygamy")
+	FT_ASSERT_EQUAL(SSfamilytree.familytree_incoming_spouse_status(hub), "possible", "consenting first spouse allows incoming marriage")
+	FT_ASSERT_EQUAL(hub.MarryTo(second), house, "second marriage must succeed when all spouses consent")
+	FT_ASSERT_EQUAL(SSfamilytree.familytree_spouse_count(hub), 2, "both marriages must be recorded")
+	FT_ASSERT(familytree_polygamy_compatible(hub, third), "two consenting spouses allow a third spouse")
+	first.polygamy_mode = POLYGAMY_ALLOW_MULTIPLE
+	FT_ASSERT(!familytree_polygamy_compatible(hub, third), "a non-consenting spouse must veto even when another spouse consents")
+	FT_ASSERT_EQUAL(SSfamilytree.familytree_incoming_spouse_status(hub), "blocked", "multiple spouses must all consent")
+	FT_ASSERT(hub.family_member_datum.RemoveSpouse(first.family_member_datum, TRUE), "divorce must remove the vetoing spouse")
+	FT_ASSERT(familytree_polygamy_compatible(hub, third), "former spouses must not veto")
+	FT_ASSERT_EQUAL(SSfamilytree.familytree_incoming_spouse_status(hub), "possible", "divorce restores availability when remaining spouses consent")
+	third.polygamy_mode = POLYGAMY_DISABLED
+	FT_ASSERT(!familytree_polygamy_compatible(hub, third), "new spouse must also consent to joining an existing marriage")
+
+/datum/unit_test/familytree/polygamy_lore_and_legacy_spouse/Run()
+	var/mob/living/carbon/human/hub = ft_spawn_player()
+	var/mob/living/carbon/human/first = ft_spawn_player()
+	var/mob/living/carbon/human/second = ft_spawn_player()
+	hub.polygamy_mode = POLYGAMY_DISABLED
+	hub.patron = GLOB.patronlist[/datum/patron/inhumen/baotha]
+	FT_ASSERT_NOTNULL(hub.patron, "Baotha must be present in the global patron registry")
+	first.polygamy_mode = POLYGAMY_DISABLED
+	second.polygamy_mode = POLYGAMY_ALLOW_BOTH
+	hub.spouse_mob = first
+	first.spouse_mob = hub
+	FT_ASSERT(familytree_can_have_multiple_spouses(hub), "Baotha must retain lore-based permission")
+	FT_ASSERT(!familytree_polygamy_compatible(hub, second), "lore must not override a spouse's veto")
+	FT_ASSERT(!familytree_polygamy_compatible(second, hub), "legacy spouse pointer must be respected in either direction")
+	first.polygamy_mode = POLYGAMY_ALLOW_BE_SECOND
+	FT_ASSERT(familytree_polygamy_compatible(hub, second), "lore permission plus spouse consent must allow polygamy")
+	FT_ASSERT_EQUAL(SSfamilytree.familytree_incoming_spouse_status(hub), "possible", "legacy spouse consent must be reflected in logs")
+	FT_ASSERT(!familytree_can_accept_new_spouse(first), "additional spouse setting does not grant multiple spouses")
+	hub.spouse_mob = null
+	first.spouse_mob = null
+
+/datum/unit_test/familytree/royal_lineage_arrival_order/proc/ft_check_royal_arrivals(order, monarch_job, partner_job, partner_count)
+	var/datum/heritage/old_house = SSfamilytree.ruling_family
+	var/mob/living/carbon/human/old_claimant = SSfamilytree.ta_pending_royal_ancestor
+	var/datum/heritage/house = new
+	house.housename = "Royal test"
+	SSfamilytree.ruling_family = house
+	SSfamilytree.ta_pending_royal_ancestor = null
+
+	var/mob/living/carbon/human/monarch = ft_spawn_player(FAMILY_NONE, RELATIVE_ANY)
+	monarch.mind.assigned_role = allocate(monarch_job)
+	var/mob/living/carbon/human/prince = ft_spawn_player(FAMILY_NONE, RELATIVE_SPOUSE)
+	prince.mind.assigned_role = allocate(/datum/job/roguetown/prince)
+	var/list/partners = list()
+	for(var/i in 1 to partner_count)
+		var/mob/living/carbon/human/partner = ft_spawn_player(FAMILY_NONE, RELATIVE_ANY)
+		partner.mind.assigned_role = allocate(partner_job)
+		partners += partner
+
+	var/list/arrivals
+	switch(order)
+		if("prince-first")
+			arrivals = list(prince) + partners + list(monarch)
+		if("partner-first")
+			arrivals = partners + list(monarch, prince)
+		else
+			arrivals = list(monarch, prince) + partners
+	var/valid = TRUE
+	var/monarch_arrived = FALSE
+	var/assigned_partners = 0
+	for(var/mob/living/carbon/human/H as anything in arrivals)
+		var/datum/family_member/member = house.CreateFamilyMember(H)
+		if(!member || !SSfamilytree.familytree_link_royal_member(member, SSfamilytree.get_royal_status(H)))
+			valid = FALSE
+			break
+		if(H == monarch)
+			monarch_arrived = TRUE
+		else if(H in partners)
+			assigned_partners++
+		if(H.family_datum != house || H.spouse_mob == H)
+			valid = FALSE
+		if(monarch_arrived)
+			if(SSfamilytree.GetCurrentMonarch() != monarch.family_member_datum || house.founder != monarch.family_member_datum || SSfamilytree.familytree_spouse_count(monarch) != assigned_partners)
+				valid = FALSE
+		else if(SSfamilytree.GetCurrentMonarch() || !house.founder?.royal_lineage_placeholder || SSfamilytree.familytree_spouse_count(H))
+			valid = FALSE
+
+	var/datum/family_member/monarch_member = monarch.family_member_datum
+	var/datum/family_member/prince_member = prince.family_member_datum
+	if(!monarch_member || !prince_member)
+		valid = FALSE
+	else
+		var/list/parents = prince_member.get_parent_members()
+		var/list/spouses = monarch_member.get_spouse_members()
+		if(!(monarch_member in parents) || parents.len != (partner_count ? 2 : 1) || spouses.len != partner_count || (monarch_member in spouses) || (prince_member in spouses))
+			valid = FALSE
+		if(prince_member.generation != monarch_member.generation + 1 || SSfamilytree.familytree_royal_spouse_search_allowed(monarch) || SSfamilytree.familytree_royal_spouse_search_allowed(prince))
+			valid = FALSE
+		for(var/mob/living/carbon/human/partner as anything in partners)
+			if(partner.family_datum != house || !(partner.family_member_datum in spouses) || SSfamilytree.familytree_incoming_spouse_status(partner) != "blocked")
+				valid = FALSE
+	for(var/datum/family_member/member as anything in house.members)
+		if(member.royal_lineage_placeholder)
+			valid = FALSE
+	var/list/issues = list()
+	if(SSfamilytree.graph_validate_house(house, issues))
+		valid = FALSE
+	for(var/datum/family_member/member as anything in house.members.Copy())
+		var/mob/living/carbon/human/person = member.person
+		house.RemoveFamilyMember(member)
+		qdel(member)
+		if(istype(person, /mob/living/carbon/human/dummy))
+			qdel(person)
+	SSfamilytree.drop_family_graph_cache(house)
+	SSfamilytree.ruling_family = old_house
+	SSfamilytree.ta_pending_royal_ancestor = old_claimant
+	qdel(house)
+	return valid
+
+/datum/unit_test/familytree/royal_lineage_arrival_order/Run()
+	FT_ASSERT(ft_check_royal_arrivals("monarch-first", /datum/job/roguetown/lord, /datum/job/roguetown/lady, 0), "monarch without consort must remain unmarried")
+	FT_ASSERT(ft_check_royal_arrivals("monarch-first", /datum/job/roguetown/lord, /datum/job/roguetown/lady, 1), "late consort must link to the monarch and existing prince")
+	FT_ASSERT(ft_check_royal_arrivals("prince-first", /datum/job/roguetown/lord, /datum/job/roguetown/lady, 1), "late monarch must replace temporary founder without self-marriage")
+	FT_ASSERT(ft_check_royal_arrivals("partner-first", /datum/job/roguetown/lord, /datum/job/roguetown/lady, 1), "early consort must join the ruling house before monarch arrival")
+	FT_ASSERT(ft_check_royal_arrivals("prince-first", /datum/job/roguetown/sultan, /datum/job/roguetown/harem, 2), "explicit harem assignment must survive monogamy settings and late sultan arrival")
+
+/datum/unit_test/familytree/royal_spouse_existing_consent/Run()
+	var/mob/living/carbon/human/prince = ft_spawn_player(FAMILY_PARTIAL, RELATIVE_SPOUSE)
+	var/mob/living/carbon/human/partner = ft_spawn_player(FAMILY_PARTIAL, RELATIVE_SPOUSE)
+	prince.mind.assigned_role = allocate(/datum/job/roguetown/prince)
+	prince.noble_rank = NOBLE_RANK_ROYAL
+	prince.polygamy_mode = POLYGAMY_ALLOW_BOTH
+	partner.polygamy_mode = POLYGAMY_DISABLED
+	var/datum/heritage/old_house = prince.family_datum
+	prince.family_datum = SSfamilytree.ruling_family
+	prince.spouse_mob = partner
+	var/blocked = !SSfamilytree.familytree_royal_spouse_search_allowed(prince)
+	partner.polygamy_mode = POLYGAMY_ALLOW_BE_SECOND
+	var/allowed = SSfamilytree.familytree_royal_spouse_search_allowed(prince)
+	prince.family_datum = old_house
+	prince.spouse_mob = null
+	FT_ASSERT(blocked, "royal spouse search must honor the existing spouse's veto")
+	FT_ASSERT(allowed, "royal spouse search may resume with existing spouse consent")
 
 #undef FT_SOURCE
 #undef FT_ASSERT

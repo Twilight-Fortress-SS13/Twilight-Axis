@@ -146,6 +146,14 @@
 	verbage_simple = "braid"
 	verbage = "braids"
 
+/datum/crafting_recipe/roguetown/survival/halter
+	name = "rope leash" // TA EDIT
+	result = /obj/item/leash // TA EDIT
+	reqs = list(/obj/item/rope = 1)
+	craftdiff = 0
+	verbage_simple = "tie"
+	verbage = "ties"
+
 /datum/crafting_recipe/roguetown/survival/torch
 	name = "torch"
 	result = /obj/item/flashlight/flare/torch

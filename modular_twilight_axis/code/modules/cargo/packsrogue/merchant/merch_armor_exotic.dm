@@ -25,7 +25,7 @@
 
 /datum/supply_pack/rogue/armor_exotic/raneshen_plated
 	name = "Ranesheni Plate Armor, Steel"
-	cost = 380 //Взял цену флютированных лат, т.к. там +1 железо, а у меня +1 бронза, seems fair?
+	silverface_markup = SILVERFACE_MARKUP_FULL_PLATE
 	contains = list(/obj/item/clothing/suit/roguetown/armor/plate/full/raneshen_plated)
 
 // Магазин мерка-бандитов.

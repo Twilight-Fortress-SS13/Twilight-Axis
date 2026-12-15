@@ -240,17 +240,24 @@
 	/// Amount of PQ gained for reviving people
 	var/revive_pq = PQ_GAIN_REVIVE
 
-/obj/effect/proc_holder/spell/invoked/TArevive/start_recharge()
-	var/old_recharge = recharge_time
+/obj/effect/proc_holder/spell/invoked/TArevive/proc/get_display_desc(mob/user)
+	. = desc
+	var/mob/living/caster = isliving(user) ? user : null
+	if(caster?.patron?.type != /datum/patron/divine/astrata)
+		return
+	if(GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "revival"))
+		. += "<br>" + span_honeyyellow("<b>Revival I:</b> Nearby psycrosses no longer flash.")
+	if(GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "revival_2"))
+		. += "<br>" + span_honeyyellow("<b>Revival II:</b> Cooldown is halved.")
+
+/obj/effect/proc_holder/spell/invoked/TArevive/calculate_cooldown(mob/living/user)
 	// Because the cooldown for anastasis is so incredibly low, not having tech impacts them more heavily than other faiths
 	var/tech_resurrection_modifier = SSchimeric_tech.get_resurrection_multiplier()
+	. = initial(recharge_time)
 	if(tech_resurrection_modifier > 1)
-		recharge_time = initial(recharge_time) * (tech_resurrection_modifier * 1.25)
-	else
-		recharge_time = initial(recharge_time)
-	if(charge_counter >= old_recharge && old_recharge > 0)
-		charge_counter = recharge_time
-	. = ..()
+		. *= tech_resurrection_modifier * 1.25
+	if(user?.patron?.type == /datum/patron/divine/astrata && GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival_2"))
+		. *= 0.5
 
 /obj/effect/proc_holder/spell/invoked/TArevive/cast(list/targets, mob/living/user)
 	..()
@@ -267,8 +274,9 @@
 		to_chat(user, span_warning("Let there be light."))
 		revert_cast()
 		return FALSE
-	for(var/obj/structure/fluff/psycross/S in oview(5, user))
-		S.AOE_flash(user, range = 8)
+	if(user.patron?.type != /datum/patron/divine/astrata || !GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival"))
+		for(var/obj/structure/fluff/psycross/S in oview(5, user))
+			S.AOE_flash(user, range = 8)
 	if(target.mob_biotypes & MOB_UNDEAD) //positive energy harms the undead
 		if(alert(user, "[target]'s body rattles and seizes under the divine force. This will likely unmake them permanently. Continue?", "Divine Revival", "PURGE THE UNCLEAN!", "Stop") != "PURGE THE UNCLEAN!")
 			to_chat(user, span_notice("You halt the rite before the divine force can fully take hold."))
@@ -278,7 +286,8 @@
 		playsound(target.loc, 'sound/magic/churn.ogg', 100, TRUE)
 		target.dust()
 		return TRUE
-	if(alert(target, "They are calling for you. Are you ready?", "Revival", "I need to wake up", "Don't let me go") != "I need to wake up")
+	var/mob/dead/observer/underworld_spirit = target.get_spirit()
+	if(alert(underworld_spirit || target, "They are calling for you. Are you ready?", "Revival", "I need to wake up", "Don't let me go") != "I need to wake up")
 		target.visible_message(span_notice("Nothing happens. They are not being let go."))
 		return FALSE
 	target.adjustOxyLoss(-target.getOxyLoss()) //Ye Olde CPR
@@ -287,15 +296,13 @@
 		revert_cast()
 		return FALSE
 
-	var/mob/living/carbon/spirit/underworld_spirit = target.get_spirit()
 	//GET OVER HERE!
-	if(underworld_spirit)
-		var/mob/dead/observer/ghost = underworld_spirit.ghostize()
-		qdel(underworld_spirit)
-		ghost.mind.transfer_to(target, TRUE)
 	target.grab_ghost(force = TRUE) // even suicides
 	target.emote("breathgasp")
 	target.Jitter(100)
+	if(target.mind && user.patron?.type == /datum/patron/divine/astrata && !target.mind.church_sunblessed_favor_given)
+		target.mind.church_sunblessed_favor_given = TRUE
+		GLOB.church_favor.earn(25, "ASTRATA - SUNBLESSED REVIVAL")
 	record_round_statistic(STATS_ASTRATA_REVIVALS)
 	target.update_body()
 	target.visible_message(span_notice("[target] is revived by holy light!"), span_green("I awake from the void."))

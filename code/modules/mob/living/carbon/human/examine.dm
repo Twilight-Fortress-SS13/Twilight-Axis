@@ -27,7 +27,7 @@
 	var/t_has = p_have()
 	var/t_is = p_are()
 	var/obscure_name = FALSE
-	var/race_name = "<a href='?src=[REF(src)];species_lore=1'><u>[dna.species.name]</u></A> "
+	var/race_name = "<a href='?src=[REF(src)];species_lore=1'><u>[dna.species.race_title || dna.species.name]</u></A> "
 	var/origin_name = "<a href='?src=[REF(src)];origin_lore=1'><u>[dna.species.origin]</u></A>"
 	var/datum/antagonist/maniac/maniac = user.mind?.has_antag_datum(/datum/antagonist/maniac) // TA EDIT START
 	var/datum/antagonist/zombie/zombie = user.mind?.has_antag_datum(/datum/antagonist/zombie)
@@ -901,6 +901,8 @@
 			used_title = licker_subclass.name
 		if(tat_pliant_title) // TA EDIT - TAT system
 			used_title = tat_pliant_title // TA EDIT - TAT system
+		if(GLOB.church_election.is_vicar(src))
+			used_title = used_title ? "[used_title] Vicar" : "Vicar"
 		if(SSticker.rulermob != src)
 			if(SSticker.regentmob == src)
 				if(src.mind?.has_antag_datum(/datum/antagonist/vampire/lord))
@@ -934,7 +936,7 @@
 			var/datum/asset/badge = get_asset_datum(/datum/asset/simple/pq_sapling)
 			badge.send(user.client)
 			var/sapling_asset = SSassets.transport.get_asset_url("pq-sapling.png")
-			pq_sapling_html = {" <img src="[sapling_asset]" width="12" height="12" style="vertical-align:middle" title="They're new to these lands." alt="They're new to these lands.">"} // TA EDIT END
+			pq_sapling_html = {" <img src="[html_encode(sapling_asset)]" width="12" height="12" style="vertical-align:middle" title="They're new to these lands." alt="They're new to these lands.">"} // TA EDIT END
 		if(display_as_wanderer)
 			. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the wandering [race_name].[pq_sapling_html]"))
 		else if(used_title)
@@ -973,6 +975,7 @@
 					astratan_symbol = icon2html('icons/misc/language.dmi', world, "celestial")
 					astratan_tooltip = SPAN_TOOLTIP("One of Astrata's [issunelf(src) ? "chosen" : "followers"]", astratan_symbol)
 		var/origin_suffix = ""
+		/*
 		if(SSmapping.config.map_name == "Desert Town")
 			var/species_origin = dna?.species?.origin
 			var/mob/living/carbon/human/H_user = ishuman(user) ? user : null
@@ -981,6 +984,7 @@
 				origin_suffix = " <span class='warning' style='font-size: inherit !important; font-weight: inherit !important;'>Имперский кафир!</span>"
 			else if(H_user && user_origin == "Grenzelhoft" && (species_origin == "Raneshan" || species_origin == "Naledi" || species_origin == "Zybantu"))
 				origin_suffix = " <span class='warning' style='font-size: inherit !important; font-weight: inherit !important;'>Зибантийский швайнехунд!</span>"
+		*/
 		. += span_info("[pronoun] [wording] [origin].[origin_suffix] [astratan_tooltip]")	//"He hails from [X / Nowhere]" || "His [word] originates from [X]" || "His [word] is implacable..."
 
 		if(HAS_TRAIT(src, TRAIT_WITCH))
@@ -996,6 +1000,9 @@
 
 		if((HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) ||	istype(user, /mob/living/carbon/human/species/familiar/fae)) && HAS_TRAIT(src, TRAIT_ANCIENT_HAG))
 			. += span_nicegreen("A true force of the fey, the mossmother speaks to this one closely.")
+
+		if(GLOB.church_election.is_vicar(src))
+			. += span_notice("<b>The acting head of the Church.</b>")
 
 		var/is_ruler = SSticker.rulermob == src
 		var/list/standing = list()
@@ -1309,7 +1316,7 @@
 		var/mob/living/living_examiner = isliving(examiner) ? examiner : null // TA EDIT
 		if(HAS_TRAIT(examiner, TRAIT_DUSTRUNNER))
 			heretic_text += "Fellow runner. The dust moves."
-		else if(living_examiner?.patron?.type == /datum/patron/inhumen/matthios)
+		else if(isliving(examiner) && living_examiner.patron?.type == /datum/patron/inhumen/matthios)
 			heretic_text += "A Guild runner, by the look of them."
 		else if(living_examiner?.job in GLOB.bathhouse_positions) // TA EDIT
 			heretic_text += "One of the Guild's runners. I know the signs."
@@ -1321,22 +1328,57 @@
 				heretic_text += " To share with. To take with. For all, and us."
 		else if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
 			heretic_text += "Fellow Free Man!"
-	else if((HAS_TRAIT(src, TRAIT_CABAL)))
+
+	else if(HAS_TRAIT(src, TRAIT_CABAL))
 		if(seer)
 			heretic_text += "A member of Zizo's cabal."
 			if(HAS_TRAIT(examiner, TRAIT_CABAL))
 				heretic_text += " May their ambitions not interfere with mine."
-	else if((HAS_TRAIT(src, TRAIT_HORDE)))
+		else if(HAS_TRAIT(examiner, TRAIT_CABAL))
+			heretic_text += "<span style='color:#AB2F2F'>A Rival for the Faithful.</span>" // TA EDIT
+
+	else if(HAS_TRAIT(src, TRAIT_HORDE))
 		if(seer)
 			heretic_text += "Hardened by Graggar's Rituals."
 			if(HAS_TRAIT(examiner, TRAIT_HORDE))
 				heretic_text += " Mine were a glorious memory."
-	else if((HAS_TRAIT(src, TRAIT_DEPRAVED)))
+		else if(HAS_TRAIT(examiner, TRAIT_HORDE))
+			heretic_text += "<span style='color:#B30303'>A Rival for Dominion.</span>" // TA EDIT
+
+	else if(HAS_TRAIT(src, TRAIT_DEPRAVED))
 		if(seer)
 			heretic_text += "Baotha's Touched."
 			if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
 				heretic_text += " She leads us to the greatest ends."
-
+		else if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
+			heretic_text += "<span style='color:#E91E63'>A Devotee of Delight.</span>" // TA EDIT
+	// TA EDIT start
+	else if(HAS_TRAIT(src, TRAIT_XYLIX))
+		if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
+			if(seer)
+				heretic_text += "Matthiosian."
+				heretic_text += " To share with. To take with. For all, and us."
+			else
+				heretic_text += "Fellow Free Man!"
+		else if(HAS_TRAIT(examiner, TRAIT_CABAL))
+			if(seer)
+				heretic_text += "A member of Zizo's cabal."
+				heretic_text += " May their ambitions not interfere with mine."
+			else
+				heretic_text += "<span style='color:#AB2F2F'>A Rival for the Faithful.</span>"
+		else if(HAS_TRAIT(examiner, TRAIT_HORDE))
+			if(seer)
+				heretic_text += "Hardened by Graggar's Rituals."
+				heretic_text += " Mine were a glorious memory."
+			else
+				heretic_text += "<span style='color:#B30303'>A Rival for Dominion.</span>"
+		else if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
+			if(seer)
+				heretic_text += "Baotha's Touched."
+				heretic_text += " She leads us to the greatest ends."
+			else
+				heretic_text += "<span style='color:#E91E63'>A Devotee of Delight.</span>"
+	// TA EDIT END
 	return heretic_text
 
 /// Same as get_heretic_text, but returns a simple symbol depending on the type of heretic!
@@ -1344,14 +1386,13 @@
 	var/heretic_text
 	if(HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 		return
-	if(HAS_TRAIT(src, TRAIT_FREEMAN) && HAS_TRAIT(examiner, TRAIT_FREEMAN))
+	if((HAS_TRAIT(src, TRAIT_FREEMAN) || HAS_TRAIT(src, TRAIT_XYLIX)) && HAS_TRAIT(examiner, TRAIT_FREEMAN)) //TA EDIT
 		heretic_text += "⚖️" //♠ is the original
-	//Defunct as of *fsalute changes, leaving here as a symbol reference.
-	else if(HAS_TRAIT(src, TRAIT_CABAL) && HAS_TRAIT(examiner, TRAIT_CABAL))
+	else if((HAS_TRAIT(src, TRAIT_CABAL) || HAS_TRAIT(src, TRAIT_XYLIX)) && HAS_TRAIT(examiner, TRAIT_CABAL)) //TA EDIT
 		heretic_text += "♦"
-	else if(HAS_TRAIT(src, TRAIT_HORDE) && HAS_TRAIT(examiner, TRAIT_HORDE))
+	else if((HAS_TRAIT(src, TRAIT_HORDE) || HAS_TRAIT(src, TRAIT_XYLIX)) && HAS_TRAIT(examiner, TRAIT_HORDE)) //TA EDIT
 		heretic_text += "♠"
-	else if(HAS_TRAIT(src, TRAIT_DEPRAVED) && HAS_TRAIT(examiner, TRAIT_DEPRAVED))
+	else if((HAS_TRAIT(src, TRAIT_DEPRAVED) || HAS_TRAIT(src, TRAIT_XYLIX)) && HAS_TRAIT(examiner, TRAIT_DEPRAVED)) //TA EDIT
 		heretic_text += "♥"
 	if((HAS_TRAIT(src, TRAIT_FEYTOUCHED) || HAS_TRAIT(src, TRAIT_FEYBOUND)) && (HAS_TRAIT(examiner, TRAIT_ANCIENT_HAG) || HAS_TRAIT(examiner, TRAIT_FEYTOUCHED) || HAS_TRAIT(examiner, TRAIT_FEYBOUND)))
 		heretic_text += "🌿"
