@@ -437,6 +437,9 @@
 /datum/config_entry/string/chat_announce_new_game
 	config_entry_value = null
 
+/datum/config_entry/string/chat_connection_log
+	config_entry_value = null
+
 
 /datum/config_entry/string/channel_announce_new_game_message
 	default = null

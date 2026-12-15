@@ -485,6 +485,9 @@ MINUTE_CLICK_LIMIT 400
 
 #CHANNEL_ANNOUNCE_NEW_GAME_MESSAGE A new round is beggining!!
 
+## Send BYOND joins and leaves to an admin-only TGS channel with this tag.
+#CHAT_CONNECTION_LOG game-connections
+
 ## Chat that in-game asay is relayed to, admins can reply there with the asay command
 #CHAT_ASAY asay
 
