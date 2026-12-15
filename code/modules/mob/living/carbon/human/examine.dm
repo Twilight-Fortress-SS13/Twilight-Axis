@@ -70,7 +70,7 @@
 	. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
 
 	if(user != src && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS) && HAS_TRAIT(user, TRAIT_ANTHRAXI))	// TA EDIT START
-		if(HAS_TRAIT_FROM(src, TRAIT_VAMPBITE, "bloodraider"))
+		if(HAS_TRAIT(src, TRAIT_VAMPBITE) && HAS_TRAIT(src, TRAIT_BLOODRAIDER))
 			if(isdarkelf(src))
 				. += span_alert("A blood-drinker. Our craft, bent into a thing that thirsts. I do not care for it.")
 				user.add_stress(/datum/stressevent/anthraxi_bloodraider)
