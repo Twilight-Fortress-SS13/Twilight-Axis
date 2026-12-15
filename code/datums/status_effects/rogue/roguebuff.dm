@@ -32,8 +32,8 @@
 	effectedstats = list(STATKEY_WIL = 1, STATKEY_LCK = 1)
 
 /atom/movable/screen/alert/status_effect/buff/altar_divine_favor
-	name = "Divine Favor"
-	desc = "The Ten have accepted my offering. I am blessed."
+	name = "Божественное благоволение" // TA EDIT
+	desc = "Десять приняли мое подношение. Я благословлен." // TA EDIT
 	icon_state = "stressvg"
 
 
