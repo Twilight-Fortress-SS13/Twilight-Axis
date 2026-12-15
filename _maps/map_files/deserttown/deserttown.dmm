@@ -3167,9 +3167,18 @@
 	},
 /area/rogue/indoors/town/garrison/desert)
 "aBn" = (
-/obj/effect/landmark/start/templar,
-/turf/open/floor/carpet/purple,
-/area/rogue/indoors/town/church/chapel)
+/mob/living/simple_animal/hostile/retaliate/rogue/dragon/broodmother{
+	faction = list("wolfs");
+	icon = 'icons/roguetown/mob/monster/cow.dmi';
+	icon_state = "piedcow";
+	icon_living = "piedcow";
+	icon_dead = "piedcow_dead";
+	name = "Odd Cow";
+	pixel_x = 2;
+	pixel_y = 2
+	},
+/turf/open/floor/rogue/sandbrick,
+/area/rogue/under/dungeon/desertarena)
 "aBo" = (
 /obj/structure/fluff/pillow/purple{
 	dir = 4;
@@ -10196,8 +10205,8 @@
 /area/rogue/under/dungeon/psydon_ages/age_500)
 "bKJ" = (
 /obj/structure/fluff/statue/noc{
-	pixel_x = -13;
-	pixel_y = 1
+	pixel_x = -14;
+	pixel_y = 3
 	},
 /obj/structure/fluff/walldeco/church/line{
 	dir = 8
@@ -10206,6 +10215,7 @@
 	pixel_x = 2;
 	pixel_y = -5
 	},
+/obj/structure/altar,
 /turf/open/floor/rogue/tile/moontile_dark,
 /area/rogue/indoors/town/church/chapel)
 "bKM" = (
@@ -16366,6 +16376,11 @@
 /obj/structure/fluff/railing/corner/north_east,
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/indoors/town/desert)
+"cIZ" = (
+/turf/closed/wall/mineral/rogue/decostone/long{
+	density = 0
+	},
+/area/rogue/indoors/town/church)
 "cJa" = (
 /obj/structure/table/finestone,
 /obj/machinery/light/rogue/candle/floorcandle/alt,
@@ -24255,8 +24270,8 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/desertdark)
 "dWS" = (
-/obj/structure/table/wood/poor,
-/obj/item/paper/scroll,
+/obj/machinery/light/rogue/candle,
+/obj/structure/table/wood/tablewood_blue,
 /obj/item/paper/scroll,
 /obj/item/natural/feather,
 /turf/open/floor/carpet/purple,
@@ -34336,14 +34351,6 @@
 	pixel_y = 0
 	},
 /obj/structure/rack/rogue/shelf,
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice{
-	pixel_x = 6;
-	pixel_y = 20
-	},
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarmead{
-	pixel_x = -1;
-	pixel_y = 9
-	},
 /obj/item/reagent_containers/glass/bottle/rogue/beer/saigamilk{
 	pixel_y = 46;
 	pixel_x = -5
@@ -54322,6 +54329,10 @@
 "iUz" = (
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/under/kingtomb)
+"iUA" = (
+/obj/machinery/light/rogue/candle/l,
+/turf/open/floor/rogue/wood/herringbone,
+/area/rogue/indoors/town/church/import)
 "iUB" = (
 /obj/effect/decal/edge/desert_gray{
 	dir = 4
@@ -58274,6 +58285,13 @@
 /obj/structure/plough,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/dungeon/buried_galleon)
+"jBW" = (
+/obj/structure/rack/rogue/shelf/biggest{
+	pixel_x = 0;
+	pixel_y = 21
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/church)
 "jBX" = (
 /obj/effect/decal/cleanable/blood/old{
 	icon_state = "floor5-old"
@@ -59446,6 +59464,12 @@
 	},
 /turf/open/floor/rogue/dunes,
 /area/rogue/outdoors/desertdeepwest/above)
+"jKZ" = (
+/obj/structure/roguemachine/churchvendor,
+/turf/closed/wall/mineral/rogue/decostone/mossy/blue/long{
+	dir = 1
+	},
+/area/rogue/indoors/town/church)
 "jLb" = (
 /obj/structure/rack/rogue,
 /obj/item/quiver/javelin/iron,
@@ -87119,13 +87143,8 @@
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/church)
 "onO" = (
-/obj/item/cushion/zybantine,
-/obj/machinery/light/rogue/candle,
-/obj/effect/landmark/start/templar{
-	dir = 8
-	},
-/turf/open/floor/carpet/purple,
-/area/rogue/indoors/town/church)
+/turf/open/floor/rogue/wood/herringbone,
+/area/rogue/indoors/town/church/import)
 "onQ" = (
 /obj/effect/decal/carpet/square{
 	pixel_y = 15;
@@ -96053,8 +96072,7 @@
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/bath/desert)
 "pJI" = (
-/obj/item/cushion/zybantine,
-/obj/effect/landmark/start/templar{
+/obj/structure/chair/wood/zybantine{
 	dir = 1
 	},
 /turf/open/floor/carpet/purple,
@@ -118370,12 +118388,12 @@
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/skeletoncrypt)
 "tpb" = (
-/obj/item/cushion/zybantine,
 /obj/machinery/light/rogue/candle,
-/obj/effect/landmark/start/templar{
-	dir = 4
+/obj/structure/closet/crate/chest{
+	pixel_x = 0;
+	pixel_y = 13
 	},
-/turf/open/floor/carpet/purple,
+/turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/church)
 "tpe" = (
 /obj/structure/rack/rogue/shelf{
@@ -126005,6 +126023,13 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/indoors/inq)
+"uxV" = (
+/obj/structure/rack/rogue/shelf{
+	pixel_x = 32;
+	pixel_y = 2
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/church)
 "uya" = (
 /obj/structure/mineral_door/wood{
 	locked = 1
@@ -131148,6 +131173,7 @@
 /area/rogue/indoors/town/tavern/desert)
 "vpV" = (
 /obj/structure/fluff/railing/border,
+/obj/effect/landmark/start/templar,
 /turf/open/floor/rogue/tile/moontile_bw,
 /area/rogue/indoors/town/church/chapel)
 "vpW" = (
@@ -136320,6 +136346,10 @@
 /obj/structure/curtain/magenta,
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/indoors/town/bath/desert)
+"wjG" = (
+/obj/structure/bookcase/random,
+/turf/open/floor/rogue/wood/herringbone,
+/area/rogue/indoors/town/church)
 "wjH" = (
 /obj/structure/bed/rogue/shit,
 /turf/open/floor/rogue/naturalstone/sandstone,
@@ -204728,7 +204758,7 @@ qVZ
 qVZ
 qVZ
 qVZ
-wPv
+aBn
 qVZ
 qVZ
 qVZ
@@ -205342,7 +205372,7 @@ vtX
 qVZ
 qVZ
 qqp
-wPv
+aBn
 qVZ
 qVZ
 isi
@@ -208462,7 +208492,7 @@ qVZ
 qVZ
 qVZ
 qVZ
-wPv
+aBn
 qVZ
 mxM
 jxg
@@ -208472,7 +208502,7 @@ jaA
 qVZ
 qVZ
 qVZ
-wPv
+aBn
 qVZ
 qVZ
 qVZ
@@ -463151,7 +463181,7 @@ kQN
 bGD
 nDb
 bKJ
-aBn
+wHb
 rrI
 mmp
 vIt
@@ -582328,8 +582358,8 @@ vTa
 vTa
 vTa
 vTa
-vTa
-dAX
+xPK
+pAl
 pAl
 tDJ
 tDJ
@@ -582640,12 +582670,12 @@ vTa
 vTa
 vTa
 vTa
-vTa
-dAX
-nwl
-nwl
-nwl
-nwl
+cLA
+tpb
+btw
+iUA
+onO
+onO
 dAX
 iXa
 mPN
@@ -582952,12 +582982,12 @@ vTa
 vTa
 vTa
 vTa
-xPK
-xPK
-nwl
-qWf
-qWf
-qWf
+cLA
+jBW
+btw
+onO
+onO
+onO
 tYi
 tXk
 wvv
@@ -583264,12 +583294,12 @@ vTa
 vTa
 vTa
 vTa
-cLA
-tpb
+jKZ
 vLm
-qWf
-nwl
-qWf
+btw
+onO
+onO
+onO
 msJ
 jyt
 jyt
@@ -583579,9 +583609,9 @@ vTa
 cLA
 dWS
 pJI
-qWf
-nwl
-qWf
+uxV
+uxV
+btw
 mdW
 inE
 inE
@@ -583889,11 +583919,11 @@ vTa
 vTa
 vTa
 dAX
-onO
-vLm
-qWf
-vWK
-qWf
+dAX
+cIZ
+cIZ
+cIZ
+cIZ
 xPK
 tDJ
 tDJ
@@ -584205,7 +584235,7 @@ nwl
 nwl
 nwl
 vWK
-qWf
+wjG
 cBL
 tjd
 fKD
