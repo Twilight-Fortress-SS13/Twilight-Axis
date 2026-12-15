@@ -133,6 +133,8 @@
 	if(eater.nutrition <= NUTRITION_LEVEL_HUNGRY && !HAS_TRAIT(eater, TRAIT_NOHUNGER) && !HAS_TRAIT(parent, TRAIT_BLESSED_FOOD_FAVOR_GIVEN))
 		ADD_TRAIT(parent, TRAIT_BLESSED_FOOD_FAVOR_GIVEN, TRAIT_GENERIC)
 		GLOB.church_favor.earn(2, "EORA - BLESSED ALMS")
+	// TA REMOVAL START
+	/*
 	if(eater == caster)
 		eater.visible_message(span_notice("The divine energy fizzles harmlessly around [caster]."))
 		return
