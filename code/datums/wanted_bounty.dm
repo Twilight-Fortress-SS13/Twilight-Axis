@@ -146,12 +146,13 @@
 	if(posted && H.has_flaw(/datum/charflaw/wanted))
 		to_chat(H, span_danger("You are wanted; you have a price on your head. Expect conflict to find you whether you seek it or not."))
 	else
-		to_chat(H, span_danger("You are playing an Antagonist role. By choosing to spawn as a Wretch, you are expected to actively create conflict with other players. Failing to play this role with the appropriate gravitas may result in punishment for Low Roleplay standards."))
+		to_chat(H, span_danger("Вы - отступник от мира сего, малый антагонист. Выбирая эту лимитированную роль, вы обязуетесь проявлять инициативу и вносить вклад в развитие событий раунда, руководствуясь особенностями своего подкласса, мотивацией персонажа и правилами проекта. Вы можете преследовать собственные цели, строить интриги, заключать сделки, искать союзников, противодействовать другим персонажам или создавать иные ролевые ситуации. От вас не требуется обязательное создание конфликтов или применение насилия. Однако намеренное бездействие, изоляция от событий раунда и занятие исключительно той деятельностью, которой можно заниматься на обычных ролях, не соответствуют ожиданиям от роли Изгоя (Wretch).")) //TA EDIT
 
 /datum/wanted_bounty/wretch/optional
 	opt_in_question = "Wanted"
 	opt_in_prompt = "Were you outed with a price on your head?"
 	opt_in_options = list("Yes", "No")
+	opt_in_trait = TRAIT_OUTLAW
 
 /datum/wanted_bounty/bandit
 	preset_severity_var = "preset_bounty_severity_b_key"
