@@ -46,7 +46,7 @@
 			apply_status_effect(/datum/status_effect/debuff/bleedingworst)
 
 /mob/living/proc/handle_blood()
-	if((bodytemperature <= TCRYO) || HAS_TRAIT(src, TRAIT_HUSK)) //cryosleep or husked people do not pump the blood.
+	if(HAS_TRAIT(src, TRAIT_HUSK)) // TA EDIT
 		return
 
 	blood_volume = min(blood_volume, BLOOD_VOLUME_MAXIMUM)
@@ -100,7 +100,7 @@
 
 // Takes care blood loss and regeneration
 /mob/living/carbon/handle_blood()
-	if((bodytemperature <= TCRYO) || HAS_TRAIT(src, TRAIT_HUSK)) //cryosleep or husked people do not pump the blood.
+	if(HAS_TRAIT(src, TRAIT_HUSK)) // TA EDIT
 		return
 
 	blood_volume = min(blood_volume, BLOOD_VOLUME_MAXIMUM)

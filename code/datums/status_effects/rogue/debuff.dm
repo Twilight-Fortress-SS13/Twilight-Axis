@@ -204,16 +204,22 @@
 	needs_processing = FALSE
 
 /datum/status_effect/debuff/bleeding/on_apply() //mistwalker shitcode, scaling buff as they bleed out
-	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END) && !HAS_TRAIT(owner, TRAIT_HAROFENGI)) // TA EDIT START
 		return ..()
-	owner.apply_status_effect(/datum/status_effect/buff/journey_ending)
-	return ..()
+	if (HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+		owner.apply_status_effect(/datum/status_effect/buff/journey_ending)
+	if (HAS_TRAIT(owner, TRAIT_HAROFENGI))
+		owner.apply_status_effect(/datum/status_effect/buff/harofengi_t1)
+	return ..() // TA EDIT END
 
 /datum/status_effect/debuff/bleeding/on_remove()
-	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END) && !HAS_TRAIT(owner, TRAIT_HAROFENGI)) // TA EDIT START
 		return ..()
-	owner.remove_status_effect(/datum/status_effect/buff/journey_ending)
-	return ..()
+	if (HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+		owner.remove_status_effect(/datum/status_effect/buff/journey_ending)
+	if (HAS_TRAIT(owner, TRAIT_HAROFENGI))
+		owner.remove_status_effect(/datum/status_effect/buff/harofengi_t1)
+	return ..() // TA EDIT END
 
 /atom/movable/screen/alert/status_effect/debuff/bleedingt1
 	name = "Dizzy"
@@ -228,16 +234,22 @@
 	needs_processing = FALSE
 
 /datum/status_effect/debuff/bleedingworse/on_apply()
-	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END) && !HAS_TRAIT(owner, TRAIT_HAROFENGI)) // TA EDIT START
 		return ..()
-	owner.apply_status_effect(/datum/status_effect/buff/journey_end)
-	return ..()
+	if (HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+		owner.apply_status_effect(/datum/status_effect/buff/journey_end)
+	if (HAS_TRAIT(owner, TRAIT_HAROFENGI))
+		owner.apply_status_effect(/datum/status_effect/buff/harofengi_t2)
+	return ..() // TA EDIT END
 
 /datum/status_effect/debuff/bleedingworse/on_remove()
-	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END) && !HAS_TRAIT(owner, TRAIT_HAROFENGI)) // TA EDIT START
 		return ..()
-	owner.remove_status_effect(/datum/status_effect/buff/journey_end)
-	return ..()
+	if (HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+		owner.remove_status_effect(/datum/status_effect/buff/journey_end)
+	if (HAS_TRAIT(owner, TRAIT_HAROFENGI))
+		owner.remove_status_effect(/datum/status_effect/buff/harofengi_t2)
+	return ..() // TA EDIT END
 
 /atom/movable/screen/alert/status_effect/debuff/bleedingt2
 	name = "Faint"
@@ -252,16 +264,22 @@
 	needs_processing = FALSE
 
 /datum/status_effect/debuff/bleedingworst/on_apply()
-	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END) && !HAS_TRAIT(owner, TRAIT_HAROFENGI)) // TA EDIT START
 		return ..()
-	owner.apply_status_effect(/datum/status_effect/buff/journey_end_final)
-	return ..()
+	if (HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+		owner.apply_status_effect(/datum/status_effect/buff/journey_end_final)
+	if (HAS_TRAIT(owner, TRAIT_HAROFENGI))
+		owner.apply_status_effect(/datum/status_effect/buff/harofengi_t3)
+	return ..() // TA EDIT END
 
 /datum/status_effect/debuff/bleedingworst/on_remove()
-	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END) && !HAS_TRAIT(owner, TRAIT_HAROFENGI)) // TA EDIT START
 		return ..()
-	owner.remove_status_effect(/datum/status_effect/buff/journey_end_final)
-	return ..()
+	if (HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+		owner.remove_status_effect(/datum/status_effect/buff/journey_end_final)
+	if (HAS_TRAIT(owner, TRAIT_HAROFENGI))
+		owner.remove_status_effect(/datum/status_effect/buff/harofengi_t3)
+	return ..() // TA EDIT END
 
 /atom/movable/screen/alert/status_effect/debuff/bleedingt3
 	name = "Drained"
@@ -993,6 +1011,8 @@
 	name = "Lost Hood"
 	desc = "The sacred hood is lost. I feel frail and sapped without it."
 
+//TA EDIT
+
 ///////////////////////
 /// CLIMBING STUFF ///
 /////////////////////
@@ -1137,6 +1157,24 @@
 	name = "Vampyrebiten"
 	desc = "You are feeling something... Interesting.."
 	icon_state = "acid"
+
+//TA EDIT
+/datum/status_effect/debuff/impure_vitae
+	id = "impurevitae"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/impure_vitae
+	effectedstats = list(STATKEY_CON = -1, STATKEY_INT = -1)
+	duration = 1 MINUTES
+
+/datum/status_effect/debuff/impure_vitae/on_apply()
+	. = ..()
+	owner.add_stress(/datum/stressevent/high)
+
+/datum/status_effect/debuff/impure_vitae/on_remove()
+	owner.remove_stress(/datum/stressevent/high)
+
+/atom/movable/screen/alert/status_effect/debuff/impure_vitae
+	name = "Invigorated"
+	desc = "AGH.. My heart is hurt... My head... This sinful soul stirs my thoughts and body in sin.."
 
 /datum/status_effect/debuff/joybringer_druqks
 	id = "joybringer_druqks"

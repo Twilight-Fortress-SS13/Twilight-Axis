@@ -10,13 +10,14 @@
 		/datum/class_choice/steppesman_archetype,
 		/datum/class_choice/steppesman_mask,
 	)
-	cmode_music = 'sound/music/combat_steppe.ogg'
+	cmode_music = sound("sound/music/combat_steppe.ogg")
 	subclass_languages = list(/datum/language/aavnic)
+//	horse = /mob/living/simple_animal/hostile/retaliate/rogue/saiga/tame/saddled TA EDIT cuz of saddleborn virtue
 	extra_context = "This subclass has 4 loadouts with various stats, skills & equipment."
 	subclass_skills = list(
 	//Universal skills
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
-		/datum/skill/misc/riding = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/riding = SKILL_LEVEL_EXPERT,  // TA EDIT JOURNEYMAN —> EXPERT
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/crafting = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/tanning = SKILL_LEVEL_APPRENTICE,
@@ -25,9 +26,10 @@
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 	)
-	subclass_virtues = list(
+	subclass_virtues = list(  //TA ADDITION
 		/datum/virtue/utility/riding
 	)
+
 
 /datum/outfit/job/roguetown/mercenary/steppesman/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -55,7 +57,7 @@
 		"Szabrista - sabre Veteran" = list( //Tl;dr - medium armor class for Mount and Blade larpers who still get a saiga. Akin to Vaquero with specific drip.
 			"skills" = list(
 				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
-				/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/combat/shields = SKILL_LEVEL_EXPERT, // TA EDIT
 				/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN,
 				/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 				/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
@@ -80,14 +82,14 @@
 			"backl" = /obj/item/rogueweapon/shield/iron/steppesman,
 			"beltl" = /obj/item/rogueweapon/scabbard/sword,
 			"l_hand" = /obj/item/rogueweapon/sword/sabre/steppesman,
-			"neck" = /obj/item/clothing/neck/roguetown/chaincoif,
+			"neck" = /obj/item/clothing/neck/roguetown/chaincoif/full, // TA EDIT
 			"desc" = "The Szabristas are the elites of the southern steppes, veterans of conflict across the realm. Outfitted with a shashka and shield, these warriors sacrifice their swiftness for armor and civilized respect.",
 		),
 		"Árkász - Elite Sapper" = list( //Tl;dr - medium armor sappers with less mobility in exchange for their different statblock and equipment.
 			"skills" = list(
 				/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN,
-				/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/combat/shields = SKILL_LEVEL_EXPERT, // TA EDIT
 				/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
 				/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
@@ -98,7 +100,7 @@
 				/datum/skill/craft/traps = SKILL_LEVEL_JOURNEYMAN, //Ditto
 			),
 			"stats" = list(
-				STATKEY_STR = 2, //Statblock prone to revision. Probably will be revised. Currently weighted for 7 points and not 9.
+				STATKEY_STR = 3, // TA EDIT //Statblock prone to revision. Probably will be revised. Currently weighted for 7 points and not 9.
 				STATKEY_WIL = 3,
 				STATKEY_CON = 2,
 				STATKEY_PER = 2,
@@ -113,7 +115,7 @@
 			"wrists" = /obj/item/clothing/wrists/roguetown/bracers,
 			"backl" = /obj/item/rogueweapon/shield/iron/steppesman,
 			"l_hand" = /obj/item/rogueweapon/stoneaxe/battle/steppesman,
-			"neck" = /obj/item/clothing/neck/roguetown/chaincoif,
+			"neck" = /obj/item/clothing/neck/roguetown/chaincoif/full, // TA EDIT
 			"desc" = "The Árkászi are frontline sappers specialized in sowing chaos and confusion in tandem with the Szabristas, focused on raw strength and will over the company's swordsmen and archers.",
 		),
 		"Druzhina - Light Archer" = list( //Tl;dr - light armor class for Tatar-style archery. Has 'Druzhina' as a name cus czech/polish influence, couldn't think of better one.

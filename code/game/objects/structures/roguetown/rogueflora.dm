@@ -28,7 +28,18 @@
 		. += span_info("Hit it with a blunt weapon to knock acorns loose, which can be used to feed pigs.")
 
 /obj/structure/flora/roguetree/attack_right(mob/user)
-	handle_special_items_retrieval(user, src)
+	if(user.mind && isliving(user))
+		if(user.mind.special_items && user.mind.special_items.len)
+			var/item = input(user, "What will I take?", "STASH") as null|anything in user.mind.special_items
+			if(item)
+				if(user.Adjacent(src))
+					if(user.mind.special_items[item])
+						var/path2item = user.mind.special_items[item]
+						user.mind.special_items -= item
+						var/obj/item/I = new path2item(user.loc)
+						user.mind.tat_apply_special_item_sale_lock(item, I) //Twilight Axis Edit - TAT
+						user.put_in_hands(I)
+			return
 
 /obj/structure/flora/roguetree/attackby(obj/item/I, mob/living/user, params)
 	if(type == /obj/structure/flora/roguetree && try_knock(user))
@@ -837,7 +848,18 @@
 	var/random_mush_zone = TRUE
 
 /obj/structure/flora/rogueshroom/attack_right(mob/user)
-	handle_special_items_retrieval(user, src)
+	if(user.mind && isliving(user))
+		if(user.mind.special_items && user.mind.special_items.len)
+			var/item = input(user, "What will I take?", "STASH") as null|anything in user.mind.special_items
+			if(item)
+				if(user.Adjacent(src))
+					if(user.mind.special_items[item])
+						var/path2item = user.mind.special_items[item]
+						user.mind.special_items -= item
+						var/obj/item/I = new path2item(user.loc)
+						user.mind.tat_apply_special_item_sale_lock(item, I) //Twilight Axis Edit - TAT
+						user.put_in_hands(I)
+			return
 
 /obj/structure/flora/rogueshroom/Initialize(mapload)
 	. = ..()

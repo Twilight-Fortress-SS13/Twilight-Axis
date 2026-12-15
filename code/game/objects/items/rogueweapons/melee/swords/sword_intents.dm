@@ -528,3 +528,15 @@
 	damfactor = 2.17	//Base damage of 15
 	max_intent_damage = 16 //Never better than ANY real sword
 	min_intent_damage = 7.5	//I've decided after testing that even with the big sharpness buff you'll still get cucked out of your damage pretty fast. This is a stopgap that leaves you at ~50% minimum damage.
+
+/datum/intent/sword/cut/zwei/greatsword // TA EDIT START
+	damfactor = 1.2
+	penfactor = PEN_LIGHT
+
+/datum/intent/sword/cut/zwei/cleave/greatsword
+	damfactor = 1.1
+	penfactor = PEN_LIGHT
+
+/datum/intent/sword/cut/zwei/sweep/greatsword
+	damfactor = 1.2
+	penfactor = PEN_LIGHT // TA EDIT END

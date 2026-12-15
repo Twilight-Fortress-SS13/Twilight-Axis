@@ -202,4 +202,18 @@
 				used = list('sound/vo/wolfwhistle1.ogg', 'sound/vo/wolfwhistle2.ogg')
 			if("iwhistle")
 				used = list('sound/vo/impresswhistle1.ogg', 'sound/vo/impresswhistle2.ogg')
+
+			//MODULAR TWILIGHT AXIS
+			if("softmoan")
+				used = list('modular_twilight_axis/sound/misc/vo/female/gen/softmoan.ogg')
+			if("moan")
+				used = list('modular_twilight_axis/sound/misc/vo/female/gen/moan.ogg')
+			if("lmeow")
+				used = list('modular_twilight_axis/sound/misc/vo/lmeow1.ogg', 'modular_twilight_axis/sound/misc/vo/lmeow2.ogg', 'modular_twilight_axis/sound/misc/vo/lmeow3.ogg', 'modular_twilight_axis/sound/misc/vo/lmeow4.ogg', 'modular_twilight_axis/sound/misc/vo/lmeow5.ogg',)
+			if("cpurr")
+				used = list('modular_twilight_axis/sound/misc/vo/cpurr.ogg')
+			if("hag_cackle")
+				used = list('sound/hag/hag_cackles_short.ogg')
+			if("hag_laugh")
+				used = list('sound/hag/hag_cackles.ogg')
 	return used

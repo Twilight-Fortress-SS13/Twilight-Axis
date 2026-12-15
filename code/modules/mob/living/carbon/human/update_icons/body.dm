@@ -1,73 +1,50 @@
 //! Module for rendering the base naked body of a human.
 
 /// Core function for rendering the body, based on all of our bodyparts layering together.
-/mob/living/carbon/human/update_body_parts(force_redraw = FALSE)
-	// TODO: These should use a cancellable signal
-	var/datum/component/ooze_color_shift/color_shift = GetComponent(/datum/component/ooze_color_shift)
+/mob/living/carbon/human/update_body_parts(redraw = FALSE, force_redraw = FALSE)
+	redraw = redraw || force_redraw
+	var/datum/component/ooze_color_shift/color_shift = GetComponent(/datum/component/ooze_color_shift) // TA EDIT START
 	if(color_shift?.shifting)
 		color_shift.update_shift_colors()
 		var/datum/component/amorphous_landing/landing = GetComponent(/datum/component/amorphous_landing)
 		if(landing?.is_landing)
 			return
-
-	// We cache our appearance to reduce churn, building our own key based on everything we might have to rerender.
-	// force_redraw allows us to skip this in cases where we have to redraw due to external circumstances.
-	var/oldkey = icon_render_key
-	icon_render_key = generate_icon_render_key()
-	if(oldkey == icon_render_key && !force_redraw)
-		return
-
-	// TODO: Again, signal
-	if(color_shift?.shifting)
 		color_shift.clear_visuals()
-		force_redraw = TRUE
+		redraw = TRUE // TA EDIT END
+	var/hiden = FALSE //used to tell if we should hide boobs, basically
+	if(wear_armor && (wear_armor.flags_inv & HIDEBOOB))
+		hiden = TRUE
+	else if(wear_shirt && (wear_shirt.flags_inv & HIDEBOOB))
+		hiden = TRUE
+	else if(cloak && (cloak.flags_inv & HIDEBOOB))
+		hiden = TRUE
 
-	// Let's get started, merk the old overlay.
-	remove_overlay(BODYPARTS_LAYER)
-
-	// This causes the limb to update internal state in preparation for render, but does not render anything yet.
+	var/list/part_keys = list()
 	for(var/obj/item/bodypart/BP as anything in bodyparts)
 		BP.update_limb()
+		part_keys += "[BP.get_cache_key(BP.body_zone == BODY_ZONE_CHEST ? hiden : FALSE)]-[obscured_flags]"
+	var/new_key = jointext(part_keys, "|")
+	if(!redraw && new_key == icon_render_key)
+		return
+	icon_render_key = new_key
 
-	// We may have cached this render_key's state before, so we can reload from that saved state.
-	if(!force_redraw)
-		if(limb_icon_cache[icon_render_key])
-			load_limb_from_cache()
-			return
-
-	// Otherwise, we have to redraw.
 	var/list/new_limbs = list()
+	for(var/i in 1 to length(bodyparts))
+		var/obj/item/bodypart/BP = bodyparts[i]
+		var/limb_key = part_keys[i]
+		var/list/limb_overlays = !redraw && limb_icon_cache[limb_key]
+		if(!limb_overlays)
+			limb_overlays = BP.get_limb_icon(hideaux = (BP.body_zone == BODY_ZONE_CHEST) ? hiden : FALSE)
+			if(isooze(src))
+				for(var/image/limb_alpha in limb_overlays)
+					limb_alpha.alpha = 180
+			if(!color_shift?.shifting) // TA EDIT
+				limb_icon_cache[limb_key] = limb_overlays // TA EDIT
+		new_limbs += limb_overlays
 
-	// This is the actual redraw loop, getting each limb icon and stuffing it into a list.
-	for(var/obj/item/bodypart/BP as anything in bodyparts)
-		if(BP.name == BODY_ZONE_CHEST)
-			var/hideaux = FALSE // used to tell if we should hide boobs, basically
-			if(wear_armor)
-				var/obj/item/I = wear_armor
-				if(I.flags_inv & HIDEBOOB)
-					hideaux = TRUE
-			if(wear_shirt)
-				var/obj/item/I = wear_shirt
-				if(I.flags_inv & HIDEBOOB)
-					hideaux = TRUE
-			if(cloak)
-				var/obj/item/I = cloak
-				if(I.flags_inv & HIDEBOOB)
-					hideaux = TRUE
-			new_limbs += BP.get_limb_icon(hideaux = hideaux)
-		else
-			new_limbs += BP.get_limb_icon()
-
-	// TODO: This should either be a species helper, or part of limb icon code with special ooze limbs.
-	if(isooze(src))
-		for(var/image/limb_alpha in new_limbs)
-			limb_alpha.alpha = 180
-
-	// We use our new appearance list as our new BODYPARTS_LAYER.
+	remove_overlay(BODYPARTS_LAYER)
 	if(length(new_limbs))
 		overlays_standing[BODYPARTS_LAYER] = new_limbs
-		if(!color_shift?.shifting)
-			limb_icon_cache[icon_render_key] = new_limbs
 
 	apply_overlay(BODYPARTS_LAYER)
 	update_damage_overlays()

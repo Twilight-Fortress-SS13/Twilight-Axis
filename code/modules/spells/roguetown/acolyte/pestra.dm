@@ -460,6 +460,8 @@
 	var/static/mutable_appearance/rotten = mutable_appearance('icons/roguetown/mob/rotten.dmi', "rotten")
 
 /datum/status_effect/buff/infestation/on_apply()
+	if(owner.stat == DEAD)
+		return FALSE
 	. = ..()
 	var/mob/living/target = owner
 	to_chat(owner, span_danger("I am suddenly surrounded by a cloud of bugs!"))

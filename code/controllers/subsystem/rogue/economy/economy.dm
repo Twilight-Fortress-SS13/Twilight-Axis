@@ -177,6 +177,7 @@ SUBSYSTEM_DEF(economy)
 		return FALSE
 	var/chosen_path = pick(eligible)
 	var/datum/economic_event/E = new chosen_path()
+	E.ta_apply_realm_flavor() // TA EDIT
 	E.day_started = ECONOMY_DAY
 	E.day_expires = ECONOMY_DAY + E.duration_days
 	GLOB.active_economic_events += E
@@ -318,6 +319,7 @@ SUBSYSTEM_DEF(economy)
 /datum/controller/subsystem/economy/proc/post_standing_order(datum/standing_order/O, datum/economic_region/region)
 	O.name = O.generate_name(region)
 	O.description = O.generate_description(region)
+	O.ta_apply_realm_flavor(region) // TA EDIT
 	O.day_issued = ECONOMY_DAY
 	O.day_expires = ECONOMY_DAY + STANDING_ORDER_DURATION
 	O.total_payout = compute_order_payout(O)
@@ -594,3 +596,66 @@ SUBSYSTEM_DEF(economy)
 	else
 		to_chat(user, span_notice("The royal stockpile no longer buys [D.name]."))
 	return TRUE
+
+/datum/economic_event/proc/ta_apply_realm_flavor() // TA EDIT START
+	if(ta_economy_default_azurian_labels())
+		return
+	var/current_name = uppertext(name)
+	switch(current_name)
+		if("WHEAT BLIGHT")
+			name = "GRAIN BLIGHT"
+			if(ta_economy_al_ashur_labels())
+				description = "A black rot has crept through the grain stores of oasis granaries and caravan depots."
+			else if(ta_economy_rockhill_labels())
+				description = "A black rot has crept through the grain stores of the Rockhill farms and granaries."
+			else
+				description = "A black rot has crept through the realm's grain stores and granaries."
+		if("SALT-MINE FLOODING")
+			if(ta_economy_al_ashur_labels())
+				name = "SALT-PAN FLOODING"
+				description = "Brackish groundwater has broken through the salt workings, drowning the lower beds and spoiling the pans."
+			else
+				name = "SALT WORKS FLOODING"
+				description = "Groundwater has broken through the salt workings, drowning the lower galleries and spoiling the stores."
+		if("DAIRY SURPLUS")
+			name = "DAIRY SURPLUS"
+			description = "A mild season has flooded the markets with butter and cheese, driving prices below the usual tally."
+		if("TANNERS' PLAGUE")
+			name = "TANNERS' PLAGUE"
+			description = "A skin-rotting sickness has forced the tanneries to dump half-cured hides for burning."
+		if("FOREIGN PIG-IRON GLUT")
+			name = "FOREIGN PIG-IRON GLUT"
+			description = "Foreign factors have dumped surplus ore and pig-iron on the open market. Wagons of iron, copper, and tin roll in below cost."
+		if("UNSEASONAL FUR")
+			name = "UNSEASONAL FUR"
+			description = "Trappers report massive herds migrating through the borderlands - pelts pile in the warehouses."
+		if("SALT CARAVAN ARRIVES")
+			name = "SALT CARAVAN ARRIVES"
+			description = "A distant caravan has rolled in with wagons of salt - prices fall until the reserves clear."
+		if("CIDERING SEASON")
+			if(ta_economy_al_ashur_labels())
+				name = "OASIS FRUIT GLUT"
+				description = "The oasis presses and bazaar stalls groan under a glut of fruit. Vendors dump the excess at any price."
+			else if(ta_economy_rockhill_labels())
+				name = "CIDERING SEASON"
+				description = "The Rockhill presses groan under a glut of fruit. Vendors dump the excess at any price."
+			else
+				name = "ORCHARD SURPLUS"
+				description = "The orchard presses groan under a glut of fruit. Vendors dump the excess at any price."
+
+/datum/standing_order/proc/ta_apply_realm_flavor(datum/economic_region/region)
+	if(ta_economy_default_azurian_labels())
+		return
+	if(!description)
+		return
+	if(findtext(description, "Lord Harlause"))
+		if(ta_economy_al_ashur_labels())
+			description = replacetext(description, "Lord Harlause", "A palace household")
+		else
+			description = replacetext(description, "Lord Harlause", "A noble house")
+		description = replacetext(description, "His house", "Their house")
+	if(ta_economy_al_ashur_labels())
+		description = replacetext(description, "the guild elders", "the caravan elders")
+		description = replacetext(description, "The guild elders", "The caravan elders")
+		description = replacetext(description, "a jeweler at", "a jeweler of")
+		description = replacetext(description, "A jeweler at", "A jeweler of") // TA EDIT END

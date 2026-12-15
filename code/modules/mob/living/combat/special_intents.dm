@@ -16,6 +16,10 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 	var/mob/living/howner
 	var/atom/movable/iparent
 
+	var/special_armor_penetration = null // TA EDIT START
+	var/special_standard_penetration = FALSE
+	var/special_integrity_factor = 1 // TA EDIT END
+
 	/// The main place where we can draw out the pattern. Every tile entry is a list with two numbers.
 	/// The origin (0,0) is one step forward from the dir the owner is facing.
 	/// This is abstract, and can be modified, though it's best done before _create_grid().
@@ -30,6 +34,7 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 
 	/// The list of turfs the grid will be drawn on and
 	var/list/affected_turfs
+	var/use_doafter = FALSE // TA EDIT
 
 	/// Whether our howner needs to be wielding the weapon. DO NOT USE THIS FOR ESOTERIC SPECIALS WITHOUT A MOB (TRAPS, ETC)
 	var/requires_wielding = FALSE
@@ -112,15 +117,25 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 		to_chat(src, span_warning(pick("I use the ancient technique... of nearly falling over..", "I muster all of my strength... and forgot what I was doing..", "I trip and stumble while wildly flailing around..", "I focus... and... feel too hungry to do so..", "I... feel suddenly very... what is stupid..?", "I focus... but the concept slipped my mind..")))
 		return
 	face_atom(target)
-	var/obj/item/rogueweapon/W = get_active_held_item()
+	var/obj/item/W = get_active_held_item() // TA EDIT
 	var/datum/special_intent/active_special
 	var/skill_level = SKILL_LEVEL_NONE
-	if(istype(W) && W.special)
-		if(W.obj_broken)
-			to_chat(src, span_warning("The weapon is in no state to be used like this!"))
-			return
-		active_special = W.get_special()
-		skill_level = get_wskill(W)
+	if(istype(W, /obj/item/rogueweapon)) // TA EDIT
+		var/obj/item/rogueweapon/RW = W // TA EDIT
+		if(RW.special)
+			if(RW.obj_broken)
+				to_chat(src, span_warning("The weapon is in no state to be used like this!"))
+				return
+			active_special = RW.get_special() // TA EDIT
+			skill_level = get_wskill(RW) // TA EDIT
+	else if(istype(W, /obj/item/gun/ballistic/revolver/grenadelauncher/bow)) // TA EDIT
+		var/obj/item/gun/ballistic/revolver/grenadelauncher/bow/B = W // TA EDIT
+		if(B.special)
+			if(B.obj_broken)
+				to_chat(src, span_warning("The weapon is in no state to be used like this!"))
+				return
+			active_special = B.special // TA EDIT
+			skill_level = get_skill_level(/datum/skill/combat/bows) // TA EDIT
 	else if(!W)
 		active_special = unarmed_special
 		skill_level = get_skill_level(/datum/skill/combat/unarmed)
@@ -162,6 +177,8 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 	if(!isliving(user) && !ismovableatom(parent))
 		CRASH("Special intent called with non-living parent AND non-movable atom source.")
 
+	if(user && (user.stat || !(user.mobility_flags & MOBILITY_STAND) || !(user.mobility_flags & MOBILITY_MOVE))) // TA EDIT
+		return FALSE
 	if(howner != user)
 		if(howner)
 			UnregisterSignal(howner, COMSIG_QDELETING)
@@ -177,12 +194,14 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 			click_loc = get_turf(target)
 		if(!click_loc)
 			CRASH("Special intent with clickloc called on something that has no valid turf. Potentially used at the map's edge?")
-	process_attack()
+	return process_attack() // TA EDIT
 
 ///Main pipeline. Note that _delay() calls post_delay() after a timer.
 /datum/special_intent/proc/process_attack()
 	SHOULD_CALL_PARENT(TRUE)
 
+	if(!_do_after()) // TA EDIT
+		return FALSE // TA EDIT
 	_add_log()
 	_reset()
 	affected_turfs = alist()
@@ -190,6 +209,7 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 	on_create()
 	_manage_grid()
 	apply_cooldown(cooldown)
+	return TRUE // TA EDIT
 
 /// Completely indulgent proc cus I just want to see default process_attack() have no custom code
 /datum/special_intent/proc/_add_log()
@@ -197,6 +217,13 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 		howner.log_message(span_danger("Used the Special [name]."), LOG_ATTACK)
 	else
 		log_admin("[name] Special was deployed.")
+
+/datum/special_intent/proc/_do_after() // TA EDIT START
+	if(!use_doafter)
+		return TRUE
+	if(!howner || QDELETED(howner))
+		return FALSE
+	return do_after(howner, use_doafter, TRUE, howner, same_direction = TRUE) // TA EDIT END
 
 /// Checks if the range & z levels are valid, along with other reqs. Best handled by external sources just like the cost.
 /// Really only usable with use_clickloc, as otherwise the Special will be anchored to the source on the same plane anyway.
@@ -208,6 +235,8 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 	return TRUE
 
 /datum/special_intent/proc/check_reqs(mob/living/carbon/human/user, obj/item/I)
+	if(user && (user.stat || !(user.mobility_flags & MOBILITY_STAND) || !(user.mobility_flags & MOBILITY_MOVE))) // TA EDIT
+		return FALSE // TA EDIT
 	if(requires_wielding)
 		if(!length(I.gripped_intents) || !I.gripped_intents)	// We have no gripped intents at all
 			to_chat(user, span_warning("This weapon cannot use this Special at all. I should probably tell the Gods (coders)"))
@@ -372,17 +401,28 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 ///Targets with no armor will always take damage, even if no_pen is set.
 ///!This proc is inherently tied to iparent as a rogueweapon type!
 ///!Do NOT use this for generic "magic" type of damage or if it's called from an obj like a trap!
-/datum/special_intent/proc/apply_generic_weapon_damage(mob/living/target, dam, d_type, zone, bclass, no_pen = FALSE, full_pen = FALSE)
+/datum/special_intent/proc/apply_generic_weapon_damage(mob/living/target, dam, d_type, zone, bclass, no_pen = FALSE, full_pen = FALSE, armor_only = FALSE) // TA EDIT
 	if(!istype(iparent, /obj/item/rogueweapon))
 		return
 	var/obj/item/rogueweapon/W = iparent
+	if(armor_only) // TA EDIT START
+		if(special_standard_penetration && (cancelled || !ta_melee_ready(howner, W)))
+			return
+		if(!QDELETED(target) && !HAS_TRAIT(target, "ethereal"))
+			target.run_armor_check(zone, d_type, damage = dam, used_weapon = W, armor_penetration = PEN_NONE, blade_dulling = bclass, intdamfactor = 1, no_debuff = TRUE)
+		return
+	if(special_standard_penetration)
+		return ta_melee_damage(target, W, dam, d_type, zone, bclass, no_pen, full_pen) // TA EDIT END
 	var/msg = ("<font color = '#c2663c'>[name] strikes [target] in the [span_combatsecondarybp(parse_zone(zone))]!")
 	if(ishuman(target))
 		var/mob/living/carbon/human/HT = target
 		var/obj/item/bodypart/affecting = HT.get_bodypart(zone)
 		if(!affecting)
 			affecting = HT.get_bodypart(BODY_ZONE_CHEST)//fallback for if we're targeting a missing limb
-		var/armor_block = HT.run_armor_check(zone, d_type, 0, damage = dam, used_weapon = W, armor_penetration = (no_pen ? PEN_NONE : 0))
+		var/armor_penetration = no_pen ? PEN_NONE : 0 // TA EDIT START
+		if(!isnull(special_armor_penetration))
+			armor_penetration = special_armor_penetration
+		var/armor_block = HT.run_armor_check(zone, d_type, 0, damage = dam, used_weapon = W, armor_penetration = armor_penetration) // TA EDIT END
 		if(full_pen)
 			armor_block = 0		//You block NOTHING, sir!
 		if(HT.apply_damage(dam, W.damtype, affecting, armor_block))
@@ -472,7 +512,7 @@ SPECIALS START HERE
 
 /datum/special_intent/side_sweep
 	name = "Distracting Swipe"
-	desc = "Swings at your primary flank in a distracting fashion. Anyone caught in it will be exposed for a short while. Aims for the targeted zone."
+	desc = "Размашистый удар со стороны ведущей руки. На 4 секунды нарушает защиту пораженных противников. Требует двуручного хвата. Удар направлен в выбранную часть тела." // TA EDIT
 	tile_coordinates = list(list(0,0), list(1,0), list(1,-1))	//L shape that hugs our -right- flank.
 	mirror_coordinates = list(list(0,0), list(-1,0), list(-1,-1))
 	post_icon_state = "sweep_fx"
@@ -504,7 +544,7 @@ SPECIALS START HERE
 
 /datum/special_intent/shin_swipe
 	name = "Shin Prod"
-	desc = "A hasty attack at the legs, extending ourselves. Slows down the opponent if hit. Always targets the legs."
+	desc = "Быстрый взмах по ногам противников перед собой. Замедляет их на 5 секунд, затрудняет передвижение и делает уязвимыми на 3 секунды. Удар всегда направлен в ноги." // TA EDIT
 	tile_coordinates = list(list(0,0), list(1,0), list(-1,0))
 	post_icon_state = "sweep_fx"
 	sfx_post_delay = 'sound/combat/shin_swipe.ogg'
@@ -532,7 +572,7 @@ SPECIALS START HERE
 
 /datum/special_intent/piercing_lunge
 	name = "Piercing Lunge"
-	desc = "A planned thrust forward, extending ourselves. Pierces our enemy's armor and knocks the wind from them. Aims for the targeted zone."
+	desc = "Колющий выпад вперед, игнорирующий броню противника. Истощает его выносливость и делает уязвимым на 3 секунды. Удар направлен в выбранную часть тела." // TA EDIT
 	tile_coordinates = list(list(0,0), list(0,1))
 	post_icon_state = "stab"
 	sfx_post_delay = 'sound/combat/parry/bladed/bladedsmall (3).ogg'
@@ -564,7 +604,7 @@ SPECIALS START HERE
 	tile_coordinates = list(list(0,0), list(0,1, 0.1 SECONDS), list(0,2, 0.2 SECONDS))
 	post_icon_state = "kick_fx"
 	respect_adjacency = TRUE
-	requires_wielding = TRUE
+//	requires_wielding = TRUE
 	delay = 0.7 SECONDS
 	cooldown = 25 SECONDS
 	stamcost = 25
@@ -719,7 +759,7 @@ SPECIALS START HERE
 
 /datum/special_intent/axe_swing
 	name = "Hefty Swing"
-	desc = "Swings from left to right. Anyone caught in the swing get immobilized and exposed. Always targets the legs."
+	desc = "Тяжелый размашистый удар по ногам. Обездвиживает пораженных противников на 3,5 секунды и нарушает их защиту на 6 секунд. Требует двуручного хвата." // TA EDIT
 	tile_coordinates = list(list(-1,0), list(0,0, 0.2 SECONDS), list(1,0, 0.4 SECONDS))
 	mirror_coordinates = list(list(-1,0, 0.4 SECONDS), list(0,0, 0.2 SECONDS), list(1,0))
 	post_icon_state = "sweep_fx"
@@ -761,6 +801,9 @@ SPECIALS START HERE
 
 /datum/special_intent/axe_swing/graggarite
 	requires_wielding = FALSE
+
+/datum/special_intent/axe_swing/graggarite/werewolf // TA EDIT
+	special_armor_penetration = PEN_MEDIUM // TA EDIT
 
 /datum/special_intent/hatchet_twirl
 	name = "Hefty Flourish"
@@ -882,6 +925,7 @@ SPECIALS START HERE
 	var/dam = 60
 	var/slow_dur = 2 SECONDS
 	var/hitcount = 0
+	var/list/ta_wave_targets // TA EDIT
 	var/self_immob = 2.5 SECONDS
 	var/self_clickcd = 3 SECONDS
 	var/self_vuln = 3 SECONDS
@@ -904,20 +948,29 @@ SPECIALS START HERE
 
 /datum/special_intent/wave_swing/post_delay(list/turfs)
 	hitcount++
+	if(special_standard_penetration) // TA EDIT START
+		ta_wave_targets = list()
 	. = ..()
+	ta_wave_targets = null // TA EDIT END
 	playsound(howner, 'sound/combat/wooshes/bladed/wooshlarge (3).ogg', 100, TRUE)
 
 /datum/special_intent/wave_swing/apply_hit(turf/T)
 	for(var/mob/living/L in T)
 		if(L != howner)
+			if(special_standard_penetration) // TA EDIT START
+				if(cancelled || !ta_melee_ready(howner, iparent))
+					break
+				if(!ta_melee_valid_target(L) || ta_wave_targets[L])
+					continue
+				ta_wave_targets[L] = TRUE // TA EDIT END
 
 			L.apply_slowdown(slow_dur)
 			if(L.mobility_flags & MOBILITY_STAND)
 				if(hitcount == expose_wave)
 					L.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
 				apply_generic_weapon_damage(L, dam * (LAZYACCESS(wave_mults, hitcount) || 1), "slash", BODY_ZONE_CHEST, bclass = BCLASS_CUT)
-				if(hitcount == length(wave_mults))	//Last hit deals a bit of extra damage to integrity only. Facetanking it is highly discouraged!
-					apply_generic_weapon_damage(L, (dam * 0.8), "slash", BODY_ZONE_CHEST, bclass = BCLASS_CUT, no_pen = TRUE)
+				if(!QDELETED(L) && hitcount == length(wave_mults))	// TA EDIT - Last hit deals a bit of extra damage to integrity only. Facetanking it is highly discouraged!
+					apply_generic_weapon_damage(L, (dam * 0.8), "slash", BODY_ZONE_CHEST, bclass = BCLASS_CUT, no_pen = TRUE, armor_only = istype(src, /datum/special_intent/wave_swing/greatsword)) // TA EDIT
 					if(expose_wave)
 						L.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
 			playsound(T, 'sound/combat/sp_gsword_hit.ogg', 100, TRUE)
@@ -928,7 +981,7 @@ SPECIALS START HERE
 
 /datum/special_intent/wave_swing/greatsword
 	name = "Great Swing"
-	desc = "Swing your greatsword all around you in a ring of Judgement. Always targets the chest."
+	desc = "Три последовательных размашистых удара вокруг себя, каждый из которых сильнее предыдущего. Последняя волна дополнительно повреждает доспехи. Замедляет пораженных противников. Во время приема владелец обездвижен и уязвим. Удары направлены в грудь." // TA EDIT
 	tile_coordinates = list(
 		list(0,0), list(1,0), list(1,-1),list(1,-2),list(0,-2),list(-1,-2),list(-1,-1),list(-1,0),\
 		list(0,1, GAREN_WAVE1), list(1,1, GAREN_WAVE1), list(-1,1, GAREN_WAVE1),list(1,-3, GAREN_WAVE1),list(0,-3, GAREN_WAVE1),list(-1,-3, GAREN_WAVE1),list(-2,0, GAREN_WAVE1),list(-2,-1, GAREN_WAVE1),list(-2,-2, GAREN_WAVE1),list(2,0, GAREN_WAVE1),list(2,-1, GAREN_WAVE1),list(2,-2, GAREN_WAVE1),\
@@ -951,7 +1004,7 @@ SPECIALS START HERE
 
 /datum/special_intent/wave_swing/vicious
 	name = "Vicious Swing"
-	desc = "A swing of your blade, in all quadrants. The last two swings expose."
+	desc = "Четыре последовательных размашистых удара вокруг себя. Каждый следующий удар сильнее предыдущего. Замедляет пораженных противников, а последние два удара нарушают их защиту. Во время приема владелец обездвижен и уязвим. Удары направлены в грудь. Требует двуручного хвата." // TA EDIT
 	tile_coordinates = list(
 		list(-1,0), list(0,0), list(1,0), // front arc
 		list(-1,-2, VICIOUS_WAVE1), list(-1,-1, VICIOUS_WAVE1), list(-1,0, VICIOUS_WAVE1), // left arc
@@ -971,8 +1024,7 @@ SPECIALS START HERE
 
 /datum/special_intent/limbguard
 	name = "Limb Guard"
-	desc = "Raise your shield to protect a limb. You will deflect projectiles and anyone striking that limb will be severely penalized. \n\
-		You cannot regain stamina while this is active. It can be cancelled by jumping, kicking or by using MMB again with the same shield out."
+	desc = "Поднимает щит для защиты выбранной части тела. Отражает снаряды и значительно затрудняет атаки по защищенной области. Пока действует прием, выносливость не восстанавливается. Стойку можно отменить прыжком, пинком или повторным нажатием средней кнопки мыши с тем же щитом в руках." // TA EDIT
 	respect_adjacency = FALSE
 	cooldown = 60 SECONDS
 	stamcost = 25
@@ -982,7 +1034,7 @@ SPECIALS START HERE
 
 //apply_cost is called before anything else, so it works here for the toggle checks, but it's kind of a bad example -- don't do this.
 /datum/special_intent/limbguard/apply_cost(mob/living/L)
-	if(L.has_status_effect(/datum/status_effect/buff/clash) || L.toggle_timer > world.time)
+	if(L.has_status_effect(/datum/status_effect/buff/clash) || L.has_status_effect(/datum/status_effect/debuff/vulnerable) || L.toggle_timer > world.time)
 		return FALSE
 	var/datum/status_effect/buff/clash/limbguard/lg = L.has_status_effect(/datum/status_effect/buff/clash/limbguard)
 	if(lg)
@@ -999,7 +1051,7 @@ SPECIALS START HERE
 
 /datum/special_intent/polearm_backstep
 	name = "Backstep"
-	desc = "A defensive used to quickly gain distance, shoving back any pursuer backwards, slowing and exposing them. Always targets the chest."
+	desc = "Защитный взмах с отступлением назад. Отталкивает пораженных противников, замедляет их на 5 секунд и нарушает защиту на 3 секунды. Удар всегда направлен в грудь." // TA EDIT
 	tile_coordinates = list(
 		list(0,-1), list(1,-1), list(-1,-1)
 		)
@@ -1504,7 +1556,7 @@ tile_coordinates = list(list(1,1), list(-1,1), list(-1,-1), list(1,-1),list(0,0)
 
 /datum/special_intent/dagger_dash
 	name = "Dagger Dash"
-	desc = "Become quicker on your feet and pass through other beings for a short time. Boost scales with worn armor. Afterwards, neither Phase nor Dagger Dash can be used until 30 seconds later."
+	desc = "На короткое время увеличивает скорость передвижения и позволяет проходить сквозь других существ, защищая от захватов. Сила и длительность ускорения зависят от тяжести надетой брони. В течение 30 секунд после активации нельзя использовать Phase или Dagger Dash." // TA EDIT
 	cooldown = 90 SECONDS
 	stamcost = 25
 

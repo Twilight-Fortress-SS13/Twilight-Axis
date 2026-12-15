@@ -1,4 +1,4 @@
-//SHIRTS
+/*//SHIRTS
 /datum/loadout_item/longcoat
 	name = "Longcoat"
 	path = /obj/item/clothing/suit/roguetown/armor/longcoat
@@ -269,3 +269,5 @@
 	name = "Winter Tunic, Heavy"
 	path = /obj/item/clothing/suit/roguetown/shirt/tunic/heavy
 	sort_category = "Shirts"
+
+*/

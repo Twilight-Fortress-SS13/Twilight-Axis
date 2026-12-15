@@ -319,7 +319,9 @@
 	LAZYOR(shown_to, viewer)
 
 /obj/effect/track/proc/hide_images()
-	for(var/client/viewer in shown_to)
+	for(var/client/viewer as anything in shown_to)
+		if(!viewer) // TA EDIT
+			continue // TA EDIT
 		viewer.images -= real_image
 		viewer.images -= marked_image
 	shown_to = null
@@ -433,14 +435,14 @@
 				this_track.ambiguous_track_type = "humanoid footprints"
 
 		var/bonus_weight = 0
-		if(wear_armor)
+		if(istype(wear_armor, /obj/item/clothing)) // TA EDIT
 			switch(wear_armor.armor_class)
 				if(ARMOR_CLASS_HEAVY)
 					bonus_weight += 1
 				if(ARMOR_CLASS_MEDIUM)
 					bonus_weight = 0.5
 				else
-		if(wear_shirt)
+		if(istype(wear_shirt, /obj/item/clothing)) // TA EDIT
 			switch(wear_shirt.armor_class)
 				if(ARMOR_CLASS_HEAVY)
 					bonus_weight += 1
@@ -493,14 +495,14 @@
 	if(!.)
 		return
 	var/bonus_weight = 0
-	if(wear_armor)
+	if(istype(wear_armor, /obj/item/clothing)) // TA EDIT
 		switch(wear_armor.armor_class)
 			if(ARMOR_CLASS_HEAVY)
 				bonus_weight += 0.5
 			if(ARMOR_CLASS_MEDIUM)
 				bonus_weight = 0.25
 			else
-	if(wear_shirt)
+	if(istype(wear_shirt, /obj/item/clothing)) // TA EDIT
 		switch(wear_shirt.armor_class)
 			if(ARMOR_CLASS_HEAVY)
 				bonus_weight += 0.5
@@ -527,7 +529,7 @@
 
 /obj/effect/track/structure/handle_creation(mob/living/track_source)
 	creator = track_source
-	RegisterSignal(track_source, COMSIG_PARENT_QDELETING, PROC_REF(clear_creator_reference))
+	RegisterSignal(track_source, COMSIG_PARENT_QDELETING, PROC_REF(clear_creator_reference), override = TRUE) // TA EDIT
 	creation_time = world.time
 	track_source.get_track_info(src)
 	real_image = image(icon, src, real_icon_state, ABOVE_OPEN_TURF_LAYER, track_source.dir)

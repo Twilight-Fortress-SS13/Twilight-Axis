@@ -47,6 +47,8 @@
 			H.visible_message("<span class='info'>[H] warms [user.p_their()] hand over the fire.</span>")
 
 			if(do_after(H, 15, target = src))
+				if(H.bodytemperature < BODYTEMP_NORMAL_MIN) // TA EDIT
+					H.ta_climate_warm_from_source(10) // TA EDIT
 				var/obj/item/bodypart/affecting = H.get_bodypart("[(user.active_hand_index % 2 == 0) ? "r" : "l" ]_arm")
 				to_chat(H, "<span class='warning'>HOT!</span>")
 				if(affecting && affecting.receive_damage( 0, 5 ))		// 5 burn damage
@@ -518,6 +520,11 @@
 /obj/machinery/light/rogue/hearth/attackby(obj/item/W, mob/living/user, params)
 	if(!attachment)
 		if(istype(W, /obj/item/cooking/pan) || istype(W, /obj/item/reagent_containers/glass/bucket/pot))
+			// TA eddit start - check crafting for turnin (important for pig-spit)
+			if(locate(/obj/structure/pig_spit) in loc)
+				to_chat(user, span_warning("The roasting spit is in the way."))
+				return TRUE
+			// TA eddit start - check crafting for turnin (important for pig-spit)
 			playsound(get_turf(user), 'sound/foley/dropsound/shovel_drop.ogg', 40, TRUE, -1)
 			attachment = W
 			user.doUnEquip(W)
@@ -608,6 +615,7 @@
 			if(istype(H))
 				H.visible_message(span_info("[H] warms [user.p_their()] hand over the embers."))
 				if(do_after(H, 50, target = src))
+					H.ta_climate_warm_from_source(75) // TA EDIT
 					var/obj/item/bodypart/affecting = H.get_bodypart("[(user.active_hand_index % 2 == 0) ? "r" : "l" ]_arm")
 					to_chat(H, span_warning("HOT!"))
 					if(affecting && affecting.receive_damage( 0, 5 ))		// 5 burn damage
@@ -615,6 +623,7 @@
 			return TRUE
 
 /obj/machinery/light/rogue/hearth/process()
+	ta_burn_mobs_on_tile() // TA EDIT
 	if(isopenturf(loc))
 		var/turf/open/O = loc
 		if(IS_WET_OPEN_TURF(O))
@@ -804,8 +813,26 @@
 		fan_crafts(FAN_PROGRESS_BONUS)
 
 /obj/machinery/light/rogue/campfire/attackby(obj/item/W, mob/living/user, params)
+	// TA ADDITION START
+	if(istype(W, /obj/item/alch))
+		var/obj/item/alch/alch_item = W
+		if(alch_item.smoke_type)
+			var/datum/pollutant/smoke/smoke = alch_item.smoke_type
+			alch_item.create_cloud(smoke, alch_item, src)
+		return
+	else if(istype(W, /obj/item/natural/worms/leech))
+		var/obj/item/natural/worms/leech/alch_item = W
+		var/datum/pollutant/smoke/smoke = alch_item.smoke_type
+		alch_item.create_cloud(smoke, alch_item, src)
+		return
+	// TA ADDITION END
 	if(!attachment)
 		if(istype(W, /obj/item/reagent_containers/glass/bucket/pot/kettle))
+			// TA eddit start - check crafting for turnin (important for pig-spit)
+			if(locate(/obj/structure/pig_spit) in loc)
+				to_chat(user, span_warning("The roasting spit is in the way."))
+				return TRUE
+			// TA eddit start - check crafting for turnin (important for pig-spit)
 			playsound(get_turf(user), 'sound/foley/dropsound/shovel_drop.ogg', 40, TRUE, -1)
 			attachment = W
 			user.doUnEquip(W)
@@ -867,7 +894,23 @@
 	if(on)
 		var/mob/living/carbon/human/H = user
 		if(ishuman(H))
+			if(H.doing || H.stat || !Adjacent(H) || H.bodytemperature >= BODYTEMP_NORMAL_MAX || H.ta_climate_undead_temperature_immune()) // TA EDIT START
+				return TRUE
 			H.visible_message(span_info("[H] warms [user.p_their()] hand near the fire."))
+			var/list/warming = list(world.time, 75)
+			do_after(H, 10 SECONDS, target = src, extra_checks = CALLBACK(src, PROC_REF(ta_climate_warm_hands_tick), H, warming))
+			return TRUE // TA EDIT END
+
+/obj/machinery/light/rogue/campfire/proc/ta_climate_warm_hands_tick(mob/living/carbon/human/H, list/warming)
+	if(QDELETED(src) || !on || QDELETED(H) || H.stat || !Adjacent(H))
+		return FALSE
+	var/elapsed = world.time - warming[1]
+	if(elapsed >= 1 SECONDS && warming[2] > 0)
+		var/amount = min(warming[2], 7.5 * elapsed / (1 SECONDS))
+		warming[1] = world.time
+		warming[2] -= amount
+		H.ta_climate_warm_from_source(amount)
+	return TRUE
 
 /obj/machinery/light/rogue/campfire/process()
 	..()

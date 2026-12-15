@@ -5,6 +5,7 @@
 		if(!initial(keybinding.hotkey_keys))
 			continue
 		add_keybinding(new keybinding)
+	register_dynamic_hotbar_keybindings() // TA EDIT
 //	init_emote_keybinds()
 
 /// Adds an instanced keybinding to the global tracker
