@@ -117,7 +117,7 @@
 			"combat" = ispath(skill, /datum/skill/combat),
 		))
 	var/list/languages = list()
-	for(var/datum/language/language as anything in subclass_languages)
+	for(var/datum/language/language as anything in get_subclass_languages()) // TA EDIT
 		languages += initial(language.name)
 	var/list/spells = list()
 	for(var/datum/action/spell as anything in subclass_spells)
@@ -205,9 +205,8 @@
 	if(adaptive_name)
 		H.adaptive_name = TRUE
 
-	if(length(subclass_languages))
-		for(var/lang in subclass_languages)
-			H.grant_language(lang)
+	for(var/lang in get_subclass_languages()) // TA EDIT
+		H.grant_language(lang) // TA EDIT
 
 	if(length(subclass_spells) && H.mind)
 		for(var/spell in subclass_spells)
