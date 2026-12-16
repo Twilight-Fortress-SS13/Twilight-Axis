@@ -572,7 +572,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_MARRIAGE_CAPABLE = span_info("By the favor of Eora or the authority of Astrata, I can perform the Eoran rite of marriage."),
 	TRAIT_INSPIRING_MUSICIAN = span_info("The flow of battle dances to my song!"),
 	TRAIT_INQUISITION = span_info("I serve the Holy Otavan Inquisition. From a passing glance, I can recognize all other adherents within the local sect."),
-	TRAIT_CLERGY = span_info("I serve the Church of the Ten in Azuria. From a passing glance, I can recognize all other clergy of this Church."),
+	TRAIT_CLERGY = span_info("Я служу Церкви Десяти и могу с первого взгляда узнать других ее священнослужителей."), // TA EDIT
 	TRAIT_BATHHOUSE = span_info("I am a member of the bathhouse staff. I am aware of many proprietary secrets."),
 	TRAIT_CHOSEN = "Astrata choose you to represent her glory.",
 	TRAIT_WEBWALK = "I can move freely between webs.",
