@@ -16129,6 +16129,16 @@
 /obj/item/rogueweapon/spear,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/desert)
+"cFP" = (
+/obj/structure/table/wood/poor,
+/obj/structure/fluff/statue/matthios{
+	pixel_x = 0;
+	pixel_y = 9
+	},
+/turf/open/floor/rogue/sandbrick{
+	color = "#c4abff"
+	},
+/area/rogue/under/cave)
 "cFU" = (
 /obj/machinery/light/rogue/firebowl/church/off{
 	pixel_y = 7
@@ -121580,6 +121590,10 @@
 /obj/effect/decal/cleanable/debris/woody,
 /obj/effect/decal/cleanable/debris/woody,
 /obj/structure/table/wood/poor/alt_alt,
+/obj/structure/fluff/statue/matthios{
+	pixel_x = 0;
+	pixel_y = 14
+	},
 /turf/open/floor/rogue/tile/brownbrick,
 /area/rogue/under/cavewet/bogcaves/camp)
 "tBJ" = (
@@ -345918,7 +345932,7 @@ syp
 mEG
 syp
 syp
-syp
+cFP
 eHK
 vGt
 vGt
