@@ -30,7 +30,7 @@
 	if(!QDELETED(old_window))
 		if(old_window.subscriber_object == src)
 			old_window.unsubscribe(src)
-		if(!QDELETED(old_window.client) && (old_window.client in GLOB.clients))
+		if(!QDELETED(old_window.client) && (old_window.client in GLOB.clients) && old_window.client.tgui_windows && old_window.client.tgui_windows[old_window.id] == old_window)
 			old_window.close(can_be_suspended = FALSE)
 		if(!QDELETED(old_window))
 			qdel(old_window)
@@ -42,7 +42,7 @@
  * TRUE if panel is initialized and ready to receive messages.
  */
 /datum/tgui_panel/proc/is_ready()
-	return !broken && !QDELETED(window) && window.is_ready() // TA EDIT
+	return !QDELETED(src) && !QDELETED(client) && !broken && !QDELETED(window) && window.is_ready() // TA EDIT
 
 /**
  * public
@@ -61,19 +61,28 @@
 	initialized_at = world.time
 
 	// Perform a clean initialization
+	var/datum/asset/panel_asset = get_asset_datum(/datum/asset/simple/tgui_panel) // TA EDIT START
+	if(QDELETED(src) || QDELETED(client) || QDELETED(window))
+		return
 	window.initialize(
 		strict_mode = TRUE,
-		assets = list(
-			get_asset_datum(/datum/asset/simple/tgui_panel),
-		)
-	)
+		assets = list(panel_asset)
+	) // TA EDIT END
 
 	if(QDELETED(src) || QDELETED(client) || QDELETED(window)) // TA EDIT
 		return
 
-	window.send_asset(get_asset_datum(/datum/asset/simple/namespaced/fontawesome))
-	window.send_asset(get_asset_datum(/datum/asset/simple/namespaced/tgfont))
-	window.send_asset(get_asset_datum(/datum/asset/simple/roguefonts))
+	var/static/list/panel_asset_types = list( // TA EDIT START
+		/datum/asset/simple/namespaced/fontawesome,
+		/datum/asset/simple/namespaced/tgfont,
+		/datum/asset/simple/roguefonts)
+	for(var/asset_type in panel_asset_types)
+		var/datum/asset/asset = get_asset_datum(asset_type)
+		if(QDELETED(src) || QDELETED(client) || QDELETED(window))
+			return
+		window.send_asset(asset)
+		if(QDELETED(src) || QDELETED(client) || QDELETED(window))
+			return // TA EDIT END
 	// window.send_asset(get_asset_datum(/datum/asset/spritesheet_batched/chat))
 
 	if(QDELETED(src) || QDELETED(client) || QDELETED(window)) // TA EDIT
