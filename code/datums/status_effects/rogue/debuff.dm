@@ -557,8 +557,8 @@
 	needs_processing = FALSE
 
 /atom/movable/screen/alert/status_effect/debuff/church_sanctuary
-	name = "Sanctuary's Rebuke"
-	desc = "The Ten's sacred grounds greatly weaken your body and suppress your patron's influence."
+	name = "Отторжение святилищем" // TA EDIT
+	desc = "Освященная земля Десяти ослабляет ваше тело и подавляет влияние вашего покровителя." // TA EDIT
 	icon_state = "excommunication"
 
 /// RESURRECTION DEBUFFS

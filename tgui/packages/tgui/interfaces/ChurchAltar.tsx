@@ -27,6 +27,7 @@ import {
 } from './common/parchment';
 
 type Data = {
+  church_authority: string;
   divine_favor: number;
   favor_history: FavorGain[];
   offerings: Offering[];
@@ -111,7 +112,7 @@ export const ChurchAltar = () => {
     : data.devotion.upgrades;
   const branches = new Map<string, DevotionUpgrade[]>();
   for (const upgrade of visibleUpgrades) {
-    const branch = upgrade.branch || 'Other Upgrades';
+    const branch = upgrade.branch || 'Прочие улучшения';
     const upgrades = branches.get(branch) || [];
     upgrades.push(upgrade);
     branches.set(branch, upgrades);
@@ -136,11 +137,12 @@ export const ChurchAltar = () => {
     <Window width={700} height={560} theme="parchment">
       <Window.Content scrollable>
         <div style={pageStyle}>
-          <div style={titleStyle}>THE CHURCH ALTAR</div>
+          <div style={titleStyle}>АЛТАРЬ ДЕСЯТИ</div>
           <div style={subtitleStyle}>
-            Divine Favor:{' '}
+            Божественное благоволение:{' '}
             <b style={{ color: SEAL_AMBER }}>{data.divine_favor}</b>
           </div>
+          <div style={subtitleStyle}>{data.church_authority}</div>
           <div style={rulerStyle} />
           <div style={tabBarStyle}>
             <button
@@ -148,48 +150,48 @@ export const ChurchAltar = () => {
               style={tabStyle(tab === 'offerings')}
               onClick={() => setTab('offerings')}
             >
-              Offerings
+              Подношения
             </button>
             <button
               type="button"
               style={tabStyle(tab === 'devotion')}
               onClick={() => setTab('devotion')}
             >
-              Paths of Devotion
+              Пути служения
             </button>
             <button
               type="button"
               style={tabStyle(tab === 'vicar')}
               onClick={() => setTab('vicar')}
             >
-              Ecclesiarchy
+              Духовенство
             </button>
             <button
               type="button"
               style={tabStyle(tab === 'history')}
               onClick={() => setTab('history')}
             >
-              Book of Merit
+              Книга заслуг
             </button>
           </div>
           {tab === 'offerings' ? (
             <>
               <div style={{ textAlign: 'center', color: INK_SOFT, margin: 12 }}>
-                Offer valuables to the Ten by placing them upon the altar.
+                Возлагайте ценные вещи на алтарь в дар Десяти.
                 <div style={{ fontSize: FONT_SMALL }}>
-                  The altar passively generates divine favor, increased by
-                  offerings.
+                  Алтарь постепенно накапливает благоволение. Подношения
+                  ускоряют его накопление.
                   <br />
-                  Raw coins, ingots, and town property are not accepted.
+                  Монеты, слитки и городское имущество не принимаются.
                   <br />
-                  Duplicate offerings generate less favor.
+                  Одинаковые подношения приносят меньше благоволения.
                 </div>
               </div>
               {!data.offerings.length && (
                 <div
                   style={{ ...cardStyle, textAlign: 'center', color: INK_SOFT }}
                 >
-                  No offerings have been placed upon the altar.
+                  На алтаре пока нет подношений.
                 </div>
               )}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
@@ -208,7 +210,7 @@ export const ChurchAltar = () => {
                     onClick={() =>
                       act('remove_offering', { ref: offering.ref })
                     }
-                    title={`Take ${offering.name} from the altar`}
+                    title={`Забрать ${offering.name} с алтаря`}
                   >
                     <img
                       src={`data:image/png;base64,${offering.icon}`}
@@ -222,7 +224,7 @@ export const ChurchAltar = () => {
                     />
                     <div style={{ fontWeight: 'bold' }}>{offering.name}</div>
                     <div style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
-                      Value: {offering.value} mammon
+                      Стоимость: {offering.value}
                     </div>
                   </button>
                 ))}
@@ -254,8 +256,8 @@ export const ChurchAltar = () => {
                     marginBottom: 16,
                   }}
                 >
-                  Will the Church of Azuria follow the Holy See&apos;s doctrine
-                  or carve its own path?
+                  Каким путем духовенство будет служить Десяти, следуя
+                  заветам Божественного порядка?
                 </div>
               )}
               {!data.can_manage_devotion && (
@@ -266,8 +268,8 @@ export const ChurchAltar = () => {
                     marginBottom: 12,
                   }}
                 >
-                  Only the Bishop or Vicar can choose a path and unlock
-                  upgrades.
+                  Только Епископ или Викарий может избрать путь и открыть
+                  улучшения.
                 </div>
               )}
               {data.devotion.selected_path ? (
@@ -281,7 +283,7 @@ export const ChurchAltar = () => {
                           marginBottom: 8,
                         }}
                       >
-                        Each deity's upgrades must be unlocked separately.
+                        Улучшения каждого божества открываются отдельно.
                       </div>
                       <div
                         style={{
@@ -314,7 +316,7 @@ export const ChurchAltar = () => {
                         color: INK_SOFT,
                       }}
                     >
-                      No upgrades are available for this path yet.
+                      Для этого пути пока нет доступных улучшений.
                     </div>
                   ) : (
                     <div style={{ display: 'grid', gap: 24 }}>
@@ -425,14 +427,14 @@ export const ChurchAltar = () => {
                                     !!upgrade.unlocked &&
                                     data.divine_favor >= upgrade.cost;
                                   const status = upgrade.purchased
-                                    ? 'Unlocked'
+                                    ? 'Открыто'
                                     : !upgrade.unlocked
-                                      ? 'Locked'
+                                      ? 'Закрыто'
                                       : data.divine_favor < upgrade.cost
-                                        ? 'Insufficient favor'
+                                        ? 'Недостаточно благоволения'
                                         : !data.can_manage_devotion
-                                          ? 'Only the Bishop/Vicar can use this.'
-                                          : 'Unlock Upgrade';
+                                          ? 'Только Епископ или Викарий'
+                                          : 'Открыть улучшение';
                                   const tierLabel =
                                     ['I', 'II', 'III'][upgrade.tier - 1] ||
                                     upgrade.tier;
@@ -440,7 +442,7 @@ export const ChurchAltar = () => {
                                     <div
                                       key={upgrade.id}
                                       role="group"
-                                      aria-label={`${branch} branch, tier ${upgrade.tier}`}
+                                      aria-label={`${branch}, ступень ${upgrade.tier}`}
                                       style={{
                                         display: 'flex',
                                         flexDirection: 'column',
@@ -481,7 +483,7 @@ export const ChurchAltar = () => {
                                             padding: '1px 8px',
                                           }}
                                         >
-                                          TIER {tierLabel}
+                                          СТУПЕНЬ {tierLabel}
                                         </span>
                                       </div>
                                       <div
@@ -537,7 +539,7 @@ export const ChurchAltar = () => {
                                               marginTop: 4,
                                             }}
                                           >
-                                            Requires:{' '}
+                                            Требуется:{' '}
                                             {upgrade.requirements.join(', ')}
                                           </div>
                                         )}
@@ -553,7 +555,7 @@ export const ChurchAltar = () => {
                                         </div>
                                         <button
                                           type="button"
-                                          aria-label={`${upgrade.name}: ${status}, ${upgrade.cost} favor`}
+                                          aria-label={`${upgrade.name}: ${status}, ${upgrade.cost} благоволения`}
                                           disabled={!canPurchase}
                                           style={{
                                             ...inkButtonStyle({
@@ -594,7 +596,7 @@ export const ChurchAltar = () => {
                       marginBottom: 12,
                     }}
                   >
-                    This choice is permanent for the Church.
+                    Этот выбор окончателен до конца раунда.
                   </div>
                   <div style={{ display: 'flex', gap: 12 }}>
                     {data.devotion.paths.map((path) => (
@@ -629,7 +631,7 @@ export const ChurchAltar = () => {
                                   act('select_devotion_path', { path: path.id })
                                 }
                               >
-                                CONFIRM?
+                                ПОДТВЕРДИТЬ?
                               </button>
                               <button
                                 type="button"
@@ -641,7 +643,7 @@ export const ChurchAltar = () => {
                                 }}
                                 onClick={() => setConfirmPath(null)}
                               >
-                                Cancel
+                                Отмена
                               </button>
                             </>
                           ) : (
@@ -654,7 +656,7 @@ export const ChurchAltar = () => {
                               }}
                               onClick={() => setConfirmPath(path.id)}
                             >
-                              CHOOSE PATH
+                              ВЫБРАТЬ ПУТЬ
                             </button>
                           ))}
                       </div>
@@ -679,7 +681,7 @@ export const ChurchAltar = () => {
                   fontWeight: 'bold',
                 }}
               >
-                <span>Anointment of the Vicar</span>
+                <span>Избрание Викария</span>
                 <span
                   style={{
                     position: 'absolute',
@@ -695,9 +697,9 @@ export const ChurchAltar = () => {
                 >
                   {electionOpen
                     ? electionActive
-                      ? 'Voting'
-                      : 'Open'
-                    : 'Closed'}
+                      ? 'Голосование'
+                      : 'Открыто'
+                    : 'Закрыто'}
                 </span>
               </div>
               <div
@@ -708,8 +710,8 @@ export const ChurchAltar = () => {
                   textAlign: 'center',
                 }}
               >
-                The Vicar acts as the Church's elected leader while the Bishop
-                is absent.
+                Викарий избирается духовенством и временно возглавляет
+                Церковь в отсутствие Епископа.
               </div>
               <div
                 style={{ borderTop: '1px solid #705134', margin: '18px 0' }}
@@ -721,11 +723,11 @@ export const ChurchAltar = () => {
                   {electionTime}
                 </div>
                 <div style={{ fontSize: FONT_SMALL, margin: '4px 0 12px' }}>
-                  {electionActive ? 'TIME REMAINING' : 'ELECTION DURATION'}
+                  {electionActive ? 'ОСТАЛОСЬ ВРЕМЕНИ' : 'ДЛИТЕЛЬНОСТЬ ВЫБОРОВ'}
                 </div>
                 <div>
-                  The candidate with the most votes becomes Vicar. Ties are
-                  decided by the gods.
+                  Викарием становится кандидат, набравший больше всего голосов.
+                  При равенстве голосов решение оставляют Десяти.
                 </div>
               </div>
               <div
@@ -738,7 +740,7 @@ export const ChurchAltar = () => {
                   textAlign: 'center',
                 }}
               >
-                {electionActive ? 'Candidates' : 'Eligible Candidates'}
+                {electionActive ? 'Кандидаты' : 'Допущенные к выборам'}
               </div>
               {electionActive ? (
                 <div
@@ -769,7 +771,7 @@ export const ChurchAltar = () => {
                         {candidate.role}
                       </div>
                       <div style={{ color: '#d3a762', fontSize: FONT_SMALL }}>
-                        {candidate.patron || 'No patron'}
+                        {candidate.patron || 'Без покровителя'}
                       </div>
                       <div
                         style={{
@@ -778,9 +780,8 @@ export const ChurchAltar = () => {
                           margin: '4px 0 8px',
                         }}
                       >
-                        {candidate.votes}{' '}
-                        {candidate.votes === 1 ? 'vote' : 'votes'}
-                        {data.vote === candidate.ref && ' · Your vote'}
+                        Голосов: {candidate.votes}
+                        {data.vote === candidate.ref && ' · Ваш голос'}
                       </div>
                       {!!data.eligible_voter && (
                         <button
@@ -802,7 +803,7 @@ export const ChurchAltar = () => {
                             act('vote_vicar', { candidate: candidate.ref })
                           }
                         >
-                          Vote
+                          Голосовать
                         </button>
                       )}
                     </div>
@@ -810,7 +811,7 @@ export const ChurchAltar = () => {
                 </div>
               ) : (
                 <div style={{ color: '#c4aa85', textAlign: 'center' }}>
-                  Templar · Acolyte · Martyr
+                  Храмовник · Послушник · Мученик
                 </div>
               )}
               <div
@@ -822,12 +823,12 @@ export const ChurchAltar = () => {
                 }}
               >
                 {data.bishop_present
-                  ? 'A living Bishop leads the Church.'
+                  ? 'Церковь возглавляет живой Епископ.'
                   : data.vicar_name
-                    ? `${data.vicar_name} serves as Vicar.`
+                    ? `Викарий: ${data.vicar_name}.`
                     : electionActive
-                      ? 'Only Templars, Acolytes, and the Martyr may participate.'
-                      : 'There is currently no Bishop or Vicar.'}
+                      ? 'Участвовать могут только Храмовники, Послушники и Мученик.'
+                      : 'Сейчас нет ни Епископа, ни Викария.'}
               </div>
               {electionOpen && !!data.eligible_voter && !data.is_candidate && (
                 <button
@@ -844,7 +845,7 @@ export const ChurchAltar = () => {
                   }}
                   onClick={() => act('start_vicar_election')}
                 >
-                  <Icon name="scroll" /> &nbsp;Stand for Vicar
+                  <Icon name="scroll" /> &nbsp;Выдвинуться в Викарии
                 </button>
               )}
             </div>
@@ -857,9 +858,9 @@ export const ChurchAltar = () => {
                   margin: 12,
                 }}
               >
-                A record of deeds that have earned the favor of the divine.
+                Летопись деяний, удостоенных благоволения Десяти.
                 <br />
-                Listed from most to least recent.
+                Сначала показаны последние записи.
               </div>
               {!data.favor_history.length ? (
                 <div
@@ -869,7 +870,7 @@ export const ChurchAltar = () => {
                     color: INK_SOFT,
                   }}
                 >
-                  No divine favor gains have been recorded.
+                  Пока нет записей о полученном благоволении.
                 </div>
               ) : (
                 <div style={{ display: 'grid', gap: 8 }}>
