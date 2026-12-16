@@ -656,8 +656,7 @@
 		<ul>
 			<li><b>T1</b> Miracles are usually not dramatically effective, and are granted to Adventuring Paladins and certain classes.</li>
 			<li><b>T2</b> Miracles are usually where the more effective miracles start to show up. They are granted to Church Templars and certain holy roles with town or with an antagonistic nature.</li>
-			<li><b>T3</b> Miracles are reserved for the Adventurer Missionary, and are often the most effective part of the caster's toolkit.</li>
-			<li><b>T4</b> Miracles are what the Acolyte and most of the church roles get.</li>
+			<li><b>T4</b> Miracles are available to Adventurer Missionaries, Acolytes, and most church roles.</li>
 		</ul>
 
 		<p>The DIVINE PANTHEON (The TENS) - the primary gods worshipped in this settings, offer a unique toolkit based on the god you selected as your PRIMARY (not your sole, Tennites are not monotheistic) patron.</p>
