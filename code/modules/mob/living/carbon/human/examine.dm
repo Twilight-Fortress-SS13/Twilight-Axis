@@ -1002,7 +1002,7 @@
 			. += span_nicegreen("A true force of the fey, the mossmother speaks to this one closely.")
 
 		if(GLOB.church_election.is_vicar(src))
-			. += span_notice("<b>Временно исполняет обязанности главы Церкви.</b>") // TA EDIT
+			. += span_notice("<b>Временно возглавляет Церковь.</b>") // TA EDIT
 
 		var/is_ruler = SSticker.rulermob == src
 		var/list/standing = list()
