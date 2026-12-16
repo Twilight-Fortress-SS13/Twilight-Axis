@@ -70,8 +70,22 @@
 /datum/tgui_window/Destroy()
 	if(client)
 		UnregisterSignal(client, COMSIG_PARENT_QDELETING)
-		client.tgui_windows -= id
+		if(client.tgui_windows && client.tgui_windows[id] == src) // TA EDIT
+			client.tgui_windows -= id // TA EDIT
 		client = null
+	status = TGUI_WINDOW_CLOSED // TA EDIT START
+	visible = FALSE
+	locked = FALSE
+	locked_by = null
+	subscriber_object = null
+	subscriber_delegate = null
+	message_queue = null
+	sent_assets = null
+	initial_assets = null
+	initial_inline_html = null
+	initial_inline_js = null
+	initial_inline_css = null
+	oversized_payloads = null // TA EDIT END
 	return ..()
 
 /**
@@ -363,6 +377,8 @@
  * Callback for handling incoming tgui messages.
  */
 /datum/tgui_window/proc/on_message(type, payload, href_list)
+	if(QDELETED(src) || QDELETED(client)) // TA EDIT
+		return // TA EDIT
 	if(pooled && status == TGUI_WINDOW_CLOSED) // TA EDIT
 		return // TA EDIT
 	// Status can be READY if user has refreshed the window.
