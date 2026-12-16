@@ -232,7 +232,7 @@
 
 /obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage
 	name = "scourge visage"
-	desc = "Gilded horns, darkened iron; a warning of the venom not held by itself, but by the one who has taken up this visage."
+	desc = "Gilded horns, darkened iron; a warning of venom that is not its own, but that of the one who has taken up this visage."
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/head.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/head.dmi'
 	icon_state = "shadowvisage"
@@ -272,6 +272,6 @@
 
 /obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage/shadowsavoyard
 	name = "scourge savoyard"
-	desc = "A helmet forged in the great Underdark, no doubt a Duergar had a hand in making this. The material has started to lose its color under Astrata's gaze, yet one feature stands above all - a combination \
-	of a visor and gold that inspires happiness, or tries to. Lighten up, will you?"
+	desc = "A helmet forged in the great Underdark, no doubt a Duergar had a hand in making this. The material has started to lose its color under Astrata's gaze, yet one feature stands above all - a gilded visor \
+	that grins at the foe long after its wearer has stopped smiling."
 	icon_state = "shadowsavoyard"

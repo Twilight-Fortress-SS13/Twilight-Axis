@@ -323,7 +323,7 @@
 /obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/darksteel
 	name = "darksteel half-plate"
 	desc = "Fluted darksteel plate wrought in the deep forges of the Underdark, its channels etched to draw blood away from the \
-	wearer's heart and back toward the blade. Worn by those who march in the Spider Queen's debt."
+	wearer's heart and back toward the blade. Worn by those who march to war in the Spider Queen's name."
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
 	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'

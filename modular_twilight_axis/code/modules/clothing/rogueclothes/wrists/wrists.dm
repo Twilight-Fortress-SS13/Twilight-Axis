@@ -18,8 +18,8 @@
 
 /obj/item/clothing/wrists/roguetown/bracers/zizo/darksteel
 	name = "darksteel bracers"
-	desc = "Darksteel vambraces lacquered in dark and blood steel. They guard the arms of those \
-	who would climb Her web up to the surface and bring back what it owes."
+	desc = "Darksteel vambraces lacquered black and blood-red. They guard the arms of those \
+	who would climb Her web up to the surface and return with spoils."
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
 	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
@@ -96,7 +96,7 @@
 
 /obj/item/clothing/wrists/roguetown/bracers/shadowbracers
 	name = "darkplate bracers"
-	desc = "Bracers of darkened steel, etched with a pattern of webbing. Each strand is said to represent a debt owed."
+	desc = "Bracers of darkened steel, etched with a pattern of webbing. Each strand is said to mark a life taken."
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/wrists.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/wrists.dmi'
 	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/onmob/wrists.dmi'

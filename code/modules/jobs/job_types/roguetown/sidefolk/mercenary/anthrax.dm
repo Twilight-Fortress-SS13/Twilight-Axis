@@ -131,6 +131,7 @@
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/traps = SKILL_LEVEL_EXPERT,
 	)
+	subclass_languages = list(/datum/language/undercommon) // TA EDIT
 	extra_context = "This subclass is race-restricted to the Dark Elf species, and can pick between two bonuses; an extra level to Athletics, or a rideable mount."
 
 /datum/outfit/job/roguetown/mercenary/anthrax_assassin/pre_equip(mob/living/carbon/human/H)
@@ -213,7 +214,6 @@
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
@@ -261,7 +261,7 @@
 
 /datum/class_choice/anthrax_faction
 	name = "Allegiance"
-	desc = "The Underdark stands divided. Which side do you fight for?"
+	desc = "WHICH SIDE DO YOU FIGHT FOR?"
 	options = list(
 		"Zizite Loyalists" = list(
 			"traits" = list(TRAIT_DARKVISION),

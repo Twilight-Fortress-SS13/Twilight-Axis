@@ -73,8 +73,8 @@
 
 /obj/item/clothing/shoes/roguetown/boots/armor/zizo/darksteel
 	name = "darksteel sabatons"
-	desc = "Heavy sabatons of overlapping darksteel plates, forged in the deep forges of the Underdark for those who march in the \
-	Spider Queen's debt. Every step lands like a verdict, and the plates are edged to open whatever they tread upon."
+	desc = "Heavy sabatons of overlapping darksteel plates, forged in the deep forges of the Underdark for those who march to war \
+	in the Spider Queen's name. Every step rings against the stone like the tolling of a bell."
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
 	icon_state = "bloodplateboots"

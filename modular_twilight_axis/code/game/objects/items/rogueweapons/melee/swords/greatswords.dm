@@ -92,7 +92,7 @@
 /obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel
 	name = "darksteel flamberge"
 	desc = "A greatblade of darksteel, its flame-shaped edge wrought in the deep forges of the Underdark. It is said to have been \
-	quenched in the blood of the Spider Queen's sacrifices, and it is swung only by those who have sworn a debt in vitae."
+	quenched in the blood of the Spider Queen's sacrifices, and it is swung only by those who have sworn themselves to Her in vitae."
 	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords64.dmi'
 	icon_state = "bloodflamberge"
 	force = 20
@@ -111,7 +111,7 @@
 /obj/item/rogueweapon/greatsword/grenz/flamberge/spiderflamberge
 	name = "spider flamberge"
 	desc = "The grave wounds caused by flame-bladed swords make them a highly sought-after weapon among the Drow - the charges of dishonorable warfare notwithstanding. \
-	Consequentially, these weapons are often wielded by both sides of the Underdark Feud Wars."
+	Consequently, these weapons are often wielded by both sides of the Underdark Feud Wars."
 	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords64.dmi'
 	icon_state = "spiderflamberge"
 	wdefense_wbonus = 4

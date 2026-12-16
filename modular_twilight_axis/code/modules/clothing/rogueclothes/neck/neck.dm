@@ -133,7 +133,7 @@
 	return ..()
 
 /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle
-	name = "darkplate mantle"
+	name = "darkmail mantle"
 	desc = "A mantle of lightless links, heavy across the shoulders. A fitting weight for those who answer to something greater."
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/neck.dmi'
@@ -141,7 +141,7 @@
 	smeltresult = /obj/item/ingot/drow
 
 /obj/item/clothing/neck/roguetown/chaincoif/full/shadowcoif
-	name = "full darkplate coif"
+	name = "full darkmail coif"
 	desc = "A hood of blackened rings that shrouds the head and throat. Whatever stares out from behind it is of no concern to the metal."
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/neck.dmi'
