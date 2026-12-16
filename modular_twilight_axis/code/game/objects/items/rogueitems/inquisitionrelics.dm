@@ -724,8 +724,10 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 		return
 	if(!recipient.can_inject(user, TRUE))
 		return
-	if(recipient != user && !do_after(user, 2 SECONDS, target = recipient))
-		return
+	if(recipient != user)
+		user.visible_message(span_danger("[user] goes to inject [recipient] with [src]!"))
+		if(!do_after(user, 6 SECONDS, target = recipient))
+			return
 	if(QDELETED(src) || QDELETED(recipient) || spent || recipient.stat == DEAD)
 		return
 	if(!(src in user.held_items))
@@ -738,7 +740,7 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	icon_state = "injector_used"
 	user.update_inv_hands()
 	user.visible_message(span_warning("[user] injects [recipient] with [src]."))
-	playsound(src, 'sound/items/indexer_finished.ogg', 75, FALSE, 3)
+	playsound(src, 'sound/items/indexer_empty.ogg', 75, FALSE, 3)
 
 	if(recipient.au_bord_injected)
 		recipient.remove_status_effect(/datum/status_effect/buff/au_bord)
@@ -843,14 +845,14 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 
 /obj/item/explosive/impact/inquisitorial_burst
 	name = "strange grenade"
-	desc = "A spiked powder charge. It looks every bit as fearsome as it is."
+	desc = "A strange powder charge. It looks every bit as fearsome as it is."
 	icon = 'modular_twilight_axis/icons/roguetown/items/misc.dmi'
 	icon_state = "grenade"
 
 /obj/item/explosive/impact/inquisitorial_burst/examine(mob/user)
 	. = ..()
 	if(HAS_TRAIT(user, TRAIT_INQUISITION))
-		desc = "The 'Hérisson', a spiked powder charge of Otavan make. \
+		desc = "The 'Hérisson', a powder charge of Otavan make. \
 			It bursts on impact and scatters six caltrops around the \
 			blast. Throw it ahead of a pursuer, never at your own feet."
 	else
