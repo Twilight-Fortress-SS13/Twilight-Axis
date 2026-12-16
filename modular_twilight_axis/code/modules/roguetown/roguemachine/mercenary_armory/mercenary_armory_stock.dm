@@ -255,7 +255,6 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/freifechter
 	),
 	/datum/advclass/mercenary/grenzelhoft = list(
-		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel,
 		/obj/item/clothing/wrists/roguetown/bracers,
 		/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft,
 		/obj/item/clothing/head/roguetown/grenzelhofthat,
@@ -280,7 +279,6 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/gun/ballistic/twilight_firearm/arquebus
 	),
 	/datum/advclass/mercenary/grenzelhoft_halberdier = list(
-		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel,
 		/obj/item/clothing/wrists/roguetown/bracers,
 		/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft,
 		/obj/item/clothing/head/roguetown/grenzelhofthat,
@@ -761,7 +759,6 @@ GLOBAL_LIST_INIT(merc_armory_realm_stock, list(
 		/obj/item/rogueweapon/spear/partizan,
 		/obj/item/rogueweapon/huntingknife/combat/fencerguy,
 		/obj/item/rogueweapon/huntingknife/combat/messser,
-		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel,
 		/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft,
 		/obj/item/clothing/head/roguetown/grenzelhofthat,
 		/obj/item/clothing/shoes/roguetown/grenzelhoft,

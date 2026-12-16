@@ -89,7 +89,6 @@ GLOBAL_LIST_INIT(merc_armory_price_sources, list(
 	/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/steppe = /datum/supply_pack/rogue/aavnr/hatanga,
 	/obj/item/clothing/suit/roguetown/armor/leather/heavy/freifechter = /datum/supply_pack/rogue/aavnr/freifechter_jacket,
 	/obj/item/clothing/suit/roguetown/armor/leather/studded = /datum/supply_pack/rogue/light_armor/studded_leather_armor,
-	/obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel = /datum/supply_pack/rogue/grenzelhoft/blacksteel_cuirass,
 	/obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron/legacy = /datum/supply_pack/rogue/armor_exotic/legacycuirass_iron,
 	/obj/item/clothing/suit/roguetown/armor/plate/cuirass/legacy = /datum/supply_pack/rogue/armor_exotic/legacycuirass_steel,
 	/obj/item/clothing/suit/roguetown/armor/plate/elven_plate = /datum/supply_pack/rogue/rosawood/woad_plate,

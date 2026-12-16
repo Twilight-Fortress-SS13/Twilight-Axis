@@ -205,5 +205,4 @@
 	buyer.put_in_hands(bought)
 	host.visible_message(span_warning("[buyer] receives something."))
 	playsound(host.loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
-	log_game("[key_name(buyer)] bought [item_path] for [price] mammon \
-		from the Mercenary's Guild armory at [host].")
+	log_game("[key_name(buyer)] bought [item_path] for [price] mammon from the Mercenary's Guild armory at [host].")
