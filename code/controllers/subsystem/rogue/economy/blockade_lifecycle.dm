@@ -73,7 +73,9 @@
 
 /datum/controller/subsystem/economy/proc/land_gathering_blockades()
 	for(var/subroute in gathering_blockades)
-		place_blockade(subroute, gathering_blockades[subroute])
+		var/datum/blockade/B = place_blockade(subroute, gathering_blockades[subroute]) // TA EDIT START
+		if(!B && GLOB.matthios_blockade_route == subroute)
+			GLOB.matthios_blockade_route = null // TA EDIT END
 	gathering_blockades.Cut()
 
 /datum/controller/subsystem/economy/proc/place_blockade(subroute, faction_id)
@@ -107,6 +109,8 @@
 		ER.day_last_cleared = ECONOMY_DAY
 	SStreasury.dirty_market_view()
 	GLOB.active_blockades -= B
+	if(GLOB.matthios_blockade_route == B.subroute) // TA EDIT
+		GLOB.matthios_blockade_route = null // TA EDIT
 	release_manor_backlogs() //TA EDIT
 	if(reason == "cleared")
 		record_round_statistic(STATS_BLOCKADES_CLEARED, 1)

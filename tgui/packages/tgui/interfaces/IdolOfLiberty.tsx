@@ -60,6 +60,8 @@ type Data = {
   blockade_cost: number;
   smuggler_cost: number;
   blockade_used: BooleanLike;
+  blockade_reason: string | null;
+  blockades_remaining: number;
   smuggler_used: BooleanLike;
 };
 
@@ -234,11 +236,11 @@ const Supplies = ({ data, act }: { data: Data; act: Act }) => (
   </Section>
 );
 
-const Operation = ({ title, desc, used, cost, points, rows, action, act }: { title: string; desc: string; used: BooleanLike; cost: number; points: number; rows: Destination[]; action: 'blockade' | 'smuggler'; act: Act }) => (
+const Operation = ({ title, desc, used, cost, points, rows, action, act, reason }: { title: string; desc: string; used: BooleanLike; reason?: string | null; cost: number; points: number; rows: Destination[]; action: 'blockade' | 'smuggler'; act: Act }) => (
   <Section title={title}>
     <Box mb={1}>{desc}</Box>
     <Box bold color="#e0bf83" mb={1}>Стоимость: {fmt(cost)} очков братства</Box>
-    {!!used ? <NoticeBox>Уже организовано сегодня. Повторно доступно на следующий торговый день.</NoticeBox> : (
+    {!!used ? <NoticeBox>{reason || 'Уже организовано сегодня. Повторно доступно на следующий торговый день.'}</NoticeBox> : (
       <>
         {points < cost && <NoticeBox>В общем фонде не хватает {fmt(cost - points)} очков братства.</NoticeBox>}
         {!rows.length && <NoticeBox>Нет доступных направлений.</NoticeBox>}
@@ -361,7 +363,7 @@ export const IdolOfLiberty = () => {
             {tab === 'market' && <Market data={data} act={act} />}
             {tab === 'supplies' && <Supplies data={data} act={act} />}
             {tab === 'operations' && <>
-              <Operation title="Блокада торгового пути" desc="Братство перекроет выбранный торговый путь на следующем рассвете." used={data.blockade_used} cost={data.blockade_cost} points={data.points} rows={data.routes} action="blockade" act={act} />
+              <Operation title="Блокада торгового пути" desc={`Братство перекроет выбранный торговый путь на следующем рассвете. Осталось блокад за раунд: ${data.blockades_remaining}.`} reason={data.blockade_reason} used={data.blockade_used} cost={data.blockade_cost} points={data.points} rows={data.routes} action="blockade" act={act} />
               <Operation title="Корабль контрабандистов" desc="Вызовите отдельный корабль из выбранного региона. Пока корабль в порту, товары доступны без ограничений. После его отплытия остатки сохраняются до конца раунда." used={data.smuggler_used} cost={data.smuggler_cost} points={data.points} rows={data.realms} action="smuggler" act={act} />
             </>}
             {tab === 'account' && <Account data={data} act={act} />}

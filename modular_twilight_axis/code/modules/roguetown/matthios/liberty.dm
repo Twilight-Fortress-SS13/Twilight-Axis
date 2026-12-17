@@ -3,7 +3,8 @@
 #define MATTHIOS_COMMISSION_BASE 50
 #define MATTHIOS_COMMISSION_TIER_ONE 30
 #define MATTHIOS_COMMISSION_TIER_TWO 10
-#define MATTHIOS_BLOCKADE_COST 1200
+#define MATTHIOS_BLOCKADE_COST 3000
+#define MATTHIOS_BLOCKADE_LIMIT 2
 #define MATTHIOS_SMUGGLER_COST 300
 #define MATTHIOS_COUNTERFEIT_COST 50
 #define MATTHIOS_COUNTERFEIT_AMOUNT 10
@@ -15,6 +16,8 @@ GLOBAL_VAR_INIT(matthios_favor, 0)
 GLOBAL_VAR_INIT(matthios_points, 0)
 GLOBAL_VAR_INIT(matthios_next_idol, 0)
 GLOBAL_VAR_INIT(matthios_last_blockade_day, -1)
+GLOBAL_VAR_INIT(matthios_blockades_ordered, 0)
+GLOBAL_VAR_INIT(matthios_blockade_route, null)
 GLOBAL_VAR_INIT(matthios_last_smuggler_day, -1)
 GLOBAL_LIST_EMPTY(matthios_market_stock)
 
@@ -819,8 +822,17 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 	log_admin("[user] ([user.ckey]) redeemed [PA.name] for [price] Matthios points")
 	return TRUE
 
+/proc/matthios_blockade_unavailable_reason()
+	if(GLOB.matthios_blockades_ordered >= MATTHIOS_BLOCKADE_LIMIT)
+		return "Лимит блокад братства на этот раунд исчерпан."
+	if(GLOB.matthios_blockade_route)
+		return "Братство уже организовало блокаду. Дождитесь ее устранения."
+	if(GLOB.matthios_last_blockade_day == ECONOMY_DAY)
+		return "Следующая блокада доступна на следующий торговый день."
+	return null
+
 /obj/structure/fluff/statue/matthios/proc/liberty_blockade(mob/user, route, quoted_price)
-	if(!can_use_liberty(user) || !SSeconomy || !istext(route) || quoted_price != MATTHIOS_BLOCKADE_COST || GLOB.matthios_last_blockade_day == ECONOMY_DAY || GLOB.matthios_points < MATTHIOS_BLOCKADE_COST)
+	if(!can_use_liberty(user) || !SSeconomy || !istext(route) || quoted_price != MATTHIOS_BLOCKADE_COST || matthios_blockade_unavailable_reason() || GLOB.matthios_points < MATTHIOS_BLOCKADE_COST)
 		return FALSE
 	var/subroute = text2path(route)
 	if(!subroute)
@@ -829,7 +841,11 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 	var/order_day = ECONOMY_DAY
 	GLOB.matthios_points -= MATTHIOS_BLOCKADE_COST
 	GLOB.matthios_last_blockade_day = order_day
+	GLOB.matthios_blockade_route = subroute
+	GLOB.matthios_blockades_ordered++
 	if(!SSeconomy.gather_blockade(subroute))
+		GLOB.matthios_blockade_route = null
+		GLOB.matthios_blockades_ordered--
 		GLOB.matthios_points += MATTHIOS_BLOCKADE_COST
 		if(GLOB.matthios_last_blockade_day == order_day)
 			GLOB.matthios_last_blockade_day = previous_day
@@ -929,7 +945,8 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 			"payout" = coin ? 0 : floor(value * (100 - commission) / 100),
 		))
 	var/list/routes = list()
-	var/blockade_used = GLOB.matthios_last_blockade_day == ECONOMY_DAY
+	var/blockade_reason = matthios_blockade_unavailable_reason()
+	var/blockade_used = !!blockade_reason
 	if(SSeconomy && !blockade_used)
 		for(var/subroute in SSeconomy.get_blockade_candidates())
 			routes += list(list("key" = "[subroute]", "name" = get_subroute_name(subroute), "regions" = get_subroute_region_names(subroute)))
@@ -970,6 +987,8 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		"blockade_cost" = MATTHIOS_BLOCKADE_COST,
 		"smuggler_cost" = MATTHIOS_SMUGGLER_COST,
 		"blockade_used" = blockade_used,
+		"blockade_reason" = blockade_reason,
+		"blockades_remaining" = max(0, MATTHIOS_BLOCKADE_LIMIT - GLOB.matthios_blockades_ordered),
 		"smuggler_used" = smuggler_used,
 	)
 
@@ -1021,6 +1040,7 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 #undef MATTHIOS_COMMISSION_TIER_ONE
 #undef MATTHIOS_COMMISSION_TIER_TWO
 #undef MATTHIOS_BLOCKADE_COST
+#undef MATTHIOS_BLOCKADE_LIMIT
 #undef MATTHIOS_SMUGGLER_COST
 #undef MATTHIOS_COUNTERFEIT_COST
 #undef MATTHIOS_COUNTERFEIT_AMOUNT
