@@ -96,7 +96,7 @@
 	to_chat(src, msg)
 
 /client/verb/adminwho()
-	set category = "OOC" // TA EDIT
+	set category = "Admin.Admin"
 	set name = "Adminwho"
 	set desc = "Lists all admins currently online."
 

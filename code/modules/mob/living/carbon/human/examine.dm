@@ -1002,7 +1002,7 @@
 			. += span_nicegreen("A true force of the fey, the mossmother speaks to this one closely.")
 
 		if(GLOB.church_election.is_vicar(src))
-			. += span_notice("<b>The acting head of the Church.</b>")
+			. += span_notice("<b>Временно возглавляет Церковь.</b>") // TA EDIT
 
 		var/is_ruler = SSticker.rulermob == src
 		var/list/standing = list()
@@ -1426,13 +1426,13 @@
 	if(!HAS_TRAIT(examiner, TRAIT_CLERGY))
 		return null
 	if(HAS_TRAIT(src, TRAIT_CLERGY) && HAS_TRAIT(examiner, TRAIT_CLERGY))
-		clergy_text = "A fellow member of the Azurian Church of the Ten."
+		clergy_text = "Передо мной другой служитель Церкви Десяти." // TA EDIT
 	if(HAS_TRAIT(src, TRAIT_CHOSEN) && HAS_TRAIT(examiner, TRAIT_CLERGY))
-		clergy_text = "The Bishop, the leader of my Church and Chosen of the Ten."
+		clergy_text = "Епископ, глава моей Церкви и избранник Десяти." // TA EDIT
 	if(HAS_TRAIT(src, TRAIT_CLERGY) && HAS_TRAIT(examiner, TRAIT_CHOSEN))
-		clergy_text = "A member of the clergy under my leadership, as willed by the Ten."
+		clergy_text = "Служитель Церкви, вверенный моему попечению волей Десяти." // TA EDIT
 	if(HAS_TRAIT(src, TRAIT_CHOSEN) && HAS_TRAIT(examiner, TRAIT_CHOSEN))
-		clergy_text = "Myself. I am the Bishop of Azuria, voice of the Ten in these lands."
+		clergy_text = "Это я, Епископ и глас Десяти в этих землях." // TA EDIT
 
 	return clergy_text
 

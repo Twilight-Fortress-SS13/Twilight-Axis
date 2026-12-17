@@ -44,6 +44,7 @@ type Purchase = {
 };
 
 type Data = {
+  church_authority: string;
   divine_favor: number;
   unlocked: boolean;
   categories: Category[];
@@ -63,21 +64,22 @@ export const ChurchVendor = () => {
     <Window width={600} height={540} theme="parchment">
       <Window.Content scrollable>
         <div style={pageStyle}>
-          <div style={titleStyle}>HOLY SEE REQUISITIONS</div>
+          <div style={titleStyle}>ЦЕРКОВНОЕ СНАБЖЕНИЕ</div>
           <div style={subtitleStyle}>
-            Divine Favor:{' '}
+            Божественное благоволение:{' '}
             <b style={{ color: SEAL_AMBER }}>{data.divine_favor}</b>
           </div>
+          <div style={subtitleStyle}>{data.church_authority}</div>
           <div style={rulerStyle} />
           {!data.unlocked ? (
             <div style={{ ...cardStyle, color: INK_SOFT, textAlign: 'center' }}>
-              Unlock Divine Requisitions at the church altar to order supplies
-              from the Holy See.
+              Откройте «Церковное снабжение» у алтаря, чтобы заказывать
+              припасы у высшего духовенства.
             </div>
           ) : (
             <>
               <div style={{ color: INK_SOFT, textAlign: 'center' }}>
-                Orders are delivered to the Church&apos;s import area.
+                Заказы доставляются в зону церковного снабжения.
               </div>
               <div style={{ ...tabBarStyle, flexWrap: 'wrap' }}>
                 {categories.map((category) => (
@@ -93,7 +95,7 @@ export const ChurchVendor = () => {
                     }}
                   >
                     {category.name}
-                    {category.unlocked ? '' : ' (Locked)'}
+                    {category.unlocked ? '' : ' (Закрыто)'}
                   </button>
                 ))}
                 <button
@@ -101,7 +103,7 @@ export const ChurchVendor = () => {
                   style={tabStyle(showHistory)}
                   onClick={() => setShowHistory(true)}
                 >
-                  Purchase Log
+                  Журнал заказов
                 </button>
               </div>
               {showHistory ? (
@@ -112,8 +114,8 @@ export const ChurchVendor = () => {
                         {purchase.item}
                       </div>
                       <div style={{ color: INK_SOFT }}>
-                        {purchase.buyer} &middot; {purchase.cost} divine favor
-                        &middot; Day {purchase.day}, {purchase.time}
+                        {purchase.buyer} &middot; {purchase.cost} благоволения
+                        &middot; День {purchase.day}, {purchase.time}
                       </div>
                     </div>
                   ))
@@ -125,7 +127,7 @@ export const ChurchVendor = () => {
                       textAlign: 'center',
                     }}
                   >
-                    No purchases have been made this round.
+                    В этом раунде заказов еще не было.
                   </div>
                 )
               ) : selectedCategory && !selectedCategory.unlocked ? (
@@ -158,14 +160,14 @@ export const ChurchVendor = () => {
                           <div style={{ color: INK_SOFT }}>
                             {item.unlocked
                               ? item.quantity > 1
-                                ? `${item.quantity} per order · ${item.cost} divine favor`
-                                : `${item.cost} divine favor`
-                              : `Requires ${item.requirement}`}
+                                ? `${item.quantity} за заказ · ${item.cost} благоволения`
+                                : `${item.cost} благоволения`
+                              : `Требуется: ${item.requirement}`}
                           </div>
                         </div>
                         <button
                           type="button"
-                          aria-label={`Order ${item.name}, ${item.cost} favor`}
+                          aria-label={`Заказать ${item.name}, ${item.cost} благоволения`}
                           disabled={!canPurchase}
                           style={inkButtonStyle({
                             color: SEAL_AMBER,
@@ -173,7 +175,7 @@ export const ChurchVendor = () => {
                           })}
                           onClick={() => act('purchase', { id: item.id })}
                         >
-                          {item.unlocked ? 'ORDER' : 'LOCKED'}
+                          {item.unlocked ? 'ЗАКАЗАТЬ' : 'ЗАКРЫТО'}
                         </button>
                       </div>
                     );

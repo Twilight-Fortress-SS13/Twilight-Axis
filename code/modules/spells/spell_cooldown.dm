@@ -751,7 +751,7 @@
 		if(GLOB.church_devotion?.blocks_inhumen_miracles(sanctuary_caster))
 			if(primary_resource_type == SPELL_COST_DEVOTION || GLOB.church_devotion.is_inhumen_patron_miracle(type))
 				if(feedback)
-					sanctuary_caster.balloon_alert(sanctuary_caster, "I stand on sacred ground! The ascendant's influence cannot reach here!")
+					sanctuary_caster.balloon_alert(sanctuary_caster, "Освященная земля! Сила Презренных сюда не проникает!") // TA EDIT
 				return FALSE
 
 	// Vampires may only use T1 and lesser miracles, for self heal and disguise, more powerful miracles are denied - If you metacheck this I'll skrill you.
@@ -1730,7 +1730,7 @@
 		return .
 	var/mob/living/caster = user
 	if(cooldown_time && !istype(src, /datum/action/cooldown/spell/miracle) && (primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "faith"))
-		. += "<br>" + span_honeyyellow("<b>Faith I:</b> The dominant-faith cooldown reduction is doubled when this spell uses adjusted cooldowns.")
+		. += "<br>" + span_honeyyellow("<b>Вера I:</b> Бонус к сокращению перезарядки при господствующей вере удваивается, если это чудо учитывает модификаторы перезарядки.") // TA EDIT
 
 /// Returns a list of spell statistics for examine display.
 /// Mirrors proc_holder's get_spell_statistics.

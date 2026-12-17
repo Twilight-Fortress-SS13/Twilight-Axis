@@ -104,7 +104,7 @@
 	drop_church_relic(user)
 
 /obj/item/proc/burn_church_relic_holder(mob/living/user)
-	to_chat(user, span_danger("Divine flames reject my unworthy grasp on [src]!"))
+	to_chat(user, span_danger("Божественное пламя [src] отвергает меня!")) // TA EDIT
 	user.adjust_fire_stacks(5)
 	user.ignite_mob()
 

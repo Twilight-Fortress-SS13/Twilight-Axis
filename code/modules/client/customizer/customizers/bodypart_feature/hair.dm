@@ -1138,7 +1138,8 @@
 		/datum/sprite_accessory/hair/head/ta/wavy_medium,
 		/datum/sprite_accessory/hair/head/ta/charlotta,
 		/datum/sprite_accessory/hair/head/ta/volaju_alt,
-		/datum/sprite_accessory/hair/head/ta/long_twist, // TA EDIT END
+		/datum/sprite_accessory/hair/head/ta/long_twist,
+		/datum/sprite_accessory/hair/head/ta/braided_high_ponytail, // TA EDIT END
 		)
 
 /datum/customizer_choice/bodypart_feature/hair/head/humanoid/get_random_accessory(datum/customizer_entry/entry, datum/preferences/prefs)

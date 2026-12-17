@@ -20,6 +20,8 @@ GLOBAL_LIST_INIT(church_relic_patrons, list(
 	/obj/item/rogueweapon/greatsword/grenz/flamberge/malum = /datum/patron/divine/malum,
 	/obj/item/rogueweapon/mace/maul/grand/malum = /datum/patron/divine/malum,
 	/obj/item/rogueweapon/huntingknife/idagger/steel/necra_osteotome = /datum/patron/divine/necra,
+	/obj/item/rogueweapon/halberd/bardiche/twilight_necrascythe/preblessed = /datum/patron/divine/necra, // TA EDIT
+	/obj/item/rogueweapon/flail/sflail/necraflail = /datum/patron/divine/necra, // TA EDIT
 	/obj/item/rogueweapon/halberd/pestran = /datum/patron/divine/pestra,
 	/obj/item/rogueweapon/sword/long/kriegmesser/pestran = /datum/patron/divine/pestra,
 	/obj/item/rogueweapon/mace/goden/steel/ravox = /datum/patron/divine/ravox,
@@ -77,9 +79,9 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 //Undivided path. Minor boons for the church as a whole that encourage co-operation and teamwork.
 /datum/church_devotion_path/undivided
 	id = "undivided"
-	name = "The Ten Undivided"
-	description = "Embrace the Ten Undivided and the Holy See's vision of a united faith under one banner. Unity will bring the church together as one. Receive additional support from the Holy See and boons for the pantheon as a whole."
-	selection_message = "The Church embraces the Ten Undivided. Under the Holy See's banner, the faithful shall stand together as one, in unity."
+	name = "Единство Пантеона" // TA EDIT START
+	description = "Следуя заветам Божественного порядка, духовенство укрепляет единство Десяти и направляет свои усилия на общее благо Церкви. Открывает церковное снабжение и общие благословения Пантеона."
+	selection_message = "Духовенство избрало путь единства Пантеона. Да укрепят Десять верных в общем служении!" // TA EDIT END
 	upgrade_types = list(
 		/datum/church_devotion_upgrade/voice_heavens,
 		/datum/church_devotion_upgrade/requisitions,
@@ -99,20 +101,20 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 //These upgrades need to be purchased separately for each deity.
 /datum/church_devotion_path/fragmented
 	id = "fragmented"
-	name = "The Old Ways"
-	description = "Reject the Holy See's political ambitions and its doctrine of unity, instead clinging to the old ways of the pantheon fragmented in ten. Support from Grenzelhoft wavers, but the influence of each patron grows stronger."
-	selection_message = "The Church embraces the Old Ways. The Ten shall be honored each in their own right, and the strength of every patron shall flourish."
+	name = "Почитание покровителей" // TA EDIT START
+	description = "Каждый из Десяти владычествует над своим доменом. Духовенство уделяет особое внимание служению отдельным покровителям, не отрекаясь от единства Пантеона. Вместо общего церковного снабжения открываются отдельные улучшения чудес, веры и реликвий каждого божества."
+	selection_message = "Духовенство избрало путь почитания покровителей. Да будет воздана честь каждому из Десяти в его домене!" // TA EDIT END
 	groups = list(
-		"astrata" = "Astrata",
-		"noc" = "Noc",
-		"abyssor" = "Abyssor",
-		"dendor" = "Dendor",
-		"eora" = "Eora",
-		"malum" = "Malum",
-		"necra" = "Necra",
-		"pestra" = "Pestra",
-		"ravox" = "Ravox",
-		"xylix" = "Xylix",
+		"astrata" = "Астрата", // TA EDIT START
+		"noc" = "Нок",
+		"abyssor" = "Абиссор",
+		"dendor" = "Дендор",
+		"eora" = "Эора",
+		"malum" = "Малум",
+		"necra" = "Некра",
+		"pestra" = "Пестра",
+		"ravox" = "Равокс",
+		"xylix" = "Ксайликс", // TA EDIT END
 	)
 	var/list/patron_types = list(
 		"astrata" = /datum/patron/divine/astrata,
@@ -196,197 +198,197 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 
 /datum/church_devotion_upgrade/fragmented/miracles
 	id = "miracles"
-	branch = "Miracles"
-	name = "Miracles"
-	description = "Doubles %PATRON%'s potential conditional healing bonus."
+	branch = "Чудеса" // TA EDIT START
+	name = "Чудеса"
+	description = "Удваивает возможный бонус к исцелению при выполнении условий чуда. Покровитель: %PATRON%." // TA EDIT END
 	cost = 100
 
 /datum/church_devotion_upgrade/fragmented/faith
 	id = "faith"
-	branch = "Faith"
-	name = "Faith"
-	description = "Doubles the miracle cooldown reduction bonus brought on by dominant faith for %PATRON%'s followers."
+	branch = "Вера" // TA EDIT START
+	name = "Вера"
+	description = "Удваивает бонус сокращения перезарядки чудес при господствующей вере, если чудо учитывает модификаторы перезарядки. Покровитель: %PATRON%." // TA EDIT END
 	cost = 100
 
 /datum/church_devotion_upgrade/fragmented/revival
 	id = "revival"
-	branch = "Revival"
-	name = "Revival"
-	description = "Revival from %PATRON% no longer comes with a unique debuff. Standard revival sickness still applies."
+	branch = "Воскрешение" // TA EDIT START
+	name = "Воскрешение"
+	description = "Воскрешение больше не накладывает особого негативного эффекта этого божества. Обычная слабость после воскрешения сохраняется. Покровитель: %PATRON%." // TA EDIT END
 	cost = 100
 
 /datum/church_devotion_upgrade/fragmented/revival/astrata
-	description = "Sunblessed Anastasis no longer causes blindness."
+	description = "Воскрешение Астраты больше не вызывает ослепляющей вспышки священных символов." // TA EDIT
 
 /datum/church_devotion_upgrade/fragmented/revival/necra
-	description = "The revived no longer gain stress from the Toll ritual."
+	description = "Воскрешенные больше не испытывают стресс от обряда Некры." // TA EDIT
 
 /datum/church_devotion_upgrade/fragmented/arms
 	id = "arms"
-	branch = "Arms"
-	name = "Arms"
-	description = "%PATRON%'s relic weapons glow with a divine light, functioning like a lamptern."
+	branch = "Реликвии" // TA EDIT START
+	name = "Реликвии"
+	description = "Оружие-реликвии излучает божественный свет, подобно фонарю. Покровитель: %PATRON%." // TA EDIT END
 	cost = 100
 
 /datum/church_devotion_upgrade/fragmented/miracles_2
 	id = "miracles_2"
-	branch = "Miracles"
-	name = "Miracles II"
-	description = "The connection to %PATRON% is strengthened. Followers no longer need to carry a psycross to cast their patron's miracles, and resist apostasy and divine curses."
+	branch = "Чудеса" // TA EDIT START
+	name = "Чудеса II"
+	description = "Связь с покровителем укрепляется. Для сотворения его чудес больше не требуется священный символ; последователи получают защиту от негативных эффектов отступничества и божественных проклятий. Покровитель: %PATRON%." // TA EDIT END
 	tier = 2
 	cost = 250
 	prerequisites = list("miracles")
 
 /datum/church_devotion_upgrade/fragmented/faith_2
 	id = "faith_2"
-	branch = "Faith"
-	name = "Faith II"
-	description = "Increases passive devotion gain for all clerics of %PATRON%."
+	branch = "Вера" // TA EDIT START
+	name = "Вера II"
+	description = "Ускоряет пассивное восстановление благочестия священнослужителей. Покровитель: %PATRON%." // TA EDIT END
 	tier = 2
 	cost = 250
 	prerequisites = list("faith")
 
 /datum/church_devotion_upgrade/fragmented/revival_2
 	id = "revival_2"
-	branch = "Revival"
-	name = "Revival II"
-	description = "Revival from %PATRON% no longer requires any consumable resources."
+	branch = "Воскрешение" // TA EDIT START
+	name = "Воскрешение II"
+	description = "Воскрешение больше не требует расходуемых материалов. Покровитель: %PATRON%." // TA EDIT END
 	tier = 2
 	cost = 250
 	prerequisites = list("revival")
 
 /datum/church_devotion_upgrade/fragmented/revival_2/astrata
-	description = "Sunblessed Anastasis has its cooldown halved."
+	description = "Время восстановления чуда воскрешения Астраты сокращается вдвое." // TA EDIT
 
 /datum/church_devotion_upgrade/fragmented/revival_2/necra
-	description = "The Toll ritual no longer applies Rites Expended to its caster."
+	description = "Обряд воскрешения Некры больше не накладывает на служителя эффект истощения обрядов." // TA EDIT
 
 /datum/church_devotion_upgrade/fragmented/arms_2
 	id = "arms_2"
-	branch = "Arms"
-	name = "Arms II"
-	description = "%PATRON%'s relic weapons are gifted with the divine power of silver."
+	branch = "Реликвии" // TA EDIT START
+	name = "Реликвии II"
+	description = "Оружие-реликвии обретает священную силу серебра. Покровитель: %PATRON%." // TA EDIT END
 	tier = 2
 	cost = 250
 	prerequisites = list("arms")
 
 /datum/church_devotion_upgrade/fragmented/arms_2/necra
-	description = "Empowers Necra's unique relic dagger, Osteotome, with the blessing of silver."
+	description = "Позволяет освятить ритуальный кинжал Некры Osteotome как серебряное оружие. Уже серебряные реликвии сохраняют свои свойства." // TA EDIT
 
 /datum/church_devotion_upgrade/fragmented/faith_3
 	id = "faith_3"
-	branch = "Faith"
-	name = "Faith III"
-	description = "For the next dae, %PATRON% gains a huge influence boost. One time use."
+	branch = "Вера" // TA EDIT START
+	name = "Вера III"
+	description = "На 20 минут значительно усиливает влияние божества. Одноразовое улучшение. Покровитель: %PATRON%." // TA EDIT END
 	tier = 3
 	cost = 500
 	prerequisites = list("faith_2")
 
 /datum/church_devotion_upgrade/fragmented/arms_3
 	id = "arms_3"
-	branch = "Arms"
-	name = "Arms III"
-	description = "%PATRON%'s relic weapons set alight any non-believers who touch them."
+	branch = "Реликвии" // TA EDIT START
+	name = "Реликвии III"
+	description = "Оружие-реликвии воспламеняет тех, кто не разделяет веру в его покровителя, при прикосновении. Покровитель: %PATRON%." // TA EDIT END
 	tier = 3
 	cost = 500
 	prerequisites = list("arms_2")
 
 /datum/church_devotion_upgrade/voice_heavens
 	id = "voice_heavens"
-	branch = "Communication"
-	name = "Voice of the Heavens"
-	description = "The clergy will be notified mentally when an item is stolen from the altar."
+	branch = "Связь" // TA EDIT START
+	name = "Глас Небес"
+	description = "Духовенство услышит божественное предупреждение о краже подношения с алтаря." // TA EDIT END
 	cost = 250
 
 /datum/church_devotion_upgrade/requisitions
 	id = "requisitions"
-	branch = "Provisions"
-	name = "Divine Requisitions"
-	description = "Unlocks imports and support from The Holy See. Exchange divine favor for additional equipment, shipped directly to the church."
+	branch = "Снабжение" // TA EDIT START
+	name = "Церковное снабжение"
+	description = "Открывает снабжение от высшего духовенства. Позволяет за божественное благоволение заказывать снаряжение с доставкой в храм." // TA EDIT END
 	cost = 250
 
 /datum/church_devotion_upgrade/sacred_grounds_1
 	id = "sacred_grounds_1"
-	branch = "Sanctuary"
-	name = "Sacred Grounds I"
-	description = "Templars are emboldened while inside the church."
+	branch = "Святилище" // TA EDIT START
+	name = "Освященная земля I"
+	description = "Храмовники укрепляются духом в стенах храма." // TA EDIT END
 	cost = 250
 
 /datum/church_devotion_upgrade/sunlight_1
 	id = "sunlight_1"
-	branch = "Radiance"
-	name = "Glorious Sunlight I"
-	description = "During the day, all Tennite clerics receive a slight increase to passive devotion generation."
+	branch = "Сияние" // TA EDIT START
+	name = "Свет Астраты I"
+	description = "Днем у всех священнослужителей Десяти немного ускоряется пассивное восстановление благочестия." // TA EDIT END
 	cost = 250
 
 /datum/church_devotion_upgrade/voice_shepherd
 	id = "voice_shepherd"
-	branch = "Communication"
-	name = "Voice of the Shepherd"
-	description = "Allows the Bishop or Vicar to send mental announcements to the entire clergy."
+	branch = "Связь" // TA EDIT START
+	name = "Глас Пастыря"
+	description = "Позволяет Епископу или Викарию мысленно обращаться ко всему духовенству." // TA EDIT END
 	tier = 2
 	cost = 500
 	prerequisites = list("voice_heavens")
 
 /datum/church_devotion_upgrade/concord
 	id = "concord"
-	branch = "Provisions"
-	name = "The Divine Concord"
-	description = "Allows the church to import Rings of Communion, which grant access to the church's SCOMline."
+	branch = "Снабжение" // TA EDIT START
+	name = "Священное единение"
+	description = "Позволяет заказывать Rings of Communion, дающие доступ к церковному каналу связи SCOM." // TA EDIT END
 	tier = 2
 	cost = 500
 	prerequisites = list("requisitions")
 
 /datum/church_devotion_upgrade/sacred_grounds_2
 	id = "sacred_grounds_2"
-	branch = "Sanctuary"
-	name = "Sacred Grounds II"
-	description = "All church roles feel emboldened while inside the church."
+	branch = "Святилище" // TA EDIT START
+	name = "Освященная земля II"
+	description = "Все служители Церкви укрепляются духом в стенах храма." // TA EDIT END
 	tier = 2
 	cost = 500
 	prerequisites = list("sacred_grounds_1")
 
 /datum/church_devotion_upgrade/sunlight_2
 	id = "sunlight_2"
-	branch = "Radiance"
-	name = "Glorious Sunlight II"
-	description = "During the day, all Tennites feel safer beneath Astrata's sun, their mood lightened."
+	branch = "Сияние" // TA EDIT START
+	name = "Свет Астраты II"
+	description = "Днем последователи Десяти чувствуют себя спокойнее под солнцем Астраты: их настроение улучшается." // TA EDIT END
 	tier = 2
 	cost = 500
 	prerequisites = list("sunlight_1")
 
 /datum/church_devotion_upgrade/voice_dead
 	id = "voice_dead"
-	branch = "Communication"
-	name = "Voice of the Dead"
-	description = "When a member of the church dies, the entire clergy will be notified. No location attached."
+	branch = "Связь" // TA EDIT START
+	name = "Глас Усопших"
+	description = "При смерти служителя Церкви все духовенство получает извещение без указания места гибели." // TA EDIT END
 	tier = 3
 	cost = 750
 	prerequisites = list("voice_shepherd")
 
 /datum/church_devotion_upgrade/armaments
 	id = "armaments"
-	branch = "Provisions"
-	name = "Divine Armaments"
-	description = "Allows weapons and armor to be imported from Grenzelhoft in exchange for divine favor."
+	branch = "Снабжение" // TA EDIT START
+	name = "Церковное вооружение"
+	description = "Позволяет заказывать оружие и доспехи у высшего духовенства за божественное благоволение." // TA EDIT END
 	tier = 3
 	cost = 750
 	prerequisites = list("concord")
 
 /datum/church_devotion_upgrade/sanctuary
 	id = "sanctuary"
-	branch = "Sanctuary"
-	name = "Declare Sanctuary"
-	description = "For the next dae, the church's halls shall be sanctified against dark influences. Heretics shall find themselves greatly weakened within, and no inhumen miracle shall be permitted upon its grounds. One time use."
+	branch = "Святилище" // TA EDIT START
+	name = "Освятить святилище"
+	description = "На 20 минут храм становится святилищем, защищенным от сил Презренных. Их последователи и отлученные от Церкви слабеют в его стенах, а чудеса Презренных подавляются. Одноразовое улучшение." // TA EDIT END
 	tier = 3
 	cost = 1000
 	prerequisites = list("sacred_grounds_2")
 
 /datum/church_devotion_upgrade/let_there_be_light
 	id = "let_there_be_light"
-	branch = "Radiance"
-	name = "LET THERE BE LIGHT!"
-	description = "Cast away the darkness and beckon Astrata's sun to rise. At night, immediately brings forth the next dawn and ends any forced night-time. One time use."
+	branch = "Сияние" // TA EDIT START
+	name = "ДА БУДЕТ СВЕТ!"
+	description = "По воле Астраты рассеивает ночную тьму. Ночью немедленно приближает рассвет и прекращает принудительную ночь. Одноразовое улучшение." // TA EDIT END
 	tier = 3
 	cost = 1000
 	prerequisites = list("sunlight_2")
@@ -432,11 +434,11 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 
 /datum/church_devotion/proc/select_path(path_id, mob/user)
 	if(!istext(path_id))
-		to_chat(user, span_warning("That path cannot be chosen."))
+		to_chat(user, span_warning("Этот путь недоступен.")) // TA EDIT
 		return FALSE
 	var/datum/church_devotion_path/path = paths[path_id]
 	if(selected_path || !path)
-		to_chat(user, span_warning("That path cannot be chosen. The Church's choice is permanent."))
+		to_chat(user, span_warning("Этот путь недоступен. Церковь уже избрала свой путь.")) // TA EDIT
 		return FALSE
 	selected_path = path
 	if(path.selection_message)
@@ -449,18 +451,18 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 
 /datum/church_devotion/proc/purchase(upgrade_id, mob/user)
 	if(!istext(upgrade_id))
-		to_chat(user, span_warning("That upgrade is unavailable."))
+		to_chat(user, span_warning("Это улучшение недоступно.")) // TA EDIT
 		return FALSE
 	var/datum/church_devotion_upgrade/upgrade = selected_path?.upgrades[upgrade_id]
 	if(!upgrade || (upgrade_id in purchased))
-		to_chat(user, span_warning("That upgrade is unavailable."))
+		to_chat(user, span_warning("Это улучшение недоступно.")) // TA EDIT
 		return FALSE
 	for(var/prerequisite in upgrade.prerequisites)
 		if(!(prerequisite in purchased))
-			to_chat(user, span_warning("The prerequisites for this upgrade have not been met."))
+			to_chat(user, span_warning("Не выполнены условия для этого улучшения.")) // TA EDIT
 			return FALSE
 	if(upgrade_id == "let_there_be_light" && selected_path.id == "undivided" && GLOB.tod != "night")
-		to_chat(user, span_warning("The sun can only be raised during the night."))
+		to_chat(user, span_warning("Призвать рассвет можно только ночью.")) // TA EDIT
 		return FALSE
 	var/datum/patron/fragmented_patron
 	var/datum/storyteller/faith_storyteller
@@ -471,15 +473,15 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		var/datum/church_devotion_path/fragmented/fragmented_path = selected_path
 		fragmented_patron = GLOB.patronlist[fragmented_path.patron_types[upgrade.group_id]]
 		if(!fragmented_patron)
-			to_chat(user, span_warning("This patron's devotion is unavailable."))
+			to_chat(user, span_warning("Путь служения этому покровителю недоступен.")) // TA EDIT
 			return FALSE
 		if(istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith_3))
 			faith_storyteller = SSgamemode.storytellers[fragmented_patron.storyteller]
 			if(!faith_storyteller || QDELETED(faith_storyteller))
-				to_chat(user, span_warning("This patron's influence is unavailable."))
+				to_chat(user, span_warning("Усиление влияния этого покровителя недоступно.")) // TA EDIT
 				return FALSE
 	if(!GLOB.church_favor.spend(upgrade.cost))
-		to_chat(user, span_warning("The Church does not have enough divine favor."))
+		to_chat(user, span_warning("Церкви недостает божественного благоволения.")) // TA EDIT
 		return FALSE
 	purchased += upgrade_id
 	purchase_history += list(list(
@@ -518,8 +520,8 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 					RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, PROC_REF(on_church_member_death))
 				update_sanctuary_mobs()
 				priority_announce(
-					"The Church of the Ten has been declared a holy sanctuary, beyond the reach of the Ascendant's corruption. Let its halls be a place of refuge from their wicked influence, where their followers are weakened and the powers of their false gods are denied.",
-					"The Church Declares Sanctuary",
+					"Храм Десяти объявлен священным убежищем. Да укроют его стены верных от скверны Презренных, да ослабнут их прислужники и утратят силу их нечестивые чудеса!", // TA EDIT
+					"Освящение святилища", // TA EDIT
 					'sound/misc/bell.ogg',
 				)
 			if("let_there_be_light")
@@ -529,53 +531,53 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		if(is_arms_upgrade)
 			switch(upgrade.tier)
 				if(1)
-					notify_patron_role(fragmented_patron, "Templar", "The relic weapons of [fragmented_patron.name] now shine with divine light.")
+					notify_patron_role(fragmented_patron, "Templar", "Реликвии вашего покровителя теперь сияют божественным светом.") // TA EDIT
 				if(2)
-					notify_patron_role(fragmented_patron, "Templar", "The relic weapons of [fragmented_patron.name] now take on the power of silver.")
+					notify_patron_role(fragmented_patron, "Templar", "Реликвии вашего покровителя обрели силу серебра.") // TA EDIT
 				if(3)
-					notify_patron_role(fragmented_patron, "Templar", "The relic weapons of [fragmented_patron.name] will now reject those who do not share your faith.")
+					notify_patron_role(fragmented_patron, "Templar", "Реликвии вашего покровителя отныне отвергают тех, кто не разделяет вашу веру.") // TA EDIT
 		else if(is_revival_upgrade)
 			if(fragmented_patron.type == /datum/patron/divine/astrata)
-				var/message = upgrade.tier == 1 ? "Astrata's Sunblessed Anastasis no longer causes blindness." : "Astrata's Sunblessed Anastasis can be called upon twice as often."
+				var/message = upgrade.tier == 1 ? "Воскрешение Астраты больше не вызывает ослепляющей вспышки священных символов." : "Чудо воскрешения Астраты теперь можно сотворять вдвое чаще." // TA EDIT
 				notify_patron_followers(fragmented_patron, message)
 			else if(fragmented_patron.type == /datum/patron/divine/necra)
-				var/message = upgrade.tier == 1 ? "The revived no longer gain stress from Necra's Toll." : "Necra's Toll no longer applies Rites Expended to its caster."
+				var/message = upgrade.tier == 1 ? "Воскрешенные больше не испытывают стресс от обряда Некры." : "Обряд воскрешения Некры больше не истощает обрядовые силы служителя." // TA EDIT
 				notify_patron_role(fragmented_patron, "Acolyte", message)
 			else if(upgrade.tier == 1)
-				notify_patron_role(fragmented_patron, "Acolyte", "Your devotion to [fragmented_patron.name] strengthens. Revivals are much less taxxing on the subject.")
+				notify_patron_role(fragmented_patron, "Acolyte", "Ваша связь с покровителем крепнет. Воскрешение теперь переносится легче.") // TA EDIT
 			else
-				notify_patron_role(fragmented_patron, "Acolyte", "Your devotion to [fragmented_patron.name] strengthens. Your revival miracles no longer require any consumable resources.")
+				notify_patron_role(fragmented_patron, "Acolyte", "Ваша связь с покровителем крепнет. Чудеса воскрешения больше не требуют расходуемых материалов.") // TA EDIT
 		else if(is_miracles_upgrade)
 			if(upgrade.tier == 1)
-				notify_patron_clerics(fragmented_patron, "Your healing miracles draw greater strength from the blessings of [fragmented_patron.name].")
+				notify_patron_clerics(fragmented_patron, "Ваши целительные чудеса черпают больше силы в благословении покровителя.") // TA EDIT
 			else
-				notify_patron_followers(fragmented_patron, "Your connection to [fragmented_patron.name] strengthens. You no longer need a psycross to cast your patron's miracles, and are shielded from divine curses.")
+				notify_patron_followers(fragmented_patron, "Ваша связь с покровителем крепнет. Для его чудес больше не требуется священный символ; негативное воздействие отступничества и божественных проклятий ослаблено.") // TA EDIT
 		else if(istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith_3))
 			faith_storyteller.bonus_points += CHURCH_FAITH_INFLUENCE_BONUS
 			faith_influence_storytellers[upgrade.group_id] = faith_storyteller
 			faith_influence_timers[upgrade.group_id] = addtimer(CALLBACK(src, PROC_REF(end_faith_influence), upgrade.group_id), CHURCH_FAITH_INFLUENCE_DURATION, TIMER_STOPPABLE)
-			notify_church_upgrade(GLOB.clients, "Something unfamiliar stirs. [fragmented_patron.name]'s influence in the realm grows.")
+			notify_church_upgrade(GLOB.clients, "В мире ощущается перемена: растет влияние божества [fragmented_patron.name].") // TA EDIT
 		else if(istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith_2))
-			notify_patron_clerics(fragmented_patron, "Your devotion to [fragmented_patron.name] flows more freely.")
+			notify_patron_clerics(fragmented_patron, "Благочестие отныне восстанавливается быстрее.") // TA EDIT
 		else
-			notify_patron_clerics(fragmented_patron, "Your connection to [fragmented_patron.name] strengthens when your faith is dominant.")
+			notify_patron_clerics(fragmented_patron, "Ваша связь с покровителем крепнет, когда ваша вера господствует.") // TA EDIT
 	return TRUE
 
 /datum/church_devotion/proc/notify_undivided_upgrade(upgrade_id)
 	var/message
 	switch(upgrade_id)
 		if("requisitions")
-			message = "The clergy can now import goods from the Holy See."
+			message = "Духовенству открыто церковное снабжение." // TA EDIT
 		if("concord")
-			message = "The clergy can now import Rings of Communion from the Holy See."
+			message = "Духовенство теперь может заказывать Rings of Communion." // TA EDIT
 		if("armaments")
-			message = "The clergy can now import armor and weapons from the Holy See."
+			message = "Духовенство теперь может заказывать оружие и доспехи." // TA EDIT
 		if("sacred_grounds_1")
-			message = "A divine blessing has been cast upon the church. You feel emboldened within the Church's walls."
+			message = "На храм ниспослано благословение. В его стенах ваш дух крепнет." // TA EDIT
 		if("sacred_grounds_2")
-			message = "A divine blessing has been cast upon the church. The entire clergy is emboldened within the Church's walls."
+			message = "На храм ниспослано благословение. В его стенах крепнет дух всех служителей Церкви." // TA EDIT
 		if("sunlight_1")
-			message = "Your devotion feels stronger beneath the light of the sun."
+			message = "Под светом солнца ваше благочестие крепнет." // TA EDIT
 	if(!message)
 		return
 
@@ -654,8 +656,8 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	for(var/atom/movable/screen/fullscreen/lighting_backdrop/sunlight/sunlight in SSoutdoor_effects.sunlighting_planes)
 		animate(sunlight, color = SSoutdoor_effects.picked_color, time = 0)
 	priority_announce(
-		"By the will of the Ten, the darkness shall recede and Astrata's sun shall once more rise. Bask in Her glorious light, and let Her presence stand firm against the evils of this realm.",
-		"Let There Be Light",
+		"По воле Десяти да отступит тьма и вновь взойдет солнце Астраты. Да озарит ее свет Гриморию и защитит верных от сил зла!", // TA EDIT
+		"Да будет свет", // TA EDIT
 		'sound/misc/bell.ogg',
 	)
 
@@ -672,10 +674,13 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		else
 			sanctuary_affected -= affected
 	priority_announce(
-		"The divine ward upon the Church of the Ten fades, and its sanctuary is no more. The halls once shielded from the Ascendant's corruption are once again made vulnerable.",
-		"The Church's Sanctuary Ends",
+		"Божественная защита храма Десяти угасает. Его стены более не ограждены от скверны Презренных.", // TA EDIT
+		"Освящение завершилось", // TA EDIT
 		'sound/misc/bell.ogg',
 	)
+
+/proc/is_tennite_altar_area(area/current_area) // TA EDIT
+	return istype(current_area, /area/rogue/indoors/town/church) && !istype(current_area, /area/rogue/indoors/town/church/psy) // TA EDIT
 
 /datum/church_devotion/proc/update_sanctuary_mobs()
 	for(var/mob/living/affected as anything in sanctuary_affected.Copy())
@@ -683,7 +688,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 			sanctuary_affected -= affected
 	for(var/mob/living/living_mob as anything in GLOB.mob_living_list)
 		var/area/current_area = get_area(living_mob)
-		if(istype(current_area, /area/rogue/indoors/town/church) || (living_mob in sanctuary_affected))
+		if(is_tennite_altar_area(current_area) || (living_mob in sanctuary_affected)) // TA EDIT
 			update_sanctuary_mob(living_mob, current_area)
 
 /datum/church_devotion/proc/update_sanctuary_movable(atom/movable/moving, area/new_area)
@@ -707,7 +712,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 
 /datum/church_devotion/proc/update_sacred_grounds(mob/living/living_mob, area/current_area)
 	var/grounds_tier = 0
-	if(living_mob.stat != DEAD && istype(current_area, /area/rogue/indoors/town/church) && HAS_TRAIT(living_mob, TRAIT_SACRED_GROUNDS) && has_undivided_upgrade("sacred_grounds_1"))
+	if(living_mob.stat != DEAD && is_tennite_altar_area(current_area) && HAS_TRAIT(living_mob, TRAIT_SACRED_GROUNDS) && has_undivided_upgrade("sacred_grounds_1")) // TA EDIT
 		grounds_tier = has_undivided_upgrade("sacred_grounds_2") ? 2 : 1
 	var/datum/status_effect/buff/sacred_grounds/grounds = living_mob.has_status_effect(/datum/status_effect/buff/sacred_grounds)
 	if(grounds && grounds.tier != grounds_tier)
@@ -721,7 +726,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		grounds_affected -= living_mob
 
 /datum/church_devotion/proc/update_sanctuary_mob(mob/living/living_mob, area/current_area)
-	var/in_church = istype(current_area, /area/rogue/indoors/town/church) && living_mob.stat != DEAD
+	var/in_church = is_tennite_altar_area(current_area) && living_mob.stat != DEAD // TA EDIT
 	update_sacred_grounds(living_mob, current_area)
 	var/sanctuary_active = sanctuary_until && world.time < sanctuary_until
 	var/is_inhumen_worshipper = istype(living_mob.patron, /datum/patron/inhumen)
@@ -738,7 +743,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 /datum/church_devotion/proc/blocks_inhumen_miracles(mob/living/caster)
 	if(!caster || !sanctuary_until || world.time >= sanctuary_until)
 		return FALSE
-	if(!istype(get_area(caster), /area/rogue/indoors/town/church))
+	if(!is_tennite_altar_area(get_area(caster))) // TA EDIT
 		return FALSE
 	return istype(caster.patron, /datum/patron/inhumen)
 
@@ -837,15 +842,15 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		update_sanctuary_mob(deceased, get_area(deceased))
 	if(!has_undivided_upgrade("voice_dead") || !is_church_member(deceased) || !deceased.mind)
 		return
-	notify_clergy("You can feel the life force of [html_encode(deceased.real_name)] fade away...")
+	notify_clergy("Вы чувствуете, как угасает жизнь [html_encode(deceased.real_name)]...") // TA EDIT
 
 /datum/church_devotion/proc/can_use_shepherd(mob/living/carbon/human/user)
 	if(!user || user.stat != CONSCIOUS || !user.mind || !has_undivided_upgrade("voice_shepherd") || !has_church_head_authority(user) || !(/mob/living/carbon/human/proc/voice_of_the_shepherd in user.verbs))
 		if(user)
-			to_chat(user, span_warning("You no longer have authority to do this."))
+			to_chat(user, span_warning("У вас больше нет полномочий для этого.")) // TA EDIT
 		return FALSE
 	if(!COOLDOWN_FINISHED(user, church_shepherd))
-		to_chat(user, span_warning("You must wait before using the Voice of the Shepherd again."))
+		to_chat(user, span_warning("Необходимо выждать перед повторным обращением к Гласу Пастыря.")) // TA EDIT
 		return FALSE
 	return TRUE
 
@@ -857,19 +862,24 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		return FALSE
 	COOLDOWN_START(user, church_shepherd, CHURCH_SHEPHERD_COOLDOWN)
 	user.log_talk(sanitized_message, LOG_SAY, tag="Voice of the Shepherd")
-	notify_clergy("The voice of the shepherd echos through your mind: [sanitized_message]")
+	notify_clergy("В вашем разуме звучит Глас Пастыря: [sanitized_message]") // TA EDIT
 	return TRUE
 
 /mob/living/carbon/human/proc/voice_of_the_shepherd()
-	set name = "Voice of the Shepherd"
+	set name = "Глас Пастыря" // TA EDIT
 	set category = "RoleUnique.Priest"
 
 	if(!GLOB.church_devotion.can_use_shepherd(src))
 		return
-	visible_message(span_cult("[src] whispers a divine chant beneath their breath."))
-	var/message = input(src, "Send a message to the clergy.", "Voice of the Shepherd") as text|null
+	visible_message(span_cult("[src] тихо возносит молитву.")) // TA EDIT
+	var/message = input(src, "Обратиться к духовенству.", "Глас Пастыря") as text|null // TA EDIT
 	if(!isnull(message))
 		GLOB.church_devotion.send_shepherd_message(src, message)
+
+/proc/church_authority_name() // TA EDIT START
+	if(SSmapping?.config?.map_name == "Desert Town")
+		return "Вселенский Патриархат Двергейла"
+	return "Валорийский Святой Престол" // TA EDIT END
 
 /datum/church_devotion/proc/get_ui_data()
 	var/list/path_data = list()
