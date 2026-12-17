@@ -1642,3 +1642,12 @@
 	desc = "A set of steel chain chausses enchanted to take the appearance of a brayette without sacrificing protection."
 	icon_state = "chain_bootyshorts"
 	item_state = "chain_bootyshorts"
+
+/obj/item/clothing/suit/roguetown/armor/chainmail/donator
+	name = "maillekini"
+	desc = "A curious - and particularly revealing - variant of a common maille-aketon. It's said that the intentionally provocative design \
+	excels at diverting strikes that'd otherwise pierce the wearer's unprotected regions."
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	item_state = "chainkinis"
+	icon_state = "chainkinis"
