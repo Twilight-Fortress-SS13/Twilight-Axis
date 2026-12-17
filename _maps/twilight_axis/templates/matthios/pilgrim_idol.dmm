@@ -1,0 +1,174 @@
+// TGM column layout
+"a" = (/turf/closed/wall/mineral/rogue/craftstone,/area/rogue/outdoors/exposed/under/sewer/grim)
+"b" = (/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"c" = (/obj/structure/fermentation_keg,/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"d" = (/obj/structure/closet/crate/chest/old_crate,/obj/item/cooking/platter/aalloy,/obj/item/reagent_containers/glass/cup/wooden,/obj/item/reagent_containers/glass/cup/wooden,/obj/item/reagent_containers/glass/cup/wooden,/obj/item/reagent_containers/glass/cup/wooden,/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"e" = (/turf/closed/wall/mineral/rogue/pipe/corners/eight,/area/rogue/outdoors/exposed/under/sewer/grim)
+"f" = (/obj/structure/roguemachine/bounty,/turf/open/floor/rogue/concrete,/area/rogue/under/town/sewer)
+"g" = (/obj/structure/fluff/railing/corner/north_east,/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"h" = (/turf/closed/wall/mineral/rogue/pipe/line,/area/rogue/outdoors/exposed/under/sewer/grim)
+"k" = (/turf/closed/wall/mineral/rogue/wooddark/window,/area/rogue/under/town/sewer)
+"l" = (/turf/closed/wall/mineral/rogue/pipe/line{density = 0; name = "suspicious metal wall"},/area/rogue/outdoors/exposed/under/sewer/grim)
+"m" = (/turf/open/floor/rogue/tile/brownbrick,/area/rogue/outdoors/exposed/under/sewer/grim)
+"n" = (/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"o" = (/obj/item/roguebin/water/gross,/obj/effect/decal/cleanable/blood,/obj/effect/decal/cleanable/dirt/cobweb{dir = 4},/turf/open/floor/rogue/tile/brownbrick,/area/rogue/outdoors/exposed/under/sewer/grim)
+"q" = (/turf/closed/wall/mineral/rogue/pipe/line{density = 0; name = "wide pipe"; desc = "A wide, open sewer pipe, looks claustrophobic but big enough to fit a person."},/area/rogue/outdoors/exposed/under/sewer/grim)
+"r" = (/turf/open/floor/carpet/royalblack,/area/rogue/outdoors/exposed/under/sewer/grim)
+"s" = (/obj/structure/chair/stool/rogue,/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"t" = (/turf/closed/wall/mineral/rogue/pipe/joint,/area/rogue/outdoors/exposed/under/sewer/grim)
+"u" = (/turf/closed/wall/mineral/rogue/pipe/corners,/area/rogue/outdoors/exposed/under/sewer/grim)
+"v" = (/obj/machinery/light/rogue/candle/blue/l,/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"w" = (/obj/structure/roguemachine/talkstatue/mercenary,/turf/closed/wall/mineral/rogue/wooddark/window,/area/rogue/under/town/sewer)
+"x" = (/obj/structure/table/wood/long_table/mid/alt,/obj/item/reagent_containers/glass/cup/wooden{pixel_x = 8; pixel_y = 16},/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"y" = (/obj/structure/fluff/railing/border/north,/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"z" = (/obj/machinery/light/rogue/candle/blue{pixel_y = -32},/turf/open/floor/carpet/royalblack,/area/rogue/outdoors/exposed/under/sewer/grim)
+"A" = (/obj/structure/roguemachine/mail/r{mailtag = "Rogue's Den"},/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"B" = (/obj/effect/decal/cleanable/dirt/cobweb{dir = 1},/obj/machinery/light/rogue/oven/south,/obj/machinery/light/rogue/hearth,/obj/item/cooking/pan{pixel_x = 2; pixel_y = -1},/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"D" = (/obj/structure/chair/stool/rogue,/obj/effect/decal/cleanable/dirt/cobweb{dir = 1},/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"E" = (/obj/structure/chair/stool/rogue,/obj/effect/decal/cleanable/dirt/cobweb{dir = 1},/obj/machinery/light/rogue/candle/blue/r,/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"F" = (/obj/structure/table/wood/poor,/obj/item/candle/skull/lit{pixel_y = 6},/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"H" = (/turf/closed/wall/mineral/rogue/pipe/joint{name = "wide pipe"; density = 0; desc = "A wide, open sewer pipe, looks claustrophobic but big enough to fit a person."},/area/rogue/outdoors/exposed/under/sewer/grim)
+"I" = (/obj/structure/closet/crate/chest/old_crate,/obj/effect/spawner/lootdrop/roguetown/sewers,/turf/open/floor/rogue/tile/brownbrick,/area/rogue/outdoors/exposed/under/sewer/grim)
+"J" = (/obj/structure/table/wood/poor,/obj/item/lockpick,/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"K" = (/obj/effect/decal/carpet/square/black{dir = 8; pixel_x = 25; pixel_y = 16},/obj/structure/chair/stool/rogue,/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"L" = (/obj/effect/decal/cleanable/debris/woody{dir = 4},/obj/structure/fermentation_keg,/turf/open/floor/rogue/tile/brownbrick,/area/rogue/outdoors/exposed/under/sewer/grim)
+"O" = (/obj/structure/closet/crate/chest/old_crate,/obj/structure/table/wood/large_table/middle_west,/obj/effect/spawner/lootdrop/roguetown/sewers,/obj/machinery/light/rogue/campfire/fireplace{pixel_y = 32},/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"P" = (/obj/item/natural/glass_shard,/obj/effect/decal/cleanable/debris/glassy,/obj/structure/fluff/statue/matthios,/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"Q" = (/obj/structure/chair/stool/rogue,/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"R" = (/obj/structure/table/wood/long_table/right,/obj/item/rope,/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"S" = (/obj/effect/decal/edge{color = "#3f3f3f"; dir = 1},/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"T" = (/obj/structure/fluff/walldeco/wantedposter/r,/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"U" = (/obj/effect/decal/cleanable/dirt/cobweb{dir = 1},/obj/machinery/tanningrack,/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"V" = (/obj/structure/table/wood/long_table,/obj/item/reagent_containers/glass/cup/wooden{pixel_x = 6; pixel_y = 12},/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"W" = (/obj/structure/fluff/railing/border/east,/obj/structure/table/wood/long_table/right,/obj/item/reagent_containers/glass/bucket,/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+"X" = (/obj/structure/closet/crate/coffin,/turf/open/floor/rogue/tile/brownbrick,/area/rogue/outdoors/exposed/under/sewer/grim)
+"Y" = (/obj/effect/decal/cleanable/blood,/turf/open/floor/rogue/tile,/area/rogue/outdoors/exposed/under/sewer/grim)
+"Z" = (/obj/structure/table/wood/long_table,/obj/machinery/light/rogue/candle/blue,/obj/item/rogueweapon/huntingknife/stoneknife,/obj/item/kitchen/rollingpin,/turf/open/floor/rogue/tile,/area/rogue/under/town/sewer)
+
+(1,1,1) = {"
+q
+H
+h
+h
+h
+h
+t
+h
+h
+l
+h
+h
+u
+"}
+
+(2,1,1) = {"
+a
+n
+v
+n
+w
+P
+b
+v
+s
+K
+m
+d
+e
+"}
+
+(3,1,1) = {"
+a
+O
+n
+n
+V
+Q
+b
+b
+F
+J
+m
+m
+o
+"}
+
+(4,1,1) = {"
+a
+Z
+n
+n
+x
+Q
+b
+b
+D
+s
+m
+m
+z
+"}
+
+(5,1,1) = {"
+a
+W
+g
+n
+R
+Q
+b
+s
+K
+b
+m
+m
+r
+"}
+
+(6,1,1) = {"
+a
+B
+y
+c
+k
+f
+b
+F
+J
+b
+m
+m
+z
+"}
+
+(7,1,1) = {"
+a
+U
+b
+b
+S
+Y
+A
+E
+s
+T
+L
+X
+I
+"}
+
+(8,1,1) = {"
+a
+a
+h
+h
+h
+h
+h
+h
+h
+h
+h
+h
+u
+"}

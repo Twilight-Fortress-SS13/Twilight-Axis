@@ -1,0 +1,55 @@
+// TGM column layout
+"a" = (/obj/machinery/light/rogue/candle/blue,/turf/open/floor/rogue/tile/brownbrick,/area/rogue/under/town/sewer)
+"c" = (/obj/machinery/light/rogue/campfire/fireplace{pixel_y = -32},/turf/open/floor/rogue/tile/brownbrick,/area/rogue/under/town/sewer)
+"l" = (/obj/machinery/light/rogue/candle/blue/l,/turf/open/floor/rogue/tile/brownbrick,/area/rogue/under/town/sewer)
+"p" = (/obj/effect/decal/cleanable/debris/woody{dir = 1},/obj/machinery/light/rogue/candle/blue{pixel_y = -32},/turf/open/floor/rogue/tile/brownbrick,/area/rogue/under/town/sewer)
+"q" = (/obj/structure/curtain/brown,/turf/open/floor/rogue/tile/brownbrick,/area/rogue/under/town/sewer)
+"v" = (/obj/structure/fluff/statue/matthios,/turf/open/floor/rogue/tile/brownbrick,/area/rogue/under/town/sewer)
+"B" = (/turf/closed/wall/mineral/rogue/pipe,/area/rogue/under/town/sewer)
+"D" = (/turf/closed/wall/mineral/rogue/pipe/line,/area/rogue/under/town/sewer)
+"H" = (/obj/structure/closet/crate/roguecloset/dark,/obj/item/reagent_containers/glass/bowl,/obj/item/reagent_containers/glass/bowl,/obj/item/reagent_containers/glass/bowl,/obj/item/book/rogue/cooking,/obj/item/kitchen/spoon,/obj/item/kitchen/spoon,/obj/item/kitchen/spoon,/obj/item/kitchen/fork,/obj/item/kitchen/fork,/obj/item/kitchen/fork,/obj/item/cooking/platter,/obj/item/cooking/platter,/obj/item/cooking/platter,/obj/item/cooking/platter,/obj/item/cooking/platter,/obj/effect/decal/cleanable/dirt/cobweb{dir = 1},/turf/open/floor/rogue/tile/brownbrick,/area/rogue/under/town/sewer)
+"P" = (/turf/open/floor/rogue/tile/brownbrick,/area/rogue/under/town/sewer)
+"T" = (/obj/item/roguebin/water/gross,/obj/effect/decal/cleanable/blood,/turf/open/floor/rogue/tile/brownbrick,/area/rogue/under/town/sewer)
+"Y" = (/turf/closed/wall/mineral/rogue/pipe/line/four,/area/rogue/under/town/sewer)
+
+(1,1,1) = {"
+v
+Y
+P
+"}
+
+(2,1,1) = {"
+p
+B
+P
+"}
+
+(3,1,1) = {"
+P
+q
+c
+"}
+
+(4,1,1) = {"
+P
+B
+a
+"}
+
+(5,1,1) = {"
+P
+Y
+H
+"}
+
+(6,1,1) = {"
+P
+B
+D
+"}
+
+(7,1,1) = {"
+P
+l
+T
+"}
