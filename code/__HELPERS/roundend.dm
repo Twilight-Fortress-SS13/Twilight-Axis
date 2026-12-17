@@ -121,6 +121,7 @@
 	set waitfor = FALSE
 
 	log_game("The round has ended.")
+	dump_round_economy_stats() // TA EDIT
 	SSerp?.hard_shutdown_all("roundend_credits_start") // TA add - NEW ERP SYSTEM
 	ccg_sync_all_player_collections()
 	to_chat(world, "<BR><BR><BR><span class='reallybig'>So ends this tale on [realm_name].</span>")
