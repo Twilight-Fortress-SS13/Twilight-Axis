@@ -11,12 +11,16 @@ type Data = {
   last_turn: number;
   last_dir: number;
   attempt_id: number;
+  pins: number;
+  pins_set: number;
+  pin_tilt: number;
   cooldown: number;
 };
 
 const SIZE = 240;
 const JERK_MIN = 8;
 const JERK_MAX = 30;
+const PIN_TILT = 12;
 
 const TRANSPARENT_CSS =
   'html, body { background: transparent !important; overflow: hidden; margin: 0; }';
@@ -54,6 +58,9 @@ export const LockpickMinigame = () => {
     last_turn,
     last_dir,
     attempt_id,
+    pins,
+    pins_set,
+    pin_tilt,
   } = data;
 
   const [angle, setAngle] = useState(90);
@@ -105,6 +112,8 @@ export const LockpickMinigame = () => {
     }, data.cooldown);
   };
 
+  const tilt = jerk + pin_tilt * PIN_TILT;
+
   const pickState =
     pick_style === 'pick'
       ? `pick_${Math.min(3, Math.floor((100 - pick_integrity) / 25))}`
@@ -125,8 +134,8 @@ export const LockpickMinigame = () => {
         }}
       >
         <Layer icon={icon} state={`tier${tier}_body`} rotation={0} />
-        <Layer icon={icon} state={`tier${tier}_core`} rotation={jerk} smooth />
-        <Layer icon={icon} state="wedge" rotation={jerk} smooth />
+        <Layer icon={icon} state={`tier${tier}_core`} rotation={tilt} smooth />
+        <Layer icon={icon} state="wedge" rotation={tilt} smooth />
         <Layer
           icon={icon}
           state={pickState}
@@ -147,6 +156,19 @@ export const LockpickMinigame = () => {
         >
           ×
         </Box>
+        {pins > 1 && (
+          <Box
+            position="absolute"
+            bottom="4px"
+            left="0"
+            right="0"
+            textAlign="center"
+            color="#c9c2b4"
+            style={{ letterSpacing: '4px', pointerEvents: 'none' }}
+          >
+            {'●'.repeat(pins_set) + '○'.repeat(Math.max(pins - pins_set, 0))}
+          </Box>
+        )}
       </div>
     </>
   );

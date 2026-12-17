@@ -6,11 +6,13 @@
 #define TA_LOCKPICK_ICON 'modular_twilight_axis/icons/ui/lockpick.dmi'
 #define TA_LOCKPICK_CONTROL "ta_lockpick_browser"
 #define TA_LOCKPICK_SIZE 240
+#define TA_LOCKPICK_EXP_COOLDOWN (3 SECONDS)
 
 GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
+GLOBAL_LIST_INIT(ta_lockpick_tier_skill, list(SKILL_LEVEL_NONE, SKILL_LEVEL_APPRENTICE, SKILL_LEVEL_EXPERT, SKILL_LEVEL_MASTER))
 
 /obj/structure
-	var/ta_lock_sweet_spot
+	var/list/ta_lock_sweet_spots
 
 /mob/living
 	var/datum/ta_lockpick_session/ta_lockpick_session
@@ -59,9 +61,15 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 	if(!ta_lockpick_has_dagger(user))
 		to_chat(user, span_warning("I need a dagger in my mouth or other hand to hold the lock."))
 		return TRUE
-	if(istype(pick, /obj/item/melee/touch_attack/lesserknock) && ta_lockpick_tier(difficulty) > 2)
-		to_chat(user, span_warning("This lock is too complex for a conjured pick."))
-		playsound(target, 'sound/items/pickbad.ogg', TA_LOCKPICK_FAIL_VOLUME, TRUE)
+	if(user.get_skill_level(/datum/skill/misc/lockpicking) < GLOB.ta_lockpick_tier_skill[ta_lockpick_tier(difficulty)])
+		to_chat(user, span_warning("I don't know how to handle such a complex lock."))
+		return TRUE
+	if(pick.picklvl <= 0 || (ta_lockpick_tier(difficulty) > 2 && pick.picklvl < 1))
+		to_chat(user, span_warning("My lockpick is too poor to handle this lock."))
+		playsound(target, 'sound/items/pickbad.ogg', HAS_TRAIT(user, TRAIT_SILENT_LOCKPICK) ? 2 : TA_LOCKPICK_FAIL_VOLUME, TRUE)
+		pick.take_damage(TA_LOCKPICK_DAMAGE, BRUTE, "blunt")
+		return TRUE
+	if(!target.ta_lockpick_state())
 		return TRUE
 	qdel(user.ta_lockpick_session)
 	ta_lockpick_log(user, target, "is attempting to lockpick")
@@ -79,8 +87,12 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 	var/pick_damage
 	var/silent
 	var/next_attempt = 0
+	var/next_exp = 0
+	var/pins_set = 0
+	var/interrupted = FALSE
 	var/last_turn = 0
 	var/last_dir = 0
+	var/pin_tilt = 0
 	var/attempt_id = 0
 	var/finished = FALSE
 
@@ -92,15 +104,22 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 	user.ta_lockpick_session = src
 	tier = ta_lockpick_tier(difficulty)
 	var/skill = user.get_skill_level(/datum/skill/misc/lockpicking)
-	half_window = max(TA_LOCKPICK_RANGE * GLOB.ta_lockpick_window_pct[tier] * (1 + skill * 0.1) / 2, 1)
-	hint_zone = 10 + skill * 5
+	var/per_bonus = clamp(user.STAPER - 10, -5, 10)
+	var/strength = target.ta_lockpick_strength()
+	half_window = TA_LOCKPICK_RANGE * GLOB.ta_lockpick_window_pct[tier] * (1 + skill * 0.1) / 2
+	half_window *= (1 + per_bonus * 0.02) * max(pick.picklvl, 0.5) * 200 / (100 + strength)
+	half_window = max(half_window, 1)
+	hint_zone = max(10 + skill * 5 + per_bonus, 5)
 	pick_damage = TA_LOCKPICK_DAMAGE * TA_LOCKPICK_BASE_ATTEMPTS / (TA_LOCKPICK_BASE_ATTEMPTS + skill)
 	var/datum/status_effect/buff/matthios_vision/gilded = user.has_status_effect(/datum/status_effect/buff/matthios_vision)
 	if(gilded)
 		pick_damage *= gilded.lockpick_damage_mult
 	silent = HAS_TRAIT(user, TRAIT_SILENT_LOCKPICK)
-	if(isnull(target.ta_lock_sweet_spot))
-		target.ta_lock_sweet_spot = rand(0, TA_LOCKPICK_RANGE)
+	var/pins = tier >= 4 ? 3 : target.ta_lockpick_pins()
+	if(length(target.ta_lock_sweet_spots) != pins)
+		target.ta_lock_sweet_spots = list()
+		for(var/i in 1 to pins)
+			target.ta_lock_sweet_spots += rand(0, TA_LOCKPICK_RANGE)
 	for(var/datum/D as anything in list(user, target, pick))
 		RegisterSignal(D, COMSIG_PARENT_QDELETING, PROC_REF(on_qdel))
 
@@ -125,7 +144,10 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 	return GLOB.always_state
 
 /datum/ta_lockpick_session/ui_status(mob/user, datum/ui_state/state)
-	if(finished || user != src.user || user.incapacitated() || !user.Adjacent(target) || user.get_active_held_item() != pick || !ta_lockpick_has_dagger(user))
+	if(!finished && !interrupted && !target.ta_lockpick_state())
+		interrupted = TRUE
+		to_chat(src.user, span_warning("It swings open under my pick."))
+	if(interrupted || finished || user != src.user || user.incapacitated() || !user.Adjacent(target) || user.get_active_held_item() != pick || !ta_lockpick_has_dagger(user))
 		return UI_CLOSE
 	return UI_INTERACTIVE
 
@@ -160,6 +182,7 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 	. = ..(FALSE)
 	if(C)
 		winset(C, TA_LOCKPICK_CONTROL, "parent=none")
+		winset(C, "mapwindow.map", "focus=true")
 
 /datum/ta_lockpick_session/ui_close(mob/user)
 	. = ..()
@@ -175,6 +198,9 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 		"last_turn" = last_turn,
 		"last_dir" = last_dir,
 		"attempt_id" = attempt_id,
+		"pins" = length(target.ta_lock_sweet_spots),
+		"pins_set" = pins_set,
+		"pin_tilt" = pin_tilt,
 		"cooldown" = TA_LOCKPICK_ATTEMPT_DELAY * 100,
 	)
 
@@ -185,7 +211,7 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 	if(action == "close")
 		qdel(src)
 		return TRUE
-	if(action != "turn" || world.time < next_attempt)
+	if(action != "turn" || world.time < next_attempt || interrupted || !target.ta_lockpick_state())
 		return
 	var/angle = text2num("[params["angle"]]")
 	if(isnull(angle))
@@ -195,18 +221,29 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 	return TRUE
 
 /datum/ta_lockpick_session/proc/attempt(angle)
-	var/sweet = target.ta_lock_sweet_spot
+	var/sweet = target.ta_lock_sweet_spots[pins_set + 1]
 	var/distance = abs(angle - sweet)
 	attempt_id++
 	if(distance <= half_window)
-		succeed()
+		pins_set++
+		if(pins_set >= length(target.ta_lock_sweet_spots))
+			succeed()
+			return
+		last_turn = 0
+		last_dir = 0
+		pin_tilt = target.ta_lock_sweet_spots[pins_set + 1] < angle ? -1 : 1
+		playsound(target, pick('sound/items/pickgood1.ogg', 'sound/items/pickgood2.ogg'), silent ? 2 : 5, TRUE)
+		to_chat(user, span_warning("Click..."))
+		give_exp(user.STAINT / 4)
+		SStgui.update_uis(src)
 		return
 	last_turn = clamp(1 - (distance - half_window) / hint_zone, 0, 0.9)
 	last_dir = sweet < angle ? -1 : 1
 	playsound(target, 'sound/items/pickbad.ogg', silent ? 2 : TA_LOCKPICK_FAIL_VOLUME, TRUE)
 	to_chat(user, span_warning("Clack."))
-	if(user.mind)
-		add_sleep_experience(user, /datum/skill/misc/lockpicking, user.STAINT / 4)
+	if(world.time >= next_exp)
+		next_exp = world.time + TA_LOCKPICK_EXP_COOLDOWN
+		give_exp(user.STAINT / 8)
 	SStgui.update_uis(src)
 	pick.take_damage(pick_damage, BRUTE, "blunt")
 
@@ -214,16 +251,19 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 	finished = TRUE
 	playsound(target, pick('sound/items/pickgood1.ogg', 'sound/items/pickgood2.ogg'), silent ? 2 : 5, TRUE)
 	to_chat(user, span_deadsay("The locking mechanism gives."))
-	if(user.mind)
-		add_sleep_experience(user, /datum/skill/misc/lockpicking, user.STAINT / 2)
+	give_exp(user.STAINT / 2)
 	record_featured_stat(FEATURED_STATS_CRIMINALS, user)
 	record_round_statistic(STATS_LOCKS_PICKED)
-	target.ta_lock_sweet_spot = null
+	target.ta_lock_sweet_spots = null
 	target.ta_lockpick_success(user)
 	var/obj/item/used_pick = pick
 	qdel(src)
 	if(istype(used_pick, /obj/item/melee/touch_attack/lesserknock))
 		qdel(used_pick)
+
+/datum/ta_lockpick_session/proc/give_exp(amount)
+	if(user.mind)
+		add_sleep_experience(user, /datum/skill/misc/lockpicking, amount)
 
 /obj/item/melee/touch_attack/lesserknock/afterattack(atom/target, mob/user, proximity)
 	var/mob/living/L = user
@@ -233,6 +273,23 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 
 /obj/structure/proc/ta_lockpick_success(mob/user)
 	return
+
+/obj/structure/proc/ta_lockpick_state()
+	return FALSE
+
+/obj/structure/proc/ta_lockpick_strength()
+	return 100
+
+/obj/structure/proc/ta_lockpick_pins()
+	return max(round(ta_lockpick_strength() / 100), 1)
+
+/obj/structure/mineral_door/ta_lockpick_state()
+	if(door_opened || isSwitchingStates || lockbroken || !keylock)
+		return FALSE
+	return TRUE
+
+/obj/structure/mineral_door/ta_lockpick_strength()
+	return lock_strength
 
 /obj/structure/mineral_door/ta_lockpick_success(mob/user)
 	ta_lockpick_log(user, src, "successfully lockpicked ([locked ? "unlocked" : "locked"])")
@@ -246,6 +303,14 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 
 /obj/structure/closet/ta_lockpick_success(mob/user)
 	togglelock(user)
+
+/obj/structure/closet/ta_lockpick_state()
+	if(opened || obj_broken || !keylock)
+		return FALSE
+	return TRUE
+
+/obj/structure/closet/ta_lockpick_strength()
+	return lock_strength
 
 /obj/structure/roguewindow/openclose
 	var/ta_lockpick_difficulty = 1.8
@@ -266,6 +331,14 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 	else
 		ta_lockpick_start(W, user, src, ta_lockpick_difficulty)
 
+/obj/structure/roguewindow/openclose/ta_lockpick_pins()
+	return 2
+
+/obj/structure/roguewindow/openclose/ta_lockpick_state()
+	if(brokenstate || climbable)
+		return FALSE
+	return TRUE
+
 /obj/structure/roguewindow/openclose/ta_lockpick_success(mob/user)
 	if(brokenstate || climbable)
 		return
@@ -280,3 +353,4 @@ GLOBAL_LIST_INIT(ta_lockpick_window_pct, list(0.15, 0.08, 0.04, 0.02))
 #undef TA_LOCKPICK_ICON
 #undef TA_LOCKPICK_CONTROL
 #undef TA_LOCKPICK_SIZE
+#undef TA_LOCKPICK_EXP_COOLDOWN
