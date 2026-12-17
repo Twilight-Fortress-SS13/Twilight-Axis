@@ -630,7 +630,7 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 				if(!limb && nutrition > 100)
 					regenerate_limb(zone)
 					nutrition -= 100
-		else if(isturf(loc)) //No illegal tech.
+		if(isturf(loc) && !buckled?.sleepy) //No illegal tech. //TA EDIT
 			var/obj/structure/bed/rogue/bed = locate() in loc
 			if(bed)
 				sleepy_mod = bed.sleepy
@@ -642,12 +642,7 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 				if(HAS_TRAIT(src, TRAIT_WATERSLEEP) && istype(loc, /turf/open/water))
 					sleepy_mod = 2 // ditto
 		if(nutrition > 0 || doesnt_hunger)
-			var/energy_sleepy_mod = sleepy_mod //TA EDIT START
-			if(HAS_TRAIT(src, TRAIT_REGROW_LIMBS) && !buckled?.sleepy && isturf(loc))
-				var/obj/structure/bed/rogue/bed = locate() in loc
-				if(bed)
-					energy_sleepy_mod = bed.sleepy
-			energy_add(energy_sleepy_mod * 15) //TA EDIT END
+			energy_add(sleepy_mod * 15)
 		if(hydration > 0 || doesnt_hunger)
 			if(!bleed_rate)
 				blood_volume = min(blood_volume + (4 * sleepy_mod), BLOOD_VOLUME_NORMAL)
