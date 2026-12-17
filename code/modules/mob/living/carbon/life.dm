@@ -642,7 +642,12 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 				if(HAS_TRAIT(src, TRAIT_WATERSLEEP) && istype(loc, /turf/open/water))
 					sleepy_mod = 2 // ditto
 		if(nutrition > 0 || doesnt_hunger)
-			energy_add(sleepy_mod * 15)
+			var/energy_sleepy_mod = sleepy_mod //TA EDIT START
+			if(HAS_TRAIT(src, TRAIT_REGROW_LIMBS) && !buckled?.sleepy && isturf(loc))
+				var/obj/structure/bed/rogue/bed = locate() in loc
+				if(bed)
+					energy_sleepy_mod = bed.sleepy
+			energy_add(energy_sleepy_mod * 15) //TA EDIT END
 		if(hydration > 0 || doesnt_hunger)
 			if(!bleed_rate)
 				blood_volume = min(blood_volume + (4 * sleepy_mod), BLOOD_VOLUME_NORMAL)
@@ -679,6 +684,7 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 				if(HAS_TRAIT(src, TRAIT_WATERSLEEP) && istype(loc, /turf/open/water))
 					sleepy_mod = 2 // ditto
 		if(sleepy_mod > 0)
+			energy_add(sleepy_mod * 10) //TA EDIT
 			if(eyesclosed)
 				if(HAS_TRAIT(src, TRAIT_NOSLEEP) && !sleepless_flaw)
 					message = "I am completely unable to sleep. I should just get up."
@@ -767,7 +773,6 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 			else
 				is_asleep = FALSE
 				fallingas = FALSE
-				energy_add(sleepy_mod * 10)
 		else if(fallingas)
 			fallingas = FALSE
 
