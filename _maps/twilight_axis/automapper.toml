@@ -71,3 +71,24 @@ map_files = ["jagged_jaw_inq_fix.dmm"]
 directory = "_maps/twilight_axis/templates/jagged_jaw/jagged_jaw_inq_fix/"
 required_map = "jagged_jaw.dmm"
 coordinates = [61, 171, 2]
+
+# dunworld gnoll altar
+[templates.wretch_coast_dun_like_gnolls]
+map_files = ["wretch_coast_dun_like_gnolls.dmm"]
+directory = "_maps/twilight_axis/templates/wretch_coast/"
+required_map = "wretch_coast.dmm"
+coordinates = [14, 60, 1]
+
+# desert town gnoll altar
+[templates.wretch_coast_dun_like_gnolls]
+map_files = ["wretch_coast_dun_like_gnolls.dmm"]
+directory = "_maps/twilight_axis/templates/wretch_coast/"
+required_map = "deserttownalt.dmm"
+coordinates = [14, 160, 1]
+
+# rockhil gnoll altar
+[templates.wretch_rockhil_gnolls]
+map_files = ["wretch_rockhil_gnolls.dmm"]
+directory = "_maps/twilight_axis/templates/wretch_coast/"
+required_map = "rockhil_bases.dmm"
+coordinates = [13, 56, 2]

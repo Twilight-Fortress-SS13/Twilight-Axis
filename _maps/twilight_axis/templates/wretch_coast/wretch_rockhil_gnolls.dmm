@@ -1,0 +1,5 @@
+"a" = (/obj/structure/ritualcircle/graggar{icon_state = "graggar_active"},/obj/structure/gnoll_altar,/turf/open/floor/rogue/blocks,/area/rogue/under/cave)
+
+(1,1,1) = {"
+a
+"}
