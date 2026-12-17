@@ -268,6 +268,24 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 /datum/crafting_recipe/roguetown/structure/idol_of_liberty/can_craft_by(mob/user)
 	return is_matthios_follower(user)
 
+/datum/crafting_recipe/roguetown/structure/idol_of_liberty/TurfCheck(mob/user, turf/T)
+	if(!T || !..())
+		return FALSE
+	var/static/list/forbidden_areas = typecacheof(list(
+		/area/rogue/indoors/town/church,
+		/area/rogue/indoors/town/steward,
+		/area/rogue/indoors/town/warehouse,
+		/area/rogue/indoors/town/vault,
+		/area/rogue/under/town/basement/keep,
+		/area/rogue/outdoors/exposed/town/keep,
+		/area/rogue/indoors/town/manor,
+	))
+	var/area/build_area = get_area(T)
+	if(is_type_in_typecache(build_area, forbidden_areas))
+		to_chat(user, span_warning("Здесь нельзя воздвигнуть Идол Свободы."))
+		return FALSE
+	return TRUE
+
 /obj/structure/fluff/statue/matthios
 	var/liberty_id
 	var/liberty_label = "idol of liberty"
@@ -286,6 +304,14 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 	var/area/idol_area = get_area(src)
 	if(idol_area && liberty_label == "idol of liberty")
 		liberty_label = idol_area.name
+
+/obj/structure/fluff/statue/matthios/OnCrafted(dirin, mob/user)
+	. = ..()
+	var/turf/T = get_turf(src)
+	if(!user || !T)
+		return
+	message_admins("[key_name_admin(user)] constructed an Idol of Liberty at [ADMIN_VERBOSEJMP(T)]")
+	log_admin("[key_name(user)] constructed an Idol of Liberty at [AREACOORD(T)]")
 
 /obj/structure/fluff/statue/matthios/attackby(obj/item/W, mob/user, params)
 	if(!is_matthios_follower(user))
