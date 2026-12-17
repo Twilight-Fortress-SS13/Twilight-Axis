@@ -266,6 +266,7 @@
 //Matthios
 #define STATS_ITEMS_PICKPOCKETED "items_pickpocketed" // TA EDIT
 #define STATS_SHRINE_VALUE "shrine_value"
+#define STATS_MATTHIOS_BROTHERHOOD_DONATED "matthios_brotherhood_donated" // TA EDIT
 #define STATS_GREEDY_PEOPLE "greedy_people"
 #define STATS_LOCKS_PICKED "locks_picked"
 #define STATS_BANDITS "bandits"

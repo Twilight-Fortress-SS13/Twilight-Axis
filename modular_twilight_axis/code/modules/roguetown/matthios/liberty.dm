@@ -495,7 +495,7 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 /obj/structure/fluff/statue/matthios/proc/liberty_apply_donation(mob/user, value)
 	GLOB.matthios_favor += value
 	GLOB.matthios_points += value
-	record_round_statistic(STATS_SHRINE_VALUE, value)
+	record_round_statistic(STATS_MATTHIOS_BROTHERHOOD_DONATED, value)
 	for(var/mob/player in GLOB.player_list)
 		var/datum/antagonist/bandit/B = player.mind?.has_antag_datum(/datum/antagonist/bandit)
 		if(B)
