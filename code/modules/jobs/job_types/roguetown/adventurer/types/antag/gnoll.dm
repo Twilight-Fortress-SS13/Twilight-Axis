@@ -38,13 +38,17 @@
 		/datum/virtue/utility/woodwalker, //This should be given to them when they are actually after a Hunted
 		)
 	quirk_restrictions = list(/datum/quirk/noble)
+	// TA REMOVAL START
+	/*
 	job_subclasses = list(
 		/datum/advclass/gnoll/berserker,
 		/datum/advclass/gnoll/knight,
 		/datum/advclass/gnoll/templar,
 		/datum/advclass/gnoll/shaman,
 	)
-	vice_restrictions = list(/datum/charflaw/hunted, /datum/charflaw/targeted)
+	*/
+	// TA REMOVAL END
+	vice_restrictions = list(/datum/charflaw/targeted) // TA EDIT - ORIGINAL: vice_restrictions = list(/datum/charflaw/hunted, /datum/charflaw/targeted)
 
 /datum/advclass/gnoll
 	tempo_capable = TRUE // TA EDIT

@@ -26,6 +26,10 @@
 	if(HAS_TRAIT(user, TRAIT_POSSESSED)) // no fartravelling while possessing someone please
 		to_chat(user, span_warning("It'd be awfully rude to just leave with this body."))
 		return
+	// TA ADDITION START
+	if(departing_mob.has_status_effect(/datum/status_effect/hunted))
+		departing_mob.remove_status_effect(/datum/status_effect/hunted)
+	// TA ADDITION END
 	if(departing_mob != user && departing_mob.client)
 		to_chat(user, "<span class='warning'>This one retains their free will. It's their choice if they want to leave the round or not.</span>")
 		return

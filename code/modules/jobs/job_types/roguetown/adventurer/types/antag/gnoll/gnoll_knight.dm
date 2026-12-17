@@ -1,3 +1,6 @@
+// TA REMOVAL
+/*
+
 /datum/advclass/gnoll/knight
 	name = "Gnoll Knight"
 	tutorial = "You were forged in the fires of the volcano, burn marks have long since healed, but the armor hammered against your muscle isn't so fleeting."
@@ -44,3 +47,4 @@
 		neck = /obj/item/storage/belt/rogue/pouch/healing
 		backr = /obj/item/storage/backpack/rogue/satchel/gnoll
 		don_pelt(H)
+*/

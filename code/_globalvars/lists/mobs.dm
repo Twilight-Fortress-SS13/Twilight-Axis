@@ -32,6 +32,7 @@ GLOBAL_LIST_EMPTY(bots_list)
 GLOBAL_LIST_EMPTY(aiEyes)
 GLOBAL_LIST_EMPTY(familiar_queue)			//all the registered familiars's clients, ready to spawn.
 GLOBAL_LIST_EMPTY(observer_list)			//all /mob/dead/observers, cliented or not
+GLOBAL_LIST_EMPTY(marked_by_graggar) // TA ADDITION
 
 GLOBAL_LIST_EMPTY(sentient_disease_instances)
 

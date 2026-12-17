@@ -1,3 +1,5 @@
+// TA REMOVAL
+/*
 /datum/advclass/gnoll/shaman
 	name = "Gnoll Shaman"
 	tutorial = "Leader in faith, often the main source of wisdom within a gnoll pack. Few are closer to Graggar himself than you are. You may choose to waylay the hunt, in order to nurture fallen opponents back to health so they may grow stronger, providing a true challenge in a future fight."
@@ -53,3 +55,4 @@
 		C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/convert_heretic)
 		// TA REMOVAL: H.mind?.RemoveSpell(/datum/action/cooldown/spell/miracle/heal)
+*/

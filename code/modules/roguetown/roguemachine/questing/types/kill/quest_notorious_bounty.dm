@@ -899,7 +899,7 @@
 	var/datum/weakref/W = WEAKREF(intruder)
 	if((W in engaged_hunters) || (W in fled_hunters) || interference_strikes[W] >= NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
 		return
-	if(victim.has_flaw(/datum/charflaw/hunted))
+	if(victim.has_status_effect(/datum/status_effect/hunted)) // TA EDIT - ORIGINAL: if(victim.has_flaw(/datum/charflaw/hunted))
 		if(!(W in interference_hunted_warned))
 			interference_hunted_warned += W
 			to_chat(intruder, span_warning("You're interfering in a Notorious Contract, but the target is HUNTED. No reinforcements will appear so long as you only attack them."))

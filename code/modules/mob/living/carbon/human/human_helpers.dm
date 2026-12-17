@@ -165,7 +165,7 @@
 			var/datum/component/dreamwalker_mark/mark_component = viewer.GetComponent(/datum/component/dreamwalker_mark)
 			return mark_component?.marked_target == src
 		if("gnoll")
-			return has_flaw(/datum/charflaw/hunted)
+			return has_status_effect(/datum/status_effect/hunted) // TA EDIT - ORIGINAl: has_flaw(/datum/charflaw/hunted)
 		if("hag")
 			return HAS_TRAIT(src, TRAIT_FEYBOUND) // TA EDIT - ORIGINAL: HAS_TRAIT(src, TRAIT_FEYTOUCHED)
 		if("vampire")

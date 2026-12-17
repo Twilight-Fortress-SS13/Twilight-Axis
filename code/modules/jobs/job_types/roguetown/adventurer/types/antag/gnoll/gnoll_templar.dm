@@ -1,3 +1,5 @@
+// TA REMOVAL
+/*
 /datum/advclass/gnoll/templar
 	name = "Gnoll Templar"
 	tutorial = "None are as valued to protect graggarite worship as his gnoll champions themselves."
@@ -46,3 +48,4 @@
 		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, start_maxed = FALSE)
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/convert_heretic)
 		// TA REMOVAL: H.mind?.RemoveSpell(/datum/action/cooldown/spell/miracle/heal)
+*/

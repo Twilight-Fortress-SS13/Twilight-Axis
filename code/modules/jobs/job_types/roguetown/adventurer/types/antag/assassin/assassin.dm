@@ -51,7 +51,7 @@
 		/datum/advclass/assassin_hitman,
 	)
 
-	vice_restrictions = list(/datum/charflaw/hunted, /datum/charflaw/targeted, /datum/charflaw/wanted)
+	vice_restrictions = list(/datum/charflaw/targeted, /datum/charflaw/wanted) // TA EDIT - ORIGINAL: vice_restrictions = list(/datum/charflaw/hunted, /datum/charflaw/targeted, /datum/charflaw/wanted)
 
 /datum/outfit/job/roguetown/assassin/pre_equip(mob/living/carbon/human/H)
 	..()
