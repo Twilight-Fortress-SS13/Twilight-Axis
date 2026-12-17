@@ -232,7 +232,7 @@
 
 /obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage
 	name = "scourge visage"
-	desc = "Gilded horns, darkened iron; a warning of venom that is not its own, but that of the one who has taken up this visage."
+	desc = "Gilded horns, darkened steel; a warning of venom that is not its own, but that of the one who has taken up this visage."
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/head.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/head.dmi'
 	icon_state = "shadowvisage"

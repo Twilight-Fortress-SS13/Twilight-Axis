@@ -62,6 +62,7 @@
 		/obj/item/rogueweapon/scabbard/sheath)
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe
+	cloak = /obj/item/clothing/cloak/tabard/shadowtabard // TA EDIT
 	gloves = /obj/item/clothing/gloves/roguetown/plate/shadowgauntlets
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/shadowbracers // TA EDIT
 	mask = /obj/item/clothing/mask/rogue/facemask/shadowfacemask
@@ -186,8 +187,12 @@
 	)
 
 /datum/advclass/mercenary/anthrax_paladin // TA EDIT START
-	name = "Spider Queen Baneblade"
-	tutorial = "Hailing primarily from the Undercity of Faerlin, the Baneblades are the Spider Queen's warrior-priests, wielding both Her blades and Her gifts with great proficiency. You have been chosen for a mission to the surface, and while you earn your bread and gather the information your clan requires, you are also expected to ensure the thoughts of your comrades stay true to the cause."
+	name = "\"Spider Queen\" Baneblade"
+	tutorial = "Every noble House of the Underdark keeps its warrior-priests close, and you are one of them. Trained to wield a greatblade \
+	and the miracles of your faith with equal skill, Baneblades stand where the fighting is fiercest and doubt is loudest. \
+	You have been chosen for a mission to the surface, and while you earn your bread and gather what your House needs to know, \
+	you are also expected to keep the thoughts of your comrades true to the cause. \
+	Whichever side of the Feud Wars you fight for, never let your faith waver."
 	forbidden_races = list(RACES_ANTHRAX)
 	outfit = /datum/outfit/job/roguetown/mercenary/anthrax_paladin
 	class_select_category = CLASS_CAT_RACIAL
@@ -243,6 +248,7 @@
 		/obj/item/rogueweapon/scabbard/sheath)
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate/shadowhalfplate
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe
+	cloak = /obj/item/clothing/cloak/tabard/shadowtabard
 	gloves = /obj/item/clothing/gloves/roguetown/plate/shadowgauntlets
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/shadowbracers
 	mask = /obj/item/clothing/mask/rogue/facemask/steel/shadowfacemask/shadowjawmask
