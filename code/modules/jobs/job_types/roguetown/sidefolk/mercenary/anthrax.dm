@@ -231,7 +231,7 @@
 		/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN,
 	)
 	subclass_languages = list(/datum/language/undercommon)
-	extra_context = "This subclass is race-restricted to the Dark Elf species. Pick your side in the Underdark Feud Wars."
+	extra_context = "This subclass is race-restricted to the Dark Elf species."
 
 /datum/outfit/job/roguetown/mercenary/anthrax_paladin/pre_equip(mob/living/carbon/human/H)
 	..()
