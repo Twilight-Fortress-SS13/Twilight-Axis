@@ -47,7 +47,8 @@
 		return FALSE
 	if(QDELETED(user) || QDELETED(src))
 		return FALSE
-
+	if(istype(user.mind?.picked_advclass, /datum/advclass/gnoll_impure))
+		return FALSE
 	var/choice = tgui_input_list(user, "WHAT DO YOU WANT, HOUND?", "GRAGGAR! GRAGGAR! GRAGGAR!", ritual_list)
 	if(!choice || QDELETED(src) || QDELETED(user))
 		return FALSE

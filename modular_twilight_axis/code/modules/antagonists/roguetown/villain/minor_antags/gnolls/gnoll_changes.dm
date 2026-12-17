@@ -110,3 +110,13 @@
 		if(!isgnoll(H))
 			continue
 		to_chat(H, span_graggar("[message]"))
+
+/datum/advclass/gnoll_impure
+	subclass_stats = list(
+		STATKEY_STR = 2,
+		STATKEY_CON = 2,
+		STATKEY_WIL = 2,
+		STATKEY_SPD = 2,
+		STATKEY_INT = -3,
+		STATKEY_PER = 2,
+	)
