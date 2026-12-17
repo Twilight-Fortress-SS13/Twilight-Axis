@@ -1,6 +1,8 @@
 // TA: bulk-load (RMB) now collects containers from the machine's own tile
 // and all 8 surrounding tiles, instead of only its tile + north + south.
 /obj/structure/roguemachine/potionseller/attack_right(mob/user, list/modifiers)
+	if(matthios_reject_busy(user))
+		return
 	if(locked)
 		to_chat(user, span_warning("The vendor is locked!"))
 		return

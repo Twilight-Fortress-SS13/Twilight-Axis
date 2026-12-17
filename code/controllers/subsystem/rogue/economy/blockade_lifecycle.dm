@@ -17,7 +17,7 @@
 		return null
 	return pickweight(eligible)
 
-/datum/controller/subsystem/economy/proc/pick_blockade_subroute()
+/datum/controller/subsystem/economy/proc/get_blockade_candidates() // TA EDIT
 	var/list/candidates = list()
 	for(var/subroute in subtypesof(/datum/trade_subroute))
 		if(gathering_blockades[subroute] || find_blockade_for_subroute(subroute))
@@ -38,6 +38,10 @@
 		if(!SSquestpool.has_landmark_for_region(threat_region_id))
 			continue
 		candidates += subroute
+	return candidates // TA EDIT
+
+/datum/controller/subsystem/economy/proc/pick_blockade_subroute() // TA EDIT
+	var/list/candidates = get_blockade_candidates() // TA EDIT
 	if(!length(candidates))
 		return null
 	return pick(candidates)
@@ -51,8 +55,11 @@
 		return null
 	return place_blockade(subroute, fid)
 
-/datum/controller/subsystem/economy/proc/gather_blockade()
-	var/subroute = pick_blockade_subroute()
+/datum/controller/subsystem/economy/proc/gather_blockade(subroute = null) // TA EDIT START
+	if(isnull(subroute))
+		subroute = pick_blockade_subroute()
+	else if(!(subroute in get_blockade_candidates()))
+		return FALSE // TA EDIT END
 	if(!subroute)
 		return FALSE
 	var/fid = pick_blockade_faction_for(SSregionthreat.get_region(get_subroute_threat_region(subroute)))

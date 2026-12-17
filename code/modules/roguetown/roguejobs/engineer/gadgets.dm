@@ -48,7 +48,8 @@
 
 /obj/item/folding_table_stored/proc/deploy_folding_table(mob/user, atom/location)
 	to_chat(user, "<span class='notice'>You deploy the folding table.</span>")
-	new /obj/structure/table/wood/folding(location)
+	var/obj/structure/table/wood/folding/deployed = new(location) // TA EDIT
+	deployed.inherit_matthios_contraband(src) // TA EDIT
 	qdel(src)
 
 /obj/item/folding_alchstation_stored
@@ -75,7 +76,8 @@
 
 /obj/item/folding_alchstation_stored/proc/deploy_alchstation(mob/user, atom/location)
 	to_chat(user, "<span class='notice'>You deploy the folding table.</span>")
-	new /obj/structure/fluff/alch/folding(location)
+	var/obj/structure/fluff/alch/folding/deployed = new(location) // TA EDIT
+	deployed.inherit_matthios_contraband(src) // TA EDIT
 	qdel(src)
 
 /obj/item/folding_alchcauldron_stored
@@ -102,5 +104,6 @@
 
 /obj/item/folding_alchcauldron_stored/proc/deploy_alchcauldron(mob/user, atom/location)
 	to_chat(user, "<span class='notice'>You deploy the folding table.</span>")
-	new /obj/machinery/light/rogue/cauldron/folding(location)
+	var/obj/machinery/light/rogue/cauldron/folding/deployed = new(location) // TA EDIT
+	deployed.inherit_matthios_contraband(src) // TA EDIT
 	qdel(src)

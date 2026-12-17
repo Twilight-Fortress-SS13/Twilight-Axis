@@ -95,7 +95,7 @@
 	. += span_info("Note that if someone does not have a minimum of Novice in the Literacy skill, they'll be unable to make any sense of what's been written down.")
 
 /obj/item/paper/get_real_price()
-	if(info)
+	if(info || matthios_contraband) // TA EDIT
 		return 0
 	else
 		return sellprice

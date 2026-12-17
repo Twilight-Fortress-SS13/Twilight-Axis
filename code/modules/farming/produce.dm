@@ -28,7 +28,7 @@
 /obj/item/reagent_containers/food/snacks/grown/attackby(obj/item/weapon, mob/user, params)
 	if(weapon && isturf(loc))
 		var/turf/location = get_turf(src)
-		if(seed && (user.used_intent.blade_class == BCLASS_BLUNT) && (!user.used_intent.noaa))
+		if(seed && !matthios_contraband && (user.used_intent.blade_class == BCLASS_BLUNT) && (!user.used_intent.noaa)) // TA EDIT
 			playsound(src,'sound/items/seedextract.ogg', 100, FALSE)
 			if(prob(5))
 				user.visible_message(span_warning("[user] fails to extract the seeds."))

@@ -193,6 +193,7 @@
 		target_atom = target
 
 	amount = min(min(amount, src.total_volume), R.maximum_volume-R.total_volume)
+	transfer_matthios_provenance(R, amount * multiplier) // TA EDIT
 	var/trans_data = null
 	var/transfer_log = list()
 	if(!round_robin)
@@ -260,6 +261,7 @@
 	if(amount < 0)
 		return
 	amount = min(min(amount, total_volume), R.maximum_volume-R.total_volume)
+	transfer_matthios_provenance(R, amount * multiplier) // TA EDIT
 	var/part = amount / total_volume
 	var/trans_data = null
 	for(var/reagent in cached_reagents)
@@ -288,6 +290,7 @@
 	if(src.get_reagent_amount(reagent)<amount)
 		amount = src.get_reagent_amount(reagent)
 	amount = min(amount, R.maximum_volume-R.total_volume)
+	transfer_matthios_provenance(R, amount) // TA EDIT
 	var/trans_data = null
 	for (var/CR in cached_reagents)
 		var/datum/reagent/current_reagent = CR
