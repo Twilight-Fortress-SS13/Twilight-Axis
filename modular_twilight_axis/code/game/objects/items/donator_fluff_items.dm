@@ -1643,7 +1643,7 @@
 	icon_state = "chain_bootyshorts"
 	item_state = "chain_bootyshorts"
 
-/obj/item/clothing/suit/roguetown/armor/chainmail/donator
+/obj/item/clothing/suit/roguetown/armor/chainmail/donator_kini
 	name = "maillekini"
 	desc = "A curious - and particularly revealing - variant of a common maille-aketon. It's said that the intentionally provocative design \
 	excels at diverting strikes that'd otherwise pierce the wearer's unprotected regions."
