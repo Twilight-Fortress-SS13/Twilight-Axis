@@ -33,6 +33,7 @@
 		update_transform()
 		//damage overlays
 		update_damage_overlays()
+		update_embedded_arrow_overlays() //TA EDIT
 		// updates gargoyle type if it needs to be changed
 		update_zone_select_gender()
 
