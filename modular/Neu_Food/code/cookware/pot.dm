@@ -1,4 +1,5 @@
 /obj/item/reagent_containers/glass/bucket/pot
+	force = 10
 	name = "pot"
 	desc = "A pot made out of iron. It can hold a lot of liquid."
 	icon = 'modular/Neu_Food/icons/cookware/pot.dmi'
@@ -15,7 +16,6 @@
 	throwforce = 10
 	dropshrink = 1 // Override for bucket
 	volume = 240
-	force = 10
 
 /obj/item/reagent_containers/glass/bucket/pot/Initialize()
 	. = ..()
@@ -25,6 +25,10 @@
 /obj/item/reagent_containers/glass/bucket/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_notice("Freshwater can be collected by leaving out buckets, pots, washbins, and any other uncovered containers on an uncovered tile while it's raining.")
+	. += span_info("Use salt on it to turn up to [MILK_SALTED_PER_SALT] milk into salted milk. It needs at least [MILK_SALTING_MINIMUM] milk.")
+	. += span_info("Use a spoon on it to churn [MILK_PER_BUTTER] salted milk into stick of butters.")
+	. += span_info("Use a cloth on it to strain [MILK_PER_FRESH_CHEESE] salted milk into fresh cheese.")
+	. += span_info("Churning and straining repeat until the salted milk runs out.")
 
 /obj/item/reagent_containers/glass/bucket/pot/get_mechanics_examine(mob/user)
 	. = ..()
@@ -72,7 +76,7 @@
 		return TRUE
 	. = ..()
 
-/obj/item/reagent_containers/glass/bucket/pot/decrepit
+/obj/item/reagent_containers/glass/bucket/pot/aalloy
 	name = "decrepit pot"
 	desc = "A kettle of rotted metal. One could only imagine what the stews of millennia prior must've tasted like; do you suppose they knew of seasonings-and-spices, too?"
 	icon_state = "apote"

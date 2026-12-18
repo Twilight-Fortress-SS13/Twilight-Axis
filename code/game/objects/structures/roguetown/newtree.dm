@@ -10,7 +10,10 @@
 	var/leaf_variant
 
 /// No-op for flora that doesn't carry a leaf overlay (has_leaf_overlay stays FALSE). Overridden by newleaf. SSseason calls this on everything in GLOB.seasonal_flora_objs without needing to know which kind of flora it's touching.
-/obj/structure/flora/proc/apply_flora_season(season)
+/obj/proc/apply_flora_season(season) // TA EDIT START
+	return
+
+/obj/structure/flora/apply_flora_season(season) // TA EDIT END
 	if(!has_leaf_overlay)
 		return
 	base_state = "leaf-[season]-[leaf_variant]"
@@ -47,6 +50,8 @@
 /obj/structure/flora/newtree/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Most trees can be toppled by hitting them with the 'CUT', 'CHOP', or 'REND' intents on bladed weapons. Nothing chops trees and foliage better, or quicker, than a good old-fashioned axe.")
+	if(!burnt)
+		. += span_info("Hitting it with a blunt weapon knocks acorns loose for pigs. Higher farming skills yield much better results.")
 	. += span_info("Left-clicking a tree while you're next to it will allow you to climb it. The higher your Climbing skill is, the quicker you can finish climbing up a level. Buckling yourself to an upright chair can help, too.")
 	. += span_info("Your Climbing skill determines the tier of wall you can scale, as well. Most people can climb trees and rock walls without trouble, but mossy walls and fortifications can only be surmounted by a few.")
 	. += span_info("Press the 'Shift' button and the 'F' key at the same time to look up a level. If there's nothing to stand on - like a branch or unoccupied tile - adjacent to your direction, climbing up might cause you to fall back down.")
@@ -243,6 +248,8 @@
 #define ZTAG_TOP "top"
 
 /obj/structure/flora/newtree/attackby(obj/item/I, mob/user, params)
+	if(!burnt && try_knock(user))
+		return TRUE
 	if(user.mind && ishuman(user) && I)
 		var/mob/living/L = user
 		if(L.used_intent && L.used_intent.blade_class == BCLASS_CHOP && I.force_dynamic >= 25)

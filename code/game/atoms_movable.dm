@@ -217,7 +217,13 @@
 	if(A == loc && pulling.density)
 		return FALSE
 	var/move_dir = get_dir(pulling.loc, A)
-	pulling.Move(get_step(pulling.loc, move_dir), move_dir, glide_size)
+	var/atom/movable/pullee = pulling // TA EDIT START
+	var/mob/living/previous_water_dragged_by = pullee.water_dragged_by
+	if(isliving(src) && isliving(pullee))
+		pullee.water_dragged_by = src
+	pullee.Move(get_step(pullee.loc, move_dir), move_dir, glide_size)
+	if(!QDELETED(pullee))
+		pullee.water_dragged_by = previous_water_dragged_by // TA EDIT END
 	return TRUE
 
 /mob/living/Move_Pulled(atom/A)
@@ -261,6 +267,9 @@
 	if(!newloc || newloc == loc)
 		return
 
+	// A mid-movement... movement... occured, resolve that first.
+	RESOLVE_ACTIVE_MOVEMENT
+
 	if(!direct)
 		direct = get_dir(src, newloc)
 	if(!nodirchange && !throwing)
@@ -279,6 +288,8 @@
 	var/atom/oldloc = loc
 	var/area/oldarea = get_area(oldloc)
 	var/area/newarea = get_area(newloc)
+
+	SET_ACTIVE_MOVEMENT(oldloc, direct, FALSE, null)
 	loc = newloc
 	. = TRUE
 	if(oldloc)
@@ -297,11 +308,14 @@
 	if(oldarea != newarea)
 		newarea.Entered(src, oldloc)
 
-	for(var/i in loc)
-		if(i == src) // Multi tile objects
-			continue
-		var/atom/movable/thing = i
-		thing.Crossed(src)
+	if(loc == newloc)
+		for(var/i in loc)
+			if(i == src) // Multi tile objects
+				continue
+			var/atom/movable/thing = i
+			thing.Crossed(src)
+
+	RESOLVE_ACTIVE_MOVEMENT
 
 ////////////////////////////////////////
 
@@ -392,7 +406,6 @@
 		return
 
 	if(.)
-		Moved(oldloc, direct)
 		if(has_buckled_mobs() && !handle_buckled_mob_movement(loc, direct, glide_size_override)) //movement failed due to buckled mob(s)
 			return FALSE
 	if(. && pulled && pulledby == pulled && pulled.cmode && pulled.grab_state < GRAB_AGGRESSIVE) //NICHE case of being in a first tier grab state.
@@ -427,6 +440,8 @@
 					pullee.Move(T, get_dir(pullee, T), glide_size)
 				else
 					pullee.forceMove(T)
+					if(!QDELETED(pullee) && isliving(pullee) && grab_state >= GRAB_AGGRESSIVE)
+						pullee.set_glide_size(glide_size)
 				if(pullee && !QDELETED(pullee))
 					pullee.moving_from_pull = null
 			check_pulling()
@@ -455,7 +470,8 @@
 			|| GET_SPATIAL_INDEX(old_turf.y) != GET_SPATIAL_INDEX(new_turf.y)))
 
 			SSspatial_grid.exit_cell(src, old_turf)
-			SSspatial_grid.enter_cell(src, new_turf)
+			if(!QDELING(src))
+				SSspatial_grid.enter_cell(src, new_turf)
 
 		else if(old_turf && !new_turf)
 			SSspatial_grid.exit_cell(src, old_turf)
@@ -578,7 +594,6 @@
 					continue
 				AM.Crossed(src, oldloc)
 
-		Moved(oldloc, NONE, TRUE)
 		. = TRUE
 
 	//If no destination, move the atom into nullspace (don't do this unless you know what you're doing)
@@ -589,7 +604,6 @@
 			oldloc.Exited(src, null)
 			if(old_area)
 				old_area.Exited(src, null)
-			Moved(oldloc, NONE, TRUE)
 		loc = null
 	RESOLVE_ACTIVE_MOVEMENT
 
@@ -703,15 +717,17 @@
 			var/turf/above = get_step_multiz(curloc, UP)
 			if(istype(above, /turf/open/transparent/openspace))
 				forceMove(above)
-	spin = FALSE
-	if(spin)
-		SpinAnimation(5, 1)
+	if(spin && isitem(src))
+		var/obj/item/thrown_item = src
+		if(thrown_item.tumbles_when_thrown)
+			TT.start_item_spin()
 
 	SEND_SIGNAL(src, COMSIG_MOVABLE_POST_THROW, TT, spin)
 	SSthrowing.processing[src] = TT
 	if (SSthrowing.state == SS_PAUSED && length(SSthrowing.currentrun))
 		SSthrowing.currentrun[src] = TT
-	TT.tick()
+	if(!TT.item_spinning)
+		TT.tick()
 
 /atom/movable/proc/handle_buckled_mob_movement(newloc, direct, glide_size_override)
 	if(!has_buckled_mobs())
@@ -1197,6 +1213,8 @@ GLOBAL_VAR_INIT(pixel_diff_time, 1)
 
 /obj/item/proc/do_pickup_animation(atom/target)
 	set waitfor = FALSE
+	if(item_flags & INHANDS_INVISIBLE)
+		return
 	if(!istype(loc, /turf))
 		return
 	var/image/I = image(icon = src, loc = loc, layer = layer + 0.1)

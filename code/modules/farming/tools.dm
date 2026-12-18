@@ -1,4 +1,8 @@
 /obj/item/rogueweapon/thresher
+	force = 10
+	force_wielded = 15
+	possible_item_intents = list(MACE_STRIKE)
+	gripped_intents = list(/datum/intent/flail/thresh, /datum/intent/flail/smash, MACE_STRIKE)
 	name = "thresher"
 	desc = "A soilson's lyfeline, chiseled into a studded halflog that's tethered to a staff. It crushes produce into seeds, turns stalks into food, and melds the skulls of thieves into powdery debris."
 	icon_state = "flail"
@@ -6,10 +10,6 @@
 	item_state = "mace_greyscale"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/melee_righthand.dmi'
-	force = 10
-	force_wielded = 15
-	possible_item_intents = list(MACE_STRIKE)
-	gripped_intents = list(/datum/intent/flail/thresh, /datum/intent/flail/smash, MACE_STRIKE)
 	sharpness = IS_BLUNT
 	//dropshrink = 0.8
 	slot_flags = ITEM_SLOT_BACK
@@ -59,13 +59,13 @@
 			return
 	..()
 
-/obj/item/rogueweapon/thresher/decrepit
+/obj/item/rogueweapon/thresher/aalloy
 	name = "decrepit thresher"
 	desc = "A thresher of rotted metal; from when the wheat was plentiful, and when Man wasn't burdened with the weight of sin."
 	force = 5
 	force_wielded = 7
 	icon_state = "athresh"
-	smeltresult = /obj/item/ingot/decrepit
+	smeltresult = /obj/item/ingot/aalloy
 	color = "#bb9696"
 
 /obj/item/rogueweapon/thresher/bronze
@@ -87,11 +87,11 @@
 	max_integrity = 500
 
 /obj/item/rogueweapon/sickle
+	force = 10
+	possible_item_intents = list(DAGGER_CUT)
 	name = "sickle"
 	desc = "Rusted blade, worn handle, symbol of toil."
 	icon_state = "sickle"
-	force = 10
-	possible_item_intents = list(DAGGER_CUT)
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	item_state = "crysknife"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -115,7 +115,7 @@
 			if("gen") return list("shrink" = 0.6,"sx" = -9,"sy" = 1,"nx" = 12,"ny" = 1,"wx" = -5,"wy" = 1,"ex" = 4,"ey" = 1,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
 			if("onbelt") return list("shrink" = 0.5,"sx" = -2,"sy" = -3,"nx" = 3,"ny" = -3,"wx" = -2,"wy" = -3,"ex" = 3,"ey" = -2,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
-/obj/item/rogueweapon/sickle/decrepit
+/obj/item/rogueweapon/sickle/aalloy
 	name = "decrepit sickle"
 	desc = "Her thought was simple; to separate the wheat from the chaff. By removing the limitations set upon one's spirit by lyfe, only then could divinity be obtained. She was correct - yet Her ascension had gone terribly awry, all-the-same."
 	icon_state = "asickle"
@@ -145,13 +145,13 @@
 	max_blade_int = 450
 
 /obj/item/rogueweapon/hoe
-	name = "hoe"
-	desc = "A humble tool for humble tillage. Would you be more concerned if it wasn't dirty and worn?"
-	icon_state = "hoe"
 	force = 10
 	force_wielded = 15
 	possible_item_intents = list(/datum/intent/pick)
 	gripped_intents = list(TILL_INTENT, /datum/intent/pick, SPEAR_BASH)
+	name = "hoe"
+	desc = "A humble tool for humble tillage. Would you be more concerned if it wasn't dirty and worn?"
+	icon_state = "hoe"
 	slot_flags = ITEM_SLOT_BACK
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	item_state = "pitchfork"
@@ -166,11 +166,11 @@
 	work_time = 3 SECONDS // the time it takes to make new soil or till soil
 	is_tool = TRUE
 
-/obj/item/rogueweapon/hoe/decrepit
+/obj/item/rogueweapon/hoe/aalloy
 	name = "decrepit hoe"
 	desc = "Food is what cultivates lyfe; and without lyfe, there would be nothing left. At least, that is what His children would want you to believe."
 	icon_state = "ahoe"
-	smeltresult = /obj/item/ingot/decrepit
+	smeltresult = /obj/item/ingot/aalloy
 	color = "#bb9696"
 
 /obj/item/rogueweapon/hoe/copper
@@ -179,29 +179,29 @@
 	smeltresult = /obj/item/ingot/copper
 
 /obj/item/rogueweapon/hoe/bronze
+	force = 15
+	force_wielded = 20
 	name = "bronze hoe"
 	desc = "Till the soil, so that it may receive your seed. Alongside the sickle and thresher, it forms the holy trinity of agriculturality. Don't ask about the pitchfork."
 	icon_state = "bronzehoe"
-	force = 15
-	force_wielded = 20
 	smeltresult = /obj/item/ingot/bronze
 	max_integrity = 300
 
 /obj/item/rogueweapon/hoe/blacksteel
+	force = 20
+	force_wielded = 25
 	name = "blacksteel hoe"
 	desc = "Wasting such valuable alloys on a dirty hoe? Shame, shame, shame! At least it can till the soil like a dagger-through-butter."
 	icon_state = "blacksteelhoe"
-	force = 20
-	force_wielded = 25
 	smeltresult = /obj/item/ingot/blacksteel
 	max_integrity = 500
 
 /obj/item/rogueweapon/hoe/stone
+	force = 7
+	force_wielded = 12
 	name = "stone hoe"
 	desc = "A makeshift hoe made out of stone, aeons late to the art of cultivation."
 	icon_state = "stonehoe"
-	force = 7
-	force_wielded = 12
 	//dropshrink = 0.8
 	smeltresult = null
 	anvilrepair = null
@@ -214,6 +214,7 @@
 	. = ..()
 	. += span_notice("Left-clicking a patch of dirt on the 'TILL' intent allows you to make a new plot, fit for planting-and-farming crops.")
 	. += span_notice("Left-clicking a plot with crops already planted on it will attempt to remove any weeds present. A deweeded crop is a healthy crop!")
+	. += span_notice("Left-click manure on the ground with a hoe or a pitchfork to work it into the soil. Each portion will plant short grass on one open tile beside it or on the tile itself.")
 
 /obj/item/rogueweapon/hoe/getonmobprop(tag)
 	. = ..()
@@ -301,6 +302,17 @@
 			return
 	. = ..()
 
+/datum/intent/reap
+	name = "reap"
+	desc = "Harvest ripe crops and tall grass in a three-by-two area in front of you."
+	icon_state = "inreap"
+	chargetime = 0
+	noaa = TRUE
+	no_attack = TRUE
+	candodge = FALSE
+	canparry = FALSE
+	misscost = 0
+
 /datum/intent/till
 	name = "hoe"
 	desc = "Till dirt into soil, and tear weeds from crops with a swift motion."
@@ -355,8 +367,11 @@
 /obj/item/rogueweapon/pitchfork/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_notice("Right-click a composter to flip it around. This helps to accelerate the transformation of compost into fertilizer, which can be used to improve the health of many crops.")
-	. += span_notice("Left-click with the 'SCOOP' intent selected to gather stalks. A single pitchfork can hold up to nineteen pieces of such at any given time.")
+	. += span_notice("Left-click with the 'SCOOP' intent selected to gather stalks. A single pitchfork can hold up to [PITCHFORK_MAX_LOAD] pieces of such at any given time.")
 	. += span_notice("Once gathered, left-clicking an adjacent tile or unwielding the pitchfork will dump all gathered stalks out onto it.")
+	. += span_notice("With the 'SCOOP' intent, left-click hay to scoop up all the hay around it, up to [PITCHFORK_MAX_LOAD] portions.")
+	. += span_notice("Left-click a hay bale while carrying hay to pitch it in, or with no hay on the pitchfork to fork hay out of it.")
+	. += span_notice("Left-clicking nightsoil on the ground on any other intent works it in, planting short grass on the open tiles beside it.")
 
 /obj/item/rogueweapon/pitchfork/getonmobprop(tag)
 	. = ..()
@@ -366,28 +381,28 @@
 			if("wielded") return list("shrink" = 0.8,"sx" = 7,"sy" = -3,"nx" = -6,"ny" = -2,"wx" = -3,"wy" = -2,"ex" = 7,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -38,"sturn" = 39,"wturn" = -35,"eturn" = 27,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
 			if("onback") return list("shrink" = 0.7,"sx" = 1,"sy" = 3,"nx" = -1,"ny" = 3,"wx" = 4,"wy" = 3,"ex" = -3,"ey" = 3,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 8,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
 
-/obj/item/rogueweapon/pitchfork/decrepit
+/obj/item/rogueweapon/pitchfork/aalloy
 	name = "decrepit pitchfork"
 	desc = "Do not fault the layman for fearing Her disciples, nor for driving them out of the villages with pitchforks-and-torches. They, too, will come to see the blessings of Zizo, all in due tyme."
 	icon_state = "apitchfork"
-	smeltresult = /obj/item/ingot/decrepit
+	smeltresult = /obj/item/ingot/aalloy
 	color = "#bb9696"
 
 /obj/item/rogueweapon/pitchfork/bronze
+	force = 15
+	force_wielded = 20
 	name = "bronze pitchfork"
 	desc = "'Ah, there you are! I tell you, the others simply do not appreciate the labors I pull to keep their hands clean. I'd like to see a hoe try to scoop a whole cart's worth of wheat on its own - see how that fares!'"
 	icon_state = "bronzepitchfork"
-	force = 15
-	force_wielded = 20
 	smeltresult = /obj/item/ingot/bronze
 	max_integrity = 300
 
 /obj/item/rogueweapon/pitchfork/blacksteel
+	force = 20
+	force_wielded = 25
 	name = "blacksteel pitchfork"
 	desc = "You're either the richest peasant in all of Psydonia, or the poorest noble."
 	icon_state = "blacksteelpitchfork"
-	force = 20
-	force_wielded = 25
 	smeltresult = /obj/item/ingot/blacksteel
 	max_integrity = 500
 
@@ -405,6 +420,106 @@
 	candodge = FALSE
 	misscost = 0
 	no_attack = TRUE
+
+/obj/item/rogueweapon/pitchfork/pre_attack(atom/target, mob/living/user, params)
+	if(..())
+		return TRUE
+	if(!wielded || user.used_intent?.type != DUMP_INTENT)
+		return FALSE
+	if(istype(target, /obj/structure/haybale))
+		work_bale(target, user)
+		return TRUE
+	if(isitem(target) && is_hay_item(target))
+		scoop_hay(get_turf(target), user)
+		return TRUE
+	return FALSE
+
+/obj/item/rogueweapon/pitchfork/proc/load_size(obj/item/load)
+	if(istype(load, /obj/item/natural/bundle))
+		var/obj/item/natural/bundle/bundle = load
+		return bundle.amount
+	return 1
+
+/obj/item/rogueweapon/pitchfork/proc/load_count()
+	. = 0
+	for(var/obj/item/load as anything in forked)
+		. += load_size(load)
+
+/obj/item/rogueweapon/pitchfork/proc/sync_load()
+	for(var/obj/item/load as anything in forked.Copy())
+		if(QDELETED(load) || load.loc != src)
+			forked -= load
+	for(var/obj/item/natural/hay/loose in src)
+		forked |= loose
+	update_icon()
+
+/obj/item/rogueweapon/pitchfork/proc/scoop_hay(turf/center, mob/living/user)
+	if(!center)
+		return
+	if(load_count() >= PITCHFORK_MAX_LOAD)
+		to_chat(user, span_warning("I'm carrying enough with the pitchfork."))
+		return
+	user.changeNext_move(CLICK_CD_MELEE)
+	if(!do_after(user, get_farming_do_time(user, PITCHFORK_SCOOP_TIME), target = center))
+		return
+	var/room = PITCHFORK_MAX_LOAD - load_count()
+	var/scooped = FALSE
+	for(var/obj/item/natural/hay_item in range(1, center))
+		if(room <= 0)
+			break
+		if(!isturf(hay_item.loc) || !is_hay_item(hay_item))
+			continue
+		var/size = load_size(hay_item)
+		if(size > room)
+			continue
+		hay_item.forceMove(src)
+		forked += hay_item
+		room -= size
+		scooped = TRUE
+	update_icon()
+	if(scooped)
+		to_chat(user, span_notice("I scoop up the hay with the pitchfork."))
+	else
+		to_chat(user, span_warning("I'm carrying enough with the pitchfork."))
+
+/obj/item/rogueweapon/pitchfork/proc/work_bale(obj/structure/haybale/bale, mob/living/user)
+	user.changeNext_move(CLICK_CD_MELEE)
+	for(var/obj/item/load as anything in forked)
+		if(is_hay_item(load))
+			pitch_into_bale(bale, user)
+			return
+	fork_from_bale(bale, user)
+
+/obj/item/rogueweapon/pitchfork/proc/pitch_into_bale(obj/structure/haybale/bale, mob/living/user)
+	var/pitched = 0
+	for(var/obj/item/natural/load in forked.Copy())
+		if(!is_hay_item(load))
+			continue
+		var/added = bale.add_hay(load)
+		if(!added)
+			break
+		pitched += added
+	sync_load()
+	if(pitched)
+		to_chat(user, span_notice("I pitch the hay into [bale]."))
+	else
+		to_chat(user, span_warning("[bale] can't hold any more hay."))
+
+/obj/item/rogueweapon/pitchfork/proc/fork_from_bale(obj/structure/haybale/bale, mob/living/user)
+	var/room = PITCHFORK_MAX_LOAD - load_count()
+	if(room <= 0)
+		to_chat(user, span_warning("I'm carrying enough with the pitchfork."))
+		return
+	if(!do_after(user, get_farming_do_time(user, PITCHFORK_SCOOP_TIME), target = bale))
+		return
+	if(QDELETED(bale))
+		return
+	var/taken = bale.take_feed(room)
+	for(var/i in 1 to taken)
+		forked += new /obj/item/natural/hay(src)
+	update_icon()
+	if(taken)
+		to_chat(user, span_notice("I fork some hay out of [bale]."))
 
 /obj/item/rogueweapon/pitchfork/afterattack(obj/target, mob/user, proximity)
 	if((!proximity) || (!wielded))

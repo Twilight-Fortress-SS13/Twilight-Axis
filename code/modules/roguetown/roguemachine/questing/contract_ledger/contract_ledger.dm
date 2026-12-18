@@ -42,12 +42,14 @@
 	. += span_info("A contract scroll left off its holder's person for [QUEST_SCROLL_UNATTENDED_LAPSE / (1 MINUTES)] minutes crumbles to dust. A fellowship member carrying it counts as the holder. If it was taken, this counts as abandoning it.")
 	. += span_info("Heads from <b>contract targets</b> fetch nothing at a HEADEATER, because the contract's reward already covers them. Heads from beasts and brigands you kill outside a contract still sell there.")
 	. += span_info("The <b>Innkeeper and their tavern staff</b> (Cook, Tapster) may compose rumor contracts here. They spend Rumor Points to seed contracts across the realm.")
-	. += span_info("The <b>[english_list(GLOB.crown_authority_roles)]</b> can issue defense scrolls here. Scrolls are paid from the Burgher Pledge or the Treasury. A scroll can also go out as an unpaid Request. If the Pledge runs short, the Treasury can make up the difference. A Regent ruling in the Grand Duke's absence can issue scrolls while they rule.")
+	. += span_info("The <b>[english_list(GLOB.commission_full_roles)]</b> can issue defense scrolls here. Scrolls are paid from the Burgher Pledge or the Treasury. A scroll can also go out as an unpaid Request. If the Pledge runs short, the Treasury can make up the difference. A Regent ruling in the Grand Duke's absence can issue scrolls while they rule.")
+	. += span_info("The <b>[english_list(GLOB.crown_authority_roles - GLOB.commission_full_roles)]</b> can also issue defense scrolls, paid from the Burgher Pledge only.")
 	. += span_info("You can <b>withdraw</b> any contract or scroll you posted from Your Postings at any time while no one has taken it. Once someone takes it, you must wait [MIN_TIME_BEFORE_CANCEL_TAKEN_QUEST / (1 MINUTES)] minutes. You can't withdraw it once the work has begun. Withdrawing refunds [REFUND_ON_NOT_TAKEN * 100]% of the cost, and so does a posting that lapses untaken. If a contract fails, [REFUND_ON_FAILURE * 100]% is refunded automatically. If its holder abandons it, you get [REFUND_ON_NOT_TAKEN * 100]% back before the work begins and [REFUND_ON_FAILURE * 100]% after.")
 	. += span_info("Some <b>townsfolk</b> can post contracts of their own and pay for them with their own money, up to [TOWNER_MAX_ACTIVE_POSTINGS] at a time. They can pin them to the Ledger or hand them over in person. The <b>[english_list(GLOB.crown_authority_roles)]</b> can post any of them. The Treasury pays [TOWNER_POSTING_CROWN_COST_MULT] times the price. The <b>[english_list(GLOB.atc_positions)]</b> can post any of them from the ATC's treasury at [TOWNER_POSTING_COMPANY_COST_MULT] times the price. Only the poster can open what is recovered.")
 	. += span_info("Your <b>fellowship</b> can turn in contracts you hold if you fall in battle. By default the reward is split evenly between everyone in the fellowship when the contract was taken. Each member's levy exemption applies to their own share. The leader can switch to paying whoever turns it in. Contracts taken while rewards were split stay split.")
 	. += span_info("A <b>fellowship of [BLOCKADE_FELLOWSHIP_REQUIREMENT] or more</b> can put up a stake of <b>[HOARD_RECOVERY_PLEDGE] mammon</b> to call for a <b>Hoard Recovery</b> in a region whose brigand hoard has reached <b>[HOARD_RECOVERY_HOARD_MINIMUM] mammon</b>. It pays the usual blockade reward. The Crown taxes the recovered hoard as <b>Recovered Spoils</b>. Crown officials can also issue a hoard recovery scroll like any other defense scroll.")
-	. += span_info("A ghost may take up a <b>Notorious Bounty</b> and play the outlaw fighting against you. Its reward then rises by <b>[NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon</b> alone and <b>[NOTORIOUS_BOUNTY_PLAYER_BONUS]</b> in a fellowship. If no one answers, it rises by <b>[NOTORIOUS_BOUNTY_NPC_BONUS_SOLO]</b> alone and <b>[NOTORIOUS_BOUNTY_NPC_BONUS]</b> in a fellowship.")
+	. += span_info("A ghost may take up a <b>Notorious Bounty</b> and play an outlaw fighting against you. If a ghost plays an outlaw, the reward rises by <b>[NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon</b> alone and <b>[NOTORIOUS_BOUNTY_PLAYER_BONUS]</b> in a fellowship, then by <b>[NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA]</b> for each additional outlaw played by a ghost. If it is taken by a NPC, the reward rises by <b>[NOTORIOUS_BOUNTY_NPC_BONUS_SOLO]</b> alone and <b>[NOTORIOUS_BOUNTY_NPC_BONUS]</b> in a fellowship.")
+	. += span_info("A Notorious Bounty will send an outlaw and lieutenant for every additional player hunting them down. A ghost playing a lieutenant adds <b>[NOTORIOUS_BOUNTY_LIEUTENANT_BONUS]</b> If it is a <b>Skirmish</b>, every one of them is an outlaw. On average, Lieutenants are weaker than the leaders they serve.")
 	. += span_info("The <b>[english_list(GLOB.contract_proxy_officials)]</b> may turn in any completed contract on the holder's behalf. The reward goes to the holder's own account. They take no cut.")
 
 /obj/structure/roguemachine/contractledger/attackby(obj/item/P, mob/living/carbon/human/user, params)
@@ -146,6 +148,10 @@
 	data["pool"] = build_pool_listing(user)
 	data["active"] = build_active_listing(user)
 	data["hoard_recovery_regions"] = build_hoard_recovery_region_listing()
+	if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		data["can_ask_purge"] = TRUE
+		data["ghost_count"] = count_ghosts()
+		data["purge_cooldown_remaining"] = SSquestpool.debug_mode ? 0 : max(0, round((SSquestpool.purge_ready_at - world.time) / 10))
 	data["scout_regions"] = SSregionthreat.build_scout_region_rows()
 	data["spoils_tax_rate"] = SStreasury.get_tax_rate(TAX_CATEGORY_RECOVERED_SPOILS)
 	data["tax_rate"] = SStreasury.get_tax_rate(TAX_CATEGORY_CONTRACT_LEVY)
@@ -159,7 +165,9 @@
 		add_rumor_types(data)
 		data["rumor_log"] = SStreasury.rumor_log
 	if("steward" in dynamic_roles)
-		data["is_alderman_acting"] = (SScity_assembly?.is_alderman(user) && user.job != "Steward") ? TRUE : FALSE
+		var/access = commission_access(user)
+		data["is_alderman_acting"] = access == COMMISSION_ACCESS_ALDERMAN
+		data["pledge_only"] = access != COMMISSION_ACCESS_FULL
 		data["pledge_balance"] = SStreasury.burgher_pledge_fund ? SStreasury.burgher_pledge_fund.balance : 0
 		data["pledge_active_players"] = get_active_player_count()
 		data["pledge_available"] = SStreasury.burgher_pledge_fund ? TRUE : FALSE
@@ -171,6 +179,7 @@
 		data["crown_purse_balance"] = SStreasury?.discretionary_fund?.balance || 0
 		add_defense_types(data)
 		data["blockade_region_labels"] = build_blockade_region_labels()
+		data["writ_base_pay"] = build_writ_base_pay()
 		data["defense_log"] = SStreasury.defense_log
 		data["active_writ_regions"] = build_active_writ_regions()
 		refresh_directive_quota()
@@ -178,6 +187,8 @@
 	if("towner" in dynamic_roles)
 		data["towner_purse_balance"] = SStreasury?.discretionary_fund?.balance || 0
 		data["towner_company_balance"] = SStreasury?.merchant_fund?.balance || 0
+		data["towner_pledge_balance"] = SStreasury?.burgher_pledge_fund?.balance || 0
+		data["towner_can_pledge"] = user_can_pledge_towner(user)
 		data["towner_active_postings"] = count_active_towner_postings(user)
 	return data
 
@@ -196,22 +207,29 @@
 	data["arrival_scan_range"] = QUEST_ARRIVAL_SCAN_RANGE
 	data["regions"] = build_region_listing()
 	data["hoard_recovery_pledge"] = HOARD_RECOVERY_PLEDGE
+	data["purge_cost"] = PURGE_POSTING_COST
+	var/datum/quest/purge_proto = GLOB.quest_prototypes[QUEST_PURGE]
+	data["purge_details"] = purge_proto?.get_extra_explanation()
 	data["hoard_recovery_fellowship_min"] = BLOCKADE_FELLOWSHIP_REQUIREMENT
 	data["hoard_recovery_hoard_min"] = HOARD_RECOVERY_HOARD_MINIMUM
 	data["townie_gate_minutes"] = CONTRACT_TOWNIE_GATE_TIME / (1 MINUTES)
-	data["veteran_threat_pct"] = round((QUEST_VETERAN_THREAT_MULT - 1) * 100)
+	data["proclamation_help"] = QUEST_PROCLAMATION_HELP
+	data["proclamation_threat_pct"] = round((QUEST_PROCLAMATION_THREAT_MULT - 1) * 100)
+	data["proclamation_pay_pct"] = round((QUEST_PROCLAMATION_PAY_MULT - 1) * 100)
+	data["proclamation_pay_mult"] = QUEST_PROCLAMATION_PAY_MULT
 	data["fellowship_reward_cap_pct"] = round((QUEST_FELLOWSHIP_REWARD_MULT_CAP - 1) * 100)
 	data["blockade_defender_min"] = BLOCKADE_FELLOWSHIP_REQUIREMENT
 	data["blockade_defender_max"] = QUEST_FELLOWSHIP_SCALE_MAX
 	data["blockade_extra_defender_pct"] = round(QUEST_FELLOWSHIP_REWARD_PER_EXTRA * 100)
 	data["blockade_extra_threat_pct"] = round(QUEST_FELLOWSHIP_THREAT_PER_EXTRA_BLOCKADE * 100)
+	data["blockade_triumph_note"] = BLOCKADE_TRIUMPH_NOTE
 	data["fellowship_bonus_first"] = QUEST_ACTIVE_FELLOWSHIP_BONUS_FIRST
 	data["fellowship_bonus_per_member"] = QUEST_ACTIVE_FELLOWSHIP_BONUS_PER_MEMBER
 	data["region_scales_by_type"] = build_region_scales_by_type()
 	data["issuer_cancel_window_minutes"] = MIN_TIME_BEFORE_CANCEL_TAKEN_QUEST / (1 MINUTES)
 	data["refund_on_not_taken_pct"] = REFUND_ON_NOT_TAKEN * 100
 	data["refund_on_failure_pct"] = REFUND_ON_FAILURE * 100
-	data["veteran_types"] = build_veteran_types()
+	data["proclamation_types"] = build_proclamation_types()
 	data["rumor_refill_base"] = RUMOR_POINTS_BASE_REFILL
 	data["rumor_refill_per_player"] = RUMOR_POINTS_PER_PLAYER
 	data["rumor_destinations"] = build_rumor_destinations()
@@ -222,6 +240,7 @@
 	data["bonus_pay_full_mult"] = COMMISSION_BONUS_PAY_MULT
 	data["directives_per_day"] = COMMISSION_REQUESTS_PER_DAY
 	data["towner_postings"] = build_towner_posting_listing(user)
+	data["towner_regions"] = build_towner_region_listing()
 	data["towner_crown_cost_mult"] = TOWNER_POSTING_CROWN_COST_MULT
 	data["towner_company_cost_mult"] = TOWNER_POSTING_COMPANY_COST_MULT
 	data["towner_max_postings"] = TOWNER_MAX_ACTIVE_POSTINGS
@@ -240,27 +259,39 @@ GLOBAL_LIST_INIT(crown_authority_roles, list(
 	"Sheikh", // Desert Town
 ))
 
+GLOBAL_LIST_INIT(commission_full_roles, list(
+	"Steward",
+	"Grand Duke",
+	"Sultan", //TA EDIT
+	"Vizier", //TA EDIT
+))
+
 GLOBAL_LIST_INIT(contract_proxy_officials, list(
 	"Steward",
 	"Clerk",
+	"Vizier", //TA EDIT
 ))
 
 GLOBAL_LIST_INIT(contract_issuer_roles, list(
 	"Steward",
 	"Clerk",
 	"Innkeeper",
+	"Vizier", //TA EDIT
 ))
 
-/obj/structure/roguemachine/contractledger/proc/can_commission(mob/user)
+/obj/structure/roguemachine/contractledger/proc/commission_access(mob/user)
 	if(!user)
-		return FALSE
+		return null
+	if((user.job in GLOB.commission_full_roles) || SSticker?.regentmob == user)
+		return COMMISSION_ACCESS_FULL
 	if(user.job in GLOB.crown_authority_roles)
-		return TRUE
-	if(SSticker?.regentmob == user)
-		return TRUE
+		return COMMISSION_ACCESS_OFFICIAL
 	if(SScity_assembly?.is_alderman(user) && SScity_assembly.current_warrant?.defense_remaining > 0)
-		return TRUE
-	return FALSE
+		return COMMISSION_ACCESS_ALDERMAN
+	return null
+
+/obj/structure/roguemachine/contractledger/proc/can_commission(mob/user)
+	return !!commission_access(user)
 
 /obj/structure/roguemachine/contractledger/proc/resolve_dynamic_roles(mob/user)
 	var/list/roles = list()
@@ -350,6 +381,50 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 	to_chat(user, span_notice("Recovery scroll issued for [TR.region_name]."))
 	SSquestpool.log_event("hoard_recovery_request", "[user.real_name] called a hoard recovery on [TR.region_name] (hoard [TR.banditry_hoard], pledge [HOARD_RECOVERY_PLEDGE])")
 
+/obj/structure/roguemachine/contractledger/proc/count_ghosts()
+	. = 0
+	for(var/mob/dead/ghost in GLOB.player_list)
+		.++
+
+/obj/structure/roguemachine/contractledger/proc/build_purge_region_listing()
+	. = list()
+	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
+		if(TR.allows_quest_type(QUEST_PURGE))
+			. += TR.region_name
+
+/obj/structure/roguemachine/contractledger/proc/request_purge(mob/living/carbon/human/user, pve_only = FALSE)
+	if(!ishuman(user) || !HAS_TRAIT(user, TRAIT_INQUISITION))
+		return
+	if(world.time < SSquestpool.purge_ready_at && !SSquestpool.debug_mode)
+		to_chat(user, span_warning("Another Purge can be prepared in [DisplayTimeText(SSquestpool.purge_ready_at - world.time, 1)]."))
+		return
+	var/list/regions = build_purge_region_listing()
+	if(!length(regions))
+		return
+	var/datum/threat_region/TR = SSregionthreat.get_region(pick(regions))
+	if(!SStreasury.has_account(user))
+		to_chat(user, span_warning("You have no bank account. Register with a Meister first."))
+		return
+	var/datum/fund/account = SStreasury.get_account(user)
+	if(SStreasury.get_balance(user) < PURGE_POSTING_COST)
+		to_chat(user, span_warning("You need [PURGE_POSTING_COST] mammon in your account."))
+		return
+	if(!SStreasury.burn(account, PURGE_POSTING_COST, "Purge ([TR.region_name])", LEDGER_CITIZEN_CONTRACT_PAID))
+		to_chat(user, span_warning("The cost could not be taken from your account."))
+		return
+	var/datum/quest/kill/notorious_bounty/purge/Q = SSquestpool.issue_player_quest(QUEST_PURGE, QUEST_SOURCE_INQUISITION, TR, null, TRUE, user)
+	if(!Q)
+		SStreasury.mint(account, PURGE_POSTING_COST, "Purge refund (issue failure)", null, LEDGER_CITIZEN_CONTRACT_PAID)
+		to_chat(user, span_warning("No heretic can be found in [TR.region_name] right now. Your mammon is returned."))
+		return
+	Q.issuer_may_claim = TRUE
+	Q.offers_takeover = !pve_only
+	Q.add_funding(account, PURGE_POSTING_COST)
+	SSquestpool.purge_ready_at = world.time + PURGE_COOLDOWN
+	playsound(src, 'sound/items/inqslip_sealed.ogg', 50, TRUE, -1)
+	to_chat(user, span_notice("A heretic is found in [TR.region_name]."))
+	SSquestpool.log_event("purge_request", "[user.real_name] asked for a [pve_only ? "PVE only " : ""]Purge in [TR.region_name] (cost [PURGE_POSTING_COST])")
+
 /obj/structure/roguemachine/contractledger/proc/build_pool_listing(mob/living/user)
 	var/list/listing = list()
 	var/claim_barred = is_quest_claim_barred(user)
@@ -359,7 +434,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 	var/party_size = max(1, length(available_fellowship_members(user)))
 	for(var/datum/quest/Q as anything in SSquestpool.pool)
 		var/towner_posting = Q.source == QUEST_SOURCE_TOWNER
-		var/can_veteran = !Q.veteran && Q.can_be_veteran()
+		var/can_proclaim = !Q.proclaimed && Q.can_be_proclaimed()
 		var/threat_bands = 0
 		var/foes
 		var/list/foe_options
@@ -369,19 +444,19 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			if(KQ.can_pick_foes())
 				var/list/choices = KQ.foe_choices()
 				foes = KQ.foe_key(choices)
-				foe_options = KQ.build_foe_options(choices, party_size, can_veteran)
+				foe_options = KQ.build_foe_options(choices, party_size, can_proclaim)
 		var/lapse_minutes = Q.lapses ? max(0, round((Q.get_lapse_time() - world.time) / 600, 1)) : null
 		var/list/size_table
-		var/list/veteran_size_table
+		var/list/proclaimed_size_table
 		if(Q.scales_with_group())
 			size_table = Q.get_size_table()
-			if(can_veteran)
-				veteran_size_table = Q.get_size_table(TRUE)
-		var/veteran_reward
-		if(veteran_size_table)
-			veteran_reward = veteran_size_table["reward"][party_size]
-		else if(can_veteran)
-			veteran_reward = Q.project_veteran_reward(user)
+			if(can_proclaim)
+				proclaimed_size_table = Q.get_size_table(TRUE)
+		var/proclaimed_reward
+		if(proclaimed_size_table)
+			proclaimed_reward = proclaimed_size_table["reward"][party_size]
+		else if(can_proclaim)
+			proclaimed_reward = Q.project_proclaimed_reward(user)
 		listing += list(list(
 			"ref" = REF(Q),
 			"title" = Q.title || "Unnamed Contract",
@@ -392,11 +467,12 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			"fellowship_reward_rate" = Q.fellowship_reward_rate,
 			"solo_pay_share" = Q.solo_pay_share,
 			"size_table" = size_table,
-			"veteran_size_table" = veteran_size_table,
+			"proclaimed_size_table" = proclaimed_size_table,
 			"deposit" = Q.deposit_amount,
 			"area" = Q.target_spawn_area,
 			"region" = Q.region,
 			"objective" = Q.get_projected_objective(party_size),
+			"explanation" = Q.get_extra_explanation(),
 			"threat_bands" = threat_bands,
 			"levy_exempt" = Q.levy_exempt,
 			"guild_cut_rate" = Q.guild_cut_rate,
@@ -408,20 +484,22 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			"is_standing" = Q.source != QUEST_SOURCE_POOL,
 			"required_fellowship_size" = Q.required_fellowship_size,
 			"lapse_minutes" = lapse_minutes,
-			"can_veteran" = can_veteran,
-			"veteran" = Q.veteran,
-			"veteran_reward" = veteran_reward,
-			"veteran_objective" = can_veteran ? Q.get_projected_objective(party_size, TRUE) : null,
+			"can_proclaim" = can_proclaim,
+			"proclaim_label" = Q.proclaim_label,
+			"proclaim_help" = Q.proclaim_help,
+			"proclaimed" = Q.proclaimed,
+			"proclaimed_reward" = proclaimed_reward,
+			"proclaimed_objective" = can_proclaim ? Q.get_projected_objective(party_size, TRUE) : null,
 			"foes" = foes,
 			"foe_options" = foe_options,
 		))
 	return listing
 
-/obj/structure/roguemachine/contractledger/proc/build_veteran_types()
+/obj/structure/roguemachine/contractledger/proc/build_proclamation_types()
 	. = list()
 	for(var/qtype in GLOB.quest_prototypes)
 		var/datum/quest/proto = GLOB.quest_prototypes[qtype]
-		if(proto.veteran_allowed)
+		if(proto.proclamation_allowed)
 			. += qtype
 
 /obj/structure/roguemachine/contractledger/proc/build_active_listing(mob/user)
@@ -437,7 +515,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			"progress_current" = Q.progress_current,
 			"progress_required" = Q.progress_required,
 			"complete" = Q.complete,
-			"veteran" = Q.veteran,
+			"proclaimed" = Q.proclaimed,
 		))
 	return listing
 
@@ -500,7 +578,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 		return TRUE
 	switch(action)
 		if("sign")
-			sign_contract(user, params["ref"], !!text2num("[params["veteran"]]"), params["foes"])
+			sign_contract(user, params["ref"], !!text2num("[params["proclaimed"]]"), params["foes"])
 			return TRUE
 		if("abandon")
 			abandon_by_ref(user, params["ref"])
@@ -520,6 +598,9 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 		if("request_hoard_recovery")
 			request_hoard_recovery(user, params["region"])
 			return TRUE
+		if("request_purge")
+			request_purge(user, !!text2num("[params["pve_only"]]"))
+			return TRUE
 		if("cancel_issued")
 			cancel_issued_from_tgui(user, params["ref"])
 			return TRUE
@@ -533,7 +614,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 		if(QUEST_SOURCE_RUMOR)
 			return (user.job in GLOB.tavern_positions)
 		if(QUEST_SOURCE_DEFENSE, QUEST_SOURCE_BLOCKADE)
-			return can_commission(user)
+			return commission_access(user) == COMMISSION_ACCESS_FULL
 	return FALSE
 
 /obj/structure/roguemachine/contractledger/proc/build_issued_listing(mob/user)

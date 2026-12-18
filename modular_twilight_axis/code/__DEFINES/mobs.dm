@@ -80,6 +80,8 @@
 #define TA_EMOTE_NAME_EMOTE_OINK "Хрюкать"
 #define TA_EMOTE_NAME_EMOTE_TRILL "Издать трель"
 #define TA_EMOTE_NAME_EMOTE_PURR "Мурлыкать"
+#define TA_EMOTE_NAME_EMOTE_CPURR "Мурчать"
+#define TA_EMOTE_NAME_EMOTE_LMEOW "Громко мяукнуть"
 #define TA_EMOTE_NAME_EMOTE_MOO "Мычать"
 #define TA_EMOTE_NAME_EMOTE_BARK "Лаять"
 #define TA_EMOTE_NAME_EMOTE_GROWL "Рычать"

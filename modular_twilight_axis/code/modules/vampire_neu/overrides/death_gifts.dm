@@ -730,8 +730,8 @@
 	var/static/list/silver_smeltresults = list(
 		/obj/item/ingot/silver,
 		/obj/item/ingot/aaslag,
-		/obj/item/ingot/decrepit,
-		/obj/item/ingot/ancient,
+		/obj/item/ingot/aalloy,
+		/obj/item/ingot/purifiedaalloy,
 	)
 	if(!istype(weapon))
 		return FALSE

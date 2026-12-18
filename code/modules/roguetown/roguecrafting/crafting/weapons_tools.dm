@@ -85,7 +85,7 @@
 
 /datum/crafting_recipe/roguetown/survival/peasantry/peasantwarflail
 	name = "peasant war flail (thresher)"
-	result = /obj/item/rogueweapon/flail/great
+	result = /obj/item/rogueweapon/flail/peasantwarflail
 	reqs = list(
 		/obj/item/grown/log/tree/small = 2,
 		/obj/item/rope = 1,
@@ -314,6 +314,16 @@
 		)
 	craftdiff = 1
 
+/datum/crafting_recipe/roguetown/survival/scrapsaw
+	name = "crude handsaw"
+	display_category = ITEM_CAT_TOOLS_FIELD
+	category = "Tools"
+	result = /obj/item/rogueweapon/handsaw/crude
+	reqs = list(
+		/obj/item/grown/log/tree/stick = 1,
+		/obj/item/natural/fibers = 2,
+		/obj/item/natural/whetstone = 3,
+		)
 
 /datum/crafting_recipe/roguetown/survival/woodclub
 	name = "wood club"

@@ -83,8 +83,8 @@ GLOBAL_LIST_EMPTY(bulk_trade_item_types)
 	GLOB.material_baseline_prices[/obj/item/ingot/steelholy] = round(SELLPRICE_STEEL_INGOT * INGOT_STEELHOLY_MULT)
 	GLOB.material_baseline_prices[/obj/item/ingot/blacksteel] = round(SELLPRICE_STEEL_INGOT * INGOT_BLACKSTEEL_FROM_STEEL + SELLPRICE_SILVER_INGOT * INGOT_BLACKSTEEL_FROM_SILVER)
 	GLOB.material_baseline_prices[/obj/item/ingot/lithmyc] = round(SELLPRICE_STEEL_INGOT * INGOT_LITHMYC_MULT)
-	GLOB.material_baseline_prices[/obj/item/ingot/ancient] = round(SELLPRICE_STEEL_INGOT * INGOT_ALLOYANCIENT_MULT)
-	GLOB.material_baseline_prices[/obj/item/ingot/decrepit] = round(SELLPRICE_IRON_INGOT * INGOT_ALLOYDECREPIT_MULT)
+	GLOB.material_baseline_prices[/obj/item/ingot/purifiedaalloy] = round(SELLPRICE_STEEL_INGOT * INGOT_PURIFIEDAALLOY_MULT)
+	GLOB.material_baseline_prices[/obj/item/ingot/aalloy] = round(SELLPRICE_IRON_INGOT * INGOT_AALLOY_MULT)
 	GLOB.material_baseline_prices[/obj/item/ingot/drow] = round(SELLPRICE_STEEL_INGOT * INGOT_DROW_MULT)
 	GLOB.material_baseline_prices[/obj/item/grown/log/tree/small] = SELLPRICE_WOOD
 	GLOB.material_baseline_prices[/obj/item/grown/log/tree/stick] = 1
@@ -94,6 +94,7 @@ GLOBAL_LIST_EMPTY(bulk_trade_item_types)
 	GLOB.material_baseline_prices[/obj/item/reagent_containers/food/snacks/pepper] = 4
 	GLOB.material_baseline_prices[/obj/item/reagent_containers/food/snacks/pumpkinspice] = 4
 	GLOB.material_baseline_prices[/obj/item/reagent_containers/food/snacks/sugar] = 3
+	GLOB.material_baseline_prices[/obj/item/reagent_containers/food/snacks/rogue/cheese] = SELLPRICE_CHEESE
 
 /proc/init_derived_sellprices(force_audits = FALSE)
 	GLOB.derived_sellprices = list()
@@ -127,8 +128,6 @@ GLOBAL_LIST_EMPTY(bulk_trade_item_types)
 		var/derived = GLOB.derived_sellprices[typepath]
 		if(derived && derived > 0)
 			TG.base_price = derived
-			TG.low_price = round(derived * 0.6)
-			TG.high_price = derived * 2
 	if(dump_audits)
 		fdel("pricing_engine_audit.csv")
 		text2file(jointext(audit_lines, "\n"), "pricing_engine_audit.csv")
@@ -245,8 +244,8 @@ GLOBAL_LIST_EMPTY(bulk_trade_item_types)
 		"silverblessed" = /obj/item/ingot/silverblessed,
 		"gold" = /obj/item/ingot/gold,
 		"lithmyc" = /obj/item/ingot/lithmyc,
-		"ancient" = /obj/item/ingot/ancient,
-		"decrepit" = /obj/item/ingot/decrepit,
+		"purifiedaalloy" = /obj/item/ingot/purifiedaalloy,
+		"aalloy" = /obj/item/ingot/aalloy,
 	)
 	for(var/name in ingot_paths)
 		var/p = ingot_paths[name]

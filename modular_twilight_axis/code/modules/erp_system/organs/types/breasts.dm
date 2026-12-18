@@ -36,14 +36,29 @@
 
 /datum/erp_sex_organ/breasts/New(obj/item/organ/breasts/B)
 	. = ..(B)
-	breast_size = clamp(B.breast_size, 1, 5)
+	refresh_from_organ(B)
 
-	if(B.lactating)
-		var/new_capacity = BREAST_STORAGE_BASE + breast_size * BREAST_STORAGE_PER_SIZE
+/datum/erp_sex_organ/breasts/proc/refresh_from_organ(obj/item/organ/breasts/B)
+	if(!B)
+		return
+
+	breast_size = clamp(B.breast_size, 1, 5)
+	if(!B.lactating)
+		QDEL_NULL(producing)
+		QDEL_NULL(storage)
+		return
+
+	var/new_capacity = BREAST_STORAGE_BASE + breast_size * BREAST_STORAGE_PER_SIZE
+	if(!storage)
 		storage = new(new_capacity, src)
+	if(!producing)
 		producing = new (new_capacity, src)
-		producing.producing_reagent = /datum/reagent/consumable/milk/erp
-		producing.production_rate = breast_size * BREAST_BASE_PROD_PER_SIZE
+	storage.capacity = new_capacity
+	producing.capacity = new_capacity
+	storage.reagents.maximum_volume = new_capacity
+	producing.reagents.maximum_volume = new_capacity
+	producing.producing_reagent = /datum/reagent/consumable/milk/erp
+	producing.production_rate = breast_size * BREAST_BASE_PROD_PER_SIZE
 
 /datum/erp_sex_organ/breasts/get_production_mult()
 	var/obj/item/organ/breasts/organ_object = host
@@ -78,9 +93,10 @@
 
 /datum/erp_sex_organ/breasts/on_inject(datum/erp_sex_link/link, inject_mode, target, datum/reagents/R, mob/living/carbon/human/who)
 	. = ..()
-	if(!link || !R)
+	var/obj/item/organ/breasts/organ_object = host
+	if(!organ_object?.lactating || !link || !R)
 		return
-	if(R.total_volume <= 0)
+	if(R.get_reagent_amount(/datum/reagent/consumable/milk/erp) <= 0)
 		return
 
 	var/mob/living/carbon/human/me = get_owner()

@@ -84,13 +84,13 @@
 /obj/item/clothing/cloak/tabard/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
 		add_overlay(pic)
 	if(get_altdetail_tag())
-		var/mutable_appearance/pic2 = mutable_appearance(icon(icon, "[get_detail_state(icon_state)][altdetail_tag]"))
+		var/mutable_appearance/pic2 = mutable_appearance(icon, "[get_detail_state(icon_state)][altdetail_tag]")
 		pic2.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
 			pic2.color = get_altdetail_color()
@@ -101,7 +101,7 @@
 		..()
 		return
 	var/the_time = world.time
-	var/design = input(user, "Select a design.","Tabard Design") as null|anything in list("No changes!", "None", "Symbol", "Split", "Quadrants", "Boxes", "Diamonds")
+	var/design = tgui_input_list(user, "Select a design.","Tabard Design", null|list("No changes!", "None", "Symbol", "Split", "Quadrants", "Boxes", "Dorpels"))
 	if(!design)
 		return
 	if(world.time > (the_time + 30 SECONDS))
@@ -112,7 +112,7 @@
 	var/symbol_chosen = FALSE
 	if(design == "Symbol")
 		design = null
-		design = input(user, "Select a symbol.","Tabard Design") as null|anything in list("chalice","psy","peace","z","imp","skull","widow","arrow")
+		design = tgui_input_list(user, "Select a symbol.","Tabard Design", null|list("chalice","psy","peace","z","imp","skull","widow","arrow"))
 		if(!design)
 			return
 		design = "_[design]"
@@ -124,12 +124,12 @@
 		colors_to_pick["Secondary Keep Color"] = GLOB.lordsecondary
 	var/list/color_map_list = COLOR_MAP
 	colors_to_pick += color_map_list.Copy()
-	var/colorone = input(user, "Select a primary color.","Tabard Design") as null|anything in colors_to_pick
+	var/colorone = tgui_input_list(user, "Select a primary color.","Tabard Design", null|colors_to_pick)
 	if(!colorone)
 		return
 	var/colortwo
 	if(design != "None")
-		colortwo = input(user, "Select a secondary color.","Tabard Design") as null|anything in colors_to_pick
+		colortwo = tgui_input_list(user, "Select a secondary color.","Tabard Design", null|colors_to_pick)
 		if(!colortwo)
 			return
 	if(world.time > (the_time + 30 SECONDS))
@@ -143,7 +143,7 @@
 			detail_tag = "_quad"
 		if("Boxes")
 			detail_tag = "_box"
-		if("Diamonds")
+		if("Dorpels")
 			detail_tag = "_dim"
 	boobed_detail = !symbol_chosen
 	color = colors_to_pick[colorone]
@@ -168,7 +168,7 @@
 /obj/item/clothing/cloak/tabard/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -624,7 +624,7 @@
 		..()
 		return
 	var/the_time = world.time
-	var/design = input(user, "Select a design.","Tabard Design") as null|anything in list("Default", "Gold Cross", "Jeruah", "BlackGold", "BlackWhite")
+	var/design = tgui_input_list(user, "Select a design.","Tabard Design", null|list("Default", "Gold Cross", "Jeruah", "BlackGold", "BlackWhite"))
 	if(!design)
 		return
 	if(world.time > (the_time + 30 SECONDS))
@@ -663,7 +663,7 @@
 		..()
 		return
 	var/the_time = world.time
-	var/design = input(user, "Select a design.","Tabard Design") as null|anything in list("Default", "RedBlack", "BlackRed")
+	var/design = tgui_input_list(user, "Select a design.","Tabard Design", null|list("Default", "RedBlack", "BlackRed"))
 	if(!design)
 		return
 	if(world.time > (the_time + 30 SECONDS))
@@ -860,7 +860,7 @@
 /obj/item/clothing/cloak/tabard/stabard/guard/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -1010,7 +1010,7 @@
 /obj/item/clothing/cloak/lordcloak/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -1617,7 +1617,7 @@
 	var/active_item = FALSE
 
 /obj/item/clothing/neck/roguetown/blkknight/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ICON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ICON))
 
 /obj/item/clothing/neck/roguetown/blkknight/equipped(mob/living/user, slot)
 	. = ..()
@@ -1693,7 +1693,7 @@
 		..()
 		return
 	var/the_time = world.time
-	var/chosen = input(user, "Select a design.","Tabard Design") as null|anything in list("Split")
+	var/chosen = tgui_input_list(user, "Select a design.","Tabard Design", null|list("Split"))
 	if(world.time > (the_time + 10 SECONDS))
 		return
 	if(!chosen)
@@ -1723,7 +1723,7 @@
 /obj/item/clothing/cloak/tabard/stabard/guardhood/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -1761,7 +1761,7 @@
 /obj/item/clothing/cloak/hierophant/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -1806,7 +1806,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_HORDE, "CLOAK", "RENDERED ASUNDER")
 
 /obj/item/clothing/cloak/graggar/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_MISC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_MISC))
 
 /obj/item/clothing/cloak/graggar/heavy
 	name = "vicious halfcloak"
@@ -1860,7 +1860,7 @@
 	boobed = FALSE
 	flags_inv = HIDECROTCH|HIDEBOOB
 	slot_flags = ITEM_SLOT_CLOAK|ITEM_SLOT_ARMOR
-	sleeved = 'icons/roguetown/clothing/onmob/cloaks.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_cloaks.dmi' // TA EDIT
 	nodismemsleeves = TRUE
 	color = CLOTHING_WHITE
 	detail_tag = "_detail"
@@ -1972,7 +1972,7 @@
 /obj/item/clothing/cloak/cotehardie/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -2097,13 +2097,46 @@
 /obj/item/clothing/cloak/half/duelcape/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
 		add_overlay(pic)
 
 /obj/item/clothing/cloak/half/duelcape/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/cloak/half/duelcape_alt  //sprites from vanderlin
+	name = "duelist cloak"
+	desc = "A flamboyant red duelists cape that is sure to catch the eye. This one had it's cape trimmed, leaving only the cloak"
+	icon_state = "duelistcape_alt"
+	item_state = "duelistcape_alt"
+	color = CLOTHING_SCARLET
+	nodismemsleeves = TRUE
+	detail_tag = "_detail"
+	detail_color = CLOTHING_GOLD_METALLIC
+	sleeved = null
+	sleevetype = "shirt"
+	sleeved = 'icons/roguetown/clothing/onmob/cloaks.dmi'
+	slot_flags = ITEM_SLOT_BACK_R|ITEM_SLOT_CLOAK
+	allowed_race = NON_DWARVEN_RACE_TYPES
+	inhand_mod = FALSE
+
+/obj/item/clothing/cloak/half/duelcape_alt/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/cloak/half/duelcape_alt/update_icon()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
+		pic.appearance_flags = RESET_COLOR
+		if(get_detail_color())
+			pic.color = get_detail_color()
+		add_overlay(pic)
+
+/obj/item/clothing/cloak/half/duelcape_alt/Initialize(mapload)
 	. = ..()
 	update_icon()
 
@@ -2140,13 +2173,13 @@
 /obj/item/clothing/cloak/sash/dupatta/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
 		add_overlay(pic)
 	if(get_altdetail_tag())
-		var/mutable_appearance/pic2 = mutable_appearance(icon(icon, "[icon_state][altdetail_tag]"))
+		var/mutable_appearance/pic2 = mutable_appearance(icon, "[icon_state][altdetail_tag]")
 		pic2.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
 			pic2.color = get_altdetail_color()

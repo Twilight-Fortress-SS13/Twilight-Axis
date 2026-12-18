@@ -499,6 +499,7 @@ GLOBAL_LIST_EMPTY(round_join_times)
 #define CTAG_ORTHODOXIST	"CAT_ORTHODOXIST"	// For Orthodoxist subclasses
 #define CTAG_INQUSITOR		"CAT_INQUISITOR"	// For Inquisitor subclasses
 #define CTAG_ABSOLVER		"CAT_ABSOLVER"		// For Absolver (sub)class
+#define CTAG_ORDINATOR		"CAT_ORDINATOR" // TA EDIT
 #define CTAG_COURTAGENT		"CAT_COURTAGENT"	// Court agent classes
 #define CTAG_WRETCH			"CAT_WRETCH"		// Wretch classes untethered from adventurer
 #define CTAG_TRADER			"CAT_TRADER"		// Trader classes untethered from adventurer
@@ -590,6 +591,17 @@ GLOBAL_LIST_EMPTY(round_join_times)
 // Suffix for a triumph entry so that it doesn't overlap
 #define TRIUMPH_STASH_SUFFIX " - TR"
 
+/* // TA EDIT START
+#define DONATOR_TIER_NONE 0
+#define DONATOR_TIER_ONE 1
+#define DONATOR_TIER_TWO 2
+
+#define DONATOR_LOADOUT_BONUS_T1 5
+#define DONATOR_LOADOUT_BONUS_T2 10
+#define DONATOR_TRIUMPH_DISCOUNT_T1 3
+#define DONATOR_TRIUMPH_DISCOUNT_T2 6
+*/ // TA EDIT END
+
 #define ARMOR_CLASS_NONE 0
 #define ARMOR_CLASS_LIGHT 1
 #define ARMOR_CLASS_MEDIUM 2
@@ -615,6 +627,7 @@ GLOBAL_LIST_EMPTY(round_join_times)
 #define CLASS_CAT_BATTLEMAGE "Battlemage"
 
 //Mercenary categories
+#define CLASS_CAT_HEARTFELT "Heartfelt" //TA EDIT
 #define CLASS_CAT_ETRUSCA "Etrusca"
 #define CLASS_CAT_GRENZELHOFT "Grenzelhoft"
 #define CLASS_CAT_NALEDI "Naledi"

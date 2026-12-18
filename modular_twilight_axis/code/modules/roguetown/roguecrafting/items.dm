@@ -1,9 +1,3 @@
-/datum/crafting_recipe/roguetown/survival/rope_leash
-	name = "rope leash"
-	result = /obj/item/leash
-	reqs = list(/obj/item/rope = 1)
-	tools = list(/obj/item/needle)
-
 /datum/crafting_recipe/roguetown/survival/chain_leash
 	name = "chain leash"
 	result = /obj/item/leash/chain
@@ -396,7 +390,7 @@
 
 /datum/crafting_recipe/roguetown/survival/peasantry/peasantwarflail_scrap
 	name = "scrap-lash a militia thresher"
-	result = /obj/item/rogueweapon/flail/great
+	result = /obj/item/rogueweapon/flail/peasantwarflail
 	reqs = list(
 		/obj/item/grown/log/tree/small = 1,
 		/obj/item/rope = 1,

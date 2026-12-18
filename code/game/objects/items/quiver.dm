@@ -287,18 +287,12 @@
 	else
 		icon_state = "quiver0"
 
-/obj/item/quiver/arrows
-	var/fill_amount
-
 /obj/item/quiver/arrows/Initialize(mapload)
 	..()
-	for(var/i in 1 to (fill_amount || max_storage))
+	for(var/i in 1 to max_storage)
 		var/obj/item/ammo_casing/caseless/rogue/arrow/iron/A = new()
 		arrows += A
 	update_icon()
-
-/obj/item/quiver/arrows/scarce
-	fill_amount = 2
 
 /obj/item/quiver/stonearrows/Initialize(mapload)
 	..()
@@ -345,17 +339,17 @@
 		arrows += A
 	update_icon()
 
-/obj/item/quiver/ancient/Initialize(mapload)
+/obj/item/quiver/paalloy/Initialize(mapload)
 	..()
 	for(var/i in 1 to max_storage)
-		var/obj/item/ammo_casing/caseless/rogue/arrow/ancient/A = new()
+		var/obj/item/ammo_casing/caseless/rogue/arrow/steel/paalloy/A = new()
 		arrows += A
 	update_icon()
 
-/obj/item/quiver/decrepit/Initialize(mapload)
+/obj/item/quiver/broadhead_aalloy/Initialize(mapload)
 	..()
 	for(var/i in 1 to max_storage)
-		var/obj/item/ammo_casing/caseless/rogue/arrow/ancient/decrepit/A = new()
+		var/obj/item/ammo_casing/caseless/rogue/arrow/iron/aalloy/A = new()
 		arrows += A
 	update_icon()
 
@@ -515,9 +509,6 @@
 		arrows += A
 	update_icon()
 
-/obj/item/quiver/bolt/npc
-	max_storage = 8
-
 /obj/item/quiver/bolt/npc/Initialize(mapload)
 	..()
 	for(var/i in 1 to max_storage)
@@ -525,10 +516,10 @@
 		arrows += A
 	update_icon()
 
-/obj/item/quiver/bolt/decrepit/Initialize(mapload)
+/obj/item/quiver/bolt/aalloy/Initialize(mapload)
 	..()
 	for(var/i in 1 to max_storage)
-		var/obj/item/ammo_casing/caseless/rogue/bolt/ancient/decrepit/A = new()
+		var/obj/item/ammo_casing/caseless/rogue/bolt/aalloy/A = new()
 		arrows += A
 	update_icon()
 
@@ -539,10 +530,10 @@
 		arrows += A
 	update_icon()
 
-/obj/item/quiver/bolt/ancient/Initialize(mapload)
+/obj/item/quiver/bolt/paalloy/Initialize(mapload)
 	..()
 	for(var/i in 1 to max_storage)
-		var/obj/item/ammo_casing/caseless/rogue/bolt/ancient/A = new()
+		var/obj/item/ammo_casing/caseless/rogue/bolt/paalloy/A = new()
 		arrows += A
 	update_icon()
 
@@ -644,17 +635,17 @@
 		arrows += A
 	update_icon()
 
-/obj/item/quiver/bolt/heavy/decrepit/Initialize(mapload)
+/obj/item/quiver/bolt/heavy/aalloy/Initialize(mapload)
 	..()
 	for(var/i in 1 to max_storage)
-		var/obj/item/ammo_casing/caseless/rogue/heavy_bolt/ancient/decrepit/A = new()
+		var/obj/item/ammo_casing/caseless/rogue/heavy_bolt/aalloy/A = new()
 		arrows += A
 	update_icon()
 
-/obj/item/quiver/bolt/heavy/ancient/Initialize(mapload)
+/obj/item/quiver/bolt/heavy/paalloy/Initialize(mapload)
 	..()
 	for(var/i in 1 to max_storage)
-		var/obj/item/ammo_casing/caseless/rogue/heavy_bolt/ancient/A = new()
+		var/obj/item/ammo_casing/caseless/rogue/heavy_bolt/paalloy/A = new()
 		arrows += A
 	update_icon()
 
@@ -756,6 +747,16 @@
 	else
 		icon_state = "javelinbag0"
 
+/obj/item/quiver/javelin/ai_get_custom_inventory()
+	return arrows
+
+/obj/item/quiver/javelin/ai_withdraw_item(obj/item/it, mob/living/user)
+	if(it in arrows)
+		arrows -= it
+		update_icon()
+		return TRUE
+	return FALSE
+
 /obj/item/quiver/javelin/iron/Initialize(mapload)
 	..()
 	for(var/i in 1 to 4)
@@ -770,10 +771,10 @@
 		arrows += A
 	update_icon()
 
-/obj/item/quiver/javelin/ancient/Initialize(mapload)
+/obj/item/quiver/javelin/paalloy/Initialize(mapload)
 	..()
 	for(var/i in 1 to 4)
-		var/obj/item/ammo_casing/caseless/rogue/javelin/ancient/A = new()
+		var/obj/item/ammo_casing/caseless/rogue/javelin/steel/paalloy/A = new()
 		arrows += A
 	update_icon()
 
@@ -837,9 +838,6 @@
 		arrows += A
 	update_icon()
 
-/obj/item/quiver/sling/npc
-	max_storage = 20
-
 /obj/item/quiver/sling/npc/Initialize(mapload)
 	. = ..()
 	for(var/i in 1 to max_storage)
@@ -861,17 +859,17 @@
 		arrows += A
 	update_icon()
 
-/obj/item/quiver/sling/decrepit/Initialize(mapload)
+/obj/item/quiver/sling/aalloy/Initialize(mapload)
 	. = ..()
 	for(var/i in 1 to max_storage)
-		var/obj/item/ammo_casing/caseless/rogue/sling_bullet/ancient/decrepit/A = new()
+		var/obj/item/ammo_casing/caseless/rogue/sling_bullet/aalloy/A = new()
 		arrows += A
 	update_icon()
 
-/obj/item/quiver/sling/ancient/Initialize(mapload)
+/obj/item/quiver/sling/paalloy/Initialize(mapload)
 	. = ..()
 	for(var/i in 1 to max_storage)
-		var/obj/item/ammo_casing/caseless/rogue/sling_bullet/ancient/A = new()
+		var/obj/item/ammo_casing/caseless/rogue/sling_bullet/paalloy/A = new()
 		arrows += A
 	update_icon()
 

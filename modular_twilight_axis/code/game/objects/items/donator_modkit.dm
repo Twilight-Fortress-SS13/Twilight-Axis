@@ -562,3 +562,50 @@
 	desc = "A small container of special morphing dust, perfect to make a specific item. Required: Cape"
 	target_items = list(/obj/item/clothing/cloak/cape)
 	result_item = /obj/item/clothing/cloak/cape/white_knight
+
+/obj/item/enchantingkit/weapon/eiren
+	name = "'Regret' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Zweihander"
+	target_items = list(
+		/obj/item/rogueweapon/greatsword/grenz/flamberge,
+		/obj/item/rogueweapon/greatsword/zwei,
+		/obj/item/rogueweapon/greatsword
+	)
+	result_item = /obj/item/rogueweapon/example/eiren_greatsword
+	icon_loadout = /obj/item/rogueweapon/example/eiren_greatsword
+
+/obj/item/enchantingkit/weapon/eirensabre
+	name = "'Lunae' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Sabre"
+	target_items = list(/obj/item/rogueweapon/sword/sabre)
+	result_item = /obj/item/rogueweapon/example/eiren_sabre
+
+/obj/item/enchantingkit/weapon/eirensabre2
+	name = "'Cinis' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Sabre"
+	target_items = list(/obj/item/rogueweapon/sword/sabre)
+	result_item = /obj/item/rogueweapon/example/eiren_sabre_alt
+
+/obj/item/enchantingkit/weapon/eirensword
+	name = "'stygian longsword' morphing elixir"
+	target_items = list(
+		/obj/item/rogueweapon/sword/long
+	)
+	result_item = /obj/item/rogueweapon/eirenxiv/eirensword
+
+/obj/item/enchantingkit/aisuwand
+	name = "Crystalline Rapier morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Rapier"
+	target_items = list(/obj/item/rogueweapon/sword/rapier)
+	result_item = /obj/item/rogueweapon/sword/rapier/aisu
+
+/obj/item/enchantingkit/donator_armored_shorts
+	name = "'Armored Shorts' morphing elixir"
+	desc = "A small container of special morphing dust. It can turn Hardened Leather Trousers into Hardened Leather Shorts or Steel Chain Chausses into a steel brayette without changing their protection."
+	target_items = list(
+		/obj/item/clothing/under/roguetown/heavy_leather_pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts,
+		/obj/item/clothing/under/roguetown/chainlegs = /obj/item/clothing/under/roguetown/chainlegs/donator_brayette,
+		/obj/item/clothing/under/roguetown/trou/leather = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts
+	)
+	result_item = null
+	icon_loadout = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts

@@ -4,9 +4,10 @@
 	allowed_sexes = list(MALE, FEMALE)
 	
 	outfit = /datum/outfit/job/roguetown/freeman/sahir_maradun
+	subclass_choices = list(/datum/class_choice/ta_dt_sahir_path)
 	category_tags = list(CTAG_FREEMAN)
 	maximum_possible_slots = 1
-	subclass_mage_aspects = list("mastery" = FALSE, "major" = 2, "minor" = 3, "utilities" = 9, "ward" = TRUE)
+	//subclass_mage_aspects = list("mastery" = FALSE, "major" = 2, "minor" = 3, "utilities" = 9, "ward" = TRUE)
 	traits_applied = list(TRAIT_ARCYNE, TRAIT_ALCHEMY_EXPERT, TRAIT_MEDIUMARMOR)
 	subclass_stats = list(
 		STATKEY_INT = 3,
@@ -62,3 +63,19 @@
 		head = /obj/item/clothing/head/roguetown/turban/fancypurple
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/ballistic_mortar)
+
+/datum/class_choice/ta_dt_sahir_path
+	name = "Arcane path"
+	options = list(
+		"Specialist" = list("desc" = "Mastery, one major aspect"),
+		"Jack of 2 Trades" = list("desc" = "Two major aspects"),
+	)
+
+/datum/class_choice/ta_dt_sahir_path/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	if(!H.mind)
+		return
+	switch(option)
+		if("Specialist")
+			H.mind.setup_mage_aspects(list("mastery" = TRUE, "major" = 1, "minor" = 3, "utilities" = 9, "ward" = TRUE))
+		if("Jack of 2 Trades")
+			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 2, "minor" = 3, "utilities" = 9, "ward" = TRUE))

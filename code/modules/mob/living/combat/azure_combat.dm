@@ -5,6 +5,7 @@
 		bad_guard(span_warning("I hit myself."))
 		return
 	var/mob/living/carbon/human/H = user
+	SEND_SIGNAL(H, COMSIG_LIVING_RIPOSTED, src)
 	if(H.has_status_effect(/datum/status_effect/buff/clash))	//They also have Riposte active. It'll trigger the special event.
 		clash(user, IM, IU)
 		return
@@ -95,6 +96,7 @@
 	if(user == src)
 		bad_guard(span_warning("I hit myself."))
 		return
+	SEND_SIGNAL(L, COMSIG_LIVING_RIPOSTED, src)
 	if(!IM)
 		visible_message(span_warning("[src] deflects [L]'s strike with [p_their()] bare hands!"))
 		playsound(src, 'sound/combat/clash_struck.ogg', 100)
@@ -237,7 +239,7 @@
 /mob/living/carbon/human/proc/try_guard()
 	if(stat || !(mobility_flags & MOBILITY_STAND) || !(mobility_flags & MOBILITY_MOVE))
 		return FALSE
-	if(has_status_effect(/datum/status_effect/buff/clash) || has_status_effect(/datum/status_effect/debuff/clashcd) || has_status_effect(/datum/status_effect/buff/clash/limbguard))
+	if(has_status_effect(/datum/status_effect/buff/clash) || has_status_effect(/datum/status_effect/debuff/clashcd) || has_status_effect(/datum/status_effect/buff/clash/limbguard) || has_status_effect(/datum/status_effect/buff/ta_serpents_bind)) // TA EDIT
 		return FALSE
 	if(!get_active_held_item())
 		if(get_skill_level(/datum/skill/combat/unarmed) < 3)

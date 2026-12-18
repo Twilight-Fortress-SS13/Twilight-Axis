@@ -107,6 +107,11 @@
 	stressadd = 4
 	desc = span_red("YUCK!")
 
+/datum/stressevent/took_altar_offering
+	timer = 20 MINUTES
+	stressadd = 10
+	desc = span_boldred("Я похитил подношение с алтаря Десяти! Боги недовольны мной.") // TA EDIT
+
 /datum/stressevent/psycurse
 	timer = 5 MINUTES
 	stressadd = 5

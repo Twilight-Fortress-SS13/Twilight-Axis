@@ -30,7 +30,7 @@
 	restore_text = "Правитель сиих земель восстановил Завет Нок и Пестры. Представители Университета и Апотекарской палаты вновь обрели свой защищенный статус, дабы торжествовали на землях под властью Короны мудрость и милосердие."
 
 /datum/decree/noc_pestra_covenant/roll_initial_year()
-	return CALENDAR_EPOCH_YEAR - rand(20, 60)
+	return 1496
 
 /// Returns TRUE if the payer is a member of one of the two chartered rosters.
 /datum/decree/noc_pestra_covenant/proc/is_protected(mob/living/payer)

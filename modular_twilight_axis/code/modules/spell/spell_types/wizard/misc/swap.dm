@@ -68,6 +68,11 @@
 		return
 
 
+	if(ta_oneway_blocks_magic(user_turf, target_turf))
+		to_chat(user, span_warning("A magical barrier blocks my spell!"))
+		revert_cast(user)
+		return FALSE
+
 	if(target_turf.density)
 		to_chat(user, span_warning("The target's location is too solid to materialize!"))
 		revert_cast()

@@ -363,6 +363,8 @@
  * Callback for handling incoming tgui messages.
  */
 /datum/tgui_window/proc/on_message(type, payload, href_list)
+	if(pooled && status == TGUI_WINDOW_CLOSED) // TA EDIT
+		return // TA EDIT
 	// Status can be READY if user has refreshed the window.
 	if(type == "ready" && status == TGUI_WINDOW_READY)
 		// Resend the assets

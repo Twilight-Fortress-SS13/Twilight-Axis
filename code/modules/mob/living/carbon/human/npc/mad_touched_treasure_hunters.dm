@@ -27,6 +27,7 @@
 /mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/fighter)
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
@@ -52,8 +53,6 @@
 
 	real_name = pick(world.file2list("strings/rt/names/human/mad_touched_names.txt"))
 
-	update_hair()
-	update_body()
 	src.regenerate_icons() //Fixes the weird body
 
 /mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/proc/roll_mad_touched_voice()
@@ -75,7 +74,7 @@
 
 /datum/outfit/job/roguetown/human/species/human/northern/mad_touched_treasure_hunter/pre_equip(mob/living/carbon/human/H)
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
-	mask = /obj/item/clothing/mask/rogue/facemask/ancient/mad_touched
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/paalloy/mad_touched
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy
 	pants = /obj/item/clothing/under/roguetown/platelegs/iron
 	belt = /obj/item/storage/belt/rogue/leather
@@ -86,11 +85,11 @@
 		var/amulet_choice = rand(1, 4)
 		switch(amulet_choice)
 			if(1)
-				id = /obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit //ZIZO. ZIZO. ZIZO.
+				id = /obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy //ZIZO. ZIZO. ZIZO.
 			if(2)
-				id = /obj/item/clothing/neck/roguetown/psicross/ancient/decrepit
+				id = /obj/item/clothing/neck/roguetown/psicross/aalloy
 			if(3)
-				id = /obj/item/clothing/neck/roguetown/psicross/noc/ancient/decrepit
+				id = /obj/item/clothing/neck/roguetown/psicross/noc/aalloy
 			if(4)
 				id = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios //IS THIS TRVE?!
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
@@ -102,10 +101,10 @@
 	if(prob(50))
 		head = /obj/item/clothing/head/roguetown/menacing/bandit/mad_touched_treasure_hunter //IS THIS TRVE?!
 	if(prob(33))
-		r_hand = /obj/item/rogueweapon/greatsword/ancient
+		r_hand = /obj/item/rogueweapon/greatsword/paalloy
 	else if(prob(33))
 		r_hand = /obj/item/rogueweapon/shield/buckler
-		l_hand = /obj/item/rogueweapon/huntingknife/idagger/ancient
+		l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/padagger
 	else
 		r_hand = /obj/item/rogueweapon/sword/sabre/bronzekhopesh
 		l_hand = /obj/item/rogueweapon/sword/sabre/bronzekhopesh
@@ -144,17 +143,17 @@
 	color = "#999999"
 	armor = ARMOR_LEATHER
 
-/obj/item/clothing/mask/rogue/facemask/ancient/mad_touched
+/obj/item/clothing/mask/rogue/facemask/steel/paalloy/mad_touched
 	name = "eerie ancient mask"
 
-/obj/item/clothing/mask/rogue/facemask/ancient/mad_touched/equipped(mob/user, slot)
+/obj/item/clothing/mask/rogue/facemask/steel/paalloy/mad_touched/equipped(mob/user, slot)
 	. = ..()
 	if(slot == SLOT_WEAR_MASK)
 		ADD_TRAIT(src, TRAIT_NODROP, CURSED_ITEM_TRAIT)
 		var/mob/living/carbon/human/mad_touched = user
 		mad_touched.apply_damage(25, BRUTE, BODY_ZONE_HEAD)
 
-/obj/item/clothing/mask/rogue/facemask/ancient/mad_touched/dropped(mob/user)
+/obj/item/clothing/mask/rogue/facemask/steel/paalloy/mad_touched/dropped(mob/user)
 	. = ..()
 	REMOVE_TRAIT(src, TRAIT_NODROP, CURSED_ITEM_TRAIT)
 

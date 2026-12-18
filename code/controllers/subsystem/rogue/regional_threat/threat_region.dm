@@ -9,6 +9,7 @@
 	var/last_natural_ambush_time = -AMBUSH_REGION_COOLDOWN // Pre-expired so start-of-round doesn't block ambushes
 	var/last_induced_ambush_time = 0 // Time between now and the previous ambush triggered by horn
 	var/list/faction_weights = list()
+	var/list/notorious_faction_weights = list()
 	var/tp_budget_multiplier = 1.0
 	var/delivery_reward_multiplier = 1.0
 	var/payout_multiplier = 1.0
@@ -19,6 +20,7 @@
 	var/list/allowed_quest_types
 	var/kill_target_floor = 2
 	var/evergreen_target = 0
+	var/notorious_target = 0
 	// Mammons the region have stolen, for recovery
 	var/banditry_hoard = 0
 	var/datum/weakref/active_hoard_recovery_ref
@@ -39,7 +41,9 @@
 	_evergreen_target = null,
 	_delivery_reward_multiplier = null,
 	_payout_multiplier = null,
-	_blockade_travel_fee = null
+	_blockade_travel_fee = null,
+	_notorious_target = null,
+	_notorious_faction_weights = null
 )
 	. = ..()
 
@@ -88,6 +92,10 @@
 		kill_target_floor = _kill_target_floor
 	if(!isnull(_evergreen_target))
 		evergreen_target = _evergreen_target
+	if(!isnull(_notorious_target))
+		notorious_target = _notorious_target
+	if(!isnull(_notorious_faction_weights))
+		notorious_faction_weights = _notorious_faction_weights
 
 /datum/threat_region/proc/has_active_blockade()
 	for(var/datum/blockade/B as anything in GLOB.active_blockades)

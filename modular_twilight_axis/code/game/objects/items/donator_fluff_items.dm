@@ -1631,3 +1631,23 @@
 	sleevetype = null
 	boobed = FALSE
 
+/obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts
+	name = "hardened leather shorts"
+	desc = "A pair of hardened leather trousers enchanted to take the appearance of shorts without sacrificing protection."
+	icon_state = "rogueshorts"
+	item_state = "rogueshorts"
+
+/obj/item/clothing/under/roguetown/chainlegs/donator_brayette
+	name = "steel brayette"
+	desc = "A set of steel chain chausses enchanted to take the appearance of a brayette without sacrificing protection."
+	icon_state = "chain_bootyshorts"
+	item_state = "chain_bootyshorts"
+
+/obj/item/clothing/suit/roguetown/armor/chainmail/donator_kini
+	name = "maillekini"
+	desc = "A curious - and particularly revealing - variant of a common maille-aketon. It's said that the intentionally provocative design \
+	excels at diverting strikes that'd otherwise pierce the wearer's unprotected regions."
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	item_state = "chainkinis"
+	icon_state = "chainkinis"

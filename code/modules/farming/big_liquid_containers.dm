@@ -97,6 +97,13 @@
 	. = ..()
 	reagents.add_reagent(/datum/reagent/consumable/ethanol/redwine,900)
 
+/obj/structure/fermentation_keg/elvenred
+	name = "delectable fruity wine barrel"
+	desc = "A barrel that contains a Rosawood delicacy. Elven wine is prized across all of Psydonia."
+
+/obj/structure/fermentation_keg/elvenred/Initialize(mapload)
+	. = ..()
+	reagents.add_reagent(/datum/reagent/consumable/ethanol/elfred,900)
 
 /obj/structure/fermentation_keg/onion
 	name = "eye-wateringly aromatic barrel"
@@ -123,13 +130,13 @@
 	reagents.add_reagent(/datum/reagent/consumable/ethanol/kgunsake,900)
 
 
-/obj/structure/fermentation_keg/avarrice
+/obj/structure/fermentation_keg/aavnrrice
 	name = "mildly sour-toned barrel"
-	desc = "A barrel with a simple mark. A murky, white wine made from rice grown in the steppes of Avar."
+	desc = "A barrel with a simple mark. A murky, white wine made from rice grown in the steppes of Aavnr."
 
-/obj/structure/fermentation_keg/avarrice/Initialize(mapload)
+/obj/structure/fermentation_keg/aavnrrice/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(/datum/reagent/consumable/ethanol/avarrice,900)
+	reagents.add_reagent(/datum/reagent/consumable/ethanol/aavnrrice,900)
 
 /obj/structure/fermentation_keg/gronmead
 	name = "strongly sweet-toned barrel"

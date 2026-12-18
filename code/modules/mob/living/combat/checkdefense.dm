@@ -14,6 +14,14 @@
 	return next_shot && world.time < next_shot
 
 /mob/living/proc/checkdefense(datum/intent/attack_intent, mob/living/user)
+	SEND_SIGNAL(src, COMSIG_MOB_CHECKDEFENSE, attack_intent, user)
+
+	// this used to be in /mob/living/attackby. however that didn't cover a lot of cases (like unarmed attacks) that really should be covered, and this does. all this does is send a COMSIG so it's not as bad as it looks
+	for(var/obj/item/worn_thing in get_equipped_items(include_pockets = TRUE))
+		// Things that are supposed to be worn, being held = cannot block; things that are supposed to be held, being worn = cannot block
+		if(isclothing(worn_thing) == (worn_thing in held_items))
+			continue
+		worn_thing.hit_response(src, user) //checks if clothing has hit response. Refer to Items.dm
 
 	// We check for a disruptable swingdelay first.
 	var/datum/status_effect/swingdelay/disrupt/SW = has_status_effect(/datum/status_effect/swingdelay/disrupt)
@@ -80,6 +88,8 @@
 
 	if(success)
 		soundbreaker_riff_defense_success(src)
+		SEND_SIGNAL(src, COMSIG_LIVING_DEFENDED, user)
+		SEND_SIGNAL(user, COMSIG_LIVING_ATTACK_DEFENDED, src)
 
 	return success
 	// TA Edit end - SOUNDBREAKER

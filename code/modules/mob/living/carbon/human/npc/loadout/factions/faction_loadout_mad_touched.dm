@@ -7,6 +7,7 @@
 	faction_tag = "treasure_hunters"
 	// The mask does not let them feel the arm giving out, so they swing harder and longer than the grid assumes.
 	stat_modifiers = list("strength" = 2, "speed" = 2, "constitution" = 2)
+	tactics = NPC_TACTICS_ELITE
 	melee = SKILL_LEVEL_APPRENTICE
 	brawl = SKILL_LEVEL_JOURNEYMAN
 	survival = SKILL_LEVEL_APPRENTICE
@@ -41,7 +42,7 @@
 		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/bows = SKILL_LEVEL_MASTER,
+		/datum/skill/combat/bows = SKILL_LEVEL_EXPERT,
 	)
 	ai_controller = /datum/ai_controller/human_npc/archer
 	loadouts = list(
@@ -73,7 +74,7 @@
 //** FLAVOR **//
 
 /datum/npc_loadout/kit/mad_touched
-	mask = /obj/item/clothing/mask/rogue/facemask/ancient/mad_touched
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/paalloy/mad_touched
 	cloak = /obj/item/clothing/cloak/wickercloak
 	belt = /obj/item/storage/belt/rogue/leather
 	head = list(
@@ -81,9 +82,9 @@
 		/obj/item/clothing/head/roguetown/menacing/bandit/mad_touched_treasure_hunter = 50, //IS THIS TRVE?!
 	)
 	id = list(
-		/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit = 10, //ZIZO. ZIZO. ZIZO.
-		/obj/item/clothing/neck/roguetown/psicross/ancient/decrepit = 10,
-		/obj/item/clothing/neck/roguetown/psicross/noc/ancient/decrepit = 10,
+		/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy = 10, //ZIZO. ZIZO. ZIZO.
+		/obj/item/clothing/neck/roguetown/psicross/aalloy = 10,
+		/obj/item/clothing/neck/roguetown/psicross/noc/aalloy = 10,
 		/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios = 10,
 		NPC_NOTHING = 60,
 	)
@@ -107,11 +108,11 @@
 	l_hand = /obj/item/rogueweapon/sword/sabre/bronzekhopesh
 
 /datum/npc_loadout/weapon/mad_touched_greatsword
-	r_hand = /obj/item/rogueweapon/greatsword/ancient
+	r_hand = /obj/item/rogueweapon/greatsword/paalloy
 
 /datum/npc_loadout/weapon/mad_touched_buckler
 	r_hand = /obj/item/rogueweapon/shield/buckler
-	l_hand = /obj/item/rogueweapon/huntingknife/idagger/ancient
+	l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/padagger
 
 /datum/npc_loadout/weapon/mad_touched_bow
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow

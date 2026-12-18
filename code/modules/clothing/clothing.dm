@@ -86,6 +86,8 @@
 	..()
 
 /obj/item/clothing/Initialize(mapload)
+	if(CHECK_BITFIELD(clothing_flags, VOICEBOX_TOGGLABLE))
+		actions_types += /datum/action/item_action/toggle_voice_box
 	. = ..()
 	if(!length(materia))
 		if(anvilrepair) // metal, cloth, and leather/fur items... approximately
@@ -95,7 +97,11 @@
 		else
 			materia = list(/datum/materia_aspect/animal)
 		if(smeltresult == /obj/item/ingot/aaslag && findtext(name, "ancient"))
-			materia += /datum/materia_aspect/ancient
+			materia += /datum/materia_aspect/aalloy
+	ta_climate_apply_thermal_profile(src) // TA EDIT
+	ta_climate_register_wetness() // TA EDIT
+	if(ispath(pocket_storage_component_path))
+		LoadComponent(pocket_storage_component_path)
 
 /obj/item/clothing/examine(mob/user)
 	. = ..()
@@ -104,11 +110,6 @@
 			. += span_notice("It has one torn sleeve.")
 		else
 			. += span_notice("Both its sleeves have been torn!")
-
-	if(cold_protection)
-		. += span_info("It looks like it will protect me from the <b>cold</b>.")
-	if(heat_protection)
-		. += span_info("It looks like it will protect me from the <b>heat</b>.")
 
 /obj/item/clothing/proc/persist_inv_flags(flag)
 	adjusted_inv_mask |= flag
@@ -168,7 +169,7 @@
 		var/detail_state = "[icon_state][detail_tag]"
 		if(!icon_exists(icon, detail_state))
 			detail_state = "[initial(icon_state)][detail_tag]"
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, detail_state))
+		var/mutable_appearance/pic = mutable_appearance(icon, detail_state)
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -178,7 +179,7 @@
 		var/altdetail_state = "[icon_state][altdetail_tag]"
 		if(!icon_exists(icon, altdetail_state))
 			altdetail_state = "[initial(icon_state)][altdetail_tag]"
-		var/mutable_appearance/pic2 = mutable_appearance(icon(icon, altdetail_state))
+		var/mutable_appearance/pic2 = mutable_appearance(icon, altdetail_state)
 		pic2.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
 			pic2.color = get_altdetail_color()
@@ -253,6 +254,7 @@
 					body_parts_covered &= ~LEG_RIGHT
 				var/obj/item/Sr = new salvage_result(get_turf(src))
 				Sr.color = color
+				Sr.add_seals(get_seals())
 				user.put_in_hands(Sr)
 			else
 				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src]."))
@@ -279,6 +281,7 @@
 					body_parts_covered &= ~LEG_LEFT
 				var/obj/item/Sr = new salvage_result(get_turf(src))
 				Sr.color = color
+				Sr.add_seals(get_seals())
 				user.put_in_hands(Sr)
 			else
 				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src]."))
@@ -313,15 +316,10 @@
 			return TRUE
 		return FALSE
 
-/obj/item/clothing/Initialize(mapload)
-	if(CHECK_BITFIELD(clothing_flags, VOICEBOX_TOGGLABLE))
-		actions_types += /datum/action/item_action/toggle_voice_box
-	. = ..()
-	if(ispath(pocket_storage_component_path))
-		LoadComponent(pocket_storage_component_path)
-
 /obj/item/clothing/MouseDrop(atom/over_object)
 	. = ..()
+	if(!. || QDELETED(src)) // TA EDIT
+		return // TA EDIT
 	var/mob/M = usr
 
 	if(!M.incapacitated() && loc == M && istype(over_object, /atom/movable/screen/inventory/hand))
@@ -366,6 +364,7 @@
 	return ..()
 
 /obj/item/clothing/Destroy()
+	ta_climate_unregister_wetness()
 	user_vars_remembered = null //Oh god somebody put REFERENCES in here? not to worry, we'll clean it up
 	return ..()
 
@@ -415,6 +414,7 @@
 
 /obj/item/clothing/examine(mob/user)
 	. = ..()
+	. += ta_climate_clothing_examine(src)
 //	switch (max_heat_protection_temperature)
 //		if (400 to 1000)
 /*			. += "[src] offers the wearer limited protection from fire."
@@ -598,7 +598,6 @@ BLIND		// can't see anything
 		to_chat(usr, span_notice("I adjust the suit back to normal."))
 	if(ishuman(usr))
 		var/mob/living/carbon/human/H = usr
-		H.update_inv_w_uniform()
 		H.update_body()
 
 /obj/item/clothing/under/proc/toggle_jumpsuit_adjust()

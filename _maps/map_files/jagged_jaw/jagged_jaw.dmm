@@ -597,15 +597,15 @@
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/outdoors/town/roofs/grim)
 "adk" = (
-/obj/structure/fluff/railing/border,
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
 	dir = 1
 	},
-/obj/structure/roguemachine/mail{
-	mailtag = "Cathedral Study"
+/obj/structure/stairs{
+	dir = 4
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "adl" = (
 /obj/structure/fluff/railing/border,
@@ -719,7 +719,7 @@
 "aee" = (
 /obj/structure/table/wood/poor,
 /obj/structure/rack/rogue/shelf/notdense,
-/obj/item/kitchen/spoon/decrepit,
+/obj/item/kitchen/spoon/aalloy,
 /obj/item/kitchen/rollingpin{
 	pixel_x = -7;
 	pixel_y = 27
@@ -1380,9 +1380,12 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cavewet/bogcaves/north)
 "ahT" = (
-/obj/structure/table/church/end,
-/obj/machinery/light/rogue/candle/floorcandle/alt,
-/turf/open/floor/rogue/concrete,
+/obj/machinery/light/rogue/firebowl/church,
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel/grim)
 "ahU" = (
 /obj/effect/decal/cleanable/blood/tracks{
@@ -1666,10 +1669,6 @@
 /obj/machinery/light/rogue/candle/blue,
 /turf/open/water/bloody,
 /area/rogue/under/cave/taricheamanor)
-"ajZ" = (
-/mob/living/carbon/human/species/lizardfolk/psy_vault_guard,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/his_vault/puzzle)
 "akb" = (
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/cobble,
@@ -2011,7 +2010,7 @@
 /area/rogue/under/cave/grim/hamlet)
 "amk" = (
 /obj/machinery/light/rogue/hearth,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "amo" = (
@@ -2305,7 +2304,7 @@
 	},
 /obj/structure/spider/stickyweb/mirespider,
 /obj/structure/table/church/m,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "aoa" = (
@@ -2953,6 +2952,13 @@
 /obj/structure/glowshroom,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cavewet/bogcaves/west)
+"arI" = (
+/obj/structure/fluff/psycross/copper,
+/obj/structure/fluff/walldeco/church/line{
+	dir = 4
+	},
+/turf/open/floor/rogue/church,
+/area/rogue/outdoors/town/grim)
 "arJ" = (
 /obj/structure/closet/crate/drawer,
 /turf/open/floor/rogue/hexstone,
@@ -2997,7 +3003,7 @@
 	pixel_x = 3;
 	pixel_y = 16
 	},
-/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit{
+/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy{
 	pixel_x = -2;
 	pixel_y = 3
 	},
@@ -4054,12 +4060,13 @@
 /turf/open/floor/rogue/tile,
 /area/rogue/outdoors/exposed/under/sewer/grim)
 "ays" = (
-/obj/structure/fluff/psycross/copper,
-/obj/structure/fluff/walldeco/psybanner/astrata/red{
-	pixel_y = -32
+/obj/structure/curtain/black,
+/obj/structure/roguewindow{
+	max_integrity = 1500;
+	name = "reinforced window"
 	},
-/turf/open/floor/rogue/blocks,
-/area/rogue/outdoors/town/grim)
+/turf/open/floor/rogue/church,
+/area/rogue/indoors/town/church/chapel/grim)
 "ayx" = (
 /turf/open/water/river/flow/deep/north,
 /area/rogue/under/cave/water_temple/one)
@@ -5073,7 +5080,7 @@
 /area/rogue/under/cave/his_vault)
 "aEf" = (
 /obj/structure/table/wood/poor,
-/obj/item/clothing/neck/roguetown/psicross/noc/ancient/decrepit,
+/obj/item/clothing/neck/roguetown/psicross/noc/aalloy,
 /turf/open/floor/rogue/blocks/flipped,
 /area/rogue/outdoors/exposed/under/sewer/grim)
 "aEj" = (
@@ -5375,7 +5382,7 @@
 /area/rogue/outdoors/town/grim)
 "aFE" = (
 /obj/structure/bars/grille,
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk_entry,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/his_vault/puzzle)
 "aFG" = (
@@ -6149,8 +6156,8 @@
 /area/rogue/under/cave/grimspyre)
 "aKK" = (
 /obj/structure/mannequin,
-/obj/item/clothing/suit/roguetown/armor/plate/ancient/decrepit,
-/obj/item/clothing/head/roguetown/helmet/heavy/ancient/decrepit,
+/obj/item/clothing/suit/roguetown/armor/plate/aalloy,
+/obj/item/clothing/head/roguetown/helmet/heavy/aalloy,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "aKM" = (
@@ -6177,7 +6184,7 @@
 "aKY" = (
 /obj/machinery/light/rogue/oven/south,
 /obj/machinery/light/rogue/hearth,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/shelter/woods/grim/northeast/wardenscheckpoint)
 "aKZ" = (
@@ -6202,7 +6209,7 @@
 /area/rogue/indoors/shelter/town/grim)
 "aLj" = (
 /obj/structure/table/wood/poor,
-/obj/item/rogueweapon/tongs/ancient/decrepit{
+/obj/item/rogueweapon/tongs/aalloy{
 	pixel_x = 3;
 	pixel_y = 0
 	},
@@ -8823,10 +8830,11 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/grim/hamlet)
 "bbK" = (
-/obj/structure/fluff/psycross/astrata/golden{
-	layer = 3.9
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
 	},
-/turf/open/floor/rogue/hexstone,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "bbM" = (
 /obj/effect/decal/edge{
@@ -9287,24 +9295,6 @@
 /obj/structure/flora/roguegrass/bush,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/woods/grim/northeast/wardenscheckpoint)
-"ben" = (
-/obj/structure/rack/rogue/shelf/big{
-	icon_state = "shelf_biggest";
-	pixel_y = 0
-	},
-/obj/item/rogueweapon/pitchfork{
-	pixel_x = -5
-	},
-/obj/item/rogueweapon/shovel,
-/obj/item/rogueweapon/thresher{
-	pixel_y = 5
-	},
-/obj/item/rogueweapon/hoe{
-	pixel_y = -5
-	},
-/obj/item/rogueweapon/sickle,
-/turf/open/floor/rogue/cobble/mossy,
-/area/rogue/indoors/town/grim)
 "beo" = (
 /obj/structure/fluff/statue/small,
 /turf/open/floor/rogue/dirt,
@@ -10034,15 +10024,12 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/underdark/grim)
 "biS" = (
-/obj/structure/fluff/railing/border/north,
-/obj/structure/fluff/walldeco/psybanner/tennite{
-	pixel_x = 0;
-	pixel_y = -32
+/obj/structure/mineral_door/wood/donjon/stone/highsecurity{
+	name = "Cathedral Upper";
+	locked = 1;
+	lockid = "church"
 	},
-/obj/structure/stairs{
-	dir = 8
-	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "biX" = (
 /obj/item/reagent_containers/food/snacks/smallrat,
@@ -10730,24 +10717,12 @@
 	},
 /area/rogue/under/cave/water_temple/two)
 "bmP" = (
-/obj/effect/decal/edge{
-	color = "#3f3f3f"
+/obj/effect/decal/carpet{
+	pixel_y = 12
 	},
-/obj/structure/fluff/signage{
-	dir = 5;
-	name = "HAMLET, COAST - NORTHEAST";
-	layer = 4.2;
-	pixel_x = 4;
-	pixel_y = 5
-	},
-/obj/structure/fluff/signage{
-	name = "JAGGEDJAW COAST - WEST SOUTHWEST";
-	pixel_x = 3;
-	pixel_y = 21;
-	layer = 4
-	},
-/turf/open/floor/rogue/grass,
-/area/rogue/outdoors/town/grim)
+/obj/effect/landmark/start/bishop,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/indoors/town/church/chapel/grim)
 "bmY" = (
 /obj/structure/hotspring/border/nine,
 /turf/open/floor/rogue/naturalstone,
@@ -11121,8 +11096,8 @@
 /area/rogue/under/cave/spider/lost)
 "bpp" = (
 /obj/structure/table/wood/fancy,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/kitchen/spoon/decrepit,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/kitchen/spoon/aalloy,
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/under/cave/licharena/grim)
 "bpq" = (
@@ -12360,7 +12335,7 @@
 /area/rogue/indoors/inq)
 "bwv" = (
 /obj/structure/table/church/m,
-/obj/item/rogueweapon/pitchfork/decrepit{
+/obj/item/rogueweapon/pitchfork/aalloy{
 	name = "trident";
 	pixel_x = -1;
 	pixel_y = 7
@@ -12797,13 +12772,6 @@
 /obj/effect/landmark/chest_or_mimic/loot_chest,
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/taricheamanor)
-"bzA" = (
-/obj/effect/decal/cobbleedge{
-	icon_state = "cobbleedge-sread"
-	},
-/mob/living/carbon/human/species/npc/deadite,
-/turf/open/floor/rogue/naturalstone,
-/area/rogue/under/cave/his_vault)
 "bzB" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f";
@@ -14143,30 +14111,10 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/woods/grim/northeast)
 "bIU" = (
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 8
-	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f"
-	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 4
-	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 1
-	},
-/obj/structure/roguemachine/scomm/r{
-	pixel_x = -32;
-	pixel_y = 0;
-	scom_tag = "Chapel - Main Hall"
-	},
-/obj/structure/fluff/railing/border{
-	dir = 9
-	},
-/turf/open/floor/rogue/tile,
+/obj/structure/fluff/walldeco/church/line,
+/obj/effect/landmark/start/sexton,
+/obj/structure/fluff/railing/corner,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "bJh" = (
 /mob/living/carbon/human/species/human/northern/bog_deserters,
@@ -14236,7 +14184,7 @@
 /area/rogue/indoors/town/grim)
 "bJE" = (
 /obj/structure/table/wood/poor,
-/obj/item/reagent_containers/glass/cup/decrepitmug{
+/obj/item/reagent_containers/glass/cup/aalloymug{
 	pixel_x = 2;
 	pixel_y = 10
 	},
@@ -14805,6 +14753,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher,
 /obj/effect/decal/cleanable/roguerune/arcyne/summoning/max,
 /obj/structure/leyline/normal/decap,
+/obj/item/cursed_item_spawner,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/goblinfort)
 "bNh" = (
@@ -14814,11 +14763,8 @@
 /turf/open/floor/rogue/rooftop/green/corner1/dirnine,
 /area/rogue/outdoors/town/roofs/grim)
 "bNi" = (
-/obj/effect/decal/cobbleedge{
-	dir = 5
-	},
-/mob/living/carbon/human/species/npc/deadite,
-/turf/open/floor/rogue/cobblerock,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/archer,
+/turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "bNj" = (
 /obj/structure/fluff/railing/border/west,
@@ -16239,7 +16185,7 @@
 	pixel_y = -5
 	},
 /obj/structure/table/church/m,
-/obj/item/roguestatue/decrepit{
+/obj/item/roguestatue/aalloy{
 	pixel_y = 16
 	},
 /turf/open/floor/rogue/cobblerock,
@@ -16471,7 +16417,7 @@
 /obj/structure/rack/rogue/shelf/notdense{
 	pixel_y = -31
 	},
-/obj/item/reagent_containers/glass/cup/decrepitmug,
+/obj/item/reagent_containers/glass/cup/aalloymug,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/grim)
 "bXO" = (
@@ -17288,7 +17234,7 @@
 	pixel_x = 6;
 	pixel_y = 12
 	},
-/obj/item/reagent_containers/glass/cup/decrepitmug,
+/obj/item/reagent_containers/glass/cup/aalloymug,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/taricheamanor)
 "ccX" = (
@@ -19299,11 +19245,11 @@
 	pixel_x = -9;
 	pixel_y = 7
 	},
-/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit{
+/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy{
 	pixel_x = 4;
 	pixel_y = 5
 	},
-/obj/item/reagent_containers/glass/bowl/decrepit,
+/obj/item/reagent_containers/glass/bowl/aalloy,
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/under/cave/grimspyre/depths)
 "cpU" = (
@@ -20364,14 +20310,12 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/woods/grim/southeast)
 "cxA" = (
-/obj/structure/fluff/railing/border{
-	dir = 10
-	},
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f";
 	dir = 1
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "cxB" = (
 /obj/structure/mineral_door/wood/fancywood{
@@ -21862,7 +21806,7 @@
 /area/rogue/outdoors/exposed/town/keep/unbuildable)
 "cGp" = (
 /obj/structure/rack/rogue/shelf/notdense,
-/obj/item/rogueweapon/tongs/ancient/decrepit{
+/obj/item/rogueweapon/tongs/aalloy{
 	pixel_x = 3;
 	pixel_y = 27
 	},
@@ -23092,6 +23036,21 @@
 "cNt" = (
 /turf/open/floor/rogue/rooftop/green,
 /area/rogue/outdoors/mountains/grim)
+"cNv" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/obj/structure/fluff/railing/border/north,
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/outdoors/town/grim)
 "cNw" = (
 /obj/effect/landmark/mapGenerator/rogue/bog{
 	endTurfX = 320;
@@ -23484,7 +23443,7 @@
 /turf/open/floor/carpet/red,
 /area/rogue/indoors/shelter)
 "cPF" = (
-/obj/item/rogueweapon/pick/ancient/decrepit,
+/obj/item/rogueweapon/pick/aalloy,
 /obj/effect/decal/remains/human,
 /obj/item/natural/rock,
 /turf/open/floor/rogue/naturalstone,
@@ -23831,7 +23790,7 @@
 /area/rogue/under/cave/dukecourt/grim)
 "cSd" = (
 /obj/structure/table/church/m/alt,
-/obj/item/clothing/neck/roguetown/psicross/ancient/decrepit{
+/obj/item/clothing/neck/roguetown/psicross/aalloy{
 	pixel_y = 9
 	},
 /obj/structure/fluff/walldeco/painting/queen{
@@ -24234,7 +24193,7 @@
 /obj/effect/decal/cleanable/blood/old{
 	icon_state = "floor2-old"
 	},
-/obj/item/ammo_casing/caseless/rogue/heavy_bolt/ancient{
+/obj/item/ammo_casing/caseless/rogue/heavy_bolt/paalloy{
 	pixel_x = 5;
 	pixel_y = 2
 	},
@@ -24786,6 +24745,14 @@
 "cXv" = (
 /turf/closed/wall/mineral/rogue/stonebrick,
 /area/rogue/under/cave/orcdungeon)
+"cXx" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/obj/machinery/light/rogue/candle/l,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "cXz" = (
 /obj/structure/roguewindow/openclose/reinforced{
 	dir = 1
@@ -25396,11 +25363,11 @@
 /turf/open/floor/rogue/carpet,
 /area/rogue/indoors/town/grim)
 "daH" = (
-/obj/structure/stairs,
-/obj/structure/fluff/railing/border{
-	dir = 6
+/obj/structure/mineral_door/wood/donjon/stone{
+	lockid = "church";
+	name = "Church of the Ten"
 	},
-/turf/open/floor/rogue/church,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "daI" = (
 /obj/structure/closet/dirthole/grave,
@@ -25445,7 +25412,7 @@
 	pixel_x = -2;
 	pixel_y = 16
 	},
-/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit{
+/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy{
 	pixel_x = 3;
 	pixel_y = 2
 	},
@@ -26296,10 +26263,12 @@
 /turf/open/water/swamp,
 /area/rogue/under/cave/dungeon1/gethsmane/inner)
 "dgz" = (
-/obj/structure/fluff/railing/border/east,
-/obj/structure/fluff/railing/border/west,
-/turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/indoors/town/church/chapel/grim)
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "dgD" = (
 /obj/structure/flora/roguegrass/water/reeds,
 /turf/open/water/swamp/deep,
@@ -26500,10 +26469,10 @@
 	pixel_y = 0
 	},
 /obj/item/kitchen/rollingpin,
-/obj/item/kitchen/spoon/decrepit,
-/obj/item/kitchen/spoon/decrepit,
-/obj/item/kitchen/fork/decrepit,
-/obj/item/kitchen/fork/decrepit,
+/obj/item/kitchen/spoon/aalloy,
+/obj/item/kitchen/spoon/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/kitchen/fork/aalloy,
 /obj/item/kitchen/spoon,
 /obj/item/kitchen/spoon,
 /obj/item/kitchen/spoon,
@@ -26782,7 +26751,7 @@
 /obj/structure/table/wood/long_table{
 	dir = 1
 	},
-/obj/item/reagent_containers/glass/cup/decrepitgob,
+/obj/item/reagent_containers/glass/cup/aalloygob,
 /turf/open/floor/rogue/tile/bfloorz,
 /area/rogue/under/cave/taricheamanor)
 "djh" = (
@@ -26832,7 +26801,7 @@
 "dju" = (
 /obj/machinery/light/rogue/oven/north,
 /obj/machinery/light/rogue/hearth,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/grim)
 "djw" = (
@@ -27275,10 +27244,10 @@
 /area/rogue/under/cave/water_temple/one)
 "dma" = (
 /obj/effect/decal/remains/human,
-/obj/item/clothing/under/roguetown/chainlegs/kilt/ancient/decrepit,
-/obj/item/clothing/suit/roguetown/armor/chainmail/ancient/decrepit,
-/obj/item/clothing/head/roguetown/helmet/kettle/ancient/decrepit,
-/obj/item/clothing/neck/roguetown/psicross/ancient/decrepit,
+/obj/item/clothing/under/roguetown/chainlegs/kilt/aalloy,
+/obj/item/clothing/suit/roguetown/armor/chainmail/aalloy,
+/obj/item/clothing/head/roguetown/helmet/kettle/aalloy,
+/obj/item/clothing/neck/roguetown/psicross/aalloy,
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/shelter)
 "dmb" = (
@@ -27600,7 +27569,6 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/grimspyre)
 "dnU" = (
-/obj/structure/fluff/walldeco/church/line,
 /obj/structure/roguemachine/stockpile,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
@@ -28807,7 +28775,7 @@
 /obj/structure/rack/rogue{
 	density = 0
 	},
-/obj/item/rogueweapon/greatsword/ancient/decrepit,
+/obj/item/rogueweapon/greatsword/aalloy,
 /obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/goblinfort)
@@ -28999,13 +28967,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/under/cave/grimspyre)
-"dwq" = (
-/obj/structure/fluff/railing/border{
-	dir = 4
-	},
-/mob/living/simple_animal/hostile/retaliate/rogue/trufflepig,
-/turf/open/floor/rogue/dirt/road,
-/area/rogue/indoors/town/grim)
 "dwt" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit,
 /obj/effect/decal/mossy{
@@ -29059,10 +29020,14 @@
 /area/rogue/under/cave/grim/hamlet)
 "dwP" = (
 /obj/structure/fluff/railing/border{
-	dir = 9
+	dir = 4
 	},
-/turf/open/floor/rogue/churchmarble,
-/area/rogue/indoors/town/church/chapel/grim)
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/turf/open/floor/rogue/grass,
+/area/rogue/outdoors/town/grim)
 "dwT" = (
 /obj/structure/mineral_door/wood{
 	locked = 1;
@@ -29485,7 +29450,7 @@
 /obj/structure/rack/rogue{
 	density = 0
 	},
-/obj/item/rogueweapon/shield/kite{
+/obj/item/rogueweapon/shield/tower/metal{
 	pixel_x = 7;
 	pixel_y = 0
 	},
@@ -30096,7 +30061,7 @@
 /area/rogue/outdoors/exposed/under/sewer/grim)
 "dDs" = (
 /obj/structure/table/wood/large_table/north_east,
-/obj/item/cooking/platter/decrepit,
+/obj/item/cooking/platter/aalloy,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/taricheamanor)
@@ -30541,10 +30506,10 @@
 /obj/effect/decal/cobbleedge{
 	dir = 6
 	},
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/structure/dungeontool/mover{
 	dir = 4
 	},
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault/four)
 "dGu" = (
@@ -31619,8 +31584,8 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/indoors/cave/bog)
 "dNj" = (
-/obj/item/roguecoin/psila,
-/obj/item/roguecoin/psila,
+/obj/item/roguecoin/aalloy,
+/obj/item/roguecoin/aalloy,
 /turf/open/water/pond,
 /area/rogue/under/cave/his_vault)
 "dNl" = (
@@ -32332,18 +32297,18 @@
 /area/rogue/under/cave/scarymaze)
 "dRY" = (
 /obj/structure/closet/crate/roguecloset/dark,
-/obj/item/cooking/platter/decrepit,
-/obj/item/cooking/platter/decrepit,
-/obj/item/cooking/platter/decrepit,
-/obj/item/cooking/platter/decrepit,
-/obj/item/cooking/platter/decrepit,
-/obj/item/cooking/platter/decrepit,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/reagent_containers/glass/bowl/decrepit,
+/obj/item/cooking/platter/aalloy,
+/obj/item/cooking/platter/aalloy,
+/obj/item/cooking/platter/aalloy,
+/obj/item/cooking/platter/aalloy,
+/obj/item/cooking/platter/aalloy,
+/obj/item/cooking/platter/aalloy,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/reagent_containers/glass/bowl/aalloy,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/grim)
 "dRZ" = (
@@ -32561,7 +32526,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/shop)
 "dUd" = (
-/obj/item/rogueweapon/pick/ancient/decrepit{
+/obj/item/rogueweapon/pick/aalloy{
 	pixel_x = 10;
 	pixel_y = 7
 	},
@@ -32708,7 +32673,7 @@
 	pixel_x = 8;
 	pixel_y = 7
 	},
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit{
+/obj/item/rogueweapon/huntingknife/idagger/adagger{
 	pixel_x = 8;
 	pixel_y = -3
 	},
@@ -32982,7 +32947,7 @@
 "dWQ" = (
 /obj/machinery/light/rogue/oven/north,
 /obj/machinery/light/rogue/hearth,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/indoors/shelter)
 "dWT" = (
@@ -33175,15 +33140,13 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/dwarfin/grim)
 "dXK" = (
-/obj/machinery/light/rogue/firebowl/church{
-	pixel_x = 0;
-	pixel_y = 9
+/obj/machinery/light/rogue/torchholder/hotspring/standing,
+/obj/effect/decal/edge_corner{
+	color = "#3f3f3f";
+	dir = 4
 	},
-/obj/structure/fluff/walldeco/psybanner/astrata/red{
-	pixel_x = 32
-	},
-/turf/open/floor/rogue/concrete,
-/area/rogue/indoors/town/church/chapel/grim)
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/outdoors/town/grim)
 "dXP" = (
 /obj/structure/table/finestone,
 /obj/machinery/light/rogue/candle/floorcandle,
@@ -34111,11 +34074,10 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/dragonden)
 "edY" = (
-/obj/structure/fluff/railing/border,
 /obj/structure/fluff/walldeco/psybanner/tennite/red{
 	pixel_y = 30
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "eea" = (
 /turf/closed/mineral/rogue/bedrock,
@@ -36021,7 +35983,7 @@
 	pixel_x = 7
 	},
 /obj/structure/table/church/m,
-/obj/item/clothing/ring/decrepit,
+/obj/item/clothing/ring/aalloy,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/his_vault)
 "epy" = (
@@ -36256,6 +36218,13 @@
 	},
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/town/grim)
+"erc" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/church/chapel/grim)
 "erd" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f"
@@ -36389,7 +36358,7 @@
 /area/rogue/outdoors/town/roofs/grim)
 "esv" = (
 /obj/structure/table/wood/poor,
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit,
+/obj/item/rogueweapon/huntingknife/idagger/adagger,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/shelter)
 "esx" = (
@@ -36857,7 +36826,7 @@
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/outdoors/town/roofs/grim)
 "euG" = (
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "euK" = (
@@ -38153,6 +38122,16 @@
 /obj/item/clothing/neck/roguetown/psicross,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
+"eCs" = (
+/obj/effect/decal/cobble/mossy{
+	dir = 6
+	},
+/obj/effect/decal/mossy{
+	dir = 8
+	},
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/hay,
+/area/rogue/indoors/town/grim)
 "eCu" = (
 /obj/structure/mineral_door/wood/violet{
 	locked = 1;
@@ -38170,6 +38149,10 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/town/grim)
+"eCy" = (
+/obj/structure/roguemachine/contractledger,
+/turf/open/floor/rogue/carpet,
+/area/rogue/indoors/town/shop)
 "eCC" = (
 /obj/effect/spawner/lootdrop/roguetown/sewers,
 /turf/open/floor/rogue/concrete{
@@ -38684,10 +38667,6 @@
 /obj/structure/flora/roguegrass/water,
 /turf/open/water/cleanshallow,
 /area/rogue/outdoors/bog/south/grim/se)
-"eFG" = (
-/obj/structure/haybale,
-/turf/open/floor/rogue/dirt/road,
-/area/rogue/outdoors/exposed/town/keep/grim)
 "eFK" = (
 /obj/structure/fluff/railing/wood/north,
 /turf/open/floor/rogue/ruinedwood,
@@ -39633,7 +39612,7 @@
 "eMe" = (
 /obj/machinery/light/rogue/oven/east,
 /obj/machinery/light/rogue/hearth,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/shelter/bog/skeletonfort/grim)
 "eMg" = (
@@ -42275,10 +42254,6 @@
 "fch" = (
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/beach/north/grim)
-"fci" = (
-/obj/structure/haybale,
-/turf/open/floor/rogue/grass,
-/area/rogue/outdoors/town/grim)
 "fck" = (
 /obj/structure/roguewindow/openclose/reinforced,
 /turf/open/floor/rogue/ruinedwood/herringbone,
@@ -42739,17 +42714,6 @@
 	icon_state = "vertw"
 	},
 /area/rogue/outdoors/beach/south/grim)
-"feQ" = (
-/obj/structure/fluff/walldeco/psybanner/tennite{
-	pixel_x = 0;
-	pixel_y = -32
-	},
-/obj/structure/rack/rogue/shelf/big{
-	icon_state = "shelf_biggest";
-	pixel_y = 0
-	},
-/turf/open/floor/rogue/church,
-/area/rogue/indoors/town/church/chapel/grim)
 "feT" = (
 /obj/structure/fluff/statue/knight/r,
 /obj/effect/decal/edge_corner{
@@ -43078,7 +43042,7 @@
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "fgI" = (
 /obj/machinery/light/rogue/hearth,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/exposed/under/sewer/grim)
 "fgJ" = (
@@ -44077,11 +44041,11 @@
 /area/rogue/outdoors/bog/north/grim)
 "fmW" = (
 /obj/structure/rack/rogue/shelf,
-/obj/item/cooking/platter/decrepit{
+/obj/item/cooking/platter/aalloy{
 	pixel_x = 0;
 	pixel_y = 37
 	},
-/obj/item/cooking/platter/decrepit{
+/obj/item/cooking/platter/aalloy{
 	pixel_x = 0;
 	pixel_y = 39
 	},
@@ -44689,7 +44653,7 @@
 	pixel_x = -32
 	},
 /obj/effect/spawner/lootdrop/potion_stats,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/grimspyre/depths)
 "fqL" = (
@@ -45342,7 +45306,7 @@
 "fvi" = (
 /obj/structure/fluff/railing/border,
 /obj/structure/table/finestone,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/zhurch)
 "fvl" = (
@@ -46131,8 +46095,8 @@
 /area/rogue/under/cave/grimspyre)
 "fAG" = (
 /obj/effect/landmark/chest_or_mimic/loot_chest,
-/obj/item/clothing/ring/decrepit,
-/obj/item/clothing/ring/decrepit,
+/obj/item/clothing/ring/aalloy,
+/obj/item/clothing/ring/aalloy,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/outdoors/bog/north/grim/ne)
 "fAI" = (
@@ -46219,13 +46183,14 @@
 /turf/open/floor/rogue/church,
 /area/rogue/under/underdark/north/grim)
 "fBj" = (
-/obj/structure/fluff/railing/border{
-	dir = 10
+/obj/structure/fluff/walldeco/church/line{
+	dir = 4
 	},
-/obj/structure/fluff/railing/border{
-	dir = 6
+/obj/structure/fluff/walldeco/church/line{
+	dir = 1
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/machinery/light/rogue/firebowl/church,
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "fBk" = (
 /obj/structure/closet/crate/chest/wicker,
@@ -46245,8 +46210,12 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/garrison/grim)
 "fBo" = (
-/obj/structure/fluff/walldeco/church/line,
-/obj/machinery/light/rogue/torchholder/c,
+/obj/effect/landmark/start/monk{
+	dir = 1
+	},
+/obj/structure/fluff/walldeco/church/line{
+	dir = 1
+	},
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "fBr" = (
@@ -46431,6 +46400,13 @@
 /obj/structure/flora/ausbushes/ppflowers,
 /turf/open/floor/rogue/grass,
 /area/rogue/indoors/town/manor/grim)
+"fCx" = (
+/obj/machinery/light/rogue/firebowl/church,
+/obj/structure/fluff/walldeco/church/line{
+	dir = 8
+	},
+/turf/open/floor/rogue/church,
+/area/rogue/outdoors/town/grim)
 "fCy" = (
 /obj/structure/table/wood/large_table/south_east,
 /obj/item/candle/gold/lit{
@@ -46568,7 +46544,7 @@
 	pixel_y = 22;
 	pixel_x = 0
 	},
-/obj/item/reagent_containers/glass/cup/decrepitmug{
+/obj/item/reagent_containers/glass/cup/aalloymug{
 	pixel_x = 5;
 	pixel_y = 34
 	},
@@ -46585,8 +46561,8 @@
 /obj/item/reagent_containers/glass/bowl/silver{
 	pixel_y = 9
 	},
-/obj/item/roguecoin/psila/pile,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "fDx" = (
@@ -48243,11 +48219,11 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/grim)
 "fOb" = (
-/obj/structure/stairs,
-/obj/structure/fluff/railing/border{
-	dir = 10
+/obj/structure/fluff/railing/border/west,
+/obj/structure/stairs/stone{
+	dir = 1
 	},
-/turf/open/floor/rogue/church,
+/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel/grim)
 "fOc" = (
 /obj/effect/decal/edge{
@@ -48300,18 +48276,16 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/dungeon1/gethsmane/inner)
 "fOu" = (
-/obj/structure/table/church/m,
-/obj/item/reagent_containers/glass/cup/golden{
-	pixel_x = -8;
-	pixel_y = 6;
-	sellprice = 1;
-	desc = "Adorned with gemstones, this goblet radiates opulence and grandeur. This one has the seal of the church, making it illegal and worthless to sell."
-	},
-/obj/item/reagent_containers/glass/bottle/rogue/redwine{
+/obj/item/book/rogue/bibble{
 	pixel_x = 5;
+	pixel_y = 9
+	},
+/obj/item/handheld_bell{
+	pixel_x = -14;
 	pixel_y = 11
 	},
-/turf/open/floor/rogue/concrete,
+/obj/structure/table/church/m,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "fOw" = (
 /obj/effect/decal/edge{
@@ -48395,9 +48369,11 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/bog/south/grim)
 "fOS" = (
-/obj/structure/fluff/statue,
-/turf/open/floor/rogue/cobblerock,
-/area/rogue/outdoors/town/grim)
+/obj/machinery/light/rogue/candle/l,
+/turf/open/floor/rogue/churchrough{
+	density = 1
+	},
+/area/rogue/indoors/town/church/chapel/grim)
 "fOU" = (
 /turf/closed/wall/mineral/rogue/decostone/long/east_west,
 /area/rogue/under/cave/licharena/bossroom/grim)
@@ -48415,11 +48391,11 @@
 /area/rogue/outdoors/rtfield/grim/south)
 "fPj" = (
 /obj/structure/table/wood/poor,
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit{
+/obj/item/rogueweapon/huntingknife/idagger/adagger{
 	pixel_x = -4;
 	pixel_y = 8
 	},
-/obj/item/cooking/pan/decrepit{
+/obj/item/cooking/pan/aalloy{
 	pixel_x = 8;
 	pixel_y = -3
 	},
@@ -48498,7 +48474,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "fPN" = (
-/obj/item/clothing/gloves/roguetown/chain/ancient/decrepit,
+/obj/item/clothing/gloves/roguetown/chain/aalloy,
 /obj/effect/decal/cleanable/blood/old,
 /mob/living/carbon/human/species/skeleton/npc/hard,
 /turf/open/floor/rogue/ruinedwood/turned,
@@ -48897,6 +48873,17 @@
 /obj/structure/fluff/railing/border/west,
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/magician/grim)
+"fST" = (
+/obj/machinery/light/rogue/candle,
+/obj/effect/decal/mossy{
+	dir = 1;
+	pixel_y = 1
+	},
+/obj/effect/decal/mossy{
+	dir = 4
+	},
+/turf/open/floor/rogue/hay,
+/area/rogue/indoors/town/grim)
 "fSU" = (
 /obj/structure/closet/crate/chest/old_crate,
 /obj/item/paper/scroll,
@@ -49005,7 +48992,7 @@
 "fTM" = (
 /obj/effect/decal/remains/human,
 /obj/structure/rack/rogue/shelf,
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit{
+/obj/item/rogueweapon/huntingknife/idagger/adagger{
 	pixel_x = -2;
 	pixel_y = 36
 	},
@@ -49496,7 +49483,7 @@
 	pixel_x = -3;
 	pixel_y = 11
 	},
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "fWY" = (
@@ -49685,7 +49672,7 @@
 /area/rogue/outdoors/beach/forest/hamlet/grim)
 "fYw" = (
 /obj/structure/table/wood/large_table/north_east,
-/obj/item/cooking/platter/decrepit,
+/obj/item/cooking/platter/aalloy,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/orcdungeon)
@@ -50501,20 +50488,20 @@
 /area/rogue/outdoors/rtfield/eora/grim)
 "gdL" = (
 /obj/structure/closet/crate/roguecloset/dark,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/cooking/platter/decrepit,
-/obj/item/cooking/platter/decrepit,
-/obj/item/cooking/platter/decrepit,
-/obj/item/cooking/platter/decrepit,
-/obj/item/reagent_containers/glass/cup/decrepitgob,
-/obj/item/reagent_containers/glass/cup/decrepitgob,
-/obj/item/reagent_containers/glass/cup/decrepitmug,
-/obj/item/reagent_containers/glass/cup/decrepitmug,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/cooking/platter/aalloy,
+/obj/item/cooking/platter/aalloy,
+/obj/item/cooking/platter/aalloy,
+/obj/item/cooking/platter/aalloy,
+/obj/item/reagent_containers/glass/cup/aalloygob,
+/obj/item/reagent_containers/glass/cup/aalloygob,
+/obj/item/reagent_containers/glass/cup/aalloymug,
+/obj/item/reagent_containers/glass/cup/aalloymug,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/grim)
 "gdM" = (
@@ -50846,8 +50833,11 @@
 /turf/open/floor/rogue/grasscold,
 /area/rogue/druidsgrove/grim)
 "ggh" = (
-/obj/structure/stairs,
-/turf/open/floor/rogue/wood,
+/obj/structure/roguewindow{
+	max_integrity = 1500
+	},
+/obj/structure/fluff/walldeco/psybanner/astrata,
+/turf/closed/wall/mineral/rogue/decostone,
 /area/rogue/indoors/town/church/chapel/grim)
 "ggi" = (
 /turf/closed/wall/mineral/rogue/wooddark/end/west,
@@ -50902,11 +50892,7 @@
 /turf/closed/wall/mineral/rogue/roofwall/outercorner,
 /area/rogue/indoors/town/grim)
 "ggy" = (
-/obj/structure/bars{
-	color = "#755f48";
-	name = "rusted bars"
-	},
-/turf/open/floor/rogue/cobble/mossy,
+/turf/closed/wall/mineral/rogue/stone/window/unbreakable,
 /area/rogue/under/cave/his_vault)
 "ggC" = (
 /obj/effect/decal/cleanable/blood/gibs/up,
@@ -51550,7 +51536,7 @@
 "gka" = (
 /obj/machinery/light/rogue/hearth,
 /obj/machinery/light/rogue/oven/south,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/indoors/shelter)
 "gkb" = (
@@ -51610,8 +51596,8 @@
 "gkB" = (
 /obj/structure/closet/crate/roguecloset/inn,
 /obj/item/tablecloth/silk,
-/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit,
-/obj/item/clothing/shoes/roguetown/boots/ancient/decrepit,
+/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy,
+/obj/item/clothing/shoes/roguetown/boots/aalloy,
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/shelter/mountains/decap/grim)
 "gkC" = (
@@ -52737,6 +52723,13 @@
 	},
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/grimspyre)
+"grn" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/hay,
+/area/rogue/indoors/town/grim)
 "gro" = (
 /obj/structure/curtain/brown{
 	icon_state = "curtain-closed";
@@ -52985,7 +52978,7 @@
 /area/rogue/under/cave/his_vault)
 "gtj" = (
 /obj/effect/decal/cleanable/dirt/cobweb,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /obj/structure/table/wood/poor,
 /obj/machinery/light/rogue/candle/off,
 /turf/open/floor/rogue/ruinedwood,
@@ -54928,8 +54921,8 @@
 /area/rogue/under/cave/scarymaze)
 "gFq" = (
 /obj/structure/table/finestone,
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/rogueweapon/huntingknife/idagger/adagger,
 /obj/effect/spawner/lootdrop/valuable_candle_spawner,
 /obj/effect/spawner/lootdrop/component_spawner/tier_2,
 /turf/open/floor/rogue/concrete,
@@ -55090,7 +55083,7 @@
 	pixel_x = 7;
 	pixel_y = 5
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/church/chapel/grim)
 "gGf" = (
 /turf/open/floor/rogue/metal,
@@ -55450,11 +55443,9 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/town/grim)
 "gIz" = (
-/obj/machinery/light/rogue/firebowl/church,
-/obj/structure/fluff/walldeco/psybanner/astrata/red{
-	pixel_x = -32
-	},
-/turf/open/floor/rogue/concrete,
+/obj/structure/fluff/railing/border/west,
+/obj/structure/fluff/railing/border/north,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "gIA" = (
 /turf/open/water/bath,
@@ -55648,7 +55639,10 @@
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
 	},
-/obj/item/roguebin,
+/obj/machinery/gear_painter,
+/obj/structure/fluff/walldeco/church/line{
+	dir = 1
+	},
 /turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "gJS" = (
@@ -55924,7 +55918,7 @@
 	pixel_x = -6;
 	pixel_y = 0
 	},
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarmead{
+/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrmead{
 	pixel_x = -7;
 	pixel_y = 45
 	},
@@ -56447,7 +56441,7 @@
 	},
 /obj/structure/fluff/wallclock/l,
 /obj/structure/table/wood/poor,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/church/chapel/grim)
 "gPc" = (
 /obj/effect/decal/cleanable/blood/gibs/old,
@@ -56533,14 +56527,12 @@
 /turf/open/water/swamp,
 /area/rogue/outdoors/bog/north/grim/ne)
 "gPz" = (
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 1
+/obj/effect/landmark/start/monk,
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
 	},
-/obj/effect/landmark/start/bishop{
-	dir = 1
-	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "gPC" = (
 /obj/structure/closet/crate/roguecloset/dark{
@@ -56844,6 +56836,7 @@
 /obj/structure/fluff/walldeco/psybanner/tennite{
 	pixel_x = -32
 	},
+/obj/structure/curtain/black,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "gRW" = (
@@ -57024,8 +57017,8 @@
 	},
 /obj/structure/flora/roguegrass,
 /obj/structure/mannequin,
-/obj/item/clothing/under/roguetown/platelegs/ancient/decrepit,
-/obj/item/clothing/head/roguetown/helmet/heavy/guard/ancient/decrepit,
+/obj/item/clothing/under/roguetown/platelegs/aalloy,
+/obj/item/clothing/head/roguetown/helmet/heavy/guard/aalloy,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "gTd" = (
@@ -57520,7 +57513,7 @@
 	pixel_y = 0
 	},
 /obj/structure/rack/rogue/shelf,
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice{
+/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrrice{
 	pixel_x = -6;
 	pixel_y = 46
 	},
@@ -58207,17 +58200,6 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/outdoors/exposed/under/sewer/grim)
-"hap" = (
-/obj/effect/decal/cobble/mossy{
-	dir = 6
-	},
-/obj/effect/decal/mossy{
-	dir = 8
-	},
-/obj/machinery/light/rogue/torchholder/l,
-/obj/structure/haybale,
-/turf/open/floor/rogue/hay,
-/area/rogue/indoors/town/grim)
 "hat" = (
 /obj/structure/fluff/railing/border{
 	dir = 5
@@ -58471,9 +58453,9 @@
 	icon_state = "cobbleedge-n"
 	},
 /obj/structure/table/church/end,
-/obj/item/roguecoin/psila/pile,
-/obj/item/roguecoin/psila/pile,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/his_vault)
 "hcp" = (
@@ -58952,12 +58934,12 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/grim)
 "hfF" = (
-/obj/structure/fluff/railing/border/east,
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
 	dir = 9
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/structure/fluff/railing/corner/north_east,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "hfH" = (
 /obj/structure/fluff/railing/border/east,
@@ -59751,7 +59733,7 @@
 /obj/item/natural/bundle/bone/full,
 /obj/item/natural/bundle/bone/full,
 /obj/effect/spawner/lootdrop/general_loot_low,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /turf/open/floor/rogue/cobble/mossy,
@@ -59961,16 +59943,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/magician/grim)
-"hlr" = (
-/obj/structure/fluff/railing/border{
-	dir = 1
-	},
-/obj/structure/haybale{
-	pixel_x = -1;
-	pixel_y = -5
-	},
-/turf/open/floor/rogue/hay,
-/area/rogue/outdoors/exposed/town/keep/grim)
 "hlt" = (
 /obj/effect/decal/mossy{
 	dir = 8
@@ -60270,10 +60242,10 @@
 	dir = 9
 	},
 /obj/structure/flora/roguegrass,
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/structure/dungeontool/mover{
 	dir = 8
 	},
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault/four)
 "hni" = (
@@ -60366,11 +60338,11 @@
 /area/rogue/under/cave/dukecourt/grim)
 "hnP" = (
 /obj/structure/table/church/end,
-/obj/item/reagent_containers/glass/bowl/decrepit{
+/obj/item/reagent_containers/glass/bowl/aalloy{
 	pixel_x = 1;
 	pixel_y = 6
 	},
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit{
+/obj/item/rogueweapon/huntingknife/idagger/adagger{
 	pixel_x = -5;
 	pixel_y = 10
 	},
@@ -60399,7 +60371,12 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/beach/forest/south/grim)
 "hnZ" = (
-/obj/machinery/gear_painter,
+/obj/structure/fluff/walldeco/church/line{
+	dir = 8
+	},
+/obj/structure/fluff/walldeco/church/line{
+	dir = 1
+	},
 /turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "hoc" = (
@@ -63149,14 +63126,6 @@
 /obj/machinery/tanningrack,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/grim)
-"hFu" = (
-/obj/structure/bars{
-	color = "#755f48";
-	max_integrity = 9999;
-	name = "rusted bars"
-	},
-/turf/open/floor/rogue/cobble/mossy,
-/area/rogue/under/cave/his_vault/puzzle)
 "hFv" = (
 /obj/structure/fluff/statue,
 /turf/closed/wall/mineral/rogue/decostone/cand,
@@ -63821,6 +63790,7 @@
 	pixel_x = 1;
 	pixel_y = 12
 	},
+/obj/structure/table/finestone,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "hJp" = (
@@ -63966,7 +63936,7 @@
 /area/rogue/outdoors/town/roofs/keep/grim)
 "hJV" = (
 /obj/structure/table/wood/poor,
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit,
+/obj/item/rogueweapon/huntingknife/idagger/adagger,
 /obj/structure/rack/rogue/shelf{
 	pixel_y = -25
 	},
@@ -64508,9 +64478,6 @@
 /area/rogue/under/cave/his_vault/three)
 "hMH" = (
 /obj/machinery/light/rogue/torchholder/l,
-/obj/structure/fluff/sign{
-	name = "restricted"
-	},
 /turf/open/floor/rogue/tile/brownbrick/browner,
 /area/rogue/indoors/town/church/basement/grim)
 "hMI" = (
@@ -65298,11 +65265,6 @@
 /obj/structure/fluff/railing/corner/south_east,
 /turf/open/floor/rogue/rooftop/green/west,
 /area/rogue/outdoors/town/roofs/grim)
-"hRD" = (
-/obj/structure/fluff/walldeco/vinez/l,
-/obj/structure/haybale,
-/turf/open/floor/rogue/cobblerock,
-/area/rogue/outdoors/beach/forest/hamlet/grim)
 "hRE" = (
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/dirt,
@@ -65525,7 +65487,7 @@
 /area/rogue/outdoors/rtfield/eora/grim)
 "hSZ" = (
 /obj/structure/bars/grille,
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk_entry,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/his_vault)
 "hTe" = (
@@ -66029,9 +65991,14 @@
 /turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/dwarfin/grim)
 "hWd" = (
-/obj/structure/fluff/walldeco/church/line,
-/obj/effect/landmark/start/sexton,
-/turf/open/floor/rogue/churchmarble,
+/obj/structure/fluff/walldeco/church/line{
+	dir = 8
+	},
+/obj/structure/fluff/walldeco/church/line{
+	dir = 1
+	},
+/obj/machinery/light/rogue/firebowl/church,
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "hWf" = (
 /turf/open/floor/rogue/dirt,
@@ -66816,7 +66783,7 @@
 	locked = 1;
 	lockid = "inquisition"
 	},
-/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit,
+/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy,
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/inq/basement)
 "iaG" = (
@@ -68166,12 +68133,8 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter)
 "iiN" = (
-/obj/machinery/light/rogue/firebowl/standing{
-	density = 0;
-	pixel_x = 0;
-	pixel_y = 12
-	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/machinery/light/rogue/firebowl/standing,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "iiO" = (
 /obj/structure/hotspring,
@@ -68402,7 +68365,7 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/rtfield/grim)
 "iks" = (
-/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit,
+/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/outdoors/mountains/decap/stepbelow)
 "ikt" = (
@@ -69638,13 +69601,6 @@
 /obj/machinery/light/rogue/candle/floorcandle/alt/blue,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/indoors/town/bath/grim/keep)
-"irz" = (
-/obj/structure/fluff/walldeco/church/line{
-	dir = 4
-	},
-/mob/living/carbon/human/species/lizardfolk/psy_vault_guard,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/his_vault/puzzle)
 "irD" = (
 /turf/open/transparent/openspace,
 /area/rogue/under/cave/scarymaze)
@@ -70122,7 +70078,7 @@
 	pixel_x = 6;
 	pixel_y = 12
 	},
-/obj/item/reagent_containers/glass/cup/decrepitmug,
+/obj/item/reagent_containers/glass/cup/aalloymug,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/orcdungeon)
 "iuG" = (
@@ -70210,7 +70166,7 @@
 /area/rogue/indoors/town/bath/grim)
 "ivj" = (
 /obj/structure/fluff/railing/border/east,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/shelter)
 "ivm" = (
@@ -71137,12 +71093,11 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/town/grim)
 "iAG" = (
-/obj/structure/fluff/railing/border,
-/obj/machinery/light/rogue/torchholder/c,
-/obj/structure/stairs{
-	dir = 8
+/obj/structure/fluff/railing/border{
+	dir = 4
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/structure/fluff/railing/border/north,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "iAH" = (
 /obj/effect/decal/cleanable/dirt/cobweb/cobweb2,
@@ -71333,7 +71288,7 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/peace/grim)
 "iBX" = (
-/obj/item/clothing/shoes/roguetown/boots/ancient/decrepit,
+/obj/item/clothing/shoes/roguetown/boots/aalloy,
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/shelter)
@@ -71436,16 +71391,6 @@
 /mob/living/carbon/human/species/goblin/npc/ambush/sea,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/grimspyre)
-"iCM" = (
-/obj/effect/decal/mossy{
-	dir = 1
-	},
-/obj/effect/decal/mossy{
-	dir = 4
-	},
-/obj/structure/haybale,
-/turf/open/floor/rogue/hay,
-/area/rogue/indoors/town/grim)
 "iCP" = (
 /obj/structure/fluff/psycross{
 	color = "#e09dda"
@@ -71941,7 +71886,7 @@
 /area/rogue/indoors/town/dwarfin/grim)
 "iGd" = (
 /obj/structure/flora/roguegrass,
-/obj/item/rogueweapon/greatsword/ancient/decrepit,
+/obj/item/rogueweapon/greatsword/aalloy,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/beach/forest/hamlet/grim)
 "iGf" = (
@@ -73395,6 +73340,10 @@
 	},
 /turf/open/floor/rogue/tile/brownbrick,
 /area/rogue/indoors/town/church/chapel/grim/almonry)
+"iOk" = (
+/obj/structure/bookcase,
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/church/chapel/grim)
 "iOq" = (
 /obj/structure/fluff/statue/small{
 	pixel_x = 0;
@@ -73446,7 +73395,7 @@
 /area/rogue/under/town/basement/grim)
 "iON" = (
 /obj/structure/rack/rogue/shelf,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit{
+/obj/item/reagent_containers/glass/bucket/pot/aalloy{
 	pixel_x = 0;
 	pixel_y = 43
 	},
@@ -74358,7 +74307,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/grim)
 "iUm" = (
-/obj/item/rogueweapon/pick/ancient/decrepit,
+/obj/item/rogueweapon/pick/aalloy,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/spider/grim)
 "iUn" = (
@@ -75215,18 +75164,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/inq)
-"iZn" = (
-/obj/machinery/light/rogue/candle,
-/obj/effect/decal/mossy{
-	dir = 1;
-	pixel_y = 1
-	},
-/obj/effect/decal/mossy{
-	dir = 4
-	},
-/obj/structure/haybale,
-/turf/open/floor/rogue/hay,
-/area/rogue/indoors/town/grim)
 "iZp" = (
 /obj/structure/well,
 /turf/open/floor/rogue/cobblerock/no_smooth,
@@ -75246,7 +75183,7 @@
 /area/rogue/indoors/town/pestra_sanctum/grim)
 "iZs" = (
 /obj/structure/telescope,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/chapel/grim)
 "iZt" = (
 /obj/effect/decal/edge{
@@ -76176,7 +76113,7 @@
 /obj/item/storage/belt/rogue/pouch/coins/rich,
 /obj/item/storage/belt/rogue/pouch/coins/rich,
 /obj/item/storage/belt/rogue/pouch/coins/rich,
-/obj/item/roguecoin/psila/pile/rich,
+/obj/item/roguecoin/aalloy/pile/rich,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/bossroom/grim)
 "jfh" = (
@@ -76290,6 +76227,14 @@
 /obj/structure/spider/stickyweb,
 /turf/closed/mineral/rogue/bedrock,
 /area/rogue/under/cave/spider)
+"jfS" = (
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/obj/machinery/light/rogue/firebowl/church,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/church/chapel/grim)
 "jfV" = (
 /obj/structure/flora/ausbushes/brflowers,
 /turf/open/floor/rogue/dirt,
@@ -76637,6 +76582,12 @@
 "jhZ" = (
 /turf/open/floor/rogue/rooftop/green/east,
 /area/rogue/outdoors/rtfield/grim)
+"jib" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/tile,
+/area/rogue/indoors/town/church/chapel/grim)
 "jie" = (
 /obj/structure/hotspring/border/two,
 /turf/open/floor/rogue/cobblerock,
@@ -76905,6 +76856,13 @@
 	},
 /turf/open/floor/rogue/herringbone,
 /area/rogue/indoors/town/steward)
+"jjS" = (
+/obj/structure/fluff/walldeco/psybanner/astrata/red{
+	pixel_x = 32
+	},
+/obj/structure/fluff/railing/corner/south_east,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/church/chapel/grim)
 "jjU" = (
 /obj/structure/roguemachine/noticeboard/wall/bulletinboard,
 /turf/open/floor/rogue/cobblerock/no_smooth,
@@ -77159,11 +77117,8 @@
 /turf/open/floor/rogue/ruinedwood/platform,
 /area/rogue/outdoors/town/roofs/grim)
 "jlF" = (
-/obj/machinery/light/rogue/firebowl/church,
-/obj/structure/fluff/walldeco/psybanner/astrata/red{
-	pixel_x = 32
-	},
-/turf/open/floor/rogue/concrete,
+/obj/structure/fluff/walldeco/psybanner/astrata,
+/turf/closed/wall/mineral/rogue/decostone,
 /area/rogue/indoors/town/church/chapel/grim)
 "jlG" = (
 /obj/structure/mineral_door/wood,
@@ -79913,11 +79868,11 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/beach/forest/hamlet/grim)
 "jBC" = (
-/obj/structure/stairs,
-/obj/structure/fluff/railing/border{
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
 	dir = 8
 	},
-/turf/open/floor/rogue/church,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "jBD" = (
 /obj/structure/flora/roguegrass/water/reeds,
@@ -80307,10 +80262,11 @@
 /turf/open/water/swamp,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "jEC" = (
-/obj/structure/fluff/railing/border,
-/obj/effect/landmark/start/monk{
-	dir = 1
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
 	},
+/obj/machinery/light/rogue/firebowl/standing,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "jEL" = (
@@ -80375,7 +80331,7 @@
 /area/rogue/under/cave/scarymaze)
 "jFg" = (
 /obj/structure/table/wood/large_table/south_west,
-/obj/item/cooking/platter/decrepit,
+/obj/item/cooking/platter/aalloy,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/taricheamanor)
@@ -80553,11 +80509,11 @@
 /area/rogue/indoors/shelter)
 "jGo" = (
 /obj/structure/table/finestone,
-/obj/item/reagent_containers/glass/bowl/decrepit{
+/obj/item/reagent_containers/glass/bowl/aalloy{
 	pixel_x = 7;
 	pixel_y = 9
 	},
-/obj/item/kitchen/spoon/decrepit{
+/obj/item/kitchen/spoon/aalloy{
 	pixel_x = 11;
 	pixel_y = 12
 	},
@@ -81316,6 +81272,21 @@
 	},
 /turf/open/floor/rogue/rooftop/green/corner1,
 /area/rogue/outdoors/town/roofs/grim)
+"jKG" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/obj/effect/decal/edge{
+	color = "#423926";
+	dir = 8
+	},
+/obj/structure/fluff/railing/border/north,
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/turf/open/floor/rogue/grass,
+/area/rogue/outdoors/town/grim)
 "jKJ" = (
 /obj/item/skull,
 /turf/open/floor/rogue/grassyel,
@@ -82957,7 +82928,7 @@
 /area/rogue/under/underdark/south/grim)
 "jVW" = (
 /obj/structure/table/wood/large_table/north_east,
-/obj/item/cooking/platter/decrepit,
+/obj/item/cooking/platter/aalloy,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/taricheamanor)
@@ -83511,16 +83482,8 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/town/basement/keep/grim)
 "jZn" = (
-/obj/effect/landmark/start/monk{
-	dir = 1
-	},
-/obj/structure/fluff/railing/border{
-	dir = 6
-	},
-/obj/structure/fluff/walldeco/church/line{
-	dir = 1
-	},
-/turf/open/floor/rogue/churchmarble,
+/obj/structure/fluff/railing/corner/south_east,
+/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel/grim)
 "jZs" = (
 /turf/open/floor/rogue/cobblerock,
@@ -85050,7 +85013,7 @@
 /area/rogue/under/cave/grim)
 "kix" = (
 /obj/item/rogueweapon/shield/wood,
-/obj/item/rogueweapon/sword/short/ancient/decrepit,
+/obj/item/rogueweapon/sword/short/ashort,
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/shelter)
 "kiD" = (
@@ -85104,9 +85067,9 @@
 	dir = 1
 	},
 /obj/structure/roguemachine/scomm/r{
-	scom_tag = "Chapel - Halls"
+	scom_tag = "Chapel - Upper Halls West"
 	},
-/turf/open/floor/rogue/tile,
+/turf/open/floor/rogue/metal,
 /area/rogue/indoors/town/church/chapel/grim)
 "kiP" = (
 /obj/structure/fluff/railing/border,
@@ -85308,7 +85271,7 @@
 	color = "#3f3f3f";
 	dir = 4
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel/grim)
 "kjR" = (
 /obj/structure/stairs{
@@ -86301,7 +86264,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/basement/grim)
 "krl" = (
-/obj/item/rogueweapon/greatsword/ancient/decrepit,
+/obj/item/rogueweapon/greatsword/aalloy,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/grim/hamlet)
 "krp" = (
@@ -86669,12 +86632,10 @@
 /turf/open/floor/carpet/inn,
 /area/rogue/under/town/basement/keep/grim)
 "kto" = (
-/obj/structure/fluff/railing/border,
-/obj/machinery/light/rogue/torchholder/c,
-/obj/structure/stairs{
-	dir = 4
+/obj/structure/roguewindow/stained/yellow{
+	opacity = 0
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/chapel/grim)
 "ktp" = (
 /obj/effect/decal/edge_corner{
@@ -86707,7 +86668,7 @@
 /area/rogue/under/cave/taricheamanor)
 "ktt" = (
 /obj/effect/decal/remains/human,
-/obj/item/clothing/head/roguetown/helmet/kettle/ancient/decrepit{
+/obj/item/clothing/head/roguetown/helmet/kettle/aalloy{
 	pixel_x = 5;
 	pixel_y = 7
 	},
@@ -86725,7 +86686,7 @@
 /area/rogue/outdoors/beach/north/grim)
 "ktC" = (
 /obj/structure/ritualcircle/zizo,
-/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit,
+/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains/decap/stepbelow)
 "ktE" = (
@@ -87629,10 +87590,6 @@
 /obj/structure/table/wood/long_table/right,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/scarymaze)
-"kzg" = (
-/obj/structure/haybale,
-/turf/open/floor/rogue/hay,
-/area/rogue/indoors/town/grim)
 "kzi" = (
 /obj/effect/decal/cleanable/blood,
 /mob/living/carbon/human/species/lizardfolk/psy_vault_guard,
@@ -88274,7 +88231,7 @@
 	color = "#3f3f3f";
 	dir = 8
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "kEf" = (
 /obj/structure/mannequin/male/decorative/training_dummy_style,
@@ -88331,7 +88288,7 @@
 "kEz" = (
 /obj/structure/table/wood/poor,
 /obj/structure/fluff/walldeco/wantedposter,
-/obj/item/reagent_containers/glass/bowl/decrepit,
+/obj/item/reagent_containers/glass/bowl/aalloy,
 /obj/effect/spawner/lootdrop/potion_vitals,
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/shelter/mountains/decap/grim)
@@ -88728,6 +88685,17 @@
 	icon_state = "vertw"
 	},
 /area/rogue/outdoors/beach/north/grim)
+"kFR" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/indoors/town/church/chapel/grim)
 "kFT" = (
 /turf/open/floor/rogue/ruinedwood/herringbone_clear,
 /area/rogue/indoors/town/dwarfin/grim)
@@ -89035,9 +89003,9 @@
 /area/rogue/indoors/town/grim)
 "kHD" = (
 /obj/structure/table/cooling,
-/obj/item/cooking/platter/decrepit,
+/obj/item/cooking/platter/aalloy,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
-/obj/item/kitchen/fork/decrepit,
+/obj/item/kitchen/fork/aalloy,
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/licharena/grim)
 "kHE" = (
@@ -89780,6 +89748,13 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/bigrat,
 /turf/open/floor/rogue/blocks/flipped,
 /area/rogue/outdoors/exposed/under/sewer/grim)
+"kMY" = (
+/obj/structure/fluff/walldeco/psybanner/astrata/red{
+	pixel_x = -32
+	},
+/obj/structure/fluff/railing/corner/south_west,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/church/chapel/grim)
 "kMZ" = (
 /obj/effect/decal/cleanable/debris/stony,
 /turf/open/floor/rogue/dirt,
@@ -89915,8 +89890,8 @@
 "kNR" = (
 /obj/machinery/light/rogue/candle/off/l,
 /obj/structure/mannequin,
-/obj/item/clothing/under/roguetown/chainlegs/kilt/ancient/decrepit,
-/obj/item/clothing/suit/roguetown/armor/plate/ancient/decrepit,
+/obj/item/clothing/under/roguetown/chainlegs/kilt/aalloy,
+/obj/item/clothing/suit/roguetown/armor/plate/aalloy,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "kNS" = (
@@ -89990,7 +89965,7 @@
 /area/rogue/outdoors/woods/grim/northeast/wardenscheckpoint)
 "kOl" = (
 /obj/structure/table/wood/large_table/north_east,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "kOm" = (
@@ -90163,7 +90138,7 @@
 /area/rogue/indoors/town/grim)
 "kPJ" = (
 /obj/structure/fluff/railing/border/west,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "kPK" = (
 /obj/structure/closet/crate/roguecloset/dark,
@@ -90232,12 +90207,24 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/rtfield/grim/south)
 "kQe" = (
-/obj/effect/landmark/start/templar,
-/obj/structure/fluff/walldeco/church/line{
-	dir = 4
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
 	},
-/turf/open/floor/rogue/churchmarble,
-/area/rogue/indoors/town/church/chapel/grim)
+/obj/structure/fluff/signage{
+	name = "JAGGEDJAW COAST - WEST SOUTHWEST";
+	pixel_x = 3;
+	pixel_y = 21;
+	layer = 4
+	},
+/obj/structure/fluff/signage{
+	dir = 5;
+	name = "HAMLET, COAST - NORTHEAST";
+	layer = 4.2;
+	pixel_x = 4;
+	pixel_y = 5
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/outdoors/town/grim)
 "kQf" = (
 /turf/closed/wall/mineral/rogue/wooddark/horizontal,
 /area/rogue/outdoors/beach/grim)
@@ -90744,7 +90731,7 @@
 	color = "#3f3f3f";
 	dir = 4
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel/grim)
 "kTS" = (
 /obj/structure/fluff/walldeco/church/line{
@@ -90758,7 +90745,7 @@
 	pixel_x = 1;
 	pixel_y = -13
 	},
-/obj/item/ammo_casing/caseless/rogue/heavy_bolt/ancient{
+/obj/item/ammo_casing/caseless/rogue/heavy_bolt/paalloy{
 	pixel_x = -1;
 	pixel_y = 5
 	},
@@ -90790,6 +90777,9 @@
 	dir = 8
 	},
 /obj/item/roguebin,
+/obj/structure/fluff/walldeco/church/line{
+	dir = 1
+	},
 /turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "kUd" = (
@@ -91291,13 +91281,15 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield/eora/grim)
 "kWM" = (
-/obj/structure/table/church/m,
-/obj/structure/fluff/statue/astrata/gold{
-	pixel_x = -18;
-	pixel_y = 11
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
 	},
-/turf/open/floor/rogue/concrete,
-/area/rogue/indoors/town/church/chapel/grim)
+/obj/structure/roguemachine/churchvendor{
+	pixel_x = 32
+	},
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "kWO" = (
 /obj/structure/ladder,
 /turf/open/floor/rogue/cobble,
@@ -91632,9 +91624,8 @@
 /turf/open/floor/rogue/tile/brownbrick/browner,
 /area/rogue/druidsgrove/grim/tree)
 "kYI" = (
-/obj/structure/fluff/railing/border/east,
-/obj/effect/decal/cleanable/paint,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/structure/fluff/railing/corner/south_east,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "kYN" = (
 /obj/structure/fluff/railing/border{
@@ -92028,14 +92019,8 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "laT" = (
-/obj/structure/fluff/railing/border{
-	dir = 6
-	},
-/obj/effect/decal/edge_corner{
-	color = "#3f3f3f";
-	dir = 8
-	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/structure/chair/stool/rogue,
+/turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/church/chapel/grim)
 "laW" = (
 /turf/open/transparent/openspace,
@@ -92595,8 +92580,8 @@
 	icon_state = "cobbleedge-w"
 	},
 /obj/structure/table/wood/large_table/south_east,
-/obj/item/roguecoin/psila/pile,
-/obj/item/roguecoin/psila,
+/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/aalloy,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "leG" = (
@@ -95593,11 +95578,13 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "lyp" = (
-/obj/structure/fluff/railing/border/north,
 /obj/structure/fluff/walldeco/stone/stone4{
 	pixel_y = -32
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/structure/stairs{
+	dir = 8
+	},
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "lyq" = (
 /obj/structure/fluff/pillow/magenta{
@@ -95976,10 +95963,10 @@
 	pixel_x = 1;
 	pixel_y = 2
 	},
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/structure/dungeontool/mover{
 	dir = 4
 	},
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault/four)
 "lAw" = (
@@ -96911,7 +96898,7 @@
 /turf/open/floor/rogue/twig,
 /area/rogue/druidsgrove/grim/tree)
 "lGj" = (
-/obj/item/clothing/gloves/roguetown/chain/ancient/decrepit{
+/obj/item/clothing/gloves/roguetown/chain/aalloy{
 	pixel_x = 8;
 	pixel_y = 1
 	},
@@ -96957,7 +96944,7 @@
 "lGL" = (
 /obj/machinery/light/rogue/oven/south,
 /obj/machinery/light/rogue/hearth,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/grimspyre)
 "lGN" = (
@@ -98615,7 +98602,7 @@
 /obj/item/reagent_containers/glass/bowl,
 /obj/item/reagent_containers/glass/bowl,
 /obj/item/reagent_containers/glass/bowl,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /obj/item/kitchen/spoon,
 /obj/item/kitchen/spoon,
 /obj/item/kitchen/spoon,
@@ -98717,7 +98704,7 @@
 /turf/open/floor/rogue/rooftop/green/east,
 /area/rogue/outdoors/town/roofs/grim)
 "lSP" = (
-/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit,
+/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy,
 /turf/open/water/swamp/deep,
 /area/rogue/under/underdark/south/grim)
 "lST" = (
@@ -99690,15 +99677,15 @@
 	pixel_x = 0;
 	pixel_y = 16
 	},
-/obj/item/rogueweapon/hoe/decrepit{
+/obj/item/rogueweapon/hoe/aalloy{
 	pixel_x = -4;
 	pixel_y = 12
 	},
-/obj/item/rogueweapon/sickle/decrepit{
+/obj/item/rogueweapon/sickle/aalloy{
 	pixel_x = 2;
 	pixel_y = 10
 	},
-/obj/item/rogueweapon/shovel/decrepit{
+/obj/item/rogueweapon/shovel/aalloy{
 	pixel_x = 1;
 	pixel_y = 12
 	},
@@ -99956,7 +99943,7 @@
 /obj/structure/rack/rogue{
 	density = 0
 	},
-/obj/item/rogueweapon/hammer/ancient/decrepit,
+/obj/item/rogueweapon/hammer/aalloy,
 /turf/open/floor/rogue/concrete{
 	dir = 8
 	},
@@ -101317,7 +101304,7 @@
 	pixel_x = 4;
 	pixel_y = 4
 	},
-/obj/item/rogueweapon/tongs/ancient/decrepit{
+/obj/item/rogueweapon/tongs/aalloy{
 	pixel_x = -10;
 	pixel_y = 4
 	},
@@ -101682,7 +101669,7 @@
 "mlQ" = (
 /obj/machinery/light/rogue/oven/west,
 /obj/machinery/light/rogue/hearth,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/indoors/shelter)
 "mlW" = (
@@ -101695,7 +101682,7 @@
 /area/rogue/indoors/town/bath/grim)
 "mlX" = (
 /obj/structure/fluff/railing/border/east,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "mma" = (
 /obj/effect/decal/cleanable/blood/footprints,
@@ -101980,7 +101967,7 @@
 /obj/machinery/light/rogue/candle/off/l,
 /obj/structure/table/wood/poor,
 /obj/machinery/light/rogue/candle/off,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/shelter)
 "mnW" = (
@@ -103468,7 +103455,7 @@
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/inq/chapel)
 "mxA" = (
-/obj/item/clothing/under/roguetown/chainlegs/kilt/ancient/decrepit{
+/obj/item/clothing/under/roguetown/chainlegs/kilt/aalloy{
 	pixel_x = -10;
 	pixel_y = -7
 	},
@@ -104827,7 +104814,7 @@
 "mFJ" = (
 /obj/machinery/light/rogue/oven/north,
 /obj/machinery/light/rogue/hearth,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/grim)
 "mFK" = (
@@ -105190,7 +105177,7 @@
 	color = "#3f3f3f";
 	dir = 8
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel/grim)
 "mHZ" = (
 /obj/effect/landmark/mapGenerator/rogue/underdark{
@@ -106783,7 +106770,7 @@
 "mRO" = (
 /obj/machinery/light/rogue/hearth,
 /obj/machinery/light/rogue/oven/west,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/indoors/shelter)
 "mRZ" = (
@@ -106923,7 +106910,7 @@
 /area/rogue/indoors/town/physician)
 "mSU" = (
 /obj/structure/table/wood/poor,
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit{
+/obj/item/rogueweapon/huntingknife/idagger/adagger{
 	pixel_x = -5;
 	pixel_y = 9
 	},
@@ -107296,7 +107283,7 @@
 "mUT" = (
 /obj/machinery/light/rogue/oven/north,
 /obj/machinery/light/rogue/hearth,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/indoors/shelter)
 "mUU" = (
@@ -107370,7 +107357,7 @@
 	dir = 1;
 	icon_state = "borderfall"
 	},
-/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit,
+/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/taricheamanor)
 "mVD" = (
@@ -107699,9 +107686,9 @@
 	},
 /obj/machinery/light/rogue/candle/off,
 /obj/structure/mannequin,
-/obj/item/clothing/head/roguetown/helmet/heavy/ancient/decrepit,
-/obj/item/clothing/neck/roguetown/gorget/ancient/decrepit,
-/obj/item/clothing/under/roguetown/chainlegs/kilt/ancient/decrepit,
+/obj/item/clothing/head/roguetown/helmet/heavy/aalloy,
+/obj/item/clothing/neck/roguetown/gorget/aalloy,
+/obj/item/clothing/under/roguetown/chainlegs/kilt/aalloy,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "mXz" = (
@@ -109751,6 +109738,17 @@
 /obj/structure/mineral_door/bars,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield/grim)
+"nkG" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "nkH" = (
 /obj/structure/curtain/purple,
 /turf/open/floor/carpet/purple,
@@ -113653,10 +113651,9 @@
 /turf/open/floor/rogue/tile/brownbrick/browner,
 /area/rogue/indoors/shelter)
 "nKg" = (
-/obj/structure/fluff/railing/border{
-	dir = 5
-	},
-/turf/open/floor/rogue/hexstone,
+/obj/structure/fluff/walldeco/church/line,
+/obj/structure/fluff/railing/corner/north_east,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "nKk" = (
 /obj/structure/fluff/railing/corner/south_west,
@@ -113729,16 +113726,8 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/cave/central)
 "nKM" = (
-/obj/effect/landmark/start/monk{
-	dir = 1
-	},
-/obj/structure/fluff/railing/border{
-	dir = 10
-	},
-/obj/structure/fluff/walldeco/church/line{
-	dir = 1
-	},
-/turf/open/floor/rogue/churchmarble,
+/obj/structure/fluff/railing/corner/south_west,
+/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel/grim)
 "nKP" = (
 /obj/structure/fluff/railing/wood{
@@ -116350,7 +116339,7 @@
 	},
 /obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
-/obj/item/clothing/ring/decrepit,
+/obj/item/clothing/ring/aalloy,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "oaX" = (
@@ -116885,7 +116874,7 @@
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/dukecourt/grim)
 "oeV" = (
-/obj/item/roguecoin/psila,
+/obj/item/roguecoin/aalloy,
 /turf/open/water/pond,
 /area/rogue/under/cave/his_vault)
 "oeZ" = (
@@ -117125,10 +117114,10 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/dukecourt/grim)
 "ogA" = (
-/obj/machinery/light/rogue/torchholder/r,
 /obj/structure/fluff/walldeco/psybanner/tennite{
 	pixel_x = 32
 	},
+/obj/structure/curtain/black,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "ogG" = (
@@ -117805,7 +117794,7 @@
 /obj/structure/fluff/railing/border{
 	dir = 8
 	},
-/turf/open/floor/rogue/wood,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "okL" = (
 /obj/structure/closet/crate/chest,
@@ -118122,6 +118111,21 @@
 /obj/structure/fluff/railing/border/east,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/manor/grim)
+"omE" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/indoors/town/church/chapel/grim)
 "omH" = (
 /turf/closed/wall/mineral/rogue/wooddark/vertical,
 /area/rogue/outdoors/beach/forest/south/grim)
@@ -118788,7 +118792,7 @@
 /area/rogue/indoors/town/garrison/grim)
 "oqI" = (
 /obj/structure/fluff/railing/corner,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "oqJ" = (
 /obj/structure/stairs,
@@ -119056,7 +119060,7 @@
 "osi" = (
 /obj/structure/closet/crate/chest/old_crate,
 /obj/item/natural/bundle/stick/full,
-/obj/item/rogueweapon/shovel/decrepit,
+/obj/item/rogueweapon/shovel/aalloy,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/beach/forest/hamlet/grim)
 "osl" = (
@@ -119808,12 +119812,14 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "oxo" = (
-/obj/structure/flora/roguegrass,
-/obj/structure/fluff/psycross/copper{
-	pixel_y = 16
+/obj/structure/fluff/walldeco/church/line{
+	dir = 4
 	},
-/turf/open/floor/rogue/grass,
-/area/rogue/outdoors/town/grim)
+/obj/structure/fluff/walldeco/church/line{
+	dir = 1
+	},
+/turf/open/floor/rogue/church,
+/area/rogue/indoors/town/church/chapel/grim)
 "oxq" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -119974,14 +119980,6 @@
 	},
 /turf/open/floor/rogue/tile/brownbrick,
 /area/rogue/indoors/town/church/chapel/grim/almonry)
-"oyn" = (
-/obj/structure/fluff/railing/border{
-	dir = 1
-	},
-/obj/structure/fluff/railing/border,
-/obj/structure/haybale,
-/turf/open/floor/rogue/hay,
-/area/rogue/indoors/town/grim)
 "oyr" = (
 /obj/item/hair_dye_cream,
 /obj/item/dye_brush,
@@ -120016,11 +120014,8 @@
 /obj/effect/decal/edge{
 	color = "#3f3f3f"
 	},
-/obj/structure/fluff/signage{
-	name = "GRAVEYARD - SOUTHWEST";
-	pixel_x = -2;
-	pixel_y = 10
-	},
+/obj/structure/fluff/railing/corner,
+/obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/town/grim)
 "oyA" = (
@@ -121055,7 +121050,7 @@
 "oFz" = (
 /obj/machinery/light/rogue/candle/off,
 /obj/structure/table/wood/poor,
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit,
+/obj/item/rogueweapon/huntingknife/idagger/adagger,
 /obj/item/millstone{
 	pixel_x = -7;
 	pixel_y = 15
@@ -121358,8 +121353,8 @@
 	icon_state = "cobbleedge-w"
 	},
 /obj/structure/table/wood/large_table/north_east,
-/obj/item/roguecoin/psila/pile,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "oGV" = (
@@ -122247,7 +122242,7 @@
 /turf/open/transparent/openspace,
 /area/rogue/druidsgrove/grim/tree)
 "oMi" = (
-/obj/item/clothing/suit/roguetown/armor/plate/cuirass/ancient/decrepit{
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/aalloy{
 	pixel_x = -9;
 	pixel_y = -7
 	},
@@ -122318,7 +122313,7 @@
 /obj/item/natural/bundle/bone/full,
 /obj/item/natural/bundle/bone/full,
 /obj/effect/spawner/lootdrop/general_loot_low,
-/obj/item/roguecoin/psila,
+/obj/item/roguecoin/aalloy,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault/four)
 "oMC" = (
@@ -122729,7 +122724,7 @@
 	pixel_y = -2
 	},
 /obj/effect/decal/remains/human,
-/obj/item/ammo_casing/caseless/rogue/heavy_bolt/ancient{
+/obj/item/ammo_casing/caseless/rogue/heavy_bolt/paalloy{
 	pixel_x = 8;
 	pixel_y = 8
 	},
@@ -123398,7 +123393,7 @@
 /area/rogue/under/town/basement/grim/townarenaview)
 "oTc" = (
 /obj/structure/table/wood/fancy,
-/obj/item/reagent_containers/glass/cup/decrepitmug,
+/obj/item/reagent_containers/glass/cup/aalloymug,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/licharena/grim)
 "oTd" = (
@@ -123678,7 +123673,7 @@
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/indoors/town/grim)
 "oVh" = (
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /obj/effect/decal/mossy,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/outdoors/mountains/decap/banditcamp)
@@ -125148,6 +125143,21 @@
 	},
 /turf/open/floor/carpet/red,
 /area/rogue/indoors/town/grim)
+"peF" = (
+/obj/structure/roguemachine/scomm/r{
+	pixel_x = -32;
+	pixel_y = 0;
+	scom_tag = "Chapel - Main Hall"
+	},
+/obj/effect/decal/edge_corner{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/obj/effect/decal/edge_corner{
+	color = "#3f3f3f"
+	},
+/turf/open/floor/rogue/tile,
+/area/rogue/indoors/town/church/chapel/grim)
 "peG" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f"
@@ -126378,6 +126388,9 @@
 	},
 /turf/open/floor/rogue/grassyel,
 /area/rogue/outdoors/town/roofs/grim)
+"plU" = (
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "plX" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 8
@@ -126723,7 +126736,7 @@
 	pixel_x = 5;
 	pixel_y = -2
 	},
-/obj/item/rogueweapon/tongs/ancient/decrepit,
+/obj/item/rogueweapon/tongs/aalloy,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/outdoors/beach/forest/hamlet/grim)
 "pnV" = (
@@ -126818,9 +126831,13 @@
 /turf/open/floor/rogue/tile/bluebrick,
 /area/rogue/indoors/town/magician/grim)
 "poK" = (
-/obj/structure/fluff/walldeco/church/line,
-/obj/effect/landmark/start/monk,
-/turf/open/floor/rogue/churchmarble,
+/obj/structure/fluff/walldeco/stone/stone4{
+	pixel_y = -32
+	},
+/obj/structure/stairs{
+	dir = 4
+	},
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "poO" = (
 /obj/structure/fluff/railing/border/west{
@@ -129522,7 +129539,7 @@
 /obj/structure/rack/rogue{
 	pixel_y = 8
 	},
-/obj/item/rogueweapon/pick/ancient/decrepit,
+/obj/item/rogueweapon/pick/aalloy,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/beach/forest/hamlet/grim)
 "pEv" = (
@@ -129611,7 +129628,7 @@
 "pFa" = (
 /obj/structure/stationary_bell{
 	density = 0;
-	name = "Broken Call"
+	name = "The Ten's Call"
 	},
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f"
@@ -129927,7 +129944,7 @@
 /area/rogue/indoors/town/garrison/grim)
 "pGX" = (
 /obj/structure/table/wood/long_table/mid/alt,
-/obj/item/reagent_containers/glass/cup/decrepitmug,
+/obj/item/reagent_containers/glass/cup/aalloymug,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/taricheamanor)
 "pGY" = (
@@ -131446,8 +131463,8 @@
 /area/rogue/indoors/town/garrison/grim)
 "pPH" = (
 /obj/structure/table/wood/fancy,
-/obj/item/cooking/platter/decrepit,
-/obj/item/kitchen/fork/decrepit,
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/licharena/grim)
 "pPK" = (
@@ -132167,10 +132184,6 @@
 /obj/structure/spider/stickyweb,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/exposed/under/sewer/grim)
-"pUl" = (
-/mob/living/carbon/human/species/lizardfolk/psy_vault_guard,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/his_vault/one)
 "pUo" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/bigrat/gethsmane,
 /turf/open/floor/rogue/twig,
@@ -132622,6 +132635,16 @@
 /obj/structure/fluff/statue/gargoyle,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/underdark/north/grim)
+"pWW" = (
+/obj/structure/fluff/psycross/astrata/golden{
+	layer = 3.9
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/church/chapel/grim)
 "pWY" = (
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/mountains/decap/grim)
@@ -132953,7 +132976,7 @@
 /area/rogue/indoors/town/manor/grim)
 "pYV" = (
 /obj/effect/decal/remains/human,
-/obj/item/rogueweapon/pick/ancient/decrepit{
+/obj/item/rogueweapon/pick/aalloy{
 	max_integrity = 20;
 	pixel_x = 12;
 	pixel_y = -7
@@ -133405,18 +133428,15 @@
 /area/rogue/outdoors/woods/grim/northeast/wardenscheckpoint)
 "qbS" = (
 /obj/structure/flora/roguegrass,
-/obj/item/clothing/neck/roguetown/chaincoif/ancient/decrepit{
+/obj/item/clothing/neck/roguetown/chaincoif/iron/aalloy{
 	pixel_x = -3;
 	pixel_y = 3
 	},
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/beach/forest/hamlet/grim)
 "qbT" = (
-/obj/effect/landmark/start/templar,
-/obj/structure/fluff/walldeco/church/line{
-	dir = 8
-	},
-/turf/open/floor/rogue/churchmarble,
+/obj/structure/fluff/railing/corner/south_west,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "qbV" = (
 /obj/structure/flora/roguegrass/bush/wall,
@@ -134037,13 +134057,13 @@
 	pixel_x = 16;
 	pixel_y = -11
 	},
-/obj/item/cooking/platter/decrepit,
-/obj/item/kitchen/fork/decrepit,
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/under/cave/licharena/grim)
 "qfV" = (
 /obj/machinery/light/rogue/hearth,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /obj/structure/fluff/walldeco/church/line{
 	dir = 1
 	},
@@ -134447,10 +134467,10 @@
 /area/rogue/indoors/town/tavern/grim)
 "qii" = (
 /obj/structure/fluff/railing/border{
-	dir = 5
+	dir = 4
 	},
-/turf/open/floor/rogue/churchmarble,
-/area/rogue/indoors/town/church/chapel/grim)
+/turf/open/floor/rogue/grass,
+/area/rogue/outdoors/town/grim)
 "qij" = (
 /turf/closed/wall/mineral/rogue/pipe/corners/eight,
 /area/rogue/outdoors/exposed/under/sewer/grim)
@@ -134608,17 +134628,16 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/woods/grim/south)
 "qja" = (
-/obj/structure/table/church/end,
 /obj/item/candle/candlestick/gold/lit{
-	pixel_y = 23;
-	sellprice = 0;
-	desc = "A wick repeatedly dipped into melted beespiderwax to form a candle. This one has the seal of the Church, making it illegal and worthless to sell."
+	pixel_x = 4;
+	pixel_y = 12
 	},
-/obj/item/handheld_bell{
-	pixel_x = -14;
-	pixel_y = 9
+/obj/structure/table/church/end,
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
 	},
-/turf/open/floor/rogue/concrete,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "qjg" = (
 /obj/effect/decal/mossy{
@@ -135878,11 +135897,16 @@
 /area/rogue/outdoors/town/grim)
 "qqB" = (
 /obj/structure/fluff/walldeco/church/line,
+/obj/structure/fluff/statue/astrata/gold{
+	pixel_x = -18;
+	pixel_y = 11
+	},
+/obj/structure/table/finestone,
 /turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "qqH" = (
 /obj/structure/fluff/railing/border/north,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/grimspyre)
 "qqJ" = (
@@ -136222,9 +136246,10 @@
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "qsp" = (
-/obj/structure/flora/ausbushes/brflowers,
-/obj/structure/flora/roguegrass,
-/obj/structure/flora/roguegrass/bush/wall/tall,
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/obj/structure/fluff/railing/corner/north_east,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/town/grim)
 "qsq" = (
@@ -136327,11 +136352,13 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/grimspyre)
 "qsR" = (
-/obj/effect/decal/edge_corner{
-	color = "#3f3f3f";
-	dir = 8
+/obj/structure/fluff/walldeco/church/line,
+/obj/effect/landmark/start/monk,
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "qsS" = (
 /obj/effect/landmark/events/deadite_animal_migration_point{
@@ -136543,7 +136570,7 @@
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/water_temple/one)
 "quQ" = (
-/obj/item/roguestatue/decrepit,
+/obj/item/roguestatue/aalloy,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/grim)
 "quT" = (
@@ -136738,10 +136765,12 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/town/grim)
 "qvR" = (
-/obj/structure/table/church,
-/obj/machinery/light/rogue/candle/floorcandle,
-/turf/open/floor/rogue/concrete,
-/area/rogue/indoors/town/church/chapel/grim)
+/obj/machinery/light/rogue/firebowl/church,
+/obj/structure/fluff/walldeco/church/line{
+	dir = 4
+	},
+/turf/open/floor/rogue/church,
+/area/rogue/outdoors/town/grim)
 "qvT" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f";
@@ -137471,8 +137500,8 @@
 	pixel_x = -15;
 	pixel_y = -10
 	},
-/obj/item/reagent_containers/glass/bowl/decrepit,
-/obj/item/kitchen/spoon/decrepit,
+/obj/item/reagent_containers/glass/bowl/aalloy,
+/obj/item/kitchen/spoon/aalloy,
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/under/cave/licharena/grim)
 "qAI" = (
@@ -137749,7 +137778,7 @@
 /turf/open/floor/rogue/tile/brownbrick/browner,
 /area/rogue/indoors/town/magician/grim)
 "qCr" = (
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit,
+/obj/item/rogueweapon/huntingknife/idagger/adagger,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/shelter)
 "qCs" = (
@@ -139106,8 +139135,8 @@
 /obj/structure/rack/rogue{
 	pixel_y = 8
 	},
-/obj/item/rogueweapon/hammer/ancient/decrepit,
-/obj/item/rogueweapon/tongs/ancient/decrepit,
+/obj/item/rogueweapon/hammer/aalloy,
+/obj/item/rogueweapon/tongs/aalloy,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/grim)
 "qLr" = (
@@ -140164,7 +140193,7 @@
 "qSp" = (
 /obj/structure/closet/dirthole/closed/loot,
 /obj/structure/gravemarker,
-/obj/item/clothing/head/roguetown/helmet/kettle/ancient/decrepit{
+/obj/item/clothing/head/roguetown/helmet/kettle/aalloy{
 	pixel_x = 10;
 	pixel_y = 9
 	},
@@ -140725,7 +140754,7 @@
 /area/rogue/outdoors/exposed/under/sewer/grim)
 "qVH" = (
 /obj/structure/table/wood/poor,
-/obj/item/reagent_containers/glass/cup/decrepitmug{
+/obj/item/reagent_containers/glass/cup/aalloymug{
 	pixel_x = 2;
 	pixel_y = 10
 	},
@@ -141095,7 +141124,7 @@
 	dir = 10
 	},
 /obj/machinery/light/rogue/hearth,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/exposed/under/sewer/grim)
 "qXN" = (
@@ -141677,7 +141706,7 @@
 	},
 /obj/structure/rack/rogue/shelf/big,
 /obj/structure/rack/rogue/shelf,
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarmead{
+/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrmead{
 	pixel_x = 5;
 	pixel_y = 24
 	},
@@ -141847,7 +141876,7 @@
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/water_temple/three)
 "rcI" = (
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "rcJ" = (
@@ -142352,14 +142381,8 @@
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/water_temple/one)
 "rgr" = (
-/obj/effect/decal/edge_corner{
-	color = "#3f3f3f";
-	dir = 8
-	},
-/obj/structure/fluff/railing/border{
-	dir = 6
-	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/structure/fluff/railing/corner/north_east,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "rgs" = (
 /obj/structure/vine,
@@ -142706,10 +142729,10 @@
 /area/rogue/outdoors/town/grim)
 "riO" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/hoe/decrepit,
-/obj/item/rogueweapon/sickle/decrepit,
-/obj/item/rogueweapon/thresher/decrepit,
-/obj/item/rogueweapon/shovel/decrepit,
+/obj/item/rogueweapon/hoe/aalloy,
+/obj/item/rogueweapon/sickle/aalloy,
+/obj/item/rogueweapon/thresher/aalloy,
+/obj/item/rogueweapon/shovel/aalloy,
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f";
 	dir = 1
@@ -143402,7 +143425,7 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/mazedungeon)
 "rnu" = (
-/obj/item/rogueweapon/hoe/decrepit,
+/obj/item/rogueweapon/hoe/aalloy,
 /obj/structure/rack/rogue,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/underdark/grim)
@@ -143533,7 +143556,7 @@
 	pixel_x = -12;
 	pixel_y = 8
 	},
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice{
+/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrrice{
 	pixel_x = 9;
 	pixel_y = 21
 	},
@@ -144003,8 +144026,8 @@
 "rrk" = (
 /obj/structure/closet/crate/roguecloset/inn,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
-/obj/item/clothing/suit/roguetown/armor/plate/cuirass/ancient/decrepit,
-/obj/item/clothing/under/roguetown/chainlegs/kilt/ancient/decrepit,
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/aalloy,
+/obj/item/clothing/under/roguetown/chainlegs/kilt/aalloy,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/goblinfort)
 "rrn" = (
@@ -144379,8 +144402,8 @@
 /area/rogue/indoors/inq/chapel)
 "rtO" = (
 /obj/structure/mannequin,
-/obj/item/clothing/head/roguetown/helmet/heavy/ancient/decrepit,
-/obj/item/clothing/under/roguetown/platelegs/ancient/decrepit,
+/obj/item/clothing/head/roguetown/helmet/heavy/aalloy,
+/obj/item/clothing/under/roguetown/platelegs/aalloy,
 /obj/structure/fluff/railing/corner,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
@@ -144545,12 +144568,12 @@
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "rvd" = (
-/obj/structure/fluff/railing/border/west,
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
 	dir = 5
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/structure/fluff/railing/corner,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "rve" = (
 /obj/structure/stairs{
@@ -144669,7 +144692,7 @@
 /obj/effect/decal/cobbleedge{
 	dir = 5
 	},
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "rvz" = (
@@ -145210,7 +145233,7 @@
 	},
 /obj/structure/fluff/railing/corner/south_west,
 /obj/structure/rack/rogue/shelf,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit{
+/obj/item/reagent_containers/glass/bucket/pot/aalloy{
 	pixel_x = 0;
 	pixel_y = 40
 	},
@@ -146574,10 +146597,11 @@
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/outdoors/town/roofs/grim)
 "rHo" = (
-/obj/structure/fluff/railing/border{
+/obj/structure/fluff/walldeco/church/line,
+/obj/structure/fluff/railing/border/west{
 	dir = 9
 	},
-/turf/open/floor/rogue/hexstone,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "rHq" = (
 /obj/effect/decal/cobbleedge{
@@ -147675,16 +147699,6 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/orcdungeon)
-"rOM" = (
-/obj/structure/fluff/railing/border{
-	dir = 1
-	},
-/obj/structure/haybale{
-	pixel_x = 0;
-	pixel_y = -4
-	},
-/turf/open/floor/rogue/hay,
-/area/rogue/outdoors/exposed/town/keep/grim)
 "rOP" = (
 /obj/structure/barricade/crude/snow,
 /turf/closed/wall/mineral/rogue/wooddark/vertical,
@@ -148184,6 +148198,15 @@
 	},
 /turf/open/floor/rogue/woodturned,
 /area/rogue/under/underdark/grim)
+"rRQ" = (
+/obj/effect/decal/mossy{
+	dir = 1
+	},
+/obj/effect/decal/mossy{
+	dir = 4
+	},
+/turf/open/floor/rogue/hay,
+/area/rogue/indoors/town/grim)
 "rRR" = (
 /obj/structure/fluff/railing/border{
 	dir = 5
@@ -148198,7 +148221,7 @@
 "rRX" = (
 /obj/machinery/light/rogue/hearth,
 /obj/machinery/light/rogue/oven/east,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/dukecourt/grim)
 "rSc" = (
@@ -148270,7 +148293,7 @@
 "rSz" = (
 /obj/machinery/light/rogue/hearth,
 /obj/machinery/light/rogue/oven/south,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/indoors/shelter)
 "rSB" = (
@@ -149416,15 +149439,15 @@
 /area/rogue/indoors/town/tavern/grim)
 "rZH" = (
 /obj/structure/closet/crate/roguecloset/dark,
-/obj/item/kitchen/spoon/decrepit,
-/obj/item/kitchen/spoon/decrepit,
-/obj/item/kitchen/spoon/decrepit,
-/obj/item/kitchen/spoon/decrepit,
-/obj/item/kitchen/spoon/decrepit,
-/obj/item/kitchen/fork/decrepit,
-/obj/item/kitchen/fork/decrepit,
-/obj/item/kitchen/fork/decrepit,
-/obj/item/kitchen/fork/decrepit,
+/obj/item/kitchen/spoon/aalloy,
+/obj/item/kitchen/spoon/aalloy,
+/obj/item/kitchen/spoon/aalloy,
+/obj/item/kitchen/spoon/aalloy,
+/obj/item/kitchen/spoon/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/kitchen/fork/aalloy,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/grim)
 "rZI" = (
@@ -149801,8 +149824,8 @@
 "sbA" = (
 /obj/effect/decal/cleanable/blood/old,
 /obj/structure/table/wood/large_table/north_east,
-/obj/item/roguecoin/psila/pile,
-/obj/item/roguecoin/psila/pile/rich,
+/obj/item/roguecoin/aalloy/pile,
+/obj/item/roguecoin/aalloy/pile/rich,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/licharena/bossroom/grim)
 "sbC" = (
@@ -149936,7 +149959,7 @@
 	color = "#3f3f3f";
 	dir = 4
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "scn" = (
 /obj/machinery/light/rogue/torchholder{
@@ -150586,8 +150609,8 @@
 /area/rogue/outdoors/beach/forest/north/grim)
 "sgg" = (
 /obj/structure/mannequin,
-/obj/item/clothing/suit/roguetown/armor/plate/ancient/decrepit,
-/obj/item/clothing/mask/rogue/facemask/ancient/decrepit,
+/obj/item/clothing/suit/roguetown/armor/plate/aalloy,
+/obj/item/clothing/mask/rogue/facemask/aalloy,
 /obj/structure/fluff/railing/corner/north_east,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
@@ -151766,7 +151789,7 @@
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f"
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel/grim)
 "sni" = (
 /obj/effect/decal/edge{
@@ -152642,11 +152665,13 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cavewet/bogcaves/west)
 "srO" = (
-/obj/structure/stairs,
 /obj/structure/fluff/railing/border{
 	dir = 4
 	},
-/turf/open/floor/rogue/church,
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel/grim)
 "srQ" = (
 /obj/effect/decal/remains/human,
@@ -152772,7 +152797,7 @@
 "ssA" = (
 /obj/structure/table/wood/long_table,
 /obj/machinery/light/rogue/candle,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/magician/grim)
 "ssF" = (
@@ -153824,30 +153849,10 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town/garrison/grim)
 "syr" = (
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 8
-	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f"
-	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 4
-	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 1
-	},
-/obj/structure/roguemachine/scomm/r{
-	pixel_x = 32;
-	pixel_y = 0;
-	scom_tag = "Chapel - Main Hall"
-	},
-/obj/structure/fluff/railing/border{
-	dir = 5
-	},
-/turf/open/floor/rogue/tile,
+/obj/structure/fluff/walldeco/church/line,
+/obj/effect/landmark/start/sexton,
+/obj/structure/fluff/railing/corner/north_east,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "sys" = (
 /obj/structure/table/wood/long_table{
@@ -154551,7 +154556,7 @@
 /area/rogue/indoors/shelter)
 "sCs" = (
 /obj/structure/closet/crate/chest/old_crate,
-/obj/item/cooking/platter/decrepit,
+/obj/item/cooking/platter/aalloy,
 /obj/item/reagent_containers/glass/cup/wooden,
 /obj/item/reagent_containers/glass/cup/wooden,
 /obj/item/reagent_containers/glass/cup/wooden,
@@ -154587,11 +154592,8 @@
 /turf/open/transparent/openspace,
 /area/rogue/under/cave/grimspyre)
 "sCD" = (
-/obj/structure/stairs,
-/obj/structure/fluff/railing/border{
-	dir = 10
-	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/structure/fluff/railing/corner,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "sCR" = (
 /obj/structure/flora/roguegrass/herb/random,
@@ -154738,10 +154740,6 @@
 	},
 /turf/open/floor/rogue/carpet,
 /area/rogue/indoors/town/magician/grim)
-"sDF" = (
-/obj/structure/roguemachine/stockpile,
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/shop)
 "sDG" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f";
@@ -154971,7 +154969,7 @@
 "sEY" = (
 /obj/structure/table/wood/poor,
 /obj/structure/rack/rogue/shelf/notdense,
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit,
+/obj/item/rogueweapon/huntingknife/idagger/adagger,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/underdark/grim)
 "sFg" = (
@@ -155366,7 +155364,7 @@
 /obj/effect/decal/cleanable/dirt/cobweb{
 	dir = 4
 	},
-/obj/item/roguecoin/psila,
+/obj/item/roguecoin/aalloy,
 /obj/structure/fluff/walldeco/med6{
 	pixel_x = -32
 	},
@@ -155789,7 +155787,7 @@
 	pixel_x = 0;
 	pixel_y = 9
 	},
-/turf/open/floor/rogue/blocks,
+/turf/open/floor/rogue/church,
 /area/rogue/outdoors/town/grim)
 "sKx" = (
 /obj/item/kitchen/spoon,
@@ -156202,7 +156200,7 @@
 	pixel_x = -5;
 	pixel_y = 32
 	},
-/obj/item/rogueweapon/hammer/ancient/decrepit{
+/obj/item/rogueweapon/hammer/aalloy{
 	pixel_x = 3;
 	pixel_y = 31
 	},
@@ -156318,7 +156316,7 @@
 /area/rogue/under/cave/licharena/bossroom/grim)
 "sNT" = (
 /obj/structure/chair/stool/rogue,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/chapel/grim)
 "sNV" = (
 /obj/structure/chair/stool/rogue,
@@ -157822,6 +157820,12 @@
 /obj/effect/spawner/lootdrop/roguetown/sewers,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/underdark/north/grim)
+"sWP" = (
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/open/floor/rogue/church,
+/area/rogue/indoors/town/church/chapel/grim)
 "sWQ" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -157954,7 +157958,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault/puzzle)
 "sXP" = (
-/obj/item/clothing/under/roguetown/chainlegs/kilt/ancient/decrepit,
+/obj/item/clothing/under/roguetown/chainlegs/kilt/aalloy,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/grim/hamlet)
 "sXQ" = (
@@ -158287,6 +158291,13 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/grim)
+"tau" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/turf/open/floor/rogue/tile,
+/area/rogue/indoors/town/church/chapel/grim)
 "tav" = (
 /obj/structure/mineral_door/wood/fancywood{
 	locked = 1;
@@ -158660,7 +158671,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "tcH" = (
-/obj/item/ammo_casing/caseless/rogue/heavy_bolt/ancient{
+/obj/item/ammo_casing/caseless/rogue/heavy_bolt/paalloy{
 	pixel_x = -9;
 	pixel_y = 9
 	},
@@ -158858,7 +158869,7 @@
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f"
 	},
-/obj/item/rogueweapon/hoe/decrepit,
+/obj/item/rogueweapon/hoe/aalloy,
 /turf/open/floor/rogue/tile/bluebrick,
 /area/rogue/outdoors/town/roofs/grim)
 "tdV" = (
@@ -159068,7 +159079,18 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/indoors/town/grim)
 "tfv" = (
-/obj/structure/fluff/psycross/copper,
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "tfy" = (
@@ -159205,9 +159227,16 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/dwarfin/grim)
 "tgM" = (
-/obj/machinery/light/rogue/chand,
-/turf/open/transparent/openspace,
-/area/rogue/indoors/town/church/chapel/grim)
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/obj/structure/fluff/signage{
+	name = "GRAVEYARD - SOUTHWEST";
+	pixel_x = -2;
+	pixel_y = 10
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/outdoors/town/grim)
 "tgN" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -159627,7 +159656,7 @@
 /obj/item/natural/bundle/bone/full,
 /obj/item/natural/bundle/bone/full,
 /obj/effect/spawner/lootdrop/general_loot_low,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault/four)
 "tjc" = (
@@ -159643,7 +159672,9 @@
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/structure/fluff/wallclock/r,
+/obj/structure/roguemachine/mail/r{
+	mailtag = "Church Upper Cathedral"
+	},
 /turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "tji" = (
@@ -159941,7 +159972,6 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/indoors/cave/central)
 "tlt" = (
-/obj/structure/fluff/walldeco/church/line,
 /obj/structure/roguemachine/atm{
 	pixel_x = null
 	},
@@ -160495,7 +160525,7 @@
 /area/rogue/indoors/cave/central)
 "tos" = (
 /obj/effect/decal/remains/human,
-/obj/item/rogueweapon/pick/ancient/decrepit,
+/obj/item/rogueweapon/pick/aalloy,
 /obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/dukecourt/grim)
@@ -160632,7 +160662,7 @@
 /area/rogue/under/cave/orcdungeon)
 "tpe" = (
 /obj/structure/table/church,
-/obj/item/quiver/bolt/heavy/ancient{
+/obj/item/quiver/bolt/heavy/paalloy{
 	pixel_x = 27;
 	pixel_y = 10
 	},
@@ -160999,7 +161029,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/mountains/decap/stepbelow)
 "trK" = (
-/obj/item/rogueweapon/stoneaxe/woodcut/ancient{
+/obj/item/rogueweapon/stoneaxe/woodcut/steel/paaxe{
 	pixel_x = 1;
 	pixel_y = -8
 	},
@@ -161213,7 +161243,7 @@
 /area/rogue/under/cave/grimspyre)
 "tti" = (
 /obj/structure/table/wood/large_table/north_east,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/shelter/bog/skeletonfort/grim)
 "ttj" = (
@@ -161456,6 +161486,9 @@
 /obj/structure/mineral_door/wood/deadbolt{
 	dir = 4;
 	name = "confessions"
+	},
+/obj/structure/fluff/walldeco/church/line{
+	dir = 8
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/chapel/grim)
@@ -162460,7 +162493,7 @@
 /area/rogue/indoors/cave/bog)
 "tAj" = (
 /obj/structure/table/wood/poor,
-/obj/item/rogueweapon/hammer/ancient/decrepit{
+/obj/item/rogueweapon/hammer/aalloy{
 	pixel_x = 0;
 	pixel_y = 2
 	},
@@ -163441,10 +163474,10 @@
 /obj/effect/decal/cobbleedge{
 	dir = 10
 	},
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/structure/dungeontool/mover{
 	dir = 8
 	},
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault/four)
 "tGz" = (
@@ -163829,25 +163862,7 @@
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/town/grim)
 "tIC" = (
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 8
-	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f"
-	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 4
-	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 1
-	},
-/obj/structure/roguemachine/scomm{
-	scom_tag = "Cathedral - Noccite Study"
-	},
-/turf/open/floor/rogue/tile,
+/turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/church/chapel/grim)
 "tID" = (
 /obj/structure/fluff/walldeco/flower{
@@ -164583,7 +164598,7 @@
 	pixel_y = -25
 	},
 /obj/structure/table/wood/poor,
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit{
+/obj/item/rogueweapon/huntingknife/idagger/adagger{
 	pixel_x = -6;
 	pixel_y = 9
 	},
@@ -164595,7 +164610,7 @@
 	pixel_x = -4;
 	pixel_y = -3
 	},
-/obj/item/reagent_containers/glass/bucket/pot/decrepit{
+/obj/item/reagent_containers/glass/bucket/pot/aalloy{
 	pixel_x = 0;
 	pixel_y = -22
 	},
@@ -165492,7 +165507,7 @@
 	icon_state = "cobbleedge-sread"
 	},
 /obj/machinery/light/rogue/hearth,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "tRQ" = (
@@ -166313,7 +166328,7 @@
 /turf/closed/wall/mineral/rogue/stone,
 /area/rogue/under/cave/spider/grim)
 "tXa" = (
-/obj/item/clothing/neck/roguetown/chaincoif/ancient/decrepit,
+/obj/item/clothing/neck/roguetown/chaincoif/iron/aalloy,
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/shelter)
@@ -166333,7 +166348,7 @@
 /area/rogue/under/cave/goblinfort)
 "tXe" = (
 /obj/structure/table/church/end,
-/obj/item/clothing/neck/roguetown/psicross/ancient/decrepit{
+/obj/item/clothing/neck/roguetown/psicross/aalloy{
 	pixel_y = 9
 	},
 /turf/open/floor/rogue/cobble/mossy,
@@ -166455,7 +166470,7 @@
 /obj/machinery/light/rogue/hearth{
 	pixel_y = 8
 	},
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter)
 "tXJ" = (
@@ -166902,7 +166917,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/manor/grim)
 "uaK" = (
-/obj/item/clothing/neck/roguetown/psicross/inhumen/ancient/decrepit,
+/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains/grim)
 "uaM" = (
@@ -167181,7 +167196,7 @@
 /obj/machinery/light/rogue/hearth{
 	pixel_y = 8
 	},
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter)
 "ucp" = (
@@ -168112,9 +168127,11 @@
 /turf/closed/wall/mineral/rogue/pipe/corners,
 /area/rogue/outdoors/mountains/decap/stepbelow)
 "uif" = (
-/obj/structure/fluff/railing/corner/north_east,
-/obj/structure/fluff/railing/corner,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/effect/decal/edge_corner{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel/grim)
 "uij" = (
 /obj/machinery/light/rogue/hearth,
@@ -168341,11 +168358,11 @@
 /turf/open/floor/rogue/rooftop/green,
 /area/rogue/outdoors/exposed/town/keep/unbuildable)
 "ujE" = (
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 1
+/obj/structure/fluff/railing/border{
+	dir = 4
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "ujH" = (
 /obj/structure/fluff/walldeco/church/line{
@@ -168614,8 +168631,25 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/magician/grim)
 "ulP" = (
-/obj/structure/bookcase,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/obj/structure/roguemachine/scomm{
+	scom_tag = "Cathedral - Noccite Study"
+	},
+/turf/open/floor/rogue/metal,
 /area/rogue/indoors/town/church/chapel/grim)
 "ulQ" = (
 /turf/open/floor/rogue/blocks/stonered/tiny,
@@ -168881,17 +168915,16 @@
 /turf/open/water/cleanshallow,
 /area/rogue/under/cave/peace/grim)
 "unR" = (
-/obj/structure/table/church,
 /obj/item/candle/candlestick/gold/lit{
-	pixel_y = 23;
-	sellprice = 0;
-	desc = "A wick repeatedly dipped into melted beespiderwax to form a candle. This one has the seal of the Church, making it illegal and worthless to sell."
+	pixel_x = -2;
+	pixel_y = 12
 	},
-/obj/item/book/rogue/bibble{
-	pixel_x = 7;
-	pixel_y = 6
+/obj/structure/table/church,
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
 	},
-/turf/open/floor/rogue/concrete,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "unT" = (
 /obj/structure/fluff/railing/border/west,
@@ -168999,6 +169032,13 @@
 /obj/structure/fluff/railing/fence,
 /turf/open/floor/rogue/ruinedwood/platform,
 /area/rogue/outdoors/town/roofs/grim)
+"uoz" = (
+/obj/structure/fluff/psycross/copper,
+/obj/structure/fluff/walldeco/church/line{
+	dir = 8
+	},
+/turf/open/floor/rogue/church,
+/area/rogue/outdoors/town/grim)
 "uoA" = (
 /obj/structure/rack/rogue/shelf,
 /obj/item/reagent_containers/glass/bottle/rogue/redwine{
@@ -170158,6 +170198,15 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/inq/chapel)
+"uvf" = (
+/obj/structure/vine,
+/obj/structure/mineral_door/wood/donjon{
+	dir = 8;
+	locked = 1;
+	lockid = "inquisition"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/his_vault)
 "uvg" = (
 /obj/machinery/light/rogue/candle,
 /obj/structure/rack/rogue/shelf/big,
@@ -171260,11 +171309,8 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/water_temple/one)
 "uBT" = (
-/obj/structure/fluff/psycross/copper{
-	pixel_y = 16
-	},
-/turf/open/floor/rogue/grass,
-/area/rogue/outdoors/town/grim)
+/turf/open/floor/carpet/royalblack,
+/area/rogue/indoors/town/church/chapel/grim)
 "uBU" = (
 /obj/item/roguestatue/silver{
 	pixel_y = 11
@@ -171511,7 +171557,7 @@
 /obj/machinery/light/rogue/oven/west,
 /obj/machinery/light/rogue/hearth,
 /obj/structure/rack/rogue/shelf,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/indoors/shelter)
 "uDz" = (
@@ -171691,9 +171737,9 @@
 /area/rogue/indoors/town/grim)
 "uEr" = (
 /obj/structure/mannequin,
-/obj/item/clothing/suit/roguetown/armor/plate/ancient/decrepit,
-/obj/item/clothing/under/roguetown/platelegs/ancient/decrepit,
-/obj/item/clothing/head/roguetown/helmet/heavy/ancient/decrepit,
+/obj/item/clothing/suit/roguetown/armor/plate/aalloy,
+/obj/item/clothing/under/roguetown/platelegs/aalloy,
+/obj/item/clothing/head/roguetown/helmet/heavy/aalloy,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "uEt" = (
@@ -172520,7 +172566,7 @@
 /area/rogue/outdoors/beach/south/grim)
 "uJd" = (
 /obj/effect/decal/cleanable/blood/drip,
-/obj/item/ammo_casing/caseless/rogue/heavy_bolt/ancient{
+/obj/item/ammo_casing/caseless/rogue/heavy_bolt/paalloy{
 	pixel_x = 15;
 	pixel_y = 12
 	},
@@ -172826,8 +172872,8 @@
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/outdoors/town/roofs/grim)
 "uKJ" = (
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/structure/chair/stool/rogue,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "uKM" = (
@@ -172964,7 +173010,7 @@
 "uLp" = (
 /obj/machinery/light/rogue/oven/west,
 /obj/machinery/light/rogue/hearth,
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/grim)
 "uLq" = (
@@ -174479,6 +174525,27 @@
 /obj/effect/decal/wood/herringbone2,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/indoors/inq/office)
+"uTK" = (
+/obj/structure/roguemachine/scomm/l{
+	scom_tag = "Chapel - Upper Halls East"
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/turf/open/floor/rogue/metal,
+/area/rogue/indoors/town/church/chapel/grim)
 "uTL" = (
 /obj/structure/table/wood/large_table,
 /obj/item/hair_dye_cream,
@@ -174751,16 +174818,22 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/manor/grim)
 "uVU" = (
-/obj/item/clothing/suit/roguetown/armor/chainmail/ancient/decrepit{
+/obj/item/clothing/suit/roguetown/armor/chainmail/aalloy{
 	pixel_x = -10;
 	pixel_y = -9
 	},
-/obj/item/clothing/shoes/roguetown/boots/ancient/decrepit{
+/obj/item/clothing/shoes/roguetown/boots/aalloy{
 	pixel_x = 6;
 	pixel_y = -14
 	},
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/beach/forest/hamlet/grim)
+"uVV" = (
+/obj/machinery/light/rogue/candle/r,
+/turf/open/floor/rogue/churchrough{
+	density = 1
+	},
+/area/rogue/indoors/town/church/chapel/grim)
 "uVY" = (
 /turf/open/floor/rogue/rooftop/green{
 	dir = 4
@@ -174996,7 +175069,7 @@
 	pixel_y = 31
 	},
 /obj/structure/table/church/m,
-/obj/item/clothing/neck/roguetown/psicross/ancient/decrepit{
+/obj/item/clothing/neck/roguetown/psicross/aalloy{
 	pixel_y = 9
 	},
 /turf/open/floor/rogue/cobble/mossy,
@@ -175125,6 +175198,13 @@
 	},
 /turf/open/floor/rogue/tile/bluebrick,
 /area/rogue/outdoors/town/roofs/grim)
+"uXV" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/turf/open/floor/rogue/tile,
+/area/rogue/indoors/town/church/chapel/grim)
 "uYc" = (
 /obj/structure/dungeontool/mover{
 	dir = 4
@@ -175454,24 +175534,6 @@
 	},
 /turf/open/floor/rogue/herringbone,
 /area/rogue/indoors/inq/basement)
-"vax" = (
-/obj/structure/fluff/railing/wood,
-/obj/effect/decal/mossy,
-/obj/effect/decal/cobble/mossy{
-	dir = 5
-	},
-/obj/effect/decal/mossy{
-	dir = 8
-	},
-/obj/effect/decal/mossy{
-	dir = 8
-	},
-/obj/structure/haybale{
-	pixel_x = 0;
-	pixel_y = 11
-	},
-/turf/open/floor/rogue/hay,
-/area/rogue/indoors/town/grim)
 "vaz" = (
 /obj/structure/roguerock,
 /turf/open/floor/rogue/dirt,
@@ -175821,6 +175883,12 @@
 /obj/machinery/light/rogue/campfire/densefire,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/rtfield/grim/south)
+"vcS" = (
+/obj/structure/altar,
+/turf/open/floor/rogue/churchrough{
+	density = 1
+	},
+/area/rogue/indoors/town/church/chapel/grim)
 "vcU" = (
 /obj/item/natural/stone{
 	pixel_x = 6;
@@ -175875,18 +175943,18 @@
 /area/rogue/outdoors/town/roofs/grim)
 "vdj" = (
 /obj/structure/closet/crate/roguecloset/dark,
-/obj/item/kitchen/fork/decrepit,
-/obj/item/kitchen/fork/decrepit,
-/obj/item/kitchen/fork/decrepit,
-/obj/item/kitchen/fork/decrepit,
-/obj/item/kitchen/fork/decrepit,
-/obj/item/kitchen/fork/decrepit,
-/obj/item/kitchen/spoon/decrepit,
-/obj/item/kitchen/spoon/decrepit,
-/obj/item/kitchen/spoon/decrepit,
-/obj/item/kitchen/spoon/decrepit,
-/obj/item/kitchen/spoon/decrepit,
-/obj/item/kitchen/spoon/decrepit,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/kitchen/spoon/aalloy,
+/obj/item/kitchen/spoon/aalloy,
+/obj/item/kitchen/spoon/aalloy,
+/obj/item/kitchen/spoon/aalloy,
+/obj/item/kitchen/spoon/aalloy,
+/obj/item/kitchen/spoon/aalloy,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/grim)
 "vdk" = (
@@ -176129,8 +176197,11 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/grim/hamlet)
 "veD" = (
-/obj/structure/fluff/walldeco/church/line,
-/obj/machinery/light/rogue/torchholder/r,
+/obj/structure/mineral_door/wood/donjon/stone{
+	locked = 1;
+	lockid = "church";
+	name = "Cathedral Cellarage"
+	},
 /turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "veE" = (
@@ -176167,8 +176238,8 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/basement/grim)
 "veI" = (
-/obj/structure/fluff/walldeco/psybanner/astrata/red,
-/turf/closed/wall/mineral/rogue/decostone,
+/obj/structure/fluff/psycross/copper,
+/turf/open/floor/rogue/church,
 /area/rogue/outdoors/town/grim)
 "veL" = (
 /obj/item/natural/ash,
@@ -176370,8 +176441,8 @@
 /area/rogue/under/cave/goblinfort)
 "vfO" = (
 /obj/structure/closet/crate/chest/old_crate,
-/obj/item/clothing/gloves/roguetown/plate/ancient/decrepit,
-/obj/item/clothing/neck/roguetown/gorget/ancient/decrepit,
+/obj/item/clothing/gloves/roguetown/plate/aalloy,
+/obj/item/clothing/neck/roguetown/gorget/aalloy,
 /turf/open/floor/rogue/metal{
 	icon_state = "plating2"
 	},
@@ -176631,11 +176702,11 @@
 /area/rogue/under/cave/his_vault)
 "vhB" = (
 /obj/structure/mannequin,
-/obj/item/clothing/suit/roguetown/armor/plate/cuirass/ancient/decrepit,
-/obj/item/clothing/shoes/roguetown/boots/ancient/decrepit,
-/obj/item/clothing/neck/roguetown/gorget/ancient/decrepit,
-/obj/item/clothing/head/roguetown/helmet/heavy/guard/ancient/decrepit,
-/obj/item/clothing/gloves/roguetown/plate/ancient/decrepit,
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/aalloy,
+/obj/item/clothing/shoes/roguetown/boots/aalloy,
+/obj/item/clothing/neck/roguetown/gorget/aalloy,
+/obj/item/clothing/head/roguetown/helmet/heavy/guard/aalloy,
+/obj/item/clothing/gloves/roguetown/plate/aalloy,
 /obj/machinery/light/rogue/candle/off/r,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
@@ -176653,8 +176724,8 @@
 	dir = 8
 	},
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/shovel/decrepit,
-/obj/item/rogueweapon/sickle/decrepit,
+/obj/item/rogueweapon/shovel/aalloy,
+/obj/item/rogueweapon/sickle/aalloy,
 /turf/open/floor/rogue/tile/bluebrick,
 /area/rogue/outdoors/town/roofs/grim)
 "vhF" = (
@@ -177818,7 +177889,7 @@
 "vpa" = (
 /obj/machinery/light/rogue/candle/blue/l,
 /obj/structure/bookcase,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/church/chapel/grim)
 "vpe" = (
 /obj/structure/fermentation_keg/random/beer,
@@ -178063,7 +178134,7 @@
 "vqq" = (
 /obj/structure/stairs,
 /obj/structure/fluff/railing/border/east,
-/turf/open/floor/rogue/wood,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "vqr" = (
 /obj/structure/fluff/railing/wood/east{
@@ -178290,8 +178361,10 @@
 /turf/open/floor/carpet/red,
 /area/rogue/druidsgrove/grim/tree)
 "vrV" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/turf/open/floor/rogue/dirt/road,
+/obj/structure/stairs{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/town/grim)
 "vrW" = (
 /obj/effect/decal/edge{
@@ -179057,6 +179130,16 @@
 /obj/structure/fluff/walldeco/vinez/glow,
 /turf/closed/mineral/random/rogue/med,
 /area/rogue/indoors/cave/central)
+"vxb" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "vxg" = (
 /obj/structure/fluff/railing/border,
 /obj/structure/curtain/blue{
@@ -179722,7 +179805,7 @@
 "vAx" = (
 /obj/structure/table/wood/poor,
 /obj/structure/rack/rogue/shelf,
-/obj/item/rogueweapon/huntingknife/idagger/ancient/decrepit{
+/obj/item/rogueweapon/huntingknife/idagger/adagger{
 	pixel_x = -7;
 	pixel_y = 36
 	},
@@ -181060,7 +181143,7 @@
 /area/rogue/indoors/town/tavern/grim)
 "vIJ" = (
 /obj/structure/closet/crate/chest/wicker,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/shelter/woods/grim/northeast/wardenscheckpoint)
 "vIK" = (
@@ -181874,8 +181957,8 @@
 /area/rogue/outdoors/beach/forest/hamlet/grim)
 "vNj" = (
 /obj/structure/table/wood/long_table,
-/obj/item/rogueweapon/tongs/ancient/decrepit,
-/obj/item/rogueweapon/hammer/ancient/decrepit,
+/obj/item/rogueweapon/tongs/aalloy,
+/obj/item/rogueweapon/hammer/aalloy,
 /obj/machinery/light/rogue/torchholder/c,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter)
@@ -182196,6 +182279,11 @@
 	},
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors)
+"vOH" = (
+/obj/structure/fluff/railing/border/west,
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/tile,
+/area/rogue/indoors/town/church/chapel/grim)
 "vOK" = (
 /obj/structure/fermentation_keg/water{
 	pixel_x = 4;
@@ -182877,7 +182965,7 @@
 "vTc" = (
 /obj/effect/decal/cleanable/blood,
 /obj/structure/mannequin,
-/obj/item/clothing/suit/roguetown/armor/plate/cuirass/ancient/decrepit,
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/aalloy,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "vTg" = (
@@ -182943,7 +183031,7 @@
 /obj/item/natural/bundle/bone/full,
 /obj/item/natural/bundle/bone/full,
 /obj/effect/spawner/lootdrop/general_loot_low,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault/four)
 "vTH" = (
@@ -184082,7 +184170,7 @@
 /area/rogue/indoors/shelter/bog/skeletonfort/grim)
 "wap" = (
 /obj/machinery/light/rogue/hearth,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /obj/machinery/light/rogue/candle/off/r,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
@@ -184233,7 +184321,7 @@
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
 	},
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault/two)
 "wbf" = (
@@ -184720,7 +184808,7 @@
 /area/rogue/indoors/town/magician/grim)
 "wdE" = (
 /obj/machinery/light/rogue/hearth,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/blocks/flipped,
 /area/rogue/outdoors/exposed/under/sewer/grim)
 "wdG" = (
@@ -185385,7 +185473,7 @@
 	dir = 10;
 	icon_state = "cobbleedge-e"
 	},
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault)
 "wih" = (
@@ -185878,6 +185966,12 @@
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/bogmanfort)
+"wlh" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "wlj" = (
 /obj/effect/decal/mossy{
 	dir = 4
@@ -186309,10 +186403,16 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/shelter)
 "wog" = (
-/obj/structure/fluff/walldeco/church/line,
-/obj/structure/fluff/walldeco/church/line,
-/turf/open/floor/rogue/church,
-/area/rogue/indoors/town/church/chapel/grim)
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "woh" = (
 /obj/structure/mineral_door/wood/deadbolt{
 	dir = 1
@@ -186934,7 +187034,7 @@
 	pixel_y = 15;
 	density = 0
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel/grim)
 "wsl" = (
 /obj/effect/decal/cleanable/debris/stony,
@@ -187372,7 +187472,6 @@
 	icon_state = "cobbleedge-w"
 	},
 /obj/structure/flora/roguegrass,
-/mob/living/carbon/human/species/lizardfolk/psy_vault_guard,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault/one)
 "wuX" = (
@@ -188057,14 +188156,18 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/town/roofs/grim)
 "wzx" = (
-/obj/structure/fluff/railing/border/north,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/machinery/light/rogue/candle{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "wzy" = (
-/obj/structure/flora/ausbushes/brflowers,
-/obj/structure/flora/roguegrass,
-/obj/structure/flora/roguegrass/bush/wall/tall,
-/turf/open/floor/rogue/dirt/road,
+/obj/structure/flora/roguegrass/bush,
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/turf/open/floor/rogue/grass,
 /area/rogue/outdoors/town/grim)
 "wzz" = (
 /obj/machinery/light/rogue/candle/off,
@@ -188397,8 +188500,8 @@
 /area/rogue/indoors/town/garrison/grim)
 "wBi" = (
 /obj/structure/table/wood/fancy,
-/obj/item/cooking/platter/decrepit,
-/obj/item/kitchen/fork/decrepit,
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/under/cave/licharena/grim)
 "wBl" = (
@@ -188933,7 +189036,7 @@
 /area/rogue/under/cave/taricheamanor)
 "wEr" = (
 /obj/structure/bookcase/random/religion,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/church/chapel/grim)
 "wEx" = (
 /mob/living/carbon/human/species/skeleton/npc/mediumspread,
@@ -189846,6 +189949,10 @@
 /obj/item/reagent_containers/food/snacks/smallrat,
 /turf/open/floor/rogue/hay,
 /area/rogue/outdoors/exposed/under/sewer/grim)
+"wKs" = (
+/obj/structure/fluff/walldeco/vinez/l,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/outdoors/beach/forest/hamlet/grim)
 "wKu" = (
 /obj/structure/fluff/railing/border/north,
 /obj/structure/fluff/railing/corner/south_west,
@@ -190020,7 +190127,7 @@
 "wLE" = (
 /obj/machinery/light/rogue/hearth,
 /obj/machinery/light/rogue/oven/east,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/dukecourt/grim)
 "wLF" = (
@@ -190195,7 +190302,7 @@
 "wMu" = (
 /obj/structure/table/wood/long_table/right,
 /obj/structure/spider/stickyweb,
-/obj/item/roguecoin/psila,
+/obj/item/roguecoin/aalloy,
 /obj/structure/fluff/walldeco/vinez/offset,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/dukecourt/grim)
@@ -190388,7 +190495,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/under/cave/peace/grim)
 "wNy" = (
-/obj/item/reagent_containers/glass/bucket/pot/decrepit,
+/obj/item/reagent_containers/glass/bucket/pot/aalloy,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/shelter)
 "wND" = (
@@ -191025,7 +191132,7 @@
 	pixel_x = -32
 	},
 /obj/structure/chair/stool/rogue,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/church/chapel/grim)
 "wRE" = (
 /obj/item/roguebin/water/gross{
@@ -191125,7 +191232,7 @@
 	pixel_x = 1;
 	pixel_y = 11
 	},
-/obj/item/reagent_containers/glass/cup/decrepitmug{
+/obj/item/reagent_containers/glass/cup/aalloymug{
 	pixel_x = -9;
 	pixel_y = 2
 	},
@@ -191725,7 +191832,7 @@
 /area/rogue/indoors/town/physician)
 "wVm" = (
 /obj/structure/table/church/m,
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/ancient{
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/paalloy{
 	pixel_x = 5;
 	pixel_y = 10
 	},
@@ -192149,6 +192256,20 @@
 	opacity = 0
 	},
 /area/rogue/outdoors/mountains/grim)
+"wXW" = (
+/obj/structure/fluff/railing/wood,
+/obj/effect/decal/mossy,
+/obj/effect/decal/cobble/mossy{
+	dir = 5
+	},
+/obj/effect/decal/mossy{
+	dir = 8
+	},
+/obj/effect/decal/mossy{
+	dir = 8
+	},
+/turf/open/floor/rogue/hay,
+/area/rogue/indoors/town/grim)
 "wXY" = (
 /obj/item/paint_palette/filled,
 /turf/open/floor/carpet/purple,
@@ -193084,7 +193205,7 @@
 "xcL" = (
 /obj/machinery/light/rogue/oven/west,
 /obj/machinery/light/rogue/hearth,
-/obj/item/cooking/pan/decrepit,
+/obj/item/cooking/pan/aalloy,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/licharena/grim)
 "xcO" = (
@@ -193547,8 +193668,11 @@
 /turf/open/floor/rogue/tile,
 /area/rogue/indoors/shelter/woods/grim/northeast/wardenscheckpoint)
 "xgv" = (
-/obj/structure/flora/ausbushes/ppflowers,
-/obj/structure/flora/roguegrass,
+/obj/structure/fluff/railing/border/west,
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/town/grim)
 "xgx" = (
@@ -193673,16 +193797,15 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/exposed/town/keep/grim)
 "xhg" = (
-/obj/structure/fluff/railing/border/north,
-/obj/structure/fluff/walldeco/psybanner/tennite{
-	pixel_x = 0;
-	pixel_y = -32
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
 	},
-/obj/structure/stairs{
-	dir = 4
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/indoors/town/church/chapel/grim)
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "xhk" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/effect/decal/edge{
@@ -194460,8 +194583,8 @@
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/outdoors/beach/north/grim)
 "xmh" = (
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/structure/dungeontool/mover,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/archer,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault/four)
 "xml" = (
@@ -194790,6 +194913,25 @@
 	},
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/dukecourt/grim)
+"xog" = (
+/obj/structure/rack/rogue/shelf/big{
+	icon_state = "shelf_biggest";
+	pixel_y = 0
+	},
+/obj/item/rogueweapon/pitchfork{
+	pixel_x = -5
+	},
+/obj/item/rogueweapon/shovel,
+/obj/item/rogueweapon/thresher{
+	pixel_y = 5
+	},
+/obj/item/rogueweapon/hoe{
+	pixel_y = -5
+	},
+/obj/item/rogueweapon/sickle,
+/obj/item/rogueweapon/scythe,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/indoors/town/grim)
 "xoh" = (
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/underdark/grim)
@@ -194948,7 +195090,7 @@
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/outdoors/beach/north/grim)
 "xpa" = (
-/obj/item/clothing/suit/roguetown/armor/chainmail/ancient/decrepit,
+/obj/item/clothing/suit/roguetown/armor/chainmail/aalloy,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/grim/hamlet)
 "xpf" = (
@@ -195602,7 +195744,6 @@
 /turf/open/floor/carpet/red,
 /area/rogue/indoors/town/shop)
 "xtd" = (
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/effect/decal/cobbleedge{
 	dir = 10;
 	icon_state = "cobbleedge-w"
@@ -195610,6 +195751,7 @@
 /obj/effect/decal/cobbleedge{
 	icon_state = "cobbleedge-sread"
 	},
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault)
 "xti" = (
@@ -196049,7 +196191,7 @@
 /obj/structure/rack/rogue{
 	density = 0
 	},
-/obj/item/rogueweapon/flail/steel,
+/obj/item/rogueweapon/flail/sflail,
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/garrison/grim)
 "xwm" = (
@@ -196255,14 +196397,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/town/basement/keep/grim)
-"xxt" = (
-/obj/structure/bars{
-	color = "#755f48";
-	max_integrity = 9999;
-	name = "rusted bars"
-	},
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/his_vault/puzzle)
 "xxv" = (
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/underdark/north/grim)
@@ -196623,9 +196757,9 @@
 /area/rogue/under/cave/mazedungeon)
 "xzA" = (
 /obj/structure/table/wood/poor/alt,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /obj/item/rogueweapon/sword/long/broadsword/silver/psy/forgotten,
-/obj/item/roguecoin/psila/pile,
+/obj/item/roguecoin/aalloy/pile,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "xzB" = (
@@ -196973,7 +197107,7 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/peace/grim)
 "xBD" = (
-/obj/item/rogueweapon/pick/ancient/decrepit,
+/obj/item/rogueweapon/pick/aalloy,
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/dukecourt/grim)
@@ -198050,8 +198184,7 @@
 	color = "#3f3f3f";
 	dir = 8
 	},
-/obj/effect/decal/cleanable/paint,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "xHD" = (
 /obj/structure/spider/stickyweb,
@@ -198156,7 +198289,7 @@
 	color = "#3f3f3f";
 	dir = 4
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel/grim)
 "xIm" = (
 /mob/living/carbon/human/species/dwarfskeleton/ambush,
@@ -198263,7 +198396,7 @@
 	pixel_x = -6;
 	pixel_y = 5
 	},
-/obj/item/ammo_casing/caseless/rogue/heavy_bolt/ancient{
+/obj/item/ammo_casing/caseless/rogue/heavy_bolt/paalloy{
 	pixel_x = -19;
 	pixel_y = -3
 	},
@@ -198375,7 +198508,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/indoors/inq/embassy)
 "xJq" = (
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/caster,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault/four)
 "xJt" = (
@@ -199477,7 +199610,7 @@
 	},
 /area/rogue/under/cavewet/bogcaves/central)
 "xQc" = (
-/obj/item/rogueweapon/shield/kite/gold{
+/obj/item/rogueweapon/shield/tower/metal/gold{
 	pixel_x = 5;
 	pixel_y = 4
 	},
@@ -199853,9 +199986,9 @@
 /obj/structure/rack/rogue{
 	density = 0
 	},
-/obj/item/rogueweapon/shovel/decrepit,
-/obj/item/rogueweapon/thresher/decrepit,
-/obj/item/rogueweapon/hoe/decrepit,
+/obj/item/rogueweapon/shovel/aalloy,
+/obj/item/rogueweapon/thresher/aalloy,
+/obj/item/rogueweapon/hoe/aalloy,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/bog/south/grim/se)
 "xSv" = (
@@ -200927,12 +201060,14 @@
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "xZt" = (
-/obj/structure/fluff/railing/border,
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
 	dir = 1
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/obj/structure/stairs{
+	dir = 8
+	},
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "xZw" = (
 /obj/structure/chair/wood/rogue{
@@ -201751,7 +201886,7 @@
 /area/rogue/indoors/town/shop)
 "yet" = (
 /obj/structure/fluff/railing/corner/north_east,
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "yex" = (
 /obj/structure/fluff/railing/fence{
@@ -202295,7 +202430,7 @@
 	color = "#3f3f3f";
 	dir = 1
 	},
-/turf/open/floor/rogue/ruinedwood/spiral,
+/turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/church/chapel/grim)
 "yhZ" = (
 /obj/structure/closet/crate/roguecloset,
@@ -292973,8 +293108,8 @@ pTK
 oAu
 oWN
 bQa
-kwo
-kwo
+pBd
+dGh
 kwo
 kwo
 kwo
@@ -293354,9 +293489,9 @@ kwo
 dGh
 qmS
 dGh
-kwo
-kwo
-kwo
+dGh
+pBd
+dGh
 kwo
 kwo
 kwo
@@ -293737,8 +293872,8 @@ dGh
 hSZ
 dGh
 dGh
-kwo
-kwo
+pBd
+dGh
 kwo
 kwo
 kwo
@@ -294119,8 +294254,8 @@ dGh
 ggy
 dGh
 fOI
-fOI
-kwo
+uvf
+dGh
 kwo
 dGh
 dGh
@@ -296432,7 +296567,7 @@ dGh
 dGh
 mno
 pBd
-bcf
+pBd
 dGh
 dGh
 dqI
@@ -297922,9 +298057,9 @@ kwo
 kwo
 pOB
 cyN
-hFu
-hFu
-hFu
+cyN
+cyN
+cyN
 pAA
 vmK
 pOB
@@ -298341,7 +298476,7 @@ dGh
 eIX
 eIX
 eIX
-bzA
+goS
 pBd
 pCU
 bcf
@@ -299076,7 +299211,7 @@ vYH
 vYH
 kNO
 nwz
-ajZ
+enr
 eKh
 iNp
 oAu
@@ -299870,7 +300005,7 @@ pBd
 ssH
 pBd
 pBd
-bNi
+vwp
 pCU
 bcf
 dGh
@@ -300203,15 +300338,15 @@ ndf
 ndf
 wmz
 fMd
-irz
+fMd
 jUe
 aWH
 vmK
 vmK
 pAA
-xxt
-hFu
-hFu
+cyN
+cyN
+cyN
 cyN
 pOB
 pOB
@@ -300219,9 +300354,9 @@ lmh
 lmh
 lmh
 cyN
-hFu
-hFu
-hFu
+cyN
+cyN
+cyN
 pAA
 pOB
 mtA
@@ -306317,7 +306452,7 @@ eEq
 plX
 plX
 plX
-pUl
+ckn
 pFT
 pBd
 pBd
@@ -307508,7 +307643,7 @@ kXW
 dGh
 pPb
 pBd
-pBd
+bNi
 kAR
 pPb
 dGh
@@ -313972,7 +314107,7 @@ dqI
 mKG
 sfx
 dGh
-pBd
+bNi
 pBd
 pBd
 fOI
@@ -406990,7 +407125,7 @@ eMV
 eMV
 aIM
 nfR
-hRD
+wKs
 pLc
 fYu
 fYu
@@ -500390,7 +500525,7 @@ oqW
 vOU
 vOU
 oqW
-fci
+vOU
 dfx
 dfx
 dfx
@@ -505691,7 +505826,7 @@ mIm
 jul
 ble
 ble
-ble
+eCy
 dnL
 aDp
 aDp
@@ -507312,7 +507447,7 @@ ybO
 uRw
 pXd
 dfx
-emD
+kQe
 gRB
 aDp
 hut
@@ -507685,11 +507820,11 @@ jxs
 nkU
 uRw
 xRH
+peF
 nFy
 nFy
 nFy
 nFy
-dyx
 uRw
 uRw
 mwf
@@ -507974,7 +508109,7 @@ wma
 vwj
 jcb
 uFN
-sDF
+sDp
 wOL
 qPC
 pmL
@@ -508063,19 +508198,19 @@ teK
 pwC
 xQM
 xQM
-xQM
+rzD
 xQM
 gRV
-jxs
-qii
+yet
 xQM
-rzD
-tto
-nFy
-nFy
+xQM
+idF
+xQM
+xQM
+fBj
 hiA
 kWd
-vOU
+lhw
 khd
 gRB
 aDp
@@ -508444,20 +508579,20 @@ pwC
 pwC
 kAB
 tlt
+xQM
+hpk
+ctn
+cbg
+jEC
+tto
 xWg
 xWg
 xWg
 kyN
-jEC
-uRw
-ctn
-uRw
-xQM
-xQM
 hJm
 uRw
 mwf
-oxo
+sqX
 emD
 aDp
 gRB
@@ -508820,27 +508955,27 @@ fHp
 aDp
 gUh
 sKw
-ays
-uRw
+veI
+jlF
 hVt
 fAR
 fxb
-hWd
+xQM
+xQM
+kto
+ahT
+kMY
+fOb
+bIU
 nKD
 nKD
 nKD
 xZs
-fOb
-bIU
-gIz
-hiA
-tfv
-tto
 kUc
-ucQ
-xgv
-vOU
-gjM
+hiA
+dwP
+qii
+qsp
 gRB
 gRB
 oQD
@@ -509207,22 +509342,22 @@ aod
 cOB
 cOB
 cOB
-tto
-nKD
-nKD
-nKD
+xQM
+ctn
+cMG
+pWW
 jZn
 srO
 nKg
-bbK
-cMG
-uRw
+nKD
+nKD
+nKD
 fBo
-hnZ
+oxo
 uRw
-veI
-vOU
-emD
+arI
+qvR
+cNv
 aDp
 gRB
 oQD
@@ -509587,24 +509722,24 @@ cSi
 iSO
 aod
 aco
-kQe
 aco
-poK
+aco
+xQM
+kto
+fOS
+omE
+jBC
+unR
+qsR
 bPp
 bPp
 bPp
 kyN
-unR
-qsR
-oes
-qvR
-hiA
-tto
-nFy
-hiA
-wzy
-vOU
-emD
+xQM
+daH
+iSO
+vrV
+aDp
 aDp
 aDp
 dyz
@@ -509968,25 +510103,25 @@ aDp
 cSi
 qVl
 uRw
-pKr
+dyx
 dyx
 qqB
-tTs
+xQM
+kto
+vcS
+kFR
+bmP
+fOu
+gPz
 xQM
 tTs
 xQM
 idF
-fOu
-gPz
-scd
-kWM
-hiA
 xQM
-hJm
-uRw
-mwf
+ggh
+iSO
 vrV
-bmP
+aDp
 gRB
 gRB
 aDp
@@ -510351,24 +510486,24 @@ cSi
 iSO
 aod
 cOB
-qbT
 cOB
-poK
+cOB
+xQM
+kto
+uVV
+tfv
+bbK
+qja
+qsR
 xWg
 xWg
 xWg
 kyN
-qja
-yhX
-hAr
-ahT
-hiA
-tto
-ljb
-hiA
-qsp
-vOU
-fOS
+xQM
+daH
+iSO
+vrV
+aDp
 gRB
 aDp
 gRB
@@ -510735,22 +510870,22 @@ aod
 aco
 aco
 aco
-tto
-nKD
-nKD
-nKD
-nKM
-jBC
-rHo
-bbK
+xQM
+ctn
 hpk
-uRw
+pWW
+nKM
+fOb
+rHo
+nKD
+nKD
+nKD
 fBo
 hnZ
 uRw
-mwf
-sqX
-eYY
+uoz
+fCx
+jKG
 aDp
 gRB
 aDp
@@ -511112,26 +511247,26 @@ gRB
 aDp
 eCx
 sKw
-ays
-uRw
-dXK
+veI
+jlF
+hVt
 txk
 qvu
-hWd
+xQM
+xQM
+kto
+jfS
+jjS
+srO
+syr
 nKD
 nKD
 nKD
 lHl
-daH
-syr
-jlF
-hiA
-tfv
-tto
 gJR
-ucQ
+hiA
 xgv
-dfx
+fRf
 oyx
 aDp
 aDp
@@ -511500,21 +511635,21 @@ ybO
 ybO
 uRw
 dnU
+xQM
+cMG
+ctn
+cbg
+jEC
+tto
 bPp
 bPp
 bPp
 kyN
-jEC
-uRw
-uRw
-uRw
-xQM
-xQM
 hJm
 uRw
-veI
+mwf
 sqX
-emD
+hKZ
 gRB
 gRB
 sqd
@@ -511880,23 +512015,23 @@ enb
 hiA
 tsB
 clz
-qqB
+hiA
 xQM
-xQM
-xQM
-xQM
-ogA
-pxF
-dwP
 xQM
 hjD
-tto
-ljb
-ljb
+xQM
+ogA
+oqI
+xQM
+xQM
+idF
+xQM
+xQM
+hWd
 hiA
 kWd
-vOU
-hKZ
+slZ
+emD
 aDp
 aDp
 bkI
@@ -512262,7 +512397,7 @@ iCn
 hiA
 eri
 kqb
-wog
+hiA
 xQM
 xQM
 pxF
@@ -512273,12 +512408,12 @@ ljb
 ljb
 ljb
 ljb
-dyx
+ljb
 uRw
 uRw
 mwf
-uBT
-emD
+vOU
+eYY
 gRB
 gRB
 bkI
@@ -513042,7 +513177,7 @@ uRw
 iWR
 vOU
 vOU
-emD
+tgM
 aDp
 aDp
 aTh
@@ -513424,7 +513559,7 @@ uRw
 sqX
 dfx
 dfx
-vOU
+hKZ
 gRB
 aDp
 bcH
@@ -513805,8 +513940,8 @@ efn
 efn
 mLA
 mLA
-khd
-aQX
+wzy
+dXK
 aDp
 gRB
 aTh
@@ -517991,7 +518126,7 @@ nuD
 geS
 nuD
 aTh
-iZn
+fST
 wlj
 lMa
 gRB
@@ -520194,7 +520329,7 @@ wtF
 iNm
 saf
 mWA
-rOM
+hHR
 aOV
 dFL
 epQ
@@ -522868,7 +523003,7 @@ wtF
 iNm
 saf
 eIJ
-hlr
+hHR
 lIM
 dFL
 geH
@@ -523609,7 +523744,7 @@ rvI
 xgr
 iNm
 njs
-eFG
+iNm
 rkw
 bBP
 vLn
@@ -523691,8 +523826,8 @@ aTh
 dfx
 nuD
 tdy
-hap
-vax
+eCs
+wXW
 rZD
 kJb
 gmn
@@ -524465,7 +524600,7 @@ lXV
 nZq
 nZq
 uGb
-ben
+xog
 nuD
 sqX
 vOU
@@ -524847,7 +524982,7 @@ nZq
 nZq
 nZq
 vYj
-ben
+xog
 nuD
 dfx
 gRB
@@ -525611,7 +525746,7 @@ sUm
 jjN
 iDZ
 iDZ
-ben
+xog
 nuD
 pJa
 gRB
@@ -527510,16 +527645,16 @@ dfx
 vOU
 dfx
 nuD
-iCM
+rRQ
 aIL
 jmd
 cBG
 oCL
-dwq
+lMd
 lMd
 nuD
 ipx
-oyn
+grn
 jGt
 lMa
 vOU
@@ -629542,9 +629677,9 @@ lLj
 tpp
 bti
 bBN
-ggh
-scd
-scd
+hKH
+cQD
+cQD
 uRw
 xML
 dyx
@@ -629925,8 +630060,8 @@ ahY
 iSH
 cen
 vqq
-yet
-scd
+rgr
+cQD
 vkk
 dyx
 xaE
@@ -630299,16 +630434,16 @@ kKW
 kwk
 hiA
 dyx
-dyx
+xvO
 xDC
 dyx
 xHB
-oes
+uXV
 kEb
 kPJ
 kPJ
-oqI
-scd
+sCD
+cQD
 vkk
 dyx
 dyx
@@ -630683,12 +630818,12 @@ uRw
 pkD
 tjd
 wtm
-laT
+xHB
 hfF
-mlX
+cQD
 kYI
-yet
-scd
+cQD
+cQD
 kiN
 iiN
 uRw
@@ -631066,10 +631201,10 @@ uRw
 uRw
 uRw
 adk
-bBN
-bBN
-bBN
-lyp
+iAG
+jib
+ujE
+poK
 uRw
 ybO
 ybO
@@ -631447,11 +631582,11 @@ hiA
 hDK
 uRw
 uRw
-kto
-bBN
-tgM
-bBN
-xhg
+biS
+ays
+uRw
+ays
+biS
 jXk
 ntO
 ntO
@@ -631830,9 +631965,9 @@ nSP
 hAr
 uRw
 edY
-bBN
-bBN
-bBN
+wog
+cXx
+xhg
 wzx
 jXk
 wQq
@@ -632211,11 +632346,11 @@ qPy
 dyx
 dyx
 qVN
-fBj
+dyx
 dgz
-dgz
-dgz
-uif
+plU
+wlh
+dyx
 fJM
 dyx
 dyx
@@ -632591,16 +632726,16 @@ oes
 oes
 eUh
 jyk
-rgr
+dyx
 uRw
 edY
-bBN
-bBN
-bBN
+nkG
+kWM
+vxb
 wzx
 jXk
 wQq
-feQ
+mZe
 uRw
 uRw
 vNT
@@ -632972,16 +633107,16 @@ scd
 xeY
 scd
 hiA
-dyx
-sCD
+sWP
+uPt
 uRw
-iAG
-bBN
-tgM
-bBN
+biS
+ays
+uRw
+ays
 biS
 jXk
-oLN
+wxN
 wxN
 eUh
 eUh
@@ -633358,9 +633493,9 @@ vjd
 tPO
 uRw
 xZt
-bBN
-bBN
-bBN
+gIz
+kPJ
+vOH
 lyp
 uRw
 ybO
@@ -633741,11 +633876,11 @@ uRw
 uRw
 cxA
 rvd
-kPJ
-kPJ
-oqI
-scd
-scd
+cQD
+qbT
+cQD
+cQD
+uTK
 iiN
 uRw
 vpa
@@ -634123,17 +634258,17 @@ mXP
 tTA
 dyx
 yhX
-hAr
+tau
 scj
 mlX
 mlX
-yet
-scd
+rgr
+cQD
 vkk
-scd
-scd
-sNT
-sNT
+tIC
+uBT
+laT
+laT
 vKK
 sNT
 bdf
@@ -634509,15 +634644,15 @@ pHl
 jIQ
 yei
 okK
-oqI
-scd
+sCD
+cQD
 uRw
 tIC
-scd
-scd
-scd
+tIC
+tIC
+tIC
 sKR
-scd
+pmq
 bdf
 pVh
 pVh
@@ -634890,16 +635025,16 @@ lnz
 nkQ
 dWL
 bBN
-ggh
-scd
-scd
+hKH
+cQD
+cQD
 uRw
 ulP
-scd
-scd
-scd
+tIC
+tIC
+iOk
 vKK
-scd
+pmq
 bdf
 pVh
 pVh
@@ -635277,11 +635412,11 @@ hiA
 xDS
 eUh
 wEr
-scd
-scd
+tIC
+tIC
 wEr
 uRw
-scd
+pmq
 bdf
 pVh
 pVh
@@ -646699,8 +646834,8 @@ wpU
 fhl
 wWZ
 fss
-kzg
-kzg
+mjO
+mjO
 qDJ
 cBG
 qjg
@@ -753314,10 +753449,10 @@ bIK
 bIK
 bIK
 sra
-qMM
+kYx
 hiA
 hiA
-qMM
+kYx
 sra
 bIK
 bIK
@@ -753692,15 +753827,15 @@ cFr
 uZF
 sra
 cAq
-qMM
+kYx
 cAq
-qMM
+kYx
 pxZ
 qXO
 dyx
 dyx
 pKr
-qMM
+kYx
 bIK
 bIK
 jJI
@@ -754071,12 +754206,12 @@ eAm
 kAd
 sra
 kjN
-hAr
+erc
 ayT
 xIl
-hAr
-hAr
-hAr
+erc
+erc
+erc
 kTP
 dyx
 vyK
@@ -754835,12 +754970,12 @@ sra
 cAq
 sra
 rgj
-qsR
+uif
 ayT
 mHY
-oes
-oes
-oes
+jXb
+jXb
+jXb
 snf
 dyx
 axr
@@ -755217,18 +755352,18 @@ cAq
 ycM
 uPt
 gJS
-ujE
+kAd
 sra
 cAq
-qMM
+kYx
 cAq
-qMM
+kYx
 sra
 tzI
 dyx
 dyx
 pKr
-qMM
+kYx
 bIK
 bIK
 jJI
@@ -755606,10 +755741,10 @@ bIK
 bIK
 bIK
 sra
-qMM
+kYx
 hiA
 hiA
-qMM
+kYx
 sra
 bIK
 bIK

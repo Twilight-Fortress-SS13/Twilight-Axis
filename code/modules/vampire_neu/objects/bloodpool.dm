@@ -735,7 +735,7 @@ GLOBAL_LIST_EMPTY(crimson_crucible_personal_servant_summons)
 		var/remaining = project.total_cost - project.paid_amount
 		project_choices["[project.display_name] (Remaining: [remaining])"] = project_type
 
-	var/choice = input(user, "Select project to contribute to:", "CONTRIBUTION") as null|anything in project_choices
+	var/choice = tgui_input_list(user, "Select project to contribute to:", "CONTRIBUTION", null|project_choices)
 	if(!choice)
 		return
 
@@ -755,14 +755,14 @@ GLOBAL_LIST_EMPTY(crimson_crucible_personal_servant_summons)
 		var/progress_percent = round((project.paid_amount / project.total_cost) * 100, 1)
 		project_options["[project.display_name] ([progress_percent]%)"] = project_type
 
-	var/choice = input(user, "Select project to manage:", "PROJECT MANAGEMENT") as null|anything in project_options
+	var/choice = tgui_input_list(user, "Select project to manage:", "PROJECT MANAGEMENT", null|project_options)
 	if(!choice)
 		return
 
 	var/project_type = project_options[choice]
 	var/datum/vampire_project/project = active_projects[project_type]
 
-	var/action = input(user, "What would you like to do?", "MANAGEMENT") as null|anything in list("View Details", "Cancel Project")
+	var/action = tgui_input_list(user, "What would you like to do?", "MANAGEMENT", null|list("View Details", "Cancel Project"))
 
 	switch(action)
 		if("View Details")
@@ -973,13 +973,13 @@ GLOBAL_LIST_EMPTY(crimson_crucible_personal_servant_summons)
 
 /datum/vampire_project/armor_crafting/on_complete(atom/movable/creation_point)
 	new /obj/item/clothing/under/roguetown/platelegs/vampire (bloodpool.loc)
-	new /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/ancient/vampire (bloodpool.loc)
+	new /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy/vampire (bloodpool.loc)
 	new /obj/item/clothing/suit/roguetown/armor/plate/vampire (bloodpool.loc)
 	new /obj/item/clothing/shoes/roguetown/boots/armor/vampire (bloodpool.loc)
 	new /obj/item/clothing/head/roguetown/helmet/heavy/vampire (bloodpool.loc)
 	new /obj/item/clothing/gloves/roguetown/chain/vampire (bloodpool.loc)
-	new /obj/item/clothing/wrists/roguetown/bracers/ancient/vampire (bloodpool.loc)
-	new /obj/item/clothing/neck/roguetown/gorget/ancient/vampire (bloodpool.loc)
+	new /obj/item/clothing/wrists/roguetown/bracers/paalloy/vampire (bloodpool.loc)
+	new /obj/item/clothing/neck/roguetown/gorget/paalloy/vampire (bloodpool.loc)
 	creation_point.visible_message(span_notice("A complete set of plate armor materializes from the crimson crucible."))
 
 	bloodpool.available_project_types -= /datum/vampire_project/armor_crafting //ONE TIME RITUAL ONLY, we do not want this handed out en-mass.

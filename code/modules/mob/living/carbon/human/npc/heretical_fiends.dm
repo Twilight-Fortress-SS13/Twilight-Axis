@@ -61,6 +61,7 @@
 	a_intent = INTENT_HELP
 	d_intent = INTENT_DODGE
 	possible_mmb_intents = list(INTENT_BITE, INTENT_JUMP, INTENT_KICK, INTENT_SPECIAL)
+	threat_point = THREAT_TRASH
 
 /mob/living/carbon/human/species/human/northern/heretical_fiend_no_gear/zizo_cultist/ambush
 
@@ -80,7 +81,6 @@
 	random_hair_NPC()
 	random_eye_color_NPC()
 	correct_features_NPC()
-	update_hair()
 	update_body()
 	var/obj/item/bodypart/head/head = get_bodypart(BODY_ZONE_HEAD)
 	head.sellprice = HEAD_BOUNTY_HERETICAL_FIEND
@@ -143,8 +143,8 @@
 //	armor =
 	//Head Gear
 	head = /obj/item/clothing/head/roguetown/roguehood/shroudwhite/evil_ah_ah
-	mask = /obj/item/clothing/mask/rogue/facemask/ancient
-	neck = /obj/item/clothing/neck/roguetown/psicross/inhumen/ancient
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/paalloy
+	neck = /obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy
 	//wrist Gear
 	wrists = /obj/item/clothing/wrists/roguetown/allwrappings/scarlet
 	gloves = /obj/item/clothing/gloves/roguetown/leather
@@ -156,5 +156,5 @@
 	add_random_fiend_beltr_stuff(H)
 	add_random_fiend_beltl_stuff(H)
 	//Weapons
-	r_hand = /obj/item/rogueweapon/huntingknife/idagger/ancient
+	r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/padagger
 //	l_hand =

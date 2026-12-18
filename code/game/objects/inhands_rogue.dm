@@ -47,7 +47,7 @@ GLOBAL_LIST_INIT(has_behind_cache, list()) // cheaty hack to avoid repeated list
 	var/list/sig = list()
 	for(var/mutable_appearance/overlay as anything in overlays)
 		if(overlay.plane in plane_whitelist)
-			sig += "\ref[overlay]"
+			sig += "\ref[overlay.icon]:[overlay.icon_state]:[overlay.color]"
 	return sig.Join(",")
 
 /obj/item/proc/onmob_prop()
@@ -184,7 +184,7 @@ GLOBAL_LIST_INIT(has_behind_cache, list()) // cheaty hack to avoid repeated list
 		if(0.7)
 			return 1
 
-/obj/item/proc/generateonmob(tag, prop, behind, mirrored)
+/obj/item/proc/generateonmob(tag, prop, behind, mirrored, icon/source_frame = null)
 	var/list/used_prop = prop
 	var/UH = 64
 	var/UW = 64
@@ -193,8 +193,10 @@ GLOBAL_LIST_INIT(has_behind_cache, list()) // cheaty hack to avoid repeated list
 	var/icon/blended
 	var/skipoverlays = FALSE
 
-	// --- behind handling + icon_states cache ---
-	if(behind)
+	// A caller can supply a prepared frame for this slot.
+	if(source_frame)
+		blended = source_frame
+	else if(behind)
 		var/icon_key = "[icon]"
 		var/state_key = "[icon]_[icon_state]"
 		if(!GLOB.IconStates_cache[icon_key])

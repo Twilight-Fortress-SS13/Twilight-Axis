@@ -165,7 +165,7 @@
 		return FALSE
 
 	user.visible_message(span_blue("<i>[user] makes a beckoning gesture at [T] as a white fog swirls momentarily!</i>"))
-	user.say(pick("The Dreamer commands you, splash forth.","By Abyssor's will, spring forth.","Splash forth.","Come hither, abyssals.","Leap in Abyssor's name.","I call to you, denizens of the depths."), language = /datum/language/common)
+	user.say(user.regionalize_miracle_invocation(pick("The Dreamer commands you, splash forth.","By Abyssor's will, spring forth.","Splash forth.","Come hither, abyssals.","Leap in Abyssor's name.","I call to you, denizens of the depths.")), language = /datum/language/common) // TA EDIT
 
 	var/cost = devotion_cost + (streak * (miracleskill/2))
 	H.devotion.devotion -= cost
@@ -613,8 +613,8 @@
 	F.ai_controller.set_blackboard_key(BB_MAIN_TARGET, target)
 	F.ai_controller.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, target)
 
-	F.visible_message(span_notice("A [F] manifests following after [target]... countless teeth bared with hostility!"))
-	return TRUE
+	F.visible_message(span_notice("\A [F] manifests following after [target], countless teeth bared with hostility!"))
+	return F
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // T3 - Summon Dreamfiend - Consumes an anglerfish to bless a target with ability to call upon Abyssal Strength. //
