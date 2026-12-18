@@ -162,3 +162,11 @@
 	desc = "Я временно защищен от боевых замедлений и штрафов скорости от поверхности и низкого здоровья."
 	icon_state = "shacklebreaker_buff"
 	icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
+
+/obj/item/rogueweapon/flail/sflail/spiderflail
+	name = "spider flail"
+	desc = "A fanged head on a length of braided chain, its haft wrapped in dried silk. It was never meant to kill quickly."
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/blunt32.dmi'
+	icon_state = "spiderflail"
+	max_integrity = 200 // +50
+	smeltresult = /obj/item/ingot/drow
