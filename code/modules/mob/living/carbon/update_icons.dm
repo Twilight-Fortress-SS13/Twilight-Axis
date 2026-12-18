@@ -451,23 +451,23 @@
 	. = list()
 
 
-/mob/living/carbon/update_body()
-	update_body_parts()
+/mob/living/carbon/update_body(redraw = FALSE)
+	update_body_parts(redraw)
 
-/mob/living/carbon/proc/update_body_parts()
+/mob/living/carbon/proc/update_body_parts(redraw = FALSE)
 	var/list/part_keys = list()
 	for(var/obj/item/bodypart/BP as anything in bodyparts)
 		BP.update_limb()
 		part_keys += BP.get_cache_key()
 	var/new_key = jointext(part_keys, "|")
-	if(new_key == icon_render_key)
+	if(!redraw && new_key == icon_render_key)
 		return
 	icon_render_key = new_key
 
 	var/list/new_limbs = list()
 	for(var/i in 1 to length(bodyparts))
 		var/obj/item/bodypart/BP = bodyparts[i]
-		var/list/limb_overlays = limb_icon_cache[part_keys[i]]
+		var/list/limb_overlays = !redraw && limb_icon_cache[part_keys[i]]
 		if(!limb_overlays)
 			limb_overlays = BP.get_limb_icon()
 			limb_icon_cache[part_keys[i]] = limb_overlays

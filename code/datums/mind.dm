@@ -33,6 +33,10 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 
 
 /datum/mind
+	/// A character's proper burial can generate divine favor only once.
+	var/church_burial_favor_given = FALSE
+	/// Sunblessed Anastasis can generate divine favor only once per character.
+	var/church_sunblessed_favor_given = FALSE
 	var/key
 	/// Replaces mob/var/original_name.
 	var/name
@@ -255,7 +259,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 				M.known_people[H.real_name]["FBDAY"] = H.birthday_day // TA EDIT
 				if(ishuman(M.current))
 					var/mob/living/carbon/human/C = M.current
-					var/heretic_text = C.get_heretic_symbol(H)
+					var/heretic_text = H.get_heretic_symbol(C) // TA EDIT
 					if (heretic_text)
 						M.known_people[H.real_name]["FHERESY"] = heretic_text
 

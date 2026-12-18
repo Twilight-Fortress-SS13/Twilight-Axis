@@ -250,11 +250,24 @@ GLOBAL_LIST_INIT(npc_skipped_spells, list(
 /datum/magic_aspect/pseudo/desertrider
 	name = "Desert Rider"
 
+//TA addition
+/datum/magic_aspect/pseudo/grenzel/doppelsoldner
+	name = "Doppelsoldner"
+
 /datum/magic_aspect/pseudo/berserker
 	name = "Berserker"
 
 /datum/magic_aspect/pseudo/mistwalker
 	name = "Mistwalker"
+
+/datum/magic_aspect/pseudo/slayer
+	name = "Slayer"
+
+/datum/magic_aspect/pseudo/lamplighter
+	name = "Lamplighter"
+
+/datum/magic_aspect/pseudo/psydonite
+	name = "Psydonite"
 
 GLOBAL_LIST_INIT(magic_aspects_major, init_magic_aspects(ASPECT_MAJOR))
 GLOBAL_LIST_INIT(magic_aspects_minor, init_magic_aspects(ASPECT_MINOR))

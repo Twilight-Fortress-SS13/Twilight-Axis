@@ -16,11 +16,14 @@
         Пусть никто не забывает, в чье ухо вы шепчете. Этими губами вы погубили больше людей, чем любой мастер клинка за всю свою жизнь."
 	whitelist_req = TRUE
 	give_bank_account = 44
+	noble_rank = NOBLE_RANK_PEER
+	quest_claim_barred = TRUE
+	is_quest_giver = TRUE
 	min_pq = 17
 	max_pq = null
 	round_contrib_points = 3
 	cmode_music = sound("sound/music/combat_desert2.ogg")
-	job_traits = list(TRAIT_NOBLE, TRAIT_SEEPRICES)
+	job_traits = list(TRAIT_NOBLE, TRAIT_SEEPRICES, TRAIT_ROYAL_SUBSIDY)
 	job_subclasses = list(
 		/datum/advclass/vizier/dtblademaster,
 		/datum/advclass/vizier/dtspymaster,
@@ -140,6 +143,8 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1,
 		/obj/item/storage/keyring/lord = 1,
 		/obj/item/roguekey/skeleton = 1,
+		/obj/item/clothing/ring/signet = 1,
+		/obj/item/mini_flagpole/steward = 1,
 	)
 	if(H.age == AGE_OLD)
 		H.adjust_skillrank_up_to(/datum/skill/combat/swords, 5, TRUE)
@@ -196,6 +201,8 @@
 		/obj/item/lockpickring/mundane = 1,
 		/obj/item/reagent_containers/glass/bottle/rogue/poison = 1,
 		/obj/item/roguekey/skeleton = 1,
+		/obj/item/clothing/ring/signet = 1,
+		/obj/item/mini_flagpole/steward = 1,
 	)
 	if(H.dna.species.type in NON_DWARVEN_RACE_TYPES)
 		shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/shadowrobe
@@ -274,6 +281,8 @@
 		/obj/item/reagent_containers/glass/bottle/rogue/poison = 1,
 		/obj/item/roguekey/skeleton = 1,
 		/obj/item/rogueweapon/spellbook = 1,
+		/obj/item/clothing/ring/signet = 1,
+		/obj/item/mini_flagpole/steward = 1,
 	)
 	if(H.age == AGE_OLD)
 		H.change_stat(STATKEY_SPD, -1)
@@ -307,19 +316,10 @@
 		to_chat(usr, span_greentext(name))
 	return
 
-GLOBAL_VAR_INIT(vizier_tax_cooldown, -50000)
 /mob/living/carbon/human/proc/adjust_taxes_vizier()
 	set name = "Adjust Taxes"
 	set category = "Stewardry"
 	if(stat)
 		return
-	var/lord = find_lord()
-	if(lord)
-		to_chat(src, span_warning("You cannot adjust taxes while the [SSticker.rulertype] is present in the realm. Ask your sultan."))
-		return
-	if(world.time < GLOB.vizier_tax_cooldown + 600 SECONDS)
-		to_chat(src, span_warning("You must wait [round((GLOB.vizier_tax_cooldown + 600 SECONDS - world.time)/600, 0.1)] minutes before adjusting taxes again! Think of the realm."))
-		return FALSE
-	GLOB.vizier_tax_cooldown = world.time
 	var/datum/taxsetter/taxsetter = new("The Diligent Vizier Intervenes", "The Greedy Vizier Imposes")
 	taxsetter.ui_interact(src)

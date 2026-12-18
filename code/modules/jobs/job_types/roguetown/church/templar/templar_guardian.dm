@@ -192,27 +192,27 @@
 /datum/class_choice/ta_templar_guardian_weapon
 	name = "Weapon"
 	options = list(
-		"Arming Sword" = list("r_hand" = /obj/item/rogueweapon/sword/church, "beltl" = /obj/item/rogueweapon/scabbard/sword),
-		"Longsword" = list("r_hand" = /obj/item/rogueweapon/sword/long/church, "beltl" = /obj/item/rogueweapon/scabbard/sword),
-		"Flail" = list("r_hand" = /obj/item/rogueweapon/flail/sflail/holysee),
-		"Mace" = list("r_hand" = /obj/item/rogueweapon/mace/steel/holyseemace),
-		"Battle Axe" = list("r_hand" = /obj/item/rogueweapon/stoneaxe/battle/holyseeaxe),
+		"Arming Sword" = list("r_hand" = /obj/item/rogueweapon/sword/church, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
+		"Longsword" = list("r_hand" = /obj/item/rogueweapon/sword/long/church, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
+		"Flail" = list("r_hand" = /obj/item/rogueweapon/flail/sflail/holysee, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)),
+		"Mace" = list("r_hand" = /obj/item/rogueweapon/mace/steel/holyseemace, "skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)),
+		"Battle Axe" = list("r_hand" = /obj/item/rogueweapon/stoneaxe/battle/holyseeaxe, "skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)),
 		"Spear" = list("r_hand" = /obj/item/rogueweapon/spear/holysee, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)),
-		"Crossbow + Shortsword" = list("armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass, "r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, "l_hand" = /obj/item/rogueweapon/sword/short),
-		"Solar Judgement" = list("patron" = /datum/patron/divine/astrata, "r_hand" = /obj/item/rogueweapon/sword/long/exe/astrata, "beltl" = /obj/item/rogueweapon/scabbard/sword),
+		"Crossbow + Shortsword" = list("armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass, "r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, "l_hand" = /obj/item/rogueweapon/sword/short, "skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_EXPERT)),
+		"Solar Judgement" = list("patron" = /datum/patron/divine/astrata, "r_hand" = /obj/item/rogueweapon/sword/long/exe/astrata, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
 		"Absolutio" = list("patron" = /datum/patron/divine/astrata, "r_hand" = /obj/item/rogueweapon/sword/long/undivided/absolutio, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
 		"Sunburst" = list("patron" = /datum/patron/divine/astrata, "r_hand" = /obj/item/rogueweapon/mace/steel/holyseemace/sunburst, "skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)),
-		"Decaritterschwerte" = list("patron" = /datum/patron/divine/undivided, "r_hand" = /obj/item/rogueweapon/sword/undivided, "beltl" = /obj/item/rogueweapon/scabbard/sword),
-		"Decablade" = list("patron" = /datum/patron/divine/undivided, "r_hand" = /obj/item/rogueweapon/sword/long/undivided, "beltl" = /obj/item/rogueweapon/scabbard/sword),
-		"Moonlight Khopesh" = list("patron" = /datum/patron/divine/noc, "r_hand" = /obj/item/rogueweapon/sword/sabre/nockhopesh, "beltl" = /obj/item/rogueweapon/scabbard/sword),
-		"Moonlight Kriegmesser" = list("patron" = /datum/patron/divine/noc, "r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/noc, "beltl" = /obj/item/rogueweapon/scabbard/sword),
-		"Swift End" = list("patron" = /datum/patron/divine/necra, "r_hand" = /obj/item/rogueweapon/flail/sflail/necraflail),
+		"Decaritterschwerte" = list("patron" = /datum/patron/divine/undivided, "r_hand" = /obj/item/rogueweapon/sword/undivided, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
+		"Decablade" = list("patron" = /datum/patron/divine/undivided, "r_hand" = /obj/item/rogueweapon/sword/long/undivided, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
+		"Moonlight Khopesh" = list("patron" = /datum/patron/divine/noc, "r_hand" = /obj/item/rogueweapon/sword/sabre/nockhopesh, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
+		"Moonlight Kriegmesser" = list("patron" = /datum/patron/divine/noc, "r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/noc, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
+		"Swift End" = list("patron" = /datum/patron/divine/necra, "r_hand" = /obj/item/rogueweapon/flail/sflail/necraflail, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)),
 		"The Equipoise" = list("patron" = /datum/patron/divine/necra, "r_hand" = /obj/item/rogueweapon/halberd/bardiche/twilight_necrascythe/preblessed, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = 4), "armor" = /obj/item/clothing/suit/roguetown/armor/plate/silver),
 		"Plaguebringer Sickles" = list("patron" = /datum/patron/divine/pestra, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle, "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle, "skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT)),
 		"Lance of Boils" = list("patron" = /datum/patron/divine/pestra, "r_hand" = /obj/item/rogueweapon/halberd/pestran, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)),
-		"Cleansing Edge" = list("patron" = /datum/patron/divine/pestra, "r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/pestran, "beltl" = /obj/item/rogueweapon/scabbard/sword),
-		"Forgefiend" = list("patron" = /datum/patron/divine/malum, "r_hand" = /obj/item/rogueweapon/greatsword/grenz/flamberge/malum, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap),
-		"Kargrund Maul" = list("patron" = /datum/patron/divine/malum, "r_hand" = /obj/item/rogueweapon/mace/maul/grand/malum, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Cleansing Edge" = list("patron" = /datum/patron/divine/pestra, "r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/pestran, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
+		"Forgefiend" = list("patron" = /datum/patron/divine/malum, "r_hand" = /obj/item/rogueweapon/greatsword/grenz/flamberge/malum, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
+		"Kargrund Maul" = list("patron" = /datum/patron/divine/malum, "r_hand" = /obj/item/rogueweapon/mace/maul/grand/malum, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)),
 		"Summer Scythe" = list("patron" = /datum/patron/divine/dendor, "r_hand" = /obj/item/rogueweapon/halberd/bardiche/scythe, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)),
 		"Cackle Lash" = list("patron" = /datum/patron/divine/xylix, "r_hand" = /obj/item/rogueweapon/whip/xylix, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)),
 		"Duel Settler" = list("patron" = /datum/patron/divine/ravox, "r_hand" = /obj/item/rogueweapon/mace/goden/steel/ravox, "l_hand" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)),
@@ -223,43 +223,18 @@
 
 /datum/class_choice/ta_templar_guardian_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
 	..()
-	switch(option)
-		if("Arming Sword")
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-		if("Longsword")
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-		if("Flail")
-			H.adjust_skillrank(/datum/skill/combat/whipsflails, SKILL_LEVEL_NOVICE, TRUE)
-		if("Mace")
-			H.adjust_skillrank(/datum/skill/combat/maces, SKILL_LEVEL_NOVICE, TRUE)
-		if("Battle Axe")
-			H.adjust_skillrank(/datum/skill/combat/axes, SKILL_LEVEL_NOVICE, TRUE)
-		if("Crossbow + Shortsword")
-			if(outfit.beltr)
-				LAZYADD(outfit.backpack_contents, outfit.beltr)
-			outfit.beltr = /obj/item/quiver/bolt/standard
-			H.adjust_skillrank(/datum/skill/combat/crossbows, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank(/datum/skill/combat/maces, -SKILL_LEVEL_NOVICE, TRUE)
-			H.adjust_skillrank(/datum/skill/combat/axes, -SKILL_LEVEL_NOVICE, TRUE)
-			H.adjust_skillrank(/datum/skill/combat/whipsflails, -SKILL_LEVEL_NOVICE, TRUE)
-		if("Solar Judgement")
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-		if("Decaritterschwerte")
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-		if("Decablade")
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-		if("Moonlight Khopesh")
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-		if("Moonlight Kriegmesser")
-			H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
-		if("Swift End")
-			H.adjust_skillrank(/datum/skill/combat/whipsflails, SKILL_LEVEL_NOVICE, TRUE)
-		if("Cleansing Edge")
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-		if("Forgefiend")
-			H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_NOVICE, TRUE)
-		if("Kargrund Maul")
-			H.adjust_skillrank(/datum/skill/combat/maces, SKILL_LEVEL_NOVICE, TRUE)
+	if(option == "Crossbow + Shortsword")
+		if(outfit.beltr)
+			LAZYADD(outfit.backpack_contents, outfit.beltr)
+		outfit.beltr = /obj/item/quiver/bolt/standard
+		addtimer(CALLBACK(src, PROC_REF(atrophy_melee), H), 1)
+
+/datum/class_choice/ta_templar_guardian_weapon/proc/atrophy_melee(mob/living/carbon/human/H)
+	if(QDELETED(H))
+		return
+	H.adjust_skillrank(/datum/skill/combat/maces, -SKILL_LEVEL_NOVICE, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/axes, -SKILL_LEVEL_NOVICE, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/whipsflails, -SKILL_LEVEL_NOVICE, TRUE)
 // TA EDIT END
 
 // TA EDIT START

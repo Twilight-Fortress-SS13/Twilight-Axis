@@ -32,9 +32,7 @@
 	src.base_intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, /datum/intent/unarmed/claw)
 	update_a_intents()
 
-	update_body()
-	update_hair()
-	update_body_parts(redraw = TRUE)
+	update_body(TRUE)
 
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
@@ -108,7 +106,7 @@
 	update_a_intents()
 
 	update_body()
-	update_hair()
+	rebuild_obscured_flags() // TA EDIT
 	update_body_parts(redraw = TRUE)
 
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
