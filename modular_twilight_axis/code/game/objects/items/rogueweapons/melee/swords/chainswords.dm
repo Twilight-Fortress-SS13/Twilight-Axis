@@ -27,7 +27,7 @@
 	var/hit_charge_cost = 20
 	var/special_charge_cost = 50
 	var/engine_running = FALSE
-	var/running_force = 15
+	var/running_force = 20
 	var/running_force_wielded = 35
 	var/list/running_gripped_intents = list(/datum/intent/sword/cut/zwei/greatsword, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave/greatsword, /datum/intent/rend)
 
