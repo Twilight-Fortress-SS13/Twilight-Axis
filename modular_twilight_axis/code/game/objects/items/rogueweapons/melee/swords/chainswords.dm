@@ -192,8 +192,8 @@
 		return
 
 	var/fallback_stance
-	if(/datum/rmb_intent/aimed in user.possible_rmb_intents)
-		fallback_stance = /datum/rmb_intent/aimed
+	if(/datum/rmb_intent/feint in user.possible_rmb_intents)
+		fallback_stance = /datum/rmb_intent/feint
 	else
 		for(var/stance_type in user.possible_rmb_intents)
 			if(!(stance_type in silent_blocked_stances))
