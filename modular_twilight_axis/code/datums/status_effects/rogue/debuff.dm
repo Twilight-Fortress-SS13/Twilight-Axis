@@ -267,3 +267,62 @@
 
 /datum/status_effect/debuff/spell_vampire_block/New()
 	qdel(src)
+
+#define BLOODMARK_VITAE_REWARD 50
+
+/atom/movable/screen/alert/status_effect/debuff/bloodmark
+	name = "Blood Mark"
+	desc = "A red thread is tied through me. Whoever pulls it will drink."
+	icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
+	icon_state = "bloodmark"
+
+/datum/status_effect/debuff/bloodmark
+	id = "bloodmark"
+	duration = 15 SECONDS
+	status_type = STATUS_EFFECT_REFRESH
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/bloodmark
+	var/datum/weakref/marker
+
+/datum/status_effect/debuff/bloodmark/on_creation(mob/living/new_owner, mob/living/new_marker)
+	marker = WEAKREF(new_marker)
+	return ..()
+
+/datum/status_effect/debuff/bloodmark/refresh(mob/living/new_owner, mob/living/new_marker)
+	marker = WEAKREF(new_marker)
+	return ..()
+
+/datum/status_effect/debuff/bloodmark/on_apply()
+	RegisterSignal(owner, COMSIG_ITEM_ATTACK_EFFECT, PROC_REF(onAttacked))
+	owner.add_filter("bloodmark", 2, list("type" = "outline", "color" = "#ac0000", "alpha" = 100, "size" = 1))
+	owner.balloon_alert_to_viewers("<font color='#ac0000'>Marked!</font>")
+	to_chat(owner, span_userdanger("Something red tightens under my skin, like a thread pulled taut."))
+	return ..()
+
+/datum/status_effect/debuff/bloodmark/on_remove()
+	UnregisterSignal(owner, COMSIG_ITEM_ATTACK_EFFECT)
+	owner.remove_filter("bloodmark")
+	owner.balloon_alert_to_viewers("mark fades")
+	return ..()
+
+/datum/status_effect/debuff/bloodmark/proc/onAttacked(datum/source, mob/living/attacker, obj/item/bodypart/affecting, intent, selzone, obj/item/weapon)
+	SIGNAL_HANDLER
+	if(!istype(attacker) || !HAS_TRAIT(attacker, TRAIT_BLOODRAIDER))
+		return
+
+	var/mob/living/marker_mob = marker?.resolve()
+	if(attacker == marker_mob)
+		return
+
+	if(marker_mob && !QDELETED(marker_mob))
+		marker_mob.adjust_bloodpool(BLOODMARK_VITAE_REWARD)
+		to_chat(marker_mob, span_cult("The thread sings as [owner]'s blood answers a blow."))
+
+	if(istype(weapon, /obj/item/rogueweapon))
+		addtimer(CALLBACK(weapon, TYPE_PROC_REF(/datum, _AddComponent), list(/datum/component/bloodblade)), 1)
+		attacker.visible_message(span_danger("[attacker]'s blade drinks deep of [owner], and the steel turns dark!"), \
+			span_cult("My blade drinks of [owner] and tastes the thread. Its edge runs hungry."))
+
+	owner.balloon_alert_to_viewers("<font color='#ac0000'>Mark spent!</font>")
+	qdel(src)
+
+#undef BLOODMARK_VITAE_REWARD
