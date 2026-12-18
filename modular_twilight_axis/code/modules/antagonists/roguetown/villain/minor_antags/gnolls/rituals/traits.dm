@@ -9,15 +9,15 @@
 
 /datum/graggar_ritual/trait/can_apply(mob/living/carbon/human/H, obj/structure/gnoll_altar/new_altar)
 	if(!trait_to_give || HAS_TRAIT(H, trait_to_give))
-		to_chat("You must don't have [trait_to_give] to perform this ritual!")
+		to_chat(H, span_graggar("You must don't have [trait_to_give] to perform this ritual!"))
 		return FALSE
 	if(!isnull(requires_trait))
 		if(!HAS_TRAIT(H, requires_trait))
-			to_chat(span_graggar("You must have [requires_trait] to perform this ritual!"))
+			to_chat(H, span_graggar("You must have [requires_trait] to perform this ritual!"))
 			return FALSE
 	if(!isnull(conflict_trait))
 		if(HAS_TRAIT(H, conflict_trait))
-			to_chat(span_graggar("You must don't have [requires_trait] to perform this ritual!"))
+			to_chat(H, span_graggar("You must don't have [requires_trait] to perform this ritual!"))
 			return FALSE
 	return ..()
 
@@ -61,6 +61,7 @@
 
 /datum/graggar_ritual/trait/ritualist/can_apply(mob/living/carbon/human/H, obj/structure/gnoll_altar/new_altar)
 	if(H.devotion?.level < CLERIC_T2)
+		to_chat(H, span_graggar("You must have T2-T4 miracles to perform this ritual!"))
 		return FALSE
 	return ..()
 

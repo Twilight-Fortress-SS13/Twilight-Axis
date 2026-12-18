@@ -5,7 +5,7 @@
 
 /datum/graggar_ritual/rage/can_apply(mob/living/carbon/human/H, obj/structure/gnoll_altar/altar)
 	if(H.mind?.get_spell(/datum/action/cooldown/spell/rage))
-		to_chat(span_graggar("You must don't have rage to perform this ritual!"))
+		to_chat(H, span_graggar("You must don't have rage to perform this ritual!"))
 		return FALSE
 	return ..()
 
@@ -20,7 +20,7 @@
 
 /datum/graggar_ritual/pack_tactic/can_apply(mob/living/carbon/human/H, obj/structure/gnoll_altar/altar)
 	if(H.mind?.get_spell(/datum/action/cooldown/spell/gnoll/pack_tactics))
-		to_chat(span_graggar("You must don't have pack tactic to perform this ritual!"))
+		to_chat(H, span_graggar("You must don't have pack tactic to perform this ritual!"))
 		return FALSE
 	return ..()
 

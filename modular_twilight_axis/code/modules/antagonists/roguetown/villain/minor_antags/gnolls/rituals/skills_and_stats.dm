@@ -10,10 +10,10 @@
 		return FALSE
 	return ..()
 	if(HAS_TRAIT(H, TRAIT_DODGEEXPERT))
-		to_chat(span_graggar("You must don't have dodge expert to perform this ritual!"))
+		to_chat(H, span_graggar("You must don't have dodge expert to perform this ritual!"))
 		return FALSE
 	if(H.get_skill_level(/datum/skill/combat/unarmed) >= 5)
-		to_chat(span_graggar("You must don't have unarmed master to perform this ritual!"))
+		to_chat(H, span_graggar("You must don't have unarmed master to perform this ritual!"))
 		return FALSE
 	return ..()
 
