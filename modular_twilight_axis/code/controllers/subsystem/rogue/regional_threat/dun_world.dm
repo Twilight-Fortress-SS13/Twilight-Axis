@@ -35,6 +35,9 @@
 	tp_budget_multiplier = 1.0
 	kill_target_floor = 4
 	evergreen_target = 2
+	notorious_target = 6
+	notorious_faction_weights = list(QUEST_FACTION_DOPPELGANGER = 20)
+	delivery_reward_multiplier = 1.5
 
 /datum/threat_region/terrorbog
 	region_name = THREAT_REGION_TERRORBOG
@@ -55,6 +58,10 @@
 	allowed_quest_types = list(QUEST_CLEAR_OUT, QUEST_RAID, QUEST_BOUNTY, QUEST_COURIER, QUEST_RETRIEVAL, QUEST_RECOVERY)
 	kill_target_floor = 3
 	evergreen_target = 2
+	notorious_target = 1
+	notorious_faction_weights = list(QUEST_FACTION_DOPPELGANGER = 20)
+	delivery_reward_multiplier = 1.5
+	payout_multiplier = 1.1
 
 /datum/threat_region/azure_coast
 	region_name = THREAT_REGION_AZUREAN_COAST
@@ -74,6 +81,11 @@
 	tp_budget_multiplier = 1.2
 	allowed_quest_types = list(QUEST_CLEAR_OUT, QUEST_RAID, QUEST_BOUNTY, QUEST_RECOVERY)
 	kill_target_floor = 2
+	notorious_target = 2
+	notorious_faction_weights = list(QUEST_FACTION_DOPPELGANGER = 20)
+	delivery_reward_multiplier = 1.8
+	payout_multiplier = 1.3
+	blockade_travel_fee = BLOCKADE_TRAVEL_FEE_COAST
 
 /datum/threat_region/mount_decap
 	region_name = THREAT_REGION_MOUNT_DECAP
@@ -95,6 +107,11 @@
 	tp_budget_multiplier = 1.5
 	allowed_quest_types = list(QUEST_CLEAR_OUT, QUEST_RAID, QUEST_BOUNTY, QUEST_RECOVERY)
 	kill_target_floor = 2
+	notorious_target = 1
+	notorious_faction_weights = list(QUEST_FACTION_DOPPELGANGER = 20)
+	delivery_reward_multiplier = 2
+	payout_multiplier = 1.35
+	blockade_travel_fee = BLOCKADE_TRAVEL_FEE_MOUNTAIN
 
 /datum/threat_region/underdark
 	region_name = THREAT_REGION_UNDERDARK
@@ -114,3 +131,7 @@
 	tp_budget_multiplier = 1.5
 	allowed_quest_types = list(QUEST_CLEAR_OUT, QUEST_RAID, QUEST_BOUNTY, QUEST_RECOVERY)
 	kill_target_floor = 2
+	notorious_target = 1
+	delivery_reward_multiplier = 2
+	payout_multiplier = 1.2
+	blockade_travel_fee = BLOCKADE_TRAVEL_FEE_MOUNTAIN

@@ -3,6 +3,7 @@
 	tutorial = "In the Blackpowder Order, every fourth soldier is a sharpshooter, armed with advanced Otavan firearms. These Legionnaires are the very essence of the everchanging face of warfare, and when the Final War begins, it is with their power that the evil will be driven back."
 	allowed_sexes = list(MALE, FEMALE)
 	outfit = /datum/outfit/job/roguetown/blackpowder_legionnaire
+	subclass_choices = list(/datum/class_choice/ta_blackpowder_legionnaire_armor, /datum/class_choice/ta_blackpowder_legionnaire_melee, /datum/class_choice/ta_blackpowder_legionnaire_firearm, /datum/class_choice/ta_blackpowder_legionnaire_ammunition)
 	subclass_languages = list(/datum/language/otavan)
 	cmode_music = sound("modular_twilight_axis/firearms/sound/music/combat_blackpowder.ogg")
 	category_tags = list(CTAG_ORTHODOXIST)
@@ -40,61 +41,11 @@
 /datum/outfit/job/roguetown/blackpowder_legionnaire/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
 	if(H.mind)
-		// var/disciplines = list("Blackpowder Legionnaire - Heavy Firearms, Medium or Light Armor (+I CON / +I INT)", "Rune Volf - Stealth, Rune Magic & Silent Firearms (+I SPD)"
-		// )
-		// var/discipline_choice = input(H, "Choose your DISCIPLINE.", "TAKE UP PSYDON'S PATH.") as anything in disciplines
-		var/discipline_choice = "Blackpowder Legionnaire - Heavy Firearms, Medium or Light Armor (+I CON / +I INT)"
-		switch(discipline_choice)
-			if("Blackpowder Legionnaire - Heavy Firearms, Medium or Light Armor (+I CON / +I INT)")
-				head = /obj/item/clothing/head/roguetown/helmet/kettle
-				backpack_contents = list(
-					/obj/item/roguekey/inquisitionmanor = 1,
-					/obj/item/paper/inqslip/arrival/ortho = 1,
-					)
-				var/armors = list("Medium Armor - Maille Training, Psydonic Cuirass", "Light Armor - Dodge Expert, Psydonic Chestplate")
-				var/armor_choice = input(H, "Choose your ARMOR.", "TAKE UP PSYDON'S MANTLE.") as anything in armors
-				switch(armor_choice)
-					if("Medium Armor - Maille Training, Psydonic Cuirass")
-						armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate
-						pants = /obj/item/clothing/under/roguetown/chainlegs
-						ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-					if("Light Armor - Dodge Expert, Psydonic Chestplate")
-						armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer/ornate
-						pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan
-						ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-				var/weapons = list("Psydonic Shortsword", "Psydonic Cudgel", "Psydonic Flanged Mace")
-				var/weapon_choice = input(H,"Choose your WEAPON.", "TAKE UP PSYDON'S ARMS.") as anything in weapons
-				switch(weapon_choice)
-					if("Psydonic Shortsword")
-						l_hand = /obj/item/rogueweapon/sword/short/silver/psy
-						r_hand = /obj/item/rogueweapon/scabbard/sword
-						H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-					if("Psydonic Cudgel")
-						l_hand = /obj/item/rogueweapon/mace/cudgel/psy
-						H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
-					if("Psydonic Flanged Mace")
-						l_hand = /obj/item/rogueweapon/mace/cudgel/flanged/silver/psy
-						H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
-				var/rangedweapons = list("Purgatory - Massive Damage, Grapeshot or Cannonballs", "Runelock Pistol - Rapid Reload, Runic Ammunition")
-				var/rangedweapon_choice = input(H,"Choose your FIREARM.", "TAKE UP PSYDON'S ARCAGE") as anything in rangedweapons
-				switch(rangedweapon_choice)
-					if("Purgatory - Massive Damage, Grapeshot or Cannonballs")
-						belt = /obj/item/storage/belt/rogue/leather/black
-						backl = /obj/item/gun/ballistic/twilight_firearm/handgonne/purgatory
-						backpack_contents += list(
-							/obj/item/twilight_powderflask/holyfyre = 1,
-							/obj/item/natural/bundle/fibers/full = 1,
-							)
-						var/quivers = list("Grapeshot - Wide Spread, Multiple Pellets", "Cannonballs - Maximum Damage, Single Projectile")
-						var/ammochoice = input(H,"Choose your AMMUNITION.", "TAKE UP PSYDON'S JUDGEMENT.") as anything in quivers
-						switch(ammochoice)
-							if("Grapeshot - Wide Spread, Multiple Pellets")
-								beltr = /obj/item/quiver/twilight_bullet/cannonball/grapeshot
-							if("Cannonballs - Maximum Damage, Single Projectile")
-								beltr = /obj/item/quiver/twilight_bullet/cannonball/lead
-					if("Runelock Pistol - Rapid Reload, Runic Ammunition")
-						belt = /obj/item/storage/belt/rogue/leather/twilight_holsterbelt/blackpowder/runelock
-						beltr = /obj/item/quiver/twilight_bullet/runicbag/runed
+		head = /obj/item/clothing/head/roguetown/helmet/kettle
+		backpack_contents = list(
+			/obj/item/roguekey/inquisitionmanor = 1,
+			/obj/item/paper/inqslip/arrival/ortho = 1,
+		)
 			/*
 			if("Rune Volf - Stealth, Rune Magic & Silent Firearms (+I SPD)")
 				head = /obj/item/clothing/head/roguetown/roguehood/psydon/confessor
@@ -157,3 +108,45 @@
 	id = /obj/item/clothing/ring/signet/psy
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
+
+/datum/class_choice/ta_blackpowder_legionnaire_armor
+	name = "Armor"
+	options = list(
+		"Medium Armor - Maille Training, Psydonic Cuirass" = list("armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate, "pants" = /obj/item/clothing/under/roguetown/chainlegs),
+		"Light Armor - Dodge Expert, Psydonic Chestplate" = list("armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer/ornate, "pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan),
+	)
+
+/datum/class_choice/ta_blackpowder_legionnaire_armor/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Medium Armor - Maille Training, Psydonic Cuirass")
+			ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
+		if("Light Armor - Dodge Expert, Psydonic Chestplate")
+			ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
+
+/datum/class_choice/ta_blackpowder_legionnaire_melee
+	name = "Weapon"
+	options = list(
+		"Psydonic Shortsword" = list("l_hand" = /obj/item/rogueweapon/sword/short/silver/psy, "r_hand" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = 4)),
+		"Psydonic Cudgel" = list("l_hand" = /obj/item/rogueweapon/mace/cudgel/psy, "skills" = list(/datum/skill/combat/maces = 4)),
+		"Psydonic Flanged Mace" = list("l_hand" = /obj/item/rogueweapon/mace/cudgel/flanged/silver/psy, "skills" = list(/datum/skill/combat/maces = 4)),
+	)
+
+/datum/class_choice/ta_blackpowder_legionnaire_firearm
+	name = "Firearm"
+	options = list(
+		"Purgatory - Massive Damage, Grapeshot or Cannonballs" = list(
+			"belt" = /obj/item/storage/belt/rogue/leather/black,
+			"backl" = /obj/item/gun/ballistic/twilight_firearm/handgonne/purgatory,
+			"backpack_contents" = list( /obj/item/twilight_powderflask/holyfyre = 1, /obj/item/natural/bundle/fibers/full = 1),
+		),
+		"Runelock Pistol - Rapid Reload, Runic Ammunition" = list("belt" = /obj/item/storage/belt/rogue/leather/twilight_holsterbelt/blackpowder/runelock, "beltr" = /obj/item/quiver/twilight_bullet/runicbag/runed),
+	)
+
+/datum/class_choice/ta_blackpowder_legionnaire_ammunition
+	name = "Ammunition"
+	requires = list("Firearm" = "Purgatory - Massive Damage, Grapeshot or Cannonballs")
+	options = list(
+		"Grapeshot - Wide Spread, Multiple Pellets" = list("beltr" = /obj/item/quiver/twilight_bullet/cannonball/grapeshot),
+		"Cannonballs - Maximum Damage, Single Projectile" = list("beltr" = /obj/item/quiver/twilight_bullet/cannonball/lead),
+	)

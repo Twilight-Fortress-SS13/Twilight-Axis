@@ -59,4 +59,5 @@
 
 	H.cmode_music = sound("modular_twilight_axis/sound/music/combat_berserker.ogg")
 	to_chat(H, span_danger("You have abandoned your humanity to run wild under the moon. The call of nature fills your soul!"))
-	bountychoice_lunacy(H)
+	if(H.mind)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/lunacy(H)
