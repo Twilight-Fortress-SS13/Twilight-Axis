@@ -73,15 +73,15 @@ required_map = "jagged_jaw.dmm"
 coordinates = [61, 171, 2]
 
 # dunworld gnoll altar
-[templates.wretch_coast_dun_like_gnolls]
-map_files = ["wretch_coast_dun_like_gnolls.dmm"]
+[templates.wretch_coast_dunword_gnolls]
+map_files = ["wretch_coast_dunword_gnolls.dmm"]
 directory = "_maps/twilight_axis/templates/wretch_coast/"
 required_map = "wretch_coast.dmm"
 coordinates = [14, 60, 1]
 
 # desert town gnoll altar
-[templates.wretch_coast_dun_like_gnolls]
-map_files = ["wretch_coast_dun_like_gnolls.dmm"]
+[templates.wretch_coast_desert_town_gnolls]
+map_files = ["wretch_coast_desert_town_gnolls.dmm"]
 directory = "_maps/twilight_axis/templates/wretch_coast/"
 required_map = "deserttownalt.dmm"
 coordinates = [14, 160, 1]
