@@ -38,7 +38,7 @@
 
 	update_a_intents()
 	update_body()
-	update_hair()
+	rebuild_obscured_flags()
 	update_body_parts(redraw = TRUE)
 
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)

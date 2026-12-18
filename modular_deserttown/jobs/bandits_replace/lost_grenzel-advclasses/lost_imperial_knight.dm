@@ -3,6 +3,7 @@
 	tutorial = "В прежней армии вы были офицером, возглавшявшим небольшое подразделение. Но вас разбили... Ваша сила и ваши навыки позволили сплотить вокруг себя небольшую банду."
 	allowed_sexes = list(MALE, FEMALE)
 	outfit = /datum/outfit/job/roguetown/lost_grenzel/lost_imperial_knight
+	subclass_choices = list(/datum/class_choice/ta_dt_lost_imperial_knight_weapon)
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	category_tags = list(CTAG_LOSTGRENZEL)
 	maximum_possible_slots = 1
@@ -54,23 +55,14 @@
 					)
 
 	H.adjust_blindness(-3)
-	var/weapons = list("Flameberge", "Polemace", "Poleaxe", "Polehammer")
-	var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
 	H.set_blindness(0)
-	switch(weapon_choice)
-		if("Flameberge")
-			r_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
-		if("Polemace")
-			r_hand = /obj/item/rogueweapon/mace/goden/steel
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_MASTER, TRUE)
-		if("Poleaxe")
-			r_hand = /obj/item/rogueweapon/greataxe/steel/knight
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_MASTER, TRUE)
-		if("Polehammer")
-			r_hand = /obj/item/rogueweapon/eaglebeak
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_MASTER, TRUE)
+
+
+/datum/class_choice/ta_dt_lost_imperial_knight_weapon
+	name = "Weapon"
+	options = list(
+		"Flameberge" = list("r_hand" = /obj/item/rogueweapon/greatsword/grenz/flamberge, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER)),
+		"Polemace" = list("r_hand" = /obj/item/rogueweapon/mace/goden/steel, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_MASTER)),
+		"Poleaxe" = list("r_hand" = /obj/item/rogueweapon/greataxe/steel/knight, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_MASTER)),
+		"Polehammer" = list("r_hand" = /obj/item/rogueweapon/eaglebeak, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_MASTER)),
+	)

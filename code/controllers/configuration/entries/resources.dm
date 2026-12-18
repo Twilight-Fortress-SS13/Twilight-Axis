@@ -19,6 +19,8 @@
 
 /datum/config_entry/flag/asset_simple_preload
 
+/datum/config_entry/flag/asset_tgui_preload // TA EDIT
+
 /datum/config_entry/string/asset_transport
 /datum/config_entry/string/asset_transport/ValidateAndSet(str_val)
 	return (LOWER_TEXT(str_val) in list("simple", "webroot")) && ..(LOWER_TEXT(str_val))

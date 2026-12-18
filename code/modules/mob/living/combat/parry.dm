@@ -390,8 +390,10 @@
 				if(istype(F.special, /datum/special_intent/ta_melee/greatsword/serpents_bind))
 					var/datum/special_intent/ta_melee/greatsword/serpents_bind/S = F.special
 					S.riposte(defender, attacker) // TA EDIT END
+			SEND_SIGNAL(src, COMSIG_MOB_SUCCESFUL_PARRY, user) //TA addition
 			return TRUE
 		else
+			SEND_SIGNAL(src, COMSIG_MOB_UNSUCCESFUL_PARRY, user) //TA addition
 			return FALSE
 
 	if(weapon_parry == FALSE)
@@ -417,9 +419,10 @@
 			if(mind)
 				dodgetime = CLAMP(dodgetime - 2, 0, CLICK_CD_DODGE)
 				changeMaxDodge(2)
+			SEND_SIGNAL(src, COMSIG_MOB_SUCCESFUL_PARRY, user) //TA addition
 			return TRUE
 		else
-
+			SEND_SIGNAL(src, COMSIG_MOB_UNSUCCESFUL_PARRY, user) //TA addition
 			return FALSE
 
 /mob/proc/do_parry(obj/item/parry_weapon, parrydrain as num, mob/living/user, untrained_armor = FALSE)

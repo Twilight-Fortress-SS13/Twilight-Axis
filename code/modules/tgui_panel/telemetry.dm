@@ -27,6 +27,8 @@
  * Requests some telemetry from the client.
  */
 /datum/tgui_panel/proc/request_telemetry()
+	if(QDELETED(src) || QDELETED(client) || QDELETED(window)) // TA EDIT
+		return // TA EDIT
 	telemetry_requested_at = world.time
 	telemetry_analyzed_at = null
 	window.send_message("telemetry/request", list(
@@ -79,7 +81,7 @@
 	// var/list/query_data = list()
 
 	for(var/i in 1 to len)
-		if(QDELETED(client))
+		if(QDELETED(src) || QDELETED(client)) // TA EDIT
 			// He got cleaned up before we were done
 			return
 		var/list/row = telemetry_connections[i]
@@ -105,7 +107,7 @@
 		CHECK_TICK
 
 	// This fucker has a history of playing on a banned account.
-	if(found)
+	if(found && !QDELETED(src) && !QDELETED(client)) // TA EDIT
 		var/msg = "[key_name(client)] has a banned account in connection history! (Matched: [found["ckey"]], [found["address"]], [found["computer_id"]])"
 		message_admins(msg)
 		// send2tgs_adminless_only("Banned-user", msg)

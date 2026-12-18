@@ -39,7 +39,7 @@
 	ta_climate_handle_life_temperature() // TA EDIT
 	SEND_SIGNAL(src, COMSIG_HUMAN_LIFE)
 
-	if(mind)
+	if(mind && mind.sleep_adv)
 		mind.sleep_adv.add_stress_cycle(get_stress_amount())
 		for(var/datum/antagonist/A as anything in mind.antag_datums)
 			A.on_life(src)
@@ -50,7 +50,7 @@
 			if(has_status_effect(/datum/status_effect/debuff/sleepytime))
 				remove_status_effect(/datum/status_effect/debuff/sleepytime)
 				remove_stress(/datum/stressevent/sleepytime)
-				if(mind)
+				if(mind && mind.sleep_adv)
 					mind.sleep_adv.advance_cycle()
 	if(leprosy == 1)
 		adjustToxLoss(2)
@@ -129,7 +129,7 @@
 		if(STUBBLE in dna.species.species_traits)
 			if(gender == MALE)
 				has_stubble = TRUE
-				update_hair()
+				rebuild_obscured_flags()
 
 /mob/living/carbon/human/proc/get_thermal_protection()
 	var/thermal_protection = 0 //Simple check to estimate how protected we are against multiple temperatures

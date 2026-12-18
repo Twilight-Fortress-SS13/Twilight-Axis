@@ -715,9 +715,12 @@
 			return FALSE
 		if(seed_source)
 			var/amount_blessed = 0
+			var/favor_crops = 0
 			for(var/obj/structure/soil/soil in range(4, user))
 				if(!soil.plant)
 					continue
+				if(miracle && soil.blessed_time <= 0)
+					favor_crops++
 				soil.bless_soil()
 				amount_blessed++
 				if(amount_blessed >= 5)
@@ -725,11 +728,16 @@
 			if(amount_blessed <= 0)
 				to_chat(user, span_warning("There are no nearby planted soil plots for the powder to bless."))
 				return FALSE
+			if(favor_crops)
+				GLOB.church_favor.earn(1, "DENDOR - BLESSED HARVEST", favor_crops)
 			qdel(seed_source)
 			spend_all_bless_charges()
 			visible_message(span_green("[usr] scatters blessed seed powder and Dendor's favor refreshes nearby crops!"))
 			return TRUE
+		var/earns_favor = miracle && target_soil.plant && target_soil.blessed_time <= 0
 		target_soil.bless_soil()
+		if(earns_favor)
+			GLOB.church_favor.earn(1, "DENDOR - BLESSED HARVEST")
 		visible_message(span_green("[usr] blesses [target_soil] with Dendor's favor!"))
 		return TRUE
 
@@ -1117,11 +1125,12 @@
 		to_chat(user, span_warning("[target] is not dead."))
 		revert_cast()
 		return FALSE
-	var/validation_result = validate_items(target)
+	var/validation_result = validate_items(target, user)
 	if(validation_result != "")
 		to_chat(user, span_warning("[validation_result] on the floor next to or on top of [target]"))
 		revert_cast()
 		return FALSE
+	var/list/items_to_consume = get_items_to_consume(target, user)
 	var/found_structure = FALSE
 	for(var/atom/A in oview(structure_range, target))
 		if(istype(A, required_structure))
@@ -1140,12 +1149,16 @@
 		to_chat(user, span_warning("I need a [initial(temp_structure.name)] near [target]."))
 		revert_cast()
 		return FALSE
+	if(!items_are_available(items_to_consume, target))
+		to_chat(user, span_warning("The required components are no longer available."))
+		revert_cast()
+		return FALSE
 	if(!target.revive(full_heal = TRUE))
 		to_chat(user, span_warning("Nothing happens."))
 		revert_cast()
 		return FALSE
 	target.visible_message(span_notice("[target] is roused by the wild magic!"))
-	consume_items(target)
+	consume_selected_items(items_to_consume)
 	return TRUE
 
 

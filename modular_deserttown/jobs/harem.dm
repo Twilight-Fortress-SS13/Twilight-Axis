@@ -221,6 +221,7 @@
 	name = "Perfumed Favorite"
 	tutorial = "Вас держат близко к покоям султана ради ласки, утешения, музыки и тихих ночных разговоров. Может быть, в один из таких «ночных разговоров», вы сможете зачать ребёнка, что удостоится заполучить свое место в династии султана, а может и вовсе, стать наследником, возвысив вас."
 	outfit = /datum/outfit/job/roguetown/harem/schemer
+	subclass_choices = list(/datum/class_choice/ta_dt_schemer_instrument)
 	traits_applied = list(TRAIT_BEAUTIFUL, TRAIT_GOODLOVER, TRAIT_NUTCRACKER)
 	category_tags = list(CTAG_HAREM)
 	subclass_stats = list(
@@ -266,32 +267,7 @@
 	)
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/massage)
-		var/instruments = list("Harp", "Lute", "Accordion", "Guitar", "Hurdy-Gurdy", "Viola", "Vocal Talisman", "Psyaltery", "Flute", "Drum", "Shamisen")
-		var/instrument_choice = tgui_input_list(H, "Choose your instrument.", "PALACE ENTERTAINMENT", instruments)
 		H.set_blindness(0)
-		switch(instrument_choice)
-			if("Harp")
-				backr = /obj/item/rogue/instrument/harp
-			if("Lute")
-				backr = /obj/item/rogue/instrument/lute
-			if("Accordion")
-				backr = /obj/item/rogue/instrument/accord
-			if("Guitar")
-				backr = /obj/item/rogue/instrument/guitar
-			if("Hurdy-Gurdy")
-				backr = /obj/item/rogue/instrument/hurdygurdy
-			if("Viola")
-				backr = /obj/item/rogue/instrument/viola
-			if("Vocal Talisman")
-				backr = /obj/item/rogue/instrument/vocals
-			if("Psyaltery")
-				backr = /obj/item/rogue/instrument/psyaltery
-			if("Flute")
-				backr = /obj/item/rogue/instrument/flute
-			if("Drum")
-				backr = /obj/item/rogue/instrument/drum
-			if("Shamisen")
-				backr = /obj/item/rogue/instrument/shamisen
 		SStreasury.grant_savings(ECONOMIC_UPPER_CLASS, H)
 
 /datum/advclass/harem/keeper
@@ -403,3 +379,20 @@
 /obj/effect/proc_holder/spell/invoked/baothavice/augur
 	devotion_cost = 0
 	recharge_time = 60 SECONDS
+
+
+/datum/class_choice/ta_dt_schemer_instrument
+	name = "Instrument"
+	options = list(
+		"Harp" = list("backr" = /obj/item/rogue/instrument/harp),
+		"Lute" = list("backr" = /obj/item/rogue/instrument/lute),
+		"Accordion" = list("backr" = /obj/item/rogue/instrument/accord),
+		"Guitar" = list("backr" = /obj/item/rogue/instrument/guitar),
+		"Hurdy-Gurdy" = list("backr" = /obj/item/rogue/instrument/hurdygurdy),
+		"Viola" = list("backr" = /obj/item/rogue/instrument/viola),
+		"Vocal Talisman" = list("backr" = /obj/item/rogue/instrument/vocals),
+		"Psyaltery" = list("backr" = /obj/item/rogue/instrument/psyaltery),
+		"Flute" = list("backr" = /obj/item/rogue/instrument/flute),
+		"Drum" = list("backr" = /obj/item/rogue/instrument/drum),
+		"Shamisen" = list("backr" = /obj/item/rogue/instrument/shamisen),
+	)

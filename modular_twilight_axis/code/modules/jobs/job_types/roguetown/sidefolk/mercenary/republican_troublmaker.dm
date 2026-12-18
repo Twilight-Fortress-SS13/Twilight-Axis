@@ -95,29 +95,38 @@
 	QDEL_NULL(stored_crossbow)
 	return ..()
 
-/obj/item/clothing/wrists/roguetown/bracers/handcrossbow/attack_right(mob/living/user)
+/obj/item/clothing/wrists/roguetown/bracers/handcrossbow/proc/toggle_crossbow(mob/living/user)
 	if(user.get_item_by_slot(SLOT_WRISTS) != src)
-		return
+		return FALSE
 	if(!stored_crossbow || QDELETED(stored_crossbow))
-		return
+		return FALSE
 	if(stored_crossbow.loc == src)
 		if(!length(user.get_empty_held_indexes()))
 			to_chat(user, span_warning("Нужна свободная рука."))
-			return
+			return TRUE
 		user.put_in_hands(stored_crossbow)
 	else
 		stored_crossbow.fold_back()
 	update_icon()
+	return TRUE
+
+/obj/item/clothing/wrists/roguetown/bracers/handcrossbow/attack_right(mob/living/user)
+	toggle_crossbow(user)
+
+/obj/item/clothing/wrists/roguetown/bracers/handcrossbow/attack_hand(mob/user)
+	if(isliving(user) && toggle_crossbow(user))
+		return
+	return ..()
+
+/obj/item/clothing/wrists/roguetown/bracers/handcrossbow/attackby(obj/item/I, mob/user, params)
+	if(I == stored_crossbow)
+		stored_crossbow.fold_back()
+		return TRUE
+	return ..()
 
 /obj/item/clothing/wrists/roguetown/bracers/handcrossbow/dropped(mob/user, silent)
 	. = ..()
-	if(stored_crossbow && stored_crossbow.loc != src)
-		if(stored_crossbow.chambered)
-			qdel(stored_crossbow)
-			stored_crossbow = new crossbow_type(src)
-			stored_crossbow.wrist_mount = src
-		else
-			stored_crossbow.fold_back()
+	stored_crossbow?.fold_back()
 	update_icon()
 
 /obj/item/clothing/wrists/roguetown/bracers/handcrossbow/update_icon()
@@ -139,11 +148,8 @@
 	icon_state = "crossbowshort0"
 	item_state = "crossbowshort"
 	slot_flags = NONE
+	w_class = WEIGHT_CLASS_BULKY
 	var/obj/item/clothing/wrists/roguetown/bracers/handcrossbow/wrist_mount
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/Initialize(mapload)
-	. = ..()
-	ADD_TRAIT(src, TRAIT_NODROP, "wristbow")
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/getonmobprop(tag)
 	. = ..()
@@ -155,22 +161,22 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/attack_right(mob/living/user)
 	fold_back()
 
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/proc/fold_back(force = FALSE)
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/proc/fold_back()
 	if(!wrist_mount || QDELETED(wrist_mount))
 		return
 	if(loc == wrist_mount)
-		return
-	if(chambered && !force)
-		if(ismob(loc))
-			to_chat(loc, span_warning("Нельзя сложить арбалет с заряженным болтом."))
 		return
 	forceMove(wrist_mount)
 	wrist_mount.update_icon()
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/dropped(mob/user, silent)
 	. = ..()
-	if(!QDELETED(src) && wrist_mount && loc != wrist_mount)
-		fold_back(TRUE)
+	if(!QDELETED(src))
+		fold_back()
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	wrist_mount?.update_icon()
 
 /obj/item/ammo_casing/caseless/rogue/bolt/light/fire
 	name = "light fire bolt"

@@ -4,6 +4,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/lost_grenzel/lost_jager
+	subclass_choices = list(/datum/class_choice/ta_dt_lost_jager_armor, /datum/class_choice/ta_dt_lost_jager_weapon)
 	traits_applied = list(TRAIT_SURVIVAL_EXPERT, TRAIT_DODGEEXPERT, TRAIT_BADTRAINER)
 	category_tags = list(CTAG_LOSTGRENZEL)
 	subclass_languages = list(/datum/language/grenzelhoftian)
@@ -41,33 +42,6 @@
 	to_chat(H, span_warning("Trackers, Huntsmen, Marksmen. Those are the first words that describe a Jäger of the Freikorps. Usually drafted from recruits with hunting background, Jägers serve as support troops for the Imperial armies, scouting ahead of the main force, assassinating enemy officers, arranging crossings and foraging for much-needed supplies. As one of those elite soldiers, you are expected to provide the Guild with your expertise in tracking, and scouting. Alongside your marksmanship.")) //TA EDIT
 	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/wardenpick/jager
 	if(H.mind)
-		var/armor_options = list("Light Brigandine", "Studded Leather Vest")
-		var/armor_choice = input(H, "Choose your armor.", "DRESS UP") as anything in armor_options
-		switch(armor_choice)
-			if("Light Brigandine")
-				armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
-			if("Studded Leather Vest")
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/studded
-		var/weapons = list("Crossbow & 20 Bolts","Heavy Crossbow & 8 Heavy Bolts","Arquebus & 30 Lead Bullets")
-		var/weapon_choice = input(H, "Choose your weapon.", "TOOLS OF THE TRADE") as anything in weapons
-		switch(weapon_choice)
-			if("Crossbow & 20 Bolts")
-				beltr = /obj/item/quiver/bolt/standard
-				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, 5, TRUE)
-			if("Heavy Crossbow & 8 Heavy Bolts")
-				beltr = /obj/item/quiver/bolt/heavy/standard/
-				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy
-				H.change_stat(STATKEY_STR, 1)
-				H.change_stat(STATKEY_SPD, -1)
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, 5, TRUE)
-			if("Arquebus & 30 Lead Bullets") //TA EDIT
-				r_hand = /obj/item/gun/ballistic/twilight_firearm/arquebus
-				l_hand = /obj/item/twilight_powderflask
-				beltr = /obj/item/quiver/twilight_bullet/lead
-				H.adjust_skillrank_up_to(/datum/skill/combat/twilight_firearms, 5, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/staves, 2, TRUE)
-				ADD_TRAIT(H, TRAIT_FIREARMS_MARKSMAN, TRAIT_GENERIC)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/takeapprentice)
 	belt = /obj/item/storage/belt/rogue/leather/cloth/sash
 	neck = /obj/item/clothing/neck/roguetown/gorget/steel
@@ -85,3 +59,25 @@
 		/obj/item/rogueweapon/huntingknife = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
+
+
+/datum/class_choice/ta_dt_lost_jager_armor
+	name = "Armor"
+	options = list(
+		"Light Brigandine" = list("armor" = /obj/item/clothing/suit/roguetown/armor/brigandine/light),
+		"Studded Leather Vest" = list("armor" = /obj/item/clothing/suit/roguetown/armor/leather/studded),
+	)
+
+/datum/class_choice/ta_dt_lost_jager_weapon
+	name = "Weapon"
+	options = list(
+		"Crossbow & 20 Bolts" = list("beltr" = /obj/item/quiver/bolt/standard, "r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, "skills" = list(/datum/skill/combat/crossbows = 5)),
+		"Heavy Crossbow & 8 Heavy Bolts" = list("beltr" = /obj/item/quiver/bolt/heavy/standard, "r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy, "stats" = list(STATKEY_STR = 1, STATKEY_SPD = -1), "skills" = list(/datum/skill/combat/crossbows = 5)),
+		"Arquebus & 30 Lead Bullets" = list("r_hand" = /obj/item/gun/ballistic/twilight_firearm/arquebus, "l_hand" = /obj/item/twilight_powderflask, "beltr" = /obj/item/quiver/twilight_bullet/lead, "skills" = list(/datum/skill/combat/twilight_firearms = 5, /datum/skill/combat/staves = 2)),
+	)
+
+/datum/class_choice/ta_dt_lost_jager_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Arquebus & 30 Lead Bullets")
+			ADD_TRAIT(H, TRAIT_FIREARMS_MARKSMAN, TRAIT_GENERIC)
