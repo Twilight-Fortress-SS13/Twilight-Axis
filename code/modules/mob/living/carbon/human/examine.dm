@@ -69,6 +69,15 @@
 
 	. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
 
+	if(user != src && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS) && HAS_TRAIT(user, TRAIT_ANTHRAXI))	// TA EDIT START
+		if(HAS_TRAIT(src, TRAIT_VAMPBITE) && HAS_TRAIT(src, TRAIT_BLOODRAIDER))
+			if(isdarkelf(src))
+				. += span_alert("A blood-drinker. Our craft, bent into a thing that thirsts. I do not care for it.")
+				user.add_stress(/datum/stressevent/anthraxi_bloodraider)
+			else
+				. += span_redtext("A surface-dweller, drinking blood and carrying a weapon forged in our depths. Defiler.")
+				user.add_stress(/datum/stressevent/anthraxi_bloodraider_outsider) // TA EDIT END
+
 	if(user != src && HAS_TRAIT(user, TRAIT_MATTHIOS_EYES) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 		var/atom/item = get_most_expensive()
 		if(item)
@@ -1002,7 +1011,7 @@
 			. += span_nicegreen("A true force of the fey, the mossmother speaks to this one closely.")
 
 		if(GLOB.church_election.is_vicar(src))
-			. += span_notice("<b>Временно исполняет обязанности главы Церкви.</b>") // TA EDIT
+			. += span_notice("<b>Временно возглавляет Церковь.</b>") // TA EDIT
 
 		var/is_ruler = SSticker.rulermob == src
 		var/list/standing = list()
