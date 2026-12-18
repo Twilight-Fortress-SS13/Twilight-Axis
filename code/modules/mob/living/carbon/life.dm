@@ -160,6 +160,9 @@
 
 		if(was_alive && stat == DEAD && client)
 			record_round_statistic(STATS_PEOPLE_DROWNED)
+			if(ishuman(src)) // TA EDIT START
+				var/mob/living/carbon/human/H = src
+				GLOB.dream_omens_handler.handle_drown(H) // TA EDIT END
 
 		if(!QDELETED(src) && stat != DEAD)
 			emote("drown")
@@ -688,13 +691,13 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 					var/mob/living/carbon/human/H = src
 					if(H.head && H.head.armor?.stab > 70)
 						armor_blocked = TRUE
-					if(H.wear_armor && (H.wear_armor.armor_class in list(ARMOR_CLASS_HEAVY, ARMOR_CLASS_MEDIUM)))
+					if(istype(H.wear_armor, /obj/item/clothing) && (H.wear_armor.armor_class in list(ARMOR_CLASS_HEAVY, ARMOR_CLASS_MEDIUM))) // TA EDIT
 						armor_blocked = TRUE
 					if(armor_blocked && !fallingas)
 						to_chat(src, span_warning("I can't sleep like this. My armor is burdening me."))
 						fallingas = TRUE
 					// TA start begin - TAT system
-					if(HAS_TRAIT(src, TRAIT_NUDE_SLEEPER) && (H.wear_armor || H.wear_pants || H.wear_shirt || H.wear_wrists || H.cloak || H.gloves || H.shoes))
+					if(HAS_TRAIT(src, TRAIT_NUDE_SLEEPER) && ((H.wear_armor && !istype(H.wear_armor, /obj/item/clothing/suit/roguetown/armor/manual)) || (H.wear_shirt && !istype(H.wear_shirt, /obj/item/clothing/suit/roguetown/armor/manual)) || H.wear_pants || H.wear_wrists || H.cloak || H.gloves || H.shoes)) // TA EDIT
 						message = "I am unable to sleep in clothes. I should remove them."
 						if(!fallingas)
 							to_chat(src, span_warning(message))

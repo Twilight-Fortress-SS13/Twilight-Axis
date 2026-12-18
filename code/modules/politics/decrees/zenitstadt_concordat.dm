@@ -16,7 +16,7 @@
 	restore_text = "Правитель сиих земель восстановил действие Сумеречного Конкордата. Корона больше не будет вмешиваться в распоряжение мирскими богатствами Церкви."
 
 /datum/decree/zenitstadt_concordat/roll_initial_year()
-	return CALENDAR_EPOCH_YEAR - rand(50, 120)
+	return 1423
 
 /datum/decree/zenitstadt_concordat/apply_exemption(mob/living/payer, tax_category)
 	if(!active)

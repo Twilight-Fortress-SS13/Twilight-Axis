@@ -14,6 +14,8 @@
 /// Should SSseason treat this turf as open to the sky? Area-only - no per-tile roof check, so an
 /// outdoor area snows uniformly instead of patchwork under overhangs.
 /turf/proc/is_seasonally_exposed()
+	if(ta_climate_is_desert_climate()) // TA EDIT
+		return FALSE // TA EDIT
 	var/area/turf_area = loc
 	return !!turf_area?.outdoors
 
@@ -120,7 +122,7 @@ SUBSYSTEM_DEF(season)
 	var/list/flora_run = currentrun_flora
 	var/target_flora_season = get_target_flora_season()
 	while(flora_run.len)
-		var/obj/structure/flora/L = flora_run[flora_run.len]
+		var/obj/L = flora_run[flora_run.len] // TA EDIT
 		flora_run.len--
 		if(L && !QDELETED(L))
 			var/turf/flora_turf = get_turf(L)

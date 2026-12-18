@@ -75,3 +75,13 @@
 					"wflip" = 0,
 					"eflip" = 4,
 				)
+
+/obj/item/rogueweapon/scabbard/sword/kazengun/miaodao/generateonmob(tag, prop, behind, mirrored)
+	if((tag != "onbelt" && tag != "onback") || icon != initial(icon))
+		return ..()
+
+	// Recenter the worn frame before the slot's transform is applied.
+	var/icon/worn_frame = icon(icon, icon_state)
+	worn_frame.Shift(WEST, 15)
+	worn_frame.Shift(SOUTH, 15)
+	return ..(tag, prop, behind, mirrored, worn_frame)

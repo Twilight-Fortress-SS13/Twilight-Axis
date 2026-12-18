@@ -281,7 +281,7 @@
 
 		var/phase_invocation = invocations[phase] || "Abyssor, hwja'ajaba!"
 		for(var/mob/living/P in active_channelers)
-			P.say(phase_invocation, language = /datum/language/abyssal, ignore_spam = TRUE)
+			P.say(P.regionalize_miracle_invocation(phase_invocation), language = /datum/language/abyssal, ignore_spam = TRUE) // TA EDIT
 
 		active_beams = list()
 		var/turf/pool_turf = get_turf(src)
@@ -313,8 +313,8 @@
 		if(M.stat == CONSCIOUS && (get_turf(M) in outer_rim))
 			final_channelers += M
 
-	R.consume_ingredients(src, final_channelers)
-	R.on_success(src, leader, final_channelers)
+	if(R.on_success(src, leader, final_channelers))
+		R.consume_ingredients(src, final_channelers)
 	playsound(src, 'sound/magic/cosmic_expansion.ogg', 100, TRUE)
 	ritual_active = FALSE
 

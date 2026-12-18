@@ -18,6 +18,7 @@
 	character.dna.features = features.Copy()
 	character.gender = gender
 	character.set_species(chosen_species, icon_update = FALSE, pref_load = src)
+	character.dna.species.race_title = sanitize_inlist_no_pick(race_title, character.dna.species.race_titles, null)
 	var/datum/component/ooze_color_shift/color_shift = character.GetComponent(/datum/component/ooze_color_shift)
 	if(color_shift)
 		color_shift.apply_preferences(src)
@@ -25,6 +26,8 @@
 	var/obj/item/organ/breasts/breast_organ = character.getorganslot(ORGAN_SLOT_BREASTS)
 	if(breast_organ)
 		breast_organ.lactating = lactating
+		var/datum/erp_sex_organ/breasts/sex_breasts = breast_organ.sex_organ
+		sex_breasts?.refresh_from_organ(breast_organ)
 	if(roundstart_checks)
 		if(CONFIG_GET(flag/humans_need_surnames) && ((pref_species.id == "human") || (pref_species.id == "humen")))
 			var/firstspace = findtext(real_name, " ")
@@ -52,8 +55,15 @@
 	character.vampire_eyes = vampire_eyes
 	character.vampire_hair = vampire_hair
 	character.vampire_ears = vampire_ears
+	validate_regional_patron() // TA EDIT START
+	character.patron_culture = regional_patron ? virtue_origin?.type : null
+	character.regional_patron = regional_patron
 	character.set_patron(selected_patron)
+	var/datum/political_faction/faction = get_active_political_faction(political_faction) // TA EDIT END
+	character.political_faction = faction?.allows_patron(selected_patron) ? faction.id : POLITICAL_FACTION_NEUTRAL
+
 	character.defiant = defiant
+	character.enslavement_preference = dt_enslavement_preference_enabled() ? enslavement_preference : null // TA EDIT
 	character.check_manor_pref = have_manor
 	// done in two loops just in case it matters
 	character.charflaws.Cut()
@@ -134,11 +144,9 @@
 		// This should only ever ~do~ anything for previews
 		character.ensure_not_taur()
 	if(icon_updates)
-		character.update_body()
-		character.update_hair()
 		// we have to force a redraw at the end because the way we apply underwear
 		// is completely unhinged and causes race conditions with displaying genitals
-		character.update_body_parts(redraw = TRUE)
+		character.update_body(TRUE)
 
 	// Customizers are already applied inside set_species() (both the species-change path via
 	// on_species_gain, and the same-species short-circuit). Re-applying here doubled the work.

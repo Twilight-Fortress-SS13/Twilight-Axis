@@ -23,6 +23,7 @@ GLOBAL_LIST_INIT(roguetown_areas_typecache, typecacheof(list(/area/rogue/indoors
 	var/drow_area = FALSE
 	var/necra_area = FALSE
 	var/ceiling_protected = FALSE //Prevents tunneling into these from above
+	var/dungeon_area = FALSE
 	/// Loot pool budget for this area. Spawners compete for mammons - when budget runs out, remaining spawners get junk. 0 = no pool (spawners fire normally).
 	var/loot_budget = 0
 	/// Pool key for grouping multiple sub-areas into one shared pool. Areas with the same key share one budget. Defaults to own type path.
@@ -103,7 +104,7 @@ GLOBAL_LIST_INIT(roguetown_areas_typecache, typecacheof(list(/area/rogue/indoors
 /area/rogue/indoors/ravoxarena/proc/cleanthearena(turf/returnzone)
 	for(var/obj/item/trash in src)
 		do_teleport(trash, returnzone)
-	GLOB.arenafolks.len = list()
+	GLOB.arenafolks.len = 0 // TA EDIT
 
 /area/rogue/indoors/eventarea
 	name = "Event Area"
@@ -267,6 +268,7 @@ GLOBAL_LIST_INIT(roguetown_areas_typecache, typecacheof(list(/area/rogue/indoors
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	detail_text = DETAIL_TEXT_LICH_DOMAIN
 
 /area/rogue/under/cave/licharena/bossroom
@@ -285,6 +287,7 @@ GLOBAL_LIST_INIT(roguetown_areas_typecache, typecacheof(list(/area/rogue/indoors
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 
 ///// outside
 

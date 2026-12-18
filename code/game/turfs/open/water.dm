@@ -3,7 +3,7 @@
 ///////////// OVERLAY EFFECTS /////////////
 
 /atom/movable // TA EDIT
-	var/tmp/water_dragged = FALSE // TA EDIT
+	var/tmp/mob/living/water_dragged_by // TA EDIT
 
 /obj/effect/overlay/water
 	icon = 'icons/turf/newwater.dmi'
@@ -163,14 +163,19 @@
 						if(!locate(/mob/living) in src)
 							water_overlay.layer = BELOW_MOB_LAYER
 							water_overlay.plane = GAME_PLANE
-			if(user.water_dragged) // TA EDIT
-				return // TA EDIT
-			var/drained = get_stamina_drain(user, get_dir(src, newloc))
-			if(drained && !user.stamina_add(drained))
-				user.Immobilize(30)
-				addtimer(CALLBACK(user, TYPE_PROC_REF(/mob/living, Knockdown), 30), 1 SECONDS)
+			var/mob/living/swimmer = user // TA EDIT START
+			var/drag_only = FALSE
+			if(user.water_dragged_by && !QDELETED(user.water_dragged_by))
+				swimmer = user.water_dragged_by
+				drag_only = TRUE
+			else if(user.moving_from_pull)
+				return
+			var/drained = get_stamina_drain(swimmer, get_dir(src, newloc), drag_only)
+			if(drained && !swimmer.stamina_add(drained))
+				swimmer.Immobilize(30)
+				addtimer(CALLBACK(swimmer, TYPE_PROC_REF(/mob/living, Knockdown), 30), 1 SECONDS) // TA EDIT END
 
-/turf/open/water/proc/get_stamina_drain(mob/living/swimmer, travel_dir)
+/turf/open/water/proc/get_stamina_drain(mob/living/swimmer, travel_dir, drag_only = FALSE) // TA EDIT
 	var/const/BASE_STAM_DRAIN = 15
 	var/const/MIN_STAM_DRAIN = 2
 	var/const/STAM_PER_LEVEL = 5
@@ -182,12 +187,14 @@
 	var/const/MEDIUM_XP_GAIN = 0.05
 	if(!isliving(swimmer))
 		return 0
-	if(!swim_skill)
-		return 0 // no stam cost
+	var/dragging = drag_only || (!swimmer.moving_from_pull && isliving(swimmer.pulling) && swimmer.pulling != swimmer) // TA EDIT START
+	var/free_swim = !swim_skill || (swimdir && travel_dir && travel_dir == dir)
+	if(!swim_skill && water_level < 2)
+		return 0
+	if(free_swim && !dragging)
+		return 0 // TA EDIT END
 	if(swimmer.is_floor_hazard_immune())
 		return 0 // floating!
-	if(swimdir && travel_dir && travel_dir == dir)
-		return 0 // going with the flow
 	if(swimmer.buckled)
 		return 0
 	if(!ishuman(swimmer))
@@ -208,7 +215,7 @@
 	var/abyssor_swim_bonus = HAS_TRAIT(swimmer, TRAIT_ABYSSOR_SWIM) ? 5 : 0
 	var/swimming_skill_level = swimmer.get_skill_level(/datum/skill/misc/swimming)
 	. = max(base_drain - (swimming_skill_level * STAM_PER_LEVEL) - abyssor_swim_bonus, MIN_STAM_DRAIN)
-	if(swimmer.mind)
+	if(swimmer.mind && !free_swim && !drag_only) // TA EDIT
 		swimmer.mind.add_sleep_experience(/datum/skill/misc/swimming, swimmer.STAINT * xpmod)
 //	. += (swimmer.checkwornweight()*2)
 	if(!swimmer.check_armor_skill())
@@ -216,13 +223,15 @@
 	if(.) // this check is expensive so we only run it if we do expect to use stamina
 		if(platform_atom_count > 0)
 			return 0
-		for(var/D in GLOB.cardinals) //adjacent to a floor to hold onto
-			if(istype(get_step(src, D), /turf/open/floor))
-				return 0
-	if(.)
-		var/atom/movable/pulled = swimmer.pulling
-		if(!swimmer.moving_from_pull && pulled && pulled != swimmer && isliving(pulled))
-			. *= WATER_PULLING_STAMINA_MULTIPLIER
+		if(!free_swim && !drag_only) // TA EDIT START
+			for(var/D in GLOB.cardinals)
+				if(istype(get_step(src, D), /turf/open/floor))
+					free_swim = TRUE
+					break
+	if(free_swim || drag_only)
+		return dragging ? . * (WATER_PULLING_STAMINA_MULTIPLIER - 1) : 0
+	if(dragging)
+		. *= WATER_PULLING_STAMINA_MULTIPLIER // TA EDIT END
 
 // Mobs won't try to path through water if low on stamina,
 // and will take advantage of water flow to move faster.
@@ -284,7 +293,7 @@
 			if(water_level == 2)
 				L.SoakMob(BELOW_CHEST)
 		if(water_overlay)
-			if(water_level > 1 && !istype(oldLoc, type))
+			if(water_level > 1 && !istype(oldLoc, /turf/open/water))
 				playsound(AM, 'sound/foley/waterenter.ogg', 100, FALSE)
 			else
 				playsound(AM, pick('sound/foley/watermove (1).ogg','sound/foley/watermove (2).ogg'), 100, FALSE)
@@ -296,6 +305,8 @@
 					if(AM.loc == src)
 						water_overlay.layer = ABOVE_MOB_LAYER
 						water_overlay.plane = GAME_PLANE_HIGHEST
+		if(temperature <= 250 && L.bodytemperature > BODYTEMP_COLD_LEVEL_ONE_MAX + 10) // TA EDIT
+			L.adjust_bodytemperature(-5) // TA EDIT
 		if(!istype(L, /mob/living/carbon/human/species/skeleton))
 			return
 		if(!istype(src, /turf/open/water/sewer))
@@ -343,6 +354,12 @@
 					user.remove_stress(/datum/stressevent/sewertouched)
 					user.remove_stress(/datum/stressevent/unlanded_noble_bloody_equipment)
 				playsound(user, pick(wash), 100, FALSE)
+				if(temperature < 250 && L.bodytemperature > BODYTEMP_COLD_LEVEL_ONE_MAX + 75) // TA EDIT
+					L.adjust_bodytemperature(-75) // TA EDIT
+				else if(temperature >= 300 && L.bodytemperature < BODYTEMP_NORMAL_MIN) // TA EDIT
+					L.adjust_bodytemperature(75) // TA EDIT
+				else if(temperature >= 300 && L.bodytemperature > BODYTEMP_NORMAL_MAX) // TA EDIT
+					L.adjust_bodytemperature(-75) // TA EDIT
 				if(istype(src,/turf/open/water/sewer) || istype(src,/turf/open/water/swamp))
 					if (istype(src, /turf/open/water/sewer) || (istype(src, /turf/open/water/swamp) && HAS_TRAIT(user, TRAIT_NOBLE_UNLANDED)))
 						user.add_stress(/datum/stressevent/sewertouched)

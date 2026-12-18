@@ -20,6 +20,8 @@ SUBSYSTEM_DEF(questpool)
 	var/list/pool_weights = list()
 	var/kill_supply_mult = QUEST_POOL_SCARCE_MULT
 	var/debug_mode = FALSE
+	var/debug_party_size = 0
+	var/purge_ready_at = 0
 
 /datum/controller/subsystem/questpool/Initialize(mapload)
 	for(var/qtype in GLOB.quest_prototypes)
@@ -34,8 +36,10 @@ SUBSYSTEM_DEF(questpool)
 
 /datum/controller/subsystem/questpool/proc/on_map_ready()
 	count_region_landmarks() // TA EDIT START
-	regen_kill_targets(total_kill_target(QUEST_POOL_ROUNDSTART_MULT), QUEST_POOL_ROUNDSTART_MULT)
-	regen_fetch_targets(QUEST_POOL_ROUNDSTART_MULT)
+	refresh_pool_targets(QUEST_POOL_ROUNDSTART_MULT)
+	regen_kill_targets(total_kill_target())
+	regen_fetch_targets()
+	regen_notorious_targets()
 	stagger_roundstart_lapses() // TA EDIT END
 
 /datum/controller/subsystem/questpool/proc/on_mob_death(datum/source, mob/living/dead, gibbed)
@@ -73,6 +77,7 @@ SUBSYSTEM_DEF(questpool)
 	reroll_stale()
 	regen_kill_targets(round(QUEST_KILL_REGEN_PER_TICK * kill_supply_mult))
 	regen_fetch_targets()
+	regen_notorious_targets()
 
 /// Bumps the region count for Q's kind by delta. Called whenever a quest enters
 /// or leaves the pool so count_*_in stays O(1). No-op if Q has no region set.
@@ -118,14 +123,10 @@ SUBSYSTEM_DEF(questpool)
 		landmarks_by_region[landmark.region] = (landmarks_by_region[landmark.region] || 0) + 1
 
 /datum/controller/subsystem/questpool/proc/region_has_pool_room(region_name)
-	var/free = 0
 	for(var/obj/effect/landmark/quest_spawner/landmark as anything in GLOB.quest_landmarks_list)
 		if(QDELETED(landmark) || landmark.region != region_name)
 			continue
-		if(!landmark.is_available_for_quest())
-			continue
-		free++
-		if(free > QUEST_POOL_LANDMARK_RESERVE)
+		if(landmark.is_available_for_quest())
 			return TRUE
 	return FALSE
 
@@ -154,7 +155,7 @@ SUBSYSTEM_DEF(questpool)
 	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
 		var/kill = region_allows_pool(TR, QUEST_POOL_KILL) ? TR.get_kill_target(pop, target_mult * kill_supply_mult) : 0
 		var/evergreen = region_allows_pool(TR, QUEST_POOL_EVERGREEN) ? TR.get_evergreen_target(target_mult) : 0
-		var/capacity = max(0, (landmarks_by_region[TR.region_name] || 0) - QUEST_POOL_LANDMARK_RESERVE)
+		var/capacity = landmarks_by_region[TR.region_name] || 0
 		if(kill + evergreen > capacity)
 			evergreen = capacity - round(capacity * kill / (kill + evergreen))
 		evergreen_targets_by_region[TR.region_name] = evergreen
@@ -180,11 +181,22 @@ SUBSYSTEM_DEF(questpool)
 		total += kill_targets_by_region[region]
 	return total
 
+/datum/controller/subsystem/questpool/proc/debug_party_count(real_count)
+	if(debug_mode && debug_party_size)
+		return debug_party_size
+	return real_count
+
 /datum/controller/subsystem/questpool/proc/count_kill_quests_in(region_name)
 	return kill_count_by_region[region_name] || 0
 
 /datum/controller/subsystem/questpool/proc/count_evergreen_quests_in(region_name)
 	return evergreen_count_by_region[region_name] || 0
+
+/datum/controller/subsystem/questpool/proc/count_notorious_quests_in(region_name)
+	. = 0
+	var/list/have = type_count_by_region[region_name]
+	for(var/qtype in pool_weights[QUEST_POOL_NOTORIOUS])
+		. += have?[qtype] || 0
 
 /// Returns the region furthest below its kill target by fill ratio, or null if all are at target.
 /datum/controller/subsystem/questpool/proc/pick_neediest_kill_region()
@@ -239,6 +251,14 @@ SUBSYSTEM_DEF(questpool)
 			if(!type)
 				break
 			generate_one(type, TR)
+
+/datum/controller/subsystem/questpool/proc/regen_notorious_targets()
+	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
+		var/needed = TR.notorious_target - count_notorious_quests_in(TR.region_name)
+		for(var/i in 1 to needed)
+			var/type = pick_pool_type_for(TR, QUEST_POOL_NOTORIOUS)
+			if(!type || !generate_one(type, TR))
+				break
 
 /datum/controller/subsystem/questpool/proc/pick_pool_type_for(datum/threat_region/TR, pool_kind)
 	var/list/weights = list()
@@ -373,13 +393,13 @@ SUBSYSTEM_DEF(questpool)
 		record_source_statistic(Q, CONTRACT_STAT_POSTED)
 	record_contract_stat(Q, CONTRACT_STAT_POSTED)
 
-/datum/controller/subsystem/questpool/proc/issue_player_quest(type, source, datum/threat_region/TR, area/override_destination, in_hands = FALSE, mob/living/carbon/human/issuer = null, veteran = FALSE)
+/datum/controller/subsystem/questpool/proc/issue_player_quest(type, source, datum/threat_region/TR, area/override_destination, in_hands = FALSE, mob/living/carbon/human/issuer = null, proclaimed = FALSE)
 	if(in_hands && !issuer)
 		return null
 	var/datum/quest/Q = create_issued_quest(type, source, issuer)
 	if(!Q)
 		return null
-	Q.veteran = veteran && Q.veteran_allowed
+	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	if(Q.takes_destination)
 		Q.override_destination = override_destination
 	var/obj/effect/landmark/quest_spawner/landmark = place_quest(Q, TR)
@@ -399,27 +419,27 @@ SUBSYSTEM_DEF(questpool)
 
 /// Bearer-bond scroll is spawned straight into the Steward's hand. Wave 1 materializes
 /// on first scroll-open, not at issue time — see quest_scroll_blockade.attack_self.
-/datum/controller/subsystem/questpool/proc/issue_blockade_defense_quest(datum/blockade/B, mob/living/carbon/human/steward)
+/datum/controller/subsystem/questpool/proc/issue_blockade_defense_quest(datum/blockade/B, mob/living/carbon/human/steward, proclaimed = FALSE)
 	if(!B || !steward)
 		return null
 	if(B.has_active_scroll())
 		return null
-	var/datum/economic_region/ER = B.get_region()
 	var/datum/threat_region/TR = B.get_threat_region()
-	if(!ER || !TR)
+	if(!TR)
 		return null
 	var/datum/quest/kill/blockade_defense/Q = create_issued_quest(QUEST_BLOCKADE_DEFENSE, QUEST_SOURCE_BLOCKADE, steward)
 	if(!Q)
 		return null
 	Q.blockade_ref = WEAKREF(B)
-	Q.reward_amount = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.base_reward = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	if(!place_quest(Q, TR))
 		return null
 	var/obj/item/quest_writ/scroll = Q.bind_new_scroll(steward)
 	B.active_scroll_ref = WEAKREF(scroll)
 	B.active_quest_ref = WEAKREF(Q)
 	record_issued(Q)
-	log_event("generate", "blockade-defense in-hand for [ER.name] (faction [Q.faction_id], reward [Q.reward_amount])")
+	log_event("generate", "blockade-defense in-hand for [B.get_name()] (faction [Q.faction_id], reward [Q.reward_amount])")
 	return Q
 
 /// Hoard Recovery: a writ against a region's brigands to reclaim the banditry hoard.
@@ -428,7 +448,7 @@ SUBSYSTEM_DEF(questpool)
 /// fellowship's own pledge (is_commission = FALSE, fellowship-gated at issue) or drafted
 /// by the Steward like any defense writ (is_commission = TRUE, fellowship-gated only when
 /// pinned to the ledger).
-/datum/controller/subsystem/questpool/proc/issue_hoard_recovery_request(datum/threat_region/TR, mob/living/carbon/human/requester, is_commission = FALSE)
+/datum/controller/subsystem/questpool/proc/issue_hoard_recovery_request(datum/threat_region/TR, mob/living/carbon/human/requester, is_commission = FALSE, proclaimed = FALSE)
 	if(!TR || !requester)
 		return null
 	var/fid = SSeconomy.pick_blockade_faction_for(TR)
@@ -438,7 +458,8 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q)
 		return null
 	Q.faction_id = fid
-	Q.reward_amount = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.base_reward = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	Q.required_fellowship_size = is_commission ? 0 : BLOCKADE_FELLOWSHIP_REQUIREMENT
 	Q.raised_by_fellowship = !is_commission
 	Q.issuer_may_claim = !is_commission
@@ -450,7 +471,7 @@ SUBSYSTEM_DEF(questpool)
 	log_event("generate", "hoard-recovery [is_commission ? "commission" : "request"] in-hand for [TR.region_name] (faction [Q.faction_id], hoard [TR.banditry_hoard])")
 	return Q
 
-/datum/controller/subsystem/questpool/proc/issue_towner_quest(type, mob/living/carbon/human/poster, posting_tier = TOWNER_POSTING_TIER_MEDIUM, to_hand = FALSE, loadout_variety = null)
+/datum/controller/subsystem/questpool/proc/issue_towner_quest(type, mob/living/carbon/human/poster, posting_tier = TOWNER_POSTING_TIER_MEDIUM, to_hand = FALSE, loadout_variety = null, datum/threat_region/TR = null)
 	if(!type || !poster)
 		return null
 	var/datum/quest/kill/recovery/towner/TQ = create_issued_quest(type, QUEST_SOURCE_TOWNER, poster)
@@ -461,7 +482,7 @@ SUBSYSTEM_DEF(questpool)
 	TQ.loadout_variety = loadout_variety
 	TQ.quest_difficulty = get_towner_tier_term(posting_tier, "difficulty") || QUEST_DIFFICULTY_EASY
 	TQ.required_fellowship_size = get_towner_tier_term(posting_tier, "fellowship") || 0
-	if(!place_quest(TQ, null))
+	if(!place_quest(TQ, TR))
 		return null
 	if(to_hand)
 		TQ.bind_new_scroll(poster)
@@ -532,22 +553,22 @@ SUBSYSTEM_DEF(questpool)
 		return null
 	return new proto.type()
 
-/datum/controller/subsystem/questpool/proc/claim(datum/quest/Q, mob/user, veteran = FALSE, foes = null)
+/datum/controller/subsystem/questpool/proc/claim(datum/quest/Q, mob/user, proclaimed = FALSE, foes = null)
 	if(!Q || !(Q in pool))
 		return FALSE
 	if(!Q.can_claim(user))
 		return FALSE
 	Q.signed_at_ledger = TRUE
-	var/signer_veteran = veteran && !Q.veteran && Q.can_be_veteran()
-	if(signer_veteran)
-		Q.veteran = TRUE
+	var/signer_proclaimed = proclaimed && !Q.proclaimed && Q.can_be_proclaimed()
+	if(signer_proclaimed)
+		Q.proclaimed = TRUE
 	Q.lock_fellowship(user)
-	if(signer_veteran)
+	if(signer_proclaimed)
 		Q.reward_amount = Q.calculate_reward(Q.reward_origin_turf, Q.reward_target_turf)
 	var/obj/effect/landmark/quest_spawner/landmark = resolve_or_repick_landmark(Q, allow_anywhere = TRUE)
 	if(!landmark)
-		if(signer_veteran)
-			clear_failed_veteran(Q)
+		if(signer_proclaimed)
+			clear_failed_proclamation(Q)
 		log_event("claim_failed", "no landmark available for [Q.quest_difficulty] [Q.quest_type]")
 		return FALSE
 	pool -= Q
@@ -556,8 +577,8 @@ SUBSYSTEM_DEF(questpool)
 		if(!(Q in pool))
 			pool += Q
 			adjust_region_count(Q, 1)
-		if(signer_veteran)
-			clear_failed_veteran(Q)
+		if(signer_proclaimed)
+			clear_failed_proclamation(Q)
 		log_event("claim_failed", "materialize failed for [Q.quest_difficulty] [Q.quest_type]")
 		return FALSE
 	Q.materialized = TRUE
@@ -572,10 +593,10 @@ SUBSYSTEM_DEF(questpool)
 	log_event("claim", "[describe_user(user)] took [Q.quest_difficulty] [Q.quest_type][foes_note]")
 	return TRUE
 
-/datum/controller/subsystem/questpool/proc/clear_failed_veteran(datum/quest/Q)
-	if(!Q.veteran)
+/datum/controller/subsystem/questpool/proc/clear_failed_proclamation(datum/quest/Q)
+	if(!Q.proclaimed)
 		return
-	Q.veteran = FALSE
+	Q.proclaimed = FALSE
 	if(!Q.is_directive)
 		Q.reward_amount = Q.calculate_reward(Q.reward_origin_turf, Q.reward_target_turf)
 

@@ -1,4 +1,14 @@
 /obj/effect/proc_holder/spell/perform(list/targets, recharge = TRUE, mob/user = usr) //if recharge is started is important for the trigger spells
+	if(length(targets))
+		var/list/allowed_targets = targets.Copy()
+		for(var/atom/target in targets)
+			if(ta_oneway_blocks_magic(user, target))
+				allowed_targets -= target
+		if(!length(allowed_targets))
+			to_chat(user, span_warning("A magical barrier blocks my spell!"))
+			revert_cast(user)
+			return FALSE
+		targets = allowed_targets
 	if(!ignore_los)
 		if(length(targets))
 			var/radius

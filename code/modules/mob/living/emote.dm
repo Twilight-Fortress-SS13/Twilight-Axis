@@ -555,6 +555,14 @@
 		return
 	if(ishuman(user) && ishuman(target))
 		var/mob/living/carbon/human/H = user
+		if(H.zone_selected == BODY_ZONE_PRECISE_MOUTH)
+			var/obj/item/clothing/mask/cigarette/user_cig = H.get_item_by_slot(SLOT_MOUTH)
+			var/obj/item/clothing/mask/cigarette/target_cig = target.get_item_by_slot(SLOT_MOUTH)
+			if(istype(user_cig) && istype(target_cig))
+				if(user_cig.lit && !target_cig.lit)
+					target_cig.light(span_notice("[H] smoothly lights [target]'s [target_cig.name] with [H.p_their()] own during the kiss."))
+				else if(!user_cig.lit && target_cig.lit)
+					user_cig.light(span_notice("[H] smoothly lights [H.p_their()] [user_cig.name] from [target]'s own during the kiss."))
 		var/do_change
 		if(target.loc == user.loc)
 			do_change = TRUE
@@ -1350,6 +1358,11 @@
 	snd_range = -4
 	show_runechat = FALSE
 
+/datum/emote/living/snore/can_run_emote(mob/user, status_check = TRUE, intentional = FALSE) // TA EDIT START
+	if(HAS_TRAIT(user, TRAIT_NOBREATH))
+		return FALSE
+	return ..() // TA EDIT END
+
 /mob/living/carbon/human/verb/emote_snore()
 	set name = TA_EMOTE_NAME_EMOTE_SNORE
 	set category = "Emotes.Noises"
@@ -1715,3 +1728,30 @@
 
 	emote("ffsalute", intentional =	TRUE)
 
+/datum/emote/living/wwhistle
+	key = "wwhistle"
+	key_third_person = "whistles!"
+	message = "whistles appreciatively!"
+	message_muffled = "makes a muffled noise."
+	emote_type = EMOTE_AUDIBLE
+	show_runechat = FALSE
+
+/mob/living/carbon/human/verb/emote_wwhistle()
+	set name = "Wolf Whistle"
+	set category = "Emotes.Noises"
+
+	emote("wwhistle", intentional =	TRUE)
+
+/datum/emote/living/iwhistle
+	key = "iwhistle"
+	key_third_person = "whistles."
+	message = "lets out an impressed whistle."
+	message_muffled = "makes a muffled noise."
+	emote_type = EMOTE_AUDIBLE
+	show_runechat = FALSE
+
+/mob/living/carbon/human/verb/emote_iwhistle()
+	set name = "Impressed Whistle"
+	set category = "Emotes.Noises"
+
+	emote("iwhistle", intentional =	TRUE)

@@ -56,6 +56,16 @@
 	if(source.clan)
 		qdel(src)
 
+/proc/ta_vampire_species_blocked(mob/candidate)
+	if(isnewplayer(candidate))
+		return istype(candidate.client?.prefs?.pref_species, /datum/species/construct)
+	return is_species(candidate, /datum/species/construct)
+
+/datum/antagonist/vampire/can_be_owned(datum/mind/new_owner)
+	. = ..()
+	if(. && ta_vampire_species_blocked(new_owner?.current || owner?.current))
+		return FALSE
+
 /datum/antagonist/vampire/on_gain()
 	. = ..()
 

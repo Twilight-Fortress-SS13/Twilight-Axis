@@ -46,7 +46,7 @@
 			apply_status_effect(/datum/status_effect/debuff/bleedingworst)
 
 /mob/living/proc/handle_blood()
-	if((bodytemperature <= TCRYO) || HAS_TRAIT(src, TRAIT_HUSK)) //cryosleep or husked people do not pump the blood.
+	if(HAS_TRAIT(src, TRAIT_HUSK)) // TA EDIT
 		return
 
 	blood_volume = min(blood_volume, BLOOD_VOLUME_MAXIMUM)
@@ -100,7 +100,7 @@
 
 // Takes care blood loss and regeneration
 /mob/living/carbon/handle_blood()
-	if((bodytemperature <= TCRYO) || HAS_TRAIT(src, TRAIT_HUSK)) //cryosleep or husked people do not pump the blood.
+	if(HAS_TRAIT(src, TRAIT_HUSK)) // TA EDIT
 		return
 
 	blood_volume = min(blood_volume, BLOOD_VOLUME_MAXIMUM)
@@ -441,7 +441,7 @@
 	var/current_blood_color = get_blood_color() || BLOOD_COLOR_RED
 	new /obj/effect/decal/cleanable/blood/splatter(T, current_blood_color)
 	for(var/obj/effect/decal/cleanable/blood/B in T)
-		if(istype(B, /obj/effect/decal/cleanable/blood/footprints))
+		if(istype(B, /obj/effect/decal/cleanable/blood/footprints) || B.blood_color == current_blood_color)
 			continue
 		B.set_blood_color(current_blood_color)
 	T?.pollute_turf(/datum/pollutant/metallic_scent, 30)
@@ -522,7 +522,6 @@
 	add_mob_blood(source)
 	for(var/obj/item/I as anything in get_equipped_items())
 		I.add_mob_blood(source)
-		I.update_slot_icon()
 
 /mob/living/proc/add_drip_floor(turf/T, amt)
 	if(!iscarbon(src))

@@ -793,7 +793,7 @@ GLOBAL_LIST_EMPTY(mirror_thumb_cache)
 				if(current_hair)
 					head.remove_bodypart_feature(current_hair)
 				head.add_bodypart_feature(new_hair)
-				H.update_hair()
+				H.rebuild_obscured_flags()
 				should_update = TRUE
 
 		if("set_hair_color")
@@ -837,7 +837,7 @@ GLOBAL_LIST_EMPTY(mirror_thumb_cache)
 					new_facial.set_accessory_type(new_style, facial_entry.hair_color, H)
 					facial_choice.customize_feature(new_facial, H, null, facial_entry)
 					head.add_bodypart_feature(new_facial)
-				H.update_hair()
+				H.rebuild_obscured_flags()
 				should_update = TRUE
 
 		if("set_facial_hair_color")
@@ -1148,7 +1148,7 @@ GLOBAL_LIST_EMPTY(mirror_thumb_cache)
 			should_update = TRUE
 
 	if(should_update)
-		H.update_hair()
+		H.rebuild_obscured_flags()
 		H.update_body()
 		H.update_body_parts()
 		erp_mark_actor_organs_dirty(H)
@@ -1248,7 +1248,7 @@ GLOBAL_LIST_EMPTY(mirror_thumb_cache)
 
 	H.dna.species.handle_body(H)
 	H.update_body()
-	H.update_hair()
+	H.rebuild_obscured_flags()
 	H.update_body_parts()
 	return TRUE
 

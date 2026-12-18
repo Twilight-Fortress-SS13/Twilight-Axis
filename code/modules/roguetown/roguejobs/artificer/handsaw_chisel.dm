@@ -29,6 +29,15 @@
 	swingsound = list('sound/combat/wooshes/blunt/shovel_swing.ogg', 'sound/combat/wooshes/blunt/shovel_swing2.ogg')
 	drop_sound = 'sound/foley/dropsound/shovel_drop.ogg'
 	smeltresult = /obj/item/ingot/iron
+
+/obj/item/rogueweapon/handsaw/crude
+	name = "crude handsaw"
+	desc = "A crude handsaw, made from scrap iron and wood. Some teeth are missing and dull, but it can still cut through soft woods."
+	icon_state = "scrapsaw"
+	max_integrity = 100
+	max_blade_int = 100
+	smeltresult = /obj/item/ingot/iron
+
 /obj/item/rogueweapon/handsaw/bronze
 	name = "bronze handsaw"
 	desc = "The serrated half of a bronzen pair, keen to saw away at its problems."

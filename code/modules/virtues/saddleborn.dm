@@ -5,6 +5,7 @@
 	custom_text = "Provides an ability that allows you to select a type of mount to call to your side, and additionally name. Noble characters are able to choose horses. Gains two abilities to send the mount away and call it back as needed (outdoors only). If the chosen mount dies, -10 to mood for 60 minutes."
 	added_skills = list(list(/datum/skill/misc/riding, 1, SKILL_LEVEL_EXPERT))
 	added_traits = list(TRAIT_EQUESTRIAN)
+	added_stashed_items = list("Leash" = /obj/item/leash) // TA EDIT
 
 /datum/virtue/utility/riding/apply_to_human(mob/living/carbon/human/recipient)
 	// neatly handles everything, when we want it, when we need it.
@@ -79,7 +80,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 		if(show_special_messages)
 			to_chat(src, span_info("As an anointed noble, your steed can also come from pedigree stock."))
 		mount_choices += GLOB.virtue_mount_choices_noble
-	if(HAS_TRAIT(src, TRAIT_ANTHRAXI))
+	if(HAS_TRAIT(src, TRAIT_ANTHRAXI) || HAS_TRAIT(src, TRAIT_BLOODRAIDER)) // TA EDIT
 		if(show_special_messages)
 			to_chat(src, span_info("As a Drow, you are skilled in handling giant spiders of the Underdark."))
 		mount_choices += GLOB.virtue_mount_choices_anthrax
@@ -101,7 +102,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 
 	var/mob/living/simple_animal/the_real_honse
 	if(ispath(mount_type, /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast))
-		var/fogbeast_color_choice = input(src, "What color is your trusty steed?") as null|anything in GLOB.valid_fogbeast_colors
+		var/fogbeast_color_choice = tgui_input_list(src, "What color is your trusty steed?", "Saddleborn", GLOB.valid_fogbeast_colors)
 		the_real_honse = new mount_type(loc, fogbeast_color_choice)
 	else
 		the_real_honse = new mount_type(loc)
@@ -123,7 +124,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 
 	if(istype(the_real_honse, /mob/living/simple_animal/hostile/retaliate/rogue/saiga))
 		var/saiga_barding = list("None","Padded Barding","Chainmail Barding")
-		var/saiga_barding_choice = input(src, "What protection have you acquired for your steed?", "Saddleborn") as anything in saiga_barding
+		var/saiga_barding_choice = tgui_input_list(src, "What protection have you acquired for your steed?", "Saddleborn", saiga_barding)
 		switch(saiga_barding_choice)
 			if("Padded Barding")
 				the_real_honse.bbarding = new /obj/item/clothing/barding()
@@ -133,7 +134,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 				the_real_honse.update_icon()
 	else if(istype(the_real_honse, /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast))
 		var/fogbeast_barding = list("None","Padded Barding","Chainmail Barding")
-		var/fogbeast_barding_choice = input(src, "What protection have you acquired for your steed?", "Saddleborn") as anything in fogbeast_barding
+		var/fogbeast_barding_choice = tgui_input_list(src, "What protection have you acquired for your steed?", "Saddleborn", fogbeast_barding)
 		switch(fogbeast_barding_choice)
 			if("Padded Barding")
 				the_real_honse.bbarding = new /obj/item/clothing/barding/fogbeast()
@@ -312,7 +313,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 		return
 
 	var/list/choices = user.get_saddleborn_mount_choices(TRUE)
-	var/choice = input(user, "What form does your treasured steed take?") as null|anything in choices
+	var/choice = tgui_input_list(user, "What form does your treasured steed take?", "Saddleborn", choices)
 	var/mount_type = choices[choice]
 	if(!mount_type)
 		choosing = FALSE // TA EDIT

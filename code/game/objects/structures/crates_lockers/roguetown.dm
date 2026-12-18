@@ -346,6 +346,7 @@
 		/obj/item/roguegem/violet = 10,
 		/obj/item/roguestatue/gold/loot = 10,
 		/obj/item/roguestatue/aalloy = 5,
+		/obj/item/roguestatue/paalloy = 3,
 		/obj/item/ccg_card_generator/common = 4,
 		/obj/item/ccg_card_generator/rare = 3,
 		/obj/item/ccg_card_booster = 2,

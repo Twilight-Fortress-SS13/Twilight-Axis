@@ -77,6 +77,7 @@
 	var/related_accounts_ip = "Requires database"
 	///So admins know why it isn't working - Used to determine what other accounts previously logged in from this computer id
 	var/related_accounts_cid = "Requires database"
+	var/list/testing_bypass_notified
 	///Date of byond account creation in ISO 8601 format
 	var/account_join_date = null
 	///Age of byond account in days
@@ -122,6 +123,7 @@
 
 	///these persist between logins/logouts during the same round.
 	var/datum/player_details/player_details
+	var/has_pq_sapling = FALSE //TA EDIT
 
 	/**
 	 * Assoc list with all the active maps - when a screen obj is added to
@@ -384,7 +386,8 @@
 /client/proc/ensure_particle_weather_parallax(force_reconfigure = FALSE)
 	var/datum/particle_weather/W = SSParticleWeather.runningWeather
 	if(!mob || !W || !W.running || !W.parallax_weather || !W.weather_icon_state)
-		clear_particle_weather_parallax()
+		if(particle_weather_parallax || particle_weather_parallax_weather || particle_weather_parallax_plane_master || particle_weather_parallax_bound_movable || has_particle_weather_parallax_visual()) // TA EDIT
+			clear_particle_weather_parallax() // TA EDIT
 		return FALSE
 	var/atom/current_eye = eye ? eye : mob
 	var/atom/movable/current_movable_eye = istype(current_eye, /atom/movable) ? current_eye : null

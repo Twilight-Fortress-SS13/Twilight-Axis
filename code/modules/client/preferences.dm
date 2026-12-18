@@ -61,6 +61,8 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/titles_pref = TITLES_M
 	var/clothes_pref = CLOTHES_M
 	var/voice_pack = VOICE_PACK_DEFAULT
+	var/estate_region = TRADE_REGION_KINGSFIELD
+	var/political_faction = POLITICAL_FACTION_NEUTRAL
 	var/voice_type = VOICE_TYPE_MASC	// LETHALSTONE EDIT: the type of soundpack the mob should use
 	var/datum/statpack/statpack	= new /datum/statpack/wildcard/fated // LETHALSTONE EDIT: the statpack we're giving our char instead of racial bonuses
 	var/datum/virtue/virtue = new /datum/virtue/none // LETHALSTONE EDIT: the virtue we get for not picking a statpack
@@ -80,6 +82,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/voice_color = "#a0a0a0"
 	var/voice_pitch = 1
 	var/datum/species/pref_species = new /datum/species/human/northern()	//Mutant race
+	var/race_title
 	var/static/datum/species/default_species = new /datum/species/human/northern()
 	var/datum/patron/selected_patron
 	var/static/datum/patron/default_patron = /datum/patron/divine/undivided
@@ -276,7 +279,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	tat_build = new(src)
 
 	if(istype(C))
-		if(!IsGuestKey(C.key))
+		if(!IsGuestKey(C.key) || C.testing_bypass(TESTING_BYPASS_GUEST_SAVES))
 			load_path(C.ckey)
 			var/patreon_level = check_patreon_lvl(C.ckey)
 			switch(patreon_level)
@@ -499,6 +502,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 // Otherwise the preferences will be left in an invalid state!
 /datum/preferences/proc/set_new_race(datum/species/new_race, user, skip_random = FALSE)
 	pref_species = new_race
+	race_title = null
 	// new species can have job restrictions so merk job prefs
 	ResetJobs()
 	if(user)
@@ -549,6 +553,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 		if(!key_bindings[key])
 			key_bindings[key] = oldkeys[key]
 	parent?.ensure_keys_set(src)
+	parent?.mob?.update_action_buttons() // TA EDIT
 
 /datum/preferences/proc/is_active_migrant()
 	if(!migrant)

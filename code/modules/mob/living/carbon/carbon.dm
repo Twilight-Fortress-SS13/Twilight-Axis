@@ -142,7 +142,7 @@
 		if(possible_len)
 			var/datum/surgery_step/done_step
 			if(possible_len > 1)
-				var/input = input(user, "Which surgery step do you want to perform?", "PESTRA", ) as null|anything in possible_steps
+				var/input = tgui_input_list(user, "Which surgery step do you want to perform?", "PESTRA", null|possible_steps)
 				if(input)
 					done_step = possible_steps[input]
 			else
@@ -294,7 +294,7 @@
 		visible_message("<span class='danger'>[src] throws [thrown_thing].</span>", \
 						"<span class='danger'>I toss [thrown_thing].</span>")
 		log_message("has thrown [thrown_thing]", LOG_ATTACK)
-		thrown_thing.safe_throw_at(target, thrown_range, thrown_speed, src, null, null, null, move_force)
+		thrown_thing.safe_throw_at(target, thrown_range, thrown_speed, src, spin = isitem(thrown_thing), force = move_force)
 		changeNext_move(CLICK_CD_MELEE)
 		if(!used_sound)
 			used_sound = pick(PUNCHWOOSH)
@@ -440,17 +440,6 @@
 /mob/living/carbon/proc/check_try_extinguish()
 	if(!has_status_effect(/datum/status_effect/fire_handler))
 		extinguish_mob(TRUE)
-
-/mob/living/carbon/resist_leash()
-	to_chat(src, span_notice("I reach for the hook on my collar..."))
-	//Determine how long it takes to remove the leash
-	var/deleash = 15
-	if(src.handcuffed)
-		deleash = 60
-	if(move_after(src, deleash, 0, target = src))
-		if(!QDELETED(src))
-			to_chat(src, "<span class='warning'>[src] has removed their leash!</span>")
-			src.remove_status_effect(/datum/status_effect/leash_pet)
 
 /mob/living/carbon/resist_restraints()
 	if(IsStun())
@@ -613,7 +602,9 @@
 			I.safe_throw_at(target,I.throw_range,I.throw_speed,src, force = move_force)
 
 /mob/living/carbon/proc/get_str_arms(num)
-	if(!domhand || !num || HAS_TRAIT(src, TRAIT_DUALWIELDER))
+	if(!domhand || !num || HAS_TRAIT(src, TRAIT_AMBIDEXTROUS))
+		return STASTR
+	if(HAS_TRAIT(src, TRAIT_DUALWIELDER))
 		return STASTR
 	var/used = STASTR
 	if(num == domhand)
@@ -1339,7 +1330,7 @@
 	if(href_list[VV_HK_MODIFY_BODYPART])
 		if(!check_rights(R_SPAWN))
 			return
-		var/edit_action = input(usr, "What would you like to do?","Modify Body Part") as null|anything in list("add","remove", "augment")
+		var/edit_action =tgui_input_list(usr, "What would you like to do?","Modify Body Part", null|list("add","remove", "augment"))
 		if(!edit_action)
 			return
 		var/list/limb_list = list()
@@ -1352,7 +1343,7 @@
 			limb_list = list(BODY_ZONE_HEAD, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
 			for(var/obj/item/bodypart/B as anything in bodyparts)
 				limb_list -= B.body_zone
-		var/result = input(usr, "Please choose which body part to [edit_action]","[capitalize(edit_action)] Body Part") as null|anything in sortList(limb_list)
+		var/result = tgui_input_list(usr, "Please choose which body part to [edit_action]","[capitalize(edit_action)] Body Part", null|sortList(limb_list))
 		if(result)
 			var/obj/item/bodypart/BP = get_bodypart(result)
 			switch(edit_action)
@@ -1375,6 +1366,8 @@
 							to_chat(usr, "<span class='boldwarning'>[src] doesn't have such bodypart.</span>")
 					else
 						to_chat(usr, "<span class='boldwarning'>Only humans can be augmented.</span>")
+			message_admins(span_danger("[key_name_admin(usr)] used [edit_action] on the [result] bodypart of [key_name_admin(src)]."))
+			log_message("had their [result] bodypart modified ([edit_action]) by [key_name(usr)]", LOG_ADMIN)
 		admin_ticket_log("[key_name_admin(usr)] has modified the bodyparts of [src]")
 	if(href_list[VV_HK_MODIFY_ORGANS])
 		if(!check_rights(NONE))
@@ -1388,7 +1381,7 @@
 		for(var/i in artpaths)
 			var/datum/martial_art/M = i
 			artnames[initial(M.name)] = M
-		var/result = input(usr, "Choose the martial art to teach","JUDO CHOP") as null|anything in sortNames(artnames)
+		var/result = tgui_input_list(usr, "Choose the martial art to teach","JUDO CHOP", null|sortNames(artnames))
 		if(!usr)
 			return
 		if(QDELETED(src))
@@ -1404,7 +1397,7 @@
 		if(!check_rights(NONE))
 			return
 		var/list/traumas = subtypesof(/datum/brain_trauma)
-		var/result = input(usr, "Choose the brain trauma to apply","Traumatize") as null|anything in sortList(traumas, GLOBAL_PROC_REF(cmp_typepaths_asc))
+		var/result = tgui_input_list(usr, "Choose the brain trauma to apply","Traumatize", null|sortList(traumas, GLOBAL_PROC_REF(cmp_typepaths_asc)))
 		if(!usr)
 			return
 		if(QDELETED(src))
@@ -1433,6 +1426,8 @@
 			to_chat(usr, "Mob doesn't exist anymore")
 			return
 		if(result)
+			message_admins(span_danger("[key_name_admin(usr)] sent the hallucination [result] to [key_name_admin(src)]."))
+			log_message("was sent the hallucination [result] by [key_name(usr)]", LOG_ADMIN)
 			new result(src, TRUE)
 
 /mob/living/carbon/can_resist()
@@ -1458,16 +1453,17 @@
 	if(istype(loc, /turf/open/water) && !(mobility_flags & MOBILITY_STAND))
 		return FALSE
 
+// TA EDIT START
 /mob/living/carbon/resist_leash()
+	var/datum/component/leash/link = GetComponent(/datum/component/leash)
+	if(!link || !istype(link.owner, /obj/item/leash))
+		return
 	to_chat(src, span_notice("I reach for the hook on my collar..."))
-	//Determine how long it takes to remove the leash
-	var/deleash = 5 SECONDS
-	if(src.handcuffed)
-		deleash = 20 SECONDS
-	if(move_after(src, deleash, 0, target = src))
-		if(!QDELETED(src))
-			to_chat(src, "<span class='warning'>[src] has removed their leash!</span>")
-			src.remove_status_effect(/datum/status_effect/leash_pet)
+	var/deleash = handcuffed ? 20 SECONDS : 5 SECONDS
+	if(move_after(src, deleash, 0, target = src) && !QDELETED(src) && !QDELETED(link) && GetComponent(/datum/component/leash) == link)
+		visible_message(span_warning("[src] removes their leash!"), span_notice("I remove my leash."))
+		remove_status_effect(/datum/status_effect/leash_pet)
+// TA EDIT END
 
 /mob/living/carbon/can_buckle()
 	if((cmode) && (mind) && (!handcuffed) && (stat == CONSCIOUS))

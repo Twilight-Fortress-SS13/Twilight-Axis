@@ -334,3 +334,12 @@
 /datum/component/metal_glint/proc/stop_process()
 	STOP_PROCESSING(SSobj, src)
 
+/obj/item/roguestatue/paalloy
+	name = "ancient statue"
+	desc = "There were no gods in their legends; only heroes."
+	icon_state = "astatue1"
+	smeltresult = /obj/item/ingot/purifiedaalloy
+
+/obj/item/roguestatue/paalloy/Initialize(mapload)
+	. = ..()
+	icon_state = "astatue[pick(1,2)]"

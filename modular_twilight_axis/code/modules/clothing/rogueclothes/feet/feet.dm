@@ -71,11 +71,19 @@
 	allowed_race = NON_DWARVEN_RACE_TYPES
 	smeltresult = /obj/item/ingot/drow
 
-/obj/item/clothing/shoes/roguetown/boots/armor/zizo/bloodraider
-	name = "raider's boots"
-	desc = "Custom-fitted sabatons, made from a series of interlinking darksteel plates."
-	icon = 'modular_twilight_axis/icons/clothing/bloodraider.dmi'
-	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/bloodraider.dmi'
+/obj/item/clothing/shoes/roguetown/boots/armor/zizo/darksteel
+	name = "darksteel sabatons"
+	desc = "Heavy sabatons of overlapping darksteel plates, forged in the deep forges of the Underdark for those who march to war \
+	in the Spider Queen's name. Every step rings against the stone like the tolling of a bell."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
+	icon_state = "bloodplateboots"
+	item_state = "bloodplateboots"
+
+/obj/item/clothing/shoes/roguetown/boots/armor/zizo/darksteel/light
+	name = "darksteel boots"
+	desc = "Boots of darksteel splints laced over spidersilk, jointed like a spider's legs and fitted to the long stride of the \
+	Underdark's hunters. They have climbed cavern walls that the sun has never touched."
 	icon_state = "bloodboots"
 	item_state = "bloodboots"
 	armor = ARMOR_PLATE
@@ -121,3 +129,15 @@
 	H.electrocute_act(30, src)
 	H.mob_timers["kneestinger"] = world.time
 	to_chat(H, span_warning("[name] rejects my grasp — only the Treefather's faithful may bear such a gift!"))
+
+/obj/item/clothing/shoes/roguetown/boots/leather/reinforced/hrtboots
+	name = "heartfelt boots"
+	desc = "A pair of comfortable black boots, a style often found in Heartfelt."
+	icon_state = "hrtboots"
+	item_state = "hrtboots"
+	sewrepair = TRUE
+	salvage_amount = 1
+	salvage_result = /obj/item/natural/hide/cured
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/boots.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/boots.dmi'
+	allowed_race = NON_DWARVEN_RACE_TYPES

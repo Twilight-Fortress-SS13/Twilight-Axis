@@ -154,6 +154,8 @@
 	target.become_skeleton()
 
 	target.patron = master.patron
+	target.regional_patron = master.regional_patron // TA EDIT
+	target.patron_culture = master.patron_culture // TA EDIT
 	target.faction = list("undead", "[master.real_name]_faction")
 	target.ambushable = FALSE
 	if(target.underwear)

@@ -102,7 +102,10 @@
 	var/show_in_credits = TRUE
 	var/announce_latejoin = TRUE
 	var/give_bank_account = FALSE
-	var/noble_income = FALSE //Passive income every day from noble estate
+	//var/noble_income = FALSE //Passive income every day from noble estate //TA EDIT
+	var/noble_rank = NOBLE_RANK_NONE
+	//var/estate_pay_rank = NOBLE_RANK_NONE //TA EDIT
+	var/political_faction
 
 	var/can_random = TRUE
 
@@ -366,6 +369,50 @@
 		if(reason)
 			. += "[V.name] ([reason])"
 
+/datum/job/proc/get_restricted_vice_names(datum/preferences/prefs)
+	. = list()
+	for(var/cf_type in prefs.charflaws)
+		if(cf_type in vice_restrictions)
+			var/datum/charflaw/cf = GLOB.character_flaws_singletons[cf_type]
+			. += cf.name
+
+/datum/job/proc/get_restricted_quirk_names(datum/preferences/prefs)
+	. = list()
+	for(var/datum/quirk/quirk in list(prefs.quirklesser, prefs.quirkgreater))
+		if(quirk.type in quirk_restrictions)
+			. += quirk.name
+
+/datum/job/proc/get_virtue_vice_restrictions(datum/preferences/prefs)
+	. = list()
+	if(!prefs)
+		return
+	var/list/virtues = get_restricted_virtue_names(prefs)
+	if(length(virtues))
+		. += "Virtue: [english_list(virtues)]"
+	var/list/vices = get_restricted_vice_names(prefs)
+	if(length(vices))
+		. += "Vice: [english_list(vices)]"
+	var/list/quirks = get_restricted_quirk_names(prefs) | get_quirk_job_lock_names(prefs)
+	if(length(quirks))
+		. += "Quirk: [english_list(quirks)]"
+	var/list/subclass_restrictions = get_subclass_restriction_names(prefs.parent, prefs) // TA EDIT
+	if(length(subclass_restrictions))
+		. += "Subclasses: [english_list(subclass_restrictions)]"
+
+/datum/job/proc/get_allowed_patron_names()
+	. = list()
+	for(var/patron_type in allowed_patrons)
+		var/datum/patron/patron = GLOB.patronlist[patron_type]
+		if(patron)
+			. += patron.name
+
+/datum/job/proc/get_unavailable_details(unavailable, datum/preferences/prefs)
+	switch(unavailable)
+		if(JOB_UNAVAILABLE_PATRON)
+			return "Patron: [english_list(get_allowed_patron_names(), and_text = " or ")]"
+		if(JOB_UNAVAILABLE_VIRTUESVICE)
+			return jointext(get_virtue_vice_restrictions(prefs), "; ")
+
 /datum/job/proc/uses_storyteller_slot_caps()
 	return title in list("Wretch", "Gnoll", "Assassin")
 
@@ -424,6 +471,7 @@
 	if(!ishuman(H))
 		return
 
+	GLOB.church_devotion?.update_sacred_grounds_member(H)
 	var/mob_name = H.real_name
 	if(!mob_name || mob_name == "DELETED")
 		if(H.mind?.name && H.mind.name != "DELETED")
@@ -436,8 +484,11 @@
 			H.mind.AddSpell(new S)
 
 	if(length(job_stats))
+		var/mob/living/carbon/human/tracked = H
+		var/list/snapshot = tracked.snapshot_build()
 		for(var/stat in job_stats)
 			H.change_stat(stat, job_stats[stat])
+		tracked.record_build_changes(BUILD_SOURCE_JOB, snapshot)
 
 	for(var/X in peopleknowme)
 		for(var/datum/mind/MF in get_minds(X))
@@ -456,11 +507,7 @@
 				H.mind.i_know_person(MF)
 
 	// Ready up bonus
-	if(H.mind)
-		if (HAS_TRAIT(H, TRAIT_EXPLOSIVE_SUPPLY))
-			H.mind.has_bomb = TRUE
-
-	if(!H.islatejoin)
+	if(SSjob.claim_readyup_bonus(M?.ckey || H.ckey, H.islatejoin))
 		H.adjust_triumphs(1)
 		H.apply_status_effect(/datum/status_effect/buff/mealbuff)
 		H.hydration = HYDRATION_LEVEL_FULL
@@ -486,9 +533,19 @@
 		else
 			SStreasury.create_bank_account(H)
 
-		if(noble_income)
-			SStreasury.noble_incomes[H] = noble_income
-			SStreasury.grant_estate_income(H, noble_income, TRUE)
+		if(noble_rank) //TA EDIT
+			SSeconomy.register_estate(H, noble_rank, M?.client) //TA EDIT
+
+	if(ishuman(H))
+		var/mob/living/carbon/human/human = H
+		var/datum/political_faction/faction = get_forced_political_faction(political_faction) // TA EDIT START
+		if(!faction || !faction.allows_patron(human.patron))
+			faction = get_active_political_faction(human.political_faction)
+		if(!faction || !faction.allows_patron(human.patron))
+			faction = get_active_political_faction(POLITICAL_FACTION_NEUTRAL)
+		human.political_faction = faction.id // TA EDIT END
+		if(faction && faction.id != POLITICAL_FACTION_NEUTRAL && !HAS_TRAIT(human, TRAIT_OUTLAW))
+			record_featured_object_stat(FEATURED_STATS_POLITICAL_FACTIONS, faction.name)
 
 	if(show_in_credits && H.ckey && isnull(SScrediticons.processing[H.ckey]))
 		SScrediticons.processing[H.ckey] = FALSE
@@ -518,6 +575,11 @@
 		H.mind.special_items["Metal Scrap (Repair kit)"] = /obj/item/repair_kit/metal/bad
 	else
 		H.mind.special_items["Fabric Patch (Repair kit)"] = /obj/item/repair_kit/bad
+
+/datum/job/proc/refresh_readyup_repair_kit(mob/living/carbon/human/H)
+	// Late joiners skip the readyup bonus entirely, so only refresh the kit when one was actually granted.
+	if(H?.mind && (H.mind.special_items["Fabric Patch (Repair kit)"] || H.mind.special_items["Metal Scrap (Repair kit)"]))
+		set_readyup_repair_kit(H)
 
 /// Called when a player permanently leaves the round (via returntolobby). Handles slot reopening and respawn delays.
 /datum/job/proc/on_round_removal(mob/M)
@@ -626,6 +688,12 @@
 	return FALSE
 
 
+/datum/job/proc/below_min_pq(player_ckey)
+	if(isnull(min_pq) || get_playerquality(player_ckey) >= min_pq)
+		return FALSE
+	var/client/player_client = GLOB.directory[player_ckey]
+	return !player_client?.testing_bypass(TESTING_BYPASS_PQ)
+
 /datum/job/proc/available_in_days(client/C)
 	if(!C)
 		return 0
@@ -686,10 +754,12 @@
 		statcl = advclass.adv_stat_ceiling
 
 	if(length(statcl))
+		var/list/snapshot = H.snapshot_build()
 		for(var/stat in statcl)
 			if(statcl[stat] < H.get_true_stat(stat))
 				H.change_stat(stat, (statcl[stat] - H.get_true_stat(stat)))
 				to_chat(H, "Your [stat] was reduced to \Roman[statcl[stat]] due to class limits.")
+		H.record_build_changes(BUILD_SOURCE_JOB, snapshot)
 
 // LETHALSTONE EDIT: Helper functions for pronoun-based clothing selection
 /proc/should_wear_masc_clothes(mob/living/carbon/human/H)
@@ -710,6 +780,36 @@
 		return f_title
 
 	return display_title || title
+
+/datum/job/proc/get_preview_data()
+	var/list/stats = list()
+	for(var/stat in job_stats)
+		stats += list(list("name" = capitalize(stat), "value" = job_stats[stat]))
+	var/list/ceilings = list()
+	for(var/stat in stat_ceilings)
+		ceilings += list(list("name" = capitalize(stat), "value" = stat_ceilings[stat]))
+	var/list/traits = list()
+	for(var/trait in job_traits)
+		traits += list(list("name" = trait, "desc" = GLOB.roguetraits[trait]))
+	return list(
+		"title" = title,
+		"tutorial" = tutorial,
+		"stats" = stats,
+		"stat_ceilings" = ceilings,
+		"traits" = traits,
+	)
+
+/datum/job/proc/open_class_preview(mob/user)
+	if(!class_setup_examine)
+		to_chat(user, span_danger("[title] does not allow examining it!"))
+		return
+	var/list/classes = list()
+	for(var/datum/advclass/subclass_type as anything in job_subclasses)
+		var/datum/advclass/subclass = SSrole_class_handler.get_advclass_by_name(initial(subclass_type.name))
+		if(subclass)
+			classes += subclass
+	var/datum/class_preview/preview = new(title, classes, src)
+	preview.open(user)
 
 /datum/job/proc/show_explain(mob/user)
 	if(!class_setup_examine)
@@ -780,11 +880,12 @@
 						var/datum/magic_aspect/A = aspect_path
 						dat += "Tradition: <b>[capitalize(overrides[aspect_path])] [initial(A.name)]</b><br>"
 				dat += "</font>"
-			if(length(adv_ref.subclass_languages))
+			var/list/class_languages = adv_ref.get_subclass_languages() // TA EDIT START
+			if(length(class_languages))
 				dat += "<details><summary><i>Known Languages</i></summary>"
-				for(var/i in 1 to length(adv_ref.subclass_languages))
-					var/datum/language/lang = adv_ref.subclass_languages[i]
-					dat += "<i>[initial(lang.name)][i == length(adv_ref.subclass_languages) ? "" : ", "]</i>"
+				for(var/i in 1 to length(class_languages))
+					var/datum/language/lang = class_languages[i]
+					dat += "<i>[initial(lang.name)][i == length(class_languages) ? "" : ", "]</i>" // TA EDIT END
 				dat += "</details>"
 			dat += "<table align='center'; width='100%'; height='100%';border: 1px solid white;border-collapse: collapse>"
 			dat += "<tr style='vertical-align:top'>"
@@ -836,6 +937,11 @@
 							max_skills--
 					LAZYCLEARLIST(notable_skills)
 			dat += "</td></tr></table>"//Skill table end
+			if(length(adv_ref.subclass_choices))
+				dat += "<details><summary><i>Choices</i></summary>"
+				for(var/datum/class_choice/choice as anything in adv_ref.subclass_choices)
+					dat += choice.get_preview_string()
+				dat += "</details>"
 			if(adv_ref.extra_context)
 				dat += "<font color ='#a06c1e'>[adv_ref.extra_context]"
 				dat += "<br></font>"
@@ -1033,20 +1139,20 @@
 			return TRUE
 
 /datum/job/proc/prefs_all_subclasses_restricted(client/player)
-	if(!player?.prefs)
-		return FALSE
-	if(!length(job_subclasses))
-		return FALSE
-	var/checked_subclass = FALSE
-	for(var/adv in job_subclasses)
-		var/datum/advclass/subclasspath = adv
+	return length(get_subclass_restriction_names(player)) > 0
+
+/datum/job/proc/get_subclass_restriction_names(client/player, datum/preferences/prefs = player?.prefs) // TA EDIT
+	. = list()
+	if(!prefs)
+		return
+	for(var/datum/advclass/subclasspath as anything in job_subclasses)
 		var/datum/advclass/subclass = SSrole_class_handler.get_advclass_by_name(initial(subclasspath.name))
 		if(!subclass)
 			continue
-		checked_subclass = TRUE
-		if(!length(subclass.get_prefs_restriction_names(player)))
-			return FALSE
-	return checked_subclass
+		var/list/names = subclass.get_prefs_restriction_names(player, prefs) // TA EDIT
+		if(!length(names))
+			return list()
+		. |= names
 
 /// Whether a quirk's allowed_jobs excludes this job. Separate from the job's own quirk_restrictions.
 /datum/job/proc/is_quirk_job_locked(datum/quirk/quirk)
