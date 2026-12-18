@@ -1,5 +1,5 @@
 /datum/advclass/mercenary/anthrax
-	name = "\"Scourge\" Pursuer" // TA EDIT
+	name = "Scourge Pursuer" // TA EDIT
 	tutorial = "Raised in the war halls of Underdark, Pursuers are the shield-wall of the noble Houses. Clad in darksteel, \
 	armed with flails and shields, they march first into the fray when a Matriarch commands it. \
 	You have been chosen for a mission to the surface, and while you are out there, you must earn coin to sustain yourself. \
@@ -89,7 +89,7 @@
 	)
 
 /datum/advclass/mercenary/anthrax_assassin
-	name = "\"Anthraxi\" Assassin" // TA EDIT
+	name = "Anthraxi Assassin" // TA EDIT
 	tutorial = "Every noble House keeps its knives in the dark, and you are one of them. Trained in the shadowed streets of Underdark, \
 	where success is measured by a massacre that leaves no witnesses, you kill with bolts from afar or with a pair of sabres up close. \
 	You have been chosen for a mission to the surface, and while you sell your blade to the highest bidder, you quietly listen for whispers your House will pay dearly to hear. \
@@ -187,7 +187,7 @@
 	)
 
 /datum/advclass/mercenary/anthrax_paladin // TA EDIT START
-	name = "\"Spider Queen\" Baneblade"
+	name = "Spider Queen Baneblade"
 	tutorial = "Every noble House of the Underdark keeps its warrior-priests close, and you are one of them. Trained to wield a greatblade \
 	and the miracles of your faith with equal skill, Baneblades stand where the fighting is fiercest and doubt is loudest. \
 	You have been chosen for a mission to the surface, and while you earn your bread and gather what your House needs to know, \

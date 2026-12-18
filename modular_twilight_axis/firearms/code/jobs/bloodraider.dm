@@ -1,7 +1,7 @@
 #define VITAE_PER_DRINK 300
 
 /datum/advclass/wretch/twilight_bloodraider
-	name = "\"Bloodlock\" Raider"
+	name = "Bloodlock Raider"
 	tutorial = "Not every loyal daughter of the Spider Queen is sent to the surface for coin. Some are sent with a gift. Her blessing runs in your veins, thirsting, and in your hands lies a bloodlock rifle, a weapon forged in the deep forges of the Underdark that will not fire without the vitae you feed it. You hunt for Her above the sun-drenched lands, and the surface-dwellers call you a monster. For now, that is a fair price. Let your sworn blade cut that thread, and the blood it spills will come back to you."
 	forbidden_races = list(RACES_ANTHRAX)
 	outfit = /datum/outfit/job/roguetown/wretch/twilight_bloodraider
@@ -79,7 +79,7 @@
 	drinker.adjust_bloodpool(VITAE_PER_DRINK)
 
 /datum/advclass/wretch/twilight_bloodraider_paladin
-	name = "\"Webbound\" Baneblade"
+	name = "Webbound Baneblade"
 	tutorial = "Where common Baneblades swear by coin, you swore by blood. The Queen's priestesses bound a gift into your veins and a great spider to your saddle, and in exchange you march wherever Her will points. The surface knows you as a warrior who will not tire and does not bleed as it should. Her enemies know you as the web they cannot cut. Your blade drinks, and the raider who marked it feeds on what you spill."
 	forbidden_races = list(RACES_ANTHRAX)
 	outfit = /datum/outfit/job/roguetown/wretch/twilight_bloodraider_paladin
