@@ -835,7 +835,7 @@
 			for(var/mob/living/L in orange(1, WT))
 				if(L == ward_owner || L.stat == DEAD || L.anti_magic_check())
 					continue
-				L.flash_act(1, visual = TRUE)
+				L.flash_act(1, FALSE, FALSE, TRUE)
 				new /obj/effect/temp_visual/spell_impact(get_turf(L), "#e8c547", SPELL_IMPACT_LOW)
 				L.balloon_alert_to_viewers("&lt;font color=&#39;#e8c547&#39;&gt;Dazzled!&lt;/font&gt;")
 				to_chat(L, span_warning("The golden flash of the shattering Quen dazzles my eyes!"))
