@@ -22,9 +22,9 @@
 	var/max_stored_charge = 600
 	var/charge_per_source = 100
 	var/charge_per_prime = 200
-	var/idle_charge_cost = 1
-	var/swing_charge_cost = 5
-	var/hit_charge_cost = 10
+	var/idle_charge_cost = 5
+	var/swing_charge_cost = 10
+	var/hit_charge_cost = 20
 	var/special_charge_cost = 50
 	var/engine_running = FALSE
 	var/running_force = 15
