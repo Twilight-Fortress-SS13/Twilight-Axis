@@ -22,10 +22,10 @@
 	var/max_stored_charge = 600
 	var/charge_per_source = 100
 	var/charge_per_prime = 200
-	var/idle_charge_cost = 10
-	var/swing_charge_cost = 20
-	var/hit_charge_cost = 50
-	var/special_charge_cost = 100
+	var/idle_charge_cost = 1
+	var/swing_charge_cost = 5
+	var/hit_charge_cost = 10
+	var/special_charge_cost = 50
 	var/engine_running = FALSE
 	var/running_force = 15
 	var/running_force_wielded = 35
@@ -44,6 +44,23 @@
 	var/datum/looping_sound/chainsword_idle/engine_loop
 	var/rev_up_length = 1 SECONDS
 	var/rev_up_timer
+
+/obj/item/rogueweapon/greatsword/silver/psy/relic/chainsword/getonmobprop(tag)
+	. = ..()
+	if(tag == "altgrip" && .)
+		return .
+	if(tag)
+		switch(tag)
+			if("gen")
+				return list("shrink" = 0.6,"sx" = -6,"sy" = 6,"nx" = 6,"ny" = 7,"wx" = 0,"wy" = 5,"ex" = -1,"ey" = 7,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -50,"sturn" = 40,"wturn" = 50,"eturn" = -50,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
+			if("wielded")
+				return list("shrink" = 0.6,"sx" = 9,"sy" = -4,"nx" = -7,"ny" = 1,"wx" = -9,"wy" = 2,"ex" = 10,"ey" = 2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 5,"sturn" = -190,"wturn" = -170,"eturn" = -10,"nflip" = 8,"sflip" = 8,"wflip" = 1,"eflip" = 0)
+			if("onbelt")
+				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
+			if("altgrip")
+				return list("shrink" = 0.6,"sx" = 4,"sy" = 0,"nx" = -7,"ny" = 1,"wx" = -8,"wy" = 0,"ex" = 8,"ey" = -1,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -135,"sturn" = -35,"wturn" = 45,"eturn" = 145,"nflip" = 8,"sflip" = 8,"wflip" = 1,"eflip" = 0)
+			if("onback")
+				return list("shrink" = 0.6,"sx" = -1,"sy" = 1,"nx" = 0,"ny" = 1,"wx" = 2,"wy" = 0,"ex" = 0,"ey" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 70,"eturn" = 15,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
 
 /obj/item/rogueweapon/greatsword/silver/psy/relic/chainsword/Initialize(mapload)
 	. = ..()
@@ -102,8 +119,14 @@
 
 /obj/item/rogueweapon/greatsword/silver/psy/relic/chainsword/proc/add_charge(obj/item/fuel_item, mob/living/user, amount)
 	user.changeNext_move(CLICK_CD_FAST)
+	// Sparks fly on every attempt, as with the drill.
+	var/datum/effect_system/spark_spread/sparks = new()
+	sparks.set_up(1, 1, get_turf(src))
+	sparks.start()
 	if(max_stored_charge - current_charge < charge_per_source)
 		to_chat(user, span_warning("The furnace-heart of [src] is already full."))
+		playsound(src, 'sound/combat/hits/blunt/woodblunt (2).ogg', 100, TRUE)
+		shake_camera(user, 1, 1)
 		return
 	current_charge = min(current_charge + amount, max_stored_charge)
 	to_chat(user, span_notice("I feed [fuel_item] into the furnace-heart of [src]."))
@@ -273,9 +296,9 @@
 	)
 	delay = 0.5 SECONDS
 	cooldown = 25 SECONDS
-	stamcost = 25
+	stamcost = 30
 	commit_time = 1.8 SECONDS
-	dam = 15
+	dam = 25
 	special_integrity_factor = 1.5
 	sfx_post_delay = CHAINSWORD_SOUND_STRIKE
 
