@@ -8,7 +8,6 @@
 	if(current_devotion && current_devotion.level >= CLERIC_T2)
 		to_chat(H, span_graggar("You must don't have T2 miracles to perform this ritual!"))
 		return FALSE
-	return ..()
 	if(HAS_TRAIT(H, TRAIT_DODGEEXPERT))
 		to_chat(H, span_graggar("You must don't have dodge expert to perform this ritual!"))
 		return FALSE
