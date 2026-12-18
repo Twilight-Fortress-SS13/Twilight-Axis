@@ -141,3 +141,22 @@
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/boots.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/boots.dmi'
 	allowed_race = NON_DWARVEN_RACE_TYPES
+
+/obj/item/clothing/shoes/roguetown/boots/manticore
+	name = "manticore riding boots"
+	desc = "Tall dark leather witcher boots with folded cuffs and reddish-brown instep straps."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/boots.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/boots.dmi'
+	icon_state = "manticore_boots"
+	item_state = "manticore_boots"
+	allowed_race = NON_DWARVEN_RACE_TYPES
+	armor = ARMOR_LEATHER_NPC
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MEDIUM
+
+/obj/item/clothing/shoes/roguetown/boots/manticore/grandmaster
+	name = "grandmaster manticore boots"
+	desc = "Reinforced dark leather witcher boots fitted with steel toe caps and heavy instep straps."
+	icon_state = "manticore_gm_boots"
+	item_state = "manticore_gm_boots"
+	armor = ARMOR_MAILLE
+	max_integrity = ARMOR_INT_SIDE_STEEL
