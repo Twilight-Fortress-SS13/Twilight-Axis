@@ -14,6 +14,12 @@
 	if(!flower || damage <= 0)
 		return
 
+	// TA ADDITION
+	if(ishuman(parent))
+		var/mob/living/carbon/human/H = parent
+		if(H.patron == /datum/patron/divine/eora)
+			return
+	// TA ADDITION END
 	flower.take_damage(damage, damagetype, "none", 0)
 	if(flower.obj_broken)
 		qdel(flower)
