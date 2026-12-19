@@ -844,8 +844,14 @@
 
 /datum/action/cooldown/spell/minion_order/estate_levy
 	name = "Order Estate Levy"
-	desc = "Order your estate soldiers within 12 tiles. Cast on yourself to recall them, on a turf to hold position, on a hostile NPC to attack, or on one of your soldiers to switch between holding and following. Soldiers never attack players."
-	mechanics_desc = "Orders affect only your own estate levy. Recall means returning on foot. Soldiers prioritize fleeing from players who attack them."
+	desc = "Order your estate soldiers within 12 tiles.<br>\
+	<br>\
+	Cast on a turf: Order all nearby estate soldiers to move there.<br>\
+	Cast on yourself: Recall estate soldiers and set them to retaliate-only.<br>\
+	Cast on a hostile NPC: Order all estate soldiers to attack that target. They will never target players.<br>\
+	Cast on one of your soldiers: Toggle its stance between holding position and following you.<br>\
+	<br>\
+	Estate soldiers always prioritize fleeing from players that are attacking them."
 	button_icon = 'icons/mob/actions/mage_conjure.dmi'
 	button_icon_state = "order_servants"
 	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_MIND | SPELL_REQUIRES_SAME_Z
