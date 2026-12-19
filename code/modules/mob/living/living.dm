@@ -1,8 +1,5 @@
 /mob/living
 	var/pain_threshold = 0
-	var/no_head_bounty = FALSE
-	var/contract_spawned = FALSE
-	var/contract_dust_scheduled = FALSE
 
 
 /mob/living/Initialize(mapload)
@@ -460,7 +457,14 @@
 	if(pulling && AM != pulling)
 		stop_pulling()
 
-	changeNext_move(CLICK_CD_GRABBING)
+	// TA EDIT START
+	var/skip_pull_cd = FALSE
+	if(iscarbon(AM) && !HAS_TRAIT(AM, TRAIT_NOPAIN))
+		var/mob/living/carbon/pain_src = AM
+		skip_pull_cd = pain_src.pain_threshold > 0 && pain_src.get_complex_pain() >= pain_src.pain_threshold
+	if(!skip_pull_cd)
+		changeNext_move(CLICK_CD_GRABBING)
+	// TA EDIT END
 
 //	if(AM.pulledby && AM.pulledby != src)
 //		if(AM == src)
@@ -556,8 +560,11 @@
 			var/signal_result = SEND_SIGNAL(target, COMSIG_LIVING_GRAB_SELF_ATTEMPT, target, used_limb)
 			if(signal_result & COMPONENT_CANCEL_GRAB_ATTACK)
 				return FALSE
+			// TA EDIT START
 			if(C.mind && C != src)
-				changeNext_move(CLICK_CD_WRESTLING)
+				if(HAS_TRAIT(C, TRAIT_NOPAIN) || C.pain_threshold <= 0 || C.get_complex_pain() < C.pain_threshold)
+					changeNext_move(CLICK_CD_WRESTLING)
+			// TA EDIT END
 		else
 			var/obj/item/grabbing/O = new()
 			O.name = "[target.name]"
@@ -1221,12 +1228,12 @@
 
 				var/source_color = get_blood_color() || BLOOD_COLOR_RED
 				for(var/obj/effect/decal/cleanable/trail_holder/TH in start)
-					if((!(newdir in TH.existing_dirs) || trail_type == "trails_1" || trail_type == "trails_2") && TH.existing_dirs.len <= 16) //maximum amount of overlays is 16 (all light & heavy directions filled)
-						TH.existing_dirs += newdir
+					if(!("[trail_type[1]][newdir]" in TH.existing_dirs) && TH.existing_dirs.len < 16) //maximum amount of overlays is 16 (all light & heavy directions filled)
+						TH.existing_dirs += "[trail_type[1]][newdir]"
 						TH.add_overlay(image('icons/effects/blood.dmi', trail_type, dir = newdir))
-						TH.transfer_mob_blood_dna(src)
-						TH.blood_color = source_color
-						TH.color = source_color
+					TH.transfer_mob_blood_dna(src)
+					TH.blood_color = source_color
+					TH.color = source_color
 
 /mob/living/carbon/human/makeTrail(turf/T)
 	if((NOBLOOD in dna.species.species_traits) || !bleed_rate || bleedsuppress)
@@ -1306,6 +1313,49 @@
 				for(var/mob/M in buckled_mobs)
 					riding_datum.force_dismount(M)
 
+#define CMODE_SHAKE_ANIMATION "cmode_shake"
+
+/mob/living/proc/set_cmode(new_cmode)
+	new_cmode = !!new_cmode
+	if(new_cmode == !!cmode)
+		return FALSE
+	if(new_cmode && (IsSleeping() || surrendering))
+		return FALSE
+	dualwield_attack_count = 0
+	if(new_cmode)
+		cmode = TRUE
+		playsound_local(src, 'sound/misc/combon.ogg', 100)
+		play_cmode_music()
+		if(client && (HAS_TRAIT(src, TRAIT_PSYCHOSIS) || HAS_TRAIT(src, TRAIT_SCREENSHAKE)))
+			animate(client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE, tag = CMODE_SHAKE_ANIMATION)
+			animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
+			if(HAS_TRAIT(src, TRAIT_PSYCHOSIS) && !HAS_TRAIT(src, TRAIT_SCREENSHAKE))
+				spawn(4 SECONDS)
+					if(cmode && client)
+						animate(client, tag = CMODE_SHAKE_ANIMATION)
+	else
+		playsound_local(src, 'sound/misc/comboff.ogg', 100)
+		if(client)
+			INVOKE_ASYNC(SSdroning, TYPE_PROC_REF(/datum/controller/subsystem/droning, play_area_sound), get_area(src), client)
+			animate(client, tag = CMODE_SHAKE_ANIMATION)
+		cmode = FALSE
+	hud_used?.cmode_button?.update_icon()
+	on_cmode()
+	return TRUE
+
+#undef CMODE_SHAKE_ANIMATION
+
+/mob/living/proc/play_cmode_music()
+	if(length(cmode_music_override))
+		SSdroning.play_combat_music(cmode_music_override, client)
+	else if(cmode_music)
+		SSdroning.play_combat_music(cmode_music, client)
+
+/mob/living/proc/cmode_change(input)
+	cmode_music = input
+	if(cmode)
+		play_cmode_music()
+
 /mob/living/proc/submit(instant = FALSE)
 	set name = "Yield"
 	set hidden = 1
@@ -1316,7 +1366,7 @@
 			return
 	surrendering = 1
 	record_round_statistic(STATS_YIELDS)
-	toggle_cmode()
+	set_cmode(FALSE)
 	changeNext_move(CLICK_CD_EXHAUSTED)
 	var/obj/effect/temp_visual/surrender/flaggy = new(src)
 	vis_contents += flaggy
@@ -1470,6 +1520,14 @@
 
 	resist_chance *= combat_modifier
 	resist_chance = clamp(resist_chance, 5, 95)
+
+	// TA EDIT START
+	if(iscarbon(src) && !HAS_TRAIT(src, TRAIT_NOPAIN))
+		var/mob/living/carbon/pain_src = src
+		var/pain_percent = (pain_src.get_complex_pain() / max(pain_threshold, 1)) * 100
+		resist_chance -= min(round(pain_percent / 20) * 5, 25)
+		resist_chance = clamp(resist_chance, 5, 95)
+	// TA EDIT END
 
 	if(!L.compliance || !compliance)
 		if(badluck(7))
@@ -2917,30 +2975,18 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 /// Marks a freshly-spawned mob as belonging to a contract/quest: strips its head bounty so it
 /// can't be farmed at a HEADEATER, and arranges for the corpse to dust shortly after death.
 /mob/living/proc/mark_contract_spawned(dust_corpse = TRUE)
-	no_head_bounty = TRUE
-	contract_spawned = TRUE
+	ADD_TRAIT(src, TRAIT_CONTRACT_SPAWNED, CONTRACT_SPAWN_TRAIT)
 	ADD_TRAIT(src, TRAIT_ZOMBIE_IMMUNE, CONTRACT_SPAWN_TRAIT)
-	if(dust_corpse)
-		RegisterSignal(src, COMSIG_LIVING_DEATH, PROC_REF(on_contract_death))
+	ADD_TRAIT(src, TRAIT_UNLYCKERABLE, CONTRACT_SPAWN_TRAIT)
+	ADD_TRAIT(src, TRAIT_NOWW, CONTRACT_SPAWN_TRAIT)
+	ADD_TRAIT(src, TRAIT_UNCONVERTIBLE, CONTRACT_SPAWN_TRAIT)
+	AddComponent(/datum/component/contract_spawn, dust_corpse)
 
 /mob/living/carbon/mark_contract_spawned(dust_corpse = TRUE)
 	. = ..()
 	var/obj/item/bodypart/head/head = get_bodypart(BODY_ZONE_HEAD)
 	if(istype(head))
 		head.no_head_bounty = TRUE
-
-/mob/living/proc/on_contract_death(datum/source, gibbed)
-	SIGNAL_HANDLER
-	if(gibbed || contract_dust_scheduled) // already torn apart, or a timer is already pending
-		return
-	contract_dust_scheduled = TRUE
-	addtimer(CALLBACK(src, PROC_REF(dust_contract_corpse)), QUEST_MOB_DUST_DELAY)
-
-/mob/living/proc/dust_contract_corpse()
-	contract_dust_scheduled = FALSE
-	if(QDELETED(src) || stat != DEAD) // skip if it was somehow revived in the meantime
-		return
-	dust()
 
 ///the humanmob version of this proc accounts for hag names. in general, use real_name directly when you want to use it INTERNALLY. use get_unmasked_name if you want to display someone's "real name" to players
 /mob/living/proc/get_unmasked_name()

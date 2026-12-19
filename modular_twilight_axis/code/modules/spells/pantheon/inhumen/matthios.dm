@@ -124,7 +124,7 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 		),
 		//enables thieves' cant when worn on neck
 		"Gilded Amulet of Matthios" = list(
-			path = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded,
+			path = /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded,
 			m_cooldown = 30 MINUTES,
 			m_devotion = 50,
 			m_rank = SKILL_LEVEL_NONE,
@@ -1069,6 +1069,9 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 		TRAIT_HARDDISMEMBER,
 		TRAIT_PIERCEIMMUNE,
 		TRAIT_LONGSTRIDER,
+		TRAIT_UNLYCKERABLE,
+		TRAIT_NOWW,
+		TRAIT_UNCONVERTIBLE,
 		TRAIT_NOFALLDAMAGE1,
 	)
 	inherent_biotypes = MOB_HUMANOID

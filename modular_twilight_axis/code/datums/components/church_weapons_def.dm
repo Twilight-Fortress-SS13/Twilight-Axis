@@ -15,7 +15,7 @@
 /datum/component/church_weapon/UnregisterFromParent()
     UnregisterSignal(parent, COMSIG_ITEM_EQUIPPED)
 
-/datum/component/church_weapon/proc/on_equip()
+/datum/component/church_weapon/proc/on_equip(datum/source, mob/living/equipper, slot)
     SIGNAL_HANDLER
 
     var/obj/item/item = parent
@@ -29,7 +29,8 @@
     if(found_trait)
         return
 
-    INVOKE_ASYNC(src, PROC_REF(punish), user)
+    тvar/relic_burn = I.church_relic_guarded && equipper == user && user.patron?.type != I.church_relic_patron && (slot == ITEM_SLOT_HANDS || (slot == SLOT_GLOVES && istype(I, /obj/item/clothing/gloves/roguetown/knuckles)))
+    INVOKE_ASYNC(src, PROC_REF(punish), user, relic_burn)
 
 /datum/component/church_weapon/proc/check_traits(mob/living/carbon/human/user)
     for(var/trait as anything in required_trait)
@@ -38,15 +39,16 @@
 
         return TRUE
 
-/datum/component/church_weapon/proc/punish(mob/living/carbon/human/user)
+/datum/component/church_weapon/proc/punish(mob/living/carbon/human/user, relic_burn)
     if(istype(user.patron, /datum/patron/inhumen))
         to_chat(user, span_warning("YOU FOOL! IT IS ANATHEMA TO YOU! GET AWAY!"))
         user.Stun(40)
         user.Knockdown(40)
         to_chat(user, span_warning("[user] lets out a painful shriek as the sword lashes out at them!"))
         user.emote("agony")
-        user.adjust_fire_stacks(5)
-        user.ignite_mob()
+        if(!relic_burn)
+            user.adjust_fire_stacks(5)
+            user.ignite_mob()
         return
 
     to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch this thing."))
