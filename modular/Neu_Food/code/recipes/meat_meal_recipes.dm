@@ -129,7 +129,10 @@
 	name = "wiener meal (potato)"
 	base_item = /obj/item/reagent_containers/food/snacks/rogue/wieneronions
 	ingredients = list(
-		/obj/item/reagent_containers/food/snacks/rogue/preserved/potato_baked
+		list(
+			/obj/item/reagent_containers/food/snacks/rogue/preserved/potato_baked,
+			/obj/item/reagent_containers/food/snacks/rogue/preserved/potato_fried
+		)
 	)
 	result_type = /obj/item/reagent_containers/food/snacks/rogue/wienerpotatonions
 	time_per_step = 3 SECONDS
