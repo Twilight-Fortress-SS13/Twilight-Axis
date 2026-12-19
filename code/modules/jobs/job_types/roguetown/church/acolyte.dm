@@ -168,7 +168,7 @@
 			armor = /obj/item/clothing/suit/roguetown/shirt/robe/astrata
 	// -- End of section for god specific bonuses --
 	if(H.mind)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast) // TA EDIT - ORIGINAL: H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)	//Starts off maxed out.
 	if(H.mind)
@@ -289,7 +289,7 @@
 	H.cmode_music = sound("sound/music/cmode/church/combat_acolyte.ogg") // TA EDIT
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast) // TA EDIT - ORIGINAL: H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	ADD_TRAIT(H, TRAIT_INK_AFFINITY, ROUNDSTART_TRAIT)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)
