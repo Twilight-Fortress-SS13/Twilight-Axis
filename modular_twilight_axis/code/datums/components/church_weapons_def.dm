@@ -18,11 +18,11 @@
 /datum/component/church_weapon/proc/on_equip(datum/source, mob/living/equipper, slot)
     SIGNAL_HANDLER
 
-    var/obj/item/item = parent
-    if(!ishuman(item.loc))
+    var/obj/item/I = parent
+    if(!ishuman(I.loc))
         return
 
-    var/mob/living/carbon/human/user = item.loc
+    var/mob/living/carbon/human/user = I.loc
 
     var/found_trait = islist(required_trait) ? check_traits(user) : HAS_TRAIT(user, required_trait)
 
