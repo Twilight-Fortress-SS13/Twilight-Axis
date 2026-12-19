@@ -7,10 +7,17 @@
 /datum/map_adjustment/template/deserttown
 	map_file_name = "deserttown.dmm"
 	realm_name = "Al-Ashur"
+	political_faction_set = POLITICAL_FACTION_SET_AL_ASHUR // TA EDIT START
+	political_faction_overrides = list(
+		POLITICAL_FACTION_BENEDICTUS = POLITICAL_FACTION_PENANCE,
+		POLITICAL_FACTION_ROSAWOOD = POLITICAL_FACTION_TAWAIF_AL_HIRAF,
+	) // TA EDIT END
 	// BEGIN DESERT TOWN CONTRACTS (Rollback by removing this list)
 	threat_regions = list(
 		THREAT_REGION_DESERT_NEAR,
 		THREAT_REGION_DESERT_DEEP,
+		THREAT_REGION_DESERT_DEEP_WEST,
+		THREAT_REGION_CRIMSON_DUNES,
 	)
 	realm_type = "Sultanate"
 	realm_type_short = "Sultanate"
@@ -41,8 +48,8 @@
 		/datum/job/roguetown/pilgrim = list(display_title = "Nomad"),
 	)
 	tutorial_adjust = list(
-		/datum/job/roguetown/cook = "Волею судьбы вы попали в рабство к Сахибу-Аль-Хану. Это не самая худшая судьба, особенно зная что вы работаете с едой: готовите, сохраняете, придумываете рецепты. Но клеймо раба гнетёт...",
-		/datum/job/roguetown/tapster = "Волею судьбы вы попали в рабство к Сахибу-Аль-Хану. Это не самая худшая судьба, учитывая с кем и как вы работаете: вы не более чем прислуга, разносящий еду и обслуживающий клиентов караван-сарая. Но клеймо раба гнетёт...",
+		/datum/job/roguetown/cook = "Волею судьбы вы попали на службу к Сахибу-Аль-Хану. Это не самая худшая судьба, особенно зная что вы работаете с едой: готовите, сохраняете, придумываете рецепты. Но клеймо раба гнетёт...",
+		/datum/job/roguetown/tapster = "Волею судьбы вы попали на службу к Сахибу-Аль-Хану. Это не самая худшая судьба, учитывая с кем и как вы работаете: вы не более чем прислуга, разносящий еду и обслуживающий клиентов караван-сарая. Но клеймо раба гнетёт...",
 		/datum/job/roguetown/bathworker = "Неважно добровольно ли, силой ли, или как либо ещё - но вы оказались рабом в хаммаме. Это не самая худшая судьба, учитывая что вас могли, вероятно, попросту убить?... Но теперь вы бесправная вещь в руках Хаммами - вашего Господина, именно ему решать вашу дальнейшую судьбу",
 		/datum/job/roguetown/merchant = "Таджир-Калан, как вас здесь именуют, означает 'старшего торговца', что довольно точно отражает ваше положение: вы возглавляете местный торговый базар, именно вы решаете куда и какой караван пойдёт, что он продаст и что он купит. Это весьма и весьма влиятельное положение - однако роспуск таваифа Шейхов, в котором ваш предшественник занимал одну из главных ролей, значительно подкосил ваше положение, ныне вы ничуть не лучше обезьянки - крутитесь, бегайте, прыгайте, выполняйте пожелания господ с монетами.. И может когда-нибудь вы вернёте себе положение в Султанате.",
 		/datum/job/roguetown/bathmaster = "Зибантийский хаммам это целая наука. Столетия декаданса Золотой Империи на своём закате породили бесчисленные способы удовлетворить себя и кого-то другого. Вы - не просто банщик, вы - Хаммами, мастер хаммама, господин банных мальчиков и девочек, к вам приходят самые светлейшие особы Султаната - и никто кроме вас об этом не знает их самые грязные и самые извращения, самые изощрённые и потаённые желания: всё раскрывается и становится явным в обстановке хаммама... И кто же стоит за тем, чтобы этим всем управлять?... Конечно, вы.",
@@ -71,7 +78,7 @@
 	)
 	/// Jobs that this map won't use
 	blacklist = list(
-		/datum/job/roguetown/hag,
+		// /datum/job/roguetown/hag,
 		// /datum/job/roguetown/adventurer//Adventurers (Could rename which are 'foreigners but who cares)'
 		// /datum/job/roguetown/wretch,
 		/datum/job/roguetown/bandit,
@@ -117,7 +124,7 @@
 		// /datum/job/roguetown/niteman,
 		// /datum/job/roguetown/tailor,
 		// /datum/job/roguetown/elder,
-		
+
 		// /datum/job/roguetown/villager,
 		// /datum/job/roguetown/farmer,
 		// /datum/job/roguetown/prisonerb,
@@ -132,7 +139,7 @@
 		//inquisition. Fine as is
 
 		//mercenaries. Fine as is
-		
+
 		/datum/job/roguetown/servant,//slave
 		// /datum/job/roguetown/apothecary,
 		// /datum/job/roguetown/churchling,
@@ -141,21 +148,21 @@
 		// /datum/job/roguetown/orphan,
 		// /datum/job/roguetown/prince,//dtprince
 		// /datum/job/roguetown/shophand,
-		
+
 	//	/datum/job/roguetown/tribalchieftain,
 	//	/datum/job/roguetown/tribalshaman,
 	//	/datum/job/roguetown/tribalguard,
 	//	/datum/job/roguetown/tribalrabble,
 	//	/datum/job/roguetown/tribalvillager,
 
-		/datum/job/roguetown/royal_guard, 
-		/datum/job/roguetown/sheriff, 
-		/datum/job/roguetown/town_watch, 
-		/datum/job/roguetown/vanguard, 
-		/datum/job/roguetown/courtphysician, 
-		/datum/job/roguetown/knight_enigma, 
-		/datum/job/roguetown/royal_sergeant, 
-		/datum/job/roguetown/overseer, 
+		/datum/job/roguetown/royal_guard,
+		/datum/job/roguetown/sheriff,
+		/datum/job/roguetown/town_watch,
+		/datum/job/roguetown/vanguard,
+		/datum/job/roguetown/courtphysician,
+		/datum/job/roguetown/knight_enigma,
+		/datum/job/roguetown/royal_sergeant,
+		/datum/job/roguetown/overseer,
 		/datum/job/roguetown/mayor,
 		/datum/job/roguetown/bailiff,
 	)

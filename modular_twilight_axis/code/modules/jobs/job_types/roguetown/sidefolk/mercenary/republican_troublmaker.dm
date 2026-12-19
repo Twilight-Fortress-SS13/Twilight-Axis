@@ -2,6 +2,7 @@
 	name = "Republican Troublemaker"
 	tutorial = "A true fighter and partisan who took a break from his revolution to earn a few mammons to help his homeland."
 	outfit = /datum/outfit/job/roguetown/mercenary/twilight_republican_troublemaker
+	subclass_choices = list(/datum/class_choice/ta_republican_troublemaker_weapon)
 	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_EXPLOSIVE_SUPPLY, TRAIT_STEELHEARTED)
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
 	maximum_possible_slots = 2
@@ -58,16 +59,19 @@
 	)
 	if(H.mind)
 		H.mind.teach_crafting_recipe(/datum/crafting_recipe/roguetown/survival/bolt/light/fire)
-		var/weapons = list("Le Plagua", "Twin Daggers")
-		var/weapon_choice = input(H, "Choose your weapon.", "LET YOUR HANDS SPEAK BEFORE YOUR MOUTH.") as anything in weapons
-		switch(weapon_choice)
-			if ("Le Plagua")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/wardenpick/plagua
-			if ("Twin Daggers")
-				ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
+
+/datum/class_choice/ta_republican_troublemaker_weapon
+	name = "Weapon"
+	options = list(
+		"Le Plagua" = list("skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT), "r_hand" = /obj/item/rogueweapon/stoneaxe/woodcut/wardenpick/plagua),
+		"Twin Daggers" = list("skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel),
+	)
+
+/datum/class_choice/ta_republican_troublemaker_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Twin Daggers")
+			ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
 
 //Спец приколы
 /obj/item/clothing/wrists/roguetown/bracers/handcrossbow
@@ -91,29 +95,38 @@
 	QDEL_NULL(stored_crossbow)
 	return ..()
 
-/obj/item/clothing/wrists/roguetown/bracers/handcrossbow/attack_right(mob/living/user)
+/obj/item/clothing/wrists/roguetown/bracers/handcrossbow/proc/toggle_crossbow(mob/living/user)
 	if(user.get_item_by_slot(SLOT_WRISTS) != src)
-		return
+		return FALSE
 	if(!stored_crossbow || QDELETED(stored_crossbow))
-		return
+		return FALSE
 	if(stored_crossbow.loc == src)
 		if(!length(user.get_empty_held_indexes()))
 			to_chat(user, span_warning("Нужна свободная рука."))
-			return
+			return TRUE
 		user.put_in_hands(stored_crossbow)
 	else
 		stored_crossbow.fold_back()
 	update_icon()
+	return TRUE
+
+/obj/item/clothing/wrists/roguetown/bracers/handcrossbow/attack_right(mob/living/user)
+	toggle_crossbow(user)
+
+/obj/item/clothing/wrists/roguetown/bracers/handcrossbow/attack_hand(mob/user)
+	if(isliving(user) && toggle_crossbow(user))
+		return
+	return ..()
+
+/obj/item/clothing/wrists/roguetown/bracers/handcrossbow/attackby(obj/item/I, mob/user, params)
+	if(I == stored_crossbow)
+		stored_crossbow.fold_back()
+		return TRUE
+	return ..()
 
 /obj/item/clothing/wrists/roguetown/bracers/handcrossbow/dropped(mob/user, silent)
 	. = ..()
-	if(stored_crossbow && stored_crossbow.loc != src)
-		if(stored_crossbow.chambered)
-			qdel(stored_crossbow)
-			stored_crossbow = new crossbow_type(src)
-			stored_crossbow.wrist_mount = src
-		else
-			stored_crossbow.fold_back()
+	stored_crossbow?.fold_back()
 	update_icon()
 
 /obj/item/clothing/wrists/roguetown/bracers/handcrossbow/update_icon()
@@ -135,11 +148,8 @@
 	icon_state = "crossbowshort0"
 	item_state = "crossbowshort"
 	slot_flags = NONE
+	w_class = WEIGHT_CLASS_BULKY
 	var/obj/item/clothing/wrists/roguetown/bracers/handcrossbow/wrist_mount
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/Initialize(mapload)
-	. = ..()
-	ADD_TRAIT(src, TRAIT_NODROP, "wristbow")
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/getonmobprop(tag)
 	. = ..()
@@ -151,22 +161,22 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/attack_right(mob/living/user)
 	fold_back()
 
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/proc/fold_back(force = FALSE)
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/proc/fold_back()
 	if(!wrist_mount || QDELETED(wrist_mount))
 		return
 	if(loc == wrist_mount)
-		return
-	if(chambered && !force)
-		if(ismob(loc))
-			to_chat(loc, span_warning("Нельзя сложить арбалет с заряженным болтом."))
 		return
 	forceMove(wrist_mount)
 	wrist_mount.update_icon()
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/dropped(mob/user, silent)
 	. = ..()
-	if(!QDELETED(src) && wrist_mount && loc != wrist_mount)
-		fold_back(TRUE)
+	if(!QDELETED(src))
+		fold_back()
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/wristbow/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	wrist_mount?.update_icon()
 
 /obj/item/ammo_casing/caseless/rogue/bolt/light/fire
 	name = "light fire bolt"

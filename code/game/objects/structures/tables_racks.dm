@@ -316,7 +316,7 @@
 	max_integrity = 70
 	smooth = 0
 	climb_offset = 10
-	buildstack = /obj/item/grown/log/tree/small
+	buildstack = /obj/item/natural/wood/plank
 
 /obj/structure/table/wood/crafted/Initialize(mapload)
 	. = ..()
@@ -484,7 +484,7 @@
 	resistance_flags = FLAMMABLE
 	max_integrity = 40
 	smooth = 0
-	debris = list(/obj/item/grown/log/tree/small = 2)
+	debris = list(/obj/item/natural/wood/plank = 2)
 	climb_offset = 10
 
 /obj/structure/table/finer
@@ -501,7 +501,7 @@
 	resistance_flags = FLAMMABLE
 	max_integrity = 40 //making this weak, its fragile
 	smooth = 0
-	debris = list(/obj/item/grown/log/tree/small, /obj/item/roguegear)
+	debris = list(/obj/item/natural/wood/plank, /obj/item/roguegear)
 	climb_offset = 10
 	stakeable = FALSE
 
@@ -594,7 +594,7 @@
 	resistance_flags = FLAMMABLE
 	max_integrity = 50
 	smooth = 0
-	debris = list(/obj/item/grown/log/tree/small = 1)
+	debris = list(/obj/item/natural/wood/plank = 1)
 	climbable = TRUE
 	climb_offset = 10
 	stakeable = FALSE
@@ -700,7 +700,7 @@
 	// These aren't dense, so they shouldn't have an offset!
 	climb_offset = 0
 	pixel_y = 32
-	
+
 /obj/structure/rack/rogue/shelf/wall
 	icon = 'icons/roguetown/misc/structure.dmi'
 	icon_state = "shelf"
@@ -710,7 +710,7 @@
 	// These aren't dense, so they shouldn't have an offset!
 	climb_offset = 0
 	pixel_y = 32
-	
+
 /obj/structure/rack/rogue/shelf/wall/OnCrafted(dirin)
 	pixel_x = 0
 	pixel_y = 0

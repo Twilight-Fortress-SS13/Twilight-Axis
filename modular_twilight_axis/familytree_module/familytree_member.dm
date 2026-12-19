@@ -7,6 +7,8 @@
 	var/generation = 0
 	var/phantom = FALSE
 	var/cosmetic = FALSE
+	var/royal_lineage_placeholder = FALSE
+	var/royal_spouse_pending = FALSE
 	var/tmp/recalculating_generation = FALSE
 	var/mutable_appearance/cloned_look
 
@@ -157,11 +159,13 @@
 	if(spouse in get_spouse_members())
 		return FALSE
 
+	if(!SSfamilytree.graph_on_spouse_added(person, spouse.person, family))
+		return FALSE
 	person.spouse_mob = spouse.person
 	if(!spouse.person.spouse_mob)
 		spouse.person.spouse_mob = person
-
-	SSfamilytree.graph_on_spouse_added(person, spouse.person, family)
+	SSfamilytree.familytree_log_spouse_status(person, "married")
+	SSfamilytree.familytree_log_spouse_status(spouse.person, "married")
 	HandleBiologicalChildren(spouse)
 	return TRUE
 
@@ -183,9 +187,20 @@
 	SSfamilytree.graph_on_spouse_removed(person, spouse.person, divorce)
 
 	if(person.spouse_mob == spouse.person)
-		person.spouse_mob = null
+		var/list/remaining = get_spouse_members()
+		var/datum/family_member/replacement = remaining.len ? remaining[1] : null
+		person.spouse_mob = replacement?.person
 	if(spouse.person.spouse_mob == person)
-		spouse.person.spouse_mob = null
+		var/list/remaining = spouse.get_spouse_members()
+		var/datum/family_member/replacement = remaining.len ? remaining[1] : null
+		spouse.person.spouse_mob = replacement?.person
+	var/reason = divorce ? "divorced" : "spouse removed"
+	SSfamilytree.familytree_log_spouse_status(person, reason)
+	SSfamilytree.familytree_log_spouse_status(spouse.person, reason)
+	if(person.client)
+		SSfamilytree.schedule_royal_spouse_search(person)
+	if(spouse.person.client)
+		SSfamilytree.schedule_royal_spouse_search(spouse.person)
 	return TRUE
 
 /datum/family_member/proc/IsAncestorOf(datum/family_member/other)

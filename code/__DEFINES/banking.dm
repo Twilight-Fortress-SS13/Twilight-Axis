@@ -58,12 +58,15 @@
 // their slot) but do catch Crown-adjacent power roles who could meaningfully grief by
 // hoarding Crown coin and leaving the round.
 // ============================================================================
+//TA EDIT: added Vizier, Sultan
 #define KEEP_INSIDER_JOBS list( \
 	"Lord", \
 	"Prince", \
 	"Consort", \
 	"Hand", \
 	"Steward", \
+	"Vizier", \
+	"Sultan", \
 	"Clerk", \
 	"Seneschal", \
 	"Councillor", \
