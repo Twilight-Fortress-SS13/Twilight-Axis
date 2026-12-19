@@ -36,11 +36,11 @@
 /datum/outfit/job/roguetown/janissary
 	shoes = /obj/item/clothing/shoes/roguetown/shalal/reinforced
 	belt = /obj/item/storage/belt/rogue/leather
-	backr = /obj/item/storage/backpack/rogue/satchel
 	id = /obj/item/scomstone/bad/garrison
 	cloak = /obj/item/clothing/cloak/citywatch/janissary
 
 /datum/outfit/job/roguetown/janissary/armed
+	backr = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
 		/obj/item/rope/chain = 1,

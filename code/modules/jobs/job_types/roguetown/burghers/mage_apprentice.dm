@@ -78,9 +78,15 @@
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 	)
 	subclass_choices = list(
-		/datum/class_choice/implement/greater,
+		/datum/class_choice/implement/saffira, // TA EDIT (Реворк магических имплементов)
 		/datum/class_choice/wapprentice_specialty,
 	)
+
+/datum/outfit/job/roguetown/wapprentice/associate
+	var/starting_tome = /obj/item/rogueweapon/spellbook/sapphire // TA EDIT (Реворк магических имплементов)
+
+/datum/outfit/job/roguetown/wapprentice/associate/apprentice
+	starting_tome = /obj/item/rogueweapon/spellbook // TA EDIT (Реворк магических имплементов)
 
 /datum/outfit/job/roguetown/wapprentice/associate/pre_equip(mob/living/carbon/human/H)
 	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt
@@ -92,7 +98,7 @@
 	armor = /obj/item/clothing/suit/roguetown/shirt/robe/mage
 	head = /obj/item/clothing/head/roguetown/roguehood/mage
 	backpack_contents = list(
-		/obj/item/rogueweapon/spellbook = 1,
+		(starting_tome) = 1, // TA EDIT (Реворк магических имплементов)
 		/obj/item/chalk = 1,
 		)
 	switch(H.patron?.type)
@@ -124,6 +130,7 @@
 
 /datum/advclass/wapprentice/associate/apprentice // this has been maid less impactful on purpose - you lose a lot of combat power, but not skills/stats, so that you can actually be trained in the new gameplay loops
 	name = "Magician's Apprentice"
+	outfit = /datum/outfit/job/roguetown/wapprentice/associate/apprentice
 	tutorial = "The road to arcyne mastery is long and treacherous. Books, scrolls, gems, studies, \
 	singed hair, and summoning gone wrong. Expenses and death abound; it is not a path for the pauper \
 	or the coward. You, however, were given a place as an apprentice in the University of Azuria. \

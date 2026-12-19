@@ -10,6 +10,7 @@
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_WARMAGE)
 	subclass_choices = list(
 		/datum/class_choice/sahir_weapon,
+		/datum/class_choice/implement/desert_rider, // TA EDIT (Реворк магических имплементов)
 	)
 	cmode_music = sound("sound/music/combat_desertrider.ogg")
 	subclass_languages = list(/datum/language/raneshi)
@@ -54,14 +55,14 @@
 	pants = /obj/item/clothing/under/roguetown/trou/leather/pontifex/raneshen
 	shoes = /obj/item/clothing/shoes/roguetown/shalal
 	belt = /obj/item/storage/belt/rogue/leather/shalal
-	backr = /obj/item/storage/backpack/rogue/satchel/black
+	backl = /obj/item/storage/backpack/rogue/satchel/black // TA EDIT (Реворк магических имплементов)
 
 	backpack_contents = list(
 		/obj/item/roguekey/mercenary,
 		/obj/item/rogueweapon/huntingknife/idagger/navaja,
 		/obj/item/rogueweapon/scabbard/sheath,
 		/obj/item/clothing/neck/roguetown/shalal,
-		/obj/item/rogueweapon/spellbook/greater,
+		/obj/item/rogueweapon/spellbook/ruby, // TA EDIT (Реворк магических имплементов)
 		/obj/item/flashlight/flare/torch,
 		/obj/item/storage/belt/rogue/pouch/coins/poor
 		)
@@ -81,9 +82,11 @@
 			"r_hand" = /obj/item/rogueweapon/sword/sabre/shamshir,
 			"l_hand" = /obj/item/rogueweapon/sword/sabre/shamshir,
 		),
-		"Greater Staff" = list(
-			"r_hand" = /obj/item/rogueweapon/woodstaff/implement/greater,
+		// TA EDIT START
+		"Rontz Staff" = list(
+			"backr" = /obj/item/rogueweapon/woodstaff/implement/greater/ruby,
 		),
+		// TA EDIT END
 	)
 
 /datum/action/cooldown/spell/sahir_sandstorm
