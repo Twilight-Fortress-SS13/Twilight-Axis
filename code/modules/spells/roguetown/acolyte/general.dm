@@ -76,7 +76,7 @@
 		return .
 	var/mob/living/caster = user
 	if(GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "miracles"))
-		. += "<br>" + span_honeyyellow("<b>Miracles I:</b> [caster.patron.name]'s conditional healing bonus listed above is doubled, up to 33.33%.")
+		. += "<br>" + span_honeyyellow("<b>Чудеса I:</b> Бонус к исцелению при выполнении условий покровителя удваивается, до 33,33%.") // TA EDIT
 
 /datum/action/cooldown/spell/miracle/heal/cast(atom/cast_on)
 	. = ..()

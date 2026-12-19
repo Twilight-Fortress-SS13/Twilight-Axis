@@ -891,7 +891,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 		if(GLOB.church_devotion?.blocks_inhumen_miracles(living_user))
 			if(miracle || GLOB.church_devotion.is_inhumen_patron_miracle(type))
 				if(feedback)
-					living_user.balloon_alert(living_user, "I stand on sacred ground! The ascendant's influence cannot reach here!")
+					living_user.balloon_alert(living_user, "Освященная земля! Сила Презренных сюда не проникает!") // TA EDIT
 				return FALSE
 
 	// deny horsespellers
