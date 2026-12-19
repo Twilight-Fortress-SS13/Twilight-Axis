@@ -60,15 +60,22 @@
 		return FALSE
 	var/list/possible = list()
 	for(var/mob/living/carbon/human/H as anything in GLOB.human_list)
+		if(!H || !H.mind)
+			continue
 		if(HAS_TRAIT(H, TRAIT_FEYBOUND))
 			possible += H
 		if(HAS_TRAIT(H, TRAIT_ANCIENT_HAG) && H != C)
 			possible += H
 	for(var/t_name in HCT.boon_registry)
 		var/mob/living/carbon/target = HCT.find_target(t_name)
+		if(!target || !target.mind)
+			continue
 		possible += target
-	for(var/mob/living/carbon/human/H as anything in GLOB.bogged_players)
-		possible += H
+	for(var/t_name as anything in GLOB.bogged_players)
+		var/mob/living/carbon/target = HCT.find_target(t_name)
+		if(!target || !target.mind)
+			continue
+		possible += target
 	if(!possible.len)
 		to_chat(C, span_warning("I have no known fey or booned living."))
 		revert_cast()
