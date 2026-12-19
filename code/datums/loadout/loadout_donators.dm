@@ -1259,6 +1259,11 @@
 	path = /obj/item/enchantingkit/donator_sanshoom_prowlermask
 	ckeywhitelist = list("sanshoom")
 
+/datum/loadout_item/donator/kilozombie_woodaxe
+	name = "Donator Kit - Chipped Woodcutter's Axe"
+	path = /obj/item/enchantingkit/donator_kilozombie_woodaxe
+	ckeywhitelist = list("kilozombie")
+
 /datum/loadout_item/donator/trueterrydactyl_shibari
 	name = "Donator Item - Smallclothes, Shibari"
 	path = /obj/item/undies/bikini/shibari
@@ -1470,6 +1475,11 @@
 	name = "Donator Kit - Fatalis"
 	path = /obj/item/enchantingkit/terry_rapier
 	ckeywhitelist = list("trueterrydactyl")
+
+/datum/loadout_item/donator/slagsword
+	name = "Donator Kit - Slag Sword"
+	path = /obj/item/enchantingkit/slagsword
+	ckeywhitelist = list("flybrokenwings", "revennui")
 
 /datum/loadout_item/donator/norgi_leaf_cloak
 	name = "Donator Item - Leafed Cloak"

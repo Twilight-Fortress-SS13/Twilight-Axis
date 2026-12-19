@@ -190,7 +190,7 @@
 	desc = "Gauntlets with gilded fingers fashioned into talons. The tips are all too dull to be of harm."
 	icon_state = "shadowgauntlets"
 	allowed_race = NON_DWARVEN_RACE_TYPES
-	body_parts_covered = HANDS|ARMS //For "heavy" drow merc
+	body_parts_covered = HANDS //For "heavy" drow merc //TA EDIT - HANDS/ARMS -> HANDS
 	smeltresult = /obj/item/ingot/drow
 	smelt_bar_num = 1
 
@@ -222,7 +222,7 @@
 /obj/item/clothing/gloves/roguetown/plate/kote/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()

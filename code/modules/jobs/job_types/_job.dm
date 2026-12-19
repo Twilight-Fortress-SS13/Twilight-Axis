@@ -369,6 +369,50 @@
 		if(reason)
 			. += "[V.name] ([reason])"
 
+/datum/job/proc/get_restricted_vice_names(datum/preferences/prefs)
+	. = list()
+	for(var/cf_type in prefs.charflaws)
+		if(cf_type in vice_restrictions)
+			var/datum/charflaw/cf = GLOB.character_flaws_singletons[cf_type]
+			. += cf.name
+
+/datum/job/proc/get_restricted_quirk_names(datum/preferences/prefs)
+	. = list()
+	for(var/datum/quirk/quirk in list(prefs.quirklesser, prefs.quirkgreater))
+		if(quirk.type in quirk_restrictions)
+			. += quirk.name
+
+/datum/job/proc/get_virtue_vice_restrictions(datum/preferences/prefs)
+	. = list()
+	if(!prefs)
+		return
+	var/list/virtues = get_restricted_virtue_names(prefs)
+	if(length(virtues))
+		. += "Virtue: [english_list(virtues)]"
+	var/list/vices = get_restricted_vice_names(prefs)
+	if(length(vices))
+		. += "Vice: [english_list(vices)]"
+	var/list/quirks = get_restricted_quirk_names(prefs) | get_quirk_job_lock_names(prefs)
+	if(length(quirks))
+		. += "Quirk: [english_list(quirks)]"
+	var/list/subclass_restrictions = get_subclass_restriction_names(prefs.parent, prefs) // TA EDIT
+	if(length(subclass_restrictions))
+		. += "Subclasses: [english_list(subclass_restrictions)]"
+
+/datum/job/proc/get_allowed_patron_names()
+	. = list()
+	for(var/patron_type in allowed_patrons)
+		var/datum/patron/patron = GLOB.patronlist[patron_type]
+		if(patron)
+			. += patron.name
+
+/datum/job/proc/get_unavailable_details(unavailable, datum/preferences/prefs)
+	switch(unavailable)
+		if(JOB_UNAVAILABLE_PATRON)
+			return "Patron: [english_list(get_allowed_patron_names(), and_text = " or ")]"
+		if(JOB_UNAVAILABLE_VIRTUESVICE)
+			return jointext(get_virtue_vice_restrictions(prefs), "; ")
+
 /datum/job/proc/uses_storyteller_slot_caps()
 	return title in list("Wretch", "Gnoll", "Assassin")
 
@@ -427,6 +471,7 @@
 	if(!ishuman(H))
 		return
 
+	GLOB.church_devotion?.update_sacred_grounds_member(H)
 	var/mob_name = H.real_name
 	if(!mob_name || mob_name == "DELETED")
 		if(H.mind?.name && H.mind.name != "DELETED")
@@ -835,11 +880,12 @@
 						var/datum/magic_aspect/A = aspect_path
 						dat += "Tradition: <b>[capitalize(overrides[aspect_path])] [initial(A.name)]</b><br>"
 				dat += "</font>"
-			if(length(adv_ref.subclass_languages))
+			var/list/class_languages = adv_ref.get_subclass_languages() // TA EDIT START
+			if(length(class_languages))
 				dat += "<details><summary><i>Known Languages</i></summary>"
-				for(var/i in 1 to length(adv_ref.subclass_languages))
-					var/datum/language/lang = adv_ref.subclass_languages[i]
-					dat += "<i>[initial(lang.name)][i == length(adv_ref.subclass_languages) ? "" : ", "]</i>"
+				for(var/i in 1 to length(class_languages))
+					var/datum/language/lang = class_languages[i]
+					dat += "<i>[initial(lang.name)][i == length(class_languages) ? "" : ", "]</i>" // TA EDIT END
 				dat += "</details>"
 			dat += "<table align='center'; width='100%'; height='100%';border: 1px solid white;border-collapse: collapse>"
 			dat += "<tr style='vertical-align:top'>"
@@ -1093,20 +1139,20 @@
 			return TRUE
 
 /datum/job/proc/prefs_all_subclasses_restricted(client/player)
-	if(!player?.prefs)
-		return FALSE
-	if(!length(job_subclasses))
-		return FALSE
-	var/checked_subclass = FALSE
-	for(var/adv in job_subclasses)
-		var/datum/advclass/subclasspath = adv
+	return length(get_subclass_restriction_names(player)) > 0
+
+/datum/job/proc/get_subclass_restriction_names(client/player, datum/preferences/prefs = player?.prefs) // TA EDIT
+	. = list()
+	if(!prefs)
+		return
+	for(var/datum/advclass/subclasspath as anything in job_subclasses)
 		var/datum/advclass/subclass = SSrole_class_handler.get_advclass_by_name(initial(subclasspath.name))
 		if(!subclass)
 			continue
-		checked_subclass = TRUE
-		if(!length(subclass.get_prefs_restriction_names(player)))
-			return FALSE
-	return checked_subclass
+		var/list/names = subclass.get_prefs_restriction_names(player, prefs) // TA EDIT
+		if(!length(names))
+			return list()
+		. |= names
 
 /// Whether a quirk's allowed_jobs excludes this job. Separate from the job's own quirk_restrictions.
 /datum/job/proc/is_quirk_job_locked(datum/quirk/quirk)
