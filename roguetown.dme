@@ -4280,6 +4280,7 @@
 #include "modular_twilight_axis\code\modules\roguetown\roguemachine\scomm.dm"
 #include "modular_twilight_axis\code\modules\spell\spell_types\wizard\aspects\minor\traps.dm"
 #include "modular_twilight_axis\code\modules\spell\spell_types\wizard\aspects\minor\greater_kinesis.dm"
+#include "modular_twilight_axis\code\modules\spell\spell_types\wizard\conjure\conjure_board.dm"
 #include "modular_twilight_axis\code\modules\client\client_procs.dm"
 #include "modular_twilight_axis\code\modules\client\languages.dm"
 #include "modular_twilight_axis\code\modules\client\preferences.dm"
