@@ -91,6 +91,7 @@
 	wildshape_icon_state = "troll"
 	give_miracles = FALSE
 	skin_armor = new /obj/item/clothing/suit/roguetown/armor/skin_armor/troll_skin
+	pixel_x = -16
 
 /mob/living/carbon/human/species/wildshape/troll/gain_inherent_skills()
 	. = ..()
@@ -102,16 +103,17 @@
 		adjust_skillrank(/datum/skill/combat/wrestling, SKILL_LEVEL_JOURNEYMAN, TRUE)
 		adjust_skillrank(/datum/skill/craft/cooking, SKILL_LEVEL_APPRENTICE, TRUE)
 		adjust_skillrank(/datum/skill/craft/masonry, SKILL_LEVEL_APPRENTICE, TRUE)
-		STASTR = 14
+		STASTR = 15
 		STACON = 16
 		STAWIL = 14
 		STAPER = 12
-		STASPD = 10
+		STASPD = 8
 		STAINT = 6
 
 		real_name = "troll"
 		faction += "trolls"
 		mind.AddSpell(new /obj/effect/proc_holder/spell/self/trollarms)
+		mind.AddSpell(new /datum/action/cooldown/spell/troll_shove)
 
 /datum/species/shapetroll
 	name = "troll"
@@ -125,10 +127,11 @@
 		TRAIT_WILD_EATER,
 		TRAIT_NASTY_EATER,
 		TRAIT_BOGWALKER,
-		TRAIT_BLOOD_RESISTANCE,
+		TRAIT_CRITICAL_RESISTANCE,
 		TRAIT_HARDDISMEMBER,
 		TRAIT_NOPAINSTUN,
 		TRAIT_BASHDOORS,
+		TRAIT_STRENGTH_UNCAPPED,
 	)
 	inherent_biotypes = MOB_HUMANOID
 	no_equip = list(SLOT_SHIRT, SLOT_HEAD, SLOT_WEAR_MASK, SLOT_ARMOR, SLOT_GLOVES, SLOT_SHOES, SLOT_PANTS, SLOT_CLOAK, SLOT_BELT, SLOT_BACK_R, SLOT_BACK_L, SLOT_S_STORE)
@@ -204,7 +207,7 @@
 	max_integrity = 600
 	force = 30
 	block_chance = 0
-	wdefense = 6
+	wdefense = 3
 	blade_dulling = DULLING_SHAFT_WOOD
 	associated_skill = /datum/skill/combat/unarmed
 	wlength = WLENGTH_NORMAL
@@ -261,3 +264,6 @@
 	user.put_in_hands(left, TRUE, FALSE, TRUE)
 	user.put_in_hands(right, TRUE, FALSE, TRUE)
 	extended = TRUE
+
+/datum/action/cooldown/spell/troll_shove
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
