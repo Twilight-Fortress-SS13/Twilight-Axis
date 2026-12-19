@@ -29,7 +29,7 @@
     if(found_trait)
         return
 
-    тvar/relic_burn = I.church_relic_guarded && equipper == user && user.patron?.type != I.church_relic_patron && (slot == ITEM_SLOT_HANDS || (slot == SLOT_GLOVES && istype(I, /obj/item/clothing/gloves/roguetown/knuckles)))
+    var/relic_burn = I.church_relic_guarded && equipper == user && user.patron?.type != I.church_relic_patron && (slot == ITEM_SLOT_HANDS || (slot == SLOT_GLOVES && istype(I, /obj/item/clothing/gloves/roguetown/knuckles)))
     INVOKE_ASYNC(src, PROC_REF(punish), user, relic_burn)
 
 /datum/component/church_weapon/proc/check_traits(mob/living/carbon/human/user)
