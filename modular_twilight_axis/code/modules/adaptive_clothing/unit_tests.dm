@@ -12,6 +12,8 @@
 					continue
 				for(var/size in MIN_BREASTS_SIZE to MAX_BREASTS_SIZE)
 					var/state = definition.variant_state(original_state, size)
+					if(size > definition.max_sprite_size && state != definition.variant_state(original_state, definition.max_sprite_size))
+						TEST_FAIL("[definition.type] does not cap [original_state] size [size].")
 					if(!state || !definition.has_state(state))
 						TEST_FAIL("[definition.type] lacks [original_state] size [size].")
 						continue
