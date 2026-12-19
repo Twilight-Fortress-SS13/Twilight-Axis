@@ -29,6 +29,7 @@
 	job_reopens_slots_on_death = FALSE
 	same_job_respawn_delay = 30 MINUTES
 	virtue_restrictions = list(/datum/virtue/utility/zchurch_keyholder) // TA EDIT
+	vice_restrictions = list(/datum/charflaw/wanted) // TA ADDITION
 	job_traits = list(TRAIT_STEELHEARTED, TRAIT_OUTLAW, TRAIT_HERESIARCH, TRAIT_SELF_SUSTENANCE, TRAIT_ZURCH)
 	job_subclasses = list(
 		/datum/advclass/wretch/licker,
