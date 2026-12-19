@@ -141,8 +141,8 @@
 		/obj/item/reagent_containers/food/snacks/sugar = 2,
 		/obj/item/reagent_containers/food/snacks/grown/fruit/tangerine = 2,
 		/obj/item/reagent_containers/food/snacks/grown/fruit/plum = 2,
-		/obj/item/reagent_containers/glass/bottle/rogue/beer/avarmead = 1,
-		/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice = 1,
+		/obj/item/reagent_containers/glass/bottle/rogue/beer/voddena = 1,
+		/obj/item/reagent_containers/glass/bottle/rogue/wine = 1,
 	)
 	type_of_produce = "Profit"
 
