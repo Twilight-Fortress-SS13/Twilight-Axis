@@ -53,7 +53,6 @@
 		/datum/species/anthromorph,
 		/datum/species/anthromorphsmall,
 		/datum/species/demihuman,
-		/datum/species/halforc,
 		/datum/species/kobold,
 		/datum/species/goblinp,
 		/datum/species/dullahan,
