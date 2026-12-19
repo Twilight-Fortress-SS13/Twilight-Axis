@@ -637,6 +637,8 @@
 		to_chat(user, "<span class='warning'>The lock to this door is broken.</span>")
 		user.changeNext_move(CLICK_CD_INTENTCAP)
 	else
+		if(ta_is_lockpick(I) && ta_lockpick_start(I, user, src, lockdifficulty)) //TA EDIT for better lockpicking
+			return
 		var/lockprogress = 0
 		var/locktreshold = lock_strength
 
