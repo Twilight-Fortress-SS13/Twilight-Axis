@@ -684,3 +684,15 @@
 		if(get_detail_color())
 			pic.color = get_detail_color()
 		add_overlay(pic)
+
+/obj/item/clothing/suit/roguetown/shirt/freifechter/manticore
+	name = "manticore linen shirt"
+	desc = "A durable off-white linen shirt fitted with dark leather bicep straps and studded forearm bracers."
+	icon_state = "manticore_shirt"
+	item_state = "manticore_shirt"
+	flags_inv = HIDEBOOB
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/shirts.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/shirts.dmi'
+	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/onmob/helpers/sleeves_armor.dmi'
+	body_parts_covered = CHEST | VITALS | ARMS
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MEDIUM

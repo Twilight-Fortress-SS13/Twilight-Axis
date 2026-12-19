@@ -97,3 +97,19 @@
 	icon_state = "hrtcoat"
 	item_state = "hrtcoat"
 	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
+
+/obj/item/clothing/suit/roguetown/armor/leather/manticore
+	name = "manticore leather jerkin"
+	desc = "A sleeveless dark leather witcher doublet reinforced with crossed mahogany harness straps and a heavy waist belt. Built for agility without sacrificing vital protection."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/armor.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/armor.dmi'
+	icon_state = "manticore_armor"
+	item_state = "manticore_armor"
+	sleeved = null
+	allowed_race = NON_DWARVEN_RACE_TYPES
+	body_parts_covered = CHEST | VITALS | GROIN
+	armor = ARMOR_LEATHER
+	armor_class = ARMOR_CLASS_LIGHT
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER
+	sewrepair = TRUE
+	chunkcolor = "#382c26"
