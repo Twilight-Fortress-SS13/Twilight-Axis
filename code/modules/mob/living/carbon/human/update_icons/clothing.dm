@@ -821,7 +821,7 @@
 		throw_alert("legcuffed", /atom/movable/screen/alert/restrained/legcuffed, new_master = src.legcuffed)
 
 /proc/wear_dismembered_version(t_color, icon, layer, sleeveindex, type)
-	var/index = "[t_color][sleeveindex]"
+	var/index = ta_clothing_dismemberment_key(icon, t_color, sleeveindex, type) // TA EDIT
 	var/icon/clothing_icon = GLOB.dismembered_clothing_icons[index]
 	if(!clothing_icon)	//Create standing/laying icons if they don't exist
 		generate_dismembered_clothing(index,t_color,icon,sleeveindex, type)
@@ -892,6 +892,20 @@ generate/load female uniform sprites matching all previously decided variables
 		file2use = get_taur_worn_icon(default_icon_file)
 		clip_mask = null
 
+	var/ta_original_worn_icon = file2use // TA EDIT START
+	var/ta_adaptive_state
+	var/mob/living/carbon/human/ta_wearer
+	if(!isinhands && !override_state && (default_layer == SHIRT_LAYER || default_layer == ARMOR_LAYER || default_layer == CLOAK_LAYER))
+		ta_wearer = get_taur_sprite_wearer()
+		if(!taur_state && female && ta_wearer)
+			var/datum/ta_adaptive_clothing/definition = get_ta_adaptive_definition(file2use)
+			if(definition)
+				ta_adaptive_state = ta_adaptive_worn_state(ta_wearer, definition, t_state, default_layer)
+				if(ta_adaptive_state)
+					file2use = definition.adaptive_icon
+					t_state = ta_adaptive_state
+					boobed_overlay = FALSE // TA EDIT END
+
 	//Find a valid layer from variables+arguments
 	var/layer2use
 	if(alternate_worn_layer)
@@ -917,7 +931,7 @@ generate/load female uniform sprites matching all previously decided variables
 
 	//Get the overlays for this item when it's being worn
 	//eg: ammo counters, primed grenade flashes, etc.
-	var/list/worn_overlays = worn_overlays(isinhands, file2use)
+	var/list/worn_overlays = worn_overlays(isinhands, ta_original_worn_icon) // TA EDIT
 	if(worn_overlays && worn_overlays.len)
 //		for(var/mutable_appearance/MA in worn_overlays)
 //			MA.blend_mode = BLEND_MULTIPLY
@@ -926,9 +940,9 @@ generate/load female uniform sprites matching all previously decided variables
 		var/mutable_appearance/boob_overlay = mutable_appearance(file2use, "[t_state]_boob", -layer2use)
 		standing.overlays.Add(boob_overlay)
 
-	var/detail_state = taur_state || get_detail_state(t_state)
+	var/detail_state = ta_adaptive_state ? ta_adaptive_state : (taur_state || get_detail_state(t_state)) // TA EDIT
 
-	if(get_detail_tag() && (!taur_state || icon_exists(file2use, "[detail_state][get_detail_tag()]")))
+	if(get_detail_tag() && ((!taur_state && !ta_adaptive_state) || icon_exists(file2use, "[detail_state][get_detail_tag()]"))) // TA EDIT
 		var/mutable_appearance/pic = mutable_appearance(file2use, "[detail_state][get_detail_tag()]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
@@ -941,7 +955,7 @@ generate/load female uniform sprites matching all previously decided variables
 				pic.color = get_detail_color()
 			standing.overlays.Add(pic)
 
-	if(get_altdetail_tag() && (!taur_state || icon_exists(file2use, "[detail_state][get_altdetail_tag()]")))
+	if(get_altdetail_tag() && ((!taur_state && !ta_adaptive_state) || icon_exists(file2use, "[detail_state][get_altdetail_tag()]"))) // TA EDIT
 		var/mutable_appearance/pic = mutable_appearance(file2use, "[detail_state][get_altdetail_tag()]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
@@ -1005,6 +1019,7 @@ generate/load female uniform sprites matching all previously decided variables
 		wrap.overlays += bloodpic
 		standing = wrap
 
+	ta_wearer?.ta_adaptive_record_render(src, default_layer, file2use, ta_adaptive_state) // TA EDIT
 	return standing
 
 /mob/living/carbon/human/proc/should_hide_sleeves_for_layer(layer)
