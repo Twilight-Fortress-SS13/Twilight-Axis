@@ -2,12 +2,12 @@
 	name = "Gnoll Shaman"
 	tutorial = "Leader in faith, often the main source of wisdom within a gnoll pack. Few are closer to Graggar himself than you are. You may choose to waylay the hunt, in order to nurture fallen opponents back to health so they may grow stronger, providing a true challenge in a future fight."
 	outfit = /datum/outfit/job/roguetown/gnoll/shaman
-	traits_applied = list(TRAIT_RITUALIST, TRAIT_DODGEEXPERT, TRAIT_ALCHEMY_EXPERT, TRAIT_UNCONVERTIBLE, TRAIT_HALLOWED) // Surely this won't be broken.
+	traits_applied = list(TRAIT_RITUALIST, TRAIT_DODGEEXPERT, TRAIT_ALCHEMY_EXPERT, TRAIT_UNCONVERTIBLE, TRAIT_HALLOWED, TRAIT_DUALWIELDER) // Surely this won't be broken. // TA EDIT
 	reset_stats = FALSE // TAEDIT - ORIGINAL: reset_stats = TRUE
 	subclass_stats = list(
-		STATKEY_PER = 2,
+		STATKEY_PER = 4, // TA EDIT
 		STATKEY_WIL = 2,
-		STATKEY_SPD = 3,
+		STATKEY_SPD = 4, // TA EDIT
 		STATKEY_CON = 1,
 		STATKEY_INT = 2
 	)
@@ -25,7 +25,7 @@
 		/datum/skill/craft/traps = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/crafting = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/craft/alchemy = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/craft/alchemy = SKILL_LEVEL_MASTER, // TA EDIT
 		/datum/skill/misc/hunting = SKILL_LEVEL_EXPERT,
 		/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/cooking = SKILL_LEVEL_JOURNEYMAN,
@@ -52,4 +52,8 @@
 		var/datum/devotion/C = new /datum/devotion(H, H.patron)
 		C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/convert_heretic)
+		// TA EDIT START
+		H.mind?.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll/dagger)
+		H.mind?.AddSpell(new /obj/effect/proc_holder/spell/invoked/gnoll_track_flock)
+		// TA EDIT END
 		// TA REMOVAL: H.mind?.RemoveSpell(/datum/action/cooldown/spell/miracle/heal)
