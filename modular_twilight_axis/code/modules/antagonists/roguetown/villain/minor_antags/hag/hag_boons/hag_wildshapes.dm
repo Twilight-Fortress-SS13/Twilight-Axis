@@ -107,7 +107,7 @@
 		STACON = 16
 		STAWIL = 14
 		STAPER = 12
-		STASPD = 10
+		STASPD = 8
 		STAINT = 6
 
 		real_name = "troll"
@@ -207,7 +207,7 @@
 	max_integrity = 600
 	force = 30
 	block_chance = 0
-	wdefense = 6
+	wdefense = 3
 	blade_dulling = DULLING_SHAFT_WOOD
 	associated_skill = /datum/skill/combat/unarmed
 	wlength = WLENGTH_NORMAL
