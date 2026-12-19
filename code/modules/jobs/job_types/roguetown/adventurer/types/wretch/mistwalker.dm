@@ -78,7 +78,7 @@
 	if(H.mind)
 		H.set_blindness(0)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/bloodlet)
-		wanted_bounty = new /datum/wanted_bounty/wretch/stats(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/mistwalker(H)
 
 /datum/class_choice/mistwalker_armor
 	name = "Armor"

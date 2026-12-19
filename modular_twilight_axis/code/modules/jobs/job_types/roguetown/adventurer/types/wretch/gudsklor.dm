@@ -83,21 +83,3 @@
 	*/
 	if(H.mind)
 		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/gudsklor(H, src)
-
-/datum/wanted_bounty/wretch/ta_optional/gudsklor
-	parent_type = /datum/wanted_bounty/wretch/ta_optional/excommunicated
-	var/datum/outfit/outfit
-
-/datum/wanted_bounty/wretch/ta_optional/gudsklor/New(mob/living/carbon/human/H, datum/outfit/outfit)
-	..(H)
-	src.outfit = outfit
-
-/datum/wanted_bounty/wretch/ta_optional/gudsklor/apply_unknown(mob/living/carbon/human/H)
-	..()
-	outfit.r_hand = /obj/item/rogueweapon/handclaw/gronn
-	outfit.l_hand = /obj/item/rogueweapon/handclaw/gronn
-
-/datum/wanted_bounty/wretch/ta_optional/gudsklor/apply_wanted_bonus(mob/living/carbon/human/H, list/answers)
-	to_chat(H, span_red("Они ничтожны, как и их боги. Этими когтями я разорву их словно шавок!"))
-	outfit.r_hand = /obj/item/rogueweapon/handclaw/steel
-	outfit.l_hand = /obj/item/rogueweapon/handclaw/steel

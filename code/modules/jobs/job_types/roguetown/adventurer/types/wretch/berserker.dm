@@ -67,7 +67,7 @@
 	if(H.mind)
 		H.set_blindness(0)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/rage)
-		wanted_bounty = new /datum/wanted_bounty/wretch/stats(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/berserker(H)
 
 /datum/class_choice/berserker_defense
 	name = "Defense"
