@@ -236,7 +236,7 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 
 /obj/effect/proc_holder/spell/invoked/appraise
 	overlay_state = "apprise"
-	action_icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
+	action_icon = 'modular_twilight_axis/icons/mob/actions/matthiosmiracles.dmi'
 	glow_color = PATRON_COLOR_MATTHIOS
 	glow_intensity = GLOW_INTENSITY_LOW
 
@@ -244,7 +244,7 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 	name = "Shacklebreaker"
 	desc = "Break anything restraining you, and protect yourself from being slowed down further."
 	overlay_state = "shacklebreaker"
-	action_icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
+	action_icon = 'modular_twilight_axis/icons/mob/actions/matthiosmiracles.dmi'
 	glow_color = PATRON_COLOR_MATTHIOS
 	glow_intensity = GLOW_INTENSITY_LOW
 	recharge_time = 3 MINUTES
@@ -302,7 +302,7 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 	name = "Weight of Chains"
 	desc = "Make those who would oppress others feel the burden of the chains they wield, slowing them down for each symbol of oppression they have on their person."
 	overlay_state = "weightofchains"
-	action_icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
+	action_icon = 'modular_twilight_axis/icons/mob/actions/matthiosmiracles.dmi'
 	glow_color = PATRON_COLOR_MATTHIOS
 	glow_intensity = GLOW_INTENSITY_LOW
 	clothes_req = FALSE
@@ -377,7 +377,7 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 	name = "Equalize"
 	desc = "Force equality with the target, empowering yourself to match their Strength."
 	overlay_state = "equalize"
-	action_icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
+	action_icon = 'modular_twilight_axis/icons/mob/actions/matthiosmiracles.dmi'
 	glow_color = PATRON_COLOR_MATTHIOS
 	glow_intensity = GLOW_INTENSITY_LOW
 	clothes_req = FALSE
@@ -448,7 +448,7 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 	name = "Transact"
 	desc = "Sacrifice an item in your hand, applying a heal over time with strength depending on its value."
 	overlay_state = "transact"
-	action_icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
+	action_icon = 'modular_twilight_axis/icons/mob/actions/matthiosmiracles.dmi'
 	glow_color = PATRON_COLOR_MATTHIOS
 	glow_intensity = GLOW_INTENSITY_LOW
 	invocation_type = "none"
@@ -518,7 +518,7 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 
 /obj/effect/proc_holder/spell/invoked/twilight_churnwealthy
 	chargetime = 30
-	action_icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
+	action_icon = 'modular_twilight_axis/icons/mob/actions/matthiosmiracles.dmi'
 	overlay_state = "churnwealthy"
 	glow_color = PATRON_COLOR_MATTHIOS
 	glow_intensity = GLOW_INTENSITY_LOW
@@ -642,7 +642,7 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 	name = "No Gods Among Us"
 	desc = "Dispells all divine gifts applied to those who do not follow the Matthian creed around you, and all divine maluses that affect your allies."
 	overlay_state = "nogodsamongus"
-	action_icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
+	action_icon = 'modular_twilight_axis/icons/mob/actions/matthiosmiracles.dmi'
 	glow_color = PATRON_COLOR_MATTHIOS
 	glow_intensity = GLOW_INTENSITY_LOW
 	recharge_time = 5 MINUTES
@@ -733,7 +733,7 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 	range = 8
 	projectile_type = /obj/projectile/magic/twilight_crownfortheking
 	overlay_state = "crownfortheking"
-	action_icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
+	action_icon = 'modular_twilight_axis/icons/mob/actions/matthiosmiracles.dmi'
 	glow_color = PATRON_COLOR_MATTHIOS
 	glow_intensity = GLOW_INTENSITY_LOW
 	sound = list('sound/magic/whiteflame.ogg')
@@ -817,7 +817,7 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 	desc = "Summon a Matthian banner and rally your comrades. So long as the banner is in your hands, you and your allies cannot be slowed down, and your will to fight strenghtens."
 	clothes_req = FALSE
 	overlay_state = "peoplesbanner"
-	action_icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
+	action_icon = 'modular_twilight_axis/icons/mob/actions/matthiosmiracles.dmi'
 	invocations = list("Товарищи, сплотитесь вокруг штандарта Отца Свободы!",
 	"Мы вырвем нашу свободу из их хладных рук!")
 	invocation_type = "shout"
@@ -965,7 +965,7 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 	name = "Wings of Freedom"
 	desc = "Transform into the strongest form of Matthios' own - a dragon. A mere mortal can't sustain this form for long, yet with the power Matthios grants you, you shall burn this world of tyranny to the ground."
 	overlay_state = "wingsoffreedom"
-	action_icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
+	action_icon = 'modular_twilight_axis/icons/mob/actions/matthiosmiracles.dmi'
 	glow_color = PATRON_COLOR_MATTHIOS
 	glow_intensity = GLOW_INTENSITY_LOW
 	clothes_req = FALSE
