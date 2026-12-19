@@ -81,7 +81,7 @@
 
 	primary_resource_type = SPELL_COST_DEVOTION
 	primary_resource_cost = SPELLCOST_MIRACLE
-	secondary_resource_type = SPELL_COST_ENERGY
+	secondary_resource_type = SPELL_COST_STAMINA
 	secondary_resource_cost = SPELLCOST_MINOR_SKILL
 	invocation_type = INVOCATION_SHOUT
 	charge_required = TRUE
