@@ -24,7 +24,7 @@
 	invocation_type = INVOCATION_WHISPER
 
 	charge_required = TRUE
-	charge_time = 15 SECONDS
+	charge_time = 9 SECONDS
 	charge_swingdelay_type = SWINGDELAY_CANCEL
 	hold_drain = 1
 	charge_slowdown = CHARGING_SLOWDOWN_HEAVY

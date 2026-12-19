@@ -26,7 +26,7 @@
 	)
 	subclass_skills = list( //impressively limited in terms of what they can do. this is a wall that doesn't do much else.
 		/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN, //TA EDIT
 		/datum/skill/misc/sneaking = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
@@ -71,7 +71,7 @@
 				/datum/skill/combat/bows = SKILL_LEVEL_EXPERT,
 			),
 			"r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo,
-			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/hankyu, //TA EDIT
 			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/noparry,
 			"beltl" = /obj/item/quiver/arrows,
 		),
@@ -125,7 +125,7 @@
 		"Soldier's Half-Mask" = /obj/item/clothing/mask/rogue/facemask/steel/kazengun,
 	)
 
-/datum/advclass/mercenary/chonin
+/*datum/advclass/mercenary/chonin
 	name = "Hangyaku-Chonin"
 	tutorial = "Once, you were a farmer, a miner, a seamstress, a commoner. Now the sword is your plow and war your field. You’ve hammered your scythes into spears and recast your knives into swords. Past the door, your daimyo is calling - and destiny awaits."
 	allowed_sexes = list(MALE, FEMALE)
@@ -251,4 +251,4 @@
 			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
 			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
 		),
-	)
+	) */ //TA EDIT, это неизлечимый класс. Закоменчен из-за бесполезности, ненужности и слишком сложного баланса, чтобы прийти к идеальной поддержке, которая может ещё и в бой.
