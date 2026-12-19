@@ -1,3 +1,11 @@
+GLOBAL_LIST_EMPTY(boon_registry)
+GLOBAL_LIST_EMPTY(prepared_boons)
+
+/datum/component/hag_curio_tracker/New(list/raw_args)
+	. = ..()
+	boon_registry = GLOB.boon_registry
+	prepared_boons = GLOB.prepared_boons
+
 // Misc things and component changes
 /obj/effect/spawner/lootdrop/hag/mothers_cache
 	loot = list(
@@ -68,3 +76,6 @@
 		/datum/skill/labor/lumberjacking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/labor/fishing = SKILL_LEVEL_JOURNEYMAN,
 	)
+
+/datum/storyteller/gamemode
+	hag_slots = 2
