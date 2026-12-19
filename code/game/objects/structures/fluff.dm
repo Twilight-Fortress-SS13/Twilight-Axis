@@ -899,7 +899,8 @@
 /obj/structure/fluff/alch/folding/attack_right(mob/user)
 	if(do_after(user, 5 SECONDS, target = src))
 		user.visible_message(span_notice("[user] folds [src]."), span_notice("You fold [src]."))
-		new /obj/item/folding_alchstation_stored(drop_location())
+		var/obj/item/folding_alchstation_stored/packed = new(drop_location()) // TA EDIT
+		packed.inherit_matthios_contraband(src) // TA EDIT
 		qdel(src)
 		return ..()
 
@@ -1340,7 +1341,7 @@
 	for(var/slot in list(SLOT_R_STORE, SLOT_L_STORE))
 		. += user.get_item_by_slot(slot)
 	for(var/obj/item/I in .)
-		if(!I.can_craft_with())
+		if(!I.can_craft_with() || I.matthios_contraband || I.matthios_counterfeit) // TA EDIT
 			. -= I
 
 /obj/structure/fluff/alch/trans/ui_static_data(mob/user)

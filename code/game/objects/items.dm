@@ -357,11 +357,13 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		obj_integrity = max_integrity
 
 /obj/item/proc/seals_match(obj/item/other)
-	return atc_sealed == other.atc_sealed && stockpile_stamped == other.stockpile_stamped
+	return atc_sealed == other.atc_sealed && stockpile_stamped == other.stockpile_stamped && matthios_contraband == other.matthios_contraband // TA EDIT
 
 /obj/item/proc/copy_seals(obj/item/from)
 	atc_sealed = from.atc_sealed
 	stockpile_stamped = from.stockpile_stamped
+	if(from.matthios_contraband) // TA EDIT
+		mark_matthios_contraband() // TA EDIT
 
 /obj/item/proc/get_seals()
 	. = NONE
@@ -369,12 +371,16 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		. |= ITEM_SEAL_ATC
 	if(stockpile_stamped)
 		. |= ITEM_SEAL_STOCKPILE
+	if(matthios_contraband) // TA EDIT
+		. |= ITEM_SEAL_MATTHIOS // TA EDIT
 
 /obj/item/proc/add_seals(seals)
 	if(seals & ITEM_SEAL_ATC)
 		atc_sealed = TRUE
 	if(seals & ITEM_SEAL_STOCKPILE)
 		stockpile_stamped = TRUE
+	if(seals & ITEM_SEAL_MATTHIOS) // TA EDIT
+		mark_matthios_contraband() // TA EDIT
 
 /obj/item/proc/refused_as_feed()
 	return FALSE
@@ -1555,10 +1561,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	return ..()
 
 /obj/item/proc/is_smeltable()
-	return !!smeltresult
+	return !matthios_contraband && !matthios_counterfeit && !!smeltresult // TA EDIT
 
 /obj/item/proc/is_salvageable()
-	return sewrepair && salvage_result && (salvage_amount > 0)
+	return !matthios_contraband && !matthios_counterfeit && sewrepair && salvage_result && (salvage_amount > 0) // TA EDIT
 
 /obj/item/proc/matches_loot_filter(loot_filter)
 	switch(loot_filter)
@@ -1873,6 +1879,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	return "Size: [size_word] ([grid_width]x[grid_height])."
 
 /obj/item/proc/apply_quality(mob/crafter, skill_path, forced_tier = null)
+	if(matthios_contraband) // TA EDIT
+		return ITEM_QUALITY_LOOTED // TA EDIT
 	var/tier
 	if(!isnull(forced_tier))
 		tier = forced_tier
@@ -1923,6 +1931,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
 
 /obj/item/proc/unmark_as_looted()
+	if(matthios_contraband) // TA EDIT
+		return // TA EDIT
 	if(!looted)
 		return
 	looted = FALSE

@@ -36,10 +36,12 @@
 /datum/patron/inhumen/matthios/on_gain(mob/living/pious)
 	. = ..()
 	pious.grant_language(/datum/language/thievescant)
+	update_matthios_recipes(pious, TRUE) // TA EDIT
 
 /datum/patron/inhumen/matthios/on_loss(mob/living/pious)
 	. = ..()
 	pious.remove_language(/datum/language/thievescant)
+	update_matthios_recipes(pious, FALSE) // TA EDIT
 
 // When near coin of at least 100 mammon, zchurch, bad-cross, or ritual talk
 /datum/patron/inhumen/matthios/can_pray(mob/living/follower)

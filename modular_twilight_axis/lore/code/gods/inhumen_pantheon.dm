@@ -175,6 +175,14 @@
 		"МЫ СРАВНЯЕМ ЦЕРКВИ И ТЮРЬМЫ С ЗЕМЛЕЙ!",
 	)
 
+/datum/patron/inhumen/matthios/post_equip(mob/living/pious)
+	. = ..()
+	update_matthios_recipes(pious, TRUE)
+	if(ishuman(pious))
+		var/mob/living/carbon/human/human = pious
+		if(human.mind)
+			human.mind.special_items["old compass"] = /obj/item/old_compass
+
 /datum/objective/hoard_mammons/update_explanation_text()
 	explanation_text = "Accumulate at least [target_mammons] mammons in your possession to be used for Freedom's unstoppable march."
 

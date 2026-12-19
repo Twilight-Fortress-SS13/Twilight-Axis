@@ -45,9 +45,20 @@
 
 /obj/item/roguecoin/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	playsound(loc, 'sound/foley/coins1.ogg', 100, TRUE, -2)
+	if(matthios_machine_ejection && throwingdatum && isliving(hit_atom)) // TA EDIT START
+		matthios_machine_ejection = FALSE
+		SEND_SIGNAL(src, COMSIG_MOVABLE_IMPACT, hit_atom, throwingdatum)
+		if(QDELETED(hit_atom) || QDELETED(src))
+			return
+		var/mob/living/victim = hit_atom
+		victim.apply_damage(1, BRUTE, BODY_ZONE_HEAD)
+		victim.visible_message(span_warning("[src] попадает [victim] в голову!"), span_warning("[src] попадает мне в голову!"))
+		return // TA EDIT END
 	..()
 
 /obj/item/roguecoin/get_real_price()
+	if(matthios_counterfeit || matthios_contraband) // TA EDIT
+		return 0 // TA EDIT
 	return sellprice * quantity
 
 /obj/item/roguecoin/proc/set_quantity(new_quantity)
@@ -59,11 +70,14 @@
 	. = ..()
 	if(quantity > 1)
 		. += span_info("\Roman [quantity] coins.")
+	if(matthios_counterfeit && (HAS_TRAIT(user, TRAIT_SEEPRICES) || HAS_TRAIT(user, TRAIT_SEEPRICES_SHITTY) || isobserver(user))) // TA EDIT START
+		. += span_warning("Подделка. Эти монеты не имеют настоящей стоимости.") // TA EDIT END
+
+/obj/item/roguecoin/proc/can_merge_coin(obj/item/roguecoin/other) // TA EDIT START
+	return !QDELETED(other) && other != src && other.base_type == base_type && other.matthios_counterfeit == matthios_counterfeit && other.matthios_contraband == matthios_contraband // TA EDIT END
 
 /obj/item/roguecoin/proc/merge(obj/item/roguecoin/G, mob/user)
-	if(!G)
-		return
-	if(G.base_type != base_type)
+	if(!can_merge_coin(G)) // TA EDIT
 		return
 
 	var/amt_to_merge = min(G.quantity, MAX_COIN_STACK_SIZE - quantity)
@@ -96,6 +110,7 @@
 					rigged_outcome = 0
 		return
 	var/obj/item/roguecoin/new_coin = new type()
+	new_coin.inherit_matthios_contraband(src) // TA EDIT
 	new_coin.set_quantity(1)
 	set_quantity(quantity - 1)
 	new_coin.heads_tails = last_merged_heads_tails
@@ -117,6 +132,7 @@
 		if(amount >= quantity)
 			return ..()
 		var/obj/item/roguecoin/new_coins = new type()
+		new_coins.inherit_matthios_contraband(src) // TA EDIT
 		new_coins.set_quantity(amount)
 		new_coins.heads_tails = last_merged_heads_tails
 		set_quantity(quantity - amount)

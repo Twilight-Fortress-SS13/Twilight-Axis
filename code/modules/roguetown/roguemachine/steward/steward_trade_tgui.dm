@@ -2,11 +2,15 @@
 	return GLOB.human_adjacent_state
 
 /obj/structure/roguemachine/steward/ui_status(mob/user, datum/ui_state/state)
+	if(matthios_reject_busy()) // TA EDIT
+		return UI_CLOSE // TA EDIT
 	if(locked)
 		return UI_CLOSE
 	return ..()
 
 /obj/structure/roguemachine/steward/ui_interact(mob/user, datum/tgui/ui)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	SStgui.try_update_ui(user, src, ui)
 
 /obj/structure/roguemachine/steward/proc/open_trade_tgui(mob/user)
@@ -477,6 +481,8 @@ GLOBAL_LIST_INIT(steward_trade_sequestration_locked_actions, list(
 ))
 
 /obj/structure/roguemachine/steward/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(matthios_reject_busy(usr)) // TA EDIT
+		return TRUE // TA EDIT
 	. = ..()
 	if(.)
 		return

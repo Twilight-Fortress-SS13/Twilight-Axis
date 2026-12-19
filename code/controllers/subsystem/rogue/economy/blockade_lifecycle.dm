@@ -17,7 +17,7 @@
 		return null
 	return pickweight(eligible)
 
-/datum/controller/subsystem/economy/proc/pick_blockade_subroute()
+/datum/controller/subsystem/economy/proc/get_blockade_candidates() // TA EDIT
 	var/list/candidates = list()
 	for(var/subroute in subtypesof(/datum/trade_subroute))
 		if(gathering_blockades[subroute] || find_blockade_for_subroute(subroute))
@@ -38,6 +38,10 @@
 		if(!SSquestpool.has_landmark_for_region(threat_region_id))
 			continue
 		candidates += subroute
+	return candidates // TA EDIT
+
+/datum/controller/subsystem/economy/proc/pick_blockade_subroute() // TA EDIT
+	var/list/candidates = get_blockade_candidates() // TA EDIT
 	if(!length(candidates))
 		return null
 	return pick(candidates)
@@ -51,8 +55,11 @@
 		return null
 	return place_blockade(subroute, fid)
 
-/datum/controller/subsystem/economy/proc/gather_blockade()
-	var/subroute = pick_blockade_subroute()
+/datum/controller/subsystem/economy/proc/gather_blockade(subroute = null) // TA EDIT START
+	if(isnull(subroute))
+		subroute = pick_blockade_subroute()
+	else if(!(subroute in get_blockade_candidates()))
+		return FALSE // TA EDIT END
 	if(!subroute)
 		return FALSE
 	var/fid = pick_blockade_faction_for(SSregionthreat.get_region(get_subroute_threat_region(subroute)))
@@ -66,7 +73,9 @@
 
 /datum/controller/subsystem/economy/proc/land_gathering_blockades()
 	for(var/subroute in gathering_blockades)
-		place_blockade(subroute, gathering_blockades[subroute])
+		var/datum/blockade/B = place_blockade(subroute, gathering_blockades[subroute]) // TA EDIT START
+		if(!B && GLOB.matthios_blockade_route == subroute)
+			GLOB.matthios_blockade_route = null // TA EDIT END
 	gathering_blockades.Cut()
 
 /datum/controller/subsystem/economy/proc/place_blockade(subroute, faction_id)
@@ -100,6 +109,8 @@
 		ER.day_last_cleared = ECONOMY_DAY
 	SStreasury.dirty_market_view()
 	GLOB.active_blockades -= B
+	if(GLOB.matthios_blockade_route == B.subroute) // TA EDIT
+		GLOB.matthios_blockade_route = null // TA EDIT
 	release_manor_backlogs() //TA EDIT
 	if(reason == "cleared")
 		record_round_statistic(STATS_BLOCKADES_CLEARED, 1)

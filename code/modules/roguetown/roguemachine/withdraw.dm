@@ -28,6 +28,11 @@
 	return GLOB.human_adjacent_state
 
 /obj/structure/roguemachine/withdraw/attackby(obj/item/P, mob/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT START
+		return
+	if(P.matthios_counterfeit)
+		matthios_reject_coin(P, user)
+		return // TA EDIT END
 	if(istype(P, /obj/item/roguecoin/aalloy))
 		return
 	if(istype(P, /obj/item/roguecoin/inqcoin))
@@ -38,6 +43,8 @@
 	..()
 
 /obj/structure/roguemachine/withdraw/attack_hand(mob/living/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	. = ..()
 	if(.)
 		return
@@ -46,6 +53,8 @@
 	ui_interact(user)
 
 /obj/structure/roguemachine/withdraw/ui_interact(mob/user, datum/tgui/ui)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "Stockpile", name)
@@ -73,6 +82,8 @@
 	return data
 
 /obj/structure/roguemachine/withdraw/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(matthios_reject_busy(usr)) // TA EDIT
+		return TRUE // TA EDIT
 	. = ..()
 	if(.)
 		return

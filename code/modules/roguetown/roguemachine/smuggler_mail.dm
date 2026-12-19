@@ -15,6 +15,8 @@
 	. += span_info("Insert a prewritten letter or package directly to send it through the tube for free.")
 
 /obj/structure/roguemachine/mail/paired_hermes/attack_right(mob/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	ui_interact(user)
 
 /obj/structure/roguemachine/mail/paired_hermes/ui_static_data(mob/user)
@@ -51,6 +53,8 @@
 	return TRUE
 
 /obj/structure/roguemachine/mail/paired_hermes/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(matthios_reject_busy(usr)) // TA EDIT
+		return TRUE // TA EDIT
 	if(isobserver(usr))
 		return TRUE
 	if(action == "send_tube")
@@ -66,6 +70,8 @@
 	return ..()
 
 /obj/structure/roguemachine/mail/paired_hermes/attack_hand(mob/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	for(var/obj/item/I in contents)
 		if(istype(I, /obj/item/paper) || istype(I, /obj/item/smallDelivery))
 			user.put_in_hands(I)
@@ -74,6 +80,8 @@
 	..()
 
 /obj/structure/roguemachine/mail/paired_hermes/attackby(obj/item/P, mob/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	if(!istype(P, /obj/item/paper) && !istype(P, /obj/item/smallDelivery))
 		return ..()
 	if(world.time < next_send_time)
