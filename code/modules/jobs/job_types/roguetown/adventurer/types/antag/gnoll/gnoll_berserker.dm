@@ -1,6 +1,6 @@
 /datum/advclass/gnoll/berserker
 	name = "Gnoll Berserker"
-	tutorial = "You are a warrior feared for your brutality, dedicated to using your might for your own gain. Might equals right, and you are the reminder of such a saying."
+	tutorial = "Вы воин, которого боятся за его огромный узел, которым вы пользуетесь по своему велению. Сила в размере, и вы напоминание этой цитате."
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/gnoll/berserker

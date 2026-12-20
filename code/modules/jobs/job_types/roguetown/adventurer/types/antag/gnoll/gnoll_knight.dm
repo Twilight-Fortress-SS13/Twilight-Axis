@@ -1,6 +1,6 @@
 /datum/advclass/gnoll/knight
 	name = "Gnoll Knight"
-	tutorial = "You were forged in the fires of the volcano, burn marks have long since healed, but the armor hammered against your muscle isn't so fleeting."
+	tutorial = "Вы были скованы в озёрах спермы, порванное очко показывает ваш огромный опыт, но ваш огромный узел победит любые трудности."
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/gnoll/knight

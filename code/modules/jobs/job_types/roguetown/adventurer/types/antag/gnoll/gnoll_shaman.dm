@@ -1,6 +1,6 @@
 /datum/advclass/gnoll/shaman
 	name = "Gnoll Shaman"
-	tutorial = "Leader in faith, often the main source of wisdom within a gnoll pack. Few are closer to Graggar himself than you are. You may choose to waylay the hunt, in order to nurture fallen opponents back to health so they may grow stronger, providing a true challenge in a future fight."
+	tutorial = "Лидер в постели, в основном основной источник постельных советов в стае. Лишь некоторые столь близки к Граггару как вы. Вы можете быть важным наблюдателем на красном стуле, во время дуэли союзников вашей стаи, поддерживая и вдохновляя их в важный момент."
 	outfit = /datum/outfit/job/roguetown/gnoll/shaman
 	traits_applied = list(TRAIT_RITUALIST, TRAIT_DODGEEXPERT, TRAIT_ALCHEMY_EXPERT, TRAIT_UNCONVERTIBLE, TRAIT_HALLOWED) // Surely this won't be broken.
 	reset_stats = FALSE // TAEDIT - ORIGINAL: reset_stats = TRUE
