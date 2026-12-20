@@ -7,7 +7,7 @@
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BRAVO)
 	subclass_languages = list(/datum/language/etruscan)
 	maximum_possible_slots = 1
-	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_VAQUERO, TRAIT_NOBLE)
+	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_VAQUERO, TRAIT_NOBLE, TRAIT_GOODLOVER)
 	subclass_virtues = list(
 		/datum/virtue/combat/guarded
 	)
