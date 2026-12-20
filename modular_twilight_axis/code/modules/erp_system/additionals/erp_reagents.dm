@@ -116,6 +116,10 @@
 	if(!anchor || anchor == H)
 		return
 
+	if(HAS_TRAIT(H, TRAIT_DETACHED))
+		to_chat(H, span_notice("Зелье не находит во мне ничего, за что можно зацепиться."))
+		return
+
 	if(!H.has_status_effect(/datum/status_effect/love_potion))
 		H.apply_status_effect(/datum/status_effect/love_potion)
 
