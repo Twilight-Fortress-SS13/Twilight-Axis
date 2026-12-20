@@ -337,3 +337,13 @@
 	id = "darksteel_rejection"
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/darksteel_rejection
 	effectedstats = list(STATKEY_WIL = -3, STATKEY_LCK = -3)
+
+/datum/status_effect/debuff/darksteel_rejection/on_apply()
+	if(HAS_TRAIT(owner, TRAIT_BLOODRAIDER))
+		return FALSE
+	return ..()
+
+/datum/status_effect/debuff/darksteel_rejection/tick()
+	. = ..()
+	if(HAS_TRAIT(owner, TRAIT_BLOODRAIDER))
+		owner.remove_status_effect(/datum/status_effect/debuff/darksteel_rejection)
