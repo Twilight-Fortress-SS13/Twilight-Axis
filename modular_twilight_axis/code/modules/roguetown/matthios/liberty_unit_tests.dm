@@ -469,11 +469,11 @@
 	GLOB.region_offer_pool = list()
 	var/expected = SSeconomy.compute_order_payout(O)
 	var/list/preview = matthios_blockade_income_quote(ER.subroute, 1)
-	var/preview_preserved = O in GLOB.standing_order_pool
+	var/preview_preserved = (O in GLOB.standing_order_pool)
 	var/list/payment = matthios_blockade_income_quote(ER.subroute, 1, TRUE)
-	var/order_preserved = O in GLOB.standing_order_pool
-	var/petition_preserved = petition in GLOB.standing_order_pool
-	var/unrelated_preserved = unrelated in GLOB.standing_order_pool
+	var/order_preserved = (O in GLOB.standing_order_pool)
+	var/petition_preserved = (petition in GLOB.standing_order_pool)
+	var/unrelated_preserved = (unrelated in GLOB.standing_order_pool)
 	var/list/repeat = matthios_blockade_income_quote(ER.subroute, 1, TRUE)
 	GLOB.economic_regions = old_regions
 	GLOB.standing_order_pool = old_orders
