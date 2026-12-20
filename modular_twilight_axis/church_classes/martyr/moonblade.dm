@@ -1,9 +1,14 @@
 /obj/item/rogueweapon/sword/sabre/moonblade
 	name = "Moonblade"
-	desc = "Noc's silver sabre. Its edge gathers moonlight, releasing it in a burst or, under the Oath of Vengeance, a searing beam."
+	desc = "Noc's silver sabre. It fires a single blessed shot. Under an oath, it channels a searing beam."
 	icon = 'modular_twilight_axis/icons/roguetown/weapons/martyrruneblade.dmi'
 	icon_state = "martyrruneblade"
 	item_state = "martyrruneblade"
+	light_system = MOVABLE_LIGHT
+	light_on = FALSE
+	light_color = "#4285ff"
+	light_power = 2
+	light_outer_range = 3
 	gripsprite = TRUE
 	bigboy = TRUE
 	dropshrink = 0.6
@@ -22,7 +27,7 @@
 	special = /datum/special_intent/martyr_moonblade
 
 /datum/intent/arc/moonblade
-	desc = "Use Special to fire above intervening creatures. The impact area still harms allies."
+	desc = "Fire a single shot over intervening creatures. Oath beams strike everyone in their path."
 	needs_loaded_launcher = FALSE
 
 /obj/item/rogueweapon/sword/sabre/moonblade/ComponentInitialize()
@@ -51,7 +56,7 @@
 
 /datum/special_intent/martyr_moonblade
 	name = "Noc's Judgement"
-	desc = "Лунная пуля взрывается в радиусе одной клетки. Под клятвой мести клинок испускает луч. ARC позволяет стрелять поверх союзников до выбранной клетки."
+	desc = "Освящённая пуля поражает одну цель. ARC позволяет стрелять поверх союзников. Под клятвой клинок испускает луч, поражающий всех на линии огня."
 	use_clickloc = TRUE
 	range = 10
 	stamcost = 25
@@ -72,8 +77,8 @@
 	// Middle-click sets used_intent to Special. Read the selected weapon intent instead.
 	var/arc = howner.a_intent?.arc_check()
 	howner.say("Нок, порази Предателя твоего!")
-	if(relic?.has_combat_oath())
-		INVOKE_ASYNC(src, PROC_REF(channel_beam), howner, click_loc, arc)
+	if(relic?.is_active)
+		INVOKE_ASYNC(src, PROC_REF(channel_beam), howner, click_loc)
 		return
 
 	var/obj/projectile/bullet/twilight_lead/twilight_runelock/blessed/moonblade/shot = new(get_turf(howner))
@@ -97,10 +102,6 @@
 	light_color = "#abbdff"
 	light_outer_range = 2
 	light_power = 2
-	var/detonated = FALSE
-
-/obj/projectile/bullet/twilight_lead/twilight_runelock/blessed/moonblade/get_blast_radius()
-	return 1
 
 // Special aims at a turf. Resolve its occupant first so ARC gets a direct hit too.
 /obj/projectile/bullet/twilight_lead/twilight_runelock/blessed/moonblade/select_target(turf/T, atom/target)
@@ -112,85 +113,33 @@
 
 /obj/projectile/bullet/twilight_lead/twilight_runelock/blessed/moonblade/on_hit(atom/target, blocked = FALSE)
 	. = ..()
-	detonate(get_turf(target), target)
+	// Runelock silver normally requires a firearm. Only the struck mob is affected.
+	if(isliving(target) && HAS_TRAIT(target, TRAIT_SILVER_WEAK))
+		var/mob/living/victim = target
+		victim.adjust_fire_stacks(3, /datum/status_effect/fire_handler/fire_stacks/sunder/blessed)
+		victim.ignite_mob()
 
-/obj/projectile/bullet/twilight_lead/twilight_runelock/blessed/moonblade/on_range()
-	var/turf/impact = get_turf(src)
-	Bump(impact)
-	if(!QDELETED(src))
-		detonate(impact)
-		qdel(src)
-
-/obj/projectile/bullet/twilight_lead/twilight_runelock/blessed/moonblade/proc/detonate(turf/impact, atom/direct_hit)
-	if(detonated || !impact)
-		return
-	detonated = TRUE
-	playsound(impact, 'sound/magic/cosmic_expansion.ogg', 70, TRUE)
-	for(var/turf/T in range(get_blast_radius(), impact))
-		if(T.density || (T != impact && !impact.Adjacent(T)))
-			continue
-		new /obj/effect/temp_visual/moonburst(T)
-		for(var/mob/living/victim in T)
-			if(victim == firer)
-				continue
-			if(victim != direct_hit)
-				var/armor = victim.run_armor_check(BODY_ZONE_CHEST, flag, damage = damage * 0.5)
-				victim.apply_damage(damage * 0.5, BURN, BODY_ZONE_CHEST, armor)
-			// Firearm silver checks require a gun as fired_from.
-			if(HAS_TRAIT(victim, TRAIT_SILVER_WEAK))
-				victim.adjust_fire_stacks(3, /datum/status_effect/fire_handler/fire_stacks/sunder/blessed)
-				victim.ignite_mob()
-
-/obj/effect/temp_visual/moonburst
-	icon = 'icons/effects/effects.dmi'
-	icon_state = "strike"
-	color = "#abbdff"
-	duration = 0.5 SECONDS
-
-/datum/special_intent/martyr_moonblade/proc/channel_beam(mob/living/caster, turf/target, arc)
+/datum/special_intent/martyr_moonblade/proc/channel_beam(mob/living/caster, turf/target)
+	var/datum/action/cooldown/spell/obelisk_beam/beam_type = /datum/action/cooldown/spell/obelisk_beam
+	caster.face_atom(target)
 	caster.visible_message(span_warning("[caster]'s blade gathers a blinding shaft of moonlight!"))
-	if(!do_after(caster, 1 SECONDS, target = caster) || QDELETED(iparent) || caster.get_active_held_item() != iparent)
+	if(!do_after(caster, initial(beam_type.charge_duration), target = caster) || QDELETED(iparent) || caster.get_active_held_item() != iparent)
 		return
 	var/datum/component/martyrweapon/relic = iparent.GetComponent(/datum/component/martyrweapon)
-	if(!relic?.has_combat_oath())
+	if(!relic?.is_active)
 		return
-	var/turf/start = get_turf(caster)
-	var/list/path = get_line(start, target) - start
-	var/remaining = range - CEILING(get_dist_euclidian(start, target), 1)
-	if(remaining > 0)
-		var/turf/end = get_turf_in_angle(Get_Angle(start, target), target, remaining)
-		if(end)
-			path |= get_line(target, end)
 	var/list/segments = list()
-	playsound(caster, 'sound/magic/obeliskbeam.ogg', 150, FALSE, 0, 3)
-	for(var/turf/T in path)
-		if(T.opacity)
-			break
-		var/blocked = FALSE
-		for(var/obj/O in T)
-			if(O.opacity)
-				blocked = TRUE
-				break
-		if(blocked)
-			break
-		if(arc && T != target)
-			continue
-		arc = FALSE
-		var/obj/effect/obeliskbeam/moonblade/segment = new(T)
-		segment.dir = get_dir(start, target)
-		segment.assign_creator(caster)
-		QDEL_IN(segment, 5.5 SECONDS)
-		segments += segment
-		for(var/mob/living/victim in T)
-			if(victim != caster)
-				victim.apply_damage(50, BURN)
+	var/beam_range = initial(beam_type.beam_range)
+	if(relic.has_combat_oath())
+		fire_obelisk_beam(caster, beam_range, segments, /obj/effect/obeliskbeam/moonblade, 50)
+	else
+		fire_obelisk_beam(caster, beam_range, segments)
 	if(!length(segments))
 		return
-	var/obj/effect/obeliskbeam/first = segments[1]
-	var/obj/effect/obeliskbeam/last = segments[length(segments)]
-	first.icon_state = "obeliskbeam_start"
-	last.icon_state = "obeliskbeam_end"
-	do_after(caster, 5 SECONDS, target = caster)
+	var/duration = initial(beam_type.beam_duration)
+	for(var/obj/effect/obeliskbeam/segment in segments)
+		QDEL_IN(segment, duration + 0.5 SECONDS)
+	do_after(caster, duration, target = caster)
 	for(var/obj/effect/obeliskbeam/segment in segments)
 		segment.disperse()
 

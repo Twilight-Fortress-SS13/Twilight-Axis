@@ -370,16 +370,19 @@
 
 /datum/component/martyrweapon/proc/adjust_icons(tonormal = FALSE)
 	var/obj/item/I = parent
+	var/moonblade = istype(I, /obj/item/rogueweapon/sword/sabre/moonblade)
+	if(moonblade)
+		I.set_light_on(!tonormal)
 	if(!tonormal)
-		if(current_state == STATE_MARTYR || current_state == STATE_MARTYRULT)
+		if(moonblade || current_state == STATE_MARTYR || current_state == STATE_MARTYRULT)
 			I.override_state = "[initial(I.icon_state)]_ulton"
 		else
 			I.override_state = "[initial(I.icon_state)]_on"
 		I.item_state = "[I.override_state][I.wielded ? "1" : ""]"
 		I.icon_state = "[I.override_state][I.wielded ? "1" : ""]"
 	else
-		I.icon_state = initial(I.icon_state)
-		I.item_state = initial(I.item_state)
+		I.icon_state = (moonblade && I.wielded) ? "[initial(I.icon_state)]1" : initial(I.icon_state)
+		I.item_state = (moonblade && I.wielded) ? I.icon_state : initial(I.item_state)
 		I.override_state = null
 
 	current_holder.regenerate_icons()
