@@ -26,6 +26,10 @@ type StewardData = {
   defense_costs: Record<string, number>;
   defense_regions_by_type: Record<string, string[]>;
   blockade_region_labels: Record<string, string>;
+  //TA EDIT START
+  blockade_patrol_reduction: number;
+  blockade_patrol_estates: string[];
+  //TA EDIT END
   region_scales_by_type: Record<string, Record<string, number>>;
   defense_log: DefenseLogEntry[];
   active_writ_regions: string[];
@@ -580,6 +584,18 @@ const ComposeView = () => {
           You can also give it to a fellowship you trust.
         </div>
       )}
+      {/*TA EDIT START*/}
+      {isBlockade && !!data.blockade_patrol_reduction && (
+        <div className="ContractLedger__InnkeeperFlavor">
+          Estate patrols reduce the full blockade contract by up to -
+          {data.blockade_patrol_reduction} villains due to estate patrols
+          (never more than half of the initial enemy force).
+          {!!data.blockade_patrol_estates?.length && (
+            <> Contributing estates: {data.blockade_patrol_estates.join('; ')}.</>
+          )}
+        </div>
+      )}
+      {/*TA EDIT END*/}
       {isBlockade && (
         <div className="ContractLedger__InnkeeperFlavor">
           {data.blockade_triumph_note}
