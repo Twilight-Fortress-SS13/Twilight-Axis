@@ -263,7 +263,7 @@
 	addtimer(CALLBACK(src, PROC_REF(summon_weapon), I), 5 SECONDS, TIMER_UNIQUE)
 
 /datum/component/martyrweapon/proc/summon_weapon(obj/item/rogueweapon/weapon)
-	var/weapontype = pick(WEAPON_SWORD, WEAPON_MACE, WEAPON_TRIDENT, WEAPON_AXE)
+	var/weapontype = pick(WEAPON_SWORD, WEAPON_MACE, WEAPON_TRIDENT, WEAPON_AXE, /obj/item/rogueweapon/sword/sabre/moonblade)
 	var/obj/item/rogueweapon/newweapon = new weapontype(get_turf(weapon))
 	newweapon.visible_message(span_danger("[newweapon] hardens itself, finally."))
 	SSroguemachine.martyrweapon = newweapon
@@ -687,11 +687,16 @@
 	qdel(src)
 
 /obj/item/rogueweapon/sword/long/martyr/attack_hand(mob/user)
+	if(can_pick_up_martyr_blade(user))
+		return ..()
+	return FALSE
+
+/obj/item/rogueweapon/sword/proc/can_pick_up_martyr_blade(mob/user)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		var/datum/job/J = SSjob.GetJob(H.mind?.assigned_role)
-		if(J.title == "Bishop" || J.title == "Martyr")
-			return ..()
+		if(J?.title == "Bishop" || J?.title == "Martyr")
+			return TRUE
 		else if (H.job in GLOB.church_positions)
 			to_chat(user, span_warning("You feel a jolt of holy energies just for a split second, and then the sword slips from your grasp! You are not devout enough."))
 			return FALSE
@@ -1361,6 +1366,9 @@
 	if(!C)
 		return FALSE
 	return (C.is_active && C.current_state == STATE_MARTYRULT)
+
+/datum/component/martyrweapon/proc/has_combat_oath()
+	return is_active && (current_state == STATE_MARTYR || current_state == STATE_MARTYRULT)
 
 #undef STATE_SAFE
 #undef STATE_MARTYR

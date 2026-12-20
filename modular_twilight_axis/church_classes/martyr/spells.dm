@@ -31,6 +31,10 @@
 		return
 
 	switch(selected_weapon)
+		if(/obj/item/rogueweapon/sword/sabre/moonblade)
+			manifest.icon = 'modular_twilight_axis/icons/roguetown/weapons/martyrruneblade.dmi'
+			manifest.icon_state = "martyrruneblade"
+
 		if(/obj/item/rogueweapon/sword/long/martyr)
 			manifest.icon = 'icons/roguetown/weapons/swords64.dmi'
 			manifest.icon_state = "martyrsword"
@@ -60,6 +64,7 @@
 
 	var/list/weapons_of_choice = list(
 		"Божественный меч",
+		"Лунный клинок Нока",
 		"Божественный топор",
 		"Божественная булава",
 		"Божественный трезубец",
@@ -71,6 +76,10 @@
 		return FALSE
 
 	switch(chosen_weapon)
+		if("Лунный клинок Нока")
+			selected_weapon = /obj/item/rogueweapon/sword/sabre/moonblade
+			selected_invocations = list("Нок, даруй мне клинок лунного света!")
+
 		if("Божественный меч")
 			selected_weapon = /obj/item/rogueweapon/sword/long/martyr
 			selected_invocations = list("Астрата, вложи в мою руку меч твоего суда!")
@@ -99,6 +108,8 @@
 
 /obj/effect/proc_holder/spell/targeted/martyr_select_weapon/proc/get_weapon_ui_state()
 	switch(selected_weapon)
+		if(/obj/item/rogueweapon/sword/sabre/moonblade)
+			return "martyrruneblade"
 		if(/obj/item/rogueweapon/sword/long/martyr)
 			return "martyrsword"
 		if(/obj/item/rogueweapon/greataxe/steel/doublehead/martyr)
@@ -148,6 +159,12 @@
 	action_icon_state = "spell0"
 	action_background_icon_state = "bg_spell"
 	overlay_icon = 'modular_twilight_axis/church_classes/icons/ui.dmi'
+	if(new_state == "martyrruneblade")
+		var/static/icon/moonblade_icon
+		if(!moonblade_icon)
+			moonblade_icon = icon('modular_twilight_axis/icons/roguetown/weapons/martyrruneblade.dmi')
+			moonblade_icon.Scale(32, 32)
+		overlay_icon = moonblade_icon
 	overlay_state = new_state
 	overlay_alpha = 255
 
@@ -244,7 +261,7 @@
 
 	if(overlay_state)
 		var/mutable_appearance/weapon_overlay = mutable_appearance(
-			'modular_twilight_axis/church_classes/icons/ui.dmi',
+			overlay_icon,
 			overlay_state,
 			layer = B.layer + 0.2
 		)

@@ -2093,6 +2093,7 @@ GLOBAL_LIST_INIT(offering_treasure_types, list(
 		return
 
 	var/list/weapon_choices = list(
+		"Moonblade" = CALLBACK(src, PROC_REF(summon_and_equip), user, /obj/item/rogueweapon/sword/sabre/moonblade),
 		"Sword" = CALLBACK(src, PROC_REF(summon_and_equip), user, /obj/item/rogueweapon/sword/long/martyr),
 		"Axe" = CALLBACK(src, PROC_REF(summon_and_equip), user, /obj/item/rogueweapon/greataxe/steel/doublehead/martyr),
 		"Mace" = CALLBACK(src, PROC_REF(summon_and_equip), user, /obj/item/rogueweapon/mace/goden/martyr),
