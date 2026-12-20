@@ -142,3 +142,11 @@
 /datum/intent/axe/bash/raven
 	swingdelay = 0
 	clickcd = CLICK_CD_MELEE
+
+/datum/anvil_recipe/weapons/steel/ravenbeak
+	name = "Raven's Beak Axe"
+	category = "Steel"
+	req_bar = /obj/item/ingot/steel
+	created_item = /obj/item/rogueweapon/stoneaxe/handaxe/raven
+	display_category = ITEM_CAT_WEAPONS_AXES
+	additional_items = list(/obj/item/ingot/steel, /obj/item/grown/log/tree/stick)
