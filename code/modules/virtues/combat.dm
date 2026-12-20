@@ -32,7 +32,7 @@
 	desc = "Though not officially of the Church, my relationship with my chosen Patron is strong enough to grant me the most minor of their blessings. I've also kept a psycross of my deity."
 	ui_fa_icon = "person-praying"
 
-	custom_text = "You gain access to T0 miracles of your patron. As a non-combat role you also receive a minor passive devotion gain. If you already have access to Miracles, you get slightly increased passive devotion gain. Psydon answers no one: Psydonites gain no miracles or devotion. Instead they keep a silver psycross, learn to tend wounds, and may preach the word of Psydon." // TA EDIT
+	custom_text = "You gain access to T0 miracles of your patron. As a non-combat role you also receive a minor passive devotion gain. If you already have access to Miracles, you get slightly increased passive devotion gain. Psydonites gain no miracles or devotion. Instead they keep a silver psycross, learn to tend wounds, and may preach the word of Psydon." // TA EDIT
 
 	added_skills = list(list(/datum/skill/magic/holy, 1, 6))
 
@@ -68,11 +68,9 @@
 		if(/datum/patron/divine/malum)
 			recipient.mind?.special_items["Amulet of Malum"] = /obj/item/clothing/neck/roguetown/psicross/malum
 		if(/datum/patron/old_god)
-			// TA EDIT START
-			// ADD_TRAIT(recipient, TRAIT_PSYDONITE, TRAIT_GENERIC)
+			//ADD_TRAIT(recipient, TRAIT_PSYDONITE, TRAIT_GENERIC) // TA EDIT START
 			recipient.mind?.special_items["Silver Psycross"] = /obj/item/clothing/neck/roguetown/psicross/silver
-			recipient.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_APPRENTICE, TRUE)
-			// TA EDIT END
+			recipient.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_APPRENTICE, TRUE) // TA EDIT END
 		if(/datum/patron/divine/undivided)
 			recipient.mind?.special_items["Amulet of the Undivided"] = /obj/item/clothing/neck/roguetown/psicross/undivided
 		if(/datum/patron/inhumen/matthios)

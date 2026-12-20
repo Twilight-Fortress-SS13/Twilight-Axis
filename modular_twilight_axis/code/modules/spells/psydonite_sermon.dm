@@ -104,7 +104,7 @@
 
 	visible_message(span_info("[src] speaks to [listener] in a low, steady voice, recounting the scripture of PSYDON..."), span_info("I recount the scripture to [listener], word by word, as I was taught."))
 
-	var/convert_message = "[real_name] is preaching to you of PSYDON, the silent Father. Will you take up His path, and forswear any lesser 'gods'? THIS WILL CHANGE YOUR PATRON."
+	var/convert_message = "[real_name] is preaching to you of PSYDON. Will you take up His path, and forswear any lesser 'gods'? THIS WILL CHANGE YOUR PATRON."
 	var/list/result = list()
 	var/list/poll_done = list()
 	INVOKE_ASYNC(src, PROC_REF(poll_conversion), listener, convert_message, result, poll_done)
