@@ -2,17 +2,20 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 	/datum/advclass/mercenary/anthrax = list(
 		/obj/item/clothing/shoes/roguetown/boots/leather/reinforced,
 		/obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants,
-		/obj/item/clothing/neck/roguetown/chaincoif/full/black,
 		/obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk,
 		/obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate,
 		/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe,
 		/obj/item/clothing/gloves/roguetown/plate/shadowgauntlets,
 		/obj/item/clothing/mask/rogue/facemask/shadowfacemask,
 		/obj/item/rogueweapon/shield/tower/spidershield,
-		/obj/item/rogueweapon/whip/spiderwhip
+		/obj/item/rogueweapon/whip/spiderwhip,
+		/obj/item/clothing/cloak/tabard/shadowtabard,
+		/obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage,
+		/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle,
+		/obj/item/clothing/wrists/roguetown/bracers/shadowbracers,
+		/obj/item/rogueweapon/flail/sflail/spiderflail
 	),
 	/datum/advclass/mercenary/anthrax_assassin = list(
-		/obj/item/clothing/neck/roguetown/chaincoif/full/black,
 		/obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk,
 		/obj/item/clothing/suit/roguetown/shirt/shadowshirt/elflock,
 		/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe,
@@ -21,20 +24,25 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/clothing/mask/rogue/shepherd/shadowmask/delf,
 		/obj/item/rogueweapon/sword/sabre/stalker,
 		/obj/item/clothing/shoes/roguetown/boots/leather/reinforced,
-		/obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants
+		/obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants,
+		/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle,
+		/obj/item/clothing/neck/roguetown/chaincoif/full/shadowcoif,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/stalker,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/stalker,
+		/obj/item/rogueweapon/sword/rapier/stalker
 	),
 	/datum/advclass/mercenary/anthrax_paladin = list(
-		/obj/item/clothing/shoes/roguetown/boots/armor/twilight_drow,
-		/obj/item/clothing/under/roguetown/chainlegs/twilight_drow,
 		/obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk,
-		/obj/item/clothing/suit/roguetown/armor/plate/twilight_shadowplate,
 		/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe,
 		/obj/item/clothing/gloves/roguetown/plate/shadowgauntlets,
-		/obj/item/rogueweapon/greatsword/grenz/flamberge/relevement,
-		/obj/item/clothing/mask/rogue/facemask/shadowfacemask,
-		/obj/item/clothing/neck/roguetown/chaincoif/full/black,
-		/obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow,
-		/obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow/volf
+		/obj/item/clothing/cloak/tabard/shadowtabard,
+		/obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage/shadowsavoyard,
+		/obj/item/clothing/mask/rogue/facemask/steel/shadowfacemask/shadowjawmask,
+		/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle,
+		/obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate/shadowhalfplate,
+		/obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants/shadowskirt,
+		/obj/item/clothing/wrists/roguetown/bracers/shadowbracers,
+		/obj/item/rogueweapon/greatsword/grenz/flamberge/spiderflamberge
 	),
 	/datum/advclass/mercenary/atgervi = list(
 		/obj/item/clothing/head/roguetown/helmet/bascinet/atgervi,
@@ -289,7 +297,6 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/rogueweapon/spear/partizan
 	),
 	/datum/advclass/mercenary/grenzelhoft_mage = list(
-		/obj/item/rogueweapon/woodstaff/implement/greater/blacksteel,
 		/obj/item/clothing/cloak/tabard/stabard/grenzelmage,
 		/obj/item/clothing/suit/roguetown/armor/brigandine/light,
 		/obj/item/clothing/wrists/roguetown/bracers,
@@ -321,7 +328,9 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/clothing/suit/roguetown/armor/plate/iron/gronn,
 		/obj/item/clothing/cloak/volfmantle,
 		/obj/item/clothing/under/roguetown/platelegs/iron/gronn,
-		/obj/item/clothing/neck/roguetown/bevor/iron
+		/obj/item/clothing/neck/roguetown/bevor/iron/gronn,
+		/obj/item/clothing/wrists/roguetown/bracers/iron/gronn,
+		/obj/item/rogueweapon/stoneaxe/oath
 	),
 	/datum/advclass/mercenary/grudgebearer = list(
 		/obj/item/clothing/shoes/roguetown/boots/armor/dwarven,
@@ -432,8 +441,7 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
 		/obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
 		/obj/item/rogueweapon/sword/short/kazengun,
-		/obj/item/storage/belt/rogue/leather/tossbelt/blade/black/kazengun,
-		/obj/item/rogueweapon/huntingknife/idagger/blacksteel/kazengun
+		/obj/item/storage/belt/rogue/leather/tossbelt/blade/black/kazengun
 	),
 	/datum/advclass/mercenary/steppesman = list(
 		/obj/item/clothing/under/roguetown/heavy_leather_pants,
@@ -499,7 +507,6 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/clothing/head/roguetown/helmet/raneshi_jarhelmet
 	),
 	/datum/advclass/mercenary/twilight_gunslinger = list(
-		/obj/item/gun/ballistic/twilight_firearm/arquebus_pistol/puffer,
 		/obj/item/storage/backpack/rogue/satchel/otavan,
 		/obj/item/rogueweapon/sword/short/falchion,
 		/obj/item/clothing/shoes/roguetown/boots/otavan,
@@ -560,7 +567,6 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/clothing/mask/rogue/ragmask/newmoon
 	),
 	/datum/advclass/mercenary/twilight_republican_comendant = list(
-		/obj/item/clothing/head/roguetown/duelhat/hrthat,
 		/obj/item/clothing/gloves/roguetown/fingerless_leather,
 		/obj/item/clothing/under/roguetown/heavy_leather_pants/hrtpants,
 		/obj/item/clothing/cloak/hrtcape,
@@ -571,7 +577,6 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/rogueweapon/sword/rapier/vaquero,
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/hrtcoat,
 		/obj/item/clothing/shoes/roguetown/boots/leather/reinforced/hrtboots,
-		/obj/item/clothing/head/roguetown/helmet/skullcap,
 		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron/legacy,
 		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/legacy,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/fluted/legacy,
@@ -586,7 +591,8 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/clothing/head/roguetown/helmet/sallet/iron/legacy,
 		/obj/item/clothing/head/roguetown/helmet/sallet/legacy,
 		/obj/item/clothing/head/roguetown/helmet/sallet/visored/iron/legacy,
-		/obj/item/clothing/head/roguetown/helmet/sallet/visored/legacy
+		/obj/item/clothing/head/roguetown/helmet/sallet/visored/legacy,
+		/obj/item/clothing/head/roguetown/helmet/kettle/republican
 	),
 	/datum/advclass/mercenary/twilight_republican_troublemaker = list(
 		/obj/item/clothing/head/roguetown/helmet/kettle/republican,
@@ -752,7 +758,6 @@ GLOBAL_LIST_INIT(merc_armory_realm_stock, list(
 		/obj/item/clothing/shoes/roguetown/boots/leather
 	),
 	REALM_GRENZELHOFT = list(
-		/obj/item/rogueweapon/woodstaff/implement/greater/blacksteel,
 		/obj/item/rogueweapon/greatsword/grenz,
 		/obj/item/rogueweapon/sword/long/kriegmesser,
 		/obj/item/rogueweapon/halberd,
@@ -1062,12 +1067,44 @@ GLOBAL_LIST_INIT(merc_armory_class_realms, list(
 	/datum/advclass/mercenary/twilight_hussar = list(REALM_AAVNR),
 	/datum/advclass/mercenary/twilight_miragefen_rogue = list(REALM_RANESHEN),
 	/datum/advclass/mercenary/twilight_yohei = list(REALM_KAZENGUN),
-	/datum/advclass/mercenary/underdweller = list(REALM_UNDERDARK, REALM_HAMMERHOLD),
+	/datum/advclass/mercenary/underdweller = list(REALM_HAMMERHOLD),
 	/datum/advclass/mercenary/vaquero = list(REALM_ETRUSCA),
 	/datum/advclass/mercenary/warscholar = list(REALM_NALEDI),
 	/datum/advclass/mercenary/warscholar_pontifex = list(REALM_NALEDI),
 	/datum/advclass/mercenary/warscholar_vizier = list(REALM_NALEDI)
 ))
+
+GLOBAL_LIST_INIT(merc_armory_round_limits, list(
+	/obj/item/gun/ballistic/twilight_firearm/arquebus = 1,
+	/obj/item/gun/ballistic/twilight_firearm/arquebus_pistol = 1,
+	/obj/item/rogueweapon/greatsword/miaodao = 1,
+	/obj/item/rogueweapon/handclaw/gronn = 1,
+	/obj/item/rogueweapon/stoneaxe/oath = 1
+))
+
+GLOBAL_LIST_EMPTY(merc_armory_round_sales)
+
+/proc/get_merc_armory_round_stock(mob/buyer, item_path)
+	var/limit = GLOB.merc_armory_round_limits[item_path]
+	if(!limit)
+		return INFINITY
+
+	var/list/bought = GLOB.merc_armory_round_sales[buyer.ckey]
+	if(!bought)
+		return limit
+
+	return max(limit - bought[item_path], 0)
+
+/proc/add_merc_armory_round_sale(mob/buyer, item_path)
+	if(!GLOB.merc_armory_round_limits[item_path])
+		return
+
+	var/list/bought = GLOB.merc_armory_round_sales[buyer.ckey]
+	if(!bought)
+		bought = list()
+		GLOB.merc_armory_round_sales[buyer.ckey] = bought
+
+	bought[item_path] += 1
 
 /proc/get_merc_armory_stock(mob/living/carbon/human/user)
 	var/datum/advclass/merc_class = user.get_advclass_datum()

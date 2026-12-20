@@ -126,6 +126,8 @@
 		var/price = get_merc_armory_price(item_path)
 		if(price <= 0)
 			continue
+		if(get_merc_armory_round_stock(buyer, item_path) <= 0)
+			continue
 		var/obj/item/item_type = item_path
 		items_data += list(list(
 			"ref" = "[item_path]",
@@ -188,6 +190,10 @@
 	if(price <= 0)
 		return
 
+	if(get_merc_armory_round_stock(buyer, item_path) <= 0)
+		to_chat(buyer, span_warning("The machine doesn't respond."))
+		return
+
 	var/obj/item/item_type = item_path
 	var/item_name = initial(item_type.name)
 	var/datum/fund/account = SStreasury.get_account(buyer)
@@ -200,6 +206,7 @@
 		to_chat(buyer, span_warning("I don't have enough mammon."))
 		return
 
+	add_merc_armory_round_sale(buyer, item_path)
 	var/obj/item/bought = new item_path(get_turf(buyer))
 	bought.atc_sealed = TRUE
 	buyer.put_in_hands(bought)
