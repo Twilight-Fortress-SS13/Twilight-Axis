@@ -1,7 +1,11 @@
-/obj/item/ammo_casing/caseless/rogue/arrow
-	icon = 'modular_twilight_axis/icons/roguetown/weapons/ranged/arrow_mob.dmi'
-	pixel_x = -25
-	pixel_y = -25
-	inhand_x_dimension = 64
-	inhand_y_dimension = 64
-	bigboy = TRUE
+/obj/item/ammo_casing/caseless/rogue/arrow/Initialize(mapload)
+	. = ..()
+	// Keep loose arrows distinguishable without scattering them as far as spent casings.
+	pixel_x = rand(-5, 5)
+	pixel_y = rand(-5, 5)
+
+/obj/item/ammo_casing/caseless/rogue/arrow/generateonmob(tag, prop, behind, mirrored, icon/source_frame = null)
+	// Only the hand and belt transforms need the padded frame. The floor and storage use the 32x32 icon.
+	if(!source_frame && icon == initial(icon))
+		source_frame = icon('modular_twilight_axis/icons/roguetown/weapons/ranged/arrow_mob.dmi', icon_state)
+	return ..(tag, prop, behind, mirrored, source_frame)
