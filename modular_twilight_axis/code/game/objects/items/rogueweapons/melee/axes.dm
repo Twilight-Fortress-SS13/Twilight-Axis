@@ -112,7 +112,7 @@
 	desc = "For those who seek to be a little more discrete with their carving, chopping, and cleaving."
 	force = 25
 	possible_item_intents = list(/datum/intent/axe/cut/handaxe/raven, /datum/intent/axe/chop/raven, /datum/intent/axe/thrust/raven, /datum/intent/axe/bash/raven)
-	icon = 'modular_twilight_axis/icons/roguetown/weapons/axe32.dmi'
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/axes32.dmi'
 	icon_state = "raven"
 	max_blade_int = 250
 	max_integrity = 150
