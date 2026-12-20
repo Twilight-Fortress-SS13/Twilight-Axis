@@ -69,7 +69,8 @@
 /datum/special_intent/martyr_moonblade/on_create()
 	. = ..()
 	var/datum/component/martyrweapon/relic = iparent.GetComponent(/datum/component/martyrweapon)
-	var/arc = howner.used_intent?.arc_check()
+	// Middle-click sets used_intent to Special. Read the selected weapon intent instead.
+	var/arc = howner.a_intent?.arc_check()
 	howner.say("Нок, порази Предателя твоего!")
 	if(relic?.has_combat_oath())
 		INVOKE_ASYNC(src, PROC_REF(channel_beam), howner, click_loc, arc)
