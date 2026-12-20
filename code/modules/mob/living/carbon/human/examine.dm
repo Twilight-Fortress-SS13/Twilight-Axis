@@ -69,6 +69,9 @@
 
 	. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
 
+	if(has_status_effect(/datum/status_effect/debuff/emberwine) && !HAS_TRAIT(src, TRAIT_NOMOOD))	// TA EDIT
+		. += "<span style='color: #ff80b5;'>[m1] looking horny.</span>"	// TA EDIT
+
 	if(user != src && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS) && HAS_TRAIT(user, TRAIT_ANTHRAXI))	// TA EDIT START
 		if(HAS_TRAIT(src, TRAIT_VAMPBITE) && HAS_TRAIT(src, TRAIT_BLOODRAIDER))
 			if(isdarkelf(src))
