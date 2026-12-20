@@ -105,3 +105,40 @@
 	target.apply_slowdown(central ? 3 SECONDS : 2 SECONDS)
 	if(central)
 		target.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
+
+//raven's beak small axe
+/obj/item/rogueweapon/stoneaxe/handaxe/raven
+	name = "raven's beak"
+	desc = "For those who seek to be a little more discrete with their carving, chopping, and cleaving."
+	force = 25
+	possible_item_intents = list(/datum/intent/axe/cut/handaxe/raven, /datum/intent/axe/chop/raven, /datum/intent/axe/thrust/raven, /datum/intent/axe/bash/raven)
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/axe32.dmi'
+	icon_state = "raven"
+	max_blade_int = 250
+	max_integrity = 150
+	smeltresult = /obj/item/ingot/steel
+	wdefense = 4
+	wlength = WLENGTH_SHORT
+	w_class = WEIGHT_CLASS_SMALL
+	wbalance = WBALANCE_NORMAL
+	grid_height = 96 //Can be stowed in the belt as a larger - if slightly more intimidating - counterpart to the Hunting Knife.
+	grid_width = 32
+	throw_speed = 3
+
+/datum/intent/axe/cut/handaxe/raven
+	damfactor = 1.2
+	clickcd = CLICK_CD_QUICK
+	demolition_mod = 1.5
+
+/datum/intent/axe/chop/raven
+	damfactor = 1.3
+	demolition_mod = 2
+	clickcd = CLICK_CD_MELEE
+
+/datum/intent/axe/thrust/raven
+	penfactor = PEN_LIGHT
+	clickcd = CLICK_CD_QUICK
+
+/datum/intent/axe/bash/raven
+	swingdelay = 0
+	clickcd = CLICK_CD_MELEE
