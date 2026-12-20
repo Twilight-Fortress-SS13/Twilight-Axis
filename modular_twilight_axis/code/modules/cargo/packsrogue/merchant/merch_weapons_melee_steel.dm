@@ -5,5 +5,5 @@
 
 /datum/supply_pack/rogue/steel_weapons/ravenbeak
 	name = "Raven's Beak"
-	cost = 75 // 1 Steel Ingot
+	cost = 75
 	contains = list(/obj/item/rogueweapon/stoneaxe/handaxe/raven)
