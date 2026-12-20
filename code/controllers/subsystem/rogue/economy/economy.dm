@@ -56,6 +56,7 @@ SUBSYSTEM_DEF(economy)
 	restock_crown_imports()
 	restock_commissions()
 
+	matthios_blockade_income_dawn() // TA EDIT
 	var/list/expired = list()
 	for(var/datum/standing_order/O as anything in GLOB.standing_order_pool)
 		if(O.is_fulfilled)
@@ -75,6 +76,7 @@ SUBSYSTEM_DEF(economy)
 	recompute_active_order_payouts()
 
 	tick_blockade_replenish()
+	matthios_racket_dawn() // TA EDIT
 	run_market_day()
 	tick_banditry_drain()
 

@@ -266,7 +266,15 @@
 //Matthios
 #define STATS_ITEMS_PICKPOCKETED "items_pickpocketed" // TA EDIT
 #define STATS_SHRINE_VALUE "shrine_value"
-#define STATS_MATTHIOS_BROTHERHOOD_DONATED "matthios_brotherhood_donated" // TA EDIT
+#define STATS_MATTHIOS_BROTHERHOOD_DONATED "matthios_brotherhood_donated" // TA EDIT START
+#define STATS_MATTHIOS_BLOCKADE_REVENUE "matthios_blockade_revenue"
+#define STATS_MATTHIOS_BLOCKADE_SETTLEMENTS "matthios_blockade_settlements"
+#define STATS_MATTHIOS_RACKET_STARTED "matthios_racket_started"
+#define STATS_MATTHIOS_RACKET_FUNDED "matthios_racket_funded"
+#define STATS_MATTHIOS_RACKET_CLEARED "matthios_racket_cleared"
+#define STATS_MATTHIOS_RACKET_CARAVANS "matthios_racket_caravans"
+#define STATS_MATTHIOS_RACKET_REVENUE "matthios_racket_revenue"
+#define STATS_MATTHIOS_RACKET_PAID "matthios_racket_paid" // TA EDIT END
 #define STATS_GREEDY_PEOPLE "greedy_people"
 #define STATS_LOCKS_PICKED "locks_picked"
 #define STATS_BANDITS "bandits"

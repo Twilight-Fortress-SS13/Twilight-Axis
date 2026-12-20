@@ -70,11 +70,11 @@
 	. = ..()
 	if(quantity > 1)
 		. += span_info("\Roman [quantity] coins.")
-	if(matthios_counterfeit && (HAS_TRAIT(user, TRAIT_SEEPRICES) || HAS_TRAIT(user, TRAIT_SEEPRICES_SHITTY) || isobserver(user))) // TA EDIT START
-		. += span_warning("Подделка. Эти монеты не имеют настоящей стоимости.") // TA EDIT END
+	if(matthios_counterfeit && (HAS_TRAIT(user, TRAIT_SEEPRICES) || HAS_TRAIT(user, TRAIT_SEEPRICES_SHITTY) || isobserver(user))) // TA EDIT
+		. += span_warning("Подделка. Эти монеты не имеют настоящей стоимости.") // TA EDIT
 
-/obj/item/roguecoin/proc/can_merge_coin(obj/item/roguecoin/other) // TA EDIT START
-	return !QDELETED(other) && other != src && other.base_type == base_type && other.matthios_counterfeit == matthios_counterfeit && other.matthios_contraband == matthios_contraband // TA EDIT END
+/obj/item/roguecoin/proc/can_merge_coin(obj/item/roguecoin/other) // TA EDIT
+	return !QDELETED(other) && other != src && other.base_type == base_type && other.matthios_counterfeit == matthios_counterfeit && other.matthios_contraband == matthios_contraband // TA EDIT
 
 /obj/item/roguecoin/proc/merge(obj/item/roguecoin/G, mob/user)
 	if(!can_merge_coin(G)) // TA EDIT

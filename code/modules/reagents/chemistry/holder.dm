@@ -193,7 +193,10 @@
 		target_atom = target
 
 	amount = min(min(amount, src.total_volume), R.maximum_volume-R.total_volume)
-	transfer_matthios_provenance(R, amount * multiplier) // TA EDIT
+	var/datum/matthios_revolution_task/sewage/revolution = consume_source && transfered_by ? matthios_revolution_sewage_task(target_atom, transfered_by) : null // TA EDIT START
+	var/sewage_before = revolution ? R.get_reagent_amount(/datum/reagent/water/gross/sewage) : 0
+	var/revolution_serial = revolution?.serial
+	transfer_matthios_provenance(R, amount * multiplier) // TA EDIT END
 	var/trans_data = null
 	var/transfer_log = list()
 	if(!round_robin)
@@ -243,6 +246,11 @@
 	if(!no_react)
 		R.handle_reactions()
 		src.handle_reactions()
+	if(revolution && revolution.serial == revolution_serial && !QDELETED(R) && !QDELETED(target_atom)) // TA EDIT START
+		var/obj/structure/fermentation_keg/K = target_atom
+		var/mob/living/carbon/human/H = transfered_by
+		if(istype(K) && K.reagents == R && istype(H))
+			revolution.record_sewage(K, H, R.get_reagent_amount(/datum/reagent/water/gross/sewage) - sewage_before) // TA EDIT END
 	return amount
 
 /datum/reagents/proc/copy_to(obj/target, amount=1, multiplier=1, preserve_data=1)

@@ -249,7 +249,6 @@ GLOBAL_LIST_EMPTY(brewing_recipe_by_reagent)
 	if(SSmerchant_trade)
 		var/datum/foreign_realm/realm = SSmerchant_trade.realms[realm_id]
 		SSmerchant_trade.add_ship_demand_for_realm(realm)
-	matthios_market_register_ship(src) // TA EDIT
 	return TRUE
 
 /datum/trade_ship/proc/accepts_deliveries()

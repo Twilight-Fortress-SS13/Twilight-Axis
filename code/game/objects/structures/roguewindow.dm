@@ -14,6 +14,7 @@
 	var/base_state = "window-solid"
 	var/lockdir = 0
 	var/brokenstate = 0
+	var/matthios_map_window = FALSE // TA EDIT
 	blade_dulling = DULLING_BASHCHOP
 	pass_flags = LETPASSTHROW
 	climb_time = 20
@@ -23,6 +24,7 @@
 	destroy_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
 
 /obj/structure/roguewindow/Initialize(mapload)
+	matthios_map_window = !!mapload // TA EDIT
 	update_icon()
 	..()
 
@@ -30,7 +32,14 @@
 	..()
 
 /obj/structure/roguewindow/attacked_by(obj/item/I, mob/living/user)
-	..()
+	var/datum/matthios_revolution_task/windows/revolution = matthios_revolution_window_task(src, user) // TA EDIT START
+	var/datum/weakref/window_ref = revolution ? WEAKREF(src) : null
+	var/turf/window_turf = revolution ? get_turf(src) : null
+	var/revolution_serial = revolution?.serial
+	. = ..()
+	if(revolution && revolution.serial == revolution_serial && (QDELETED(src) || obj_broken || obj_destroyed))
+		var/mob/living/carbon/human/H = user
+		revolution.record_window(window_ref, H, window_turf) // TA EDIT END
 	if(obj_broken || obj_destroyed)
 		var/turf/T = get_turf(src)
 		if(!T)
@@ -249,11 +258,11 @@
 		if(mover.throwing)
 			if(!climbable)
 				if(!iscarbon(mover))
-					take_damage(10)
+					take_collision_damage(10, mover.throwing) // TA EDIT
 				else
 					var/mob/living/carbon/dude = mover
 					var/base_damage = 20
-					take_damage(base_damage * (dude.STASTR / 10))
+					take_collision_damage(base_damage * (dude.STASTR / 10), mover.throwing) // TA EDIT
 			if(brokenstate || climbable)
 				if(ishuman(mover))
 					var/mob/living/carbon/human/dude = mover
@@ -270,7 +279,7 @@
 	else if(isitem(mover))
 		var/obj/item/I = mover
 		if(I.throwforce >= 10)
-			take_damage(I.throwforce)
+			take_collision_damage(I.throwforce, mover.throwing) // TA EDIT
 			if(brokenstate)
 				return 1
 		else
@@ -288,7 +297,14 @@
 		return
 	user.changeNext_move(CLICK_CD_INTENTCAP)
 	if(HAS_TRAIT(user, TRAIT_BASHDOORS))
+		var/datum/matthios_revolution_task/windows/revolution = matthios_revolution_window_task(src, user) // TA EDIT START
+		var/datum/weakref/window_ref = revolution ? WEAKREF(src) : null
+		var/turf/window_turf = revolution ? get_turf(src) : null
+		var/revolution_serial = revolution?.serial // TA EDIT END
 		src.take_damage(15)
+		if(revolution && revolution.serial == revolution_serial && (QDELETED(src) || obj_broken || obj_destroyed)) // TA EDIT START
+			var/mob/living/carbon/human/H = user
+			revolution.record_window(window_ref, H, window_turf) // TA EDIT END
 		return
 	src.visible_message(span_info("[user] knocks on [src]."))
 	add_fingerprint(user)

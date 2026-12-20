@@ -97,11 +97,22 @@
 		if(EXPLODE_LIGHT)
 			brute_loss = ((25 * ldist) - (25 * fodist))
 
+	var/datum/matthios_revolution_task/revolution = matthios_revolution_blast_task(src) // TA EDIT START
+	var/revolution_serial = revolution?.serial
+	var/turf/revolution_location = revolution ? get_turf(src) : null
+	var/datum/weakref/revolution_window = istype(revolution, /datum/matthios_revolution_task/windows) ? WEAKREF(src) : null // TA EDIT END
 	take_damage(brute_loss, BRUTE, "blunt", 0)
 
 	if(fdist && !QDELETED(src))
 		var/stacks = ((fdist - fodist) * 2)
 		fire_act(stacks)
+	if(revolution && revolution.serial == revolution_serial) // TA EDIT START
+		var/mob/living/carbon/human/H = revolution.owner?.current
+		if(revolution_window && (QDELETED(src) || obj_broken || obj_destroyed))
+			var/datum/matthios_revolution_task/windows/R = revolution
+			R.record_window(revolution_window, H, revolution_location, TRUE)
+		else if(!revolution_window && (QDELETED(src) || obj_destroyed))
+			revolution.complete(H, revolution_location, TRUE) // TA EDIT END
 
 /obj/bullet_act(obj/projectile/P)
 	. = ..()

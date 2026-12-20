@@ -10,6 +10,13 @@
 #define MATTHIOS_COUNTERFEIT_AMOUNT 10
 #define MATTHIOS_MIN_LISTED_VALUE 10
 #define MATTHIOS_MARKET_PRICE_PERCENT 60
+#define MATTHIOS_RACKET_COST 500
+#define MATTHIOS_RACKET_PERSONAL_CAP 250
+#define MATTHIOS_RACKET_RATE 10
+#define MATTHIOS_RACKET_DURATION_DAYS 1
+#define MATTHIOS_RACKET_TRIP_CAP 300
+
+#define MATTHIOS_RACKET_DAY (matthios_racket_day(GLOB.dayspassed))
 
 GLOBAL_LIST_EMPTY(matthios_idols)
 GLOBAL_VAR_INIT(matthios_favor, 0)
@@ -20,9 +27,15 @@ GLOBAL_VAR_INIT(matthios_blockades_ordered, 0)
 GLOBAL_VAR_INIT(matthios_blockade_route, null)
 GLOBAL_VAR_INIT(matthios_last_smuggler_day, -1)
 GLOBAL_LIST_EMPTY(matthios_market_stock)
+GLOBAL_LIST_EMPTY(matthios_rackets)
+GLOBAL_LIST_EMPTY(matthios_caravan_history)
+GLOBAL_VAR_INIT(matthios_racket_next_id, 0)
 
 /datum/mind
 	var/matthios_credit = 0
+
+	var/matthios_racket_investment_day = 0
+	var/matthios_racket_invested = 0
 
 /obj
 	var/matthios_contraband = FALSE
@@ -148,6 +161,7 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 	icon_state = "compass_n"
 	w_class = WEIGHT_CLASS_TINY
 	var/datum/weakref/idol_target
+	var/datum/weakref/defense_target
 
 /obj/item/old_compass/attack_self(mob/user)
 	if(!is_matthios_follower(user) || loc != user || !user.canUseTopic(src, BE_CLOSE))
@@ -156,30 +170,47 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 	if(!(src in H.held_items))
 		return
 	var/list/choices = list()
-	var/obj/structure/fluff/statue/matthios/current = idol_target?.resolve()
-	if(current && !current.obj_broken)
+	var/atom/current = idol_target?.resolve()
+	if(matthios_compass_valid_target(current, H))
 		choices["Обновить показания"] = current
+	var/datum/quest/kill/current_defense = defense_target?.resolve()
+	if(current_defense?.matthios_defense_destination())
+		choices["Обновить показания"] = current_defense
 	for(var/obj/structure/fluff/statue/matthios/idol as anything in GLOB.matthios_idols)
 		if(QDELETED(idol) || idol.obj_broken || !get_turf(idol))
 			continue
 		choices["[idol.liberty_label] (#[idol.liberty_id])"] = idol
+	var/defense_index = 0
+	for(var/datum/quest/kill/Q as anything in matthios_active_defense_contracts())
+		defense_index++
+		choices["Защита: [Q.matthios_defense_label()] (№[defense_index])"] = Q
+	matthios_revolution_compass_choices(H, choices)
 	if(!length(choices))
-		to_chat(H, span_warning("Компас не чувствует ни одного идола Свободы."))
+		to_chat(H, span_warning("Компас не чувствует идолов Свободы, целей поручений или контрактов против братства."))
 		return
-	var/choice = tgui_input_list(H, "К какому идолу направиться?", "old compass", choices)
+	var/choice = tgui_input_list(H, "Куда направиться?", "old compass", choices)
 	if(!choice || QDELETED(src) || !is_matthios_follower(H) || loc != H || !(src in H.held_items) || !H.canUseTopic(src, BE_CLOSE))
 		return
-	var/obj/structure/fluff/statue/matthios/idol = choices[choice]
-	if(QDELETED(idol) || idol.obj_broken || !get_turf(idol))
-		return
-	idol_target = WEAKREF(idol)
+	var/datum/chosen = choices[choice]
+	if(istype(chosen, /datum/quest/kill))
+		var/datum/quest/kill/Q = chosen
+		if(!Q.matthios_defense_destination())
+			return
+		defense_target = WEAKREF(Q)
+		idol_target = null
+	else
+		var/atom/idol = chosen
+		if(!matthios_compass_valid_target(idol, H))
+			return
+		idol_target = WEAKREF(idol)
+		defense_target = null
 	START_PROCESSING(SSobj, src)
 	update_bearing(H, TRUE)
 
 /obj/item/old_compass/process()
-	var/obj/structure/fluff/statue/matthios/idol = idol_target?.resolve()
-	if(QDELETED(idol) || idol.obj_broken || !get_turf(idol))
+	if(!get_bearing_destination())
 		idol_target = null
+		defense_target = null
 		if(icon_state != "compass_n")
 			icon_state = "compass_n"
 			if(ishuman(loc))
@@ -202,7 +233,7 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 
 /obj/item/old_compass/equipped(mob/user, slot, initial = FALSE)
 	. = ..()
-	if(slot == ITEM_SLOT_HANDS && idol_target && is_matthios_follower(user))
+	if(slot == ITEM_SLOT_HANDS && (idol_target || defense_target) && is_matthios_follower(user))
 		START_PROCESSING(SSobj, src)
 	else
 		STOP_PROCESSING(SSobj, src)
@@ -216,12 +247,20 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 /obj/item/old_compass/Destroy()
 	STOP_PROCESSING(SSobj, src)
 	idol_target = null
+	defense_target = null
 	return ..()
 
+/obj/item/old_compass/proc/get_bearing_destination()
+	if(defense_target)
+		var/datum/quest/kill/Q = defense_target.resolve()
+		return Q?.matthios_defense_destination()
+	var/atom/A = idol_target?.resolve()
+	return matthios_compass_valid_target(A, loc) ? get_turf(A) : null
+
 /obj/item/old_compass/proc/update_bearing(mob/living/carbon/human/H, report = FALSE)
-	var/obj/structure/fluff/statue/matthios/idol = idol_target?.resolve()
+	var/atom/idol = idol_target?.resolve()
 	var/turf/from = get_turf(H)
-	var/turf/destination = get_turf(idol)
+	var/turf/destination = get_bearing_destination()
 	if(!from || !destination)
 		return
 	var/direction = 0
@@ -241,7 +280,56 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		var/distance = max(abs(destination.x - from.x), abs(destination.y - from.y))
 		var/direction_text = directions["[direction]"] || "на месте"
 		var/height = destination.z - from.z
-		to_chat(H, span_notice("[html_encode(idol.liberty_label)]: [direction_text], [distance] кл. по горизонтали, уровень высоты [destination.z] (перепад: [height])."))
+		var/datum/quest/kill/Q = defense_target?.resolve()
+		var/label = Q ? Q.matthios_defense_label() : matthios_compass_target_label(idol)
+		to_chat(H, span_notice("[html_encode(label)]: [direction_text], [distance] кл. по горизонтали, уровень высоты [destination.z] (перепад: [height])."))
+
+/datum/quest/kill/on_claim(mob/user)
+	. = ..()
+	if(SSticker.current_state != GAME_STATE_PLAYING || !matthios_defense_destination())
+		return
+	var/label = matthios_defense_label()
+	for(var/mob/living/carbon/human/H in GLOB.player_list)
+		if(H.client && H.stat != DEAD && is_matthios_follower(H))
+			to_chat(H, span_boldwarning("Братство в опасности! Принят контракт на устранение нашей операции: [label]. Старый компас укажет место предстоящего боя."))
+
+/datum/quest/kill/proc/matthios_defense_destination()
+	if(QDELETED(src) || complete || failed || !quest_receiver_reference?.resolve() || !matthios_contract_tagged())
+		return null
+	if(!length(matthios_contract_targets()))
+		return null
+	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()
+	if(QDELETED(landmark))
+		return null
+	return get_turf(landmark)
+
+/datum/quest/kill/proc/matthios_defense_label()
+	var/list/names = list()
+	for(var/datum/target as anything in matthios_contract_targets())
+		if(istype(target, /datum/blockade))
+			var/datum/blockade/B = target
+			names += "Блокада: [get_subroute_name(B.subroute)]"
+		else if(istype(target, /datum/matthios_racket))
+			var/datum/matthios_racket/R = target
+			names += "Вольная пошлина: [get_subroute_name(R.subroute)]"
+	return length(names) ? english_list(names) : region
+
+/proc/matthios_active_defense_contracts()
+	. = list()
+	for(var/obj/item/quest_writ/writ as anything in GLOB.quest_scrolls)
+		var/datum/quest/kill/Q = writ.assigned_quest
+		if(istype(Q) && Q.matthios_defense_destination())
+			. |= Q
+
+/proc/matthios_defense_ui_data()
+	. = list()
+	for(var/datum/quest/kill/Q as anything in matthios_active_defense_contracts())
+		. += list(list(
+			"key" = REF(Q),
+			"name" = Q.matthios_defense_label(),
+			"region" = Q.region,
+			"engaged" = Q.has_started(),
+		))
 
 /datum/crafting_recipe/roguetown/engineering/old_compass
 	name = "old compass"
@@ -293,6 +381,9 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 	var/liberty_id
 	var/liberty_label = "idol of liberty"
 	var/list/treasuretypes
+	var/datum/weakref/liberty_builder
+	var/list/liberty_visitors = list()
+	var/liberty_loss_notified = FALSE
 
 /obj/structure/fluff/statue/matthios/Initialize(mapload)
 	. = ..()
@@ -313,13 +404,91 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 	var/turf/T = get_turf(src)
 	if(!user || !T)
 		return
+	if(user.mind)
+		liberty_builder = WEAKREF(user.mind)
 	message_admins("[key_name_admin(user)] constructed an Idol of Liberty at [ADMIN_VERBOSEJMP(T)]")
 	log_admin("[key_name(user)] constructed an Idol of Liberty at [AREACOORD(T)]")
 
 /obj/structure/fluff/statue/matthios/attackby(obj/item/W, mob/user, params)
+	if(user.cmode)
+		return ..()
+	if(can_use_liberty(user))
+		liberty_record_interaction(user)
+	if(istype(W, /obj/item/quest_writ))
+		var/obj/item/quest_writ/writ = W
+		if(writ.assigned_quest?.matthios_contract_tagged())
+			liberty_intercept_contract(writ, user)
+			return
 	if(!is_matthios_follower(user))
 		return ..()
 	liberty_offer_by_hand(W, user)
+
+/obj/structure/fluff/statue/matthios/proc/liberty_record_interaction(mob/user)
+	if(is_matthios_follower(user) && user.mind)
+		liberty_visitors |= WEAKREF(user.mind)
+
+/obj/structure/fluff/statue/matthios/deconstruct(disassembled = TRUE)
+	if(!QDELETED(src) && SSticker.current_state == GAME_STATE_PLAYING)
+		liberty_apply_loss()
+	return ..()
+
+/obj/structure/fluff/statue/matthios/proc/liberty_apply_loss()
+	if(liberty_loss_notified)
+		return
+	liberty_loss_notified = TRUE
+	var/list/affected = liberty_visitors.Copy()
+	if(liberty_builder)
+		affected |= liberty_builder
+	for(var/datum/weakref/person_ref as anything in affected)
+		var/datum/mind/M = person_ref.resolve()
+		var/mob/living/carbon/human/H = M?.current
+		if(!istype(H) || QDELETED(H) || H.stat == DEAD)
+			continue
+		if(person_ref == liberty_builder)
+			H.add_stress(/datum/stressevent/matthios_idol_builder_lost)
+			H.remove_status_effect(/datum/status_effect/debuff/matthios_idol_lost)
+			H.apply_status_effect(/datum/status_effect/debuff/matthios_idol_builder_lost)
+			to_chat(H, span_boldwarning("Идол Свободы, который вы воздвигли, уничтожен!"))
+		else
+			H.add_stress(/datum/stressevent/matthios_idol_lost)
+			if(!H.has_status_effect(/datum/status_effect/debuff/matthios_idol_builder_lost))
+				H.apply_status_effect(/datum/status_effect/debuff/matthios_idol_lost)
+			to_chat(H, span_warning("Один из Идолов Свободы, к которому вы обращались, уничтожен."))
+	log_game("MATTHIOS: Idol [liberty_id] destroyed at [AREACOORD(src)].")
+
+/datum/stressevent/matthios_idol_lost
+	timer = 30 MINUTES
+	stressadd = 4
+	max_stacks = 1
+	desc = span_red("Святыня братства, к которой я обращался, разрушена.")
+
+/datum/stressevent/matthios_idol_builder_lost
+	timer = 30 MINUTES
+	stressadd = 10
+	max_stacks = 1
+	desc = span_boldred("Воздвигнутый моими руками Идол Свободы разрушен. Горечь утраты не дает мне покоя.")
+
+/datum/status_effect/debuff/matthios_idol_lost
+	id = "matthios_idol_lost"
+	duration = 30 MINUTES
+	effectedstats = list(STATKEY_LCK = -2)
+	alert_type = /atom/movable/screen/alert/status_effect/matthios_idol_lost
+
+/atom/movable/screen/alert/status_effect/matthios_idol_lost
+	name = "Утраченная святыня"
+	desc = "Разрушение Идола Свободы пошатнуло мою удачу."
+	icon_state = "stressb"
+
+/datum/status_effect/debuff/matthios_idol_builder_lost
+	id = "matthios_idol_builder_lost"
+	duration = 30 MINUTES
+	effectedstats = list(STATKEY_INT = -3, STATKEY_LCK = -4)
+	alert_type = /atom/movable/screen/alert/status_effect/matthios_idol_builder_lost
+
+/atom/movable/screen/alert/status_effect/matthios_idol_builder_lost
+	name = "Разрушенный идол"
+	desc = "Утрата созданной мной святыни мешает ясно мыслить и лишает удачи."
+	icon_state = "stressvb"
 
 /obj/structure/fluff/statue/matthios/Destroy()
 	GLOB.matthios_idols -= src
@@ -327,13 +496,14 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 
 /obj/structure/fluff/statue/matthios/attack_right(mob/user)
 	if(can_use_liberty(user))
+		liberty_record_interaction(user)
 		return ..()
 
 /obj/structure/fluff/statue/matthios/get_mechanics_examine(mob/user)
 	. = ..()
 	if(is_matthios_follower(user))
 		. += span_info("[html_encode(liberty_label)] (#[liberty_id])")
-		. += span_info("ЛКМ - открыть дела братства. Выберите ценности или монеты из своего инвентаря, чтобы пожертвовать, продать или внести на счет через интерфейс. В списке видны ценности стоимостью от 10 маммон до вычета комиссии. При использовании предмета в руке на идоле настоящие монеты автоматически поступают на личный счет без комиссии, а допустимые ценности продаются после вычета комиссии. Порог в 10 маммон действует только на список инвентаря. Деньги с личного счета также можно пожертвовать. Блокады и корабли контрабандистов оплачиваются из общего фонда братства.")
+		. += span_info("ЛКМ - открыть дела братства. Выберите ценности или монеты из своего инвентаря, чтобы пожертвовать, продать или внести на счет через интерфейс. В списке видны ценности стоимостью от 10 маммон до вычета комиссии. При использовании предмета в руке на идоле настоящие монеты автоматически поступают на личный счет без комиссии, а допустимые ценности продаются после вычета комиссии. Порог в 10 маммон действует только на список инвентаря. Деньги с личного счета также можно пожертвовать. Блокады и корабли контрабандистов оплачиваются из общего фонда братства. Перехваченный подписанный контракт против действующей вольной пошлины или блокады братства можно сдать идолу до начала боя. Для добровольного отказа владелец должен передать свиток маттиоситу из рук в руки.")
 
 /obj/structure/fluff/statue/matthios/proc/can_use_liberty(mob/user)
 	if(QDELETED(src) || obj_broken || !is_matthios_follower(user) || !user.mind)
@@ -444,6 +614,235 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		return FALSE
 	return offer_liberty(W, H, action, value, commission)
 
+#define MATTHIOS_INTERCEPT_COOLDOWN (5 MINUTES)
+#define MATTHIOS_INTERCEPT_COMPENSATION_PERCENT 25
+#define MATTHIOS_INTERCEPT_FAVOR_PERCENT 10
+
+/datum/quest
+	var/list/matthios_toll_ids
+	var/matthios_blockade_contract = FALSE
+	var/list/matthios_contract_aggressors
+
+/datum/blockade
+	var/matthios_ordered = FALSE
+	var/matthios_intercepted_until = 0
+
+/proc/matthios_toll_contract_type(quest_type)
+	return quest_type == QUEST_CLEAR_OUT || quest_type == QUEST_RAID
+
+/proc/matthios_intercept_day()
+	return MATTHIOS_RACKET_DAY
+
+/proc/matthios_toll_active(datum/matthios_racket/R)
+	return R && matthios_racket_days_left(R.started_day, matthios_intercept_day()) > 0
+
+/proc/matthios_toll_reissue_time(quest_type, region_name)
+	. = 0
+	if(!matthios_toll_contract_type(quest_type))
+		return
+	for(var/subroute as anything in GLOB.matthios_rackets)
+		var/datum/matthios_racket/R = GLOB.matthios_rackets[subroute]
+		if(matthios_toll_active(R) && get_subroute_threat_region(subroute) == region_name)
+			. = max(., R.intercepted_until - world.time)
+
+/datum/quest/proc/matthios_tag_tolls()
+	if(source != QUEST_SOURCE_DEFENSE || !matthios_toll_contract_type(quest_type))
+		return
+	for(var/subroute as anything in GLOB.matthios_rackets)
+		var/datum/matthios_racket/R = GLOB.matthios_rackets[subroute]
+		if(matthios_toll_active(R) && region == get_subroute_threat_region(subroute))
+			LAZYADD(matthios_toll_ids, R.id)
+
+/datum/quest/proc/matthios_contract_tagged()
+	return matthios_blockade_contract || length(matthios_toll_ids)
+
+/datum/quest/proc/matthios_matches_toll(datum/matthios_racket/R)
+	return R && matthios_toll_active(R) && length(matthios_toll_ids) && (R.id in matthios_toll_ids) && source == QUEST_SOURCE_DEFENSE && matthios_toll_contract_type(quest_type) && region == get_subroute_threat_region(R.subroute)
+
+/datum/quest/proc/matthios_contract_targets()
+	. = list()
+	if(matthios_blockade_contract && istype(src, /datum/quest/kill/blockade_defense))
+		var/datum/quest/kill/blockade_defense/Q = src
+		var/datum/blockade/B = Q.blockade_ref?.resolve()
+		if(B?.matthios_ordered && (B in GLOB.active_blockades) && B.active_quest_ref?.resolve() == src)
+			. += B
+	if(length(matthios_toll_ids))
+		for(var/subroute as anything in GLOB.matthios_rackets)
+			var/datum/matthios_racket/R = GLOB.matthios_rackets[subroute]
+			if(matthios_matches_toll(R))
+				. += R
+
+/datum/quest/kill/proc/matthios_can_intercept()
+	if(!matthios_contract_tagged() || complete || failed || has_started() || !quest_receiver_reference?.resolve())
+		return FALSE
+	return !!length(matthios_contract_targets())
+
+/proc/matthios_contract_compensation(reward)
+	return max(0, floor(reward * MATTHIOS_INTERCEPT_COMPENSATION_PERCENT / 100))
+
+/proc/matthios_contract_favor(reward)
+	return max(0, floor(reward * MATTHIOS_INTERCEPT_FAVOR_PERCENT / 100))
+
+/datum/quest/proc/matthios_neutral_to(mob/living/target)
+	if(!matthios_contract_tagged() || !is_matthios_follower(target))
+		return FALSE
+	var/mob/living/carbon/human/H = target
+	if(!istype(H.wear_neck, /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios))
+		return FALSE
+	return !length(matthios_contract_aggressors) || !(WEAKREF(H) in matthios_contract_aggressors)
+
+/datum/quest/proc/matthios_record_aggressor(mob/living/attacker)
+	if(matthios_contract_tagged() && !QDELETED(attacker))
+		LAZYOR(matthios_contract_aggressors, WEAKREF(attacker))
+
+/proc/matthios_contract_neutral_target(mob/living/pawn, atom/target)
+	if(QDELETED(pawn) || !isliving(target) || !HAS_TRAIT(pawn, TRAIT_CONTRACT_HOSTILE))
+		return FALSE
+	var/datum/component/contract_soft_leash/leash = pawn.GetComponent(/datum/component/contract_soft_leash)
+	var/datum/quest/Q = leash?.quest_ref?.resolve()
+	var/mob/living/living_target = target
+	return Q?.matthios_neutral_to(living_target)
+
+/datum/quest/kill/proc/matthios_surrender_parties_valid(mob/living/carbon/human/receiver, mob/living/carbon/human/bearer)
+	return !QDELETED(bearer) && ishuman(bearer) && quest_receiver_reference?.resolve() == bearer && !is_matthios_follower(bearer) && is_matthios_follower(receiver) && !is_party_member(receiver)
+
+/obj/item/quest_writ
+	var/matthios_handover_serial = 0
+	var/matthios_surrender_pending = FALSE
+
+/obj/item/quest_writ/proc/matthios_intercept_holder_valid(mob/living/carbon/human/H, datum/quest/kill/Q)
+	if(QDELETED(src) || QDELETED(H) || QDELETED(Q))
+		return FALSE
+	if(SSticker.current_state != GAME_STATE_PLAYING || !H.mind || !(H.mobility_flags & MOBILITY_UI) || H.incapacitated())
+		return FALSE
+	if(loc != H || !(src in H.held_items) || claim_in_progress || assigned_quest != Q || Q.quest_scroll_ref?.resolve() != src)
+		return FALSE
+	return Q.matthios_can_intercept()
+
+/obj/item/quest_writ/proc/matthios_contract_handed_over(datum/source, mob/living/receiver, mob/living/offerer)
+	SIGNAL_HANDLER
+	matthios_handover_serial++
+	matthios_surrender_pending = FALSE
+	if(!ishuman(receiver) || !ishuman(offerer))
+		return
+	var/mob/living/carbon/human/H = receiver
+	var/mob/living/carbon/human/bearer = offerer
+	var/datum/quest/kill/Q = assigned_quest
+	if(!istype(Q) || !Q.matthios_surrender_parties_valid(H, bearer) || !matthios_intercept_holder_valid(H, Q))
+		return
+	matthios_surrender_pending = TRUE
+	INVOKE_ASYNC(src, PROC_REF(matthios_prompt_surrender), H, bearer, Q, matthios_handover_serial)
+
+/obj/item/quest_writ/proc/matthios_surrender_valid(mob/living/carbon/human/H, mob/living/carbon/human/bearer, datum/quest/kill/Q, handover_serial)
+	return matthios_surrender_pending && matthios_handover_serial == handover_serial && matthios_intercept_holder_valid(H, Q) && Q.matthios_surrender_parties_valid(H, bearer)
+
+/obj/item/quest_writ/proc/matthios_prompt_surrender(mob/living/carbon/human/H, mob/living/carbon/human/bearer, datum/quest/kill/Q, handover_serial)
+	if(!matthios_surrender_valid(H, bearer, Q, handover_serial))
+		if(matthios_handover_serial == handover_serial)
+			matthios_surrender_pending = FALSE
+		return
+	var/compensation = matthios_contract_compensation(Q.reward_amount)
+	if(compensation <= 0 || !SStreasury.get_account(bearer) || GLOB.matthios_points < compensation)
+		matthios_surrender_pending = FALSE
+		to_chat(H, span_warning("Братство не может выплатить компенсацию по этому контракту."))
+		to_chat(bearer, span_warning("Братство не может выплатить компенсацию по этому контракту."))
+		return
+	var/label = Q.get_title() || Q.quest_type
+	var/choice = tgui_alert(H, "[bearer.real_name] передает братству контракт «[label]». Закрыть контракт и выплатить его владельцу [compensation] маммон на банковский счет? Из общего фонда будет списано [compensation] очков братства. Свиток будет уничтожен.", "Отказ от контракта", list("Yes", "No"), 1 MINUTES)
+	if(!matthios_surrender_valid(H, bearer, Q, handover_serial))
+		if(matthios_handover_serial == handover_serial)
+			matthios_surrender_pending = FALSE
+		return
+	matthios_surrender_pending = FALSE
+	if(choice != "Yes")
+		to_chat(H, span_notice("Контракт остается действующим. Вы можете вернуть свиток владельцу."))
+		to_chat(bearer, span_notice("Братство не приняло отказ от контракта. Контракт остается действующим."))
+		return
+	if(!matthios_finish_interception(Q, H, compensation, H))
+		to_chat(H, span_warning("Условия выплаты изменились. Контракт не закрыт."))
+		to_chat(bearer, span_warning("Условия выплаты изменились. Контракт не закрыт."))
+
+/obj/structure/fluff/statue/matthios/proc/liberty_intercept_contract(obj/item/quest_writ/writ, mob/user)
+	if(!ishuman(user))
+		return FALSE
+	var/mob/living/carbon/human/H = user
+	var/datum/quest/kill/Q = writ.assigned_quest
+	if(QDELETED(src) || obj_broken || !istype(Q) || !H.Adjacent(src) || !in_range(src, H) || !writ.matthios_intercept_holder_valid(H, Q))
+		to_chat(H, span_warning("Этот контракт нельзя перехватить. Нужен действующий подписанный свиток против братства, по которому еще не начался бой."))
+		return FALSE
+	var/mob/living/bearer = Q.quest_receiver_reference?.resolve()
+	if(bearer == H && !is_matthios_follower(H))
+		to_chat(H, span_notice("Для добровольного отказа передайте свиток маттиоситу из рук в руки."))
+		return FALSE
+	if(writ.matthios_surrender_pending || QDELETED(bearer) || is_matthios_follower(bearer) || !is_matthios_follower(H) || Q.is_party_member(H))
+		return FALSE
+	if(!matthios_finish_interception(Q, H, 0, src))
+		return FALSE
+	playsound(loc, 'sound/items/carvty.ogg', 50, TRUE)
+	SStgui.update_uis(src)
+	return TRUE
+
+/proc/matthios_finish_interception(datum/quest/kill/Q, mob/living/carbon/human/H, compensation, atom/intercept_location)
+	if(QDELETED(Q) || !is_matthios_follower(H) || !Q.matthios_can_intercept() || Q.is_party_member(H))
+		return FALSE
+	var/voluntary = compensation > 0
+	var/mob/living/bearer = Q.quest_receiver_reference?.resolve()
+	if(QDELETED(bearer) || is_matthios_follower(bearer))
+		return FALSE
+	var/datum/fund/account
+	if(voluntary)
+		account = SStreasury.get_account(bearer)
+		if(!account || compensation != matthios_contract_compensation(Q.reward_amount) || GLOB.matthios_points < compensation)
+			return FALSE
+	var/list/targets = Q.matthios_contract_targets()
+	if(!length(targets))
+		return FALSE
+	var/label = Q.get_title() || Q.quest_type
+	var/mob/issuer = Q.quest_giver_reference?.resolve()
+
+	for(var/datum/target as anything in targets)
+		if(istype(target, /datum/matthios_racket))
+			var/datum/matthios_racket/R = target
+			R.intercepted_until = world.time + MATTHIOS_INTERCEPT_COOLDOWN
+		else if(istype(target, /datum/blockade))
+			var/datum/blockade/B = target
+			B.matthios_intercepted_until = world.time + MATTHIOS_INTERCEPT_COOLDOWN
+	var/favor = 0
+	if(voluntary)
+		GLOB.matthios_points -= compensation
+		ta_econ_record("brotherhood", "contract_surrender", list("count" = 1, "points_spent" = compensation, "bank_compensation_gross" = compensation))
+		SStreasury.mint(account, compensation, "Matthios contract surrender", null, LEDGER_CITIZEN_CONTRACTS)
+	else if(!is_matthios_follower(issuer))
+		favor = matthios_contract_favor(Q.reward_amount)
+		GLOB.matthios_favor += favor
+		GLOB.matthios_points += favor
+		ta_econ_record("brotherhood", "contract_intercept", list("count" = 1, "points_earned" = favor, "favor_earned" = favor))
+	var/refund_text = Q.refund_issuer_funding("Contract intercepted", H)
+	Q.mark_issue_log(QUEST_ISSUE_STATUS_WITHDRAWN, refund_text)
+	var/deposit_returned = Q.return_deposit("Deposit returned - contract intercepted")
+	if(!voluntary && bearer && bearer != H)
+		to_chat(bearer, span_warning("Ваш контракт [label] перехвачен. Награда за него больше недоступна.[deposit_returned ? " Залог возвращен." : ""]"))
+	if(issuer && issuer != H)
+		to_chat(issuer, span_warning("Контракт [label] перехвачен. Повторный заказ против этой операции доступен через 5 минут.[refund_text ? " Возврат средств: [refund_text]." : ""]"))
+	Q.on_issuer_withdrawn(H)
+	SSquestpool.remove_from_pool(Q)
+	record_round_statistic(STATS_CONTRACTS_WITHDRAWN)
+	record_contract_stat(Q, CONTRACT_STAT_WITHDRAWN)
+	SSquestpool.log_event("withdraw", "[SSquestpool.describe_user(H)] intercepted [Q.source] [Q.quest_type] (compensation [compensation], favor [favor], brotherhood points [favor], issuer refund [refund_text || "none"])")
+	log_quest(H.ckey, H.mind, H, "Intercept [Q.source] [Q.quest_type] [label], compensation [compensation], favor [favor], brotherhood points [favor]")
+	log_admin("[key_name(H)] intercepted [label] at [AREACOORD(intercept_location)], bearer [key_name(bearer)], compensation [compensation], favor [favor], brotherhood points [favor]")
+	qdel(Q)
+	if(voluntary)
+		to_chat(bearer, span_notice("Свиток сдан. На ваш банковский счет начислено [compensation] маммон (с учетом обычных банковских удержаний).[deposit_returned ? " Залог возвращен." : ""]"))
+		to_chat(H, span_notice("Контракт закрыт. Братство выплатило его владельцу [compensation] маммон."))
+	else
+		to_chat(H, span_notice("Свиток перехвачен. Братство получило [favor] благосклонности Маттиоса и [favor] очков братства."))
+	return TRUE
+
+#undef MATTHIOS_INTERCEPT_COOLDOWN
+#undef MATTHIOS_INTERCEPT_COMPENSATION_PERCENT
+#undef MATTHIOS_INTERCEPT_FAVOR_PERCENT
+
 /obj/structure/fluff/statue/matthios/proc/liberty_prepare_offer(obj/item/W, mob/living/carbon/human/H)
 	var/atom/original_location = W.loc
 	if(original_location == H)
@@ -510,11 +909,16 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		return FALSE
 	if(donating)
 		liberty_apply_donation(user, value)
+		ta_econ_record("brotherhood", "item_donation", list("count" = 1, "points_earned" = value, "favor_earned" = value))
+		ta_econ_record("idol_donated_items", W.type, list("count" = 1, "value" = value))
 	else if(coin)
 		user.mind.matthios_credit += value
+		ta_econ_record("idol_credit", "deposit", list("count" = 1, "in" = value))
 		to_chat(user, span_notice("На вашем счете [user.mind.matthios_credit] маммон."))
 	else
 		user.mind.matthios_credit += payout
+		ta_econ_record("idol_credit", "item_sale", list("count" = 1, "in" = payout, "gross_value" = value, "commission" = value - payout))
+		ta_econ_record("idol_sold_items", W.type, list("count" = 1, "gross_value" = value, "credit" = payout, "commission" = value - payout))
 		to_chat(user, span_notice("На ваш счет зачислено [payout] маммон. Остаток: [user.mind.matthios_credit] маммон."))
 	log_admin("[user] ([user.ckey]) used idol of liberty: [action], [W] ([W.type]), value [value]")
 	qdel(W)
@@ -525,12 +929,6 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 	GLOB.matthios_favor += value
 	GLOB.matthios_points += value
 	record_round_statistic(STATS_MATTHIOS_BROTHERHOOD_DONATED, value)
-	for(var/mob/player in GLOB.player_list)
-		var/datum/antagonist/bandit/B = player.mind?.has_antag_datum(/datum/antagonist/bandit)
-		if(B)
-			B.favor += value
-			B.totaldonated += value
-			to_chat(player, span_notice("[user.name] жертвует [value] маммон. Ваши очки благосклонности: [B.favor]."))
 	to_chat(user, span_notice("Благосклонность Маттиоса: [GLOB.matthios_favor]. Очки братства: [GLOB.matthios_points]."))
 
 /obj/structure/fluff/statue/matthios/proc/liberty_donate_credit(mob/user, amount)
@@ -538,6 +936,8 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		return FALSE
 	user.mind.matthios_credit -= amount
 	liberty_apply_donation(user, amount)
+	ta_econ_record("idol_credit", "donation", list("count" = 1, "out" = amount))
+	ta_econ_record("brotherhood", "credit_donation", list("count" = 1, "points_earned" = amount, "favor_earned" = amount))
 	log_admin("[user] ([user.ckey]) donated [amount] mammons from personal credit at idol of liberty")
 	playsound(loc, 'sound/items/carvty.ogg', 50, TRUE)
 	return TRUE
@@ -577,7 +977,6 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		return FALSE
 	return istype(TG, /datum/trade_good/equipment/crafted) || istype(TG, /datum/trade_good/potion) || istype(TG, /datum/trade_good/animal_preserved/dried_fish) || istype(TG, /datum/trade_good/animal_preserved/salumoi) || istype(TG, /datum/trade_good/animal_preserved/sausage) || istype(TG, /datum/trade_good/animal_fresh/cheese) || istype(TG, /datum/trade_good/magical)
 
-/// Independent round-long stock, keyed by region and the original catalogue entry.
 /datum/matthios_market_stock
 	var/realm_id
 	var/product_key
@@ -591,7 +990,7 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 	if(ship_ref in suppliers)
 		return
 	suppliers += ship_ref
-	// A new delivery replenishes the reserve, never stacks it.
+
 	remaining = reserve_limit
 
 /datum/matthios_market_stock/proc/has_active_supplier()
@@ -615,10 +1014,10 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 	return TRUE
 
 /proc/matthios_market_price(base_price)
-	return max(1, ceil(base_price * MATTHIOS_MARKET_PRICE_PERCENT / 100))
+	return max(1, ceil(base_price * (MATTHIOS_MARKET_PRICE_PERCENT - matthios_revolution_discount()) / 100))
 
 /proc/matthios_market_pack_price(datum/supply_pack/PA)
-	// Use the configured base, not the randomized merchant price or ship discount.
+
 	var/base_price = initial(PA.cost)
 	if(istype(PA, /datum/supply_pack/rogue))
 		var/datum/supply_pack/rogue/rogue_pack = PA
@@ -689,11 +1088,11 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		return
 	for(var/list/entry in ship.cultural_stock)
 		var/datum/supply_pack/PA = SSmerchant.supply_packs[text2path(entry["pack"])]
-		if(matthios_market_pack_allowed(PA))
+		if(entry["qty"] > 0 && matthios_market_pack_allowed(PA))
 			matthios_market_register_product(ship, entry["pack"], FALSE, matthios_market_pack_reserve(PA))
 	for(var/list/entry in ship.bulk_supplies)
 		var/datum/trade_good/TG = GLOB.trade_goods[entry["good"]]
-		if(matthios_market_bulk_allowed(TG))
+		if(entry["qty_target"] > entry["qty_fulfilled"] && matthios_market_bulk_allowed(TG))
 			matthios_market_register_product(ship, entry["good"], TRUE, matthios_market_bulk_reserve(TG))
 
 /proc/matthios_market_smuggler_depart(datum/trade_ship/ship)
@@ -760,6 +1159,11 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		to_chat(user, span_warning("Цена, остаток товара или ваш счет изменились. Средства не списаны."))
 		return FALSE
 	user.mind.matthios_credit -= total
+	ta_econ_record("idol_credit", "market", list("count" = 1, "out" = total))
+	var/category = stock.is_bulk ? (get_derived_category(TG.item_type) || ITEM_CAT_MISCELLANEOUS) : (PA.group || "Miscellaneous")
+	ta_econ_record("idol_market_categories", category, list("orders" = 1, "units" = qty, "revenue" = total))
+	ta_econ_record("idol_market_products", stock.product_key, list("orders" = 1, "units" = qty, "revenue" = total, "discounted_units" = matthios_revolution_discount() ? qty : 0, "discount_percentage_point_units" = qty * matthios_revolution_discount()))
+	ta_econ_record("idol_market_realms", stock.realm_id, list("orders" = 1, "units" = qty, "revenue" = total))
 	if(stock.is_bulk)
 		for(var/i in 1 to qty)
 			var/item_path = TG.item_type
@@ -784,7 +1188,7 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		/datum/supply_pack/rogue/blackmarket_tools/waterskin = 15,
 		/datum/supply_pack/rogue/food/hardtack = 25,
 		/datum/supply_pack/rogue/blackmarket_tools/satchel = 20,
-		/datum/supply_pack/rogue/Things/goldenapple = 75,
+		/datum/supply_pack/rogue/Things/goldenapple = 100,
 	)
 
 /obj/structure/fluff/statue/matthios/proc/liberty_supply_rows()
@@ -807,6 +1211,7 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		if(quoted_price != MATTHIOS_COUNTERFEIT_COST || GLOB.matthios_points < MATTHIOS_COUNTERFEIT_COST)
 			return FALSE
 		GLOB.matthios_points -= MATTHIOS_COUNTERFEIT_COST
+		ta_econ_record("brotherhood", "counterfeit", list("count" = 1, "points_spent" = MATTHIOS_COUNTERFEIT_COST, "coins_issued" = MATTHIOS_COUNTERFEIT_AMOUNT))
 		var/coin_type = matthios_counterfeit_type(SSmapping.config.map_name)
 		new coin_type(get_turf(src), MATTHIOS_COUNTERFEIT_AMOUNT)
 		log_admin("[user] ([user.ckey]) received [MATTHIOS_COUNTERFEIT_AMOUNT] counterfeit coins from idol of liberty")
@@ -818,8 +1223,557 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 	if(!price || price != quoted_price || !matthios_market_pack_allowed(PA) || GLOB.matthios_points < price)
 		return FALSE
 	GLOB.matthios_points -= price
+	ta_econ_record("brotherhood", "supplies", list("count" = 1, "points_spent" = price))
+	ta_econ_record("idol_supply_products", key, list("orders" = 1, "points_spent" = price))
 	liberty_spawn_pack(PA)
 	log_admin("[user] ([user.ckey]) redeemed [PA.name] for [price] Matthios points")
+	return TRUE
+
+/datum/matthios_racket
+	var/id = 0
+	var/subroute
+	var/draft_day
+	var/started_day = 0
+	var/started_at = 0
+	var/intercepted_until = 0
+	var/funded = 0
+	var/list/contributions = list()
+
+/proc/matthios_racket_route_available(subroute)
+	if(!SSeconomy || !SSregionthreat || !SSquestpool || !ispath(subroute, /datum/trade_subroute) || !length(get_subroute_regions(subroute)))
+		return FALSE
+	if(SSeconomy.gathering_blockades[subroute] || SSeconomy.find_blockade_for_subroute(subroute))
+		return FALSE
+	var/region_id = get_subroute_threat_region(subroute)
+	var/datum/threat_region/TR = SSregionthreat.get_region(region_id)
+	return TR && (TR.allows_quest_type(QUEST_CLEAR_OUT) || TR.allows_quest_type(QUEST_RAID)) && SSquestpool.has_landmark_for_region(region_id)
+
+/proc/matthios_racket_reserved(subroute)
+	var/datum/matthios_racket/R = GLOB.matthios_rackets[subroute]
+	return R && R.funded == MATTHIOS_RACKET_COST
+
+/proc/matthios_racket_multiplier(subroute)
+	var/datum/threat_region/TR = SSregionthreat.get_region(get_subroute_threat_region(subroute))
+	return clamp(round((TR?.latent_ambush || 0) / THREAT_POINTS_PER_BAND), 1, 3)
+
+/proc/matthios_racket_contribution_room(invested, funded)
+	return max(0, min(MATTHIOS_RACKET_PERSONAL_CAP - invested, MATTHIOS_RACKET_COST - funded))
+
+/datum/mind/proc/matthios_racket_invested_today(current_day)
+	return matthios_racket_investment_day == current_day ? matthios_racket_invested : 0
+
+/datum/mind/proc/matthios_racket_commit(amount, funded, current_day)
+	var/invested_today = matthios_racket_invested_today(current_day)
+	if(!isnum(amount) || amount != round(amount) || amount <= 0 || matthios_credit < amount || amount > matthios_racket_contribution_room(invested_today, funded))
+		return FALSE
+	matthios_credit -= amount
+	matthios_racket_investment_day = current_day
+	matthios_racket_invested = invested_today + amount
+	return TRUE
+
+/datum/mind/proc/matthios_racket_refund(amount, pledge_day, current_day)
+	matthios_credit += amount
+
+	if(pledge_day == current_day && matthios_racket_investment_day == current_day)
+		matthios_racket_invested = max(0, matthios_racket_invested - amount)
+
+/proc/matthios_racket_close(datum/matthios_racket/R, reason, refund = FALSE)
+	if(!R || GLOB.matthios_rackets[R.subroute] != R)
+		return
+	GLOB.matthios_rackets -= R.subroute
+	if(refund)
+		for(var/datum/mind/M as anything in R.contributions)
+			if(!QDELETED(M))
+				M.matthios_racket_refund(R.contributions[M], R.draft_day, MATTHIOS_RACKET_DAY)
+				ta_econ_record("free_toll", "operation_[R.id]", list("refunded" = R.contributions[M]))
+				ta_econ_record("idol_credit", "toll_refund", list("in" = R.contributions[M]))
+	else if(R.started_day)
+		scom_announce("Reports of a Free Toll on [get_subroute_name(R.subroute)] have ceased.")
+	var/list/telemetry = ta_econ_row(GLOB.ta_econ_metrics, "free_toll", "operation_[R.id]")
+	telemetry["status"] = reason
+	telemetry["closed_at_seconds"] = round(world.time / 10, 0.1)
+	log_game("MATTHIOS RACKET #[R.id]: [reason], funded [R.funded], refund [refund].")
+	qdel(R)
+
+/proc/matthios_racket_day(dawns_passed)
+	return max(0, dawns_passed) + 1
+
+/proc/matthios_racket_days_left(started_day, current_day)
+	if(started_day <= 0 || current_day < started_day)
+		return 0
+	return max(0, started_day + MATTHIOS_RACKET_DURATION_DAYS - current_day)
+
+/proc/matthios_racket_dawn()
+	for(var/subroute as anything in GLOB.matthios_rackets.Copy())
+		var/datum/matthios_racket/R = GLOB.matthios_rackets[subroute]
+		if(R.started_day)
+			if(!matthios_racket_days_left(R.started_day, MATTHIOS_RACKET_DAY))
+				matthios_racket_close(R, "expired")
+			continue
+		if(MATTHIOS_RACKET_DAY <= R.draft_day)
+			continue
+		if(R.funded != MATTHIOS_RACKET_COST || !matthios_racket_route_available(R.subroute))
+			matthios_racket_close(R, "funding incomplete or route unavailable", TRUE)
+			continue
+		R.started_day = MATTHIOS_RACKET_DAY
+		R.started_at = world.time
+		var/list/telemetry = ta_econ_row(GLOB.ta_econ_metrics, "free_toll", "operation_[R.id]")
+		telemetry["status"] = "active"
+		telemetry["started_at_seconds"] = round(world.time / 10, 0.1)
+		telemetry["funded_at_start"] = R.funded
+		telemetry["contributors_at_start"] = length(R.contributions)
+		record_round_statistic(STATS_MATTHIOS_RACKET_STARTED, 1)
+		record_round_statistic(STATS_MATTHIOS_RACKET_FUNDED, R.funded)
+		scom_announce("Scouts report a Free Toll on [get_subroute_name(R.subroute)] ([get_subroute_threat_region(R.subroute)]). Trade remains open. Commission a Clear Out or Raid contract in that region to end the Free Toll.")
+		log_game("MATTHIOS RACKET #[R.id] started on [get_subroute_name(R.subroute)], [length(R.contributions)] investors.")
+
+/proc/matthios_racket_on_blockade(subroute)
+	var/datum/matthios_racket/R = GLOB.matthios_rackets[subroute]
+	if(R)
+		matthios_racket_close(R, "road blockaded", !R.started_day)
+
+/proc/matthios_racket_on_contract(datum/quest/kill/Q)
+	if(!Q || Q.failed || Q.source != QUEST_SOURCE_DEFENSE || (Q.quest_type != QUEST_CLEAR_OUT && Q.quest_type != QUEST_RAID))
+		return
+	for(var/subroute as anything in GLOB.matthios_rackets.Copy())
+		var/datum/matthios_racket/R = GLOB.matthios_rackets[subroute]
+		if(!Q.matthios_matches_toll(R))
+			continue
+		record_round_statistic(STATS_MATTHIOS_RACKET_CLEARED, 1)
+		matthios_racket_close(R, "defense contract completed")
+
+/proc/matthios_racket_trip_prepare(datum/caravan_trip/trip, datum/standing_order/request, datum/region_offer/offer, datum/economic_region/tribute)
+	if(SSticker.current_state != GAME_STATE_PLAYING)
+		return
+	var/datum/economic_region/request_region = request ? GLOB.economic_regions[request.region_id] : null
+	var/datum/economic_region/offer_region = offer ? GLOB.economic_regions[offer.region_id] : null
+
+	trip.matthios_trade_subroutes = list(
+		"request" = request_region?.subroute,
+		"offer" = offer_region?.subroute,
+		"tribute" = tribute?.subroute,
+	)
+	for(var/subroute as anything in GLOB.matthios_rackets)
+		var/datum/matthios_racket/R = GLOB.matthios_rackets[subroute]
+		if(!matthios_racket_days_left(R.started_day, MATTHIOS_RACKET_DAY))
+			continue
+		var/matches_request = request_region?.subroute == subroute
+		var/matches_offer = offer_region?.subroute == subroute
+		var/matches_tribute = tribute?.subroute == subroute
+		if(!matches_request && !matches_offer && !matches_tribute)
+			continue
+		if(!trip.matthios_racket_operations)
+			trip.matthios_racket_operations = list()
+		trip.matthios_racket_operations += list(list(
+			"id" = R.id,
+			"subroute" = subroute,
+			"multiplier" = matthios_racket_multiplier(subroute),
+			"shares" = R.contributions.Copy(),
+			"request" = matches_request,
+			"offer" = matches_offer,
+			"tribute" = matches_tribute,
+		))
+
+/proc/matthios_racket_payout(revenue, multiplier)
+	return min(MATTHIOS_RACKET_TRIP_CAP, max(0, floor(revenue * MATTHIOS_RACKET_RATE * clamp(multiplier, 1, 3) / 100)))
+
+/proc/matthios_trade_trip_revenues(list/subroutes, request_revenue, offer_revenue, tribute_revenue)
+	var/list/result = list()
+	var/list/revenues = list("request" = request_revenue, "offer" = offer_revenue, "tribute" = tribute_revenue)
+	for(var/component in revenues)
+		var/subroute = subroutes?[component]
+		if(!ispath(subroute, /datum/trade_subroute))
+			continue
+		result[subroute] = (result[subroute] || 0) + max(0, revenues[component])
+	return result
+
+/proc/matthios_trade_history_row(subroute, day, create = FALSE)
+	var/day_key = "[day]"
+	var/list/by_route = GLOB.matthios_caravan_history[day_key]
+	if(!by_route)
+		if(!create)
+			return null
+		by_route = list()
+		GLOB.matthios_caravan_history[day_key] = by_route
+	var/list/row = by_route[subroute]
+	if(!row && create)
+		row = list(
+			"caravans" = 0,
+			"monetized_caravans" = 0,
+			"revenue" = 0,
+			"potential" = list(0, 0, 0),
+			"paid" = 0,
+		)
+		by_route[subroute] = row
+	return row
+
+/proc/matthios_trade_record_revenue(list/row, revenue)
+	row["caravans"] += 1
+	if(revenue > 0)
+		row["monetized_caravans"] += 1
+	row["revenue"] += revenue
+	var/list/potential = row["potential"]
+	for(var/multiplier in 1 to 3)
+		potential[multiplier] += matthios_racket_payout(revenue, multiplier)
+
+/proc/matthios_trade_trip_record(datum/caravan_trip/trip, request_revenue, offer_revenue, tribute_revenue)
+	if(SSticker.current_state != GAME_STATE_PLAYING || !length(trip.matthios_trade_subroutes))
+		return
+	var/list/revenues = matthios_trade_trip_revenues(trip.matthios_trade_subroutes, request_revenue, offer_revenue, tribute_revenue)
+	trip.matthios_trade_subroutes = null
+	for(var/subroute as anything in revenues)
+		var/revenue = revenues[subroute]
+		var/list/row = matthios_trade_history_row(subroute, MATTHIOS_RACKET_DAY, TRUE)
+		matthios_trade_record_revenue(row, revenue)
+		log_game("CARAVAN TRADE: day [MATTHIOS_RACKET_DAY], subroute [get_subroute_name(subroute)], revenue [revenue]m.")
+
+/proc/matthios_trade_history_snapshot()
+	var/list/rows = list()
+	for(var/day_key in GLOB.matthios_caravan_history)
+		var/list/by_route = GLOB.matthios_caravan_history[day_key]
+		for(var/subroute as anything in by_route)
+			var/list/row = by_route[subroute]
+			var/list/potential = row["potential"]
+			rows += list(list(
+				"day" = text2num(day_key),
+				"subroute" = "[subroute]",
+				"name" = get_subroute_name(subroute),
+				"caravans" = row["caravans"],
+				"monetized_caravans" = row["monetized_caravans"],
+				"revenue" = row["revenue"],
+				"potential_10" = potential[1],
+				"potential_20" = potential[2],
+				"potential_30" = potential[3],
+				"paid" = row["paid"],
+			))
+	return rows
+
+/proc/matthios_trade_public_orders(subroute)
+	var/count = 0
+	var/payout = 0
+	for(var/datum/standing_order/O as anything in GLOB.standing_order_pool)
+		if(O.is_fulfilled || O.day_expires <= ECONOMY_DAY)
+			continue
+		var/datum/economic_region/region = GLOB.economic_regions[O.region_id]
+		if(!region || region.subroute != subroute || region.is_region_blockaded)
+			continue
+		count++
+		payout += O.total_payout
+	return list("count" = count, "value" = payout)
+
+/proc/matthios_trade_intelligence(subroute, day, multiplier)
+	var/list/yesterday = matthios_trade_history_row(subroute, day - 1)
+	var/list/today = matthios_trade_history_row(subroute, day)
+	var/list/orders = matthios_trade_public_orders(subroute)
+	var/list/potential = yesterday?["potential"]
+	return list(
+		"has_history" = day > 1,
+		"caravans" = yesterday?["caravans"] || 0,
+		"monetized_caravans" = yesterday?["monetized_caravans"] || 0,
+		"revenue" = yesterday?["revenue"] || 0,
+		"potential" = potential ? potential[clamp(multiplier, 1, 3)] : 0,
+		"today_caravans" = today?["caravans"] || 0,
+		"today_revenue" = today?["revenue"] || 0,
+		"orders" = orders["count"],
+		"order_value" = orders["value"],
+	)
+
+/proc/matthios_racket_share(payout, previous, cumulative)
+	return floor(payout * cumulative / MATTHIOS_RACKET_COST) - floor(payout * previous / MATTHIOS_RACKET_COST)
+
+/proc/matthios_racket_capped_share(total, previous, cumulative)
+	if(total <= 0)
+		return 0
+	var/cap = min(total, MATTHIOS_RACKET_TRIP_CAP)
+	return floor(cap * cumulative / total) - floor(cap * previous / total)
+
+/proc/matthios_racket_trip_pay(datum/caravan_trip/trip, request_revenue, offer_revenue, tribute_revenue)
+	var/list/operations = trip.matthios_racket_operations
+	trip.matthios_racket_operations = null
+	if(!length(operations) || SSticker.current_state != GAME_STATE_PLAYING)
+		return
+
+	var/total = 0
+	var/total_revenue = 0
+	for(var/list/operation as anything in operations)
+		var/revenue = (operation["request"] ? request_revenue : 0) + (operation["offer"] ? offer_revenue : 0) + (operation["tribute"] ? tribute_revenue : 0)
+		operation["revenue"] = revenue
+		operation["payout"] = matthios_racket_payout(revenue, operation["multiplier"])
+		ta_econ_record("free_toll", "operation_[operation["id"]]", list("caravans_returned" = 1, "matched_revenue" = revenue, "payout_before_shared_cap" = operation["payout"]))
+		total += operation["payout"]
+		total_revenue += revenue
+	record_round_statistic(STATS_MATTHIOS_RACKET_CARAVANS, 1)
+	record_round_statistic(STATS_MATTHIOS_RACKET_REVENUE, total_revenue)
+	if(total <= 0)
+		return
+	var/cumulative = 0
+	var/total_paid = 0
+	for(var/list/operation as anything in operations)
+		var/previous = cumulative
+		cumulative += operation["payout"]
+		var/payout = matthios_racket_capped_share(total, previous, cumulative)
+		if(payout <= 0)
+			continue
+		var/list/shares = operation["shares"]
+		var/paid = 0
+		var/invested = 0
+		for(var/datum/mind/M as anything in shares)
+			var/previous_invested = invested
+			invested += shares[M]
+			var/amount = matthios_racket_share(payout, previous_invested, invested)
+			if(amount <= 0 || QDELETED(M))
+				continue
+			M.matthios_credit += amount
+			paid += amount
+			if(M.current)
+				to_chat(M.current, span_notice("Доход от вольной пошлины: [amount] маммон зачислено на ваш счет в Идоле Свободы."))
+		total_paid += paid
+		var/list/history_row = matthios_trade_history_row(operation["subroute"], MATTHIOS_RACKET_DAY)
+		if(history_row)
+			history_row["paid"] += paid
+		ta_econ_record("free_toll", "operation_[operation["id"]]", list("paid" = paid))
+		ta_econ_record("idol_credit", "toll_payout", list("in" = paid))
+		log_game("MATTHIOS RACKET #[operation["id"]]: caravan revenue [operation["revenue"]], threat multiplier [operation["multiplier"]], paid [paid]m.")
+	record_round_statistic(STATS_MATTHIOS_RACKET_PAID, total_paid)
+
+/obj/structure/fluff/statue/matthios/proc/liberty_racket_contribute(mob/user, route, quoted_id, amount)
+	if(!can_use_liberty(user) || SSticker.current_state != GAME_STATE_PLAYING || !istext(route))
+		return FALSE
+	var/subroute = text2path(route)
+	if(!matthios_racket_route_available(subroute))
+		return FALSE
+	var/datum/matthios_racket/R = GLOB.matthios_rackets[subroute]
+	if(!isnum(quoted_id) || quoted_id != (R?.id || 0))
+		return FALSE
+	if(R && (R.started_day || R.draft_day != MATTHIOS_RACKET_DAY))
+		return FALSE
+	if(!user.mind.matthios_racket_commit(amount, R?.funded || 0, MATTHIOS_RACKET_DAY))
+		return FALSE
+	if(!R)
+		R = new()
+		R.id = ++GLOB.matthios_racket_next_id
+		R.subroute = subroute
+		R.draft_day = MATTHIOS_RACKET_DAY
+		GLOB.matthios_rackets[subroute] = R
+	R.contributions[user.mind] = (R.contributions[user.mind] || 0) + amount
+	R.funded += amount
+	var/list/telemetry = ta_econ_row(GLOB.ta_econ_metrics, "free_toll", "operation_[R.id]")
+	telemetry["route"] = "[subroute]"
+	telemetry["route_name"] = get_subroute_name(subroute)
+	telemetry["status"] = "funding"
+	telemetry["draft_day"] = R.draft_day
+	telemetry["contributors_current"] = length(R.contributions)
+	ta_econ_record("free_toll", "operation_[R.id]", list("contributed" = amount, "contribution_count" = 1))
+	ta_econ_record("idol_credit", "toll_contribution", list("count" = 1, "out" = amount))
+	to_chat(user, span_notice("Целевой взнос: [amount] маммон. Собрано [R.funded] из [MATTHIOS_RACKET_COST]."))
+	log_admin("[user] ([user.ckey]) contributed [amount]m to Matthios racket #[R.id] on [get_subroute_name(R.subroute)].")
+	return TRUE
+
+/obj/structure/fluff/statue/matthios/proc/liberty_racket_withdraw(mob/user, route, quoted_id)
+	if(!can_use_liberty(user) || SSticker.current_state != GAME_STATE_PLAYING || !istext(route) || !isnum(quoted_id))
+		return FALSE
+	var/subroute = text2path(route)
+	if(!ispath(subroute, /datum/trade_subroute))
+		return FALSE
+	var/datum/matthios_racket/R = GLOB.matthios_rackets[subroute]
+	if(!R || quoted_id != R.id || R.funded >= MATTHIOS_RACKET_COST || R.started_day)
+		return FALSE
+	var/amount = R.contributions[user.mind]
+	if(!amount)
+		return FALSE
+	R.contributions -= user.mind
+	R.funded -= amount
+	user.mind.matthios_racket_refund(amount, R.draft_day, MATTHIOS_RACKET_DAY)
+	ta_econ_record("free_toll", "operation_[R.id]", list("refunded" = amount, "withdrawal_count" = 1))
+	ta_econ_record("idol_credit", "toll_refund", list("in" = amount))
+	var/list/telemetry = ta_econ_row(GLOB.ta_econ_metrics, "free_toll", "operation_[R.id]")
+	telemetry["contributors_current"] = length(R.contributions)
+	if(!R.funded)
+		matthios_racket_close(R, "all pledges withdrawn")
+	return TRUE
+
+/proc/matthios_racket_ui_data(datum/mind/viewer)
+	var/list/routes = list()
+	for(var/subroute in subtypesof(/datum/trade_subroute))
+		var/datum/matthios_racket/R = GLOB.matthios_rackets[subroute]
+		var/available = matthios_racket_route_available(subroute)
+		if(!R && !available)
+			continue
+		var/multiplier = matthios_racket_multiplier(subroute)
+		routes += list(list(
+			"key" = "[subroute]",
+			"name" = get_subroute_name(subroute),
+			"regions" = get_subroute_region_names(subroute),
+			"id" = R?.id || 0,
+			"funded" = R?.funded || 0,
+			"mine" = R ? (R.contributions[viewer] || 0) : 0,
+			"active" = R ? !!R.started_day : FALSE,
+			"days_left" = R ? matthios_racket_days_left(R.started_day, MATTHIOS_RACKET_DAY) : 0,
+			"multiplier" = multiplier,
+			"intelligence" = matthios_trade_intelligence(subroute, MATTHIOS_RACKET_DAY, multiplier),
+			"available" = available && (!R || (!R.started_day && R.draft_day == MATTHIOS_RACKET_DAY)),
+		))
+	return list(
+		"cost" = MATTHIOS_RACKET_COST,
+		"personal_cap" = MATTHIOS_RACKET_PERSONAL_CAP,
+		"invested" = viewer.matthios_racket_invested_today(MATTHIOS_RACKET_DAY),
+		"personal_remaining" = matthios_racket_contribution_room(viewer.matthios_racket_invested_today(MATTHIOS_RACKET_DAY), 0),
+		"duration_days" = MATTHIOS_RACKET_DURATION_DAYS,
+		"routes" = routes,
+		"rate" = MATTHIOS_RACKET_RATE,
+		"cap" = MATTHIOS_RACKET_TRIP_CAP,
+	)
+
+/datum/blockade
+	var/list/matthios_income_members = list()
+	var/matthios_income_last_day = -1
+	var/matthios_income_last = 0
+	var/matthios_income_total = 0
+	var/matthios_income_offset = 0
+
+/datum/blockade/proc/matthios_income_participants()
+	. = list()
+	for(var/datum/mind/M as anything in matthios_income_members)
+		if(!QDELETED(M) && is_matthios_follower(M.current))
+			. += M
+
+/proc/matthios_active_income_blockade()
+	if(!SSeconomy || !GLOB.matthios_blockade_route)
+		return null
+	var/datum/blockade/B = SSeconomy.find_blockade_for_subroute(GLOB.matthios_blockade_route)
+	return B?.matthios_ordered ? B : null
+
+/proc/matthios_blockade_market_value(good_id, units, list/virtual_sales)
+	if(units <= 0)
+		return 0
+	var/datum/roguestock/D = SSeconomy.find_stockpile_by_trade_good(good_id)
+	if(!D || D.market_never_supplies)
+		return 0
+	return max(0, D.market_bid(units, virtual_sales[good_id] || 0))
+
+/proc/matthios_blockade_income_quote(subroute, trading_day, consume = FALSE)
+	var/list/result = list("orders" = 0, "tribute" = 0, "offers" = 0, "total" = 0)
+	if(!SSeconomy || !ispath(subroute, /datum/trade_subroute))
+		return result
+	var/list/virtual_sales = list()
+	var/list/regions = get_subroute_regions(subroute)
+
+	for(var/datum/economic_region/ER as anything in regions)
+		if(ER.tribute_day >= trading_day)
+			continue
+		var/tribute_revenue = 0
+		var/list/units = ER.tribute_units()
+		for(var/good_id in units)
+			var/revenue = matthios_blockade_market_value(good_id, units[good_id], virtual_sales)
+			if(revenue <= 0)
+				continue
+			tribute_revenue += revenue
+			virtual_sales[good_id] = (virtual_sales[good_id] || 0) + units[good_id]
+		result["tribute"] += tribute_revenue
+		if(consume && tribute_revenue > 0)
+			ER.tribute_day = trading_day
+
+	for(var/datum/standing_order/O as anything in GLOB.standing_order_pool.Copy())
+		if(O.is_fulfilled || O.petitioned || O.day_issued > trading_day || O.day_expires <= trading_day)
+			continue
+		var/datum/economic_region/ER = GLOB.economic_regions[O.region_id]
+		if(!(ER in regions))
+			continue
+		var/revenue = SSeconomy.compute_order_payout(O)
+		if(revenue <= 0)
+			continue
+		result["orders"] += revenue
+		if(consume)
+			GLOB.standing_order_pool -= O
+
+	for(var/datum/region_offer/O as anything in GLOB.region_offer_pool.Copy())
+		if(O.day_issued > trading_day || O.day_expires <= trading_day)
+			continue
+		var/datum/economic_region/ER = GLOB.economic_regions[O.region_id]
+		if(!(ER in regions))
+			continue
+		var/revenue = matthios_blockade_market_value(O.good_id, O.units, virtual_sales)
+		var/profit = max(0, revenue - whole_mammon(O.unit_price * O.units))
+		if(profit <= 0)
+			continue
+		result["offers"] += profit
+		virtual_sales[O.good_id] = (virtual_sales[O.good_id] || 0) + O.units
+		if(consume)
+			GLOB.region_offer_pool -= O
+	result["total"] = max(0, floor(result["orders"] + result["tribute"] + result["offers"]))
+	return result
+
+/proc/matthios_blockade_income_share(total, count, position)
+	if(total <= 0 || count <= 0 || position < 1 || position > count)
+		return 0
+	return floor(total * position / count) - floor(total * (position - 1) / count)
+
+/proc/matthios_blockade_income_dawn()
+	if(SSticker.current_state != GAME_STATE_PLAYING)
+		return
+	var/datum/blockade/B = matthios_active_income_blockade()
+	if(!B || B.day_started >= ECONOMY_DAY || B.matthios_income_last_day == GLOB.dayspassed)
+		return
+
+	B.matthios_income_last_day = GLOB.dayspassed
+	B.matthios_income_last = 0
+	var/list/members = B.matthios_income_participants()
+	var/count = length(members)
+	if(!count)
+		return
+	var/list/quote = matthios_blockade_income_quote(B.subroute, max(1, ECONOMY_DAY - 1), TRUE)
+	var/total = quote["total"]
+	if(total <= 0)
+		return
+	var/paid = 0
+	for(var/i in 1 to count)
+		var/position = ((i - 1 + B.matthios_income_offset) % count) + 1
+		var/datum/mind/M = members[i]
+		var/share = matthios_blockade_income_share(total, count, position)
+		if(share <= 0)
+			continue
+		M.matthios_credit += share
+		paid += share
+		if(M.current)
+			to_chat(M.current, span_notice("Доход от блокады [get_subroute_name(B.subroute)]: [share] маммон зачислено на ваш счет в Идоле Свободы."))
+	B.matthios_income_offset = (B.matthios_income_offset + 1) % count
+	B.matthios_income_last = paid
+	B.matthios_income_total += paid
+	ta_econ_record("idol_credit", "blockade_payout", list("in" = paid))
+	ta_econ_record("blockades", B.subroute, list("income_paid" = paid, "income_settlements" = 1, "income_orders" = quote["orders"], "income_tribute" = quote["tribute"], "income_offers" = quote["offers"]))
+	record_round_statistic(STATS_MATTHIOS_BLOCKADE_REVENUE, paid)
+	record_round_statistic(STATS_MATTHIOS_BLOCKADE_SETTLEMENTS, 1)
+	log_game("MATTHIOS BLOCKADE [get_subroute_name(B.subroute)]: day [ECONOMY_DAY - 1], orders [quote["orders"]], tribute [quote["tribute"]], offers [quote["offers"]], paid [paid]m to [count] participants.")
+	SStreasury.dirty_market_view()
+
+/proc/matthios_blockade_income_ui_data(datum/mind/viewer)
+	var/datum/blockade/B = matthios_active_income_blockade()
+	if(!B)
+		return null
+	var/list/members = B.matthios_income_participants()
+	var/list/quote = matthios_blockade_income_quote(B.subroute, ECONOMY_DAY)
+	var/total = quote["total"]
+	var/joined = (viewer in B.matthios_income_members)
+	var/count = length(members)
+	return list(
+		"key" = REF(B),
+		"name" = get_subroute_name(B.subroute),
+		"joined" = joined,
+		"members" = count,
+		"estimate" = total,
+		"share" = floor(total / max(1, count + (joined ? 0 : 1))),
+		"last" = B.matthios_income_last,
+		"total" = B.matthios_income_total,
+	)
+
+/obj/structure/fluff/statue/matthios/proc/liberty_join_blockade(mob/user, quoted_key)
+	if(!can_use_liberty(user) || SSticker.current_state != GAME_STATE_PLAYING || !istext(quoted_key))
+		return FALSE
+	var/datum/blockade/B = matthios_active_income_blockade()
+	if(!B || quoted_key != REF(B) || (user.mind in B.matthios_income_members))
+		return FALSE
+	B.matthios_income_members += user.mind
+	to_chat(user, span_notice("Вы записались на получение доли от блокады [get_subroute_name(B.subroute)]. Доход будет разделен на следующем рассвете, если блокада устоит."))
 	return TRUE
 
 /proc/matthios_blockade_unavailable_reason()
@@ -827,18 +1781,29 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		return "Лимит блокад братства на этот раунд исчерпан."
 	if(GLOB.matthios_blockade_route)
 		return "Братство уже организовало блокаду. Дождитесь ее устранения."
-	if(GLOB.matthios_last_blockade_day == ECONOMY_DAY)
+	if(GLOB.matthios_last_blockade_day == MATTHIOS_RACKET_DAY)
 		return "Следующая блокада доступна на следующий торговый день."
 	return null
+
+/proc/matthios_refund_failed_blockade(subroute)
+	if(!subroute || GLOB.matthios_blockade_route != subroute)
+		return FALSE
+	GLOB.matthios_blockade_route = null
+	GLOB.matthios_blockades_ordered = max(0, GLOB.matthios_blockades_ordered - 1)
+	GLOB.matthios_points += MATTHIOS_BLOCKADE_COST
+	ta_econ_record("brotherhood", "blockade", list("points_spent" = -MATTHIOS_BLOCKADE_COST, "refund_count" = 1))
+	ta_econ_record("blockades", subroute, list("matthios_failed_to_start" = 1, "points_refunded" = MATTHIOS_BLOCKADE_COST))
+	log_game("MATTHIOS BLOCKADE [get_subroute_name(subroute)]: failed to start, [MATTHIOS_BLOCKADE_COST] points refunded.")
+	return TRUE
 
 /obj/structure/fluff/statue/matthios/proc/liberty_blockade(mob/user, route, quoted_price)
 	if(!can_use_liberty(user) || !SSeconomy || !istext(route) || quoted_price != MATTHIOS_BLOCKADE_COST || matthios_blockade_unavailable_reason() || GLOB.matthios_points < MATTHIOS_BLOCKADE_COST)
 		return FALSE
 	var/subroute = text2path(route)
-	if(!subroute)
+	if(!subroute || matthios_racket_reserved(subroute))
 		return FALSE
 	var/previous_day = GLOB.matthios_last_blockade_day
-	var/order_day = ECONOMY_DAY
+	var/order_day = MATTHIOS_RACKET_DAY
 	GLOB.matthios_points -= MATTHIOS_BLOCKADE_COST
 	GLOB.matthios_last_blockade_day = order_day
 	GLOB.matthios_blockade_route = subroute
@@ -851,12 +1816,14 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 			GLOB.matthios_last_blockade_day = previous_day
 		to_chat(user, span_warning("Торговый путь уже недоступен. Средства не списаны."))
 		return FALSE
+	ta_econ_record("brotherhood", "blockade", list("count" = 1, "points_spent" = MATTHIOS_BLOCKADE_COST))
+	ta_econ_record("blockades", subroute, list("matthios_ordered" = 1, "points_spent" = MATTHIOS_BLOCKADE_COST))
 	to_chat(user, span_notice("Братство перекроет путь [get_subroute_name(subroute)] на рассвете. Потрачено [MATTHIOS_BLOCKADE_COST] очков братства."))
 	log_admin("[user] ([user.ckey]) funded a blockade for [MATTHIOS_BLOCKADE_COST] Matthios points through idol of liberty: [get_subroute_name(subroute)]")
 	return TRUE
 
 /obj/structure/fluff/statue/matthios/proc/liberty_smuggler(mob/user, realm_id, quoted_price)
-	if(!can_use_liberty(user) || !SSmerchant_trade || !SSmerchant || !istext(realm_id) || quoted_price != MATTHIOS_SMUGGLER_COST || GLOB.matthios_last_smuggler_day == ECONOMY_DAY || GLOB.matthios_points < MATTHIOS_SMUGGLER_COST)
+	if(!can_use_liberty(user) || !SSmerchant_trade || !SSmerchant || !istext(realm_id) || quoted_price != MATTHIOS_SMUGGLER_COST || GLOB.matthios_last_smuggler_day == MATTHIOS_RACKET_DAY || GLOB.matthios_points < MATTHIOS_SMUGGLER_COST)
 		return FALSE
 	var/datum/foreign_realm/realm = SSmerchant_trade.realms[realm_id]
 	if(!realm)
@@ -877,17 +1844,19 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		qdel(ship)
 		to_chat(user, span_warning("Контрабандистам нечего предложить. Средства не списаны."))
 		return FALSE
-	if(!can_use_liberty(user) || GLOB.matthios_last_smuggler_day == ECONOMY_DAY || GLOB.matthios_points < MATTHIOS_SMUGGLER_COST)
+	if(!can_use_liberty(user) || GLOB.matthios_last_smuggler_day == MATTHIOS_RACKET_DAY || GLOB.matthios_points < MATTHIOS_SMUGGLER_COST)
 		qdel(ship)
 		return FALSE
 	GLOB.matthios_points -= MATTHIOS_SMUGGLER_COST
-	GLOB.matthios_last_smuggler_day = ECONOMY_DAY
-	// This ship never joins the legitimate fleet or contributes to its demand.
+	GLOB.matthios_last_smuggler_day = MATTHIOS_RACKET_DAY
+
 	ship.dock_state = TRADE_SHIP_STATE_DOCKED
 	ship.docked_at = world.time
 	ship.dock_expires_at = world.time + TRADE_SHIP_DOCK_DURATION
 	ship.dock_expiry_timer_id = addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(matthios_market_smuggler_depart), ship), TRADE_SHIP_DOCK_DURATION, TIMER_STOPPABLE)
 	matthios_market_register_ship(ship)
+	ta_econ_record("brotherhood", "smuggler", list("count" = 1, "points_spent" = MATTHIOS_SMUGGLER_COST))
+	ta_econ_record("idol_smuggler_realms", realm_id, list("orders" = 1, "points_spent" = MATTHIOS_SMUGGLER_COST))
 	to_chat(user, span_notice("Контрабандисты прибыли. До отплытия товары доступны без ограничений, после останутся запасы. Потрачено [MATTHIOS_SMUGGLER_COST] очков братства."))
 	log_admin("[user] ([user.ckey]) called a smuggler ship from [realm.name] for [MATTHIOS_SMUGGLER_COST] Matthios points")
 	return TRUE
@@ -918,6 +1887,7 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 /obj/structure/fluff/statue/matthios/ui_interact(mob/user, datum/tgui/ui)
 	if(!can_use_liberty(user))
 		return
+	liberty_record_interaction(user)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "IdolOfLiberty", name)
@@ -949,14 +1919,17 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 	var/blockade_used = !!blockade_reason
 	if(SSeconomy && !blockade_used)
 		for(var/subroute in SSeconomy.get_blockade_candidates())
-			routes += list(list("key" = "[subroute]", "name" = get_subroute_name(subroute), "regions" = get_subroute_region_names(subroute)))
+			if(matthios_racket_reserved(subroute))
+				continue
+			var/list/quote = matthios_blockade_income_quote(subroute, ECONOMY_DAY)
+			routes += list(list("key" = "[subroute]", "name" = get_subroute_name(subroute), "regions" = get_subroute_region_names(subroute), "estimate" = quote["total"]))
 	var/list/market = liberty_market_rows()
 	var/list/available_regions = list()
 	for(var/list/row as anything in market)
 		available_regions[row["region"]] = TRUE
 	var/list/realms = list()
 	var/list/market_regions = list()
-	var/smuggler_used = GLOB.matthios_last_smuggler_day == ECONOMY_DAY
+	var/smuggler_used = GLOB.matthios_last_smuggler_day == MATTHIOS_RACKET_DAY
 	if(SSmerchant_trade && SSmerchant)
 		for(var/id in SSmerchant_trade.realms)
 			var/datum/foreign_realm/realm = SSmerchant_trade.realms[id]
@@ -987,9 +1960,13 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 		"blockade_cost" = MATTHIOS_BLOCKADE_COST,
 		"smuggler_cost" = MATTHIOS_SMUGGLER_COST,
 		"blockade_used" = blockade_used,
+		"blockade_income" = matthios_blockade_income_ui_data(H.mind),
 		"blockade_reason" = blockade_reason,
 		"blockades_remaining" = max(0, MATTHIOS_BLOCKADE_LIMIT - GLOB.matthios_blockades_ordered),
 		"smuggler_used" = smuggler_used,
+		"racket" = matthios_racket_ui_data(H.mind),
+		"defense_contracts" = matthios_defense_ui_data(),
+		"revolution" = matthios_revolution_ui(H),
 	)
 
 /obj/structure/fluff/statue/matthios/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -1011,8 +1988,22 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 			success = liberty_supplies(H, params["key"], params["price"])
 		if("blockade")
 			success = liberty_blockade(H, params["key"], params["price"])
+		if("blockade_join")
+			success = liberty_join_blockade(H, params["key"])
 		if("smuggler")
 			success = liberty_smuggler(H, params["key"], params["price"])
+		if("racket_contribute")
+			success = liberty_racket_contribute(H, params["key"], params["id"], params["amount"])
+		if("racket_withdraw")
+			success = liberty_racket_withdraw(H, params["key"], params["id"])
+		if("revolution_accept", "revolution_abandon")
+			if(istext(params["key"]))
+				var/datum/matthios_revolution_task/R = GLOB.matthios_revolution_tasks[params["key"]]
+				if(R && action == "revolution_accept")
+					success = R.accept(H)
+				else if(R && R.owner == H.mind)
+					R.close("abandoned")
+					success = TRUE
 		if("donate_credit")
 			success = liberty_donate_credit(H, params["amount"])
 		if("withdraw")
@@ -1020,6 +2011,7 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 			if(isnum(amount) && amount == round(amount) && amount > 0 && H.mind.matthios_credit >= amount)
 				H.mind.matthios_credit -= amount
 				budget2change(amount, custom_turf = get_turf(src))
+				ta_econ_record("idol_credit", "withdraw", list("count" = 1, "out" = amount))
 				success = TRUE
 		if("rename")
 			var/label = params["label"]
@@ -1046,3 +2038,9 @@ GLOBAL_LIST_EMPTY(matthios_market_stock)
 #undef MATTHIOS_COUNTERFEIT_AMOUNT
 #undef MATTHIOS_MIN_LISTED_VALUE
 #undef MATTHIOS_MARKET_PRICE_PERCENT
+#undef MATTHIOS_RACKET_COST
+#undef MATTHIOS_RACKET_PERSONAL_CAP
+#undef MATTHIOS_RACKET_RATE
+#undef MATTHIOS_RACKET_DURATION_DAYS
+#undef MATTHIOS_RACKET_TRIP_CAP
+#undef MATTHIOS_RACKET_DAY

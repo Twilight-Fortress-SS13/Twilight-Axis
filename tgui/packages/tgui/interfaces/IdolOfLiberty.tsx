@@ -42,6 +42,63 @@ type MarketRow = Supply & {
 
 type Destination = { key: string; name: string; regions?: string };
 type Tier = { favor: number; commission: number };
+type TradeIntelligence = {
+  has_history: BooleanLike;
+  caravans: number;
+  monetized_caravans: number;
+  revenue: number;
+  potential: number;
+  today_caravans: number;
+  today_revenue: number;
+  orders: number;
+  order_value: number;
+};
+
+type RacketRoute = Destination & {
+  id: number;
+  funded: number;
+  mine: number;
+  active: BooleanLike;
+  days_left: number;
+  multiplier: number;
+  intelligence: TradeIntelligence;
+  available: BooleanLike;
+};
+type RacketData = {
+  cost: number;
+  personal_cap: number;
+  invested: number;
+  personal_remaining: number;
+  duration_days: number;
+  routes: RacketRoute[];
+  rate: number;
+  cap: number;
+};
+type RevolutionRow = {
+  key: string;
+  kind: string;
+  name: string;
+  desc: string;
+  site: string;
+  points: number;
+  favor: number;
+  credit: number;
+  remaining: number;
+  exhausted: BooleanLike;
+  has_target: BooleanLike;
+  mine: BooleanLike;
+  busy: BooleanLike;
+  available: BooleanLike;
+  progress: number;
+  planted: BooleanLike;
+};
+type RevolutionData = {
+  open: BooleanLike;
+  minimum: number;
+  population: number;
+  discount: BooleanLike;
+  rows: RevolutionRow[];
+};
 type Data = {
   allowed: BooleanLike;
   label: string;
@@ -55,15 +112,30 @@ type Data = {
   market: MarketRow[];
   market_regions: Destination[];
   supplies: Supply[];
-  routes: Destination[];
+  routes: BlockadeDestination[];
   realms: Destination[];
   blockade_cost: number;
+  blockade_income: {
+    key: string;
+    name: string;
+    joined: BooleanLike;
+    members: number;
+    estimate: number;
+    share: number;
+    last: number;
+    total: number;
+  } | null;
   smuggler_cost: number;
   blockade_used: BooleanLike;
   blockade_reason: string | null;
   blockades_remaining: number;
   smuggler_used: BooleanLike;
+  racket: RacketData;
+  revolution: RevolutionData;
+  defense_contracts: { key: string; name: string; region: string; engaged: BooleanLike }[];
 };
+
+type BlockadeDestination = Destination & { estimate?: number };
 
 type Act = (action: string, params?: Record<string, unknown>) => void;
 type Tab = 'brotherhood' | 'market' | 'supplies' | 'operations' | 'account';
@@ -236,7 +308,7 @@ const Supplies = ({ data, act }: { data: Data; act: Act }) => (
   </Section>
 );
 
-const Operation = ({ title, desc, used, cost, points, rows, action, act, reason }: { title: string; desc: string; used: BooleanLike; reason?: string | null; cost: number; points: number; rows: Destination[]; action: 'blockade' | 'smuggler'; act: Act }) => (
+const Operation = ({ title, desc, used, cost, points, rows, action, act, reason }: { title: string; desc: string; used: BooleanLike; reason?: string | null; cost: number; points: number; rows: BlockadeDestination[]; action: 'blockade' | 'smuggler'; act: Act }) => (
   <Section title={title}>
     <Box mb={1}>{desc}</Box>
     <Box bold color="#e0bf83" mb={1}>Стоимость: {fmt(cost)} очков братства</Box>
@@ -247,7 +319,13 @@ const Operation = ({ title, desc, used, cost, points, rows, action, act, reason 
         {rows.map((row) => (
           <Box key={row.key} style={rowStyle}>
             <Stack align="center">
-              <Stack.Item grow><Box bold>{row.name}</Box>{!!row.regions && <Box color="label">{row.regions}</Box>}</Stack.Item>
+              <Stack.Item grow>
+                <Box bold>{row.name}</Box>
+                {!!row.regions && <Box color="label">{row.regions}</Box>}
+                {action === 'blockade' && row.estimate !== undefined && (
+                  <Box color="#e0bf83">Потенциальный доход за день: {money(row.estimate)}</Box>
+                )}
+              </Stack.Item>
               <Stack.Item><Button.Confirm disabled={points < cost} onClick={() => act(action, { key: row.key, price: cost })}>{action === 'blockade' ? 'Перекрыть путь' : 'Вызвать корабль'}</Button.Confirm></Stack.Item>
             </Stack>
           </Box>
@@ -256,6 +334,155 @@ const Operation = ({ title, desc, used, cost, points, rows, action, act, reason 
     )}
   </Section>
 );
+
+const RacketRow = ({
+  row, racket, credit, act,
+}: { row: RacketRoute; racket: RacketData; credit: number; act: Act }) => {
+  const [amount, setAmount] = useState('');
+  const qty = Number(amount);
+  const remaining = Math.max(0, racket.cost - row.funded);
+  const maximum = Math.max(0, Math.min(credit, remaining, racket.personal_remaining));
+  const valid = !!row.available && /^\d+$/.test(amount)
+    && Number.isSafeInteger(qty) && qty > 0 && qty <= maximum;
+  const intel = row.intelligence;
+  const forecastStake = (row.mine + (row.available ? (valid ? qty : maximum) : 0))
+    || racket.personal_cap;
+  const forecastProfit = Math.floor(intel.potential * forecastStake / racket.cost) - forecastStake;
+  const averageRevenue = intel.caravans ? Math.round(intel.revenue / intel.caravans) : 0;
+  const breakEven = intel.potential > 0
+    ? Math.ceil(racket.cost * intel.caravans / intel.potential)
+    : 0;
+  const contribute = () => {
+    act('racket_contribute', { key: row.key, id: row.id, amount: qty });
+    setAmount('');
+  };
+  return (
+    <Box style={rowStyle}>
+      <Box bold>{row.name} - ставка {racket.rate * row.multiplier}% (×{row.multiplier})</Box>
+      <Box color="label">{row.regions}</Box>
+      <Box mt={1}>
+        <Box>Доступных публичных заказов: {fmt(intel.orders)} на {money(intel.order_value)}</Box>
+        <Box>Сегодня вернулось: {fmt(intel.today_caravans)}; выручка: {money(intel.today_revenue)}</Box>
+        {!!intel.has_history ? (
+          <>
+            <Box>Вчера вернулось: {fmt(intel.caravans)} (с выручкой: {fmt(intel.monetized_caravans)})</Box>
+            <Box>Выручка: {money(intel.revenue)}; в среднем: {money(averageRevenue)} за караван</Box>
+            <Box>Возможная пошлина за прошлый день: {money(intel.potential)}</Box>
+            <Box bold color={forecastProfit > 0 ? 'good' : forecastProfit < 0 ? 'bad' : 'label'}>
+              Оценка чистого дохода при взносе {money(forecastStake)}: {forecastProfit > 0 ? '+' : ''}{money(forecastProfit)}
+            </Box>
+            <Box color="label">
+              {breakEven > 0
+                ? `Окупаемость при вчерашней доходности: около ${fmt(breakEven)} караванов.`
+                : 'При вчерашнем обороте пошлина не окупилась бы.'}
+            </Box>
+          </>
+        ) : (
+          <Box color="label">История появится после первого рассвета.</Box>
+        )}
+      </Box>
+      <Box color="#e0bf83" mt={1}>Собрано: {money(row.funded)} / {money(racket.cost)}</Box>
+      {!!row.mine && (
+        <Box>Ваш взнос: {money(row.mine)} ({fmt(row.mine / racket.cost * 100)}%)</Box>
+      )}
+      {!!row.active ? (
+        <NoticeBox>Вольная пошлина действует. Осталось торговых дней: {row.days_left}. Операция может быть прервана контрактом.</NoticeBox>
+      ) : remaining === 0 ? (
+        <NoticeBox>Сбор завершен. Операция начнется на рассвете.</NoticeBox>
+      ) : (
+        <>
+          {!!row.available && maximum > 0 && (
+            <Stack align="center" mt={1}>
+              <Stack.Item grow>
+                <Input fluid value={amount} placeholder="Сумма взноса" onChange={setAmount} />
+              </Stack.Item>
+              <Stack.Item>
+                <Button onClick={() => setAmount(String(maximum))}>Максимум</Button>
+              </Stack.Item>
+              <Stack.Item>
+                <Button.Confirm disabled={!valid} onClick={contribute}>
+                  {row.id ? 'Внести' : 'Начать сбор'}
+                </Button.Confirm>
+              </Stack.Item>
+            </Stack>
+          )}
+          {!!row.mine && (
+            <Button.Confirm mt={1} onClick={() => act('racket_withdraw', { key: row.key, id: row.id })}>
+              Вернуть свой взнос
+            </Button.Confirm>
+          )}
+        </>
+      )}
+    </Box>
+  );
+};
+
+const Racket = ({ data, act }: { data: Data; act: Act }) => {
+  const racket = data.racket;
+  return (
+    <Section title="Вольная пошлина">
+      <Box mb={1}>
+        Доход от караванов на выбранном пути: {racket.rate}% выручки за уровень угрозы,
+        не более {money(racket.cap)} за караван суммарно по всем операциям. Казна сохраняет всю выручку.
+        Взносы с личного счета распределяют доход пропорционально долям.
+        Срок операции: {racket.duration_days} торговый день. Незавершенный сбор возвращается на рассвете.
+      </Box>
+      <Box color="label" mb={1}>
+        Разведка учитывает вернувшиеся караваны и публичные заказы. Оценка использует вчерашние рейсы и текущую ставку; общий лимит выплат между направлениями может снизить доход.
+      </Box>
+      <Box bold color="#e0bf83">
+        Лимит вложений за торговый день: {money(racket.invested)} / {money(racket.personal_cap)}
+      </Box>
+      <Box mb={1}>Доступно для новых вложений: {money(racket.personal_remaining)}. Лимит обновляется на рассвете. Возврат взноса за текущий день восстанавливает его остаток.</Box>
+      {!racket.personal_remaining && <NoticeBox>Личный лимит вложений на сегодня исчерпан.</NoticeBox>}
+      {!racket.routes.length && <NoticeBox>Нет доступных направлений.</NoticeBox>}
+      {racket.routes.map((row) => (
+        <RacketRow key={row.key + ':' + row.id} row={row} racket={racket} credit={data.credit} act={act} />
+      ))}
+    </Section>
+  );
+};
+
+const Revolution = ({ data, act }: { data: Data; act: Act }) => {
+  const revolution = data.revolution;
+  if (!revolution.open && !revolution.rows.length) return null;
+  return (
+    <Section title={revolution.open ? "Революционные поручения" : "Текущее поручение"}>
+      {!!revolution.discount && <NoticeBox>Знамя революции: дополнительная скидка на черном рынке 5 процентных пунктов.</NoticeBox>}
+      {revolution.rows.map((row) => (
+        <Box key={row.key} style={rowStyle}>
+          <Box bold>{row.name}</Box>
+          <Box>{row.desc}</Box>
+          {!!row.mine && !!row.site && <Box color="#e0bf83">Место: {row.site}</Box>}
+          <Box color="label">Награда: {fmt(row.points)} очк. братства, {fmt(row.favor)} благосклонности, {money(row.credit)} лично.</Box>
+          <Box color="label">Осталось за раунд: {row.remaining}</Box>
+          {row.exhausted ? (
+            <Box color="label">Лимит попыток исчерпан.</Box>
+          ) : !row.remaining ? (
+            <Box color="label">Лимит исчерпан.</Box>
+          ) : row.mine ? (
+            <>
+              <Box color="good">{row.planted ? 'Знамя установлено. Уничтожьте ополченцев.' : 'Поручение принято'}</Box>
+              {row.kind === 'gifts' && <Box>Подарки: {row.progress} / 2</Box>}
+              {row.kind === 'otava' && <Box>Разбросано нечистот: {row.progress} / 6</Box>}
+              {row.kind === 'windows' && <Box>Разбито окон: {row.progress} / 5</Box>}
+              {row.kind === 'sewage' && <Box>Добавлено канализационной воды: {row.progress} / 10</Box>}
+              {row.kind === 'banner' && !!row.planted && <Box>Ополченцы побеждены: {row.progress} / 8</Box>}
+              <Button.Confirm color="bad" onClick={() => act('revolution_abandon', { key: row.key })}>Отказаться</Button.Confirm>
+            </>
+          ) : row.busy ? (
+            <Box color="label">Поручение уже принято товарищем.</Box>
+          ) : (
+            <>
+              {!row.has_target && <Box color="label">Нет подходящей цели на карте.</Box>}
+              <Button disabled={!row.available} onClick={() => act('revolution_accept', { key: row.key })}>Принять</Button>
+            </>
+          )}
+        </Box>
+      ))}
+    </Section>
+  );
+};
 
 const Account = ({ data, act }: { data: Data; act: Act }) => {
   const [amount, setAmount] = useState('');
@@ -363,7 +590,35 @@ export const IdolOfLiberty = () => {
             {tab === 'market' && <Market data={data} act={act} />}
             {tab === 'supplies' && <Supplies data={data} act={act} />}
             {tab === 'operations' && <>
-              <Operation title="Блокада торгового пути" desc={`Братство перекроет выбранный торговый путь на следующем рассвете. Осталось блокад за раунд: ${data.blockades_remaining}.`} reason={data.blockade_reason} used={data.blockade_used} cost={data.blockade_cost} points={data.points} rows={data.routes} action="blockade" act={act} />
+              <Revolution data={data} act={act} />
+              {!!data.defense_contracts.length && (
+                <Section title="Угроза делам братства">
+                  <Box mb={1}>Враги взяли контракты на устранение наших операций. Старый компас может направить к месту появления противников.</Box>
+                  {data.defense_contracts.map((row) => (
+                    <Box key={row.key} mb={1} style={rowStyle}>
+                      <Box bold color="bad">{row.name}</Box>
+                      <Box>{row.region} · {row.engaged ? 'Бой начался' : 'Контракт взят, бой еще не начался'}</Box>
+                    </Box>
+                  ))}
+                </Section>
+              )}
+              <Racket data={data} act={act} />
+              {!!data.blockade_income && (
+                <Section title={`Доход блокады: ${data.blockade_income.name}`}>
+                  <Box>Прогноз до следующего рассвета: <Box inline bold color="#e0bf83">{money(data.blockade_income.estimate)}</Box></Box>
+                  <Box>Участников: {data.blockade_income.members}. Ваша примерная доля: {money(data.blockade_income.share)}</Box>
+                  <Box color="label" mb={1}>Последняя выплата: {money(data.blockade_income.last)}. Всего распределено: {money(data.blockade_income.total)}.</Box>
+                  <Button
+                    icon="coins"
+                    disabled={!!data.blockade_income.joined}
+                    onClick={() => act('blockade_join', { key: data.blockade_income?.key })}
+                  >
+                    {data.blockade_income.joined ? 'Вы получаете долю' : 'Получать долю'}
+                  </Button>
+                  <Box mt={1} color="label">Доли поступают на личный счет на рассвете, если блокада сохранилась. Прогноз меняется при выполнении заказов и изменении цен.</Box>
+                </Section>
+              )}
+              <Operation title="Блокада торгового пути" desc={`Братство перекроет выбранный торговый путь на следующем рассвете. Доход от оставшихся обычных заказов, дани и прибыльного импорта будет разделен между участниками. Осталось блокад за раунд: ${data.blockades_remaining}.`} reason={data.blockade_reason} used={data.blockade_used} cost={data.blockade_cost} points={data.points} rows={data.routes} action="blockade" act={act} />
               <Operation title="Корабль контрабандистов" desc="Вызовите отдельный корабль из выбранного региона. Пока корабль в порту, товары доступны без ограничений. После его отплытия остатки сохраняются до конца раунда." used={data.smuggler_used} cost={data.smuggler_cost} points={data.points} rows={data.realms} action="smuggler" act={act} />
             </>}
             {tab === 'account' && <Account data={data} act={act} />}

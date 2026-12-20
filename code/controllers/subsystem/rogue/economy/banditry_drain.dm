@@ -98,6 +98,7 @@
 			list(LEDGER_CROWN_EXP_BANDITRY, shortfall, 0),
 			list(LEDGER_CROWN_BANDITRY_DEBT, 0, shortfall),
 		))
+	ta_econ_record("banditry", "drain", list("assessed" = total_drain, "cash_burned" = burn_now, "debt_added" = shortfall)) // TA EDIT
 	record_round_statistic(STATS_BANDITRY_LOSSES, total_drain)
 	GLOB.azure_round_stats[STATS_BANDITRY_DEBT_OUTSTANDING] = SStreasury.banditry_debt
 	GLOB.azure_round_stats[STATS_BANDITRY_HOARD_OUTSTANDING] = total_banditry_hoard()

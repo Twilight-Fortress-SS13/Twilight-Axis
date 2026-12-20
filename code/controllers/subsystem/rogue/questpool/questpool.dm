@@ -388,12 +388,15 @@ SUBSYSTEM_DEF(questpool)
 	adjust_region_count(Q, 1)
 
 /datum/controller/subsystem/questpool/proc/record_issued(datum/quest/Q, count_generated = TRUE)
+	ta_econ_record("contract_postings", Q.source, list("posted" = 1, "new" = (count_generated ? 1 : 0), "replacements" = (count_generated ? 0 : 1))) // TA EDIT
 	if(count_generated)
 		record_round_statistic(STATS_CONTRACTS_GENERATED)
 		record_source_statistic(Q, CONTRACT_STAT_POSTED)
 	record_contract_stat(Q, CONTRACT_STAT_POSTED)
 
 /datum/controller/subsystem/questpool/proc/issue_player_quest(type, source, datum/threat_region/TR, area/override_destination, in_hands = FALSE, mob/living/carbon/human/issuer = null, proclaimed = FALSE)
+	if(source == QUEST_SOURCE_DEFENSE && TR && matthios_toll_reissue_time(type, TR.region_name) > 0) // TA EDIT
+		return null // TA EDIT
 	if(in_hands && !issuer)
 		return null
 	var/datum/quest/Q = create_issued_quest(type, source, issuer)
@@ -405,6 +408,7 @@ SUBSYSTEM_DEF(questpool)
 	var/obj/effect/landmark/quest_spawner/landmark = place_quest(Q, TR)
 	if(!landmark)
 		return null
+	Q.matthios_tag_tolls() // TA EDIT
 	if(in_hands)
 		if(!Q.materialize(landmark))
 			qdel(Q)
@@ -422,7 +426,7 @@ SUBSYSTEM_DEF(questpool)
 /datum/controller/subsystem/questpool/proc/issue_blockade_defense_quest(datum/blockade/B, mob/living/carbon/human/steward, proclaimed = FALSE)
 	if(!B || !steward)
 		return null
-	if(B.has_active_scroll())
+	if(B.has_active_scroll() || (B.matthios_ordered && B.matthios_intercepted_until > world.time)) // TA EDIT
 		return null
 	var/datum/threat_region/TR = B.get_threat_region()
 	if(!TR)
@@ -431,6 +435,7 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q)
 		return null
 	Q.blockade_ref = WEAKREF(B)
+	Q.matthios_blockade_contract = B.matthios_ordered // TA EDIT
 	Q.base_reward = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
 	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	if(!place_quest(Q, TR))

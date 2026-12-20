@@ -234,6 +234,10 @@
 		to_chat(steward, span_warning("That region does not host contracts of this sort."))
 		return
 
+	var/intercept_wait = matthios_toll_reissue_time(chosen_type, chosen_region.region_name) // TA EDIT START
+	if(intercept_wait > 0)
+		to_chat(steward, span_warning("Контракт перехвачен. Повторный заказ через [ceil(intercept_wait / (1 SECONDS))] сек."))
+		return // TA EDIT END
 	if(!draw_commission_funds(draws, "Defense contract ([chosen_type] in [chosen_region.region_name])"))
 		to_chat(steward, span_warning("The payment didn't go through."))
 		return
@@ -280,6 +284,9 @@
 	if(chosen.has_active_scroll())
 		to_chat(steward, span_warning("A scroll is already in circulation for that blockade."))
 		return
+	if(chosen.matthios_ordered && chosen.matthios_intercepted_until > world.time) // TA EDIT START
+		to_chat(steward, span_warning("Контракт перехвачен. Повторный заказ через [ceil((chosen.matthios_intercepted_until - world.time) / (1 SECONDS))] сек."))
+		return // TA EDIT END
 	if(!draw_commission_funds(draws, "Blockade defense scroll ([region_name])"))
 		to_chat(steward, span_warning("The payment didn't go through."))
 		return
