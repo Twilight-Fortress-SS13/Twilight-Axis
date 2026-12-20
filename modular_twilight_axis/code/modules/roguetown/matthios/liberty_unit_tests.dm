@@ -1,6 +1,11 @@
+/datum/unit_test/proc/matthios_allocate_datum(datum_type)
+	var/datum/instance = new datum_type()
+	allocated += instance
+	return instance
+
 /datum/unit_test/ta_matthios_defense_compass/Run()
-	var/datum/quest/kill/raid/Q = allocate(/datum/quest/kill/raid)
-	var/datum/matthios_racket/R = allocate(/datum/matthios_racket)
+	var/datum/quest/kill/raid/Q = matthios_allocate_datum(/datum/quest/kill/raid)
+	var/datum/matthios_racket/R = matthios_allocate_datum(/datum/matthios_racket)
 	var/obj/effect/landmark/quest_spawner/generic/landmark = allocate(/obj/effect/landmark/quest_spawner/generic)
 	var/mob/living/carbon/human/H = allocate(/mob/living/carbon/human)
 	var/obj/item/old_compass/C = allocate(/obj/item/old_compass)
@@ -63,8 +68,8 @@
 	TEST_ASSERT_NULL(H.mind.special_items["old compass"], "Claimed compass granted again by conversion")
 
 /datum/unit_test/ta_matthios_contract_interception/Run()
-	var/datum/quest/kill/raid/Q = allocate(/datum/quest/kill/raid)
-	var/datum/matthios_racket/R = allocate(/datum/matthios_racket)
+	var/datum/quest/kill/raid/Q = matthios_allocate_datum(/datum/quest/kill/raid)
+	var/datum/matthios_racket/R = matthios_allocate_datum(/datum/matthios_racket)
 	R.id = 41
 	R.subroute = /datum/trade_subroute/rossan_coast
 	R.started_day = matthios_intercept_day()
@@ -114,7 +119,7 @@
 	TEST_ASSERT_EQUAL(matthios_contract_favor(2000), 200, "Stolen contract favor incorrectly capped")
 
 /datum/unit_test/ta_matthios_contract_surrender_parties/Run()
-	var/datum/quest/kill/raid/Q = allocate(/datum/quest/kill/raid)
+	var/datum/quest/kill/raid/Q = matthios_allocate_datum(/datum/quest/kill/raid)
 	var/mob/living/carbon/human/bearer = allocate(/mob/living/carbon/human)
 	var/mob/living/carbon/human/receiver = allocate(/mob/living/carbon/human)
 	var/mob/living/carbon/human/stranger = allocate(/mob/living/carbon/human)
@@ -142,19 +147,19 @@
 	H.set_patron(/datum/patron/godless)
 	var/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/cross = allocate(/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios)
 	H.equip_to_slot(cross, SLOT_NECK, TRUE)
-	var/datum/quest/kill/raid/Q = allocate(/datum/quest/kill/raid)
+	var/datum/quest/kill/raid/Q = matthios_allocate_datum(/datum/quest/kill/raid)
 	Q.matthios_toll_ids = list(41)
 	TEST_ASSERT(!Q.matthios_neutral_to(H), "Non-follower wearing a cross gained immunity")
 	H.set_patron(/datum/patron/inhumen/matthios)
 	TEST_ASSERT(Q.matthios_neutral_to(H), "Follower wearing a cross not recognized")
-	var/datum/quest/kill/raid/ordinary = allocate(/datum/quest/kill/raid)
+	var/datum/quest/kill/raid/ordinary = matthios_allocate_datum(/datum/quest/kill/raid)
 	TEST_ASSERT(!ordinary.matthios_neutral_to(H), "Ordinary contract became neutral")
 	H.dropItemToGround(cross)
 	TEST_ASSERT(!Q.matthios_neutral_to(H), "Follower without equipped cross gained immunity")
 	H.equip_to_slot(cross, SLOT_NECK, TRUE)
 	Q.matthios_record_aggressor(H)
 	TEST_ASSERT(!Q.matthios_neutral_to(H), "Attacker retained immunity")
-	var/datum/quest/kill/blockade_defense/B = allocate(/datum/quest/kill/blockade_defense)
+	var/datum/quest/kill/blockade_defense/B = matthios_allocate_datum(/datum/quest/kill/blockade_defense)
 	TEST_ASSERT(!B.matthios_neutral_to(H), "Ordinary blockade became neutral")
 	B.matthios_blockade_contract = TRUE
 	TEST_ASSERT(B.matthios_neutral_to(H), "Matthios blockade failed to recognize follower")
@@ -234,7 +239,7 @@
 	var/mob/living/carbon/human/bandit = allocate(/mob/living/carbon/human)
 	bandit.set_species(/datum/species/human/northern)
 	bandit.mind_initialize()
-	var/datum/antagonist/bandit/B = allocate(/datum/antagonist/bandit)
+	var/datum/antagonist/bandit/B = matthios_allocate_datum(/datum/antagonist/bandit)
 	B.owner = bandit.mind
 	LAZYADD(bandit.mind.antag_datums, B)
 	var/obj/structure/fluff/statue/matthios/idol = allocate(/obj/structure/fluff/statue/matthios)
@@ -437,24 +442,24 @@
 	TEST_ASSERT_EQUAL(first + second + third, 1000, "Rounding lost blockade income")
 	TEST_ASSERT_EQUAL(matthios_blockade_income_share(0, 3, 1), 0, "Zero revenue created payment")
 	TEST_ASSERT_EQUAL(matthios_blockade_income_share(1000, 0, 1), 0, "Paid an empty roster")
-	var/datum/economic_region/ER = allocate(/datum/economic_region)
+	var/datum/economic_region/ER = matthios_allocate_datum(/datum/economic_region)
 	ER.region_id = "ta_blockade_test"
 	ER.subroute = /datum/trade_subroute/rossan_coast
-	var/datum/economic_region/other = allocate(/datum/economic_region)
+	var/datum/economic_region/other = matthios_allocate_datum(/datum/economic_region)
 	other.region_id = "ta_blockade_other"
 	other.subroute = /datum/trade_subroute/eastern_shores
-	var/datum/standing_order/request/O = allocate(/datum/standing_order/request)
+	var/datum/standing_order/request/O = matthios_allocate_datum(/datum/standing_order/request)
 	O.region_id = ER.region_id
 	O.required_items[TRADE_GOOD_WOOD] = 2
 	O.day_issued = 1
 	O.day_expires = 3
-	var/datum/standing_order/request/petition = allocate(/datum/standing_order/request)
+	var/datum/standing_order/request/petition = matthios_allocate_datum(/datum/standing_order/request)
 	petition.region_id = ER.region_id
 	petition.required_items[TRADE_GOOD_WOOD] = 100
 	petition.day_issued = 1
 	petition.day_expires = 3
 	petition.petitioned = TRUE
-	var/datum/standing_order/request/unrelated = allocate(/datum/standing_order/request)
+	var/datum/standing_order/request/unrelated = matthios_allocate_datum(/datum/standing_order/request)
 	unrelated.region_id = other.region_id
 	unrelated.required_items[TRADE_GOOD_WOOD] = 100
 	unrelated.day_issued = 1
@@ -491,7 +496,7 @@
 	var/old_state = SSticker.current_state
 	var/list/old_stats = GLOB.azure_round_stats
 	var/list/old_metrics = GLOB.ta_econ_metrics
-	var/datum/caravan_trip/trip = allocate(/datum/caravan_trip)
+	var/datum/caravan_trip/trip = matthios_allocate_datum(/datum/caravan_trip)
 	trip.matthios_racket_operations = list(list("id" = -1, "request" = TRUE, "multiplier" = 1))
 	GLOB.azure_round_stats = list()
 	GLOB.ta_econ_metrics = list()
@@ -539,11 +544,11 @@
 	TEST_ASSERT(!repeated, "Failed blockade was refunded twice")
 
 /datum/unit_test/ta_matthios_blockade_tribute_once/Run()
-	var/datum/economic_region/ER = allocate(/datum/economic_region)
+	var/datum/economic_region/ER = matthios_allocate_datum(/datum/economic_region)
 	ER.region_id = "ta_blockade_tribute"
 	ER.subroute = /datum/trade_subroute/rossan_coast
 	ER.tribute_goods = list(TRADE_GOOD_WOOD)
-	var/datum/roguestock/stockpile/wood/wood = allocate(/datum/roguestock/stockpile/wood)
+	var/datum/roguestock/stockpile/wood/wood = matthios_allocate_datum(/datum/roguestock/stockpile/wood)
 	var/list/old_regions = GLOB.economic_regions
 	var/list/old_orders = GLOB.standing_order_pool
 	var/list/old_offers = GLOB.region_offer_pool
@@ -580,7 +585,7 @@
 	shares[first] = 250
 	shares[second] = 150
 	shares[third] = 100
-	var/datum/caravan_trip/trip = allocate(/datum/caravan_trip)
+	var/datum/caravan_trip/trip = matthios_allocate_datum(/datum/caravan_trip)
 	trip.matthios_racket_operations = list(list("id" = -1, "request" = TRUE, "multiplier" = 3, "shares" = shares, "subroute" = /datum/trade_subroute/rossan_coast))
 	var/old_state = SSticker.current_state
 	var/list/old_stats = GLOB.azure_round_stats

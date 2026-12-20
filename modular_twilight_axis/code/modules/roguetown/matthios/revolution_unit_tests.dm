@@ -8,7 +8,7 @@
 		TEST_ASSERT(R.points > 0 && R.favor > 0 && R.credit > 0, "Invalid reward")
 		TEST_ASSERT(R.limit > 0, "Invalid task limit")
 	TEST_ASSERT_EQUAL(length(keys), 10, "Unexpected number of revolutionary tasks")
-	var/datum/matthios_revolution_task/statue/S = allocate(/datum/matthios_revolution_task/statue)
+	var/datum/matthios_revolution_task/statue/S = matthios_allocate_datum(/datum/matthios_revolution_task/statue)
 	TEST_ASSERT_EQUAL(S.target_type, /obj/structure/fluff/statue/astrata, "Incorrect statue type")
 	TEST_ASSERT_EQUAL(length(S.area_types), 1, "Statue task must be restricted to churches")
 	TEST_ASSERT(/area/rogue/indoors/town/church in S.area_types, "Missing church restriction")
@@ -52,10 +52,10 @@
 
 /datum/unit_test/ta_matthios_revolution_gift_type/Run()
 	var/obj/item/matthios_revolution_tool/gifts/G = allocate(/obj/item/matthios_revolution_tool/gifts)
-	var/datum/supply_pack/rogue/Things/goldenapple/P = allocate(/datum/supply_pack/rogue/Things/goldenapple)
+	var/datum/supply_pack/rogue/Things/goldenapple/P = matthios_allocate_datum(/datum/supply_pack/rogue/Things/goldenapple)
 	TEST_ASSERT_EQUAL(G.gift_type, /obj/item/reagent_containers/food/snacks/grown/apple/gold, "Wrong gift")
 	TEST_ASSERT(G.gift_type in P.contains, "Revolutionary gift differs from idol supply")
-	var/datum/matthios_revolution_task/gifts/R = allocate(/datum/matthios_revolution_task/gifts)
+	var/datum/matthios_revolution_task/gifts/R = matthios_allocate_datum(/datum/matthios_revolution_task/gifts)
 	var/mob/living/carbon/human/H = allocate(/mob/living/carbon/human)
 	H.set_species(/datum/species/human/northern)
 	H.mind_initialize()
@@ -81,7 +81,7 @@
 	TEST_ASSERT(!R.eligible_recipient(recipient), "One recipient can count twice in the same assignment")
 	TEST_ASSERT(!G.consume_gift(H, recipient), "Repeat recipient consumed another gift")
 	TEST_ASSERT(!(locate(/obj/item/reagent_containers/food/snacks/grown/apple/gold) in recipient.contents), "Gift created a transferable apple")
-	var/datum/matthios_revolution_task/gifts/other = allocate(/datum/matthios_revolution_task/gifts)
+	var/datum/matthios_revolution_task/gifts/other = matthios_allocate_datum(/datum/matthios_revolution_task/gifts)
 	other.owner = H.mind
 	R.close("abandoned")
 	var/already_received = other.previous_recipient(recipient)
@@ -93,14 +93,14 @@
 	other.owner = null
 	R.owner = null
 	G.assignment = null
-	var/datum/matthios_revolution_task/laws/L = allocate(/datum/matthios_revolution_task/laws)
-	var/datum/matthios_revolution_task/church/C = allocate(/datum/matthios_revolution_task/church)
+	var/datum/matthios_revolution_task/laws/L = matthios_allocate_datum(/datum/matthios_revolution_task/laws)
+	var/datum/matthios_revolution_task/church/C = matthios_allocate_datum(/datum/matthios_revolution_task/church)
 	TEST_ASSERT_EQUAL(L.book_type, /obj/item/book/rogue/law, "Law book must reuse an existing type")
 	TEST_ASSERT_EQUAL(C.book_type, /obj/item/book/rogue/bookofpriests, "Church book must reuse an existing type")
 
 
 /datum/unit_test/ta_matthios_revolution_otava/Run()
-	var/datum/matthios_revolution_task/otava/R = allocate(/datum/matthios_revolution_task/otava)
+	var/datum/matthios_revolution_task/otava/R = matthios_allocate_datum(/datum/matthios_revolution_task/otava)
 	TEST_ASSERT_EQUAL(length(R.poo_items), 0, "Unaccepted assignment has issued items")
 	var/obj/item/storage/belt/rogue/pouch/revolution_filth/B = allocate(/obj/item/storage/belt/rogue/pouch/revolution_filth)
 	var/obj/item/storage/belt/rogue/pouch/ordinary = allocate(/obj/item/storage/belt/rogue/pouch)
@@ -129,14 +129,14 @@
 	TEST_ASSERT(!C.is_exposed(), "Stored nightsoil must not emit a smell")
 	P.forceMove(run_loc_floor_bottom_left)
 	TEST_ASSERT(C.is_exposed(), "Dropped nightsoil must emit a smell again")
-	var/datum/stressevent/matthios_nightsoil_stench/E = allocate(/datum/stressevent/matthios_nightsoil_stench)
+	var/datum/stressevent/matthios_nightsoil_stench/E = matthios_allocate_datum(/datum/stressevent/matthios_nightsoil_stench)
 	TEST_ASSERT_EQUAL(E.max_stacks, 1, "Nearby portions must not stack stress")
 
 /datum/unit_test/ta_matthios_revolution_banner_progress/Run()
 	var/obj/structure/matthios_revolution_banner/B = allocate(/obj/structure/matthios_revolution_banner)
 	TEST_ASSERT_EQUAL(B.layer, ABOVE_ALL_MOB_LAYER, "Planted banner must render above mobs")
 	TEST_ASSERT_EQUAL(B.plane, GAME_PLANE_UPPER, "Planted banner must use the upper game plane like statues")
-	var/datum/matthios_revolution_task/banner/R = allocate(/datum/matthios_revolution_task/banner)
+	var/datum/matthios_revolution_task/banner/R = matthios_allocate_datum(/datum/matthios_revolution_task/banner)
 	B.assignment = R
 	R.banner = B
 	var/mob/living/carbon/human/G = allocate(/mob/living/carbon/human)
@@ -186,8 +186,8 @@
 	B.placements = 1
 	TEST_ASSERT(B.is_exhausted(), "Failed banner does not consume its slot")
 	TEST_ASSERT_EQUAL(B2.remaining_count(), 1, "Failed banner consumes another slot")
-	var/datum/matthios_revolution_task/statue/S = allocate(/datum/matthios_revolution_task/statue)
-	var/datum/matthios_revolution_task/otava/O = allocate(/datum/matthios_revolution_task/otava)
+	var/datum/matthios_revolution_task/statue/S = matthios_allocate_datum(/datum/matthios_revolution_task/statue)
+	var/datum/matthios_revolution_task/otava/O = matthios_allocate_datum(/datum/matthios_revolution_task/otava)
 	TEST_ASSERT_EQUAL(S.points, 1100, "Incorrect statue brotherhood reward")
 	TEST_ASSERT_EQUAL(S.favor, 1100, "Incorrect statue favor reward")
 	TEST_ASSERT_EQUAL(S.credit, 800, "Incorrect statue personal reward")
@@ -210,12 +210,12 @@
 	var/obj/structure/ritualcircle/matthios/R = allocate(/obj/structure/ritualcircle/matthios)
 	TEST_ASSERT_EQUAL(R.type, /obj/structure/ritualcircle/matthios, "The original ritual rune must be used")
 	TEST_ASSERT_EQUAL(R.layer, BELOW_OBJ_LAYER, "The ritual rune must remain on the floor")
-	var/datum/stressevent/matthios_revolution_rune/E = allocate(/datum/stressevent/matthios_revolution_rune)
+	var/datum/stressevent/matthios_revolution_rune/E = matthios_allocate_datum(/datum/stressevent/matthios_revolution_rune)
 	TEST_ASSERT_EQUAL(E.max_stacks, 1, "The rune mood effect must not stack")
 
 /datum/unit_test/ta_matthios_revolution_sabotage_tasks/Run()
-	var/datum/matthios_revolution_task/windows/W = allocate(/datum/matthios_revolution_task/windows)
-	var/datum/matthios_revolution_task/sewage/S = allocate(/datum/matthios_revolution_task/sewage)
+	var/datum/matthios_revolution_task/windows/W = matthios_allocate_datum(/datum/matthios_revolution_task/windows)
+	var/datum/matthios_revolution_task/sewage/S = matthios_allocate_datum(/datum/matthios_revolution_task/sewage)
 	TEST_ASSERT_EQUAL(W.limit, 3, "Window assignment has incorrect round limit")
 	TEST_ASSERT_EQUAL(S.limit, 1, "Sewage assignment has incorrect round limit")
 	TEST_ASSERT_NULL(W.tool_type, "Window assignment must not issue tools")
@@ -229,7 +229,7 @@
 	TEST_ASSERT(!S.can_offer(), "Sewage assignment exceeded its round limit")
 
 /datum/unit_test/ta_matthios_revolution_supply_retention/Run()
-	var/datum/matthios_revolution_task/laws/L = allocate(/datum/matthios_revolution_task/laws)
+	var/datum/matthios_revolution_task/laws/L = matthios_allocate_datum(/datum/matthios_revolution_task/laws)
 	var/obj/item/flint/F = allocate(/obj/item/flint)
 	TEST_ASSERT_EQUAL(L.tool_type, /obj/item/flint, "Book assignment must issue an ordinary flint")
 	L.tool = F
@@ -240,7 +240,7 @@
 	L.tool = cancelled_flint
 	L.close("abandoned")
 	TEST_ASSERT(QDELETED(cancelled_flint), "Cancelled book assignment kept its flint")
-	var/datum/matthios_revolution_task/otava/O = allocate(/datum/matthios_revolution_task/otava)
+	var/datum/matthios_revolution_task/otava/O = matthios_allocate_datum(/datum/matthios_revolution_task/otava)
 	var/obj/item/storage/belt/rogue/pouch/revolution_filth/B = allocate(/obj/item/storage/belt/rogue/pouch/revolution_filth)
 	O.poo_bag = B
 	O.close("completed")
@@ -254,8 +254,8 @@
 /datum/unit_test/ta_matthios_revolution_active_below_population/Run()
 	var/mob/living/carbon/human/H = allocate(/mob/living/carbon/human)
 	H.mind_initialize()
-	var/datum/matthios_revolution_task/gifts/R = allocate(/datum/matthios_revolution_task/gifts)
-	var/datum/matthios_revolution_task/banner/B = allocate(/datum/matthios_revolution_task/banner)
+	var/datum/matthios_revolution_task/gifts/R = matthios_allocate_datum(/datum/matthios_revolution_task/gifts)
+	var/datum/matthios_revolution_task/banner/B = matthios_allocate_datum(/datum/matthios_revolution_task/banner)
 	R.owner = H.mind
 	var/old_minimum = GLOB.matthios_revolution_min_population
 	var/old_unlocked = GLOB.matthios_revolution_unlocked
@@ -290,7 +290,7 @@
 	TEST_ASSERT(row["mine"] && !row["available"], "Accepted assignment lost its ownership or allowed another task")
 
 /datum/unit_test/ta_matthios_revolution_book_burn/Run()
-	var/datum/matthios_revolution_task/laws/R = allocate(/datum/matthios_revolution_task/laws)
+	var/datum/matthios_revolution_task/laws/R = matthios_allocate_datum(/datum/matthios_revolution_task/laws)
 	var/obj/item/book/rogue/law/B = allocate(/obj/item/book/rogue/law)
 	var/obj/item/book/rogue/law/unrelated = allocate(/obj/item/book/rogue/law)
 	var/mob/living/carbon/human/H = allocate(/mob/living/carbon/human)
@@ -311,7 +311,7 @@
 	H.set_species(/datum/species/human/northern)
 	H.mind_initialize()
 	H.set_patron(/datum/patron/inhumen/matthios)
-	var/datum/matthios_revolution_task/gifts/R = allocate(/datum/matthios_revolution_task/gifts)
+	var/datum/matthios_revolution_task/gifts/R = matthios_allocate_datum(/datum/matthios_revolution_task/gifts)
 	R.owner = H.mind
 	H.last_logout_time = 1
 	TEST_ASSERT(!R.owner_ssd_expired(H, 15 MINUTES), "SSD cancellation happened too early")
@@ -362,7 +362,7 @@
 	H.set_species(/datum/species/human/northern)
 	H.mind_initialize()
 	H.set_patron(/datum/patron/inhumen/matthios)
-	var/datum/matthios_revolution_task/R = allocate(/datum/matthios_revolution_task)
+	var/datum/matthios_revolution_task/R = matthios_allocate_datum(/datum/matthios_revolution_task)
 	var/obj/item/book/rogue/law/B = allocate(/obj/item/book/rogue/law)
 	var/area/A = get_area(B)
 	TEST_ASSERT(A, "Book fire fixture has no area")
