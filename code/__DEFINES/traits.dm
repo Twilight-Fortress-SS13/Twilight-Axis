@@ -31,7 +31,7 @@
 #define TRAIT_VEGAN "Végétal" // ditto, but for meat, seafood, dairy, etc
 #define TRAIT_SANGUIVORE "Sanguivore"
 #define TRAIT_INSPIRING_MUSICIAN "Inspiring Musician" // unlocks bardic inspiration stuff
-#define TRAIT_VAQUERO "Prosessional musician" // TA EDIT
+#define TRAIT_VAQUERO "Professional musician" // TA EDIT
 #define TRAIT_SPELLCOCKBLOCK "Bewitched" //prevents spellcasting
 #define TRAIT_ANTIMAGIC	"Anti-Magic"
 #define TRAIT_PACIFISM	"Pacifism"
