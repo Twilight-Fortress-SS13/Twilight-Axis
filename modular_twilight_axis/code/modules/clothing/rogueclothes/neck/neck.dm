@@ -97,7 +97,6 @@
 	item_state = "zcross_blood"
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
-	smeltresult = /obj/item/ingot/darksteel
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel/Initialize()
 	. = ..()
