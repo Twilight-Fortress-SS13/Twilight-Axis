@@ -96,7 +96,7 @@
 
 /datum/asset/json/preferences/proc/get_estate_realms()
 	. = list()
-	for(var/realm_id in GLOB.estate_realms)
+	/*for(var/realm_id in GLOB.estate_realms)
 		var/datum/estate_realm/realm = GLOB.estate_realms[realm_id]
 		. += list(list(
 			"id" = realm.id,
@@ -106,7 +106,7 @@
 			"occasional" = estate_good_names(realm.estate_goods, ESTATE_GOOD_OCCASIONAL),
 			"gifts" = gift_names(realm.gifts),
 			"carrier" = realm.carrier,
-		))
+		))*/ // TA EDIT
 
 /* INSTRUCTIONS FOR DOWNSTREAM:
 Add a new override in your modular folder that looks like this:
