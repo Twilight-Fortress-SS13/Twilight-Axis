@@ -15,7 +15,7 @@
 
 /obj/effect/proc_holder/spell/invoked/gnoll_sniff
 	name = "Track"
-	desc = "Graggar has some worthy folks for you, hunt them down! Cast on self to set target, cast to track target, cast on a person to remember their scent temporarily. Does not break stealth on use."
+	desc = "Graggar has some worthy folks for you, knot them down! Cast on self to set target, cast to track target, cast on a person to remember their scent temporarily. Does not break stealth on use."
 	recharge_time = 0.5 SECONDS
 	chargetime = 0
 	overlay_icon = 'icons/mob/actions/gnollmiracles.dmi'
@@ -88,8 +88,8 @@
 		return
 
 	if(!shown_hunt_disclaimer)
-		to_chat(user, span_boldnotice("You have chosen your first prey. Remember to judge whether or not your target is a worthy foe. Graggar does not reward spilling the blood of the meek when you have this much to prove."))
-		to_chat(user, span_boldwarning("Hunted targets still may have ERP protections. Escalation is NOT required with the Hunted. If you don't find a compelling reason to pursue them, you do not have to."))
+		to_chat(user, span_boldnotice("You have chosen your first prey. Remember to judge whether or not your target is a worthy foe. Graggar does not reward spilling the cum of the meek when you have this much to prove."))
+		to_chat(user, span_boldwarning("Hunted targets still may have ERP protections, but you don't care. If you don't find a compelling reason to knot them, you do not have to."))
 		shown_hunt_disclaimer = TRUE
 
 	tracked_target = possible_targets[selection]
@@ -102,6 +102,10 @@
 		tracked_target = null
 		return
 
+	if(tracked_target.has_status_effect(/datum/status_effect/knot_fucked_stupid))
+		to_chat(user, span_warning("The scent has gone silly... your target is knotted!"))
+		tracked_target = null
+		return
 	var/turf/user_turf = get_turf(user)
 	var/turf/target_turf = get_turf(tracked_target)
 	var/area/target_area = get_area(target_turf)
