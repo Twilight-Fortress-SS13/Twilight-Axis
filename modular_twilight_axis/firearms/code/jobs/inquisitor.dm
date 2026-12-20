@@ -45,7 +45,7 @@
 		"Branding Letters" = /obj/item/branding_letters, //TA Branding
 		"Branding Iron" = /obj/item/branding_iron
 	)
-	extra_context = "This subclass can choose between two Disciplines; the Vanguard and Volfseeker. Taking the former grants the runelock rifle, minor miracles and the 'Medium Armor' trait, while the latter provides the silent firearm, runic magic, exceptional stealth and the 'Dodge Expert' trait."
+	extra_context = "This subclass can choose between two Disciplines; the Vanguard and Volfseeker. Taking the former grants the runelock rifle and the 'Medium Armor' trait, while the latter provides the silent firearm, runic magic, exceptional stealth and the 'Dodge Expert' trait."
 
 /datum/outfit/job/roguetown/inquisitor/blackpowder/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -70,7 +70,7 @@
 	name = "Discipline"
 	options = list(
 		"Vanguard - Runelock Rifle, Medium Armor" = list(
-			"desc" = "A veteran of the Blackpowder Order, hardened by years of service and entrusted with its deadliest weapons. Armed with a Doomsdae runelock rifle and blessed by Psydon, you bring overwhelming firepower and unwavering faith to the battlefield.",
+			"desc" = "A veteran of the Blackpowder Order, hardened by years of service and entrusted with its deadliest weapons. Armed with a Doomsdae runelock rifle and sworn to Psydon, you bring overwhelming firepower and unwavering faith to the battlefield.",
 			"head" = /obj/item/clothing/head/roguetown/inqhat,
 			"cloak" = /obj/item/clothing/cloak/bandolier/inq,
 			"belt" = /obj/item/storage/belt/rogue/leather/black,

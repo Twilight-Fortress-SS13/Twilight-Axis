@@ -81,7 +81,6 @@
 	if(ishuman(L))
 		var/mob/living/carbon/human/H = L
 		if(H.mind)
-			H.mind.AddSpell(new /datum/action/cooldown/spell/touch/asperges) //TA EDIT
 			H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/persist)
 			H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/lux/weep)
 			H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/lux/absolve)
@@ -118,4 +117,5 @@
 		/obj/item/storage/keyring/inquisitor = 1,
 		)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	C.keep_psydonite_devotion = TRUE // TA EDIT
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_ABSOLVER, start_maxed = TRUE) // PSYDONIAN MIRACLE-WORKER. LUX-MERGING FREEK.

@@ -678,3 +678,40 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 /datum/migrant_role/gnoll/New()
 	. = ..()
 	banned_flaws |= list(/datum/charflaw/inquisition_suspect)
+
+/obj/item/flashlight/flare/torch/lantern/psycenser/examine(mob/user)
+	. = ..()
+	if(fuel > 0)
+		. += span_info("When opened, the 'BLESS' intent can also be used on an open vessel to turn all the plain water inside into holy water.")
+
+/obj/item/flashlight/flare/torch/lantern/psycenser/pre_attack(atom/target, mob/living/user, params)
+	if(!on || user.used_intent?.type != /datum/intent/bless)
+		return ..()
+	if(!isobj(target) || !target.reagents || !target.is_open_container())
+		return ..()
+	if(!target.reagents.get_reagent_amount(/datum/reagent/water))
+		return ..()
+
+	bless_water(target, user)
+	return TRUE
+
+/obj/item/flashlight/flare/torch/lantern/psycenser/proc/bless_water(obj/vessel, mob/living/user)
+	playsound(user, 'sound/magic/censercharging.ogg', 100)
+	user.visible_message(span_info("[user] holds \the [src] over \the [vessel], letting the dust of COMET SYON settle into the water..."))
+
+	if(!do_after(user, 5 SECONDS, target = vessel))
+		return FALSE
+
+	if(!on || !vessel.reagents || !vessel.is_open_container())
+		return FALSE
+
+	var/plain_water = vessel.reagents.get_reagent_amount(/datum/reagent/water)
+	if(!plain_water)
+		return FALSE
+
+	vessel.reagents.remove_reagent(/datum/reagent/water, plain_water)
+	vessel.reagents.add_reagent(/datum/reagent/water/blessed, plain_water)
+	new /obj/effect/temp_visual/censer_dust(get_turf(vessel))
+
+	to_chat(user, span_notice("The water in \the [vessel] glistens with the dust of COMET SYON."))
+	return TRUE

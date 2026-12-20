@@ -662,6 +662,11 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 
 		// cleric traits are removed here
 		new_convert.devotion.Destroy()
+	else if(!isnull(new_convert.psydonite_discipline_tier)) // TA EDIT START
+		was_cleric = TRUE
+		saved_level = new_convert.psydonite_discipline_tier
+		saved_max_progression = new_convert.get_psydonite_discipline_progression()
+		new_convert.remove_psydonite_discipline() // TA EDIT END
 
 	// basic god traits are swapped over here
 	new_convert.patron_culture = caster.patron_culture // TA EDIT START
