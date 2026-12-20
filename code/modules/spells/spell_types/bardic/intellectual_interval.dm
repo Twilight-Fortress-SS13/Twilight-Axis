@@ -1,4 +1,4 @@
-/datum/action/cooldown/spell/song/intellectual_interval
+/*datum/action/cooldown/spell/song/intellectual_interval TA EDIT, баффы в отдельном файле now
 	name = "Intellectual Interval"
 	desc = "A song for thinkers that sharpens the mind. Grants INT to audience members."
 	button_icon_state = "melody_t1_base"
@@ -23,3 +23,4 @@
 
 /datum/status_effect/buff/song/intellectual_interval/full
 	effectedstats = list(STATKEY_INT = BARD_STAT_FULL)
+*/
