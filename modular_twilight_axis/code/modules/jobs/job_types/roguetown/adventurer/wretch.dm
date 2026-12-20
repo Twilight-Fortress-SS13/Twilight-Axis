@@ -173,25 +173,6 @@
 			H.change_stat(STATKEY_WIL, 1)
 			H.adjust_skillrank(/datum/skill/misc/athletics, SKILL_LEVEL_NOVICE, TRUE)
 
-/datum/wanted_bounty/wretch/ta_optional/lunacy
-	parent_type = /datum/wanted_bounty/wretch/ta_optional/excommunicated
-
-/datum/wanted_bounty/wretch/ta_optional/lunacy/apply_wanted_bonus(mob/living/carbon/human/H, list/answers)
-	switch(severity_key)
-		if("ATROCITY")
-			H.change_stat(STATKEY_CON, 1)
-			H.change_stat(STATKEY_STR, 1)
-			H.change_stat(STATKEY_SPD, 1)
-			H.put_in_hands(new /obj/item/rogueweapon/handclaw(H))
-			H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
-			H.adjust_skillrank(/datum/skill/misc/athletics, SKILL_LEVEL_NOVICE, TRUE)
-		if("UNFORGIVABLE")
-			H.change_stat(STATKEY_CON, 1)
-			H.change_stat(STATKEY_STR, 1)
-			H.change_stat(STATKEY_SPD, 1)
-			H.put_in_hands(new /obj/item/rogueweapon/handclaw(H))
-			H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
-			H.adjust_skillrank(/datum/skill/misc/athletics, SKILL_LEVEL_NOVICE, TRUE)
 /datum/wanted_bounty/wretch/ta_optional/berserker/apply_wanted_bonus(mob/living/carbon/human/H, list/answers)
 	switch(severity_key)
 		if("ATROCITY")
