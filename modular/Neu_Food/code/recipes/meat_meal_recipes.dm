@@ -130,8 +130,8 @@
 	base_item = /obj/item/reagent_containers/food/snacks/rogue/wieneronions
 	ingredients = list(
 		list(
-			/obj/item/reagent_containers/food/snacks/rogue/preserved/potato_baked,
-			/obj/item/reagent_containers/food/snacks/rogue/preserved/potato_fried
+			/obj/item/reagent_containers/food/snacks/rogue/preserved/potato_baked,	//TA EDIT
+			/obj/item/reagent_containers/food/snacks/rogue/preserved/potato_fried	//TA EDIT
 		)
 	)
 	result_type = /obj/item/reagent_containers/food/snacks/rogue/wienerpotatonions
