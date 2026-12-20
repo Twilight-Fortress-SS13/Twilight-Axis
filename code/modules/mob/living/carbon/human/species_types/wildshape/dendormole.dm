@@ -6,7 +6,7 @@
 	skin_armor = new /obj/item/clothing/suit/roguetown/armor/skin_armor/moss_skin
 
 /mob/living/carbon/human/species/wildshape/dendormole/death(gibbed, nocutscene = FALSE)
-	wildshape_untransform(TRUE, gibbed)
+	wildshape_untransform(FALSE, gibbed) // TA EDIT
 
 //BUCKLING
 /mob/living/carbon/human/species/wildshape/dendormole/buckle_mob(mob/living/target, force = TRUE, check_loc = TRUE, lying_buckle = FALSE)
