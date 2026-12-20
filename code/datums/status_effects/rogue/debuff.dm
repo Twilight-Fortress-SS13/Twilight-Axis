@@ -204,16 +204,22 @@
 	needs_processing = FALSE
 
 /datum/status_effect/debuff/bleeding/on_apply() //mistwalker shitcode, scaling buff as they bleed out
-	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END) && !HAS_TRAIT(owner, TRAIT_HAROFENGI)) // TA EDIT START
 		return ..()
-	owner.apply_status_effect(/datum/status_effect/buff/journey_ending)
-	return ..()
+	if (HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+		owner.apply_status_effect(/datum/status_effect/buff/journey_ending)
+	if (HAS_TRAIT(owner, TRAIT_HAROFENGI))
+		owner.apply_status_effect(/datum/status_effect/buff/harofengi_t1)
+	return ..() // TA EDIT END
 
 /datum/status_effect/debuff/bleeding/on_remove()
-	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END) && !HAS_TRAIT(owner, TRAIT_HAROFENGI)) // TA EDIT START
 		return ..()
-	owner.remove_status_effect(/datum/status_effect/buff/journey_ending)
-	return ..()
+	if (HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+		owner.remove_status_effect(/datum/status_effect/buff/journey_ending)
+	if (HAS_TRAIT(owner, TRAIT_HAROFENGI))
+		owner.remove_status_effect(/datum/status_effect/buff/harofengi_t1)
+	return ..() // TA EDIT END
 
 /atom/movable/screen/alert/status_effect/debuff/bleedingt1
 	name = "Dizzy"
@@ -228,16 +234,22 @@
 	needs_processing = FALSE
 
 /datum/status_effect/debuff/bleedingworse/on_apply()
-	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END) && !HAS_TRAIT(owner, TRAIT_HAROFENGI)) // TA EDIT START
 		return ..()
-	owner.apply_status_effect(/datum/status_effect/buff/journey_end)
-	return ..()
+	if (HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+		owner.apply_status_effect(/datum/status_effect/buff/journey_end)
+	if (HAS_TRAIT(owner, TRAIT_HAROFENGI))
+		owner.apply_status_effect(/datum/status_effect/buff/harofengi_t2)
+	return ..() // TA EDIT END
 
 /datum/status_effect/debuff/bleedingworse/on_remove()
-	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END) && !HAS_TRAIT(owner, TRAIT_HAROFENGI)) // TA EDIT START
 		return ..()
-	owner.remove_status_effect(/datum/status_effect/buff/journey_end)
-	return ..()
+	if (HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+		owner.remove_status_effect(/datum/status_effect/buff/journey_end)
+	if (HAS_TRAIT(owner, TRAIT_HAROFENGI))
+		owner.remove_status_effect(/datum/status_effect/buff/harofengi_t2)
+	return ..() // TA EDIT END
 
 /atom/movable/screen/alert/status_effect/debuff/bleedingt2
 	name = "Faint"
@@ -252,16 +264,22 @@
 	needs_processing = FALSE
 
 /datum/status_effect/debuff/bleedingworst/on_apply()
-	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END) && !HAS_TRAIT(owner, TRAIT_HAROFENGI)) // TA EDIT START
 		return ..()
-	owner.apply_status_effect(/datum/status_effect/buff/journey_end_final)
-	return ..()
+	if (HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+		owner.apply_status_effect(/datum/status_effect/buff/journey_end_final)
+	if (HAS_TRAIT(owner, TRAIT_HAROFENGI))
+		owner.apply_status_effect(/datum/status_effect/buff/harofengi_t3)
+	return ..() // TA EDIT END
 
 /datum/status_effect/debuff/bleedingworst/on_remove()
-	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+	if (!HAS_TRAIT(owner, TRAIT_JOURNEYS_END) && !HAS_TRAIT(owner, TRAIT_HAROFENGI)) // TA EDIT START
 		return ..()
-	owner.remove_status_effect(/datum/status_effect/buff/journey_end_final)
-	return ..()
+	if (HAS_TRAIT(owner, TRAIT_JOURNEYS_END))
+		owner.remove_status_effect(/datum/status_effect/buff/journey_end_final)
+	if (HAS_TRAIT(owner, TRAIT_HAROFENGI))
+		owner.remove_status_effect(/datum/status_effect/buff/harofengi_t3)
+	return ..() // TA EDIT END
 
 /atom/movable/screen/alert/status_effect/debuff/bleedingt3
 	name = "Drained"
@@ -530,6 +548,18 @@
 	name = "Weakened"
 	desc = "This accursed collar saps my energy, weakening my body..."
 	icon_state = "collar"
+
+/datum/status_effect/debuff/church_sanctuary
+	id = "church_sanctuary"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/church_sanctuary
+	effectedstats = list(STATKEY_STR = -3, STATKEY_PER = -3, STATKEY_INT = -3, STATKEY_WIL = -3, STATKEY_CON = -3, STATKEY_SPD = -3, STATKEY_LCK = -3)
+	duration = -1
+	needs_processing = FALSE
+
+/atom/movable/screen/alert/status_effect/debuff/church_sanctuary
+	name = "Отторжение святилищем" // TA EDIT
+	desc = "Освященная земля Десяти ослабляет ваше тело и подавляет влияние вашего покровителя." // TA EDIT
+	icon_state = "excommunication"
 
 /// RESURRECTION DEBUFFS
 /datum/status_effect/debuff/revived
@@ -1438,3 +1468,21 @@
 
 /atom/movable/screen/alert/status_effect/debuff/knockout
 	name = "Drowsy"
+
+/datum/status_effect/debuff/notorious_fleeing
+	id = "notorious_fleeing"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/notorious_fleeing
+	needs_processing = FALSE
+
+/datum/status_effect/debuff/notorious_fleeing/on_apply()
+	. = ..()
+	owner.playsound_local(get_turf(owner), NOTORIOUS_BOUNTY_FLEE_SOUND, 100, FALSE, pressure_affected = FALSE)
+
+/datum/status_effect/debuff/notorious_fleeing/proc/update_clock(time_left, distance, direction)
+	if(!linked_alert)
+		return
+	linked_alert.update_countdown(max(time_left, 0))
+	linked_alert.desc = "The center of the fight is [distance] tiles [direction]."
+
+/atom/movable/screen/alert/status_effect/debuff/notorious_fleeing
+	name = "Fleeing"

@@ -101,7 +101,7 @@
 		. += span_info("Devoting many to a single god may earn a deeper favor for those who tend it[commit_debuff ? ", and a crueler malice for its foes" : ""].")
 
 /obj/item/shamanic_totem_block/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN))
 
 /obj/item/shamanic_totem_block/attack_self(mob/user)
 	..()
@@ -1371,7 +1371,7 @@ var/static/list/shamanic_commit_fold_cache = list()
 	var/max_recipients = SHAMANIC_TOTEM_MAX_RECIPIENTS
 
 /obj/item/shamanic_totem/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN))
 
 /obj/item/shamanic_totem/get_mechanics_examine(mob/user)
 	. = ..()

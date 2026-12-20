@@ -220,11 +220,9 @@ SUBSYSTEM_DEF(vote)
 /datum/controller/subsystem/vote/proc/get_map_vote_bonus_text(choice_text)
 	if(mode != "map")
 		return ""
-	var/multiplier = get_map_vote_multiplier(choice_text)
-	if(multiplier <= 1)
-		return ""
-	var/bonus_percent = round((multiplier - 1) * 100)
-	return " <span style='color:#5a9f54;'>(x[format_vote_power(multiplier)] vote, +[bonus_percent]%)</span>"
+	if(choice_text == "Dun World" && get_map_vote_multiplier(choice_text) == 0.8) // TA EDIT START
+		return " (x0.8 vote, -20%)"
+	return "" // TA EDIT END
 
 /datum/controller/subsystem/vote/proc/get_map_vote_bonus_for_streak(streak)
 	if(!isnum(streak))
@@ -241,39 +239,8 @@ SUBSYSTEM_DEF(vote)
 
 /datum/controller/subsystem/vote/proc/load_map_vote_coefficients()
 	map_vote_coefficients.Cut()
-
-	var/json_file = file(LAST_MAP_VOTE_LOG_FILE)
-	if(!fexists(json_file))
-		return
-
-	var/list/file_data = safe_json_decode(file2text(json_file))
-	if(!islist(file_data))
-		return
-
-	var/list/map_streaks = file_data["map_streaks"]
-	if(islist(map_streaks))
-		for(var/choice_text in choices)
-			var/streak = map_streaks[choice_text]
-			if(!isnum(streak))
-				streak = text2num("[streak]")
-			if(!streak || streak <= 0)
-				continue
-			map_vote_coefficients[choice_text] = round(1 + get_map_vote_bonus_for_streak(streak), 0.01)
-		return
-
-	var/last_winner = file_data["winner"]
-	if(!last_winner || !(last_winner in choices))
-		return
-
-	var/streak = file_data["streak"]
-	if(!isnum(streak))
-		streak = text2num("[streak]")
-	if(!streak || streak <= 0)
-		return
-
-	var/multiplier = round(1 + get_map_vote_bonus_for_streak(streak), 0.01)
-	for(var/choice_text in choices)
-		map_vote_coefficients[choice_text] = (choice_text == last_winner) ? 1 : multiplier
+	if(SSmapping.config?.map_name == "Dun World" && ("Dun World" in choices)) // TA EDIT START
+		map_vote_coefficients["Dun World"] = 0.8 // TA EDIT END
 
 /datum/controller/subsystem/vote/proc/save_map_vote_log(winning_choice)
 	if(!winning_choice)
@@ -904,8 +871,8 @@ SUBSYSTEM_DEF(vote)
 		message_admins(span_danger("Admin [key_name_admin(usr)] start a vote of [vote_type]!"))
 		log_admin("Admin [key_name_admin(usr)] start a vote of [vote_type]!")
 		mode = vote_type
-		// if(mode == "map")
-		// 	load_map_vote_coefficients()
+		if(mode == "map") // TA EDIT START
+			load_map_vote_coefficients() // TA EDIT END
 		initiator = initiator_key
 		started_time = world.time
 		var/text = "[capitalize(mode)] vote started by [initiator]."

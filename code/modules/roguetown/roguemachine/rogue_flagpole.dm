@@ -149,7 +149,7 @@
 	name = "steward miniature flagpole"
 	controlled_role = "steward"
 	flag_color = "#FFD700" // Gold
-	authorized_jobs = list("Steward", "Clerk")
+	authorized_jobs = list("Steward", "Clerk", "Vizier") //TA EDIT
 
 /obj/item/mini_flagpole/duke
 	name = "duke miniature flagpole"

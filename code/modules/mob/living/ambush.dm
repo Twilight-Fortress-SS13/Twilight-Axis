@@ -113,7 +113,7 @@ GLOBAL_LIST_INIT(melee_combat_skills, list( \
 		return FALSE
 	if(HAS_TRAIT(src, TRAIT_RUN_FOR_IT) || HAS_TRAIT(src, TRAIT_NO_AMBUSH))
 		return FALSE
-	return ambushable
+	return ambushable && !in_notorious_contract()
 
 /mob/living/proc/consider_ambush(always = FALSE, ignore_cooldown = FALSE, min_dist = 1, max_dist = 9, silent = FALSE, budget_multiplier_floor = 0)
 	var/area/AR = get_area(src)
@@ -311,7 +311,7 @@ GLOBAL_LIST_INIT(melee_combat_skills, list( \
 	for(var/mob/living/L in range(AMBUSH_FIGHT_RANGE, src))
 		if(L == src || L.stat == DEAD)
 			continue
-		if(L.contract_spawned)
+		if(HAS_TRAIT(L, TRAIT_CONTRACT_SPAWNED))
 			return TRUE
 		var/mob/living/fighting
 		if(istype(L.ai_controller, /datum/ai_controller))
@@ -345,6 +345,12 @@ GLOBAL_LIST_INIT(melee_combat_skills, list( \
 	for(var/obj/structure/flora/roguegrass/water/WF in orange(max_dist, src))
 		if(isturf(WF.loc) && get_dist(WF.loc, src) >= min_dist)
 			possible_targets += get_adjacent_ambush_turfs(WF.loc)
+	for(var/obj/structure/roguesand/dune/RD in orange(max_dist, src))
+		if(isturf(RD.loc) && !get_dist(RD.loc, src) < min_dist)
+			possible_targets += get_adjacent_ambush_turfs(RD.loc)
+	for(var/obj/structure/flora/junglebush/JB in orange(max_dist, src))
+		if(isturf(JB.loc) && !get_dist(JB.loc, src) < min_dist)
+			possible_targets += get_adjacent_ambush_turfs(JB.loc)
 	return possible_targets
 
 /proc/get_adjacent_ambush_turfs(turf/T)

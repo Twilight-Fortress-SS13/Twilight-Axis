@@ -65,8 +65,8 @@
 				if(new_style == "none")
 					var/obj/item/organ/ears/ears = H.getorganslot(ORGAN_SLOT_EARS)
 					if(ears)
-						ears.Remove(H)
-						qdel(ears)
+						ears.accessory_type = null //TA EDIT
+						ears.accessory_colors = null //TA EDIT
 						should_update = TRUE
 				else
 					var/obj/item/organ/ears/ears = H.getorganslot(ORGAN_SLOT_EARS)
@@ -115,7 +115,6 @@
 						facial_choice.customize_feature(new_facial, H, null, facial_entry)
 						head.remove_bodypart_feature(current_facial)
 						head.add_bodypart_feature(new_facial)
-						H.update_hair()
 						should_update = TRUE
 
 		if("Hairstyle")
@@ -149,7 +148,6 @@
 						hair_choice.customize_feature(new_hair, H, null, hair_entry)
 						head.remove_bodypart_feature(current_hair)
 						head.add_bodypart_feature(new_hair)
-						H.update_hair()
 						should_update = TRUE
 
 		if("Penis")
@@ -259,9 +257,7 @@
 					should_update = TRUE
 
 	if(should_update)
-		H.update_hair()
 		H.update_body()
-		H.update_body_parts()
 		H.visible_message(
 			span_notice("[H]'s body settles into its new shape."),
 			span_notice("Your body settles into its new shape."),

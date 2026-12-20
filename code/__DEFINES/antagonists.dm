@@ -72,3 +72,5 @@
 #define RENEGADE_PSILEN_WORTH 10
 /// Jobs that can never roll Renegade.
 #define RENEGADE_BLACKLISTED_ROLES list("Wretch", "Mercenary", "Adventurer", "Marshal", "Grand Duke", "Bishop", "Hag") // TA EDIT - ORIGINAL: ("Wretch", "Mercenary", "Adventurer", "Marshal", "Grand Duke", "Bishop")
+
+#define SKELETON_FLAVOR_QUESTION "Your character is now a skeleton. Would you like to clear your flavor text and OOC notes?"

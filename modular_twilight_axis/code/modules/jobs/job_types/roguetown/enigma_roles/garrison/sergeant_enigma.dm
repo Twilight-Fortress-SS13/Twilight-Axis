@@ -29,11 +29,6 @@
 	)
 	same_job_respawn_delay = 30 MINUTES
 
-/datum/job/roguetown/royal_sergeant/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
-	. = ..()
-	if(ishuman(L))
-		addtimer(CALLBACK(L, TYPE_PROC_REF(/mob, cloak_and_title_setup)), 50)
-
 //All skills/traits are on the loadouts. All are identical. Welcome to the stupid way we have to make sub-classes...
 /datum/outfit/job/roguetown/royal_sergeant
 	job_bitflag = BITFLAG_GARRISON
@@ -57,6 +52,7 @@
 
 //Rare-ish anti-armor two hander sword. Kinda alternative of a bastard sword type. Could be cool.
 /datum/advclass/sergeant/royal_sergeant
+	subclass_choices = list(/datum/class_choice/garrison_cloak/royal_sergeant, /datum/class_choice/ta_royal_sergeant_sergeant_weapon, /datum/class_choice/ta_royal_sergeant_sergeant_armor, /datum/class_choice/ta_royal_sergeant_sergeant_helmet)
 	name = "Royal Guard Sergeant"
 	tutorial = "You are a not just anybody but the Sergeant-at-Arms of the Duchy's garrison. While you may have started as some peasant or mercenary, you have advanced through the ranks to that of someone who commands respect and wields it. Take up arms, sergeant!"
 	outfit = /datum/outfit/job/roguetown/royal_sergeant/sergeant
@@ -102,82 +98,48 @@
 		H.mind.AddSpell(new /datum/action/cooldown/spell/order/hold)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/convertrole/guard) // We'll just use Watchmen as sorta conscripts yeag?
 	add_verb(H, list(/mob/proc/haltyell, /mob/living/carbon/human/mind/proc/setorders))
-	H.adjust_blindness(-3)
-	if(H.mind)
-		var/weapons = list("Flail & Kite Shield","Axe & Kite Shield","Halberd & Heater","Longsword & Crossbow","Sabre & Kite Shield", "Sabre & Pistol")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Flail & Kite Shield")
-				beltr = /obj/item/rogueweapon/mace/cudgel
-				beltl = /obj/item/rogueweapon/flail/sflail
-				backl = /obj/item/rogueweapon/shield/tower/metal
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, 5, TRUE)
-				H.change_stat(STATKEY_STR, 2)
-			if("Axe & Kite Shield")
-				beltr = /obj/item/rogueweapon/mace/cudgel
-				beltl = /obj/item/rogueweapon/stoneaxe/battle
-				backl = /obj/item/rogueweapon/shield/tower/metal
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, 5, TRUE)
-				H.change_stat(STATKEY_STR, 2)
-			if("Halberd & Heater")
-				r_hand = /obj/item/rogueweapon/halberd
-				l_hand = /obj/item/rogueweapon/sword
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/rogueweapon/shield/heater
-				beltl = /obj/item/rogueweapon/scabbard/sword
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 5, TRUE)
-				H.change_stat(STATKEY_STR, 1)
-			if("Longsword & Crossbow")
-				beltl = /obj/item/quiver/bolt/standard
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				r_hand = /obj/item/rogueweapon/sword/long
-				l_hand = /obj/item/rogueweapon/scabbard/sword
-				H.change_stat(STATKEY_STR, 1)
-				H.change_stat(STATKEY_PER, 1)
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, 4, TRUE)
-			if("Sabre & Kite Shield")
-				backl = /obj/item/rogueweapon/shield/tower/metal
-				r_hand = /obj/item/rogueweapon/sword/sabre
-				l_hand = /obj/item/rogueweapon/scabbard/sword
-				beltr = /obj/item/rogueweapon/mace/cudgel
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, 5, TRUE)
-				H.change_stat(STATKEY_STR, 1)
-				H.change_stat(STATKEY_PER, 1)
-			if("Sabre & Pistol")
-				backl = /obj/item/rogueweapon/sword/sabre
-				r_hand = /obj/item/twilight_powderflask
-				l_hand = /obj/item/rogueweapon/scabbard/sword
-				beltl = /obj/item/quiver/twilight_bullet/lead
-				beltr = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol
-				H.change_stat(STATKEY_PER, 2)
-				H.adjust_skillrank_up_to(/datum/skill/combat/twilight_firearms, 4, TRUE)
 
-		var/armors = list(
-			"Brigandine"		= /obj/item/clothing/suit/roguetown/armor/brigandine/retinue,
-			"Steel Cuirass"		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
-			"Scalemail"	= /obj/item/clothing/suit/roguetown/armor/plate/scale,
-			"Half-plate" = /obj/item/clothing/suit/roguetown/armor/plate,
-		)
-		var/armorchoice = input(H, "Choose your armor.", "TAKE UP ARMOR") as anything in armors
-		armor = armors[armorchoice]
-		var/helmets = list(
-			"Pigface Bascinet" 	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
-			"Guard Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/guard,
-			"Barred Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/sheriff,
-			"Bucket Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
-			"Knight's Armet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight,
-			"Knight's Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
-			"Visored Sallet"	= /obj/item/clothing/head/roguetown/helmet/sallet/visored,
-			"Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet,
-			"Hounskull Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
-			"Klappvisier Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
-			"Slitted Kettle" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle,
-			"None"
-		)
-
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_UPPER_MIDDLE_CLASS, H, "Savings.")
+
+/datum/class_choice/garrison_cloak/royal_sergeant
+	parent_type = /datum/class_choice/garrison_cloak/sergeant
+	owner_label = "royal guard sergeant"
+
+
+/datum/class_choice/ta_royal_sergeant_sergeant_weapon
+	name = "Weapon"
+	options = list(
+		"Flail & Kite Shield" = list("beltr" = /obj/item/rogueweapon/mace/cudgel, "beltl" = /obj/item/rogueweapon/flail/sflail, "backl" = /obj/item/rogueweapon/shield/tower/metal, "skills" = list(/datum/skill/combat/whipsflails = 5), "stats" = list(STATKEY_STR = 2)),
+		"Axe & Kite Shield" = list("beltr" = /obj/item/rogueweapon/mace/cudgel, "beltl" = /obj/item/rogueweapon/stoneaxe/battle, "backl" = /obj/item/rogueweapon/shield/tower/metal, "skills" = list(/datum/skill/combat/axes = 5), "stats" = list(STATKEY_STR = 2)),
+		"Halberd & Heater" = list("r_hand" = /obj/item/rogueweapon/halberd, "l_hand" = /obj/item/rogueweapon/sword, "backl" = /obj/item/rogueweapon/scabbard/gwstrap, "beltr" = /obj/item/rogueweapon/shield/heater, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/polearms = 5), "stats" = list(STATKEY_STR = 1)),
+		"Longsword & Crossbow" = list("beltl" = /obj/item/quiver/bolt/standard, "backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, "r_hand" = /obj/item/rogueweapon/sword/long, "l_hand" = /obj/item/rogueweapon/scabbard/sword, "stats" = list(STATKEY_STR = 1, STATKEY_PER = 1), "skills" = list(/datum/skill/combat/crossbows = 4)),
+		"Sabre & Kite Shield" = list("backl" = /obj/item/rogueweapon/shield/tower/metal, "r_hand" = /obj/item/rogueweapon/sword/sabre, "l_hand" = /obj/item/rogueweapon/scabbard/sword, "beltr" = /obj/item/rogueweapon/mace/cudgel, "skills" = list(/datum/skill/combat/swords = 5), "stats" = list(STATKEY_STR = 1, STATKEY_PER = 1)),
+		"Sabre & Pistol" = list("backl" = /obj/item/rogueweapon/sword/sabre, "r_hand" = /obj/item/twilight_powderflask, "l_hand" = /obj/item/rogueweapon/scabbard/sword, "beltl" = /obj/item/quiver/twilight_bullet/lead, "beltr" = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol, "stats" = list(STATKEY_PER = 2), "skills" = list(/datum/skill/combat/twilight_firearms = 4)),
+	)
+
+/datum/class_choice/ta_royal_sergeant_sergeant_armor
+	name = "Armor"
+	options = list(
+		"Brigandine" = list("armor" = /obj/item/clothing/suit/roguetown/armor/brigandine/retinue),
+		"Steel Cuirass" = list("armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass),
+		"Scalemail" = list("armor" = /obj/item/clothing/suit/roguetown/armor/plate/scale),
+		"Half-plate" = list("armor" = /obj/item/clothing/suit/roguetown/armor/plate),
+	)
+
+/datum/class_choice/ta_royal_sergeant_sergeant_helmet
+	name = "Helmet"
+	options = list(
+		"Pigface Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface),
+		"Guard Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/guard),
+		"Barred Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/sheriff),
+		"Bucket Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket),
+		"Knight's Armet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight),
+		"Knight's Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/old),
+		"Visored Sallet" = list("head" = /obj/item/clothing/head/roguetown/helmet/sallet/visored),
+		"Armet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet),
+		"Hounskull Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull),
+		"Klappvisier Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan),
+		"Slitted Kettle" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle),
+		"None" = list(),
+	)
