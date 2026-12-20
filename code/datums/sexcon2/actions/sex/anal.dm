@@ -72,6 +72,10 @@
 	var/do_subtle = sex_session.doing_subtly
 	user.visible_message(span_love("[user] [do_subtle ? "subtly " : ""]cums into [target]'s butt!"))
 	user.virginity = FALSE
+	// TA ADDITION START
+	if(HAS_TRAIT(target, TRAIT_ANAL_WEAKNESS))
+		target.apply_status_effect(/datum/status_effect/buff/anal_weakness)
+	// TA ADDITION END
 	return "into"
 
 

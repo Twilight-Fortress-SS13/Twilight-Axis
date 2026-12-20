@@ -63,3 +63,20 @@
 		var/turf/spawn_loc = pick(possible_spawns)
 		recipient.forceMove(spawn_loc)
 		to_chat(recipient, span_notice("Как житель города, вы оказываетесь в местной таверне."))
+
+/datum/virtue/utility/anal_weakness
+	name = "Anal Weakness"
+	desc = "My back door has never been particularly strong."
+	custom_text = "Grants endurance bonus for a day after a specific intimate interaction."
+	added_traits = list(TRAIT_ANAL_WEAKNESS)
+
+/datum/status_effect/buff/anal_weakness
+	id = "anal weakness"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/anal_weakness
+	effectedstats = list(STATKEY_STR = 1, STATKEY_WIL = 1)
+	duration = 20 MINUTES
+
+/atom/movable/screen/alert/status_effect/buff/anal_weakness
+	name = "My Back Is Satisfied"
+	desc = "I feel physically invigorated."
+	icon_state = "nymphomaniac"
