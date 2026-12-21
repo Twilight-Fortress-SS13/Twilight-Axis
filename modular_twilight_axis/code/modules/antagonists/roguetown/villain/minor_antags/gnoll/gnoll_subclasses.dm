@@ -31,7 +31,7 @@
 /datum/advclass/gnoll/generic
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_UNCONVERTIBLE, TRAIT_CRITICAL_RESISTANCE)
 	reset_stats = FALSE
-	maximum_possible_slots = 999
+	maximum_possible_slots = -1
 	subclass_stats = list(
 		STATKEY_STR = 3,
 		STATKEY_CON = 4,
@@ -57,7 +57,7 @@
 
 /datum/advclass/gnoll/champion
 	reset_stats = FALSE
-	maximum_possible_slots = 999
+	maximum_possible_slots = -1
 	subclass_stats = list(
 		STATKEY_STR = 2,
 		STATKEY_WIL = 3,
@@ -88,7 +88,7 @@
 
 /datum/advclass/gnoll/shaman
 	reset_stats = FALSE
-	maximum_possible_slots = 999
+	maximum_possible_slots = -1
 	subclass_stats = list(
 		STATKEY_PER = 2,
 		STATKEY_WIL = 3,
@@ -97,7 +97,7 @@
 		STATKEY_INT = 2
 	)
 	subclass_skills = list(
-		/datum/skill/magic/holy = SKILL_LEVEL_EXPERT,
+		/datum/skill/magic/holy = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/tracking = SKILL_LEVEL_LEGENDARY,
 		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
@@ -124,6 +124,7 @@
 		/obj/effect/proc_holder/spell/invoked/resurrect/graggar/gnoll,
 		/datum/action/cooldown/spell/gnoll/death_sense,
 		/datum/action/cooldown/spell/gnoll/blood_cocoon,
+		/datum/action/cooldown/spell/gnoll/seal_wounds,
 		/datum/action/cooldown/spell/convert_heretic,
 	)
 
