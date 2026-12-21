@@ -182,6 +182,7 @@
 	wdefense = 5
 	force = 25
 	associated_skill = /datum/skill/combat/unarmed
+	special = /datum/special_intent/dagger_dash
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/generic/dagger/right
 	icon_state = "claw_r"
