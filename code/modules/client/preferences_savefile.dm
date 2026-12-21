@@ -813,6 +813,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	var/legacy_defiant = initial(defiant) // TA EDIT
 	S["defiant"] >> legacy_defiant // TA EDIT
+	defiant = legacy_defiant // TA EDIT
 	S.cd = "/character[slot]"
 	var/needs_update = savefile_needs_update(S)
 	if(needs_update == -2)		//fatal, can't load any data
