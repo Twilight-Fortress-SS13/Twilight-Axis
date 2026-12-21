@@ -155,7 +155,6 @@
 	arm_pelt_type = /obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll/arms/shaman
 	leg_pelt_type = /obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll/legs/shaman
 	underhide_type = /obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll/underhide/shaman
-<<<<<<< Updated upstream
 
 // dagger
 /datum/action/cooldown/spell/gnoll/claws/light
@@ -188,5 +187,3 @@
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/generic/dagger/left
 	icon_state = "claw_l"
-=======
->>>>>>> Stashed changes
