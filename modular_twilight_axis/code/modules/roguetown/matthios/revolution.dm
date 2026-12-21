@@ -411,7 +411,7 @@ GLOBAL_VAR_INIT(matthios_revolution_shop_until, 0)
 /datum/matthios_revolution_task/otava
 	key = "otava"
 	name = "Позор Отавы"
-	description = "Разбросайте шесть выданных порций нечистот на разных клетках территории инквизиции."
+	description = "Разбросайте шесть выданных порций нечистот на территории инквизиции."
 	points = 150
 	favor = 150
 	credit = 113
@@ -441,16 +441,16 @@ GLOBAL_VAR_INIT(matthios_revolution_shop_until, 0)
 	addtimer(CALLBACK(src, PROC_REF(check_poo), serial), 2 SECONDS)
 	return TRUE
 
-/datum/matthios_revolution_task/otava/proc/scattered_tiles()
-	var/list/tiles = list()
+/datum/matthios_revolution_task/otava/proc/scattered_portions()
+	var/list/portions = list()
 	for(var/datum/weakref/item_ref as anything in poo_items)
 		var/obj/item/natural/poo/P = item_ref.resolve()
 		if(QDELETED(P) || !istype(P.loc, /turf/open/floor) || P.throwing)
 			continue
 		var/turf/T = P.loc
 		if(is_station_level(T.z) && area_allowed(get_area(T)))
-			tiles |= T
-	return tiles
+			portions |= P
+	return portions
 
 /datum/matthios_revolution_task/otava/proc/check_poo(expected)
 	if(!owner || serial != expected)
@@ -460,11 +460,11 @@ GLOBAL_VAR_INIT(matthios_revolution_shop_until, 0)
 		if(QDELETED(P))
 			close("issued nightsoil destroyed")
 			return
-	var/list/tiles = scattered_tiles()
-	progress = length(tiles)
+	var/list/portions = scattered_portions()
+	progress = length(portions)
 	var/mob/living/carbon/human/H = owner.current
-	if(progress >= 6 && istype(H) && valid_user(H) && area_allowed(get_area(H)))
-		if(complete(H, get_turf(H)))
+	if(progress >= 6 && istype(H))
+		if(complete(H, get_turf(portions[1]), TRUE))
 			return
 	addtimer(CALLBACK(src, PROC_REF(check_poo), expected), 2 SECONDS)
 
