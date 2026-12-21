@@ -246,9 +246,9 @@
 	if(caster?.patron?.type != /datum/patron/divine/astrata)
 		return
 	if(GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "revival"))
-		. += "<br>" + span_honeyyellow("<b>Revival I:</b> Nearby psycrosses no longer flash.")
+		. += "<br>" + span_honeyyellow("<b>Воскрешение I:</b> Священные символы поблизости больше не вспыхивают.") // TA EDIT
 	if(GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "revival_2"))
-		. += "<br>" + span_honeyyellow("<b>Revival II:</b> Cooldown is halved.")
+		. += "<br>" + span_honeyyellow("<b>Воскрешение II:</b> Перезарядка сокращена вдвое.") // TA EDIT
 
 /obj/effect/proc_holder/spell/invoked/TArevive/calculate_cooldown(mob/living/user)
 	// Because the cooldown for anastasis is so incredibly low, not having tech impacts them more heavily than other faiths
@@ -258,6 +258,18 @@
 		. *= tech_resurrection_modifier * 1.25
 	if(user?.patron?.type == /datum/patron/divine/astrata && GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival_2"))
 		. *= 0.5
+
+/obj/effect/proc_holder/spell/invoked/TArevive/get_cooldown_breakdown(mob/living/user)
+	var/list/breakdown = list()
+	var/base = initial(recharge_time)
+	var/tech_resurrection_modifier = SSchimeric_tech.get_resurrection_multiplier()
+	var/adjusted = base
+	if(tech_resurrection_modifier > 1)
+		adjusted *= tech_resurrection_modifier * 1.25
+		breakdown += span_smallred("	Влияние Химерического Сердца: +[DisplayTimeText(adjusted - base)]")
+	if(user?.patron?.type == /datum/patron/divine/astrata && GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival_2"))
+		breakdown += span_smallgreen("	Воскрешение II: -[DisplayTimeText(adjusted / 2)]")
+	return breakdown
 
 /obj/effect/proc_holder/spell/invoked/TArevive/cast(list/targets, mob/living/user)
 	..()

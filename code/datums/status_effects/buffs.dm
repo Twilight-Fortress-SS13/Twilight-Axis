@@ -441,10 +441,10 @@
 	. = ..()
 	if(QDELETED(owner))
 		return
-	if(!HAS_TRAIT(owner, TRAIT_SACRED_GROUNDS) || owner.stat == DEAD || !istype(get_area(owner), /area/rogue/indoors/town/church) || !GLOB.church_devotion?.has_undivided_upgrade("sacred_grounds_1"))
+	if(!HAS_TRAIT(owner, TRAIT_SACRED_GROUNDS) || owner.stat == DEAD || !is_tennite_altar_area(get_area(owner)) || !GLOB.church_devotion?.has_undivided_upgrade("sacred_grounds_1")) // TA EDIT
 		owner.remove_status_effect(/datum/status_effect/buff/sacred_grounds)
 
 /atom/movable/screen/alert/status_effect/buff/sacred_grounds
-	name = "Sacred Grounds"
-	desc = "The Ten strengthen me within these hallowed halls."
+	name = "Освященная земля" // TA EDIT
+	desc = "Десять укрепляют мой дух в стенах этого храма." // TA EDIT
 	icon_state = "ten_united"

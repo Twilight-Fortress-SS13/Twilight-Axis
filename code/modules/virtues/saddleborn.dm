@@ -80,7 +80,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 		if(show_special_messages)
 			to_chat(src, span_info("As an anointed noble, your steed can also come from pedigree stock."))
 		mount_choices += GLOB.virtue_mount_choices_noble
-	if(HAS_TRAIT(src, TRAIT_ANTHRAXI))
+	if(HAS_TRAIT(src, TRAIT_ANTHRAXI) || HAS_TRAIT(src, TRAIT_BLOODRAIDER)) // TA EDIT
 		if(show_special_messages)
 			to_chat(src, span_info("As a Drow, you are skilled in handling giant spiders of the Underdark."))
 		mount_choices += GLOB.virtue_mount_choices_anthrax
@@ -111,7 +111,9 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 
 	the_real_honse.AddComponent(/datum/component/precious_creature, src)
 	saddleborn_mount = WEAKREF(the_real_honse)
-	the_real_honse.assign_livestock_owner(src)
+	the_real_honse.assign_livestock_owner(src) // TA EDIT START
+	the_real_honse.brand_starting_mount(src)
+	mind?.steed = WEAKREF(the_real_honse) // TA EDIT END
 
 	var/has_name = alert(src, "Have you named your noble steed?", "Saddleborn", "Yes", "No")
 	if(!has_name)

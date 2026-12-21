@@ -74,7 +74,7 @@
 			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat,
 			"shirt" = /obj/item/clothing/suit/roguetown/shirt/freifechter,
 			"beltr" = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol,
-			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel,
+			"beltl" = /obj/item/quiver/twilight_bullet/lead,
 			"backl" = /obj/item/storage/backpack/rogue/satchel,
 			"wrists" = /obj/item/rogueweapon/katar/punchdagger,
 			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants,

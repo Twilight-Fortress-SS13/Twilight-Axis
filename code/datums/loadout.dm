@@ -1082,7 +1082,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	name = "Loincloth"
 	category = "Аксессуары"
 	path = /obj/item/clothing/under/roguetown/loincloth
-//TA EDIT START
+
 /datum/loadout_item/spectacles_fancy
 	name = "Fancy Spectacles"
 	category = "Аксессуары"
@@ -1102,7 +1102,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	name = "Smokey Onyxa Spectacles"
 	category = "Аксессуары"
 	path = /obj/item/clothing/mask/rogue/spectacles/sglasses
-//TA EDIT END
+
 /datum/loadout_item/spectacles
 	name = "Spectacles"
 	category = "Аксессуары"
@@ -4196,6 +4196,13 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	donatitem = TRUE
 	donat_tier = 2
 
+/datum/loadout_item/donator/universal/finesash
+	name = "Gift - Fine Sash"
+	category = list("Аксессуары", "Донат")
+	path = /obj/item/storage/belt/rogue/leather/sash
+	donatitem = TRUE
+	donat_tier = 2
+
 /datum/loadout_item/donator/drd/caparison
 	name = "Donator Item - House Woerden Caparison"
 	category = list("Разное", "Донат")
@@ -4610,6 +4617,18 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = list("Триумфы")
 	path = /obj/item/clothing/head/roguetown/decoration/orle/donator_dyeable
 	triumph_cost = 7
+
+/datum/loadout_item/triumph_noblecoat
+	name = "Imperial Jacket"
+	category = list("Триумфы")
+	path = /obj/item/clothing/suit/roguetown/armor/leather/jacket/noble
+	triumph_cost = 3
+
+/datum/loadout_item/triumph_foldgrill
+	name = "Folding Grill"
+	category = list("Триумфы")
+	path = /obj/item/folding_grill_stored
+	triumph_cost = 5
 
 /datum/loadout_item/donator/universal/elegant_armory
 	name = "Donator Kit - Elegant Armory - Required: Steel Dagger, War Flail, Steel Warhammer, Steel or Silver Mace, Messer, Executioner's Sword, Decorated Longsword, Decorated Sabre, Decorated Rapier, Knuckles, Steel Handaxe, Steel Quarterstaff, Grenzel Greatsword, Rapier, Shortsword, Longsword, Sabre, Decorated Sword, Steel Flail, Steel Greataxe, Lance, Battle Axe, Boar Spear, Greatsword, Katar, Halberd, Eaglebeak or Arming Sword"
@@ -6237,6 +6256,22 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	path = /obj/item/enchantingkit/white_knight_cape
 	donatitem = TRUE
 	ckeywhitelist = list("n1ght1ngale")
+
+/datum/loadout_item/donat/anthraxi_helmet
+	name = "Donator Kit - Anthraxi Helm"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/anthraxi_helmet
+	donatitem = TRUE
+	donat_tier = 2
+	donat_ignore = list("uedhighcommand","imony")
+
+/datum/loadout_item/donat/relevement
+	name = "Donator Kit - Relevement"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/weapon/relevement
+	donatitem = TRUE
+	donat_tier = 2
+	donat_ignore = list("uedhighcommand","imony")
 
 /datum/loadout_item/donator/bloakplate
 	name = "Donator kit - Woad Blessed Cuirass"

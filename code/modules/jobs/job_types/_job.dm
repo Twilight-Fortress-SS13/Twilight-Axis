@@ -166,6 +166,8 @@
 	///The job's traits, best used SEPARATELY from subclass traits for your own sanity.
 	var/list/job_traits
 
+	var/datum/species/preview_species
+
 	///The job's subclasses, if any. Overrides job_stats if present.
 	var/list/job_subclasses
 
@@ -791,6 +793,12 @@
 	var/list/traits = list()
 	for(var/trait in job_traits)
 		traits += list(list("name" = trait, "desc" = GLOB.roguetraits[trait]))
+	if(preview_species)
+		var/datum/species/species = new preview_species
+		for(var/trait in species.inherent_traits)
+			if(trait in GLOB.roguetraits)
+				traits += list(list("name" = trait, "desc" = GLOB.roguetraits[trait]))
+		qdel(species)
 	return list(
 		"title" = title,
 		"tutorial" = tutorial,
@@ -880,11 +888,12 @@
 						var/datum/magic_aspect/A = aspect_path
 						dat += "Tradition: <b>[capitalize(overrides[aspect_path])] [initial(A.name)]</b><br>"
 				dat += "</font>"
-			if(length(adv_ref.subclass_languages))
+			var/list/class_languages = adv_ref.get_subclass_languages() // TA EDIT START
+			if(length(class_languages))
 				dat += "<details><summary><i>Known Languages</i></summary>"
-				for(var/i in 1 to length(adv_ref.subclass_languages))
-					var/datum/language/lang = adv_ref.subclass_languages[i]
-					dat += "<i>[initial(lang.name)][i == length(adv_ref.subclass_languages) ? "" : ", "]</i>"
+				for(var/i in 1 to length(class_languages))
+					var/datum/language/lang = class_languages[i]
+					dat += "<i>[initial(lang.name)][i == length(class_languages) ? "" : ", "]</i>" // TA EDIT END
 				dat += "</details>"
 			dat += "<table align='center'; width='100%'; height='100%';border: 1px solid white;border-collapse: collapse>"
 			dat += "<tr style='vertical-align:top'>"

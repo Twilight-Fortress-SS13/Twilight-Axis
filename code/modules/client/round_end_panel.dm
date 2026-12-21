@@ -29,7 +29,7 @@
 	data += "</div>"
 	data += "<div style='width: 100%; text-align: center; margin: 18px 0 15px 0;'>"
 	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Blood Toll' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #8a1010, #3a0606); border: 1px solid #c43030; border-bottom: 2px solid #ff5a5a; color: #ffe0e0; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em; letter-spacing: 0.08em; box-shadow: 0 1px 4px rgba(180,30,30,0.4);'>BLOOD TOLL</a>"
-	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Church' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #6a5420, #30230a); border: 1px solid #aa8a38; border-bottom: 2px solid #e6c46a; color: #f5e6b5; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em;'>CHURCH</a>"
+	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Church' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #6a5420, #30230a); border: 1px solid #aa8a38; border-bottom: 2px solid #e6c46a; color: #f5e6b5; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em;'>ЦЕРКОВЬ</a>" // TA EDIT
 	data += "</div>"
 
 	// Content
@@ -260,7 +260,7 @@
 	data += "</div>"
 	data += "<div style='width: 100%; text-align: center; margin: 18px 0 15px 0;'>"
 	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Blood Toll' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #8a1010, #3a0606); border: 1px solid #c43030; border-bottom: 2px solid #ff5a5a; color: #ffe0e0; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em; letter-spacing: 0.08em; box-shadow: 0 1px 4px rgba(180,30,30,0.4);'>BLOOD TOLL</a>"
-	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Church' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #6a5420, #30230a); border: 1px solid #aa8a38; border-bottom: 2px solid #e6c46a; color: #f5e6b5; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em;'>CHURCH</a>"
+	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Church' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #6a5420, #30230a); border: 1px solid #aa8a38; border-bottom: 2px solid #e6c46a; color: #f5e6b5; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em;'>ЦЕРКОВЬ</a>" // TA EDIT
 	data += "</div>"
 
 	// Content
@@ -845,16 +845,16 @@
 
 	data += "<div style='max-width: 850px; margin: 0 auto; padding: 20px; background: #0c0b09; border: 1px solid #6a542b; border-radius: 8px; color: #e8dfc7;'>"
 	data += "<div style='text-align: center; padding: 0 0 18px; border-bottom: 1px solid #6a542b;'>"
-	data += "<div style='color: #d6b85f; font-size: 1.3em; font-weight: bold; letter-spacing: 0.06em;'>THE CHURCH</div>"
-	data += "<div style='margin-top: 8px; color: #9c8b63; font-size: 0.85em;'>ECCLESIASTICAL RECORD &middot; END OF ROUND</div></div>"
+	data += "<div style='color: #d6b85f; font-size: 1.3em; font-weight: bold; letter-spacing: 0.06em;'>ЦЕРКОВЬ ДЕСЯТИ</div>" // TA EDIT
+	data += "<div style='margin-top: 8px; color: #9c8b63; font-size: 0.85em;'>ЦЕРКОВНАЯ ЛЕТОПИСЬ &middot; ИТОГИ РАУНДА</div></div>" // TA EDIT
 	data += "<div style='padding: 20px 0; border-bottom: 1px solid #6a542b;'>"
-	data += "<div style='margin-bottom: 14px;'><span style='float: right; padding: 3px 8px; border-radius: 10px; background: #102b1c; color: #8bc59a; font-size: 0.8em;'>[length(devotion.purchase_history)] PURCHASED</span>"
-	data += "<b style='color: #e5dfd0;'>DEVOTION UPGRADES</b></div>"
-	data += "<div style='text-align: center;'><div style='color: #b6a36e; font-size: 0.9em;'>Chosen Path</div>"
+	data += "<div style='margin-bottom: 14px;'><span style='float: right; padding: 3px 8px; border-radius: 10px; background: #102b1c; color: #8bc59a; font-size: 0.8em;'>ОТКРЫТО: [length(devotion.purchase_history)]</span>" // TA EDIT START
+	data += "<b style='color: #e5dfd0;'>УЛУЧШЕНИЯ СЛУЖЕНИЯ</b></div>"
+	data += "<div style='text-align: center;'><div style='color: #b6a36e; font-size: 0.9em;'>Избранный путь</div>" // TA EDIT END
 	if(devotion.selected_path)
 		data += "<div style='margin-top: 6px; font-weight: bold;'>[html_encode(devotion.selected_path.name)]</div>"
 	else
-		data += "<div style='margin-top: 6px; color: #a89c83;'>No devotion path was chosen.</div>"
+		data += "<div style='margin-top: 6px; color: #a89c83;'>Путь служения не избран.</div>" // TA EDIT
 	data += "</div>"
 	var/list/path_groups = devotion.selected_path?.groups
 	if(length(path_groups))
@@ -911,46 +911,46 @@
 					var/timestamp = time2text(purchase["time"], "hh:mm:ss", 0)
 					data += "<div style='margin-top: 6px; padding: 9px 10px; border: 1px solid #61512e; border-left: 3px solid #a68a45; border-radius: 2px; background: #211d14;'>"
 					data += "<div style='color: #eee4cc; font-weight: bold;'>[html_encode(purchase["name"])]</div>"
-					data += "<div style='margin-top: 4px; color: #aa9971; font-size: 0.8em;'>Purchased at [timestamp]</div></div>"
+					data += "<div style='margin-top: 4px; color: #aa9971; font-size: 0.8em;'>Открыто в [timestamp]</div></div>" // TA EDIT
 				data += "</div>"
 		if(!showing_upgrades)
-			data += "<div style='margin-top: 16px; padding: 14px; text-align: center; background: #19160f; color: #aa9971; border-radius: 4px;'>No upgrades were purchased for [html_encode(visible_group)].</div>"
+			data += "<div style='margin-top: 16px; padding: 14px; text-align: center; background: #19160f; color: #aa9971; border-radius: 4px;'>Нет открытых улучшений для божества [html_encode(visible_group)].</div>" // TA EDIT
 	else
-		data += "<div style='margin-top: 16px; padding: 14px; text-align: center; background: #19160f; color: #aa9971; border-radius: 4px;'>No upgrades were purchased.</div>"
+		data += "<div style='margin-top: 16px; padding: 14px; text-align: center; background: #19160f; color: #aa9971; border-radius: 4px;'>Улучшения не открывались.</div>" // TA EDIT
 	data += "</div>"
 
-	data += "<div style='padding: 20px 0; border-bottom: 1px solid #6a542b;'><div style='text-align: center;'><b style='color: #e5dfd0;'>VICAR ELECTIONS</b></div>"
+	data += "<div style='padding: 20px 0; border-bottom: 1px solid #6a542b;'><div style='text-align: center;'><b style='color: #e5dfd0;'>ВЫБОРЫ ВИКАРИЯ</b></div>" // TA EDIT
 	if(length(election.election_history))
 		var/election_number = 0
 		for(var/list/result as anything in election.election_history)
 			election_number++
 			var/start_time = time2text(result["started"], "hh:mm:ss", 0)
 			data += "<div style='margin-top: 12px; padding: 12px; background: #19160f; border-left: 3px solid #a68a45; border-radius: 3px; line-height: 1.6;'>"
-			data += "<b style='color: #d6b85f;'>Election [election_number]</b> <span style='color: #aa9971;'>&mdash; started [start_time] &mdash; [html_encode(result["status"])]</span><br>"
+			data += "<b style='color: #d6b85f;'>Выборы [election_number]</b> <span style='color: #aa9971;'>- начало [start_time] - [html_encode(result["status"])]</span><br>" // TA EDIT
 			if(result["winner"])
 				var/winner = html_encode(result["winner"])
 				if(result["tie"])
-					data += "<b>[winner]</b> was randomly chosen to break a tie.<br>"
+					data += "<b>[winner]</b> избран по жребию при равенстве голосов.<br>" // TA EDIT
 				else
-					data += "<b>[winner]</b> was elected Vicar.<br>"
+					data += "<b>[winner]</b> избран Викарием.<br>" // TA EDIT
 			var/list/election_candidates = result["candidates"]
 			for(var/list/candidate as anything in election_candidates)
 				var/vote_count = candidate["votes"]
-				var/withdrawn = candidate["withdrawn"] ? " (withdrew; votes discarded)" : ""
-				data += "[html_encode(candidate["name"])]: [vote_count] vote[vote_count == 1 ? "" : "s"][withdrawn]<br>"
+				var/withdrawn = candidate["withdrawn"] ? " (снял кандидатуру; голоса аннулированы)" : "" // TA EDIT
+				data += "[html_encode(candidate["name"])]: голосов: [vote_count][withdrawn]<br>" // TA EDIT
 			data += "</div>"
 	else
-		data += "<div style='margin-top: 12px; padding: 14px; text-align: center; background: #19160f; color: #aa9971; border-radius: 4px;'>No Vicar elections took place.</div>"
+		data += "<div style='margin-top: 12px; padding: 14px; text-align: center; background: #19160f; color: #aa9971; border-radius: 4px;'>Выборы Викария не проводились.</div>" // TA EDIT
 	data += "</div>"
 
-	data += "<div style='padding-top: 20px;'><div style='text-align: center;'><b style='color: #e5dfd0;'>DIVINE FAVOR EARNED</b></div>"
+	data += "<div style='padding-top: 20px;'><div style='text-align: center;'><b style='color: #e5dfd0;'>ПОЛУЧЕННОЕ БЛАГОВОЛЕНИЕ</b></div>" // TA EDIT
 	data += "<div style='margin-top: 12px; text-align: center; color: #d6b85f; font-size: 1.6em; font-weight: bold;'>[favor.total_earned]</div>"
-	data += "<div style='margin: 5px 0 14px; text-align: center; color: #9c8b63; font-size: 0.8em;'>TOTAL DIVINE FAVOR GENERATED</div>"
+	data += "<div style='margin: 5px 0 14px; text-align: center; color: #9c8b63; font-size: 0.8em;'>ВСЕГО ПОЛУЧЕНО БЛАГОВОЛЕНИЯ</div>" // TA EDIT
 	if(length(favor.earned_by_source))
 		for(var/source in favor.earned_by_source)
-			data += "<div style='padding: 9px 0; border-top: 1px solid #3e341e;'><span style='float: right; color: #e8dfc7; font-weight: bold;'>[favor.earned_by_source[source]]</span><span style='color: #c6b995;'>[html_encode(source)]</span></div>"
+			data += "<div style='padding: 9px 0; border-top: 1px solid #3e341e;'><span style='float: right; color: #e8dfc7; font-weight: bold;'>[favor.earned_by_source[source]]</span><span style='color: #c6b995;'>[html_encode(church_favor_source_label(source))]</span></div>" // TA EDIT
 	else
-		data += "<div style='padding: 12px; text-align: center; background: #19160f; color: #aa9971; border-radius: 4px;'>No divine favor was earned.</div>"
+		data += "<div style='padding: 12px; text-align: center; background: #19160f; color: #aa9971; border-radius: 4px;'>Божественное благоволение не было получено.</div>" // TA EDIT
 	data += "</div></div>"
 	return data.Join()
 
@@ -987,7 +987,7 @@
 	data += "</div>"
 	data += "<div style='width: 100%; text-align: center; margin: 18px 0 15px 0;'>"
 	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Blood Toll' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #8a1010, #3a0606); border: 1px solid #c43030; border-bottom: 2px solid #ff5a5a; color: #ffe0e0; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em; letter-spacing: 0.08em; box-shadow: 0 1px 4px rgba(180,30,30,0.4);'>BLOOD TOLL</a>"
-	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Church' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #6a5420, #30230a); border: 1px solid #aa8a38; border-bottom: 2px solid #e6c46a; color: #f5e6b5; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em;'>CHURCH</a>"
+	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Church' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #6a5420, #30230a); border: 1px solid #aa8a38; border-bottom: 2px solid #e6c46a; color: #f5e6b5; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em;'>ЦЕРКОВЬ</a>" // TA EDIT
 	data += "</div>"
 
 	// Content

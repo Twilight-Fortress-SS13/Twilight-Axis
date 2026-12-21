@@ -147,7 +147,8 @@
 	force = 25 // TA EDIT
 	force_wielded = 25 // TA EDIT
 	gripped_intents = null
-	wlength = WLENGTH_NORMAL
+	special = /datum/special_intent/warhammer_swing
+	wlength = WLENGTH_NORMAL // TA EDIT
 	w_class = WEIGHT_CLASS_NORMAL
 	possible_item_intents = list(/datum/intent/mace/strike/stunner, /datum/intent/mace/smash/stunner)
 	wbalance = WBALANCE_NORMAL

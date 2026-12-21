@@ -27,11 +27,11 @@
 	hot_until = world.time + LIVESTOCK_BRAND_HEAT_TIME
 	update_icon()
 	addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, update_icon)), LIVESTOCK_BRAND_HEAT_TIME, TIMER_UNIQUE | TIMER_OVERRIDE)
-
-/obj/item/branding_iron/update_icon()
-	. = ..()
-	icon_state = is_hot() ? "branding_iron_hot" : "branding_iron"
-
+// TA EDIT START, fix module icon
+// /obj/item/branding_iron/update_icon()
+// 	. = ..()
+// 	icon_state = is_hot() ? "branding_iron_hot" : "branding_iron"
+// TA EDIT END
 /obj/item/branding_iron/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Left click a lit fire or a lamptern to heat it. Left click an animal with the hot iron to brand it as mine.")
@@ -77,7 +77,7 @@
 		heat()
 		user.visible_message(span_notice("[user] heats \the [src] over \the [target]."), span_notice("I heat \the [src] over \the [target]."))
 		return TRUE
-	if(!isliving(target))
+	if(!isliving(target) || ishuman(target)) //TA EDIT
 		return ..()
 	if(target == user)
 		to_chat(user, span_warning(pick("You're fairly sure you belong to yourself.", "I brand, therefore I am.", "You sure about this?", "Who am I to judge?", "Odd choice.")))
@@ -108,5 +108,5 @@
 	if(!do_after(user, LIVESTOCK_BRAND_TIME, target = animal) || QDELETED(domestic) || animal.stat == DEAD || !is_hot())
 		return
 	domestic.set_brand(my_brand)
-	playsound(animal, 'sound/items/firesnuff.ogg', 60, TRUE)
+	playsound(animal, "burn", 100, TRUE)
 	to_chat(user, span_notice("\The [animal] [domestic.count > 1 ? "are" : "is"] branded as mine now.[length(my_brand.herds)] out of [my_brand.max_herds] herds."))

@@ -79,13 +79,13 @@ GLOBAL_LIST_EMPTY(heretical_players)
 		var/realm = SSticker.realm_name || "Azure Peak"
 		to_world("<b><span class='notice'><span class='big'>[bishop.real_name] is the Bishop of [realm].</span></span></b>")
 		if(vicar_name)
-			to_chat(bishop, span_notice("You receive word that [vicar_name] served as Vicar in your absence."))
+			to_chat(bishop, span_notice("Вам сообщают, что в ваше отсутствие обязанности Викария исполнял [vicar_name].")) // TA EDIT
 
 /datum/advclass/bishop
 	name = "Bishop"
-	tutorial = "The Divine is all that matters in a world of the immoral. \
-	The Weeping God abandoned us, and in his stead the TEN rule over us mortals--and you will preach their wisdom to any who still heed their will. The faithless are growing in number. \
-	It is up to you to shepherd them toward a Gods-fearing future; for you are the Bishop of Azuria, the leader of the faithful."
+	tutorial = "Ты возглавляешь местное духовенство Церкви Десяти. Храни заветы Божественного порядка, наставляй заблудших, укрепляй единство Пантеона и оберегай паству от влияния Презренных. \
+	Каждый из Десяти владычествует над своим доменом. Твой долг - следить за соблюдением их заветов и направлять верных, не позволяя разногласиям перерасти в раскол. \
+	У алтаря ты определяешь путь служения Церкви и распоряжаешься божественным благоволением ради общего блага." // TA EDIT
 	outfit = /datum/outfit/job/roguetown/priest/basic
 	subclass_choices = list(/datum/class_choice/ta_priest_basic_armor) // TA EDIT
 	subclass_languages = list(/datum/language/grenzelhoftian)
@@ -293,7 +293,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	var/announcementinput = input(src, "Bellow to the Peaks", "Make an Announcement") as text|null
 	if(announcementinput)
 		if(was_vicar && !GLOB.church_election.is_vicar(src))
-			to_chat(src, span_warning("Your authority as Vicar has ended."))
+			to_chat(src, span_warning("Ваши полномочия Викария завершены.")) // TA EDIT
 			return FALSE
 		if(!src.can_speak_vocal())
 			to_chat(src,span_warning("I can't speak!"))
@@ -304,7 +304,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 		visible_message(span_warning("[src] takes a deep breath, preparing to make an announcement."))
 		if(do_after(src, 15 SECONDS, target = src)) // Reduced to 15 seconds from 30 on the original Herald PR. 15 is well enough time for sm1 to shove you.
 			if(was_vicar && !GLOB.church_election.is_vicar(src))
-				to_chat(src, span_warning("Your authority as Vicar has ended."))
+				to_chat(src, span_warning("Ваши полномочия Викария завершены.")) // TA EDIT
 				return FALSE
 			say(announcementinput)
 			var/sanitized_input = trim(copytext(sanitize(announcementinput), 1, MAX_MESSAGE_LEN))
@@ -369,7 +369,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 		src.visible_message(span_warning("[src] stops preaching."))
 		return
 	if(was_vicar && !GLOB.church_election.is_vicar(src))
-		to_chat(src, span_warning("Your authority as Vicar has ended."))
+		to_chat(src, span_warning("Ваши полномочия Викария завершены.")) // TA EDIT
 		return FALSE
 
 	src.visible_message(span_notice("[src] finishes the sermon, inspiring those nearby!"))
@@ -403,7 +403,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	if(tennite_attendees)
 		var/favor_earned = tennite_attendees * SERMON_FAVOR_PER_TENNITE
 		GLOB.church_favor.earn(favor_earned, "UNDIVIDED - SERMON HOSTED")
-		to_chat(src, span_honeyyellow("The sermon earns [favor_earned] divine favor for the Church."))
+		to_chat(src, span_honeyyellow("Проповедь принесла Церкви [favor_earned] божественного благоволения.")) // TA EDIT
 	return tennite_attendees
 
 /mob/living/carbon/human/proc/churchecancurse(mob/living/carbon/human/H, apostasy = FALSE)
@@ -481,7 +481,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	if(!H)
 		return
 	if(was_vicar && !GLOB.church_election.is_vicar(src))
-		to_chat(src, span_warning("Your authority as Vicar has ended."))
+		to_chat(src, span_warning("Ваши полномочия Викария завершены.")) // TA EDIT
 		return FALSE
 
 	var/target_name = H.real_name
@@ -552,15 +552,13 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	if(!H)
 		return
 	if(was_vicar && !GLOB.church_election.is_vicar(src))
-		to_chat(src, span_warning("Your authority as Vicar has ended."))
+		to_chat(src, span_warning("Ваши полномочия Викария завершены.")) // TA EDIT
 		return FALSE
 
-	// TA ADDITION START
 	if(HAS_TRAIT(H, TRAIT_NORECONCILE))
 		to_chat(src, span_warning("You can't reconcile someone shamed by god!"))
 		return
 
-	// TA ADDITION ENDs
 	var/target_name = H.real_name
 
 	if (target_name in GLOB.excommunicated_players)
@@ -576,7 +574,6 @@ GLOBAL_LIST_EMPTY(heretical_players)
 			if (H.patron)
 				if (istype(H.patron, /datum/patron/divine))
 					H.remove_stress(/datum/stressevent/excommunicated)
-					H.remove_status_effect(/datum/status_effect/debuff/excomm)
 					to_chat(H, span_warning("No longer a rotten husk, you walk again in their light."))
 		return
 
@@ -594,7 +591,6 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	if (H.patron)
 		if (istype(H.patron, /datum/patron/divine))
 			H.add_stress(/datum/stressevent/excommunicated)
-			H.apply_status_effect(/datum/status_effect/debuff/excomm)
 			to_chat(H, span_warning("Your divine light has been severed. Gods turn their backs to you."))
 
 	GLOB.excommunicated_players += target_name
@@ -642,7 +638,7 @@ code\modules\admin\verbs\divinewrath.dm has a variant with all the gods so keep 
 	if (!curse_pick)
 		return
 	if(was_vicar && !GLOB.church_election.is_vicar(src))
-		to_chat(src, span_warning("Your authority as Vicar has ended."))
+		to_chat(src, span_warning("Ваши полномочия Викария завершены.")) // TA EDIT
 		return FALSE
 
 	var/curse_type = curse_choices[curse_pick]
@@ -689,9 +685,8 @@ code\modules\admin\verbs\divinewrath.dm has a variant with all the gods so keep 
 #undef PRIEST_CURSE_COOLDOWN
 #undef PRIEST_SWAP_COOLDOWN
 
-// TA EDIT START
 
-/datum/class_choice/ta_priest_basic_armor
+/datum/class_choice/ta_priest_basic_armor // TA EDIT START
 	name = "Armor"
 	options = list(
 		"Traditional Astratan Outfit" = list("head" = /obj/item/clothing/head/roguetown/priestmask, "armor" = /obj/item/clothing/suit/roguetown/shirt/robe/priest, "shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/priest),
@@ -702,5 +697,4 @@ code\modules\admin\verbs\divinewrath.dm has a variant with all the gods so keep 
 	var/old_armor = outfit.armor
 	..()
 	if(istype(H.patron, /datum/patron/divine/xylix))
-		outfit.armor = old_armor
-// TA EDIT END
+		outfit.armor = old_armor // TA EDIT END
