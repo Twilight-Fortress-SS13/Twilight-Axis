@@ -310,10 +310,10 @@
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of Plague", src, plaguerites)
-	switch(riteselection) // put ur rite selection here
 	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
+	switch(riteselection) // put ur rite selection here
 		if("Flylord's Triage")
 			if(do_after(user, 50))
 				user.say("Buboes, phlegm, blood and guts!!")
