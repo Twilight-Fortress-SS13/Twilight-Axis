@@ -176,9 +176,9 @@
 	else if(wildcard < 0 )
 		prob_opp += 10
 
-	//Small bonus to the first one to strike in a Clash.
+	// HU struck first, so they get the bonus to disarm src.
 	var/initiator_bonus = rand(5, 10)
-	prob_us += initiator_bonus
+	prob_opp += initiator_bonus
 
 	if(has_duelist_ring() && HU.has_duelist_ring())
 		prob_us = max(prob_us, prob_opp)
@@ -196,7 +196,7 @@
 	S.set_up(1, 1, front)
 	S.start()
 	var/success
-	if(prob(prob_us))
+	if(prob(prob_opp))
 		HU.play_overhead_indicator('icons/mob/overhead_effects.dmi', "clashtwo", 1 SECONDS, OBJ_LAYER, soundin = 'sound/combat/clash_disarm_us.ogg', y_offset = 24)
 		if(IM)
 			disarmed(IM)
@@ -205,7 +205,7 @@
 			apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
 		apply_slowdown(9 SECONDS)
 		success = TRUE
-	if(prob(prob_opp))
+	if(prob(prob_us))
 		if(IU)
 			HU.disarmed(IU)
 		else
