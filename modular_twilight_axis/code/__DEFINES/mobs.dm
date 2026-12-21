@@ -111,3 +111,6 @@
 #define TA_EMOTE_DESC_ROLL_DICE "Бросить кости с модификатором и сложностью. Быстрый бросок: *2d10+STR/DC15."
 #define TA_EMOTE_DESC_ROLL_STAT "Проверить характеристику с учётом особенностей."
 #define TA_EMOTE_DESC_CONTEST "Состязаться с другим персонажем в проверке характеристик."
+
+#define TRAIT_DRUG_TOLERANT "Drug Tolerant"
+#define TRAIT_ALCOHOL_TOLERANCE "Alcohol Tolerant"

@@ -18,7 +18,7 @@
 	round_contrib_points = 3
 	cmode_music = sound("sound/music/cmode/towner/combat_retired.ogg")
 
-	job_traits = list(TRAIT_MEDIUMARMOR, TRAIT_TAVERN_FIGHTER, TRAIT_EMPATH, TRAIT_DODGEEXPERT, TRAIT_CICERONE, TRAIT_HOMESTEAD_EXPERT)
+	job_traits = list(TRAIT_MEDIUMARMOR, TRAIT_TAVERN_FIGHTER, TRAIT_EMPATH, TRAIT_DODGEEXPERT, TRAIT_CICERONE, TRAIT_HOMESTEAD_EXPERT, TRAIT_ALCOHOL_TOLERANCE) //TA EDIT
 
 	advclass_cat_rolls = list(CTAG_INNKEEPER = 2)
 	job_subclasses = list(
@@ -42,8 +42,8 @@
 	age_mod = /datum/class_age_mod/innkeeper
 	subclass_skills = list(
 		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
@@ -83,3 +83,36 @@
 	)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_UPPER_CLASS, H)
+
+// TA EDIT START
+/datum/status_effect/buff/innkeeperbuff
+	var/list/tavern_skills = list(
+		/datum/skill/combat/wrestling = SKILL_LEVEL_MASTER,
+		/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
+	)
+	var/list/saved_levels
+	var/list/saved_exp
+
+/datum/status_effect/buff/innkeeperbuff/on_apply()
+	. = ..()
+	if(!.)
+		return
+	var/datum/skill_holder/holder = owner.ensure_skills()
+	saved_levels = list()
+	saved_exp = list()
+	for(var/skill in tavern_skills)
+		var/datum/skill/skill_ref = GetSkillRef(skill)
+		saved_levels[skill] = owner.get_skill_level(skill)
+		saved_exp[skill] = holder.skill_experience[skill_ref]
+		owner.adjust_skillrank_up_to(skill, tavern_skills[skill], TRUE)
+
+/datum/status_effect/buff/innkeeperbuff/on_remove()
+	var/datum/skill_holder/holder = owner.ensure_skills()
+	for(var/skill in saved_levels)
+		owner.adjust_skillrank_down_to(skill, saved_levels[skill], TRUE)
+		if(!isnull(saved_exp[skill]))
+			holder.skill_experience[GetSkillRef(skill)] = saved_exp[skill]
+	saved_levels = null
+	saved_exp = null
+	return ..()
+// TA EDIT END
