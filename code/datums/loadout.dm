@@ -4630,12 +4630,6 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	path = /obj/item/folding_grill_stored
 	triumph_cost = 5
 
-/datum/loadout_item/finesash
-	name = "Fine Sash"
-	category = list("Триумфы")
-	path = /obj/item/storage/belt/rogue/leather/sash
-	triumph_cost = 3
-
 /datum/loadout_item/donator/universal/elegant_armory
 	name = "Donator Kit - Elegant Armory - Required: Steel Dagger, War Flail, Steel Warhammer, Steel or Silver Mace, Messer, Executioner's Sword, Decorated Longsword, Decorated Sabre, Decorated Rapier, Knuckles, Steel Handaxe, Steel Quarterstaff, Grenzel Greatsword, Rapier, Shortsword, Longsword, Sabre, Decorated Sword, Steel Flail, Steel Greataxe, Lance, Battle Axe, Boar Spear, Greatsword, Katar, Halberd, Eaglebeak or Arming Sword"
 	category = list("Оружие", "Донат")
