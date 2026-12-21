@@ -11,7 +11,8 @@
 		STATKEY_CON = 4, // TA EDIT - ORIGINAL: 3
 		STATKEY_WIL = 2,
 		STATKEY_SPD = 2,
-		STATKEY_STR = 1
+		STATKEY_PER = 2, // TA EDIT
+		STATKEY_STR = 2 // TA EDIT
 	)
 	subclass_skills = list(
 		/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN,
@@ -45,4 +46,5 @@
 		var/datum/devotion/C = new /datum/devotion(H, H.patron)
 		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, start_maxed = FALSE)
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/convert_heretic)
+		H.mind?.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll/longsword) // TA EDIT
 		// TA REMOVAL: H.mind?.RemoveSpell(/datum/action/cooldown/spell/miracle/heal)
