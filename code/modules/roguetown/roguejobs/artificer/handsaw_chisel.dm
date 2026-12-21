@@ -36,7 +36,7 @@
 	icon_state = "scrapsaw"
 	max_integrity = 100
 	max_blade_int = 100
-	smeltresult = /obj/item/ingot/iron
+	smeltresult = /obj/item/natural/ash
 
 /obj/item/rogueweapon/handsaw/bronze
 	name = "bronze handsaw"

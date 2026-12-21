@@ -53,7 +53,13 @@ export type StaticData = {
   rental_pay: number;
   rental_rate: number;
   market_day_base_rate: number;
+  market_day_surplus_mult: number;
   market_day_floor: number;
+  trade_max_bulk_units: number;
+  royal_buy_percents: number[];
+  royal_buy_max_price_mult: number;
+  royal_buy_default_premium: number;
+  royal_buy_max_units: number;
 };
 
 // --- Dynamic state (re-shipped on each ui_data) ----------------------------
@@ -201,6 +207,14 @@ export type CaravanQuote = {
   tribute: TributeQuote | null;
 };
 
+export type MarketSegment = {
+  label: string;
+  from: number;
+  to: number | null;
+  price: number;
+  bid: number;
+};
+
 export type MarketRow = {
   good_id: string;
   stock: number;
@@ -210,8 +224,12 @@ export type MarketRow = {
   market_buy: number;
   market_sell: number;
   never_supplied: BooleanLike;
+  never_bought: BooleanLike;
+  royal_buy_units: number;
+  royal_buy_price: number;
   market_left: number;
   sold_out: BooleanLike;
+  segments: MarketSegment[];
   event_tag: string;
   dawn_change: number;
   raided_supply: number;

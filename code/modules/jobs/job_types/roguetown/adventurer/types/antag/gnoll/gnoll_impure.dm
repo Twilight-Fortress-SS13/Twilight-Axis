@@ -3,7 +3,6 @@
 	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED)
 	tutorial = "You have proven yourself worthy to Graggar, and he's granted you his blessing most divine. Now you hunt for worthy opponents, seeking out those strong enough to make you bleed."
 	min_pq = 0
-	reset_stats = TRUE
 
 	category_tags = list(CTAG_GNOLL_IMPURE)
 	subclass_choices = list(
@@ -32,10 +31,11 @@
 
 /datum/outfit/job/roguetown/gnoll_impure
 	name_role = "GNOLL"
-	var/vamp_armor_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/impure
-	var/max_fury_stacks = 60
-	var/shard_threshold = 44
-	var/shard_repair_value = 20
+	var/head_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/head/impure
+	var/torso_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/torso/impure
+	var/arm_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/arms/impure
+	var/leg_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/legs/impure
+	var/underhide_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underhide/impure
 
 /datum/outfit/job/roguetown/gnoll_impure/pre_equip(mob/living/carbon/human/H)
 	if(H.mind && !H.mind.has_antag_datum(/datum/antagonist/gnoll))
@@ -43,8 +43,7 @@
 		H.mind.add_antag_datum(new_antag)
 		add_verb(H, /mob/living/carbon/human/proc/gnoll_inspect_skin)
 	H.set_species(/datum/species/gnoll)
-	H.skin_armor = new /obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll_armor/impure(H) // TA EDIT - ORIGINAL: new vamp_armor_type(H)
-	// TA REMOVAL: H.AddComponent(/datum/component/vampiric_striker, shard_threshold, shard_repair_value, max_fury_stacks)
+	H.equip_gnoll_pelts(head_pelt_type, torso_pelt_type, arm_pelt_type, leg_pelt_type, underhide_type)
 	don_pelt(H)
 	if(H.mind)
 		ask_class_choices(H, extra_defaults = list("Name" = "[pick(GLOB.wolf_prefixes)] [pick(GLOB.wolf_suffixes)]"))
@@ -53,7 +52,7 @@
 /datum/outfit/job/roguetown/gnoll_impure/proc/don_pelt(mob/living/carbon/human/H)
 	if(H.mind)
 		H.set_blindness(0)
-		H.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/gnoll/claws)
 		H.set_patron(/datum/patron/inhumen/graggar)
 
 		to_chat(H, span_bignotice("Born out of echoes of violence, I am no true champion of Graggar. But whoever summoned me is, even if they don't heed his call. They've bested his mightiest gnolls, ready to provide a worthy challenge. As long as they don't deny any honorable duels, I shall serve them."))

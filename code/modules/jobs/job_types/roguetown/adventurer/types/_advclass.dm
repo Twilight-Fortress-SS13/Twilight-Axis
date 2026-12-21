@@ -117,11 +117,11 @@
 			"combat" = ispath(skill, /datum/skill/combat),
 		))
 	var/list/languages = list()
-	for(var/datum/language/language as anything in subclass_languages)
+	for(var/datum/language/language as anything in get_subclass_languages()) // TA EDIT
 		languages += initial(language.name)
 	var/list/spells = list()
 	for(var/datum/action/spell as anything in subclass_spells)
-		spells += initial(spell.name)
+		spells += list(list("name" = initial(spell.name), "desc" = initial(spell.desc)))
 	var/list/virtues = list()
 	for(var/datum/virtue/virtue as anything in subclass_virtues)
 		virtues += initial(virtue.name)
@@ -205,9 +205,8 @@
 	if(adaptive_name)
 		H.adaptive_name = TRUE
 
-	if(length(subclass_languages))
-		for(var/lang in subclass_languages)
-			H.grant_language(lang)
+	for(var/lang in get_subclass_languages()) // TA EDIT
+		H.grant_language(lang) // TA EDIT
 
 	if(length(subclass_spells) && H.mind)
 		for(var/spell in subclass_spells)
@@ -262,6 +261,7 @@
 			if(istype(horse_mob, /mob/living/simple_animal/hostile/retaliate/rogue))
 				var/mob/living/simple_animal/hostile/retaliate/rogue/rogue_animal = horse_mob
 				rogue_animal.assign_livestock_owner(H) // TA EDIT
+				rogue_animal.brand_starting_mount(H)
 	H.set_advsetup(FALSE)
 	H.mind?.refresh_spell_buttons()
 //======== Massive shitcode, that works at least.
@@ -306,17 +306,18 @@
 			var/datum/charflaw/cf = GLOB.character_flaws_singletons[cf_type]
 			. += cf.name
 
-/datum/advclass/proc/get_prefs_restriction_names(client/player)
+/datum/advclass/proc/get_prefs_restriction_names(client/player, datum/preferences/prefs = player?.prefs) // TA EDIT START
 	. = list()
-	if(!player?.prefs)
+	if(!prefs)
 		return
 	if(length(virtue_limits))
 		for(var/virtuetype in virtue_limits)
-			if(istype(player.prefs.virtue, virtuetype))
-				. += player.prefs.virtue.name
-			if(istype(player.prefs.virtuetwo, virtuetype))
-				. += player.prefs.virtuetwo.name
-	. += get_limited_vice_names(player.prefs.charflaws, get_prefs_vice_limits(player))
+			if(istype(prefs.virtue, virtuetype))
+				. += prefs.virtue.name
+			if(istype(prefs.virtuetwo, virtuetype))
+				. += prefs.virtuetwo.name
+	var/list/current_vice_limits = player?.prefs == prefs ? get_prefs_vice_limits(player) : vice_limits
+	. += get_limited_vice_names(prefs.charflaws, current_vice_limits) // TA EDIT END
 //===
 /datum/advclass/proc/post_equip(mob/living/carbon/human/H)
 	if(H.ckey)
@@ -326,7 +327,7 @@
 	if(class_tempo_faction)
 		H.tempo_faction_flag = class_tempo_faction
 
-	if(length(origin_limits) && H.client) //TA EDIT START
+	if(length(origin_limits) && H.client) // TA EDIT START
 		var/correlation = FALSE
 		for(var/origintype in origin_limits)
 			if(istype(H.client.prefs?.virtue_origin, origintype))
@@ -334,7 +335,7 @@
 		if(!correlation)
 			var/datum/virtue/origin/first_origin = origin_limits[1]
 			to_chat(H, span_warning("I've spent so many daes in [first_origin.origin_name] that I've come to call it my home."))
-			change_origin(H, first_origin) // TA EDIT
+			change_origin(H, first_origin) // TA EDIT END
 
 /datum/advclass/proc/change_origin(mob/living/carbon/human/H, new_origin = /datum/virtue/none, wording, apply_immediately = TRUE) // TA EDIT
 	var/client/player = H?.client

@@ -101,7 +101,7 @@
 		. += span_info("Devoting many to a single god may earn a deeper favor for those who tend it[commit_debuff ? ", and a crueler malice for its foes" : ""].")
 
 /obj/item/shamanic_totem_block/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN))
 
 /obj/item/shamanic_totem_block/attack_self(mob/user)
 	..()
@@ -618,6 +618,22 @@
 			if(initial(block_type:patron_type) == patron_type)
 				count++
 	return count >= SHAMANIC_TOTEM_COMMIT_THRESHOLD
+
+/obj/structure/shamanic_totem/proc/can_metabolize_reagents(mob/living/carbon/human/H)
+	if(!H?.reagents)
+		return FALSE
+	if(HAS_TRAIT(H, TRAIT_NOMETABOLISM))
+		return FALSE
+	if(istype(H, /mob/living/carbon/human/species/skeleton))
+		return FALSE
+	if(H.mind?.has_antag_datum(/datum/antagonist/skeleton))
+		return FALSE
+	if(H.mob_biotypes & MOB_UNDEAD)
+		return FALSE
+	var/obj/item/organ/liver/liver = H.getorganslot(ORGAN_SLOT_LIVER)
+	if(!liver)
+		return FALSE
+	return TRUE
 
 /obj/structure/shamanic_totem/proc/compute_greed_tax(mob/living/carbon/human/target)
 	var/mammonsonperson = get_mammons_in_atom(target)
@@ -1183,6 +1199,15 @@ var/static/list/shamanic_commit_fold_cache = list()
 	for(var/mob/living/carbon/human/H in (active_buffed | active_cursed | active_healed))
 		if(!(H in to_process))
 			to_process |= H
+	for(var/mob/living/carbon/human/H in (abyssor_buff_claims | abyssor_curse_claims))
+		if(!(H in to_process))
+			to_process |= H
+	for(var/mob/living/carbon/human/H in water_buff_claims)
+		if(!(H in to_process))
+			to_process |= H
+	for(var/mob/living/carbon/human/H in (commit_buff_claims | commit_debuff_claims))
+		if(!(H in to_process))
+			to_process |= H
 
 	for(var/mob/living/carbon/human/H in to_process)
 		if(QDELETED(H) || H.stat == DEAD)
@@ -1245,7 +1270,7 @@ var/static/list/shamanic_commit_fold_cache = list()
 					remove_curse_from(H)
 				remove_heal_from(H)
 				apply_commit_bonuses(H, FALSE, covering)
-				if(is_patron_committed(H, /datum/patron/inhumen/baotha, covering) && H.reagents)
+				if(is_patron_committed(H, /datum/patron/inhumen/baotha, covering) && can_metabolize_reagents(H))
 					H.reagents.add_reagent(/datum/reagent/drug/swampweed, SHAMANIC_TOTEM_BAOTHA_SWAMPWEED_INJECT)
 			if(recipient_of_covering)
 				apply_commit_bonuses(H, TRUE, covering)
@@ -1371,7 +1396,7 @@ var/static/list/shamanic_commit_fold_cache = list()
 	var/max_recipients = SHAMANIC_TOTEM_MAX_RECIPIENTS
 
 /obj/item/shamanic_totem/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN))
 
 /obj/item/shamanic_totem/get_mechanics_examine(mob/user)
 	. = ..()

@@ -27,7 +27,7 @@
 	var/t_has = p_have()
 	var/t_is = p_are()
 	var/obscure_name = FALSE
-	var/race_name = "<a href='?src=[REF(src)];species_lore=1'><u>[dna.species.name]</u></A> "
+	var/race_name = "<a href='?src=[REF(src)];species_lore=1'><u>[dna.species.race_title || dna.species.name]</u></A> "
 	var/origin_name = "<a href='?src=[REF(src)];origin_lore=1'><u>[dna.species.origin]</u></A>"
 	var/datum/antagonist/maniac/maniac = user.mind?.has_antag_datum(/datum/antagonist/maniac) // TA EDIT START
 	var/datum/antagonist/zombie/zombie = user.mind?.has_antag_datum(/datum/antagonist/zombie)
@@ -68,6 +68,18 @@
 		obscure_name = FALSE
 
 	. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
+
+	if(has_status_effect(/datum/status_effect/debuff/emberwine) && !HAS_TRAIT(src, TRAIT_NOMOOD))	// TA EDIT
+		. += "<span style='color: #ff80b5;'>[m1] looking horny.</span>"	// TA EDIT
+
+	if(user != src && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS) && HAS_TRAIT(user, TRAIT_ANTHRAXI))	// TA EDIT START
+		if(HAS_TRAIT(src, TRAIT_VAMPBITE) && HAS_TRAIT(src, TRAIT_BLOODRAIDER))
+			if(isdarkelf(src))
+				. += span_alert("A blood-drinker. Our craft, bent into a thing that thirsts. I do not care for it.")
+				user.add_stress(/datum/stressevent/anthraxi_bloodraider)
+			else
+				. += span_redtext("A surface-dweller, drinking blood and carrying a weapon forged in our depths. Defiler.")
+				user.add_stress(/datum/stressevent/anthraxi_bloodraider_outsider) // TA EDIT END
 
 	if(user != src && HAS_TRAIT(user, TRAIT_MATTHIOS_EYES) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 		var/atom/item = get_most_expensive()
@@ -901,6 +913,8 @@
 			used_title = licker_subclass.name
 		if(tat_pliant_title) // TA EDIT - TAT system
 			used_title = tat_pliant_title // TA EDIT - TAT system
+		if(GLOB.church_election.is_vicar(src))
+			used_title = used_title ? "[used_title] Vicar" : "Vicar"
 		if(SSticker.rulermob != src)
 			if(SSticker.regentmob == src)
 				if(src.mind?.has_antag_datum(/datum/antagonist/vampire/lord))
@@ -998,6 +1012,9 @@
 
 		if((HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) ||	istype(user, /mob/living/carbon/human/species/familiar/fae)) && HAS_TRAIT(src, TRAIT_ANCIENT_HAG))
 			. += span_nicegreen("A true force of the fey, the mossmother speaks to this one closely.")
+
+		if(GLOB.church_election.is_vicar(src))
+			. += span_notice("<b>Временно возглавляет Церковь.</b>") // TA EDIT
 
 		var/is_ruler = SSticker.rulermob == src
 		var/list/standing = list()
@@ -1311,7 +1328,7 @@
 		var/mob/living/living_examiner = isliving(examiner) ? examiner : null // TA EDIT
 		if(HAS_TRAIT(examiner, TRAIT_DUSTRUNNER))
 			heretic_text += "Fellow runner. The dust moves."
-		else if(living_examiner?.patron?.type == /datum/patron/inhumen/matthios)
+		else if(isliving(examiner) && living_examiner.patron?.type == /datum/patron/inhumen/matthios)
 			heretic_text += "A Guild runner, by the look of them."
 		else if(living_examiner?.job in GLOB.bathhouse_positions) // TA EDIT
 			heretic_text += "One of the Guild's runners. I know the signs."
@@ -1421,13 +1438,13 @@
 	if(!HAS_TRAIT(examiner, TRAIT_CLERGY))
 		return null
 	if(HAS_TRAIT(src, TRAIT_CLERGY) && HAS_TRAIT(examiner, TRAIT_CLERGY))
-		clergy_text = "A fellow member of the Azurian Church of the Ten."
+		clergy_text = "Передо мной другой служитель Церкви Десяти." // TA EDIT
 	if(HAS_TRAIT(src, TRAIT_CHOSEN) && HAS_TRAIT(examiner, TRAIT_CLERGY))
-		clergy_text = "The Bishop, the leader of my Church and Chosen of the Ten."
+		clergy_text = "Епископ, глава моей Церкви и избранник Десяти." // TA EDIT
 	if(HAS_TRAIT(src, TRAIT_CLERGY) && HAS_TRAIT(examiner, TRAIT_CHOSEN))
-		clergy_text = "A member of the clergy under my leadership, as willed by the Ten."
+		clergy_text = "Служитель Церкви, вверенный моему попечению волей Десяти." // TA EDIT
 	if(HAS_TRAIT(src, TRAIT_CHOSEN) && HAS_TRAIT(examiner, TRAIT_CHOSEN))
-		clergy_text = "Myself. I am the Bishop of Azuria, voice of the Ten in these lands."
+		clergy_text = "Это я, Епископ и глас Десяти в этих землях." // TA EDIT
 
 	return clergy_text
 

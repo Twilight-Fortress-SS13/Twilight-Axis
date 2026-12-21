@@ -28,7 +28,6 @@
 	food_type = list()
 	movement_type = FLYING
 	pass_flags = PASSTABLE|PASSGRILLE
-	pooptype = null
 	STACON = 10
 	STASTR = 10
 	STASPD = 12
@@ -75,7 +74,6 @@
 	food_type = list()
 	movement_type = FLYING
 	pass_flags = PASSTABLE|PASSGRILLE
-	pooptype = null
 	STACON = 7
 	STASTR = 6
 	STASPD = 12

@@ -56,7 +56,7 @@
 	unset_after_click = FALSE
 	selectable_on_cooldown = TRUE
 
-	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION
+	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION, SPELL_COST_BLOOD
 	var/primary_resource_type = SPELL_COST_STAMINA
 	/// Primary resource cost to cast.
 	var/primary_resource_cost = 0
@@ -202,6 +202,8 @@
 	var/blocked_by_antimagic = TRUE
 	/// If TRUE, casting will -not- apply the combat tag (skips stealth reveal and rest interruption).
 	var/ignore_combat_tag = FALSE
+	/// If FALSE, casting does not end the caster's invisibility or sneaking.
+	var/breaks_invisibility = TRUE
 	/// If TRUE, spell charges on button press, then waits for a separate middle-click to cast.
 	/// If FALSE (default), spell uses hold-and-release: hold middle-click to charge, release to cast.
 	var/charge_then_click = FALSE
@@ -228,8 +230,6 @@
 
 	/// Lore/flavor text. Shown on hover in spell lists, always shown in detailed examine.
 	var/fluff_desc = ""
-	/// Detailed numerical mechanics shown in the encyclopedia and spell examine.
-	var/mechanics_desc = ""
 
 	/// If the spell creates visual effects.
 	var/has_visual_effects = TRUE
@@ -651,6 +651,9 @@
 	if(istype(living_owner) && (primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && !ispath(living_owner.patron.associated_faith, /datum/faith/old_god) && !ispath(GLOB.dominant_faith_tracker.dominant_faith, /datum/faith/old_god))
 		if(living_owner.patron.associated_faith == GLOB.dominant_faith_tracker.dominant_faith)
 			newcd -= base * DOMINANT_FAITH_ADJUST
+			// This subtype ignores adjusted cooldowns when starting its recharge.
+			if(!istype(src, /datum/action/cooldown/spell/miracle) && GLOB.church_devotion.has_fragmented_upgrade(living_owner.patron, "faith"))
+				newcd -= base * DOMINANT_FAITH_ADJUST
 		else
 			newcd += base * DOMINANT_FAITH_ADJUST
 
@@ -745,6 +748,14 @@
 				owner.balloon_alert(owner, "The arcyne rejects what I am!")
 			return FALSE
 
+	var/mob/living/sanctuary_caster = owner
+	if(istype(sanctuary_caster))
+		if(GLOB.church_devotion?.blocks_inhumen_miracles(sanctuary_caster))
+			if(primary_resource_type == SPELL_COST_DEVOTION || GLOB.church_devotion.is_inhumen_patron_miracle(type))
+				if(feedback)
+					sanctuary_caster.balloon_alert(sanctuary_caster, "Освященная земля! Сила Презренных сюда не проникает!") // TA EDIT
+				return FALSE
+
 	// Vampires may only use T1 and lesser miracles, for self heal and disguise, more powerful miracles are denied - If you metacheck this I'll skrill you.
 	if(owner.mind?.has_antag_datum(/datum/antagonist/vampire))
 		var/vamp_miracle_tier = get_miracle_tier(type)
@@ -814,6 +825,10 @@
 	if(LAZYLEN(required_items))
 		if(!HAS_TRAIT(owner, TRAIT_HALLOWED))
 			var/found = FALSE
+			for(var/item_type in required_items)
+				if(GLOB.church_devotion?.waives_miracle_psycross(owner, type, item_type))
+					found = TRUE
+					break
 			for(var/obj/item/I in owner.contents)
 				if(is_type_in_list(I, required_items))
 					found = TRUE
@@ -915,14 +930,15 @@
 				to_chat(owner, span_warning("My hands still tingle from holding a weapon - my arcyne conduits are disrupted! This spell is more exhausting than usual."))
 
 	// Break invisibility on spell cast, same as proc_holder spells
-	if(owner.mob_timers[MT_INVISIBILITY] > world.time)
-		owner.mob_timers[MT_INVISIBILITY] = world.time
-		owner.update_sneak_invis(reset = TRUE)
-	if(isliving(owner))
-		var/mob/living/L = owner
-		if(L.rogue_sneaking)
-			L.mob_timers[MT_FOUNDSNEAK] = world.time
-			L.update_sneak_invis(reset = TRUE)
+	if(breaks_invisibility)
+		if(owner.mob_timers[MT_INVISIBILITY] > world.time)
+			owner.mob_timers[MT_INVISIBILITY] = world.time
+			owner.update_sneak_invis(reset = TRUE)
+		if(isliving(owner))
+			var/mob/living/L = owner
+			if(L.rogue_sneaking)
+				L.mob_timers[MT_FOUNDSNEAK] = world.time
+				L.update_sneak_invis(reset = TRUE)
 
 	// Actually cast the spell. Main effects go here
 	var/cast_result = cast(target)
@@ -972,6 +988,9 @@
 
 	return TRUE
 
+/datum/action/cooldown/spell/proc/can_cast_cross_z()
+	return allow_cross_z
+
 /**
  * Actions done before the actual cast is called.
  * This is the last chance to cancel the spell from being cast.
@@ -995,7 +1014,7 @@
 		if(sig_return & SPELL_CANCEL_CAST)
 			return sig_return
 
-		if(!allow_cross_z)
+		if(!can_cast_cross_z())
 			var/turf/caster_t = get_turf(owner)
 			var/turf/target_t = get_turf(cast_on)
 			if(caster_t && target_t && caster_t.z != target_t.z)
@@ -1543,6 +1562,8 @@
 	var/s_cost = "[primary_resource_cost] stamina"
 	if(primary_resource_type == SPELL_COST_DEVOTION)
 		s_cost = "[primary_resource_cost] devotion"
+	else if(primary_resource_type == SPELL_COST_BLOOD)
+		s_cost = "[primary_resource_cost] blood"
 	else if(primary_resource_type == SPELL_COST_NONE)
 		s_cost = "None"
 
@@ -1553,10 +1574,6 @@
 	var/s_damage = ""
 	if(displayed_damage)
 		s_damage = "<tr><th>Damage</th><td>[displayed_damage]</td></tr>"
-
-	var/s_mechanics_html = ""
-	if(mechanics_desc)
-		s_mechanics_html = "<details><summary>Full Description</summary><br>[mechanics_desc]</details>"
 
 	var/html = {"
 		<h2>[name]</h2>
@@ -1571,7 +1588,6 @@
 			<tr><th>Invocations</th><td>[s_invocations]</td></tr>
 			<tr><th>Invocation Type</th><td>[s_invocation_type]</td></tr>
 		</table>
-		[s_mechanics_html]
 	"}
 	return html
 
@@ -1584,7 +1600,7 @@
 	return TRUE
 
 /// Check if a specific resource type has enough to cover the cost.
-/// INT scaling applies to stamina and energy costs. Devotion passes through raw.
+/// INT scaling applies to stamina and energy costs. Devotion and blood pass through raw.
 /datum/action/cooldown/spell/proc/check_resource_available(resource_type, base_cost, feedback = TRUE)
 	var/mob/living/caster = owner
 	switch(resource_type)
@@ -1619,6 +1635,15 @@
 			if(!istype(H) || !H.devotion || H.devotion.devotion < base_cost)
 				if(feedback)
 					owner.balloon_alert(owner, "Devotion too weak!")
+				return FALSE
+			return TRUE
+
+		if(SPELL_COST_BLOOD)
+			if(base_cost <= 0)
+				return TRUE
+			if(caster.blood_volume - base_cost < BLOOD_VOLUME_BAD)
+				if(feedback)
+					owner.balloon_alert(owner, "Not enough blood!")
 				return FALSE
 			return TRUE
 
@@ -1671,7 +1696,7 @@
 	L.apply_status_effect(/datum/status_effect/buff/residual_focus, pool)
 
 /// Drain a specific resource type by the given base cost.
-/// INT scaling applies to stamina and energy. Devotion uses raw cost.
+/// INT scaling applies to stamina and energy. Devotion and blood use raw cost.
 /datum/action/cooldown/spell/proc/invoke_resource_cost(resource_type, base_cost)
 	if(resource_type == SPELL_COST_NONE)
 		return
@@ -1703,19 +1728,33 @@
 			H.devotion?.update_devotion(-base_cost)
 			return base_cost
 
+		if(SPELL_COST_BLOOD)
+			if(base_cost <= 0)
+				return
+			var/mob/living/caster = owner
+			caster.blood_volume = max(0, caster.blood_volume - base_cost)
+			return base_cost
+
 /// Examine the spell when shift-clicking the action button.
 /datum/action/cooldown/spell/proc/examine(mob/user)
 	var/list/inspec = list("<br><span class='notice'><b>[name]</b></span>")
-	if(desc)
-		inspec += "\n[desc]"
+	var/display_desc = get_display_desc(owner)
+	if(display_desc)
+		inspec += "\n[display_desc]"
 	if(fluff_desc)
 		inspec += "<br><details><summary><small>Learn More</small></summary><br>[span_notice(fluff_desc)]</details>"
-	if(mechanics_desc)
-		inspec += "<br><details><summary><small>Full Description</small></summary><br>[span_notice(mechanics_desc)]</details>"
 	var/list/stats = get_spell_statistics(user)
 	if(length(stats))
 		inspec += "<br>" + stats.Join("<br>")
 	to_chat(user, "[inspec.Join()]")
+
+/datum/action/cooldown/spell/get_display_desc(mob/user)
+	. = ..()
+	if(!isliving(user))
+		return .
+	var/mob/living/caster = user
+	if(cooldown_time && !istype(src, /datum/action/cooldown/spell/miracle) && (primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "faith"))
+		. += "<br>" + span_honeyyellow("<b>Вера I:</b> Бонус к сокращению перезарядки при господствующей вере удваивается, если это чудо учитывает модификаторы перезарядки.") // TA EDIT
 
 /// Returns a list of spell statistics for examine display.
 /// Mirrors proc_holder's get_spell_statistics.
@@ -1808,6 +1847,8 @@
 			return "Energy cost"
 		if(SPELL_COST_DEVOTION)
 			return "Devotion cost"
+		if(SPELL_COST_BLOOD)
+			return "Blood cost"
 	return "Cost"
 
 /// Builds the cooldown-related examine lines (headline + stat breakdown + remaining).
@@ -1842,7 +1883,10 @@
 	var/stat_label = get_stat_label()
 	if((primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && !ispath(user.patron.associated_faith, /datum/faith/old_god) && !ispath(GLOB.dominant_faith_tracker.dominant_faith, /datum/faith/old_god))
 		if(user.patron.associated_faith == GLOB.dominant_faith_tracker.dominant_faith)
-			breakdown += span_smallgreen("	Dominant faith: -[DisplayTimeText(base * DOMINANT_FAITH_ADJUST)]")
+			var/faith_adjust = DOMINANT_FAITH_ADJUST
+			if(!istype(src, /datum/action/cooldown/spell/miracle) && GLOB.church_devotion.has_fragmented_upgrade(user.patron, "faith"))
+				faith_adjust *= 2
+			breakdown += span_smallgreen("	Dominant faith: -[DisplayTimeText(base * faith_adjust)]")
 		else
 			breakdown += span_smallred("	Suppressed faith: +[DisplayTimeText(base * DOMINANT_FAITH_ADJUST)]")
 	if(stat_value > SPELL_SCALING_THRESHOLD)

@@ -393,7 +393,7 @@
 									new /obj/effect/temp_visual/hunting_phantom(target, A, /datum/component/rot/simple/hunt, 2 SECONDS)
 								user.mind.add_sleep_experience(/datum/skill/labor/fishing, fisherman.STAINT*2)
 							else
-								source.simple_dispense_reward(A, user.loc, water)
+								source.simple_dispense_reward(A, user.loc, water, user)
 								teleport_to_dream(user, 10000, 1)
 								to_chat(user, "<span class='warning'>Pull 'em in!</span>")
 								user.mind.add_sleep_experience(/datum/skill/labor/fishing, round(fisherman.STAINT, 2), FALSE)
@@ -560,7 +560,7 @@
 	smeltresult = /obj/item/ingot/avantyne
 
 /obj/item/rogueweapon/spear/billhook/avantyne/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/rogueweapon/spear/improvisedbillhook
 	force = 12
@@ -690,7 +690,7 @@
 									user.playsound_local(src, pick('sound/misc/jumpscare (1).ogg','sound/misc/jumpscare (2).ogg','sound/misc/jumpscare (3).ogg','sound/misc/jumpscare (4).ogg'), 100)
 								user.mind.add_sleep_experience(/datum/skill/labor/fishing, fisherman.STAINT*2) // High risk high reward
 							else
-								source.simple_dispense_reward(A, user.loc, water)
+								source.simple_dispense_reward(A, user.loc, water, user)
 								teleport_to_dream(user, 10000, 1)
 								to_chat(user, "<span class='warning'>Pull 'em in!</span>")
 								user.mind.add_sleep_experience(/datum/skill/labor/fishing, round(fisherman.STAINT, 2), FALSE) // Level up!
@@ -1345,5 +1345,5 @@
 			if("wielded") return list("shrink" = 0.75, "sx" = 5, "sy" = -3, "nx" = -5, "ny" = -3, "wx" = -5, "wy" = -3, "ex" = 3, "ey" = -4, "northabove" = 0, "southabove" = 1, "eastabove" = 1, "westabove" = 0, "nturn" = 6, "sturn" = -8, "wturn" = 10, "eturn"= -10, "nflip" = 8, "sflip" = 0, "wflip" = 8, "eflip" = 0)
 
 /obj/item/rogueweapon/spear/partizan/baotha/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_WEAPON))
 

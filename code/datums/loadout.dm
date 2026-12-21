@@ -109,6 +109,35 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = "Разное"
 	path = /obj/item/deck/tarot
 
+/datum/loadout_item/hankerchief
+	name = "Hankerchief"
+	category = "Разное"
+	path = /obj/item/tablecloth/hankerchief
+
+/datum/loadout_item/hankerchieffancy
+	name = "Hankerchief, Fancy"
+	category = list("Разное", "Триумфы")
+	path = /obj/item/tablecloth/hankerchief/fancy
+	triumph_cost = 2
+
+/datum/loadout_item/hankerchiefpsy
+	name = "Hankerchief, Psydonic"
+	category = list("Разное", "Триумфы")
+	path = /obj/item/tablecloth/hankerchief/psy
+	triumph_cost = 2
+
+/datum/loadout_item/hankerchiefrosa
+	name = "Hankerchief, Rosa"
+	category = list("Разное", "Триумфы")
+	path = /obj/item/tablecloth/hankerchief/rosa
+	triumph_cost = 2
+
+/datum/loadout_item/hankerchiefazurosa
+	name = "Hankerchief, Azurosa"
+	category = list("Разное", "Триумфы")
+	path = /obj/item/tablecloth/hankerchief/azurosa
+	triumph_cost = 2
+
 /datum/loadout_item/bibble
 	name = "The Verses and Acts of the Ten"
 	category = "Разное"
@@ -629,15 +658,22 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = "Плащи"
 	path = /obj/item/clothing/cloak/sleevedtabard
 
-/datum/loadout_item/toga
-	name = "Toga, Robed"
-	category = "Плащи"
-	path = /obj/item/clothing/cloak/tabard/toga
-
 /datum/loadout_item/toga_dress
 	name = "Toga, Dress"
 	category = "Плащи"
 	path = /obj/item/clothing/cloak/tabard/toga/dress
+
+/datum/loadout_item/gronncoat
+	name = "Snowcloak"
+	category = list("Плащи", "Триумфы")
+	path = /obj/item/clothing/suit/roguetown/armor/longcoat/snowcoat
+	triumph_cost = 2
+
+/datum/loadout_item/gronndress
+	name = "Snowdress"
+	category = list("Плащи", "Триумфы")
+	path = /obj/item/clothing/suit/roguetown/armor/longcoat/snowdress
+	triumph_cost = 2
 
 //SHOES
 /datum/loadout_item/leatherboots
@@ -1046,7 +1082,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	name = "Loincloth"
 	category = "Аксессуары"
 	path = /obj/item/clothing/under/roguetown/loincloth
-//TA EDIT START
+
 /datum/loadout_item/spectacles_fancy
 	name = "Fancy Spectacles"
 	category = "Аксессуары"
@@ -1066,7 +1102,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	name = "Smokey Onyxa Spectacles"
 	category = "Аксессуары"
 	path = /obj/item/clothing/mask/rogue/spectacles/sglasses
-//TA EDIT END
+
 /datum/loadout_item/spectacles
 	name = "Spectacles"
 	category = "Аксессуары"
@@ -4160,6 +4196,13 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	donatitem = TRUE
 	donat_tier = 2
 
+/datum/loadout_item/donator/universal/finesash
+	name = "Gift - Fine Sash"
+	category = list("Аксессуары", "Донат")
+	path = /obj/item/storage/belt/rogue/leather/sash
+	donatitem = TRUE
+	donat_tier = 2
+
 /datum/loadout_item/donator/drd/caparison
 	name = "Donator Item - House Woerden Caparison"
 	category = list("Разное", "Донат")
@@ -4574,6 +4617,18 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = list("Триумфы")
 	path = /obj/item/clothing/head/roguetown/decoration/orle/donator_dyeable
 	triumph_cost = 7
+
+/datum/loadout_item/triumph_noblecoat
+	name = "Imperial Jacket"
+	category = list("Триумфы")
+	path = /obj/item/clothing/suit/roguetown/armor/leather/jacket/noble
+	triumph_cost = 3
+
+/datum/loadout_item/triumph_foldgrill
+	name = "Folding Grill"
+	category = list("Триумфы")
+	path = /obj/item/folding_grill_stored
+	triumph_cost = 5
 
 /datum/loadout_item/donator/universal/elegant_armory
 	name = "Donator Kit - Elegant Armory - Required: Steel Dagger, War Flail, Steel Warhammer, Steel or Silver Mace, Messer, Executioner's Sword, Decorated Longsword, Decorated Sabre, Decorated Rapier, Knuckles, Steel Handaxe, Steel Quarterstaff, Grenzel Greatsword, Rapier, Shortsword, Longsword, Sabre, Decorated Sword, Steel Flail, Steel Greataxe, Lance, Battle Axe, Boar Spear, Greatsword, Katar, Halberd, Eaglebeak or Arming Sword"
@@ -5084,6 +5139,16 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = "Одежда"
 	path = /obj/item/clothing/suit/roguetown/shirt/tunic/winter
 
+/datum/loadout_item/tuniclight
+	name = "Winter Tunic, Light"
+	category = "Одежда"
+	path = /obj/item/clothing/suit/roguetown/shirt/tunic/light
+
+/datum/loadout_item/tunicheavy
+	name = "Winter Tunic, Heavy"
+	category = "Одежда"
+	path = /obj/item/clothing/suit/roguetown/shirt/tunic/heavy
+
 /datum/loadout_item/blouse
 	name = "Blouse"
 	category = "Одежда"
@@ -5464,6 +5529,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	path = /obj/item/clothing/shoes/roguetown/rosa/ten
 	donatitem = TRUE
 	donat_tier = 3
+	donat_ignore = list("teoti")
 
 /datum/loadout_item/ivory_gloves
 	name = "Donator Item - Ivory Gloves"
@@ -5534,6 +5600,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	path = /obj/item/clothing/gloves/roguetown/rosa/ten
 	donatitem = TRUE
 	donat_tier = 3
+	donat_ignore = list("teoti")
 
 /datum/loadout_item/ivory_dress
 	name = "Donator Item - Ivory Dress"
@@ -5604,6 +5671,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	path = /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
 	donatitem = TRUE
 	donat_tier = 3
+	donat_ignore = list("teoti")
 
 /datum/loadout_item/donator/limetease/limesaber
 	name = "Donator Kit - Malignant Blade - Required: Sabre"
@@ -6189,6 +6257,22 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	donatitem = TRUE
 	ckeywhitelist = list("n1ght1ngale")
 
+/datum/loadout_item/donat/anthraxi_helmet
+	name = "Donator Kit - Anthraxi Helm"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/anthraxi_helmet
+	donatitem = TRUE
+	donat_tier = 2
+	donat_ignore = list("uedhighcommand","imony")
+
+/datum/loadout_item/donat/relevement
+	name = "Donator Kit - Relevement"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/weapon/relevement
+	donatitem = TRUE
+	donat_tier = 2
+	donat_ignore = list("uedhighcommand","imony")
+
 /datum/loadout_item/donator/bloakplate
 	name = "Donator kit - Woad Blessed Cuirass"
 	category = list("Броня", "Донат")
@@ -6205,7 +6289,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	name = "Donator Item - Ornate Eastern Pipe"
 	category = list("Разное", "Донат")
 	path = /obj/item/clothing/mask/cigarette/pipe/donator_eastern
-	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes")
+	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes", "clemtheduck", "ceehaw")
 
 /datum/loadout_item/donator/forgefiendrobe
 	name = "Donator Item - Forgefiend Robes"
@@ -6247,6 +6331,24 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = list("Головные уборы", "Донат")
 	path = /obj/item/enchantingkit/donator_norgi_burgeonetdec
 	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
+
+/datum/loadout_item/donator/cmuzzle
+	name = "Donator Item - Basic Muzzle"
+	category = list("Аксессуары", "Донат")
+	path = /obj/item/clothing/mask/rogue/cmuzzle
+	ckeywhitelist = list("clemtheduck", "ryan180602")
+
+/datum/loadout_item/donator/grasshand_gobstaff
+	name = "Donator Kit, Goblin Warstaff"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/weapon/grasshand_gobstaff
+	ckeywhitelist = list("grasshand")
+
+/datum/loadout_item/donator/litepurple_longsword
+	name = "Donator Kit, Swept-hilt Longsword"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/weapon/litepurple_longsword
+	ckeywhitelist = list("purplepineapple")
 
 /datum/loadout_item/donator/norgi_radiantmask
 	name = "Donator Item - Radiant Naledian Mask"

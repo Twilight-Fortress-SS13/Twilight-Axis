@@ -1,448 +1,627 @@
 #define STATUS_EFFECT_LEASH_PET /datum/status_effect/leash_pet
 #define STATUS_EFFECT_LEASH_OWNER /datum/status_effect/leash_owner
 #define STATUS_EFFECT_LEASH_FREEPET /datum/status_effect/leash_freepet
-#define MOVESPEED_ID_LEASH      "LEASH"
-
-/////STATUS EFFECTS/////
-//These are mostly used as flags for the states each member can be in
+#define MOVESPEED_ID_LEASH "LEASH"
 
 /datum/status_effect/leash_owner
+	id = "leash_owner"
 	status_type = STATUS_EFFECT_UNIQUE
+	needs_processing = FALSE
 	alert_type = /atom/movable/screen/alert/status_effect/leash_owner
 
 /atom/movable/screen/alert/status_effect/leash_owner
-	name = "Leash Master"
-	desc = "You've got a leash, and a cute pet on the other end!"
-	icon_state = "leash_master" //These call icons that don't exist, so no icon comes up. Which is good.
-		//As a result, the descriptions also don't proc, which is fine.
+	name = "Leash Holder"
+	desc = "I am holding a leash."
+	icon_state = "leash_master"
 
 /datum/status_effect/leash_freepet
+	id = "leash_freepet"
 	status_type = STATUS_EFFECT_UNIQUE
+	needs_processing = FALSE
 	alert_type = /atom/movable/screen/alert/status_effect/leash_freepet
 
 /atom/movable/screen/alert/status_effect/leash_freepet
-	name = "Escaped Pet"
-	desc = "You're on a leash, but you've no Master. If anyone grabs the leash they'll gain control!"
+	name = "Loose Leash"
+	desc = "My leash is not being held."
 	icon_state = "leash_freepet"
-
 
 /datum/status_effect/leash_pet
 	id = "leashed"
 	status_type = STATUS_EFFECT_UNIQUE
-	var/mob/redirect_component
+	needs_processing = FALSE
+	on_remove_on_mob_delete = TRUE
+	var/obj/item/leash/attached_leash
 	alert_type = /atom/movable/screen/alert/status_effect/leash_pet
 
 /atom/movable/screen/alert/status_effect/leash_pet
-	name = "Leashed Pet"
-	desc = "You're on the leash now! Be good for your Master now.."
+	name = "Leashed"
+	desc = "A leash is attached to me."
 	icon_state = "leash_pet"
 
+/datum/status_effect/leash_pet/on_creation(mob/living/new_owner, obj/item/leash/new_leash)
+	attached_leash = new_leash
+	return ..(new_owner)
 
 /datum/status_effect/leash_pet/on_apply()
-	redirect_component = owner
 	if(!owner.stat)
 		to_chat(owner, span_userdanger("You have been leashed!"))
 	return ..()
 
-///// OBJECT /////
-//The leash object itself
-//The component variables are used for hooks, used later.
+/datum/status_effect/leash_pet/on_remove()
+	var/obj/item/leash/leash = attached_leash
+	attached_leash = null
+	if(!QDELETED(leash) && leash.leash_pet == owner)
+		leash.release_human(FALSE)
+	return ..()
 
 /obj/item/leash
 	name = "rope leash"
-	desc = "A simple rope with a knot at the end for easy attachment onto bindings."
+	desc = "A simple rope with a knot at the end for leading animals or attaching to a collar."
 	icon = 'modular_twilight_axis/icons/obj/leashes_collars.dmi'
 	icon_state = "leash"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
 	equip_sound = 'sound/foley/equip/rummaging-01.ogg'
 	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	possible_item_intents = list(/datum/intent/use)
 	throw_range = 4
-	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_POCKET //Stop adding item_slot_belt, item_slot_belt is only compatable with inventory storage items and runtimes and breaks when used with anything else.
+	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_POCKET
 	force = 1
 	throwforce = 1
 	w_class = WEIGHT_CLASS_SMALL
-	var/mob/living/leash_pet = null //Variable to store our pet later
-	var/mob/living/leash_master = null //And our master too
-	var/mob/living/leash_freepet = null
-	var/var/last_yank = null
-
-/obj/item/leash/examine(mob/user)
-	. = ..()
-	if(leash_pet)
-		. += span_notice("It's connected to [leash_pet.name ? leash_pet : "something"]'s neck.")
-	else 
-		. += "It's not connected to anything."	
+	var/mob/living/carbon/leash_pet
+	var/mob/living/leash_master
+	var/mob/living/carbon/leash_freepet
+	var/obj/item/leash_attachment
+	var/datum/component/leash/human_link
+	var/last_yank = -15
+	var/moving_human = FALSE
+	var/human_generation = 0
+	var/human_strain_pending = FALSE
+	var/rope_color = HALTER_ROPE_COLOR
+	var/list/led
+	var/obj/structure/tied_to
+	var/short_lead = FALSE
+	var/mob/living/holder
+	var/list/trail
 
 /obj/item/leash/leather
 	name = "leather leash"
-	desc = "A strip of treated leather with a metal clasp on the end for easy clipping onto bindings."
-	icon = 'modular_twilight_axis/icons/obj/leashes_collars.dmi'
+	desc = "A strip of treated leather with a metal clasp for leading animals or attaching to a collar."
 	icon_state = "leatherleash"
 	item_state = "leatherleash"
+	rope_color = "#845733"
 
 /obj/item/leash/chain
 	name = "chain leash"
-	desc = "A durable metal chain with a metal clasp on the end for easy clipping onto bindings."
-	icon = 'modular_twilight_axis/icons/obj/leashes_collars.dmi'
+	desc = "A durable metal chain with a clasp for leading animals or attaching to a collar."
 	icon_state = "chainleash"
 	item_state = "chainleash"
+	rope_color = "#a9a9a9"
 	resistance_flags = FIRE_PROOF
 	equip_sound = 'sound/foley/equip/equip_armor_chain.ogg'
 	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
 
-/obj/item/leash/process(delta_time)
-	// anti-teleport desync safety
-	if(leash_pet && leash_master)
-		if(get_dist(leash_pet, leash_master) > 10)
-			leash_pet.remove_status_effect(/datum/status_effect/leash_pet)
-			return PROCESS_KILL
+/obj/item/leash/Destroy()
+	release_human()
+	release_all()
+	set_holder(null)
+	return ..()
 
-	if(!leash_pet) //No pet, break loop
-		w_class = WEIGHT_CLASS_SMALL
-		return PROCESS_KILL
-	if(!leash_pet.get_item_by_slot(SLOT_NECK)) //The pet has slipped their collar and is not the pet anymore.
-		for(var/mob/viewing in viewers(leash_pet, null))
-			if(viewing == leash_master)
-				to_chat(leash_master, "<span class='notice'>[leash_pet] has escaped their collar!!</span>", 1)
-			else if(viewing == leash_pet)
-				to_chat(leash_pet, "<span class='notice'>You have slipped free of your collar!</span>")
-			else
-				viewing.show_message("<span class='notice'>[leash_pet] has slipped out of their collar!</span>")
-		leash_pet.remove_status_effect(/datum/status_effect/leash_pet)
-		w_class = WEIGHT_CLASS_SMALL
-
-	if(!leash_pet.has_status_effect(/datum/status_effect/leash_pet)) //If there is no pet, there is no dom. Loop breaks.
-		if(leash_master) UnregisterSignal(leash_master, COMSIG_MOVABLE_MOVED)
-		if(leash_pet) UnregisterSignal(leash_pet, COMSIG_MOVABLE_MOVED)
-		if(leash_freepet) UnregisterSignal(leash_freepet, COMSIG_MOVABLE_MOVED)
-		leash_pet?.remove_status_effect(/datum/status_effect/leash_freepet)
-//		leash_pet.remove_movespeed_modifier(/datum/movespeed_modifier/leash)
-		leash_master?.remove_status_effect(/datum/status_effect/leash_owner)
-		leash_freepet = null
-		leash_master = null
-		leash_pet = null
-		w_class = WEIGHT_CLASS_SMALL
-		return PROCESS_KILL
-
-//Called when someone is clicked with the leash
-/obj/item/leash/attack(mob/living/carbon/C, mob/living/user)
-	var/obj/item/collar = C.get_item_by_slot(SLOT_NECK)
-	if(C.has_status_effect(/datum/status_effect/leash_pet))
-		to_chat(user, span_notice("[C] has already been leashed."))
-		return
-
-	if(C.cmode && C.mobility_flags & MOBILITY_STAND)
-		to_chat(user, span_warning("I can't leash them, they're too tense!"))
-		return
-
-	if(src.leash_pet != null)
-		to_chat(user, span_warning("This leash is already attached to [leash_pet]!"))
-		return
-
-	if((collar && collar:leashable == TRUE) || istype(C.get_item_by_slot(SLOT_HANDCUFFED), /obj/item/rope/chain))
-		var/leash_attempt_message = "[user] raises \the [src] to [C]'s neck!"
-		for(var/mob/viewing in viewers(C, null))
-			if(viewing == C)
-				to_chat(C, "<span class='warning'>[user] begins raising \the [src] to my neck!</span>")
-			else if(viewing == user)
-				to_chat(user, "<span class='warning'>I begin raising \the [src] to [C]'s neck!</span>")
-			else
-				viewing.show_message("<span class='warning'>[leash_attempt_message]</span>", 1)
-
-		var/leashtime = 50
-		if(C.handcuffed || C.compliance)
-			leashtime = 5
-		if(do_mob(user, C, leashtime)) //do_mob adds a progress bar, but then we also check to see if they have a collar
-			log_combat(user, C, "leashed", addition="playfully")
-			C.apply_status_effect(/datum/status_effect/leash_pet)//Has now been leashed
-			leash_pet = C //Save pet reference for later
-			w_class = WEIGHT_CLASS_BULKY //This plus ITEM_SLOT_POCKET prevents putting into backpacks and other storage while still fitting on belt. When process kills, weightclass is returned to smol and backpackable.
-			if(!(user == leash_pet)) //Pet leashed themself. They are not the dom
-				leash_master = user //Save dom reference for later
-				user.apply_status_effect(/datum/status_effect/leash_owner) //Is the leasher
-				RegisterSignal(leash_master, COMSIG_MOVABLE_MOVED, PROC_REF(on_master_move))
-				RegisterSignal(leash_pet, COMSIG_MOVABLE_MOVED, PROC_REF(on_pet_move))
-//			if(!leash_pet.has_status_effect(/datum/status_effect/leash_owner)) //Add slowdown if the pet didn't leash themselves
-//				leash_pet.add_movespeed_modifier(/datum/movespeed_modifier/leash)
-			for(var/mob/viewing in viewers(user, null))
-				if(viewing == user)
-					to_chat(user, span_warning("You have hooked a leash onto [leash_pet]!"))
-				else
-					viewing.show_message(span_warning("[leash_pet] has been leashed by [user]!"), 1)
-			START_PROCESSING(SSfastprocess, src) // The original while loop here ran every 2 deciseconds, and so does SSfastprocess.
-	else //No collar, no fun
-		var/leash_message = pick("[C] needs a collar before you can attach a leash to it.")
-		to_chat(user, span_notice("[leash_message]"))
-
-//Called when the leash is used in hand
-//Tugs the pet closer
-/obj/item/leash/attack_self(mob/living/user)
-	if(!leash_pet) //No pet, no tug.
-		return
-	if(!leash_master) //No pets yanking their own leash.
-		return
-	if(world.time < last_yank + 15)
-		return
-	//Yank the pet. Yank em in close.
-	var/turf/T = get_turf(leash_pet)
-	var/blocked = FALSE
-	for(var/mob/M in T)
-		if(M.density && M != leash_pet && M != leash_master)
-			blocked = TRUE
-			break
-
-	if(!blocked)
-		step_towards(leash_pet, leash_master)
-	log_combat(leash_master, leash_pet, "leash-yanked")
-	leash_pet.visible_message(span_warning("[leash_master] yanks [leash_pet] closer with \the [src.name]."))
-
-//Figure this out in leashs part 2
-/*
-	if(istype(src, obj/item/leash/chain))
-		playsound(src, pick(list('sound/foley/equip/equip_armor_chain.ogg',\
-													'sound/foley/dropsound/chain_drop.ogg'), 50, 100))
-*/
-	last_yank = world.time
-
-/obj/item/leash/proc/on_master_move()
-	SIGNAL_HANDLER
-	//Make sure the dom still has a pet
-	if(!leash_master) //There must be a master
-		return
-	if(!leash_pet) //There must be a pet
-		return
-	if(leash_pet == leash_master) //Pet is the master
-		return
-	if(!leash_pet.has_status_effect(/datum/status_effect/leash_pet))
-		return
-	addtimer(CALLBACK(src, PROC_REF(after_master_move)), 0.1 SECONDS)
-
-/obj/item/leash/proc/after_master_move()
-	//If the master moves, pull the pet in behind
-	//Also, the timer means that the distance check for master happens before the pet, to prevent both from proccing.
-
-	if(leash_master == null) //Just to stop error messages
-		return
-	if(leash_pet == null)
-		return
-	var/turf/T = get_turf(leash_pet)
-	var/blocked = FALSE
-	for(var/mob/M in T)
-		if(M.density && M != leash_pet && M != leash_master)
-			blocked = TRUE
-			break
-
-	if(!blocked)
-		step_towards(leash_pet, leash_master)
-	if(leash_pet.cmode && leash_master.m_intent == MOVE_INTENT_RUN) //stamina infliction Calls if pet has combatmode enabled while master has run intent active.
-		leash_master.stamina_add(1)
-		
-	//Knock the pet over if they get further behind. Shouldn't happen too often.
-	sleep(3) //This way running normally won't just yank the pet to the ground.
-	if(!leash_master) //Just to stop error messages. Break the loop early if something removed the master
-		return
-	if(!leash_pet)
-		return
-	if(get_dist(leash_pet, leash_master) > 3)
-		leash_pet.visible_message(
-			span_warning("[leash_pet] is pulled to the ground by their leash!"),
-			span_warning("You are pulled to the ground by your leash!")
-		)
-		leash_pet.apply_effect(20, EFFECT_KNOCKDOWN, 0)
-
-	//This code is to check if the pet has gotten too far away, and then break the leash.
-	sleep(3) //Wait to snap the leash
-	if(!leash_master) //Just to stop error messages
-		return
-	if(!leash_pet)
-		return
-	if(get_dist(leash_pet, leash_master) > 5)
-		var/leash_break_message = "The leash snapped free from [leash_pet]!"
-		for(var/mob/viewing in viewers(leash_pet, null))
-			if(viewing == leash_master)
-				to_chat(leash_master, "<span class='warning'>The leash snapped free from your pet!</span>")
-			if(viewing == leash_pet)
-				to_chat(leash_pet, "<span class='warning'>Your leash has popped from your collar!</span>")
-			else
-				viewing.show_message("<span class='warning'>[leash_break_message]</span>", 1)
-		leash_pet.apply_effect(20, EFFECT_KNOCKDOWN, 0)
-		leash_pet.adjustOxyLoss(5)
-		leash_pet.remove_status_effect(/datum/status_effect/leash_pet)
-//		leash_pet.remove_movespeed_modifier(/datum/movespeed_modifier/leash)
-
-/obj/item/leash/proc/on_pet_move()
-	SIGNAL_HANDLER
-	//This should only work if there is a pet and a master.
-	//This is here pretty much just to stop the console from flooding with errors
-	if(!leash_master)
-		return
-	if(!leash_pet)
-		return
-	//Make sure the pet is still a pet
-	if(!leash_pet.has_status_effect(/datum/status_effect/leash_pet))
-		UnregisterSignal(leash_pet, COMSIG_MOVABLE_MOVED)
-		return
-
-	//The pet has escaped. There is no DOM. GO PET RUN.
-	if(leash_pet.has_status_effect(/datum/status_effect/leash_freepet))//If the pet is free, break
-		return
-	//If the pet gets too far away, they get tugged back
-	addtimer(CALLBACK(src, PROC_REF(after_pet_move)), 0.2 SECONDS) //A short timer so the pet kind of bounces back after they make the step
-
-/obj/item/leash/proc/after_pet_move()
-	if(!leash_master || !leash_pet)
-		return
-
-	var/dist = get_dist(leash_pet, leash_master)
-
-	if(dist > 7)
-		leash_pet.remove_status_effect(/datum/status_effect/leash_pet)
-		return
-
-	var/turf/T = get_turf(leash_pet)
-	for(var/mob/M in T)
-		if(M.density && M != leash_pet && M != leash_master)
-			return
-
-	for(var/i in 1 to min(dist - 1, 2))
-		step_towards(leash_pet, leash_master)
-
-/obj/item/leash/proc/on_freepet_move()
-	SIGNAL_HANDLER
-	//Pet is on the run. Let's drag the leash behind them.
-	if(leash_master) //If there is a master, don't do this
-		return
-	if(!leash_pet) //If there is no pet, don't do this
-		return
-	if(leash_pet.is_holding(src) || leash_pet.get_item_by_slot(ITEM_SLOT_HIP) == src) //If the pet is holding the leash, don't do this
-		return
-
-	//If the pet gets too far away, we get tugged to them.
-	addtimer(CALLBACK(src, PROC_REF(after_freepet_move)), 0.1 SECONDS, TIMER_UNIQUE) //A short timer so the leash trails behind us.
-
-/obj/item/leash/proc/after_freepet_move()
-	if(!leash_pet)
-		return
-
-	for(var/i in 2 to get_dist(src, leash_pet)) // Move us to a minimum of 1 tiles away from the pet, so we trail behind them.
-		step_towards(src, leash_pet)
-
-	sleep(1)
-	//Just to prevent error messages
-	if(!leash_pet)
-		return
-	if(get_dist(src, leash_pet) > 5)
-		var/leash_break_message = "The leash snapped free from [leash_pet]!"
-		for(var/mob/viewing in viewers(leash_pet, null))
-			if(viewing == leash_master)
-				to_chat(leash_master, "<span class='warning'>The leash snapped free from your pet!</span>")
-			if(viewing == leash_pet)
-				to_chat(leash_pet, "<span class='warning'>Your leash has popped from your collar!</span>")
-			else
-				viewing.show_message("<span class='warning'>[leash_break_message]</span>", 1)
-
-		leash_pet.apply_effect(20, EFFECT_KNOCKDOWN, 0)
-		leash_pet.adjustOxyLoss(5)
-		leash_pet.remove_status_effect(/datum/status_effect/leash_pet)
-
-//The proc below in question is the one causing all the errors apparently
-
-/obj/item/leash/dropped(mob/user, silent)
-	 //Drop the leash, and the leash effects stop
+/obj/item/leash/examine(mob/user)
 	. = ..()
-	if(!leash_pet) //There is no pet. Stop this silliness
-		return
-	//Dropping procs any time the leash changes slots. So, we will wait a tick and see if the leash was actually dropped
-	addtimer(CALLBACK(src, PROC_REF(drop_effects), user, silent), 1)
+	if(leash_pet)
+		. += span_notice("It is attached to [leash_pet].")
+	if(LAZYLEN(led))
+		. += span_info(short_lead ? "The lead is shortened." : "The lead is loosened.")
+		var/list/names = list()
+		for(var/mob/living/simple_animal/animal as anything in led)
+			names += "\the [animal]"
+		. += span_info("[capitalize(english_list(names))] [length(led) > 1 ? "are" : "is"] on this leash.")
+	if(tied_to)
+		. += span_notice("It is tied to \the [tied_to].")
 
-/obj/item/leash/proc/drop_effects(mob/user, silent)
+/obj/item/leash/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Use it on a person wearing a suitable collar or chain restraints to attach a leash. Use it in hand to pull them closer. They can resist to detach it.")
+	. += span_info("Use it on a domestic or tame animal to lead it. It can lead up to [HALTER_MAX_LED] animals or herds at once. Use it in hand to shorten or loosen the lead.")
+	. += span_info("Hold it in hand or on your hip, or tie it to a fence or tree. Dropping it releases animals, but a person can drag the loose leash.")
+
+/obj/item/leash/proc/get_attachment(mob/living/carbon/target)
+	var/obj/item/collar = target.get_item_by_slot(SLOT_NECK)
+	if(collar?.leashable)
+		return collar
+	var/obj/item/cuffs = target.get_item_by_slot(SLOT_HANDCUFFED)
+	if(istype(cuffs, /obj/item/rope/chain))
+		return cuffs
+	return null
+
+/obj/item/leash/proc/valid_attachment()
+	if(QDELETED(leash_pet) || QDELETED(leash_attachment))
+		return FALSE
+	return (leash_pet.get_item_by_slot(SLOT_NECK) == leash_attachment && leash_attachment.leashable) || (leash_pet.get_item_by_slot(SLOT_HANDCUFFED) == leash_attachment && istype(leash_attachment, /obj/item/rope/chain))
+
+/obj/item/leash/attack(mob/living/target, mob/living/user)
+	if(!iscarbon(target))
+		return TRUE
+	var/mob/living/carbon/C = target
+	if(leash_pet || LAZYLEN(led) || tied_to)
+		to_chat(user, span_warning("This leash is already in use."))
+		return TRUE
+	if(C.GetComponent(/datum/component/leash) || C.has_status_effect(/datum/status_effect/leash_pet))
+		to_chat(user, span_notice("[C] is already leashed."))
+		return TRUE
+	if(C.cmode && (C.mobility_flags & MOBILITY_STAND))
+		to_chat(user, span_warning("I can't leash them, they're too tense!"))
+		return TRUE
+	var/obj/item/attachment = get_attachment(C)
+	if(!attachment)
+		to_chat(user, span_notice("[C] needs a collar before I can attach a leash."))
+		return TRUE
+	C.visible_message(span_warning("[user] raises \the [src] to [C]'s neck!"), span_warning("[user] begins attaching a leash to me!"))
+	if(!do_mob(user, C, (C.handcuffed || C.compliance) ? 5 : 50))
+		return TRUE
+	if(QDELETED(src) || QDELETED(user) || QDELETED(C) || QDELETED(attachment) || !user.is_holding(src) || (user != C && !user.Adjacent(C)) || leash_pet || LAZYLEN(led) || tied_to || C.GetComponent(/datum/component/leash) || C.has_status_effect(/datum/status_effect/leash_pet) || (C.cmode && (C.mobility_flags & MOBILITY_STAND)) || get_attachment(C) != attachment)
+		return TRUE
+	leash_pet = C
+	leash_attachment = attachment
+	human_generation++
+	human_link = C.AddComponent(/datum/component/leash, src, HALTER_LEAD_DISTANCE, null, null, "fishing_line", 'icons/effects/beam.dmi', FALSE, null, null, rope_color, 7, TRUE)
+	if(QDELETED(human_link))
+		release_human(FALSE)
+		return TRUE
+	C.apply_status_effect(/datum/status_effect/leash_pet, src)
+	if(!C.has_status_effect(/datum/status_effect/leash_pet))
+		release_human(FALSE)
+		return TRUE
+	w_class = WEIGHT_CLASS_BULKY
+	RegisterSignal(C, COMSIG_MOVABLE_MOVED, PROC_REF(on_human_moved))
+	RegisterSignal(C, COMSIG_QDELETING, PROC_REF(on_human_deleted))
+	RegisterSignal(C, COMSIG_COMPONENT_REMOVING, PROC_REF(on_human_link_lost))
+	RegisterSignal(attachment, list(COMSIG_ITEM_DROPPED, COMSIG_MOVABLE_MOVED), PROC_REF(on_attachment_moved))
+	RegisterSignal(attachment, COMSIG_QDELETING, PROC_REF(on_attachment_lost))
+	set_holder(user)
+	update_human_holder()
+	log_combat(user, C, "leashed")
+	C.visible_message(span_notice("[user] attaches \the [src] to [C]."))
+	return TRUE
+
+/obj/item/leash/proc/on_human_deleted()
 	SIGNAL_HANDLER
-	if(leash_master == user)
-		if(leash_master.is_holding(src) || leash_master.get_item_by_slot(ITEM_SLOT_HIP) == src)
-			return  //Dom still has the leash as it turns out. Cancel the proc.
+	release_human()
+
+/obj/item/leash/proc/on_human_link_lost(datum/source, datum/component/removed)
+	SIGNAL_HANDLER
+	if(removed == human_link)
+		release_human()
+
+/obj/item/leash/proc/on_attachment_moved()
+	SIGNAL_HANDLER
+	addtimer(CALLBACK(src, PROC_REF(check_attachment), human_generation), 1, TIMER_UNIQUE)
+
+/obj/item/leash/proc/check_attachment(generation)
+	if(generation == human_generation && leash_pet && !valid_attachment())
+		release_human()
+
+/obj/item/leash/proc/on_attachment_lost()
+	SIGNAL_HANDLER
+	release_human()
+
+/obj/item/leash/proc/release_human(remove_effect = TRUE)
+	var/mob/living/carbon/target = leash_pet
+	if(!target)
+		return
+	var/mob/living/previous_master = leash_master
+	var/obj/item/attachment = leash_attachment
+	leash_pet = null
+	leash_master = null
+	leash_freepet = null
+	leash_attachment = null
+	human_generation++
+	human_strain_pending = FALSE
+	UnregisterSignal(target, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING, COMSIG_COMPONENT_REMOVING))
+	if(attachment)
+		UnregisterSignal(attachment, list(COMSIG_ITEM_DROPPED, COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
+	var/datum/component/leash/old_link = human_link
+	human_link = null
+	if(!QDELETED(old_link))
+		qdel(old_link)
+	if(!QDELETED(target))
+		if(remove_effect)
+			target.remove_status_effect(/datum/status_effect/leash_pet)
+		target.remove_status_effect(/datum/status_effect/leash_freepet)
+	clear_master_effect(previous_master)
+	w_class = initial(w_class)
+	untie()
+	set_holder(null)
+
+/obj/item/leash/proc/clear_master_effect(mob/living/previous_master)
+	if(QDELETED(previous_master))
+		return
+	for(var/obj/item/leash/other in previous_master.contents)
+		if(other != src && other.leash_master == previous_master)
+			return
+	previous_master.remove_status_effect(/datum/status_effect/leash_owner)
+
+/obj/item/leash/proc/update_human_holder()
 	if(!leash_pet)
 		return
-	user.visible_message(span_notice("\The [user] drops \the [src]."), span_notice("You drop \the [src]."))
-	//DOM HAS DROPPED LEASH. PET IS FREE. SCP HAS BREACHED CONTAINMENT.
-//	leash_pet.remove_movespeed_modifier(/datum/movespeed_modifier/leash)
-	if(leash_pet)
+	var/mob/living/new_master = (holder && holder != leash_pet && !tied_to) ? holder : null
+	if(leash_master != new_master)
+		var/mob/living/previous_master = leash_master
+		leash_master = new_master
+		clear_master_effect(previous_master)
+		if(leash_master)
+			leash_master.apply_status_effect(/datum/status_effect/leash_owner)
+	if(!leash_master && !tied_to && holder != leash_pet)
 		leash_freepet = leash_pet
-		UnregisterSignal(leash_pet, COMSIG_MOVABLE_MOVED)
 		leash_pet.apply_status_effect(/datum/status_effect/leash_freepet)
-		RegisterSignal(leash_freepet, COMSIG_MOVABLE_MOVED, PROC_REF(on_freepet_move))
-		leash_master?.remove_status_effect(/datum/status_effect/leash_owner) //No dom with no leash. We will get a new dom if the leash is picked back up.
-		UnregisterSignal(leash_master, COMSIG_MOVABLE_MOVED)
-		leash_master = null
+	else
+		leash_freepet = null
+		leash_pet.remove_status_effect(/datum/status_effect/leash_freepet)
+
+/obj/item/leash/proc/on_human_moved()
+	SIGNAL_HANDLER
+	if(!moving_human)
+		queue_human_move()
+
+/obj/item/leash/proc/queue_human_move()
+	if(leash_pet)
+		addtimer(CALLBACK(src, PROC_REF(update_human_move), human_generation), 1, TIMER_UNIQUE)
+
+/obj/item/leash/proc/human_distance()
+	var/turf/from = get_turf(leash_pet)
+	var/turf/destination = get_turf(src)
+	if(!from || !destination || from.z != destination.z)
+		return INFINITY
+	return get_dist(from, destination)
+
+/obj/item/leash/proc/pull_human(atom/towards)
+	if(!leash_pet || !towards || QDELETED(human_link) || moving_human)
+		return FALSE
+	var/turf/from = get_turf(leash_pet)
+	var/turf/destination = get_turf(towards)
+	if(!from || !destination || !isturf(leash_pet.loc) || from.z != destination.z || from == destination)
+		return FALSE
+	for(var/mob/M in from)
+		if(M.density && M != leash_pet && M != leash_master)
+			return FALSE
+	moving_human = TRUE
+	. = human_link.pull_to(get_step_towards(leash_pet, towards))
+	moving_human = FALSE
+
+/obj/item/leash/proc/update_human_move(generation)
+	if(generation != human_generation || !leash_pet)
+		return
+	if(!valid_attachment() || QDELETED(human_link))
+		release_human()
+		return
+	if((holder && !is_held_by(holder)) || (!holder && !tied_to && !isturf(loc)))
+		queue_holder_update()
+		return
+	human_link.redraw_manual_beam()
+	if(holder == leash_pet)
+		return
+	var/dist = human_distance()
+	if(dist > 7)
+		release_human()
+		return
+	if(leash_master || tied_to)
+		if(dist > (tied_to ? HALTER_TIE_DISTANCE : HALTER_LEAD_DISTANCE))
+			pull_human(leash_master ? leash_master : src)
+			if(leash_master && leash_pet?.cmode && leash_master.m_intent == MOVE_INTENT_RUN)
+				leash_master.stamina_add(1)
+	else if(isturf(loc))
+		moving_human = TRUE
+		for(var/i in 1 to min(2, max(0, dist - 1)))
+			if(!step_towards(src, leash_pet))
+				break
+		moving_human = FALSE
+	if(leash_pet && human_distance() > 3 && !human_strain_pending)
+		human_strain_pending = TRUE
+		addtimer(CALLBACK(src, PROC_REF(check_human_strain), human_generation), 3, TIMER_UNIQUE)
+
+/obj/item/leash/proc/check_human_strain(generation)
+	if(generation != human_generation || !leash_pet)
+		return
+	human_strain_pending = FALSE
+	if(human_distance() > 3 && leash_master)
+		leash_pet.visible_message(span_warning("[leash_pet] is pulled to the ground by their leash!"), span_warning("You are pulled to the ground by your leash!"))
+		leash_pet.apply_effect(20, EFFECT_KNOCKDOWN, 0)
+	if(human_distance() > 5)
+		addtimer(CALLBACK(src, PROC_REF(check_human_snap), human_generation), 3, TIMER_UNIQUE)
+
+/obj/item/leash/proc/check_human_snap(generation)
+	if(generation != human_generation || !leash_pet || human_distance() <= 5)
+		return
+	leash_pet.visible_message(span_warning("The leash snaps free from [leash_pet]!"))
+	leash_pet.apply_effect(20, EFFECT_KNOCKDOWN, 0)
+	leash_pet.adjustOxyLoss(5)
+	release_human()
+
+/obj/item/leash/attack_self(mob/user)
+	if(leash_pet)
+		if(user != leash_master || !is_held_by(leash_master) || world.time < last_yank + 15)
+			return
+		last_yank = world.time
+		pull_human(leash_master)
+		if(leash_pet)
+			log_combat(user, leash_pet, "leash-yanked")
+			leash_pet.visible_message(span_warning("[user] yanks [leash_pet] closer with \the [src]."))
+		return
+	. = ..()
+	short_lead = !short_lead
+	trail = null
+	apply_lead()
+	to_chat(user, span_notice(short_lead ? "I shorten the lead." : "I loosen the lead."))
+
+/obj/item/leash/Moved(atom/oldloc, direction, forced = FALSE)
+	. = ..()
+	if(leash_pet || LAZYLEN(led) || tied_to)
+		queue_holder_update()
+		if(!moving_human)
+			queue_human_move()
 
 /obj/item/leash/equipped(mob/user, slot, initial = FALSE, silent = FALSE)
 	. = ..()
-	if(!leash_pet) //Don't apply statuses with a petless leash.
-		return
-	addtimer(CALLBACK(src, PROC_REF(equip_effects), user), 2)
+	queue_holder_update()
 
-/obj/item/leash/proc/equip_effects(mob/user)
-	if(!leash_pet)
-		return
-	if(leash_master == user)
-		return // Don't double-register.
-	if(leash_pet == user) //Pet picked up their own leash.
-		UnregisterSignal(leash_freepet, COMSIG_MOVABLE_MOVED)
-		leash_pet.remove_status_effect(/datum/status_effect/leash_freepet)
-		leash_freepet = null
-		return
-	leash_master = user
-	leash_master.apply_status_effect(/datum/status_effect/leash_owner)
-	UnregisterSignal(leash_freepet, COMSIG_MOVABLE_MOVED)
-	RegisterSignal(leash_master, COMSIG_MOVABLE_MOVED, PROC_REF(on_master_move))
-	RegisterSignal(leash_pet, COMSIG_MOVABLE_MOVED, PROC_REF(on_pet_move))
-	leash_pet.remove_status_effect(/datum/status_effect/leash_freepet)
-	leash_freepet = null
-//	leash_pet.add_movespeed_modifier(/datum/movespeed_modifier/leash)
+/obj/item/leash/dropped(mob/user, silent)
+	. = ..()
+	queue_holder_update()
 
-// These procs were made for travel tiles and are called in traveltile.dm. But they might have uses elsewhere.
+/obj/item/leash/proc/queue_holder_update()
+	addtimer(CALLBACK(src, PROC_REF(reconcile_holder)), 1, TIMER_UNIQUE)
 
-/proc/leashed_by_other(mob/living/L)
-	if(L.has_status_effect(/datum/status_effect/leash_pet))
-		for(var/obj/item/leash/held_leash in L.contents)
-			if(held_leash.leash_pet == L)
-				return FALSE
-		for(var/obj/item/leash/dropped_freepet_leash in view(5, L))
-			if(dropped_freepet_leash.leash_pet == L)
-				return FALSE
+/obj/item/leash/proc/is_held_by(mob/living/candidate)
+	return !QDELETED(candidate) && loc == candidate && (candidate.is_holding(src) || candidate.get_item_by_slot(SLOT_BELT_L) == src || candidate.get_item_by_slot(SLOT_BELT_R) == src)
+
+/obj/item/leash/proc/reconcile_holder()
+	if(QDELETED(src))
+		return
+	if(!leash_pet && !LAZYLEN(led))
+		set_holder(null)
+		return
+	var/mob/living/new_holder
+	if(isliving(loc) && !tied_to)
+		var/mob/living/candidate = loc
+		if(is_held_by(candidate))
+			new_holder = candidate
+	set_holder(new_holder)
+	if(!holder && !tied_to && LAZYLEN(led))
+		release_all()
+	if(leash_pet)
+		if(!holder && !tied_to && !isturf(loc))
+			release_human()
+			return
+		update_human_holder()
+		queue_human_move()
+
+/obj/item/leash/pre_attack(atom/target, mob/living/user, params)
+	var/static/list/tie_posts = typecacheof(list(
+		/obj/structure/fluff/railing,
+		/obj/structure/flora/roguetree,
+		/obj/structure/flora/newtree,
+	))
+	if(..())
+		return TRUE
+	if(iscarbon(target))
+		attack(target, user)
+		return TRUE
+	if(isanimal(target))
+		put_on(target, user)
+		return TRUE
+	if((LAZYLEN(led) || leash_pet) && is_type_in_typecache(target, tie_posts))
+		tie(target, user)
 		return TRUE
 	return FALSE
 
+/obj/item/leash/attack_hand(mob/user)
+	if(!tied_to)
+		return ..()
+	var/obj/structure/post = tied_to
+	untie()
+	. = ..()
+	queue_holder_update()
+	if(loc != user)
+		release_all()
+		return
+	apply_lead()
+	user.visible_message(span_notice("[user] unties the leash from \the [post]."), span_notice("I untie the leash from \the [post]."))
+
+/obj/item/leash/proc/set_holder(mob/living/new_holder)
+	if(holder == new_holder)
+		return
+	if(holder && holder != leash_pet)
+		UnregisterSignal(holder, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
+	holder = new_holder
+	trail = null
+	if(holder && holder != leash_pet)
+		RegisterSignal(holder, COMSIG_MOVABLE_MOVED, PROC_REF(on_holder_moved))
+		RegisterSignal(holder, COMSIG_QDELETING, PROC_REF(on_holder_lost))
+
+/obj/item/leash/proc/on_holder_lost(datum/source)
+	SIGNAL_HANDLER
+	set_holder(null)
+	release_human()
+	release_all()
+
+/obj/item/leash/proc/on_holder_moved(mob/source, atom/old_loc)
+	SIGNAL_HANDLER
+	queue_human_move()
+	if(!short_lead || tied_to || !LAZYLEN(led))
+		return
+	var/turf/left = get_turf(old_loc)
+	if(!left || left == get_turf(source))
+		return
+	if(!trail)
+		trail = list()
+	trail.Insert(1, left)
+	if(length(trail) > HALTER_MAX_LED)
+		trail.len = HALTER_MAX_LED
+	addtimer(CALLBACK(src, PROC_REF(walk_trail)), 1, TIMER_UNIQUE)
+
+/obj/item/leash/proc/walk_trail()
+	if(!short_lead || tied_to || !holder)
+		return
+	for(var/i in 1 to min(LAZYLEN(led), LAZYLEN(trail)))
+		var/mob/living/simple_animal/animal = led[i]
+		var/datum/component/leash/leash = animal.GetComponent(/datum/component/leash)
+		if(leash?.owner == src && !animal.client)
+			leash.pull_to(trail[i])
+
+/obj/item/leash/proc/put_on(mob/living/simple_animal/animal, mob/living/user)
+	if(LAZYLEN(led) && (animal in led))
+		user.visible_message(span_notice("[user] takes the leash off \the [animal]."), span_notice("I take the leash off \the [animal]."))
+		release(animal)
+		return
+	if(leash_pet || tied_to)
+		to_chat(user, span_warning("This leash is already in use."))
+		return
+	if(animal.stat == DEAD || animal.client || (!HAS_TRAIT(animal, TRAIT_DOMESTIC_ANIMAL) && !animal.tame))
+		to_chat(user, span_warning("I can't lead \the [animal]."))
+		return
+	if(animal.GetComponent(/datum/component/leash))
+		to_chat(user, span_warning("\The [animal] is already haltered."))
+		return
+	if(LAZYLEN(led) >= HALTER_MAX_LED)
+		to_chat(user, span_warning("This leash is full."))
+		return
+	animal.hold_still()
+	if(!do_after(user, HALTER_TIE_TIME, target = animal) || QDELETED(src) || QDELETED(user) || QDELETED(animal) || animal.stat == DEAD || animal.GetComponent(/datum/component/leash) || LAZYLEN(led) >= HALTER_MAX_LED || leash_pet || tied_to || animal.client || (!HAS_TRAIT(animal, TRAIT_DOMESTIC_ANIMAL) && !animal.tame) || !user.is_holding(src) || !user.Adjacent(animal))
+		return
+	set_holder(user)
+	LAZYADD(led, animal)
+	ADD_TRAIT(animal, TRAIT_HALTERED, REF(src))
+	RegisterSignal(animal, list(COMSIG_QDELETING, COMSIG_LIVING_DEATH, COMSIG_MOVABLE_BUCKLE, COMSIG_MOB_LOGIN), PROC_REF(on_led_lost))
+	RegisterSignal(animal, COMSIG_COMPONENT_REMOVING, PROC_REF(on_animal_component_removed))
+	animal.AddComponent(/datum/component/leash, src, HALTER_LEAD_DISTANCE, null, null, "fishing_line", 'icons/effects/beam.dmi', FALSE, null, null, rope_color, HALTER_SNAP_DISTANCE)
+	if(!animal.GetComponent(/datum/component/leash))
+		release(animal)
+		return
+	apply_lead()
+	user.visible_message(span_notice("[user] leashes \the [animal]."), span_notice("I leash \the [animal]."))
+
+/obj/item/leash/proc/tie(obj/structure/post, mob/living/user)
+	if(!do_after(user, HALTER_TIE_TIME, target = post) || QDELETED(src) || QDELETED(user) || (!LAZYLEN(led) && !leash_pet) || tied_to || QDELETED(post) || !user.is_holding(src) || !user.Adjacent(post))
+		return
+	tied_to = post
+	apply_lead()
+	if(!user.transferItemToLoc(src, get_turf(post)))
+		tied_to = null
+		apply_lead()
+		return
+	anchored = TRUE
+	set_holder(null)
+	update_human_holder()
+	queue_human_move()
+	RegisterSignal(post, COMSIG_QDELETING, PROC_REF(on_post_lost))
+	user.visible_message(span_notice("[user] ties the leash to \the [post]."), span_notice("I tie the leash to \the [post]."))
+
+/obj/item/leash/proc/apply_lead()
+	var/place = 0
+	for(var/mob/living/simple_animal/animal as anything in led)
+		place++
+		var/datum/component/leash/leash = animal.GetComponent(/datum/component/leash)
+		if(!leash || leash.owner != src)
+			continue
+		leash.tight = short_lead && !tied_to
+		leash.set_distance(tied_to ? HALTER_TIE_DISTANCE : (short_lead ? place : HALTER_LEAD_DISTANCE))
+
+/obj/item/leash/proc/untie()
+	if(!tied_to)
+		return
+	UnregisterSignal(tied_to, COMSIG_QDELETING)
+	tied_to = null
+	anchored = FALSE
+
+/obj/item/leash/proc/release(mob/living/simple_animal/animal)
+	if(!LAZYLEN(led) || !(animal in led))
+		return
+	UnregisterSignal(animal, list(COMSIG_QDELETING, COMSIG_LIVING_DEATH, COMSIG_MOVABLE_BUCKLE, COMSIG_MOB_LOGIN, COMSIG_COMPONENT_REMOVING))
+	LAZYREMOVE(led, animal)
+	REMOVE_TRAIT(animal, TRAIT_HALTERED, REF(src))
+	var/datum/component/leash/leash = animal.GetComponent(/datum/component/leash)
+	if(!QDELETED(leash) && leash.owner == src)
+		qdel(leash)
+	if(!LAZYLEN(led))
+		untie()
+		set_holder(null)
+	else
+		apply_lead()
+
+/obj/item/leash/proc/release_all()
+	for(var/mob/living/simple_animal/animal as anything in led?.Copy())
+		release(animal)
+	untie()
+
+/obj/item/leash/proc/on_led_lost(datum/source)
+	SIGNAL_HANDLER
+	release(source)
+
+/obj/item/leash/proc/on_post_lost(datum/source)
+	SIGNAL_HANDLER
+	release_human()
+	release_all()
+
+/obj/item/leash/proc/on_animal_component_removed(mob/living/simple_animal/animal, datum/component/removed)
+	SIGNAL_HANDLER
+	if(istype(removed, /datum/component/leash))
+		var/datum/component/leash/link = removed
+		if(link.owner == src && LAZYLEN(led) && (animal in led))
+			animal.visible_message(span_warning("\The [animal] pulls free of the leash!"))
+			release(animal)
+
+/proc/leashed_by_other(mob/living/L)
+	var/datum/component/leash/link = L.GetComponent(/datum/component/leash)
+	if(!link || !istype(link.owner, /obj/item/leash))
+		return FALSE
+	var/obj/item/leash/leash = link.owner
+	if(leash.leash_pet == L)
+		return (leash.leash_master && leash.leash_master != L) || !!leash.tied_to
+	if(LAZYLEN(leash.led) && (L in leash.led))
+		return !!leash.holder || !!leash.tied_to
+	return FALSE
+
 /proc/get_master_leashed_mobs(mob/living/L, do_not_remove = TRUE)
-	var/list/master_leashed_mobs = list()
-	if(L.has_status_effect(/datum/status_effect/leash_owner))
-		for(var/obj/item/leash/leash in L.contents)
-			var/mob/living/nearby_pet
-			for(var/mob/living/target in view(5, L) - L)
-				if((L == leash.leash_master) && (target == leash.leash_pet))  // As of writing, you are not considered a master for leashing yourself, or for holding your own leash.
-					nearby_pet = target
-					break
-			if(!nearby_pet)
-				if(leash.leash_pet && !do_not_remove) // leash will unregister them next process(), to not spontaneously throw pet up a z-level
-					leash.leash_pet.remove_status_effect(/datum/status_effect/leash_pet)
-				continue
-			else
-				master_leashed_mobs += nearby_pet
-	return master_leashed_mobs
+	var/list/result = list()
+	for(var/obj/item/leash/leash in L.contents)
+		if(leash.leash_master == L && leash.leash_pet && leash.is_held_by(L))
+			if(leash.human_distance() <= 5 && (leash.leash_pet in view(5, L)))
+				result |= leash.leash_pet
+			else if(!do_not_remove)
+				leash.release_human()
+		if(leash.holder == L && !leash.tied_to && leash.is_held_by(L))
+			for(var/mob/living/simple_animal/animal as anything in leash.led?.Copy())
+				var/turf/here = get_turf(animal)
+				var/turf/there = get_turf(L)
+				if(here && there && here.z == there.z && get_dist(here, there) <= 5 && (animal in view(5, L)))
+					result |= animal
+				else if(!do_not_remove)
+					leash.release(animal)
+	return result
 
 /proc/get_freepet_leash(atom/movable/subject)
 	if(!isliving(subject))
-		return
-	var/mob/living/L = subject
-	if(L.has_status_effect(/datum/status_effect/leash_freepet))
-		for(var/obj/item/leash/leash in view(5, L))
-			if(leash.leash_freepet == L)
-				return leash
+		return null
+	var/datum/component/leash/link = subject.GetComponent(/datum/component/leash)
+	if(link && istype(link.owner, /obj/item/leash))
+		var/obj/item/leash/leash = link.owner
+		if(leash.leash_freepet == subject)
+			return leash
 	return null
 
-/*/datum/movespeed_modifier/leash
-	id = MOVESPEED_ID_LEASH
-	multiplicative_slowdown = 5 */
+/proc/detach_mob_leashes(mob/living/M)
+	var/datum/component/leash/link = M.GetComponent(/datum/component/leash)
+	if(link && istype(link.owner, /obj/item/leash))
+		var/obj/item/leash/leash = link.owner
+		if(leash.leash_pet == M)
+			leash.release_human()
+		else
+			leash.release(M)
+	for(var/obj/item/leash/leash in M.contents)
+		leash.release_human()
+		leash.release_all()
 
 /obj/item/catbell
 	name = "catbell"

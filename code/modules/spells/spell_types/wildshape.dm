@@ -1,13 +1,12 @@
 /obj/effect/proc_holder/spell/self/wildshape
 	name = "Beast Form"
 	desc = "Take on the form of one of Dendor's sacred beasts."
-	mechanics_desc = "Choose one of 8 fixed forms: volf, direvolf, fox, cat, bear, cabbit, saiga, or spider. The transformation has a fixed devotion cost of 80 and does not scale with Holy skill. Transforming applies 3 seconds of stun and knockdown; the resulting form has its own fixed attributes. Casting again while transformed reverts you."
 	overlay_state = "tamebeast"
 	clothes_req = FALSE
 	human_req = FALSE
 	chargedrain = 0
 	chargetime = 0
-	recharge_time = 30 SECONDS
+	recharge_time = 3 MINUTES // TA EDIT
 	cooldown_min = 50
 	invocations = list("Treefather grant me your form!")
 	invocation_type = "shout"
@@ -42,10 +41,12 @@
 		return FALSE
 
 	if(istype(user, /mob/living/carbon/human/species/wildshape))
-		user.wildshape_untransform()
-		return FALSE
+		user.wildshape_untransform() // TA EDIT START
+		charge_counter = 0
+		return FALSE // TA EDIT END
 
 	var/list/choices = list()
+	var/list/shapes_by_name = list()
 
 	for(var/mob/living/carbon/human/species/wildshape/shape as anything in possible_shapes)
 		var/icon/icon = icon(shape.wildshape_icon, shape.wildshape_icon_state)
@@ -59,18 +60,30 @@
 		icon_img.pixel_y = -(size_y / 2) + 16
 
 		choices[shape.name] = icon_img
+		shapes_by_name[shape.name] = shape
 
-	var/new_wildshape_type = show_radial_menu(user, user, choices)
+	var/chosen_name = show_radial_menu(user, user, choices)
 
-	if(!new_wildshape_type)
+	if(!chosen_name)
 		revert_cast()
-		return FALSE
+		return FALSE // TA EDIT START
 
-	user.Stun(30)
-	user.Knockdown(30)
-	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob/living/carbon/human, wildshape_transformation), GLOB.wildshapes[new_wildshape_type], allowed_equipment_type, disallowed_equipment_type, TRUE) // TA EDIT
+	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob/living/carbon/human, wildshape_transformation), shapes_by_name[chosen_name], allowed_equipment_type, disallowed_equipment_type, TRUE) // TA EDIT END
 
 	return TRUE
+
+/obj/effect/proc_holder/spell/self/wildshape/charge_check(mob/user, feedback = TRUE) // TA EDIT START
+	if(istype(user, /mob/living/carbon/human/species/wildshape))
+		return TRUE
+	return ..() // TA EDIT END
+
+/obj/effect/proc_holder/spell/self/wildshape/process() // TA EDIT START
+	var/mob/M = action?.owner
+	if(istype(M, /mob/living/carbon/human/species/wildshape))
+		last_process_time = world.time
+		charge_counter = 0
+		return
+	return ..() // TA EDIT END
 
 // Mob itself
 /mob/living/carbon/human/species/wildshape
@@ -78,6 +91,7 @@
 	var/list/stored_skills
 	var/list/stored_experience
 	var/list/stored_spells
+	var/list/stored_wounds // TA EDIT
 
 	var/wildshape_icon
 	var/wildshape_icon_state
@@ -86,17 +100,16 @@
 	can_do_sex = FALSE
 
 /mob/living/carbon/human/species/wildshape/proc/gain_inherent_skills()
-	if(src.mind)
-		src.adjust_skillrank(/datum/skill/magic/holy, 3, TRUE) //Any dendorite using this should be a holy magic user
+	return
 
-		var/datum/devotion/C = new /datum/devotion(src, src.patron) //If we don't do this, Dendorites can't be clerics and they can't revert back to their true forms
-		// TA EDIT - ORIGINAL:
-		/*
-		C.grant_miracles(src, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MAJOR)	//Major regen as no matter the previous level, it gets reset on transform. More connection to dendor I guess? Can level up to T4.
-		*/
-		// ORIGINAL END
-		if(give_miracles)
-			C.grant_miracles(src, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MAJOR)	//Major regen as no matter the previous level, it gets reset on transform. More connection to dendor I guess? Can level up to T4.
+/mob/living/carbon/human/species/wildshape/proc/grant_wildshape_devotion()
+	if(!mind || !patron)
+		return
+	adjust_skillrank(/datum/skill/magic/holy, 3, TRUE) //Any dendorite using this should be a holy magic user
+
+	var/datum/devotion/C = new /datum/devotion(src, patron) //If we don't do this, Dendorites can't be clerics and they can't revert back to their true forms
+	if(give_miracles) // TA EDIT
+		C.grant_miracles(src, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MAJOR) // TA EDIT
 
 /mob/living/carbon/human/species/wildshape/update_inv_gloves() //Prevents weird blood overlays
 	remove_overlay(GLOVES_LAYER)

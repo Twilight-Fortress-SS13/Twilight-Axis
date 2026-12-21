@@ -169,7 +169,7 @@
 		var/detail_state = "[icon_state][detail_tag]"
 		if(!icon_exists(icon, detail_state))
 			detail_state = "[initial(icon_state)][detail_tag]"
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, detail_state))
+		var/mutable_appearance/pic = mutable_appearance(icon, detail_state)
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -179,7 +179,7 @@
 		var/altdetail_state = "[icon_state][altdetail_tag]"
 		if(!icon_exists(icon, altdetail_state))
 			altdetail_state = "[initial(icon_state)][altdetail_tag]"
-		var/mutable_appearance/pic2 = mutable_appearance(icon(icon, altdetail_state))
+		var/mutable_appearance/pic2 = mutable_appearance(icon, altdetail_state)
 		pic2.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
 			pic2.color = get_altdetail_color()
@@ -741,19 +741,19 @@ BLIND		// can't see anything
 		return examine_text // TA EDIT END
 
 	var/str
-	str += "<b>ABSORPTION:</b> [colorgrade_rating("🔨 BLUNT", armor.blunt, elaborate = TRUE, max_tier = 5)]<br>"
+	str += "<b>ABSORPTION:</b> [colorgrade_rating("🔨 Blunt", armor.blunt, elaborate = TRUE, max_tier = 5)]<br>"
 	str += "<b>BLOCK:</b> "
-	str += "[colorgrade_rating("🪓 SLASH", armor.slash, elaborate = TRUE)] | "
-	str += "[colorgrade_rating("🗡️ STAB", armor.stab, elaborate = TRUE)] | "
-	str += "[colorgrade_rating("🏹 PIERCE", armor.piercing, elaborate = TRUE)]"
-	if(armor.fire > NONE || armor.bullet > NONE)
+	str += "[colorgrade_rating("🪓 Slash", armor.slash, elaborate = TRUE)] | "
+	str += "[colorgrade_rating("🗡️ Stab", armor.stab, elaborate = TRUE)] | "
+	str += "[colorgrade_rating("🏹 Pierce", armor.piercing, elaborate = TRUE)]"
+	if(armor.fire > NONE || armor.bullet > NONE) // TA EDIT START
 		str += "<br><b>RESIST:</b> "
 		var/list/resists = list()
 		if(armor.fire > NONE)
-			resists += colorgrade_rating("🔥 FIRE", armor.fire, elaborate = TRUE)
+			resists += colorgrade_rating("🔥 Fire", armor.fire, elaborate = TRUE)
 		if(armor.bullet > NONE)
-			resists += colorgrade_rating("💣 BULLET", armor.bullet, elaborate = TRUE, max_tier = 5)
-		str += resists.Join(" | ")
+			resists += colorgrade_rating("💣 Bullet", armor.bullet, elaborate = TRUE, max_tier = 5)
+		str += resists.Join(" | ") // TA EDIT END
 
 	if(examine_highlight_status && can_reveal_heresy(user, examine_highlight_status[1])) // TA EDIT
 		var/heresy_desc = get_examine_highlight_description(examine_highlight_status)

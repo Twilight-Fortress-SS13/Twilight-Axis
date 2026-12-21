@@ -14,7 +14,7 @@
 					/obj/effect/proc_holder/spell/invoked/tipscales				= CLERIC_T1,
 					/datum/action/cooldown/spell/projectile/vicious_mockery		= CLERIC_T1,
 					/obj/effect/proc_holder/spell/invoked/vendetta				= CLERIC_T2,
-					/obj/effect/proc_holder/spell/invoked/mastersillusion		= CLERIC_T2,
+					/obj/effect/proc_holder/spell/self/mastersillusion			= CLERIC_T2, // TA EDIT
 					/obj/effect/proc_holder/spell/targeted/touch/parlor_trick	= CLERIC_T3,
 					/obj/effect/proc_holder/spell/invoked/abscond				= CLERIC_T4,
 					/obj/effect/proc_holder/spell/invoked/resurrect/xylix		= CLERIC_T4,

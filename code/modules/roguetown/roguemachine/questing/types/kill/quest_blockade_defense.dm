@@ -26,6 +26,14 @@
 	var/intermission_warn_1m_id
 	var/intermission_bell_id
 	var/wave_boss_name
+	//TA EDIT START
+	var/estate_patrol_workers = 0
+	var/estate_patrol_reduction = 0
+	var/estate_patrol_reduction_remaining = 0
+	var/estate_patrol_reduction_applied = 0
+	var/current_wave_patrol_reduction = 0
+	var/list/estate_patrol_estates = list()
+	//TA EDIT END
 
 /datum/quest/kill/blockade_defense/get_defense_regions()
 	. = list()
@@ -66,9 +74,15 @@
 
 /datum/quest/kill/blockade_defense/get_objective_text()
 	var/wave_label = current_wave > 0 ? "Wave [current_wave]/[BLOCKADE_TOTAL_WAVES]" : "[BLOCKADE_TOTAL_WAVES] waves await"
-	if(!faction)
-		return "[wave_label]. Hold the line."
-	return "[wave_label]. Rout the [faction.name_plural]."
+	//TA EDIT START
+	var/objective = faction ? "[wave_label]. Rout the [faction.name_plural]." : "[wave_label]. Hold the line."
+	var/patrol_reduction = current_wave ? estate_patrol_reduction_applied : estate_patrol_reduction
+	if(patrol_reduction > 0)
+		objective += (current_wave ? " -[patrol_reduction] villains due to estate patrols." : " Up to -[patrol_reduction] villains due to estate patrols, capped at half the initial enemy force.")
+		if(length(estate_patrol_estates))
+			objective += " Patrols serving [english_list(estate_patrol_estates)] contributed."
+	return objective
+	//TA EDIT END
 
 /datum/quest/kill/blockade_defense/on_first_pop()
 	return
@@ -132,6 +146,7 @@
 		if(length(fellowship_roster) >= QUEST_FELLOWSHIP_SCALE_MAX)
 			break
 		fellowship_roster += WEAKREF(M)
+	record_roster_participants()
 	roster_fellowship_ref = WEAKREF(bearer?.current_fellowship)
 	fellowship_split_payout = bearer?.current_fellowship?.payout_mode == FELLOWSHIP_PAYOUT_SPLIT
 	fellowship_extras = max(0, length(fellowship_roster) - BLOCKADE_FELLOWSHIP_REQUIREMENT)
@@ -158,6 +173,21 @@
 /datum/quest/kill/blockade_defense/proc/wave_tp_budget(wave_num)
 	var/mult = (wave_num < BLOCKADE_TOTAL_WAVES) ? BLOCKADE_FIRST_WAVE_TP_MULT : 1
 	return BLOCKADE_WAVE_BASE_TP * mult
+
+//TA EDIT START
+/datum/quest/kill/blockade_defense/compose_warband(reserved_tp = 0)
+	var/list/warband = ..()
+	current_wave_patrol_reduction = 0
+	if(!current_wave || !length(warband) || estate_patrol_reduction_remaining <= 0)
+		return warband
+	current_wave_patrol_reduction = min(estate_patrol_reduction_remaining, floor(length(warband) / 2))
+	estate_patrol_reduction_remaining -= current_wave_patrol_reduction
+	estate_patrol_reduction_applied += current_wave_patrol_reduction
+	for(var/i in 1 to current_wave_patrol_reduction)
+		var/remove_index = rand(1, length(warband))
+		warband.Cut(remove_index, remove_index + 1)
+	return warband
+//TA EDIT END
 
 /datum/quest/kill/blockade_defense/compose_candidates()
 	return archetype_weights(..())
@@ -195,6 +225,9 @@
 	total_spawned_tp = 0
 	progress_current = 0
 	progress_required = 1
+	//TA EDIT START
+	current_wave_patrol_reduction = 0
+	//TA EDIT END
 	spawn_kill_mobs(landmark)
 	if(wave_num >= BLOCKADE_TOTAL_WAVES)
 		spawn_wave_boss(landmark)
@@ -381,21 +414,43 @@
 	if(TR && TR.banditry_hoard > 0)
 		var/spoils = TR.banditry_hoard
 		TR.banditry_hoard = 0
-		if(lead && SStreasury.has_account(lead))
-			var/datum/fund/spoils_account = SStreasury.get_account(lead)
-			SStreasury.mint(spoils_account, spoils, "Recovered Spoils ([region])", null, LEDGER_CITIZEN_CONTRACTS)
-			var/spoils_tax = SStreasury.apply_tax(spoils_account, spoils, TAX_CATEGORY_RECOVERED_SPOILS, region)
-			if(spoils_tax > 0)
-				record_featured_stat(FEATURED_STATS_TAX_PAYERS, lead, spoils_tax)
-				record_round_statistic(STATS_TAXES_COLLECTED, spoils_tax)
-			announce_to_bearer("You seize the brigands' hoard of [spoils] mammon. The Crown takes [spoils_tax] as Recovered Spoils. You keep [spoils - spoils_tax] mammon.")
-		else
-			SStreasury.mint(SStreasury.discretionary_fund, spoils, "Recovered Spoils (unbanked holder, [region])", null, LEDGER_CROWN_REV_SPOILS)
-			announce_to_bearer("You have no bank account. The brigands' hoard of [spoils] mammon went to the Treasury.")
+		pay_spoils(spoils, lead)
 		GLOB.azure_round_stats[STATS_BANDITRY_HOARD_OUTSTANDING] = SSeconomy.total_banditry_hoard()
 	var/obj/item/quest_writ/S = quest_scroll
 	if(S && !QDELETED(S))
 		qdel(S)
+
+/datum/quest/kill/blockade_defense/proc/pay_spoils(spoils, mob/living/lead)
+	var/list/shares = fellowship_shares(spoils, lead)
+	var/paid_out = 0
+	for(var/mob/living/payee as anything in shares)
+		if(!SStreasury.has_account(payee))
+			continue
+		var/share = shares[payee]
+		var/spoils_tax = pay_spoils_share(payee, share)
+		paid_out += share
+		if(fellowship_split_payout)
+			to_chat(payee, span_notice("You seize your share of the brigands' hoard, [format_mammon(share)] mammon. The Crown takes [format_mammon(spoils_tax)] as Recovered Spoils. You keep [format_mammon(share - spoils_tax)] mammon."))
+		else
+			announce_to_bearer("You seize the brigands' hoard of [format_mammon(share)] mammon. The Crown takes [format_mammon(spoils_tax)] as Recovered Spoils. You keep [format_mammon(share - spoils_tax)] mammon.")
+	var/leftover = spoils - paid_out
+	if(leftover <= 0)
+		return
+	var/mob/living/sink = fellowship_leftover_sink(shares, lead)
+	if(sink && SStreasury.has_account(sink))
+		var/leftover_tax = pay_spoils_share(sink, leftover)
+		to_chat(sink, span_notice("[format_mammon(leftover)]m of the hoard belonged to fellows without an account. It has been deposited into yours. Tax: [format_mammon(leftover_tax)]m."))
+		return
+	SStreasury.mint(SStreasury.discretionary_fund, leftover, "Recovered Spoils (unbanked holder, [region])", null, LEDGER_CROWN_REV_SPOILS)
+	announce_to_bearer("You have no bank account. The brigands' hoard of [format_mammon(leftover)] mammon went to the Treasury.")
+
+/datum/quest/kill/blockade_defense/proc/pay_spoils_share(mob/living/payee, amount)
+	var/datum/fund/spoils_account = SStreasury.get_account(payee)
+	SStreasury.mint(spoils_account, amount, "Recovered Spoils ([region])", null, LEDGER_CITIZEN_CONTRACTS)
+	. = SStreasury.apply_tax(spoils_account, amount, TAX_CATEGORY_RECOVERED_SPOILS, region)
+	if(. > 0)
+		record_featured_stat(FEATURED_STATS_TAX_PAYERS, payee, .)
+		record_round_statistic(STATS_TAXES_COLLECTED, .)
 
 // The on-request Hoard Recovery: a writ raised at the Grand Contract Ledger (by a
 // Fellowship's own pledge, or commissioned by the Steward) once a region's banditry hoard

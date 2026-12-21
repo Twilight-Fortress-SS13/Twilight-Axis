@@ -35,6 +35,9 @@
 	data["sequestration"] = host.sequestration_state()
 	data["banditry_projection"] = SSeconomy.preview_banditry_drain()
 	data["blockades"] = blockade_rows()
+	//TA EDIT START
+	data["estate_patrol_report"] = get_blockaded_estate_patrol_data()
+	//TA EDIT END
 
 	var/list/events = list()
 	for(var/datum/economic_event/E as anything in GLOB.active_economic_events)

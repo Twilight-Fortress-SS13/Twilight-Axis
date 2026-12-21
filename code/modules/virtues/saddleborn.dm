@@ -5,6 +5,7 @@
 	custom_text = "Provides an ability that allows you to select a type of mount to call to your side, and additionally name. Noble characters are able to choose horses. Gains two abilities to send the mount away and call it back as needed (outdoors only). If the chosen mount dies, -10 to mood for 60 minutes."
 	added_skills = list(list(/datum/skill/misc/riding, 1, SKILL_LEVEL_EXPERT))
 	added_traits = list(TRAIT_EQUESTRIAN)
+	added_stashed_items = list("Leash" = /obj/item/leash) // TA EDIT
 
 /datum/virtue/utility/riding/apply_to_human(mob/living/carbon/human/recipient)
 	// neatly handles everything, when we want it, when we need it.
@@ -79,7 +80,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 		if(show_special_messages)
 			to_chat(src, span_info("As an anointed noble, your steed can also come from pedigree stock."))
 		mount_choices += GLOB.virtue_mount_choices_noble
-	if(HAS_TRAIT(src, TRAIT_ANTHRAXI))
+	if(HAS_TRAIT(src, TRAIT_ANTHRAXI) || HAS_TRAIT(src, TRAIT_BLOODRAIDER)) // TA EDIT
 		if(show_special_messages)
 			to_chat(src, span_info("As a Drow, you are skilled in handling giant spiders of the Underdark."))
 		mount_choices += GLOB.virtue_mount_choices_anthrax
@@ -110,7 +111,9 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 
 	the_real_honse.AddComponent(/datum/component/precious_creature, src)
 	saddleborn_mount = WEAKREF(the_real_honse)
-	the_real_honse.assign_livestock_owner(src)
+	the_real_honse.assign_livestock_owner(src) // TA EDIT START
+	the_real_honse.brand_starting_mount(src)
+	mind?.steed = WEAKREF(the_real_honse) // TA EDIT END
 
 	var/has_name = alert(src, "Have you named your noble steed?", "Saddleborn", "Yes", "No")
 	if(!has_name)
