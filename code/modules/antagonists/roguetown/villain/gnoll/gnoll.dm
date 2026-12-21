@@ -77,8 +77,8 @@
 	icon_state = "claw_l"
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/generic/light // TA EDIT START
-	force = 30
-	wdefense = 5
+	force = GNOLL_CLAW_FORCE_GENERIC
+	wdefense = GNOLL_CLAW_WDEFENSE_GENERIC
 	wbalance = WBALANCE_SWIFT
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/generic/light/right

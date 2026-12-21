@@ -4,7 +4,7 @@
 	maximum_possible_slots = 1
 	outfit = /datum/outfit/job/roguetown/gnoll/shaman
 	traits_applied = list(TRAIT_RITUALIST, TRAIT_DODGEEXPERT, TRAIT_ALCHEMY_EXPERT, TRAIT_UNCONVERTIBLE, TRAIT_HALLOWED) // Surely this won't be broken.
-	reset_stats = FALSE // TA EDIT
+	reset_stats = TRUE
 	subclass_stats = list(
 		STATKEY_PER = 2,
 		STATKEY_WIL = 2,
@@ -13,7 +13,7 @@
 		STATKEY_INT = 2
 	)
 	subclass_skills = list(
-		/datum/skill/magic/holy = SKILL_LEVEL_EXPERT, // TA EDIT - ORIGINAL: SKILL_LEVEL_MASTER
+		/datum/skill/magic/holy = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/tracking = SKILL_LEVEL_LEGENDARY,
 		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
@@ -33,13 +33,12 @@
 	)
 	category_tags = list(CTAG_GNOLL)
 	subclass_spells = list(
-		/datum/action/cooldown/spell/gnoll/claws/light, // TA EDIT
+		/datum/action/cooldown/spell/gnoll/claws,
 		/datum/action/cooldown/spell/gnoll/howl,
 		/datum/action/cooldown/spell/gnoll/consume,
 		/datum/action/cooldown/spell/gnoll/abduct/shaman,
 		/datum/action/cooldown/spell/gnoll/track,
 		/obj/effect/proc_holder/spell/invoked/resurrect/graggar/gnoll,
-		/datum/action/cooldown/spell/gnoll/seal_wounds,
 		/datum/action/cooldown/spell/gnoll/death_sense,
 		/datum/action/cooldown/spell/gnoll/blood_cocoon,
 		/datum/action/cooldown/spell/convert_heretic,
@@ -59,4 +58,4 @@
 		return
 	r_hand = /obj/item/ritechalk
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
-	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)
+	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE) // TA EDIT - ORIGINAL: C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)
