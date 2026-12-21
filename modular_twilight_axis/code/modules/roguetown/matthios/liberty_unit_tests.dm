@@ -174,7 +174,7 @@
 	TEST_ASSERT(idol in GLOB.matthios_idols, "Matthios idol not registered")
 	TEST_ASSERT(!(legacy_idol in GLOB.matthios_idols), "Legacy bandit idol registered as a Matthios idol")
 	var/list/supply_stock = idol.liberty_supply_stock()
-	TEST_ASSERT_EQUAL(supply_stock[/datum/supply_pack/rogue/Things/goldenapple], 100, "Ambrosia cost is not 100 brotherhood points")
+	TEST_ASSERT_EQUAL(supply_stock[/datum/supply_pack/rogue/Things/goldenapple], 300, "Ambrosia cost is not 300 brotherhood points")
 	var/obj/item/storage/backpack/rogue/satchel/satchel = allocate(/obj/item/storage/backpack/rogue/satchel)
 	var/obj/item/storage/belt/rogue/pouch/pouch = allocate(/obj/item/storage/belt/rogue/pouch)
 	var/obj/item/roguecoin/gold/coins = allocate(/obj/item/roguecoin/gold)
@@ -228,6 +228,24 @@
 	TEST_ASSERT(idol.liberty_offer_by_hand(treasure, H), "Direct treasure sale failed")
 	TEST_ASSERT_EQUAL(H.mind.matthios_credit, credit_before + 5 + expected_payout, "Direct treasure sale credited wrong payout")
 	TEST_ASSERT(QDELETED(treasure), "Sold treasure not consumed")
+	for(var/candlestick_type in list(/obj/item/candle/candlestick/silver, /obj/item/candle/candlestick/silver/single, /obj/item/candle/candlestick/gold, /obj/item/candle/candlestick/gold/single))
+		var/obj/item/candle/candlestick = allocate(candlestick_type)
+		candlestick.unmintable = TRUE
+		candlestick.static_price = TRUE
+		H.put_in_hands(candlestick, forced = TRUE)
+		TEST_ASSERT(idol.can_offer_liberty(candlestick, H), "Map-placed candlestick rejected")
+		var/listed_value = idol.liberty_listed_value(candlestick, H)
+		TEST_ASSERT(listed_value >= 10, "Map-placed candlestick missing from offerings")
+		var/candlestick_payout = floor(listed_value * (100 - idol.liberty_commission()) / 100)
+		var/balance_before = H.mind.matthios_credit
+		TEST_ASSERT(idol.liberty_offer_by_hand(candlestick, H), "Map-placed candlestick sale failed")
+		TEST_ASSERT_EQUAL(H.mind.matthios_credit, balance_before + candlestick_payout, "Candlestick sale credited wrong payout")
+		TEST_ASSERT(QDELETED(candlestick), "Sold candlestick not consumed")
+	var/obj/item/candle/candlestick/silver/contraband = allocate(/obj/item/candle/candlestick/silver)
+	contraband.unmintable = TRUE
+	contraband.mark_matthios_contraband()
+	H.put_in_hands(contraband, forced = TRUE)
+	TEST_ASSERT(!idol.can_offer_liberty(contraband, H), "Contraband candlestick accepted")
 	TEST_ASSERT_EQUAL(GLOB.matthios_favor, favor_before, "Direct sale or deposit increased favor")
 	TEST_ASSERT_EQUAL(GLOB.matthios_points, points_before, "Direct sale or deposit increased brotherhood points")
 

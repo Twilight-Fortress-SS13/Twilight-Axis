@@ -578,9 +578,9 @@ GLOBAL_VAR_INIT(matthios_racket_next_id, 0)
 		return FALSE
 	if(istype(W, /obj/item/roguecoin/aalloy) || istype(W, /obj/item/roguecoin/inqcoin))
 		return FALSE
-	if(W.matthios_counterfeit || W.matthios_contraband || (W.flags_1 & HOARDMASTER_SPAWNED_1) || W.special_item || W.tat_trade_locked || W.unmintable || W.atc_sealed || W.stockpile_stamp_applies() || W.is_important || W.obj_broken || W.item_quality == ITEM_QUALITY_GIFT)
+	if(W.matthios_counterfeit || W.matthios_contraband || (W.flags_1 & HOARDMASTER_SPAWNED_1) || W.special_item || W.tat_trade_locked || W.atc_sealed || W.stockpile_stamp_applies() || W.is_important || W.obj_broken || W.item_quality == ITEM_QUALITY_GIFT)
 		return FALSE
-	if(length(W.contents) || W.GetComponent(/datum/component/unsellable) || W.GetComponent(/datum/component/cursed_item) || W.GetComponent(/datum/component/martyrweapon) || W.GetComponent(/datum/component/silverbless))
+	if(length(W.contents) || W.GetComponent(/datum/component/unsellable) || W.GetComponent(/datum/component/conjured_item) || W.GetComponent(/datum/component/cursed_item) || W.GetComponent(/datum/component/martyrweapon) || W.GetComponent(/datum/component/silverbless))
 		return FALSE
 	return liberty_can_donate(W)
 
@@ -1188,7 +1188,7 @@ GLOBAL_VAR_INIT(matthios_racket_next_id, 0)
 		/datum/supply_pack/rogue/blackmarket_tools/waterskin = 15,
 		/datum/supply_pack/rogue/food/hardtack = 25,
 		/datum/supply_pack/rogue/blackmarket_tools/satchel = 20,
-		/datum/supply_pack/rogue/Things/goldenapple = 100,
+		/datum/supply_pack/rogue/Things/goldenapple = 300,
 	)
 
 /obj/structure/fluff/statue/matthios/proc/liberty_supply_rows()
