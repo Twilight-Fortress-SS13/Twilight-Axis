@@ -578,7 +578,7 @@ GLOBAL_VAR_INIT(matthios_racket_next_id, 0)
 		return FALSE
 	if(istype(W, /obj/item/roguecoin/aalloy) || istype(W, /obj/item/roguecoin/inqcoin))
 		return FALSE
-	if(W.matthios_counterfeit || W.matthios_contraband || (W.flags_1 & HOARDMASTER_SPAWNED_1) || W.special_item || W.tat_trade_locked || W.atc_sealed || W.stockpile_stamp_applies() || W.is_important || W.obj_broken || W.item_quality == ITEM_QUALITY_GIFT)
+	if(W.matthios_counterfeit || W.matthios_contraband || (W.flags_1 & HOARDMASTER_SPAWNED_1) || W.special_item || W.tat_trade_locked || W.is_important || W.obj_broken || W.item_quality == ITEM_QUALITY_GIFT)
 		return FALSE
 	if(length(W.contents) || W.GetComponent(/datum/component/unsellable) || W.GetComponent(/datum/component/conjured_item) || W.GetComponent(/datum/component/cursed_item) || W.GetComponent(/datum/component/martyrweapon) || W.GetComponent(/datum/component/silverbless))
 		return FALSE

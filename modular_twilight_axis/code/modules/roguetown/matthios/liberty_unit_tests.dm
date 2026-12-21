@@ -223,6 +223,13 @@
 	var/obj/item/ingot/gold/treasure = allocate(/obj/item/ingot/gold)
 	H.put_in_hands(treasure, forced = TRUE)
 	TEST_ASSERT(treasure in H.held_items, "Could not hold treasure for direct sale")
+	treasure.static_price = TRUE
+	treasure.unmintable = TRUE
+	treasure.atc_sealed = TRUE
+	TEST_ASSERT(idol.can_offer_liberty(treasure, H), "ATC-sealed town treasure rejected")
+	treasure.stockpile_stamped = TRUE
+	TEST_ASSERT(treasure.stockpile_stamp_applies(), "Gold ingot must have an active stockpile stamp")
+	TEST_ASSERT(idol.can_offer_liberty(treasure, H), "Stockpile-stamped town treasure rejected")
 	var/expected_payout = floor(treasure.get_real_price() * (100 - idol.liberty_commission()) / 100)
 	TEST_ASSERT(expected_payout > 0, "Direct sale test treasure has no payout")
 	TEST_ASSERT(idol.liberty_offer_by_hand(treasure, H), "Direct treasure sale failed")
@@ -243,6 +250,8 @@
 		TEST_ASSERT(QDELETED(candlestick), "Sold candlestick not consumed")
 	var/obj/item/candle/candlestick/silver/contraband = allocate(/obj/item/candle/candlestick/silver)
 	contraband.unmintable = TRUE
+	contraband.atc_sealed = TRUE
+	contraband.stockpile_stamped = TRUE
 	contraband.mark_matthios_contraband()
 	H.put_in_hands(contraband, forced = TRUE)
 	TEST_ASSERT(!idol.can_offer_liberty(contraband, H), "Contraband candlestick accepted")
