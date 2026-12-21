@@ -9,7 +9,7 @@
 		return
 
 	var/area/A = get_area(H)
-	if(!istype(A, /area/rogue/outdoors/bog) && !istype(A, /area/rogue/indoors/shelter/bog) && !istype(A, /area/rogue/indoors/shelter/bog_hag))
+	if(!istype(A, /area/rogue/outdoors/bog) && !istype(A, /area/rogue/indoors/shelter/bog) && !istype(A, /area/rogue/indoors/shelter/bog_hag) && !istype(A, /area/rogue/outdoors/bograt) && !istype(A, /area/rogue/under/cavewet)) //TA_EDIT
 		to_chat(H, span_userdanger("The purity of the air shatters my form!"))
 
 		// Grab the human inside before we untransform
@@ -83,7 +83,17 @@
 		TRAIT_PIERCEIMMUNE,
 		TRAIT_LONGSTRIDER,
 		TRAIT_BOGWALKER,
+		// TA ADDITION START - WE GAIN HAG TRAITS TOO
+		TRAIT_ANCIENT_HAG,
 		TRAIT_NITEVISION,
+		TRAIT_NOPVE,
+		TRAIT_NOHUNGER, // Why do we hunger?
+		TRAIT_NOMOOD,
+		TRAIT_UNLYCKERABLE,
+		TRAIT_BOGWALKER,
+		TRAIT_NOWW,
+		TRAIT_UNCONVERTIBLE,
+		// TA ADDITION END
 	)
 	no_equip = list(SLOT_SHIRT, SLOT_HEAD, SLOT_WEAR_MASK, SLOT_ARMOR, SLOT_GLOVES, SLOT_SHOES, SLOT_PANTS, SLOT_CLOAK, SLOT_BELT, SLOT_BACK_R, SLOT_BACK_L, SLOT_S_STORE)
 	nojumpsuit = 1
@@ -105,6 +115,7 @@
 	action_icon_state = "hag_transform"
 	miracle = FALSE
 	devotion_cost = 0
+	ignore_cockblock = TRUE // TA ADDITION
 
 	// The cooldown variable we track on the human mob
 	var/static/hag_lockout_time = 2 MINUTES
@@ -120,7 +131,7 @@
 		return FALSE
 
 	var/area/A = get_area(user)
-	if(!istype(A, /area/rogue/outdoors/bog) && !istype(A, /area/rogue/indoors/shelter/bog) && !istype(A, /area/rogue/indoors/shelter/bog_hag))
+	if(!istype(A, /area/rogue/outdoors/bog) && !istype(A, /area/rogue/indoors/shelter/bog) && !istype(A, /area/rogue/indoors/shelter/bog_hag) && !istype(A, /area/rogue/outdoors/bograt) && !istype(A, /area/rogue/under/cavewet)) //TA_EDIT
 		to_chat(user, span_warning("The air here is too pure. I can only reveal my true self within the Terrorbog or my Hut!"))
 		revert_cast(user)
 		return FALSE

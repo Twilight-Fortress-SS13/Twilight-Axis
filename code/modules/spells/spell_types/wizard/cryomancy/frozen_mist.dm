@@ -98,7 +98,7 @@
 	ticks_remaining = mist_duration / (1 SECONDS)
 
 	var/turf/center = get_turf(src)
-	for(var/turf/T in range(effect_radius, center))
+	for(var/turf/T in ta_oneway_magic_range(effect_radius, center)) // TA EDIT
 		var/obj/effect/temp_visual/frozen_mist_tile/V = new(T, mist_duration + 2 SECONDS)
 		mist_visuals += V
 
@@ -108,11 +108,12 @@
 	QDEL_IN(src, mist_duration + 1 SECONDS)
 
 /obj/effect/frozen_mist/proc/initial_frost(turf/center)
-	for(var/turf/T in range(effect_radius, center))
+	for(var/turf/T in ta_oneway_magic_range(effect_radius, center)) // TA EDIT
 		for(var/mob/living/L in T.contents)
 			if(L.anti_magic_check())
 				continue
 			apply_frost_stack(L, 1)
+			ta_climate_apply_single_exposure_cooling(L) // TA EDIT
 
 /obj/effect/frozen_mist/Destroy()
 	caster = null
@@ -130,7 +131,7 @@
 	playsound(src, pick('sound/spellbooks/icicle.ogg', 'sound/spellbooks/crystal.ogg'), 40, TRUE)
 
 	var/turf/center = get_turf(src)
-	for(var/turf/T in range(effect_radius, center))
+	for(var/turf/T in ta_oneway_magic_range(effect_radius, center)) // TA EDIT
 		// Extinguish burning objects and hotspots in the mist
 		for(var/obj/O in T.contents)
 			O.extinguish()
@@ -139,6 +140,7 @@
 			if(L.anti_magic_check())
 				continue
 			apply_frost_stack(L, 1)
+			ta_climate_apply_single_exposure_cooling(L) // TA EDIT
 			var/actual_damage = SPELL_DMG(rand(5, tick_damage))
 			if(ishuman(L) && ishuman(caster))
 				if(arcyne_strike(caster, L, null, actual_damage, BODY_ZONE_CHEST, \

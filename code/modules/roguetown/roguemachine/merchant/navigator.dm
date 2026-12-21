@@ -349,7 +349,7 @@
 					var/obj/item/IT = I
 					if(IT.is_important)
 						continue
-					if(IT.atc_sealed || IT.stockpile_stamp_applies())
+					if(IT.atc_sealed || IT.stockpile_stamp_applies() || IT.tat_trade_locked) // TA EDIT
 						continue
 					if(IT.unmintable && !accepts_unmintable)
 						continue

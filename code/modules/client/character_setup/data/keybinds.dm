@@ -13,6 +13,8 @@
 	// Group keybinds by category
 	for(var/name in GLOB.keybindings_by_name)
 		var/datum/keybinding/kb = GLOB.keybindings_by_name[name]
+		if(is_hotbar_keybinding(kb)) // TA EDIT
+			continue // TA EDIT
 		kb_categories[kb.category] += list(kb)
 
 	var/list/keybindings = list()

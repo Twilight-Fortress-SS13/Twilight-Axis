@@ -52,7 +52,7 @@
 	..()
 	var/list/hit = list(target, get_turf(target))
 	if(arcshot)
-		for(var/turf/T in range(1, get_turf(target)))
+		for(var/turf/T in ta_oneway_magic_range(1, get_turf(target))) // TA EDIT
 			hit |= T
 			hit |= T.contents
 	for(var/atom/A as anything in hit)
@@ -73,6 +73,8 @@
 				M.adjust_fire_stacks(-10)
 				if(M.fire_stacks <= 0)
 					M.extinguish_mob()
+			if(A == target && iscarbon(M) && M.bodytemperature > BODYTEMP_NORMAL_MIN + 30) // TA EDIT
+				M.adjust_bodytemperature(-30) // TA EDIT
 	if(ishuman(target))
 		var/mob/living/carbon/human/H = target
 		if(zone_aimed in list(

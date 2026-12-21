@@ -115,7 +115,7 @@
 		S.take_damage(drop_damage, BRUTE, "blunt", object_damage_multiplier = 2)
 	for(var/mob/living/L in target)
 		strike_mob(H, L, SPELL_DMG(drop_damage))
-	for(var/turf/T in range(impact_radius, target))
+	for(var/turf/T in ta_oneway_magic_range(impact_radius, target)) // TA EDIT
 		if(T == target)
 			continue
 		for(var/mob/living/L in T)

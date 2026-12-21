@@ -1,4 +1,4 @@
-/datum/advclass/disciple
+/datum/advclass/inq/disciple
 	name = "Disciple"
 	tutorial = "Psydonite monks, practiced in both martiality and scripture. Spilling blood on sacred grounds is considered 'sinful' to the clergymen, though no qualms are spared towards knocking someone's lights out."
 	allowed_sexes = list(MALE, FEMALE)
@@ -10,7 +10,8 @@
 		/datum/class_choice/disciple_weapon,
 	)
 	traits_applied = list(
-		TRAIT_CIVILIZEDBARBARIAN
+		TRAIT_CIVILIZEDBARBARIAN,
+		TRAIT_BLOOD_RESISTANCE, // TA ADDITION - Disciple now gain BLOOD RESISTANCE
 	)
 	subclass_stats = list(
 		STATKEY_STR = 3,
@@ -63,7 +64,7 @@
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1) //Capped to T2 miracles.
 
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
+	//change_origin(H, /datum/virtue/origin/otava, "Holy order") // TA EDIT
 
 /datum/class_choice/disciple_weapon
 	name = "Weapon"

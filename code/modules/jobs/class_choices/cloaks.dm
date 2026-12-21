@@ -9,7 +9,10 @@
 	if(!istype(cloak, options[option]))
 		return
 	var/list/name_words = splittext(H.real_name, " ")
-	cloak.name = "[owner_label] [cloak.name] ([name_words[min(name_word, length(name_words))]])"
+	var/owner_word = name_word // TA EDIT START
+	if(owner_word == 2 && !(name_words[1] in list("Ser", "Dame")))
+		owner_word = 1
+	cloak.name = "[owner_label] [cloak.name] ([name_words[min(owner_word, length(name_words))]])" // TA EDIT END
 
 /datum/class_choice/garrison_cloak/manatarms
 	owner_label = "man-at-arms"
@@ -47,6 +50,8 @@
 		"Hood" = /obj/item/clothing/cloak/tabard/stabard/guardhood,
 		"Tabard" = /obj/item/clothing/cloak/tabard/retinue,
 		"Cape" = /obj/item/clothing/cloak/cape/guard,
+		"Halfcloak" = /obj/item/clothing/cloak/half/guard, // TA EDIT
+		"Fur Cloak" = /obj/item/clothing/cloak/raincloak/furcloak/guard, // TA EDIT
 	)
 
 /datum/class_choice/ancient_cloak

@@ -193,6 +193,8 @@ Returns null on success, or an error string describing the failure. */
 Excludes dest turf from wall checks (you're landing there, not passing through).
 Returns null on success, or an error string. */
 /proc/arcyne_validate_blink_path(turf/start, turf/dest)
+	if(ta_oneway_blocks_magic(start, dest)) // TA EDIT
+		return "I cannot teleport through the magical barrier!" // TA EDIT
 	var/list/turf_list = getline(start, dest)
 	if(length(turf_list) > 0)
 		turf_list.len--

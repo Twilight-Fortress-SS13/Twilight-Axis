@@ -23,6 +23,10 @@
 	left_claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/champion/left
 	right_claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/champion/right
 
+/datum/action/cooldown/spell/gnoll/claws/light // TA EDIT START
+	left_claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/generic/light/left
+	right_claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/generic/light/right // TA EDIT END
+
 /datum/action/cooldown/spell/gnoll/claws/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/H = owner

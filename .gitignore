@@ -5,6 +5,8 @@
 
 #Ignore everything in datafolder and subdirectories
 /data/**/*
+!/data/paintings/
+!/data/paintings/.gitkeep
 /tmp/**/*
 
 #Ignore byond config folder.
@@ -244,3 +246,4 @@ tools/MapAtmosFixer/MapAtmosFixer/bin/*
 
 # JavaScript tools
 **/node_modules
+_maps/map_files/deserttown/deserttownRAT.dmm

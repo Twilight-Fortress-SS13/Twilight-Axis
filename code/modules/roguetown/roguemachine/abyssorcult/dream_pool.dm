@@ -281,7 +281,7 @@
 
 		var/phase_invocation = invocations[phase] || "Abyssor, hwja'ajaba!"
 		for(var/mob/living/P in active_channelers)
-			P.say(phase_invocation, language = /datum/language/abyssal, ignore_spam = TRUE)
+			P.say(P.regionalize_miracle_invocation(phase_invocation), language = /datum/language/abyssal, ignore_spam = TRUE) // TA EDIT
 
 		active_beams = list()
 		var/turf/pool_turf = get_turf(src)

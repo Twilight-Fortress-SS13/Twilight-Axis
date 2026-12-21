@@ -1,26 +1,26 @@
 /datum/advclass/mercenary/anthrax
-	name = "\"Black Venom\" Pursuer"
-	tutorial = "The Dark Elves, who usually live underground, are an extremely violent \
-	race. They are known for their insidious ability to use spider poisons and razor-sharp \
-	blades.	The matriarch has set you a task: to get to the surface and find out what is going \
-	on, and during this time you will be able to earn money, because, unfortunately, the \
-	inhabitants of the upper world refuse to accept spider paws as payment for their services."
+	name = "Scourge Pursuer" // TA EDIT
+	tutorial = "Raised in the war halls of Underdark, Pursuers are the shield-wall of the noble Houses. Clad in darksteel, \
+	armed with flails and shields, they march first into the fray when a Matriarch commands it. \
+	You have been chosen for a mission to the surface, and while you are out there, you must earn coin to sustain yourself. \
+	Regardless of whom you work for, never forget where your true allegiance lies." // TA EDIT
 	forbidden_races = list(RACES_ANTHRAX)
 	outfit = /datum/outfit/job/roguetown/mercenary/anthrax
 	class_select_category = CLASS_CAT_RACIAL
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BRAVO)
 	subclass_choices = list(
+		/datum/class_choice/anthrax_faction, // TA EDIT
 		/datum/class_choice/anthrax_travelboon,
 	)
 
-	cmode_music = 'sound/music/combat_delf.ogg'
+	cmode_music = sound("sound/music/combat_delf.ogg")
 
-	traits_applied = list(TRAIT_DARKVISION, TRAIT_MEDIUMARMOR, TRAIT_ANTHRAXI, TRAIT_ALCHEMY_EXPERT)
+	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_ANTHRAXI, TRAIT_ALCHEMY_EXPERT) // TA EDIT
 	subclass_stats = list(
 		STATKEY_STR = 2,
 		STATKEY_CON = 2,
 		STATKEY_WIL = 2,
-		STATKEY_PER = 1,
+		STATKEY_PER = 2, // TA EDIT - 10 weighted, because it's racelocked
 	)
 
 	subclass_skills = list(
@@ -29,7 +29,7 @@
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		//datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN, // TA EDIT
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
@@ -41,7 +41,7 @@
 		/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 
 	)
 	subclass_languages = list(/datum/language/undercommon)
@@ -53,7 +53,7 @@
 	belt = /obj/item/storage/belt/rogue/leather/black
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants
 	backl = /obj/item/storage/backpack/rogue/satchel/black
-	head = /obj/item/clothing/neck/roguetown/chaincoif/full/black
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage // TA EDIT
 	backpack_contents = list(
 		/obj/item/roguekey/mercenary = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
@@ -62,15 +62,16 @@
 		/obj/item/rogueweapon/scabbard/sheath)
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe
+	cloak = /obj/item/clothing/cloak/tabard/shadowtabard // TA EDIT
 	gloves = /obj/item/clothing/gloves/roguetown/plate/shadowgauntlets
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/shadowbracers // TA EDIT
 	mask = /obj/item/clothing/mask/rogue/facemask/shadowfacemask
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle // TA EDIT
 	backr = /obj/item/rogueweapon/shield/tower/spidershield
 	beltr = /obj/item/rogueweapon/whip/spiderwhip
-	beltl = /obj/item/rope/chain
+	beltl = /obj/item/rogueweapon/flail/sflail/spiderflail // TA EDIT
 
-	H.faction += FACTION_SPIDER_LOWERS
+	//H.faction += FACTION_SPIDER_LOWERS // TA EDIT
 
 	H.merctype = 15
 
@@ -88,22 +89,22 @@
 	)
 
 /datum/advclass/mercenary/anthrax_assassin
-	name = "\"Anthraxi\" Assassin"
-	tutorial = "Black Venom's infamous killers for hire. It is said a single cut \
-	from their poison tipped blades is enough to send their victim to an early grave. You are one \
-	of those assassins, use your trusty bow and arrow to bring your targets' demise \
-	from afar or take a second sabre and weave a beautiful dance of death. All that matters is \
-	that your contract is fulfilled and your pockets heavy with mammon."
+	name = "Anthraxi Assassin" // TA EDIT
+	tutorial = "Every noble House keeps its knives in the dark, and you are one of them. Trained in the shadowed streets of Underdark, \
+	where success is measured by a massacre that leaves no witnesses, you kill with bolts from afar or with a pair of sabres up close. \
+	You have been chosen for a mission to the surface, and while you sell your blade to the highest bidder, you quietly listen for whispers your House will pay dearly to hear. \
+	Whatever the contract, never forget who holds your leash." // TA EDIT
 	outfit = /datum/outfit/job/roguetown/mercenary/anthrax_assassin
 	forbidden_races = list(RACES_ANTHRAX)
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BRAVO)
 	subclass_choices = list(
+		/datum/class_choice/anthrax_faction, // TA EDIT
 		/datum/class_choice/anthrax_assassin_weapon,
 		/datum/class_choice/anthrax_travelboon,
 	)
 	class_select_category = CLASS_CAT_RACIAL
-	cmode_music = 'sound/music/combat_delf.ogg'
-	traits_applied = list(TRAIT_DARKVISION, TRAIT_DODGEEXPERT, TRAIT_ANTHRAXI, TRAIT_ALCHEMY_EXPERT)
+	cmode_music = sound("sound/music/combat_delf.ogg")
+	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_ANTHRAXI, TRAIT_ALCHEMY_EXPERT) // TA EDIT
 	subclass_stats = list(
 		STATKEY_WIL = 2,
 		STATKEY_PER = 2,
@@ -131,11 +132,12 @@
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/traps = SKILL_LEVEL_EXPERT,
 	)
+	subclass_languages = list(/datum/language/undercommon) // TA EDIT
 	extra_context = "This subclass is race-restricted to the Dark Elf species, and can pick between two bonuses; an extra level to Athletics, or a rideable mount."
 
 /datum/outfit/job/roguetown/mercenary/anthrax_assassin/pre_equip(mob/living/carbon/human/H)
 	..()
-	head = /obj/item/clothing/neck/roguetown/chaincoif/full/black
+	head = /obj/item/clothing/neck/roguetown/chaincoif/full/shadowcoif // TA EDIT
 	backl = /obj/item/storage/backpack/rogue/satchel/black
 	backpack_contents = list(
 		/obj/item/roguekey/mercenary = 1,
@@ -149,14 +151,14 @@
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless/shadowgloves/elflock
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
 	mask = /obj/item/clothing/mask/rogue/shepherd/shadowmask/delf
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle // TA EDIT
 	beltl = /obj/item/rogueweapon/scabbard/sword
-	r_hand = /obj/item/rogueweapon/sword/sabre/stalker
+	//r_hand = /obj/item/rogueweapon/sword/sabre/stalker // TA EDIT
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	belt = /obj/item/storage/belt/rogue/leather/black
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants
 
-	H.faction += FACTION_SPIDER_LOWERS
+	//H.faction += FACTION_SPIDER_LOWERS // TA EDIT
 
 	H.merctype = 15
 
@@ -164,14 +166,127 @@
 	name = "Weapon"
 	desc = "PICK YOUR INSTRUMENTS."
 	options = list(
-		"Bow & Poisoned Arrows" = list(
-			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT),
-			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short,
+		"Recurve Bow & Poisoned Arrows" = list( // TA EDIT START
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/stalker,
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/stalker, // TA EDIT END
 			"beltr" = /obj/item/quiver/poisonarrows,
 		),
 		"Dual Sabres" = list(
 			"traits" = list(TRAIT_DUALWIELDER),
 			"l_hand" = /obj/item/rogueweapon/sword/sabre/stalker,
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/stalker,
 			"beltr" = /obj/item/rogueweapon/scabbard/sword,
 		),
+		"Crossbow & Smallsword" = list( // TA EDIT START
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/sword/rapier/stalker,
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/stalker,
+			"beltr" = /obj/item/quiver/bolt/standard,
+		) // TA EDIT END
 	)
+
+/datum/advclass/mercenary/anthrax_paladin // TA EDIT START
+	name = "Spider Queen Baneblade"
+	tutorial = "Every noble House of the Underdark keeps its warrior-priests close, and you are one of them. Trained to wield a greatblade \
+	and the miracles of your faith with equal skill, Baneblades stand where the fighting is fiercest and doubt is loudest. \
+	You have been chosen for a mission to the surface, and while you earn your bread and gather what your House needs to know, \
+	you are also expected to keep the thoughts of your comrades true to the cause. \
+	Whichever side of the Feud Wars you fight for, never let your faith waver."
+	forbidden_races = list(RACES_ANTHRAX)
+	outfit = /datum/outfit/job/roguetown/mercenary/anthrax_paladin
+	class_select_category = CLASS_CAT_RACIAL
+	category_tags = list(CTAG_MERCENARY)
+	subclass_choices = list(
+		/datum/class_choice/anthrax_faction,
+	)
+
+	cmode_music = sound("sound/music/combat_delf.ogg")
+
+	maximum_possible_slots = 2
+	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_ANTHRAXI, TRAIT_ALCHEMY_EXPERT)
+	subclass_stats = list(
+		STATKEY_CON = 3,
+		STATKEY_WIL = 3,
+		STATKEY_STR = 2,
+		STATKEY_PER = 1,
+		STATKEY_SPD = -1
+	)
+
+	subclass_skills = list(
+		/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/craft/traps = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/craft/alchemy = SKILL_LEVEL_NOVICE,
+		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
+		/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN,
+	)
+	subclass_languages = list(/datum/language/undercommon)
+	extra_context = "This subclass is race-restricted to the Dark Elf species."
+
+/datum/outfit/job/roguetown/mercenary/anthrax_paladin/pre_equip(mob/living/carbon/human/H)
+	..()
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage/shadowsavoyard
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
+	belt = /obj/item/storage/belt/rogue/leather/black
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants/shadowskirt
+	backr = /obj/item/storage/backpack/rogue/satchel/black
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+	backpack_contents = list(
+		/obj/item/roguekey/mercenary = 1,
+		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
+		/obj/item/reagent_containers/glass/bottle/rogue/strongpoison = 1,
+		/obj/item/rogueweapon/scabbard/sheath)
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate/shadowhalfplate
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe
+	cloak = /obj/item/clothing/cloak/tabard/shadowtabard
+	gloves = /obj/item/clothing/gloves/roguetown/plate/shadowgauntlets
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/shadowbracers
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/shadowfacemask/shadowjawmask
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle
+	l_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge/spiderflamberge
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk
+
+	H.merctype = 15
+
+/datum/outfit/job/roguetown/mercenary/anthrax_paladin/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	. = ..()
+	if(visualsOnly || !H.mind)
+		return
+	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_2)
+
+/datum/class_choice/anthrax_faction
+	name = "Allegiance"
+	desc = "WHICH SIDE DO YOU FIGHT FOR?"
+	options = list(
+		"Zizite Loyalists" = list(
+			"traits" = list(TRAIT_DARKVISION),
+			"set_patron" = /datum/patron/inhumen/zizo,
+			"desc" = "Drow are neutral & Darkvision",
+		),
+		"Tenebrite Rebels" = list(
+			"traits" = list(TRAIT_SELF_SUSTENANCE),
+		),
+	)
+
+/datum/class_choice/anthrax_faction/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	switch(option)
+		if("Zizite Loyalists")
+			H.faction += FACTION_SPIDER_LOWERS
+			to_chat(H, span_warning("Her Chosen priestesses have dictated that I must scout these lands, pretending to be a mere stray. For now, I stay my hand. The time of our salvation will come."))
+		if("Tenebrite Rebels")
+			if(H.mind)
+				H.mind.special_items["Hammer"] = /obj/item/rogueweapon/hammer/iron
+			to_chat(H, span_warning("Our fight grows more desperate. I must gather resources and allies, so that the Underdark can be free from the tyrant goddess."))
+// TA EDIT END

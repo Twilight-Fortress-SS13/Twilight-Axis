@@ -412,11 +412,11 @@
 	var/mob/living/caster = isliving(user) ? user : null
 	var/is_astrata = caster?.patron?.type == /datum/patron/divine/astrata
 	if(is_astrata && GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "revival"))
-		. += "<br>" + span_honeyyellow("<b>Revival I:</b> The psycross no longer flashes at night.")
+		. += "<br>" + span_honeyyellow("<b>Воскрешение I:</b> Священный символ больше не вспыхивает ночью.") // TA EDIT
 	else
-		. += "<br>Nearby psycrosses flash at night."
+		. += "<br>Священные символы поблизости вспыхивают ночью." // TA EDIT
 	if(is_astrata && GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "revival_2"))
-		. += "<br>" + span_honeyyellow("<b>Revival II:</b> Cooldown is halved.")
+		. += "<br>" + span_honeyyellow("<b>Воскрешение II:</b> Перезарядка сокращена вдвое.") // TA EDIT
 
 /datum/action/cooldown/spell/miracle/anastasis/astrata/get_adjusted_cooldown()
 	var/mob/living/caster = isliving(owner) ? owner : null
@@ -430,7 +430,7 @@
 /datum/action/cooldown/spell/miracle/anastasis/astrata/get_cooldown_breakdown(mob/living/user)
 	var/list/breakdown = list()
 	if(user?.patron?.type == /datum/patron/divine/astrata && GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival_2"))
-		breakdown += span_smallgreen("	Revival II: -[DisplayTimeText(cooldown_time / 2)]")
+		breakdown += span_smallgreen("	Воскрешение II: -[DisplayTimeText(cooldown_time / 2)]") // TA EDIT
 	return breakdown
 
 // =====================
@@ -608,7 +608,7 @@
 	chargetime = 0.5 SECONDS
 	invocations = list("The Sun cleanses!")
 	sound = 'sound/magic/fireball.ogg'
-	recharge_time = 600 SECONDS
+	recharge_time = 80 SECONDS
 	miracle = TRUE
 	devotion_cost = 60
 	associated_skill = /datum/skill/magic/holy
