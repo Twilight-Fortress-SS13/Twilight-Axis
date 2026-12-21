@@ -294,7 +294,7 @@ Balloon Alert / Floating Text defines
 	/datum/species/aura,\
 )
 
-#define CLOTHED_RACES_TYPES list(\
+#define RACES_CLOTHED \
 	/datum/species/human/northern,\
 	/datum/species/human/halfelf,\
 	/datum/species/elf/dark,\
@@ -322,8 +322,10 @@ Balloon Alert / Floating Text defines
 	/datum/species/dullahan,\
 	/datum/species/dwarf/gnome,\
 	/datum/species/ooze,\
-	/datum/species/aura,\
-)
+	/datum/species/aura, // TA EDIT
+
+#define CLOTHED_RACES_TYPES list(RACES_CLOTHED)
+
 // Non-dwarf non-kobold non-goblin mostly
 #define NON_DWARVEN_RACE_TYPES list(\
 	/datum/species/human/northern,\
