@@ -261,6 +261,7 @@
 			if(istype(horse_mob, /mob/living/simple_animal/hostile/retaliate/rogue))
 				var/mob/living/simple_animal/hostile/retaliate/rogue/rogue_animal = horse_mob
 				rogue_animal.assign_livestock_owner(H) // TA EDIT
+				rogue_animal.brand_starting_mount(H)
 	H.set_advsetup(FALSE)
 	H.mind?.refresh_spell_buttons()
 //======== Massive shitcode, that works at least.
@@ -326,7 +327,7 @@
 	if(class_tempo_faction)
 		H.tempo_faction_flag = class_tempo_faction
 
-	if(length(origin_limits) && H.client) //TA EDIT START
+	if(length(origin_limits) && H.client) // TA EDIT START
 		var/correlation = FALSE
 		for(var/origintype in origin_limits)
 			if(istype(H.client.prefs?.virtue_origin, origintype))
@@ -334,7 +335,7 @@
 		if(!correlation)
 			var/datum/virtue/origin/first_origin = origin_limits[1]
 			to_chat(H, span_warning("I've spent so many daes in [first_origin.origin_name] that I've come to call it my home."))
-			change_origin(H, first_origin) // TA EDIT
+			change_origin(H, first_origin) // TA EDIT END
 
 /datum/advclass/proc/change_origin(mob/living/carbon/human/H, new_origin = /datum/virtue/none, wording, apply_immediately = TRUE) // TA EDIT
 	var/client/player = H?.client

@@ -413,6 +413,7 @@
 	message_muffled = "makes a muffled giggle."
 	emote_type = EMOTE_AUDIBLE
 	show_runechat = FALSE
+	needs_emotion = TRUE
 
 /datum/emote/living/giggle/run_emote(mob/living/user, params, type_override, intentional)
 	. = ..()
@@ -440,6 +441,7 @@
 	message_muffled = "makes a muffled chuckle."
 	emote_type = EMOTE_AUDIBLE
 	show_runechat = FALSE
+	needs_emotion = TRUE
 
 /datum/emote/living/chuckle/run_emote(mob/living/user, params, type_override, intentional)
 	. = ..()
@@ -1445,6 +1447,7 @@
 	message_muffled = "makes a muffled whimper."
 	emote_type = EMOTE_AUDIBLE
 	show_runechat = FALSE
+	needs_emotion = TRUE
 
 /mob/living/carbon/human/verb/emote_whimper()
 	set name = TA_EMOTE_NAME_EMOTE_WHIMPER
