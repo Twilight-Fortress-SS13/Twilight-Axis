@@ -157,8 +157,6 @@ GLOBAL_LIST_INIT(implement_gem_stats, list(
 /obj/item/proc/get_quality_name_prefix()
 	var/prefix
 	switch(item_quality)
-		if(ITEM_QUALITY_LOOTED)
-			prefix = ITEM_QUALITY_PREFIX_LOOTED
 		if(ITEM_QUALITY_RUINED)
 			prefix = ITEM_QUALITY_PREFIX_RUINED
 		if(ITEM_QUALITY_AWFUL)
