@@ -37,7 +37,7 @@ GLOBAL_LIST_INIT(staff_skins, list(
 		),
 		"solar" = STAFF_SKIN( \
 			"solar staff", \
-			"A slender staff crowned with a gilded golden wing, gleaming with Astrata's radiance. Its crown holds a focus-gem that returns a share of spent spell energy to the wielder.", \
+			"A slender staff crowned with a gilded wing, gleaming with Astrata's radiance. Its crown holds a focus-gem that returns a share of spent spell energy to the wielder.", \
 			'modular_twilight_axis/icons/obj/items/staffs.dmi', \
 			"solar" \
 		),
