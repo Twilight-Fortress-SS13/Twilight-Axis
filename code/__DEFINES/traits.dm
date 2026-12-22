@@ -1108,6 +1108,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 //item traits
 #define TRAIT_NODROP			"nodrop"
+#define TRAIT_NO_GRID_STORAGE	"no_grid_storage" //TA EDIT
 #define TRAIT_NODROP_LITE		"nodroplite" // prevents the item from being removed from your hands while unconscious, i.e. by sleeping/crit
 #define TRAIT_NOEMBED			"noembed"
 #define TRAIT_NO_TELEPORT		"no-teleport" //you just can't

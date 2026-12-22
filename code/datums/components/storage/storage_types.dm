@@ -223,9 +223,9 @@
 	insert_verb = "place"
 	insert_preposition = "on"
 	max_w_class = WEIGHT_CLASS_NORMAL
-	max_items = 12
-	screen_max_rows = 3
-	screen_max_columns = 4
+	max_items = 20			//TA EDIT
+	screen_max_rows = 5		//TA EDIT
+	screen_max_columns = 5	//TA EDIT
 	allow_quick_gather = TRUE
 	allow_quick_empty = TRUE
 	allow_dump_out = TRUE
