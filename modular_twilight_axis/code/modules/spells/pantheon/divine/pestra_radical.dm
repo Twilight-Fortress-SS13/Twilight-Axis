@@ -332,14 +332,14 @@
 	cloak = /obj/item/clothing/cloak/templar/pestran
 	gloves = /obj/item/clothing/gloves/roguetown/angle/phys //unique to keepers, they get the armored varient
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/pestran/keeper
-	armor = /obj/item/clothing/suit/roguetown/shirt/robe/phys
-	shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
+	armor = /obj/item/clothing/suit/roguetown/armor/leather
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	shoes = /obj/item/clothing/shoes/roguetown/courtphysician/female/keeper //aurafarming, you can always swap these out with loadout items [unique varient that only keepers get]
 	belt = /obj/item/storage/belt/rogue/leather/black
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle/keeper
 	beltl = /obj/item/flashlight/flare/torch/lantern
-	backl = /obj/item/storage/backpack/rogue/backpack
+	backl = /obj/item/storage/backpack/rogue/satchel
 	l_hand = /obj/item/storage/belt/rogue/surgery_bag/full/physician
 	backpack_contents = list(/obj/item/rogueweapon/huntingknife/idagger/steel/parrying = 1,
 								/obj/item/rogueweapon/scabbard/sheath = 1,
