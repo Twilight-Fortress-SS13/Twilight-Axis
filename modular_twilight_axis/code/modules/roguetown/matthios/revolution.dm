@@ -549,7 +549,7 @@ GLOBAL_VAR_INIT(matthios_revolution_shop_until, 0)
 /datum/matthios_revolution_task/banner
 	key = "banner"
 	name = "Знамя революции"
-	description = "Установите знамя в указанной лесной области и уничтожьте восемь прибывших ополченцев."
+	description = "Установите знамя в указанной лесной области и уничтожьте восемь прибывших ополченцев. Компас поможет найти оставшихся."
 	points = 500
 	favor = 500
 	credit = 350
@@ -851,6 +851,8 @@ GLOBAL_VAR_INIT(matthios_revolution_shop_until, 0)
 /obj/item/matthios_revolution_tool/rune
 	name = "chalk"
 	desc = "Simple white chalk. A useful tool for rites."
+	grid_width = 32
+	grid_height = 32
 
 /obj/item/matthios_revolution_tool/rune/use_on(mob/living/carbon/human/H, atom/A)
 	var/turf/T = get_turf(A)
@@ -1040,7 +1042,7 @@ GLOBAL_VAR_INIT(matthios_revolution_shop_until, 0)
 	assignment.banner = B
 	assignment.target = B
 	B.begin(spawns)
-	to_chat(H, span_notice("Знамя установлено. Уничтожьте восемь прибывших ополченцев."))
+	to_chat(H, span_notice("Знамя установлено. Скоро прибудут восемь ополченцев. Компас укажет на оставшихся в живых."))
 	log_admin("[key_name(H)] planted Matthios revolutionary banner at [AREACOORD(T)].")
 	message_admins("[ADMIN_LOOKUPFLW(H)] planted Matthios revolutionary banner at [ADMIN_VERBOSEJMP(T)].")
 	assignment.tool = null
@@ -1062,6 +1064,8 @@ GLOBAL_VAR_INIT(matthios_revolution_shop_until, 0)
 	var/datum/matthios_revolution_task/assignment
 	var/list/guards = list()
 	var/list/pending_guards = list()
+	var/list/guard_spawners = list()
+	var/list/aggressors = list()
 	var/victorious = FALSE
 
 /obj/structure/matthios_revolution_banner/Initialize(mapload)
@@ -1079,19 +1083,63 @@ GLOBAL_VAR_INIT(matthios_revolution_shop_until, 0)
 /obj/structure/matthios_revolution_banner/proc/begin(list/spawns)
 	for(var/i in 1 to min(MATTHIOS_REVOLUTION_MILITIA, length(spawns)))
 		var/turf/T = pick_n_take(spawns)
-		var/mob/living/carbon/human/species/human/northern/militia/guard/revolution/G = new(T)
-		G.revolution_owner = WEAKREF(assignment.owner)
-		var/datum/weakref/guard_ref = WEAKREF(G)
-		guards += guard_ref
-		pending_guards += guard_ref
-		RegisterSignal(G, COMSIG_LIVING_DEATH, PROC_REF(on_guard_death))
+		spawn_guard(T)
 	addtimer(CALLBACK(src, PROC_REF(send_report)), rand(5, 10) * (1 MINUTES))
+
+/obj/structure/matthios_revolution_banner/proc/spawn_guard(turf/T)
+	var/obj/effect/quest_spawn/S = new(T)
+	var/mob/living/carbon/human/species/human/northern/militia/guard/revolution/G = new(S)
+	S.contained_atom = G
+	guard_spawners += WEAKREF(S)
+	G.revolution_owner = WEAKREF(assignment.owner)
+	G.revolution_banner = WEAKREF(src)
+	G.add_filter("quest_item_outline", 2, list("type" = "outline", "color" = "#ff0000", "size" = 0.5))
+	G.request_attack_relay()
+	var/datum/weakref/guard_ref = WEAKREF(G)
+	guards += guard_ref
+	pending_guards += guard_ref
+	RegisterSignal(G, COMSIG_LIVING_DEATH, PROC_REF(on_guard_death))
+	RegisterSignal(G, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_guard_attacked))
+	S.reveal_contained()
+	return G
+
+/obj/structure/matthios_revolution_banner/proc/on_guard_attacked(mob/living/G, atom/attacker, damage)
+	SIGNAL_HANDLER
+	if(!assignment || assignment.banner != src || G.stat == DEAD || !isliving(attacker) || attacker == G || HAS_TRAIT(attacker, TRAIT_NOPVE))
+		return
+	var/datum/weakref/attacker_ref = WEAKREF(attacker)
+	if(attacker_ref in guards)
+		return
+	aggressors |= attacker_ref
+	var/mob/living/hostile = attacker
+	if(!G.client)
+		G.ai_controller?.force_aggro(hostile)
+
+/obj/structure/matthios_revolution_banner/proc/live_guard_target()
+	for(var/datum/weakref/guard_ref as anything in pending_guards)
+		var/mob/living/G = guard_ref.resolve()
+		if(!QDELETED(G) && G.stat != DEAD && !istype(G.loc, /obj/effect/quest_spawn) && get_turf(G))
+			return G
+	return null
+
+/obj/structure/matthios_revolution_banner/proc/tracking_destination()
+	if(!assignment || assignment.banner != src)
+		return null
+	var/mob/living/G = live_guard_target()
+	if(G)
+		return get_turf(G)
+	for(var/datum/weakref/spawner_ref as anything in guard_spawners)
+		var/obj/effect/quest_spawn/S = spawner_ref.resolve()
+		if(!QDELETED(S) && !QDELETED(S.contained_atom))
+			return get_turf(src)
+	return null
 
 /obj/structure/matthios_revolution_banner/proc/on_guard_death(mob/living/G, gibbed)
 	SIGNAL_HANDLER
 	if(!assignment || assignment.banner != src || !(WEAKREF(G) in pending_guards))
 		return
 	pending_guards -= WEAKREF(G)
+	G.remove_filter("quest_item_outline")
 	UnregisterSignal(G, COMSIG_LIVING_DEATH)
 	assignment.progress = length(guards) - length(pending_guards)
 	if(!length(pending_guards))
@@ -1106,11 +1154,19 @@ GLOBAL_VAR_INIT(matthios_revolution_shop_until, 0)
 
 /mob/living/carbon/human/species/human/northern/militia/guard/revolution
 	var/datum/weakref/revolution_owner
+	var/datum/weakref/revolution_banner
 
 /mob/living/carbon/human/species/human/northern/militia/guard/revolution/faction_check_mob(mob/target, exact_match)
-	if(!exact_match && target?.mind && target.mind == revolution_owner?.resolve() && !HAS_TRAIT(target, TRAIT_NOPVE))
+	if(exact_match)
+		return ..()
+	if(QDELETED(target) || target == src || HAS_TRAIT(target, TRAIT_NOPVE))
+		return TRUE
+	if(target.mind && target.mind == revolution_owner?.resolve())
 		return FALSE
-	return ..()
+	var/obj/structure/matthios_revolution_banner/B = revolution_banner?.resolve()
+	if(B && (WEAKREF(target) in B.aggressors))
+		return FALSE
+	return TRUE
 
 /obj/structure/matthios_revolution_banner/proc/send_report()
 	if(!SSroguemachine)
@@ -1154,11 +1210,23 @@ GLOBAL_VAR_INIT(matthios_revolution_shop_until, 0)
 	for(var/datum/weakref/guard_ref as anything in guards)
 		var/mob/living/G = guard_ref.resolve()
 		if(!QDELETED(G))
-			UnregisterSignal(G, COMSIG_LIVING_DEATH)
+			UnregisterSignal(G, list(COMSIG_LIVING_DEATH, COMSIG_ATOM_WAS_ATTACKED))
+			G.remove_filter("quest_item_outline")
+			var/mob/living/carbon/human/species/human/northern/militia/guard/revolution/militia = G
+			if(istype(militia))
+				militia.release_attack_relay()
+				militia.revolution_owner = null
+				militia.revolution_banner = null
 			if(!victorious && G.stat != DEAD && !G.client)
 				qdel(G)
+	for(var/datum/weakref/spawner_ref as anything in guard_spawners)
+		var/obj/effect/quest_spawn/S = spawner_ref.resolve()
+		if(!QDELETED(S))
+			qdel(S)
 	guards.Cut()
 	pending_guards.Cut()
+	guard_spawners.Cut()
+	aggressors.Cut()
 
 /obj/structure/matthios_revolution_banner/Destroy()
 	retire_guards()
@@ -1201,6 +1269,8 @@ GLOBAL_VAR_INIT(matthios_revolution_shop_until, 0)
 	for(var/key in GLOB.matthios_revolution_tasks)
 		var/datum/matthios_revolution_task/R = GLOB.matthios_revolution_tasks[key]
 		if(R.owner && R.target == A)
+			if(R.banner?.live_guard_target())
+				return "[R.display_name()]: ополченец"
 			return R.display_name()
 	return A.name
 

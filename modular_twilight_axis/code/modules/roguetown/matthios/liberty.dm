@@ -255,7 +255,12 @@ GLOBAL_VAR_INIT(matthios_racket_next_id, 0)
 		var/datum/quest/kill/Q = defense_target.resolve()
 		return Q?.matthios_defense_destination()
 	var/atom/A = idol_target?.resolve()
-	return matthios_compass_valid_target(A, loc) ? get_turf(A) : null
+	if(!matthios_compass_valid_target(A, loc))
+		return null
+	if(istype(A, /obj/structure/matthios_revolution_banner))
+		var/obj/structure/matthios_revolution_banner/B = A
+		return B.tracking_destination()
+	return get_turf(A)
 
 /obj/item/old_compass/proc/update_bearing(mob/living/carbon/human/H, report = FALSE)
 	var/atom/idol = idol_target?.resolve()

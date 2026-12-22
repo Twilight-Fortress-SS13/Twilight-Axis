@@ -155,6 +155,60 @@
 	B.guards.Cut()
 	B.pending_guards.Cut()
 
+/datum/unit_test/ta_matthios_revolution_banner_encounter/Run()
+	var/obj/structure/matthios_revolution_banner/B = allocate(/obj/structure/matthios_revolution_banner)
+	var/datum/matthios_revolution_task/banner/R = matthios_allocate_datum(/datum/matthios_revolution_task/banner)
+	var/mob/living/carbon/human/H = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/attacker = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/bystander = allocate(/mob/living/carbon/human)
+	H.set_species(/datum/species/human/northern)
+	H.mind_initialize()
+	H.set_patron(/datum/patron/inhumen/matthios)
+	R.owner = H.mind
+	R.banner = B
+	R.target = B
+	B.assignment = R
+	var/turf/first_tile = get_step(run_loc_floor_bottom_left, NORTH)
+	var/turf/second_tile = run_loc_floor_top_right
+	var/mob/living/carbon/human/species/human/northern/militia/guard/revolution/G1 = B.spawn_guard(first_tile)
+	var/mob/living/carbon/human/species/human/northern/militia/guard/revolution/G2 = B.spawn_guard(second_tile)
+	var/obj/effect/quest_spawn/S1 = G1.loc
+	var/obj/effect/quest_spawn/S2 = G2.loc
+	TEST_ASSERT(istype(S1) && istype(S2), "Militia must spawn through the normal contract reveal")
+	TEST_ASSERT(S1.revealing && S2.revealing, "Militia reveal did not start")
+	TEST_ASSERT_NULL(B.live_guard_target(), "Hidden militia must not be a compass target yet")
+	TEST_ASSERT_EQUAL(B.tracking_destination(), get_turf(B), "Compass must locate the banner while militia are arriving")
+	TEST_ASSERT(G1.get_filter("quest_item_outline"), "Militia must have a contract outline")
+	TEST_ASSERT(!G1.faction_check_mob(H, FALSE), "Militia must be hostile to the banner owner")
+	TEST_ASSERT(G1.faction_check_mob(attacker, FALSE), "Militia attacked a neutral character")
+	TEST_ASSERT(G2.faction_check_mob(bystander, FALSE), "Militia attacked a bystander")
+	S1.finish_reveal()
+	S2.finish_reveal()
+	SEND_SIGNAL(G1, COMSIG_ATOM_WAS_ATTACKED, attacker, 10)
+	TEST_ASSERT(!G1.faction_check_mob(attacker, FALSE), "Attacked militia did not retaliate")
+	TEST_ASSERT(!G2.faction_check_mob(attacker, FALSE), "Other militia ignored the attacker")
+	TEST_ASSERT(G2.faction_check_mob(bystander, FALSE), "Attack made militia hostile to an unrelated character")
+	TEST_ASSERT(G1.faction_check_mob(G2, FALSE), "Militia became hostile to one another")
+	var/obj/item/old_compass/C = allocate(/obj/item/old_compass)
+	C.forceMove(H)
+	C.idol_target = WEAKREF(B)
+	var/list/old_tasks = GLOB.matthios_revolution_tasks
+	GLOB.matthios_revolution_tasks = list("banner" = R)
+	var/turf/before_death = C.get_bearing_destination()
+	B.on_guard_death(G1, FALSE)
+	var/turf/after_death = C.get_bearing_destination()
+	GLOB.matthios_revolution_tasks = old_tasks
+	TEST_ASSERT_EQUAL(before_death, first_tile, "Compass did not locate the first living militia member")
+	TEST_ASSERT_EQUAL(after_death, second_tile, "Compass did not switch to the next living militia member")
+	TEST_ASSERT(!G1.get_filter("quest_item_outline"), "Defeated militia retained its outline")
+	var/mob/living/hidden_guard = B.spawn_guard(first_tile)
+	var/obj/effect/quest_spawn/pending_spawn = hidden_guard.loc
+	B.retire_guards()
+	TEST_ASSERT(QDELETED(pending_spawn) && QDELETED(hidden_guard), "Cancellation left an unrevealed militia spawn")
+	R.owner = null
+	R.banner = null
+	B.assignment = null
+
 /datum/unit_test/ta_matthios_revolution_stage_limits/Run()
 	var/list/laws = matthios_revolution_create_slots(/datum/matthios_revolution_task/laws)
 	var/list/church = matthios_revolution_create_slots(/datum/matthios_revolution_task/church)
