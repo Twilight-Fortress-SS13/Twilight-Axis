@@ -256,13 +256,22 @@
 	if(!T.on)
 		return
 
-	if(!do_after(user, 3 SECONDS, target = user))
+	INVOKE_ASYNC(src, PROC_REF(remove_rot), user, W)
+	return COMPONENT_NO_AFTERATTACK
+
+/datum/status_effect/debuff/infected/proc/remove_rot(mob/user, obj/item/W)
+	if(!user || !W || !owner)
 		return
 
-	to_chat(owner, span_danger("Your succefully burned this strange mass, this was kind of dangerous..."))
+	user.visible_message(span_notice("[user] begins carefully burning the strange mass off of [owner] with [W]."), \
+							span_notice("You begin burning the strange mass off of [owner]."))
+
+	if(!do_after(user, 3 SECONDS, target = owner))
+		return
+
+	to_chat(user, span_danger("Your succefully burned this strange mass, this was kind of dangerous..."))
 	burned = TRUE
 	qdel(src)
-	return COMPONENT_NO_AFTERATTACK
 
 /atom/movable/screen/alert/status_effect/debuff/infected
 	name = "Infected"
