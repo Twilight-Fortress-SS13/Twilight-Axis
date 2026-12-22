@@ -425,13 +425,10 @@
 	var/bag = max(0, round(loadout["bag"] || 0))
 	var/stash = max(0, round(loadout["stash"] || 0))
 
-	while((bag + stash) > non_slot_amount)
-		if(stash > 0)
-			stash--
-		else if(bag > 0)
-			bag--
-		else
-			break
+	// Loose counts may come from saved or imported builds; trim them without
+	// iterating once per excess item when the stored value is malformed.
+	bag = min(bag, non_slot_amount)
+	stash = min(stash, non_slot_amount - bag)
 
 	if((bag + stash) < non_slot_amount)
 		// Any missing loose copies are restored into stash, never backpack.

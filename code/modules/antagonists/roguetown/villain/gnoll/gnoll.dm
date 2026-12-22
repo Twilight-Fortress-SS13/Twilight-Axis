@@ -40,23 +40,63 @@
 	to_chat(src, span_warning("I feed on succulent flesh. I feel reinvigorated."))
 	return src.reagents.add_reagent(/datum/reagent/medicine/healthpot, healing_amount)
 
-/datum/intent/simple/werewolf/gnoll
-
 /obj/item/rogueweapon/werewolf_claw/gnoll
 	name = "Gnoll Claw"
-	// We are smarter, we can use our solid, steel-like claws to defend ourselves.
-	wdefense = 5 // TA EDIT - ORIGINAL: 6
-	force = 30 // TA EDIT - ORIGINAL: 27
+	wlength = WLENGTH_SHORT
+	wbalance = WBALANCE_NORMAL
+	wdefense = 5 // TA EDIT
+	force = 30 // TA EDIT
 	possible_item_intents = list(/datum/intent/simple/gnoll_cut, /datum/intent/simple/werewolf/gnoll, /datum/intent/mace/smash/werewolf/gnoll, /datum/intent/mace/strike/gnoll)
+	alt_grips = list(/datum/alt_grip/gnoll_dig)
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_GENERIC)
+	AddComponent(/datum/component/spade, TRUE)
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/on_drop_key(mob/living/user)
+	user.temporarilyRemoveItemFromInventory(src, force = TRUE)
+	qdel(src)
+	return TRUE
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Dropping the claw retracts it, freeing that hand. Using Gnoll claws.")
+	. += span_info("In the digging grip, the 'SCOOP' intent will dig like a shovel.")
+	. += span_info("Right clicking the claw while it's not in your active hand will swap between the modes for SCOOP: digging a hole, sifting for clay and stone, or sifting for bait.")
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic
+	force = GNOLL_CLAW_FORCE_GENERIC
+	wdefense = GNOLL_CLAW_WDEFENSE_GENERIC
+	special = /datum/special_intent/dagger_dash
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/right
+	icon_state = "claw_r"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/left
+	icon_state = "claw_l"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/light // TA EDIT START
+	force = 30
+	wdefense = 5
+	wbalance = WBALANCE_SWIFT
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/light/right
+	icon_state = "claw_r"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/light/left
+	icon_state = "claw_l" // TA EDIT END
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/champion
+	force = GNOLL_CLAW_FORCE_CHAMPION
+	wdefense = GNOLL_CLAW_WDEFENSE_CHAMPION
 	special = /datum/special_intent/shin_swipe
 
-/obj/item/rogueweapon/werewolf_claw/gnoll/right
+/obj/item/rogueweapon/werewolf_claw/gnoll/champion/right
 	icon_state = "claw_r"
-	wlength = WLENGTH_SHORT
 
-/obj/item/rogueweapon/werewolf_claw/gnoll/left
+/obj/item/rogueweapon/werewolf_claw/gnoll/champion/left
 	icon_state = "claw_l"
-	wlength = WLENGTH_SHORT
 
 /datum/intent/simple/werewolf/gnoll
 	name = "claw"
@@ -113,64 +153,3 @@
 	name = "stained satchel"
 	desc = "A fetid sack fashioned into a storage accessory. Whatever's put there inevitably comes out twice the bloody."
 	mob_overlay_icon = null
-
-// TA ADDITION START
-/obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll_armor
-	slot_flags = null
-	name = "gnoll skin"
-	desc = "an impenetrable hide of graggar's fury"
-	mob_overlay_icon = 'icons/roguetown/mob/monster/gnoll.dmi'
-	icon = 'icons/roguetown/mob/monster/gnoll.dmi'
-	icon_state = "berserker"
-	body_parts_covered = FULL_BODY
-	body_parts_inherent = FULL_BODY
-	//slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
-	armor = ARMOR_GNOLL_STANDARD
-	blocksound = SOFTHIT
-	blade_dulling = DULLING_BASHCHOP
-	sewrepair = FALSE
-	max_integrity = 475
-	item_flags = DROPDEL
-
-	auto_repair_mode = TRUE
-	relative_repair_interval = 15 SECONDS
-	interrupt_damount = 15
-	blue_to_integ_ratio = 0.6
-
-/obj/effect/proc_holder/spell/self/claws/gnoll/light
-	claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/light
-
-/obj/item/rogueweapon/werewolf_claw/gnoll/light
-	wbalance = WBALANCE_SWIFT
-
-/obj/item/rogueweapon/werewolf_claw/gnoll/light/right
-	icon_state = "claw_r"
-
-/obj/item/rogueweapon/werewolf_claw/gnoll/light/left
-	icon_state = "claw_l"
-
-/obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll_armor/shaman
-	icon_state = "shaman"
-	max_integrity = 400
-	auto_repair_mode_base = 90
-
-/obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll_armor/templar
-	icon_state = "templar"
-	max_integrity = 600
-	armor = ARMOR_GNOLL_STANDARD
-
-/obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll_armor/knight
-	icon_state = "knight"
-	max_integrity = 800
-	armor = ARMOR_GNOLL_STRONG
-	// Stronger, so repair less armor when it repairs
-	auto_repair_mode_base = 75
-	relative_repair_interval = 25 SECONDS
-
-/obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll_armor/impure
-	icon_state = null
-	max_integrity = 400
-	auto_repair_mode_base = 90
-	armor = ARMOR_GNOLL_WEAK
-
-// TA ADDITION END

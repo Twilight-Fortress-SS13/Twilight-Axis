@@ -1073,3 +1073,7 @@ GLOBAL_DATUM_INIT(html_tags, /regex, regex(@"<.*?>", "g"))
 			has_hit = TRUE
 			break
 	..()
+
+/obj/item/rogueweapon/sword/rapier/avantyne/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "RAPIER")
