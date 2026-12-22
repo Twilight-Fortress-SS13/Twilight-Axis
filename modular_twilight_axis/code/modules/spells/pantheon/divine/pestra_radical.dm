@@ -57,6 +57,7 @@
 
 	associated_skill = /datum/skill/magic/holy
 
+	devotion_cost = 50
 	cast_range = 8
 	charge_time = 2 SECONDS
 	cooldown_time = 60 SECONDS
@@ -131,7 +132,7 @@
 
 /datum/action/cooldown/spell/miracle/lux_corruption
 	name = "Lux Corruption"
-	desc = "Corrupt target's lux, making any healing useless for a 30 seconds!"
+	desc = "Corrupt target's lux, making any healing useless for a 25 seconds!"
 	background_icon = 'icons/mob/actions/pestraspells.dmi'
 	button_icon = 'icons/mob/actions/pestraspells.dmi'
 	button_icon_state = "rot"
@@ -139,6 +140,7 @@
 
 	associated_skill = /datum/skill/magic/holy
 
+	devotion_cost = 50
 	cast_range = 8
 	charge_time = 2 SECONDS
 	cooldown_time = 1 MINUTES
@@ -189,6 +191,7 @@
 
 	associated_skill = /datum/skill/magic/holy
 
+	devotion_cost = 100
 	cast_range = 8
 	charge_time = 2.5 SECONDS
 	cooldown_time = 5 MINUTES
