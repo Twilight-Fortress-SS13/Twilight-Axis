@@ -52,6 +52,19 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark)
 		GLOB.jobspawn_overrides[X] -= src
 	return ..()
 
+/// Possible destinations for the Forlorne vice. Place these around the map.
+/obj/effect/landmark/forlorne
+	name = "forlorne spawn"
+	icon_state = "x4"
+
+/obj/effect/landmark/forlorne/Initialize(mapload)
+	. = ..()
+	GLOB.forlorne_landmarks += src
+
+/obj/effect/landmark/forlorne/Destroy()
+	GLOB.forlorne_landmarks -= src
+	return ..()
+
 /obj/effect/landmark/events/haunts
 	name = "hauntz"
 	icon_state = "generic_event"
@@ -194,6 +207,10 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark)
 /obj/effect/landmark/start/absolver
 	name = "Absolver"
 	icon_state = "arrow"
+
+/obj/effect/landmark/start/ordinator // TA EDIT START
+	name = "Ordinator"
+	icon_state = "arrow" // TA EDIT END
 
 /obj/effect/landmark/start/sergeant
 	name = "Sergeant"

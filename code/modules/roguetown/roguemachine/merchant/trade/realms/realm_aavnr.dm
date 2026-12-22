@@ -2,7 +2,7 @@
 	id = REALM_AAVNR
 	name = "Aavnr"
 	roll_weight = TRADE_REALM_WEIGHT_NEIGHBOR
-	demanded_categories = list(NAVIGATOR_BUCKET_WEAPONS, NAVIGATOR_BUCKET_ARMOR_LIGHT, NAVIGATOR_BUCKET_SEAFOOD, NAVIGATOR_BUCKET_POTTERY, NAVIGATOR_BUCKET_VALUABLES_LOOTED, NAVIGATOR_BUCKET_TOOLS, NAVIGATOR_BUCKET_MISCELLANEOUS)
+	demanded_categories = list(NAVIGATOR_BUCKET_WEAPONS, NAVIGATOR_BUCKET_ARMOR_FABRIC, NAVIGATOR_BUCKET_SEAFOOD, NAVIGATOR_BUCKET_POTTERY, NAVIGATOR_BUCKET_VALUABLES_LOOTED, NAVIGATOR_BUCKET_TOOLS, NAVIGATOR_BUCKET_MISCELLANEOUS)
 	ship_name_words = list(
 		"Yarlsnik", "Koprivka", "Diethelm", "Tomorzh", "Khairin",
 		"Wardenpact", "Hetman", "Saiga", "Bloodaxe", "Ironmask",
@@ -46,6 +46,7 @@
 		list("good" = TRADE_GOOD_SILK, "qty_min" = BULK_QTY_MEDIUM_MIN, "qty_max" = BULK_QTY_MEDIUM_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_GEMERALD, "qty_min" = BULK_QTY_TINY_MIN, "qty_max" = BULK_QTY_TINY_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_WOOD, "qty_min" = BULK_QTY_LARGE_MIN, "qty_max" = BULK_QTY_LARGE_MAX, "price_mod" = BULK_PRICE_PREMIUM, "always" = TRUE),
+		list("good" = TRADE_GOOD_PLANK, "qty_min" = BULK_QTY_SMALL_MIN, "qty_max" = BULK_QTY_SMALL_MAX, "price_mod" = BULK_PRICE_PREMIUM),
 		list("good" = TRADE_GOOD_CURED_LEATHER, "qty_min" = BULK_QTY_LARGE_MIN, "qty_max" = BULK_QTY_LARGE_MAX, "price_mod" = BULK_PRICE_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_LEMON, "qty_min" = BULK_QTY_SMALL_MIN, "qty_max" = BULK_QTY_SMALL_MAX, "price_mod" = BULK_PRICE_DESPERATE),
 		list("good" = TRADE_GOOD_TANGERINE, "qty_min" = BULK_QTY_SMALL_MIN, "qty_max" = BULK_QTY_SMALL_MAX, "price_mod" = BULK_PRICE_DESPERATE),
@@ -90,8 +91,10 @@
 		/datum/supply_pack/rogue/aavnr/freifechter_kit,
 		/datum/supply_pack/rogue/aavnr/saiga_sausage,
 		/datum/supply_pack/rogue/aavnr/coppiette,
-		/datum/supply_pack/rogue/alcohol/avarmead,
-		/datum/supply_pack/rogue/alcohol/avarrice,
+		/datum/supply_pack/rogue/aavnr/fogbeast_mare,
+		/datum/supply_pack/rogue/aavnr/fogbeast_stallion,
+		/datum/supply_pack/rogue/alcohol/aavnrmead,
+		/datum/supply_pack/rogue/alcohol/aavnrrice,
 		/datum/supply_pack/rogue/alcohol/saigamilk,
 	)
 	hail_lines = list(
@@ -113,4 +116,8 @@
 		of them had any fermented saiga milk, eh?",
 
 		"Bring us SILKS, GEMERALDS, and your LEMONS! Tangerines, too! Half the crew are bleeding from the gums!",
+
+		"Saltwirk's factor sends her greetings!",
+
+		"Have any zarum for our menne at home?",
 	)

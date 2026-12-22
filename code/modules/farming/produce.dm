@@ -446,7 +446,7 @@
 		used_state = "berriesc2"
 	if(bitecount == 4)
 		used_state = "berriesc1"
-	var/image/item_overlay = image(used_state)
+	var/image/item_overlay = image(icon, used_state)
 	item_overlay.color = filling_color
 	add_overlay(item_overlay)
 
@@ -517,6 +517,7 @@
 	icon_state = "sugar"
 	tastes = list("sweet" = 1)
 	list_reagents = list(/datum/reagent/consumable/sugar = 15)
+	grind_results = list(/datum/reagent/consumable/sugar = 15)
 
 /obj/item/reagent_containers/food/snacks/pepper
 	name = "pepper"
@@ -525,6 +526,7 @@
 	icon_state = "pepper"
 	tastes = list("tingling spiciness" = 1, "a subtle hint of bitterness" = 1)
 	list_reagents = list(/datum/reagent/consumable/blackpepper = 1)
+	grind_results = list(/datum/reagent/consumable/blackpepper = 1)
 
 /obj/item/reagent_containers/food/snacks/grown/pepperseed
 	name = "pepperberries"
@@ -535,6 +537,7 @@
 	tastes = list("spiciness" = 1, "slightly less bitterness" = 1)
 	grind_results = list(/datum/reagent/consumable/blackpepper = 1)
 	mill_result = /obj/item/reagent_containers/food/snacks/pepper
+	grind_results = list(/datum/reagent/consumable/blackpepper = 1)
 
 /obj/item/reagent_containers/food/snacks/allspice
 	name = "allspice"
@@ -951,7 +954,7 @@
 	if(is_container && (!R.reagents.has_reagent(/datum/reagent/water, 10)))
 		to_chat(user, "<span class='notice'>Needs more water to work it.</span>")
 		return TRUE
-	to_chat(user, "<span class='notice'>Adding water, now it's time to hand wash it...</span>")
+	to_chat(user, "<span class='notice'>Adding water, now it's time to hand-wash it...</span>")
 	playsound(get_turf(user), 'modular/Neu_Food/sound/splishy.ogg', 100, TRUE, -1)
 	if(do_after(user,2 SECONDS, target = src))
 		add_sleep_experience(user, /datum/skill/craft/cooking, user.STAINT * 0.8)

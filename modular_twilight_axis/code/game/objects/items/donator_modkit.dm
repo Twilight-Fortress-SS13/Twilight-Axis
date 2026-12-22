@@ -1,3 +1,11 @@
+/obj/item/enchantingkit/rosy/rosecollar
+	name = "'Rosestone Clasped Collar' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of an Amulet of Eora."
+	target_items = list(
+		/obj/item/clothing/neck/roguetown/psicross/eora
+	)
+	result_item = /obj/item/clothing/neck/roguetown/psicross/eora/rosecollar
+
 /obj/item/enchantingkit/kumie_boots
 	name = "'Aristocratic boots' morphing elixer'"
 	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Heavy Leather Boots"
@@ -74,6 +82,38 @@
 		/obj/item/rogueweapon/sword/long/kriegmesser,
 		/obj/item/rogueweapon/sword/long)
 	result_item = /obj/item/rogueweapon/sword/long/kriegmesser/donat_astrata
+
+/obj/item/enchantingkit/anthraxi_helmet
+	name = "'Anthraxi Helm' morphing elixir"
+	desc = "Changes the appearance of a heavy helmet. Choose between the Scourge Barbute and the Razormaw Helm."
+	target_items = list(/obj/item/clothing/head/roguetown/helmet/heavy)
+	icon_loadout = /obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow
+
+/obj/item/enchantingkit/anthraxi_helmet/pre_attack(obj/item/I, mob/user, params)
+	if(!user || !can_morph_item(I))
+		return ..()
+
+	var/static/list/helmets = list(
+		"Scourge Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow,
+		"Razormaw Helm" = /obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow/volf,
+	)
+	var/choice = tgui_input_list(user, "Choose a helmet style.", "Anthraxi Helm", helmets)
+	if(!choice || QDELETED(src) || QDELETED(I) || QDELETED(user))
+		return TRUE
+	if(user.incapacitated() || !user.is_holding(src) || !user.CanReach(I))
+		return TRUE
+	return ..(I, user, params, helmets[choice])
+
+/obj/item/enchantingkit/anthraxi_helmet/inherit_item_mechanics(obj/item/source_item, obj/item/result_item)
+	. = ..()
+	copy_item_var(source_item, result_item, "smeltresult")
+	copy_item_var(source_item, result_item, "smelt_bar_num")
+
+/obj/item/enchantingkit/weapon/relevement
+	name = "'Relevement' morphing elixir"
+	desc = "Changes the appearance of a flamberge to that of the Relevement."
+	target_items = list(/obj/item/rogueweapon/greatsword/grenz/flamberge)
+	result_item = /obj/item/rogueweapon/greatsword/grenz/flamberge/relevement
 
 //Zydras donator item - bathmatron padded dress
 /obj/item/enchantingkit/zydras
@@ -425,3 +465,179 @@
 	result_item.pixel_x = 0
 	result_item.pixel_y = 0
 	result_item.dropshrink = null
+
+/obj/item/enchantingkit/dasfox_helm
+	name = "'archaic valkyrhelm' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Armet"
+	target_items = list(/obj/item/clothing/head/roguetown/helmet/heavy/knight/armet)
+	result_item = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/dasfox
+
+/obj/item/enchantingkit/dasfox_cuirass
+	name = "'archaic cermonial cuirass' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Fluted Cuirass"
+	target_items = list(/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted)
+	result_item = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/dasfox
+
+/obj/item/enchantingkit/hellpossum_grandmaster_helm
+	name = "'Grandmaster's Burgeonet' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Pigface Bascinet, Hounskull Bascinet, Roundface Bascinet, or its Aventailed \
+	variant."
+	target_items = list(
+		/obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface		= /obj/item/clothing/head/roguetown/helmet/bascinet/apostle/grandmaster,
+		/obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull		= /obj/item/clothing/head/roguetown/helmet/bascinet/apostle/grandmaster,
+		/obj/item/clothing/head/roguetown/helmet/bascinet/pigface				= /obj/item/clothing/head/roguetown/helmet/bascinet/apostle/grandmaster,
+		/obj/item/clothing/head/roguetown/helmet/heavy/aventail					= /obj/item/clothing/head/roguetown/helmet/bascinet/apostle/aventail/grandmaster
+	)
+	result_item = null
+	icon_loadout = /obj/item/clothing/head/roguetown/helmet/bascinet/apostle/grandmaster
+	exact_type = TRUE
+
+/obj/item/enchantingkit/hellpossum_grandmaster_habit
+	name = "'Grandmaster's Habit' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Pigface Bascinet, Hounskull Bascinet, Roundface Bascinet, or its Aventailed \
+	variant."
+	target_items = list(
+		/obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface		= /obj/item/clothing/head/roguetown/helmet/grandmaster_habit,
+		/obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull		= /obj/item/clothing/head/roguetown/helmet/grandmaster_habit,
+		/obj/item/clothing/head/roguetown/helmet/bascinet/pigface				= /obj/item/clothing/head/roguetown/helmet/grandmaster_habit,
+		/obj/item/clothing/head/roguetown/helmet/heavy/aventail					= /obj/item/clothing/head/roguetown/helmet/grandmaster_habit/aventail
+	)
+	result_item = null
+	icon_loadout = /obj/item/clothing/head/roguetown/helmet/grandmaster_habit
+	exact_type = TRUE
+
+/obj/item/enchantingkit/hellpossum_grandmaster_armor
+	name = "'Grandmaster's Armor' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a set of Steel Plate Armor, or a set of Steel Plate-and-Maille, alongside \
+	its Fluted variants."
+	target_items = list(
+		/obj/item/clothing/suit/roguetown/armor/plate/full/fluted/ornate		= /obj/item/clothing/suit/roguetown/armor/plate/full/robed/grandmaster,
+		/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/ornate		= /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/fluted/robed/grandmaster,
+		/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/fluted		= /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/fluted/robed/grandmaster,
+		/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/heavy			= /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/fluted/robed/grandmaster,
+		/obj/item/clothing/suit/roguetown/armor/plate/full/fluted				= /obj/item/clothing/suit/roguetown/armor/plate/full/robed/grandmaster,
+		/obj/item/clothing/suit/roguetown/armor/plate/full						= /obj/item/clothing/suit/roguetown/armor/plate/full/robed/grandmaster
+	)
+	result_item = null
+	icon_loadout = /obj/item/clothing/suit/roguetown/armor/plate/full/robed/grandmaster
+	exact_type = TRUE
+
+/obj/item/enchantingkit/sabatons
+	icon_loadout = /obj/item/clothing/shoes/roguetown/boots/armor/bare
+
+/obj/item/enchantingkit/gothicornatecuirass
+	icon_loadout = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate/donator_gothic
+
+/obj/item/enchantingkit/dominion_cestus
+	icon_loadout = /obj/item/clothing/gloves/roguetown/bandages/weighted/dominion_cestus
+
+/obj/item/enchantingkit/dasfox_ranger_woadsleeve
+	icon_loadout = /obj/item/clothing/suit/roguetown/armor/plate/elven_plate/dasfox_ranger
+
+/obj/item/enchantingkit/dasfox_ranger_undersuit
+	icon_loadout = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/dasfox_ranger
+
+/obj/item/enchantingkit/dasfox_ranger_demigaunts
+	icon_loadout = /obj/item/clothing/gloves/roguetown/elven_gloves/dasfox_ranger
+
+/obj/item/enchantingkit/dasfox_ranger_schynbalds
+	icon_loadout = /obj/item/clothing/shoes/roguetown/boots/elven_boots/dasfox_ranger
+
+/obj/item/enchantingkit/triumph_armorkini_steel
+	icon_loadout = /obj/item/clothing/suit/roguetown/armor/plate/full/corslet
+
+/obj/item/enchantingkit/triumph_armorkini_iron
+	icon_loadout = /obj/item/clothing/suit/roguetown/armor/plate/full/iron/corslet
+
+/obj/item/enchantingkit/morto_staff
+	name = "'Frozen Vow' morphing elixir"
+	target_items = list(
+		/obj/item/rogueweapon/woodstaff/implement/grand/magos		=	/obj/item/rogueweapon/woodstaff/implement/grand/magos/morto,
+		/obj/item/rogueweapon/woodstaff/implement/					=	/obj/item/rogueweapon/woodstaff/implement/morto
+	)
+	result_item = null
+	icon_loadout = /obj/item/rogueweapon/woodstaff/implement/grand/magos/morto
+
+/obj/item/enchantingkit/morto_crown
+	name = "'Sun Crown' morphing elixir"
+	target_items = list(
+		/obj/item/clothing/head/roguetown/crown/serpcrown
+	)
+	result_item = /obj/item/clothing/head/roguetown/crown/serpcrown/mortosuncrown
+
+/obj/item/enchantingkit/white_knight_armour
+	name = "white-armored knight armor morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. Required: Plate armor"
+	target_items = list(/obj/item/clothing/suit/roguetown/armor/plate)
+	result_item = /obj/item/clothing/suit/roguetown/armor/plate/white_knight
+
+/obj/item/enchantingkit/white_knight_helmet
+	name = "white-armored knight helmet morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. Required: Barbute"
+	target_items = list(/obj/item/clothing/head/roguetown/helmet/heavy)
+	result_item = /obj/item/clothing/head/roguetown/helmet/heavy/white_knight
+
+/obj/item/enchantingkit/white_knight_gloves
+	name = "white-armored knight gauntlets morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. Required: Plate Gauntlets"
+	target_items = list(/obj/item/clothing/gloves/roguetown/plate)
+	result_item = /obj/item/clothing/gloves/roguetown/plate/white_knight
+
+/obj/item/enchantingkit/white_knight_greaves
+	name = "white-armored knight greaves morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. Required: Plated Boots"
+	target_items = list(/obj/item/clothing/shoes/roguetown/boots/armor)
+	result_item = /obj/item/clothing/shoes/roguetown/boots/armor/white_knight
+
+/obj/item/enchantingkit/white_knight_cape
+	name = "white-armored knight cape morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. Required: Cape"
+	target_items = list(/obj/item/clothing/cloak/cape)
+	result_item = /obj/item/clothing/cloak/cape/white_knight
+
+/obj/item/enchantingkit/weapon/eiren
+	name = "'Regret' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Zweihander"
+	target_items = list(
+		/obj/item/rogueweapon/greatsword/grenz/flamberge,
+		/obj/item/rogueweapon/greatsword/zwei,
+		/obj/item/rogueweapon/greatsword
+	)
+	result_item = /obj/item/rogueweapon/example/eiren_greatsword
+	icon_loadout = /obj/item/rogueweapon/example/eiren_greatsword
+
+/obj/item/enchantingkit/weapon/eirensabre
+	name = "'Lunae' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Sabre"
+	target_items = list(/obj/item/rogueweapon/sword/sabre)
+	result_item = /obj/item/rogueweapon/example/eiren_sabre
+
+/obj/item/enchantingkit/weapon/eirensabre2
+	name = "'Cinis' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Sabre"
+	target_items = list(/obj/item/rogueweapon/sword/sabre)
+	result_item = /obj/item/rogueweapon/example/eiren_sabre_alt
+
+/obj/item/enchantingkit/weapon/eirensword
+	name = "'stygian longsword' morphing elixir"
+	target_items = list(
+		/obj/item/rogueweapon/sword/long
+	)
+	result_item = /obj/item/rogueweapon/eirenxiv/eirensword
+
+/obj/item/enchantingkit/aisuwand
+	name = "Crystalline Rapier morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Rapier"
+	target_items = list(/obj/item/rogueweapon/sword/rapier)
+	result_item = /obj/item/rogueweapon/sword/rapier/aisu
+
+/obj/item/enchantingkit/donator_armored_shorts
+	name = "'Armored Shorts' morphing elixir"
+	desc = "A small container of special morphing dust. It can turn Hardened Leather Trousers into Hardened Leather Shorts or Steel Chain Chausses into a steel brayette without changing their protection."
+	target_items = list(
+		/obj/item/clothing/under/roguetown/heavy_leather_pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts,
+		/obj/item/clothing/under/roguetown/chainlegs = /obj/item/clothing/under/roguetown/chainlegs/donator_brayette,
+		/obj/item/clothing/under/roguetown/trou/leather = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts
+	)
+	result_item = null
+	icon_loadout = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts

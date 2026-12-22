@@ -14,11 +14,9 @@
 	return TRUE
 
 /mob/living/carbon/human/proc/MarryTo(mob/living/carbon/human/spouse)
-	if(!ishuman(spouse))
+	if(!ishuman(spouse) || !familytree_spouse_estates_compatible(src, spouse) || !familytree_polygamy_compatible(src, spouse))
 		return null
 
-	spouse_mob = spouse
-	spouse.spouse_mob = src
 
 	var/datum/heritage/primary_family = null
 	var/datum/family_member/primary_member = null
@@ -55,11 +53,12 @@
 		if(primary_family.founder && !primary_family.house_leader)
 			primary_family.house_leader = primary_family.founder
 
-	if(primary_member && secondary_member && primary_family)
-		primary_family.MarryMembers(primary_member, secondary_member)
+	if(!primary_member || !secondary_member || !primary_family || !primary_family.MarryMembers(primary_member, secondary_member))
+		return null
 
-	if(primary_family)
-		SSfamilytree.register_family(primary_family)
+	spouse_mob = spouse
+	spouse.spouse_mob = src
+	SSfamilytree.register_family(primary_family)
 
 	return primary_family
 
@@ -437,15 +436,8 @@
 					return JOB_UNAVAILABLE_SLOTFULL
 		else
 			return JOB_UNAVAILABLE_SLOTFULL
-	if(length(job.vice_restrictions) || length(job.virtue_restrictions))
-		var/has_restricted_virtue = (job_prefs.virtue?.type in job.virtue_restrictions) || (job_prefs.virtuetwo?.type in job.virtue_restrictions)
-		var/has_restricted_vice = FALSE
-		for(var/datum/charflaw/cf in job_prefs.charflaws)
-			if(cf.type in job.vice_restrictions)
-				has_restricted_vice = TRUE
-				break
-		if(has_restricted_virtue || has_restricted_vice)
-			return JOB_UNAVAILABLE_VIRTUESVICE
+	if(length(job.get_virtue_vice_restrictions(job_prefs)))
+		return JOB_UNAVAILABLE_VIRTUESVICE
 	if(latejoin && !job.special_check_latejoin(client))
 		return JOB_UNAVAILABLE_GENERIC
 	return JOB_AVAILABLE

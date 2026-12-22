@@ -1,5 +1,5 @@
 /datum/controller/subsystem/economy/proc/preview_banditry_drain()
-	var/list/result = list("total" = 0, "lines" = list(), "debt" = SStreasury?.banditry_debt || 0, "by_region" = list(), "hoard_total" = 0, "skim_pct" = round(BANDITRY_DEBT_SKIM_RATE * 100))
+	var/list/result = list("total" = 0, "rows" = list(), "debt" = SStreasury?.banditry_debt || 0, "by_region" = list(), "hoard_total" = 0, "skim_pct" = round(BANDITRY_DEBT_SKIM_RATE * 100))
 	// Respects simulated_player_scalar so admin testing can drive it, matching get_effective_player_count().
 	var/pop = (simulated_player_scalar > 0) ? simulated_player_scalar : get_active_player_count(alive_check = TRUE, afk_check = TRUE, human_check = TRUE)
 	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
@@ -19,12 +19,26 @@
 			continue
 		result["total"] += cost
 		result["by_region"][TR.region_name] = cost
-		result["lines"] += "[TR.region_name] ([level]) -[cost]m ([base_cost]m base, plus [per_player]m per active person for [pop] active people)"
+		result["rows"] += list(list(
+			"region" = TR.region_name,
+			"level" = level,
+			"cost" = cost,
+			"detail" = "[base_cost]m base, plus [per_player]m per active person for [pop] active people",
+		))
 
 	var/list/outpost_info = get_outpost_banditry_support() //TA EDIT START
 	if(outpost_info["workers"] > 0)
-		var/reduction = min(result["total"], ceil(outpost_info["workers"] * 7 * outpost_info["production_modifier"]))
+		var/reduction = min(result["total"], ceil(outpost_info["weighted_workers"] * 7))
 		if(reduction > 0)
+			var/remaining_reduction = reduction
+			for(var/list/row as anything in result["rows"])
+				var/share = min(row["cost"], remaining_reduction)
+				row["cost"] -= share
+				row["detail"] += "; outpost relief: [share]m"
+				result["by_region"][row["region"]] -= share
+				remaining_reduction -= share
+				if(remaining_reduction <= 0)
+					break
 			result["total"] -= reduction
 			result["outpost_reduction"] = reduction
 			result["outpost_manors"] = outpost_info["manors"] //TA EDIT END
@@ -37,7 +51,7 @@
 	return total
 
 /datum/controller/subsystem/economy/proc/get_outpost_banditry_support() //TA EDIT START
-	var/list/info = list("workers" = 0, "manors" = list(), "owners" = list(), "owner_names" = list())
+	var/list/info = list("workers" = 0, "weighted_workers" = 0, "manors" = list(), "owners" = list(), "owner_names" = list())
 	for(var/mob/living/carbon/human/H in GLOB.human_list)
 		if(!H || !H.mind)
 			continue
@@ -47,7 +61,8 @@
 		var/list/ws_info = manor.get_outpost_workers()
 		if(ws_info["workers"] <= 0)
 			continue
-		info["production_modifier"] = ws_info["production_modifier"]
+		info["weighted_workers"] += ws_info["workers"] * ws_info["production_modifier"]
+		info["owners"] += H
 		info["workers"] += ws_info["workers"]
 		info["manors"] += list("[manor.manor_name]" = "[H.real_name]")
 	return info //TA EDIT END
@@ -86,17 +101,6 @@
 	record_round_statistic(STATS_BANDITRY_LOSSES, total_drain)
 	GLOB.azure_round_stats[STATS_BANDITRY_DEBT_OUTSTANDING] = SStreasury.banditry_debt
 	GLOB.azure_round_stats[STATS_BANDITRY_HOARD_OUTSTANDING] = total_banditry_hoard()
-	if(daily_report_diff)
-		daily_report_diff["banditry_drain_total"] = total_drain
-		daily_report_diff["banditry_drain_burned"] = burn_now
-		daily_report_diff["banditry_drain_accrued_debt"] = shortfall
-		daily_report_diff["banditry_drain_lines"] = preview["lines"]
-		daily_report_diff["banditry_hoard_total"] = total_banditry_hoard()
-		if(preview["outpost_reduction"]) //TA EDIT START
-			daily_report_diff["outpost_reduction"] = preview["outpost_reduction"]
-			daily_report_diff["outpost_manors"] = preview["outpost_manors"]
-			daily_report_diff["outpost_owners"] = preview["outpost_owners"]
-
 	var/outpost_reduction = preview["outpost_reduction"] || 0
 	for(var/mob/living/carbon/human/H in GLOB.human_list)
 		if(!H || !H.mind)
@@ -124,9 +128,6 @@
 			var/reduction_amount = min(TR.latent_ambush - TR.min_ambush, 5 + floor(outpost_info["workers"] / 5))
 			if(reduction_amount > 0)
 				TR.reduce_latent_ambush(reduction_amount)
-				if(daily_report_diff)
-					daily_report_diff["outpost_threat_reduced"] = TR.region_name
-					daily_report_diff["outpost_threat_reduction_amount"] = reduction_amount
 				for(var/mob/living/carbon/human/H in outpost_info["owners"])
 					if(H.client)
 						to_chat(H, span_notice("Ваши отряды на заставе помогли снизить опасность в регионе [TR.region_name].")) //TA EDIT END

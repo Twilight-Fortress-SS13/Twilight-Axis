@@ -34,7 +34,7 @@
 		/datum/skill/combat/shields = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/reading = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/medicine = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/stealing = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/stealing = SKILL_LEVEL_APPRENTICE, // TA EDIT
 		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
 	)
 
@@ -74,7 +74,7 @@
 
 /datum/advclass/grenzel_guard
 	name = "Leibwachter"
-	tutorial = "You are a dilligent soldier in employ of the Envoy for protection and to assure that their mission goes as planned."
+	tutorial = "You are a diligent soldier in employ of the Envoy for protection and to assure that their mission goes as planned."
 	outfit = /datum/outfit/job/roguetown/grenzel/doppel
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_STEELHEARTED)
 	category_tags = list(CTAG_GRENZEL_GUARD)
@@ -101,6 +101,9 @@
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
 	)
+	subclass_choices = list(
+		/datum/class_choice/grenzel_guard_weapon,
+	)
 
 /datum/outfit/job/roguetown/grenzel/doppel/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -124,32 +127,33 @@
 		)
 	H.cmode_music = sound("sound/music/combat_grenzelhoft.ogg")
 	H.grant_language(/datum/language/grenzelhoftian)
-
-	var/weapons = list("Zweihander","Kriegmesser & Buckler","Halberd","Partizan")
-	var/weapon_choice
-	if(H.client)
-		weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-	if(!weapon_choice)
-		weapon_choice = "Zweihander"
 	H.set_blindness(0)
-	switch(weapon_choice)
-		if("Zweihander")
-			r_hand = /obj/item/rogueweapon/greatsword/grenz
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-		if("Kriegmesser & Buckler") // Buckler cuz they have no shield skill.
-			beltr = /obj/item/rogueweapon/scabbard/sword
-			r_hand = /obj/item/rogueweapon/sword/long/kriegmesser
-			backl = /obj/item/rogueweapon/shield/buckler
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-		if("Halberd")
-			r_hand = /obj/item/rogueweapon/halberd
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-		if("Partizan")
-			r_hand = /obj/item/rogueweapon/spear/partizan
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
+
+/datum/class_choice/grenzel_guard_weapon
+	name = "Weapon"
+	options = list(
+		"Zweihander" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greatsword/grenz,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Kriegsmesser & Buckler" = list( // Buckler cuz they have no shield skill.
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"backl" = /obj/item/rogueweapon/shield/buckler,
+		),
+		"Halberd" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/halberd,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Partizan" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/partizan,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
 
 /datum/migrant_role/grenzel/priest
 	name = "Envoy Priest"

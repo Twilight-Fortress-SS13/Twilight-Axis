@@ -21,11 +21,6 @@
 	var/list/broken_states
 	var/list/burnt_states
 
-	///the chance this turf has to spread, basically 3% by default
-	spread_chance = 3
-	///means fires last at base 15 seconds
-	burn_power = 15
-
 	tiled_dirt = TRUE
 
 /turf/open/floor/Initialize(mapload)
@@ -59,7 +54,7 @@
 	else
 		icon_regular_floor = icon_state
 
-/turf/open/floor/ex_act(severity, target, epicenter, devastation_range, heavy_impact_range, light_impact_range, flame_range)
+/turf/open/floor/ex_act(severity, target, epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flame_range)
 	var/shielded = is_shielded()
 	..()
 	if(severity != 1 && shielded && target != src)
@@ -68,7 +63,7 @@
 		ScrapeAway(flags = CHANGETURF_INHERIT_AIR)
 		take_damage(INFINITY, BRUTE, "blunt", 0)
 		return
-	var/ddist = devastation_range
+	var/ddist = extreme_impact_range
 	var/hdist = heavy_impact_range
 	var/ldist = light_impact_range
 	var/fdist = flame_range
@@ -164,4 +159,8 @@
 		if(L.has_status_effect(/datum/status_effect/debuff/climbing_lfwb))
 			if(do_after(L, 10, target = src))
 				L.forceMove(src)
+				if(L.wallpressed) //when we climb onto solid ground we remove the wallpressed things
+					L.wallpressed = FALSE
+					L.reset_offsets("wall_press")
+					L.update_wallpress_slowdown()
 				return

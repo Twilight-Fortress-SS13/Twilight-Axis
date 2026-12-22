@@ -89,6 +89,7 @@
 /////////////////////
 
 #define BLESSED_FOOD_FILTER "blessedfood"
+#define TRAIT_BLESSED_FOOD_FAVOR_GIVEN "blessed_food_favor_given"
 
 /datum/component/blessed_food
 	dupe_mode = COMPONENT_DUPE_UNIQUE
@@ -119,6 +120,9 @@
 
 /datum/component/blessed_food/proc/on_food_eaten(datum/source, mob/living/eater, mob/living/feeder)
 	SIGNAL_HANDLER
+	if(eater.nutrition <= NUTRITION_LEVEL_HUNGRY && !HAS_TRAIT(eater, TRAIT_NOHUNGER) && !HAS_TRAIT(parent, TRAIT_BLESSED_FOOD_FAVOR_GIVEN))
+		ADD_TRAIT(parent, TRAIT_BLESSED_FOOD_FAVOR_GIVEN, TRAIT_GENERIC)
+		GLOB.church_favor.earn(2, "EORA - BLESSED ALMS")
 	if(eater == caster)
 		eater.visible_message(span_notice("The divine energy fizzles harmlessly around [caster]."))
 		return
@@ -126,6 +130,8 @@
 	eater.apply_status_effect(/datum/status_effect/buff/healing, (quality + (skill / 5)) * bitesize_mod)
 	if(skill > 4 && patron.type == /datum/patron/divine/eora)
 		eater.apply_status_effect(/datum/status_effect/buff/attune_haste, 15 SECONDS)
+
+#undef TRAIT_BLESSED_FOOD_FAVOR_GIVEN
 
 /obj/effect/proc_holder/spell/invoked/bless_food
 	name = "Bless Food"
@@ -175,7 +181,7 @@
 
 /obj/item/clothing/head/peaceflower//Eora content from Stonekeep
 	name = "eoran bud"
-	desc = "A flower of gentle petals, associated with Eora or Necra. Usually adorned as a headress or laid at graves as a symbol of love or peace."
+	desc = "A flower of gentle petals, associated with Eora or Necra. Usually adorned as a headdress or laid at graves as a symbol of love or peace."
 	icon = 'icons/roguetown/items/produce.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head_items.dmi'
 	icon_state = "peaceflower"
@@ -514,7 +520,7 @@
 /obj/effect/proc_holder/spell/invoked/pomegranate
 	name = "Amaranth Sanctuary"
 	invocations = list("Eora, provide sanctuary for your beauty!")
-	desc = "Grow a pomegrenate tree that when tended to grows Aurils with variety of effects. Additionally heals beatiful people and HEAVILY debuffs both STR and PER for everyone in visible range."
+	desc = "Grow a pomegranate tree that when tended to grows Aurils with variety of effects. Additionally heals beautiful people and HEAVILY debuffs both STR and PER for everyone in visible range. Keeping the tree sated awards divine favor for the church."
 	sound = 'sound/magic/magnet.ogg'
 	req_items = list(/obj/item/clothing/neck/roguetown/psicross)
 	devotion_cost = 500
@@ -586,6 +592,8 @@
 	var/prune_count = 0
 	var/list/tree_offerings = list()
 	var/happiness_tier = 1
+	/// Start of the current five-minute interval at happiness tier 3 or higher.
+	var/favor_interval_start
 
 	/// Range of the aura
 	var/aura_range = 7
@@ -608,6 +616,20 @@
 		happiness_tier = 2
 	else
 		happiness_tier = 1
+
+	if(happiness_tier >= 3 && isnull(favor_interval_start))
+		favor_interval_start = world.time
+	else if(happiness_tier < 3 && !isnull(favor_interval_start))
+		accrue_favor()
+		favor_interval_start = null
+
+/obj/structure/eoran_pomegranate_tree/proc/accrue_favor()
+	if(isnull(favor_interval_start))
+		return
+	var/intervals = floor((world.time - favor_interval_start) / (5 MINUTES))
+	if(intervals > 0)
+		GLOB.church_favor.earn(10 * intervals, "EORA - POMEGRANATE TREE")
+		favor_interval_start += intervals * (5 MINUTES)
 
 /obj/structure/eoran_pomegranate_tree/attackby(obj/item/I, mob/user)
 	if(istype(I, /obj/item/reagent_containers/food/snacks/eoran_aril/crimson))
@@ -774,13 +796,14 @@
 					c.ignite_mob()
 					c.add_stress(/datum/stressevent/psycurse)
 			record_featured_stat(FEATURED_STATS_TREE_FELLERS, user)
+			record_featured_stat(STATS_EORA_TREE_FELLERS, user)
 			record_round_statistic(STATS_TREES_CUT)
 
 /obj/structure/eoran_pomegranate_tree/take_damage(damage_amount, damage_type = BRUTE, damage_flag = "", sound_effect = TRUE, attack_dir, armor_penetration = 0)
 	if(ash_offered)
 		ash_offered = FALSE
 		aura_range = 7
-		visible_message(span_notice("The tree shudders as it is harmmed, ash previously covering the leaves is shaken off, and the aura ignites once more."))
+		visible_message(span_notice("The tree shudders as it is harmed, ash previously covering the leaves is shaken off, and the aura ignites once more."))
 	else
 		visible_message(span_notice("The tree shudders as it is harmed. You feel dread emanating from it."))
 	. = ..()
@@ -812,7 +835,7 @@
 		. += span_info("It is fully sated.")
 
 	if(prune_count < 4)
-		. += span_info("The branches look messy. Perhaps a scissor can right this mess.")
+		. += span_info("The branches look messy. Perhaps scissors can right this mess.")
 	else
 		. += span_info("The branches are elaborately pruned.")
 
@@ -839,6 +862,8 @@
 	var/delta_seconds = delta_time / 10 // Convert delta_time (ticks) to seconds Delta time is the amount of time that has passed since the last time process was called.
 
 	var/target_growth_rate_per_second = 0
+
+	accrue_favor()
 
 	if(ash_offered)
 		var/time_since_ash = world.time - ash_effect_start_time
@@ -1107,7 +1132,7 @@
 	if(!opened && I.get_sharpness())
 		if ( \
 			!isturf(src.loc) || \
-			!(locate(/obj/structure/table) in src.loc) && \
+			!has_table_surface(src.loc) && \
 			!(locate(/obj/structure/table/optable) in src.loc) && \
 			!(locate(/obj/item/storage/bag/tray) in src.loc) \
 			)

@@ -13,7 +13,7 @@
 	blade_dulling = DULLING_CUT
 	pixel_x = -16
 	layer = 4.81
-	plane = GAME_PLANE_UPPER
+	plane = CANOPY_PLANE
 	attacked_sound = 'sound/misc/woodhit.ogg'
 	destroy_sound = 'sound/misc/woodhit.ogg'
 	debris = list(/obj/item/grown/log/tree/stick = 2)
@@ -23,7 +23,9 @@
 
 /obj/structure/flora/roguetree/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Most trees can be toppled by hitting them with the 'CUT', 'CHOP', or 'REND' intents on bladed weapons. Nothing chops trees and foliage better, or quicker, than a good old fashioned axe.")
+	. += span_info("Most trees can be toppled by hitting them with the 'CUT', 'CHOP', or 'REND' intents on bladed weapons. Nothing chops trees and foliage better, or quicker, than a good old-fashioned axe.")
+	if(type == /obj/structure/flora/roguetree)
+		. += span_info("Hit it with a blunt weapon to knock acorns loose, which can be used to feed pigs.")
 
 /obj/structure/flora/roguetree/attack_right(mob/user)
 	if(user.mind && isliving(user))
@@ -35,8 +37,44 @@
 						var/path2item = user.mind.special_items[item]
 						user.mind.special_items -= item
 						var/obj/item/I = new path2item(user.loc)
+						user.mind.tat_apply_special_item_sale_lock(item, I) //Twilight Axis Edit - TAT
 						user.put_in_hands(I)
 			return
+
+/obj/structure/flora/roguetree/attackby(obj/item/I, mob/living/user, params)
+	if(type == /obj/structure/flora/roguetree && try_knock(user))
+		return TRUE
+	return ..()
+
+/obj/structure/flora
+	var/acorns_at = 0
+
+/obj/structure/flora/proc/try_knock(mob/living/user)
+	var/blade_class = user.used_intent?.blade_class
+	if(!isliving(user) || (blade_class != BCLASS_BLUNT && blade_class != BCLASS_SMASH))
+		return FALSE
+	knock_acorns(user)
+	return TRUE
+
+/obj/structure/flora/proc/knock_acorns(mob/living/user)
+	user.changeNext_move(CLICK_CD_MELEE)
+	user.do_attack_animation(src)
+	playsound(src, attacked_sound, 100, TRUE)
+	if(world.time < acorns_at)
+		to_chat(user, span_warning("There's nothing more falling from [src]."))
+		return
+	acorns_at = world.time + ACORN_REGROW_TIME
+	var/turf/drop_turf = get_turf(user)
+	var/least = FLOOR(user.get_skill_level(/datum/skill/labor/farming) / ACORN_LEVELS_PER_ACORN, 1)
+	var/amount = rand(least, least + ACORN_KNOCK_SPREAD)
+	if(HAS_TRAIT(user, TRAIT_SWINEHERD))
+		amount += ACORN_SWINEHERD_BONUS
+	if(!amount)
+		to_chat(user, span_warning("Nothing falls from [src]."))
+		return
+	for(var/i in 1 to amount)
+		new /obj/item/natural/acorn(drop_turf)
+	user.visible_message(span_notice("[user] knocks some acorns loose from [src]."), span_notice("I knock some acorns loose from [src]."))
 
 /obj/structure/flora/roguetree/attacked_by(obj/item/I, mob/living/user)
 	var/was_destroyed = obj_destroyed
@@ -220,6 +258,7 @@
 	climb_time = 0
 	layer = TABLE_LAYER
 	plane = GAME_PLANE
+	pass_flags = LETPASSTHROW
 	blade_dulling = DULLING_CUT
 	// debris = list(/obj/item/grown/log/tree/stick = 1) // Removed for lumberjacking/handcart upgrade PR
 	static_debris = list(/obj/item/grown/log/tree/small = 1)
@@ -227,6 +266,127 @@
 	pixel_x = -16
 	climb_offset = 14
 	stump_type = FALSE
+
+/obj/structure/flora/roguetree/stump/attack_hand(mob/living/user)
+	if(Adjacent(user) && user.pulling)
+		if(isliving(user.pulling))
+			var/mob/living/pushed_mob = user.pulling
+			if(pushed_mob.buckled)
+				to_chat(user, span_warning("[pushed_mob] is on [pushed_mob.buckled]!"))
+				return
+			if(user.used_intent.type == INTENT_GRAB)
+				if(user.grab_state < GRAB_AGGRESSIVE)
+					to_chat(user, span_warning("I need a better grip to do that!"))
+					return
+				if(user.grab_state >= GRAB_NECK)
+					tableheadsmash(user, pushed_mob)
+				else
+					tablepush(user, pushed_mob)
+			if(user.used_intent.type == INTENT_HELP)
+				pushed_mob.visible_message(span_notice("[user] begins to place [pushed_mob] onto [src]..."), \
+									span_danger("[user] begins to place [pushed_mob] onto [src]..."))
+				if(do_after(user, 35, target = pushed_mob))
+					tableplace(user, pushed_mob)
+				else
+					return
+			user.stop_pulling()
+		else if(user.pulling.pass_flags & PASSTABLE)
+			user.Move_Pulled(src)
+			if (user.pulling.loc == loc)
+				user.visible_message(span_notice("[user] places [user.pulling] onto [src]."),
+					span_notice("I place [user.pulling] onto [src]."))
+				user.stop_pulling()
+	return ..()
+
+/obj/structure/flora/roguetree/stump/CanPass(atom/movable/mover, turf/target)
+	if(istype(mover) && (mover.pass_flags & PASSTABLE))
+		return TRUE
+	if(isliving(mover))
+		var/mob/living/M = mover
+		if(M.movement_type & FLYING)
+			return TRUE
+	if(mover.throwing)
+		return TRUE
+	if(has_table_surface(get_turf(mover)))
+		return TRUE
+	return !density
+
+/obj/structure/flora/roguetree/stump/CanAStarPass(ID, dir, caller)
+	. = ..()
+	if(ismovableatom(caller))
+		var/atom/movable/mover = caller
+		. ||= (mover.pass_flags & PASSTABLE)
+
+/obj/structure/flora/roguetree/stump/proc/tableplace(mob/living/user, mob/living/pushed_mob)
+	pushed_mob.forceMove(loc)
+	pushed_mob.set_resting(TRUE, TRUE)
+	pushed_mob.visible_message(span_notice("[user] places [pushed_mob] onto [src]."), \
+								span_notice("[user] places [pushed_mob] onto [src]."))
+	log_combat(user, pushed_mob, "places", null, "onto [src]")
+
+/obj/structure/flora/roguetree/stump/proc/tablepush(mob/living/user, mob/living/pushed_mob)
+	if(HAS_TRAIT(user, TRAIT_PACIFISM))
+		to_chat(user, span_danger("Throwing [pushed_mob] onto the table might hurt them!"))
+		return
+	if(HAS_TRAIT(user, TRAIT_DEADITE)) //Deadites are too stupid to do this.
+		to_chat(user, span_warning("...what?"))
+		return
+	var/added_passtable = FALSE
+	if(!(pushed_mob.pass_flags & PASSTABLE))
+		added_passtable = TRUE
+		pushed_mob.pass_flags |= PASSTABLE
+	pushed_mob.Move(src.loc)
+	if(added_passtable)
+		pushed_mob.pass_flags &= ~PASSTABLE
+	if(pushed_mob.loc != loc) //Something prevented the tabling
+		return
+	pushed_mob.Knockdown(30)
+	pushed_mob.apply_damage(10, BRUTE)
+	pushed_mob.apply_damage(40, STAMINA)
+	if(user.mind?.martial_art.smashes_tables && user.mind?.martial_art.can_use(user))
+		deconstruct(FALSE)
+	playsound(pushed_mob, "sound/effects/tableslam.ogg", 90, TRUE)
+	pushed_mob.visible_message(span_danger("[user] slams [pushed_mob] onto \the [src]!"), \
+								span_danger("[user] slams you onto \the [src]!"))
+	log_combat(user, pushed_mob, "tabled", null, "onto [src]")
+
+/obj/structure/flora/roguetree/stump/proc/tableheadsmash(mob/living/user, mob/living/pushed_mob)
+	pushed_mob.Knockdown(30)
+	pushed_mob.apply_damage(40, BRUTE, BODY_ZONE_HEAD)
+	pushed_mob.apply_damage(60, STAMINA)
+	take_damage(50)
+	playsound(pushed_mob, "sound/effects/tableheadsmash.ogg", 90, TRUE)
+	pushed_mob.visible_message(span_danger("[user] smashes [pushed_mob]'s head against \the [src]!"),
+								span_danger("[user] smashes your head against \the [src]"))
+	log_combat(user, pushed_mob, "head slammed", null, "against [src]")
+
+/obj/structure/flora/roguetree/stump/attackby(obj/item/I, mob/living/user, params)
+	if(!(user.cmode || istype(user.used_intent, /datum/intent/axe/chop)))
+		if(!(I.item_flags & ABSTRACT))
+			if(user.transferItemToLoc(I, drop_location(), silent = FALSE))
+				var/list/click_params = params2list(params)
+				//Center the icon where the user clicked.
+				if(!click_params || !click_params["icon-x"] || !click_params["icon-y"])
+					return
+				//Clamp it so that the icon never moves more than 16 pixels in either direction (thus leaving the table turf)
+				I.pixel_x = initial(I.pixel_x) += CLAMP(text2num(click_params["icon-x"]) - 16, -(world.icon_size/2), world.icon_size/2) + pixel_x
+				I.pixel_y = initial(I.pixel_y) += CLAMP(text2num(click_params["icon-y"]) - 16, -(world.icon_size/2), world.icon_size/2) + pixel_y
+				return 1
+	return ..()
+
+/obj/structure/flora/roguetree/stump/ongive(mob/user, params)
+	var/obj/item/I = user.get_active_held_item()
+	if(I)
+		if(!(I.item_flags & ABSTRACT))
+			if(user.transferItemToLoc(I, drop_location(), silent = FALSE))
+				var/list/click_params = params2list(params)
+				//Center the icon where the user clicked.
+				if(!click_params || !click_params["icon-x"] || !click_params["icon-y"])
+					return
+				//Clamp it so that the icon never moves more than 16 pixels in either direction (thus leaving the table turf)
+				I.pixel_x = initial(I.pixel_x) += CLAMP(text2num(click_params["icon-x"]) - 16, -(world.icon_size/2), world.icon_size/2) + pixel_x
+				I.pixel_y = initial(I.pixel_y) += CLAMP(text2num(click_params["icon-y"]) - 16, -(world.icon_size/2), world.icon_size/2)
+				return 1
 
 /obj/structure/flora/roguetree/stump/Initialize(mapload)
 	. = ..()
@@ -299,9 +459,15 @@
 	max_integrity = 2
 	blade_dulling = DULLING_CUT
 	debris = list(/obj/item/natural/fibers = 1)
+	var/static/list/reap_tools = typecacheof(list(
+		/obj/item/rogueweapon/sickle,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle,
+	))
 
 /obj/structure/flora/roguegrass/get_mechanics_examine(mob/user)
 	. = ..()
+	if(type == /obj/structure/flora/roguegrass)
+		. += span_info("Harvesting grass with a sickle or scythe will have a chance of yielding hayseeds, based on your farming skills.")
 	. += span_info("Grass, bushes, and most kinds of foliage can be sliced away by hitting them with the 'CUT', 'CHOP', or 'REND' intents on bladed weapons. Using a torch or lamptern on foliage can burn it away, as well.")
 	. += span_info("Left-clicking a bush allows you to forage through it. Most common bushes are rife with thorns, fibers, and jackberries; others can hold unique herbs and flowers, perfect for alchemists and bleeding hearts alike.")
 	. += span_info("Moving through foliage has a chance to attract an ambush. The farther you're away from civilization, the more dangerous that these ambushes can become. Most ambushes can be avoided by toggling the 'SNEAK' button on your HUD, before moving through the foliage.")
@@ -317,6 +483,79 @@
 
 /obj/structure/flora/roguegrass/update_icon()
 	icon_state = "grass[rand(1, 6)]"
+
+/obj/structure/flora/roguegrass/proc/graze()
+	if(type != /obj/structure/flora/roguegrass || !isturf(loc))
+		return FALSE
+	new /obj/structure/flora/grass_stubble(loc)
+	qdel(src)
+	return TRUE
+
+/obj/structure/flora/roguegrass/attackby(obj/item/I, mob/living/user, params)
+	if(type != /obj/structure/flora/roguegrass || !reap_tools[I.type] || !isliving(user))
+		return ..()
+	user.changeNext_move(CLICK_CD_MELEE)
+	playsound(src, destroy_sound, 100, TRUE)
+	reap_grass(user, list(loc))
+	return TRUE
+
+/proc/reap_grass(mob/living/user, list/turfs)
+	var/reaped = 0
+	var/found_seed = FALSE
+	for(var/turf/tile in turfs)
+		for(var/obj/structure/flora/roguegrass/grass in tile)
+			if(!grass.graze())
+				continue
+			reaped++
+			new /obj/item/natural/hay(tile)
+			if(prob(user.get_skill_level(/datum/skill/labor/farming) * HAY_SEED_CHANCE_PER_SKILL))
+				new /obj/item/seeds/hay(tile)
+				found_seed = TRUE
+	if(found_seed)
+		to_chat(user, span_notice("I find some hayseed."))
+	return reaped
+
+/obj/structure/flora/roguegrass/obj_destruction(damage_flag)
+	if(type == /obj/structure/flora/roguegrass && damage_flag != "fire" && damage_flag != "acid" && isturf(loc))
+		new /obj/structure/flora/grass_stubble(loc)
+	return ..()
+
+/obj/structure/flora/grass_stubble
+	name = "short grass"
+	desc = "Grass that has been grazed or cut short. It will grow back in a dae or so."
+	icon = 'icons/roguetown/misc/foliage.dmi'
+	icon_state = "grass7"
+	attacked_sound = "plantcross"
+	destroy_sound = "plantcross"
+	max_integrity = 5
+	var/regrows_at = 0
+	var/origin_turf_type
+	var/regrowing = FALSE
+
+/obj/structure/flora/grass_stubble/Initialize(mapload)
+	. = ..()
+	if(. == INITIALIZE_HINT_QDEL)
+		return
+	icon_state = pick("grass7", "grass8")
+	regrows_at = world.time + GRASS_REGROW_TIME
+	origin_turf_type = loc?.type
+	SSgrass_regrowth.stubble_queue += src
+
+/obj/structure/flora/grass_stubble/Destroy()
+	if(!regrowing)
+		SSgrass_regrowth.stubble_queue -= src
+	return ..()
+
+/obj/structure/flora/grass_stubble/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Grazing animals and cutting tools can cut down grass. The grass will grow back after a day.")
+
+/obj/structure/flora/grass_stubble/proc/regrow()
+	regrowing = TRUE
+	var/turf/here = loc
+	if(isturf(here) && here.type == origin_turf_type && !(locate(/obj/structure/flora/roguegrass) in here) && !(locate(/obj/structure/soil) in here))
+		new /obj/structure/flora/roguegrass(here)
+	qdel(src)
 
 /obj/structure/flora/roguegrass/water
 	name = "grass"
@@ -421,7 +660,7 @@
 		if(HAS_TRAIT(L, TRAIT_KNEESTINGER_IMMUNITY) || HAS_TRAIT(L, TRAIT_AZURENATIVE))
 			thorn_inmune = TRUE
 		if (!thorn_inmune && !(L.movement_type & (FLYING|FLOATING)) && !(L.is_jumping) && !(L.pulledby))
-			L.Slowdown(1)
+			L.apply_slowdown(1 SECONDS)
 		if(!thorn_inmune && L.m_intent == MOVE_INTENT_RUN && (L.mobility_flags & MOBILITY_STAND))
 			if(!ishuman(L))
 				to_chat(L, span_warning("I'm cut on a thorn!"))
@@ -604,7 +843,7 @@
 	destroy_sound = 'sound/misc/treefall.ogg'
 	static_debris = list( /obj/item/grown/log/tree/small = 1)
 	layer = ABOVE_ALL_MOB_LAYER
-	plane = GAME_PLANE_UPPER
+	plane = CANOPY_PLANE
 	dir = SOUTH
 	var/random_mush_zone = TRUE
 
@@ -618,6 +857,7 @@
 						var/path2item = user.mind.special_items[item]
 						user.mind.special_items -= item
 						var/obj/item/I = new path2item(user.loc)
+						user.mind.tat_apply_special_item_sale_lock(item, I) //Twilight Axis Edit - TAT
 						user.put_in_hands(I)
 			return
 
@@ -693,7 +933,7 @@
 
 /obj/structure/roguerock
 	name = "rock"
-	desc = "A rock protuding from the ground."
+	desc = "A rock protruding from the ground."
 	icon_state = "rock1"
 	icon = 'icons/roguetown/misc/foliage.dmi'
 	opacity = 0
@@ -929,7 +1169,7 @@
 
 /obj/structure/flora/rogueshroom/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Most shroomtrees can be toppled by hitting them with the 'CUT', 'CHOP', or 'REND' intents on bladed weapons. Nothing chops trees and foliage better, or quicker, than a good old fashioned axe.")
+	. += span_info("Most shroomtrees can be toppled by hitting them with the 'CUT', 'CHOP', or 'REND' intents on bladed weapons. Nothing chops trees and foliage better, or quicker, than a good old-fashioned axe.")
 
 /obj/structure/flora/rogueshroom/happy/Initialize(mapload)
 	. = ..()

@@ -41,10 +41,6 @@
 /mob/living/toggle_rogmove_intent()
 	. = ..()
 	update_move_intent_slowdown()
-/*
-/mob/living/update_sneak_invis()
-	if(m_intent = MOVE_INTENT_SNEAK)
-*/
 
 /mob/living/proc/stop_sneaking_on_death()
 	if(m_intent != MOVE_INTENT_SNEAK && !rogue_sneaking)
@@ -101,7 +97,7 @@
 		if(!HAS_TRAIT(src, TRAIT_TRAM_MOVER))
 			usedslow = T.get_slowdown(src)
 		if(usedslow != 0)
-			add_movespeed_modifier(MOVESPEED_ID_LIVING_TURF_SPEEDMOD, update=TRUE, priority=100, multiplicative_slowdown=usedslow, movetypes=GROUND)
+			add_movespeed_modifier(MOVESPEED_ID_LIVING_TURF_SPEEDMOD, update=TRUE, priority=100, override=TRUE, multiplicative_slowdown=usedslow, movetypes=GROUND)
 		else
 			remove_movespeed_modifier(MOVESPEED_ID_LIVING_TURF_SPEEDMOD)
 	else

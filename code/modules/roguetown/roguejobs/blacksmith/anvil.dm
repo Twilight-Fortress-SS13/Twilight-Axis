@@ -19,7 +19,7 @@
 	. += span_info("Ingots, when held in a pair of tongs and heated at a forge, can be placed onto the anvil via left-clicking.")
 	. += span_info("Once on the anvil, left-clicking the ingot with a hammer allows for you to start pounding it into a recipe of your choice.")
 	. += span_info("Smithing armor uses the Armorsmithing skill, smithing weapons uses the Weaponsmithing skill, and smithing everything else - valuables, cutlery, tools - uses the Blacksmithing skill.")
-	. += span_info("If you attempt to smith a recipe that excedes your current skill's level, you'll run the risk of damaging and destroying the ingot-in-question.")
+	. += span_info("If you attempt to smith a recipe that exceeds your current skill's level, you'll run the risk of damaging and destroying the ingot-in-question.")
 	. += span_info("Once the recipe has been smithed to completion, pick the finished ingot back up and reheat it before quenching it in a water-filled washbin. This transforms the ingot into the smithed item.")
 	. += span_info("Armor, weapons, and other repairable items can be placed onto the anvil via left-clicking. Repairing items on an anvil is quicker and safer than repairing them on a table.")
 	. += span_info("Left click the anvil with a stake on combat mode to toggle anchoring on it.")
@@ -189,6 +189,11 @@
 
 	data["hingot_type"] = hingot?.type
 
+	var/datum/recipe_pins/pinned = user?.get_recipe_pins()
+	data["pins"] = pinned ? pinned.pins[RECIPE_PIN_MENU_ANVIL] : list()
+	data["pins_imported"] = pinned ? !!pinned.imported[RECIPE_PIN_MENU_ANVIL] : FALSE
+	data["pin_key"] = pinned?.pin_key
+
 	return data
 
 /obj/machinery/anvil/ui_static_data(mob/user)
@@ -201,10 +206,11 @@
 	for(var/datum/anvil_recipe/R in GLOB.anvil_recipes)
 		UNTYPED_LIST_ADD(recipes, list(
 			"name" = R.name,
-			"category" = R.i_type,
+			"category" = R.display_category || ITEM_CAT_SMITHING_MISC,
 			"req_bar" = R.req_bar,
 			"ref" = REF(R),
-			"icon" = spritesheet.icon_class_name(sanitize_css_class_name("recipe_[REF(R)]"))
+			"path" = "[R.type]",
+			"icon" = spritesheet.icon_class_name(sanitize_css_class_name("recipe_[R.type]"))
 		))
 
 	data["recipes"] = recipes
@@ -219,6 +225,16 @@
 	var/mob/user = ui.user
 
 	switch(action)
+		if("cycle_pin")
+			var/datum/recipe_pins/pinned = user.get_recipe_pins()
+			pinned?.cycle(user, RECIPE_PIN_MENU_ANVIL, params["path"])
+			return TRUE
+
+		if("import_pins")
+			var/datum/recipe_pins/pinned = user.get_recipe_pins()
+			pinned?.import_saved(RECIPE_PIN_MENU_ANVIL, params["paths"])
+			return TRUE
+
 		if("choose_recipe")
 			var/datum/anvil_recipe/recipe = locate(params["ref"])
 			if(!istype(recipe))

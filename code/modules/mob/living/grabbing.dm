@@ -32,11 +32,16 @@
 /obj/item/grabbing/process()
 	valid_check()
 
+/obj/item/grabbing/proc/is_traveling_with_grab()
+	var/atom/movable/pull_target = grabbee?.z_travel_pull_target
+	return !QDELETED(pull_target) && pull_target == grabbed && grabbee.pulling == pull_target
+
 /obj/item/grabbing/proc/valid_check()
-	// We require adjacency to count the grab as valid
-	if(grabbee.Adjacent(grabbed))
+	if(is_traveling_with_grab())
 		return TRUE
-	grabbee.stop_pulling(FALSE)
+	if(grabbee?.Adjacent(grabbed))
+		return TRUE
+	grabbee?.stop_pulling(FALSE)
 	qdel(src)
 	return FALSE
 
@@ -168,7 +173,14 @@
 	var/clickcd = CLICK_CD_MELEE
 	if(M.mind && M != user)
 		clickcd = CLICK_CD_WRESTLING
-	user.changeNext_move(clickcd)
+	// TA EDIT START
+	var/skip_clickcd = FALSE
+	if(user.used_intent.type == /datum/intent/grab/upgrade && iscarbon(M) && !HAS_TRAIT(M, TRAIT_NOPAIN))
+		var/mob/living/carbon/pain_src = M
+		skip_clickcd = pain_src.pain_threshold > 0 && pain_src.get_complex_pain() >= pain_src.pain_threshold
+	if(!skip_clickcd)
+		user.changeNext_move(clickcd)
+	// TA EDIT END
 
 	var/skill_diff = 0
 	var/combat_modifier = 1

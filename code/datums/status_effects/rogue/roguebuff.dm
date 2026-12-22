@@ -25,6 +25,17 @@
 			qdel(loser) // Destroy() handles list cleanup + on_remove
 	return ..()
 
+/datum/status_effect/buff/altar_divine_favor
+	id = "altar_divine_favor"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	duration = 10 MINUTES
+	effectedstats = list(STATKEY_WIL = 1, STATKEY_LCK = 1)
+
+/atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	name = "Божественное благоволение" // TA EDIT
+	desc = "Десять приняли мое подношение. Я благословлен." // TA EDIT
+	icon_state = "stressvg"
+
 
 /datum/status_effect/buff/drunk
 	id = "drunk"
@@ -33,7 +44,7 @@
 	duration = 5 MINUTES
 
 /datum/status_effect/buff/drunk/on_creation(mob/living/new_owner)
-	new_owner.sate_addiction(/datum/charflaw/addiction/alcoholic)
+//TA EDIT
 	if(HAS_TRAIT(new_owner, TRAIT_NOHUNGER))
 		return FALSE
 	. = ..()
@@ -51,6 +62,11 @@
 /atom/movable/screen/alert/status_effect/buff/drunknoc
 	name = "Noc-Shine Strength"
 	desc = ""
+	icon_state = "drunk"
+
+/atom/movable/screen/alert/status_effect/buff/fyreball
+	name = "Fyreball Endurance"
+	desc = "It burns so good..."
 	icon_state = "drunk"
 
 /datum/status_effect/buff/murkwine
@@ -71,6 +87,17 @@
 	duration = 2 MINUTES
 
 /datum/status_effect/buff/nocshine/on_creation(mob/living/new_owner)
+	if(HAS_TRAIT(new_owner, TRAIT_NOHUNGER))
+		return FALSE
+	. = ..()
+
+/datum/status_effect/buff/fyreball
+	id = "fyreball"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/fyreball
+	effectedstats = list(STATKEY_WIL = 1) // Feel the burn. Endure the burn. (Two sips / 10 drams gets you drunk, for a total of +2will/-2int)
+	duration = 2 MINUTES
+
+/datum/status_effect/buff/fyreball/on_creation(mob/living/new_owner)
 	if(HAS_TRAIT(new_owner, TRAIT_NOHUNGER))
 		return FALSE
 	. = ..()
@@ -139,7 +166,7 @@
 
 /atom/movable/screen/alert/status_effect/buff/mealbuff
 	name = "Good Meal"
-	desc = "A meal a day keeps the barber away, or at least it makes it slighly easier."
+	desc = "A meal a day keeps the barber away, or at least it makes it slightly easier."
 	icon_state = "foodbuff"
 
 /datum/status_effect/buff/mealbuff/on_creation(mob/living/new_owner)
@@ -221,6 +248,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 			owner.add_stress(/datum/stressevent/high)
 
 /datum/status_effect/buff/druqks/on_remove()
@@ -231,6 +260,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 			owner.remove_stress(/datum/stressevent/high)
 
@@ -341,6 +372,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 
 /datum/status_effect/buff/weed/on_remove()
 	if(owner?.client)
@@ -350,6 +383,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 
 	. = ..()
@@ -583,6 +618,7 @@
 	owner.adjustToxLoss(-healing_on_tick, 0)
 	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -healing_on_tick)
 	owner.adjustCloneLoss(-healing_on_tick, 0)
+	owner.updatehealth() // TA EDIT
 // Lesser miracle effect end
 
 #define REWIND_AURA "originhealing"
@@ -689,8 +725,7 @@
 /datum/status_effect/buff/campfire_stamina/tick()
 	if(HAS_TRAIT(owner, TRAIT_NOREGEN) || HAS_TRAIT(owner, TRAIT_IRONMAN))
 		return
-	owner.adjust_bodytemperature(8)
-	if(owner.in_combat_until > world.time)
+	if(owner.is_in_combat())
 		return
 	owner.energy_add(healing_on_tick * 2)
 
@@ -705,7 +740,7 @@
 	duration = 6 SECONDS
 
 /datum/status_effect/buff/campfire/tick()
-	if(owner.in_combat_until > world.time)
+	if(owner.is_in_combat())
 		return
 	if(HAS_TRAIT(owner, TRAIT_NOHEAL) || HAS_TRAIT(owner, TRAIT_IRONMAN))
 		return
@@ -719,7 +754,7 @@
 		owner.blood_volume = min(owner.blood_volume+healing_on_tick, BLOOD_VOLUME_OKAY)
 	var/list/wCount = owner.get_wounds()
 	if(length(wCount))
-		owner.heal_wounds(wound_heal, list(/datum/wound/slash, /datum/wound/puncture, /datum/wound/bite, /datum/wound/bruise, /datum/wound/dynamic, /datum/wound/dislocation))
+		owner.heal_wounds(wound_heal, list(/datum/wound/slash, /datum/wound/puncture, /datum/wound/bite, /datum/wound/bruise, /datum/wound/dynamic, /datum/wound/dislocation), excluded_types = list(/datum/wound/slash/incision))
 		owner.update_damage_overlays()
 	owner.adjustBruteLoss(-healing_on_tick, 0)
 	owner.adjustFireLoss(-healing_on_tick, 0)
@@ -855,18 +890,20 @@
 /datum/status_effect/buff/psyhealing/tick()
 	if(HAS_TRAIT(owner, TRAIT_NOHEAL) || HAS_TRAIT(owner, TRAIT_IRONMAN))
 		return
+	var/heal = healing_on_tick
 	if(HAS_TRAIT(owner, TRAIT_HALFHEAL))
-		healing_on_tick /= 2
+		heal /= 2
 	var/obj/effect/temp_visual/heal/H = new /obj/effect/temp_visual/psyheal_rogue(get_turf(owner))
 	H.color = "#d3d3d3"
+	owner.adjustOxyLoss(-heal * 2.25, 0)
 	var/list/wCount = owner.get_wounds()
-	if(wCount.len > 0)
-		owner.heal_wounds(healing_on_tick * 2.25)
-		owner.update_damage_overlays()
-	owner.adjustOxyLoss(-healing_on_tick, 0)
-	owner.adjustToxLoss(-healing_on_tick, 0)
-	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -healing_on_tick)
-	owner.adjustCloneLoss(-healing_on_tick, 0)
+	if(!wCount.len)
+		return
+	for(var/datum/wound/wound as anything in wCount)
+		if(wound.woundpain)
+			wound.woundpain = max(0, wound.woundpain - heal)
+	owner.heal_wounds(heal * 2.25, maxsev = WOUND_SEVERITY_MODERATE)
+	owner.update_damage_overlays()
 
 /datum/status_effect/buff/psyvived
 	id = "psyvived"
@@ -1252,9 +1289,9 @@
 	REMOVE_TRAIT(owner, TRAIT_NOMOOD, MAGIC_TRAIT)
 	//we now check for our removal message.
 	if(HAS_TRAIT(owner, TRAIT_NOMOOD))
-		to_chat(owner, span_warning("Zizo's vision leaves my mynd, the pain from the light receeds."))
+		to_chat(owner, span_warning("Zizo's vision leaves my mynd, the pain from the light recedes."))
 	else
-		to_chat(owner, span_warning("Zizo's vision leaves my mynd, the pain from the light receeds and I feel that vibrant feeling of emotion again."))
+		to_chat(owner, span_warning("Zizo's vision leaves my mynd, the pain from the light recedes and I feel that vibrant feeling of emotion again."))
 
 
 /datum/status_effect/buff/utilityrituos
@@ -1265,7 +1302,7 @@
 
 /atom/movable/screen/alert/status_effect/buff/utilityrituos
 	name = "Progressive Trance"
-	desc = "Zizo's mandate and her absolute truth reshapes my mynd, I learn unnaturally fast and my hands work wrydly fast."
+	desc = "Zizo's mandate and her absolute truth reshapes my mynd, I learn unnaturally fast and my hands work wyrdly fast."
 	icon_state = "rituos_exchange"
 
 
@@ -1413,7 +1450,7 @@
 
 /datum/status_effect/buff/lesserwolf/on_apply()
 	. = ..()
-	to_chat(owner, span_warning("I feel my leg muscles grow taut, my teeth sharp, I am embued with the power of a predator. Branches and brush reach out for my soul..."))
+	to_chat(owner, span_warning("I feel my leg muscles grow taut, my teeth sharp, I am imbued with the power of a predator. Branches and brush reach out for my soul..."))
 	ADD_TRAIT(owner, TRAIT_LONGSTRIDER, id)
 	ADD_TRAIT(owner, TRAIT_STRONGBITE, id)
 
@@ -1435,7 +1472,7 @@
 
 /datum/status_effect/buff/malumritual/on_apply()
 	. = ..()
-	to_chat(owner, span_warning("I feel Malum's persistance envelop me..."))
+	to_chat(owner, span_warning("I feel Malum's persistence envelop me..."))
 	ADD_TRAIT(owner, TRAIT_MALUMCHOSEN , id)
 
 /datum/status_effect/buff/malumritual/on_remove()
@@ -1610,7 +1647,7 @@
 	guard_disrupted()
 
 /datum/status_effect/buff/clash/proc/guard_swaphands()
-	guard_disrupted()
+	guard_disrupted_swaphand() // TA EDIT - ORIGINAL: guard_disrupted()
 
 /datum/status_effect/buff/clash/proc/apply_cooldown()
 	var/newcd = BASE_RCLICK_CD - owner.get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS)
@@ -1623,6 +1660,14 @@
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
 		H.bad_guard("My focus was disrupted!")
+
+// TA ADDITION START
+/datum/status_effect/buff/clash/proc/guard_disrupted_swaphand()
+	if(ishuman(owner))
+		var/mob/living/carbon/human/H = owner
+		H.bad_guard("My focus was disrupted!", FALSE, 26)
+
+// TA ADDITION END
 
 //We tried to cheese it. Generally reserved for egregious things, like attacking / casting while its active.
 /datum/status_effect/buff/clash/proc/guard_disrupted_cheesy()
@@ -1718,7 +1763,7 @@
 
 	var/protected_zone
 	var/obj/shield_origin
-	var/start_delay = 0.5 SECONDS
+	var/start_delay = 0.6 SECONDS
 	var/is_active = FALSE
 
 	mob_effect_dur = 9999 SECONDS	//It's a toggle, so we'll try to delete this manually when we can.
@@ -1881,7 +1926,9 @@
 	var/obj/IP = P
 	if(istype(P, /obj/projectile/bullet/reusable))
 		var/obj/projectile/bullet/reusable/RP = P	//This will ensure it gets dropped as an item first. Otherwise a non-reusable projectile will get poofed in a cloud of sparks.
-		IP = RP.handle_drop()
+		var/temp = RP.handle_drop()
+		if(temp)
+			IP = temp
 	if(check_zone(hit_zone) == protected_zone)
 		do_sparks(2, TRUE, get_turf(IP))
 		target.visible_message(span_warning("[target] blocks \the [IP]!"))
@@ -2009,7 +2056,7 @@
 
 /atom/movable/screen/alert/status_effect/buff/adrenaline_rush/psydon
 	name = "Endure"
-	desc = "I suffer in His light; my bleeding comes to a still."
+	desc = "I suffer in His light; my pain dulls and my bleeding slows."
 	icon_state = "adrrush"
 
 /datum/status_effect/buff/adrenaline_rush
@@ -2021,13 +2068,18 @@
 	effectedstats = list(STATKEY_WIL = 1)
 	var/adrenaline_stam = TRUE
 	var/blood_restore = 30
+	var/calmer_rush = FALSE
+	///Grants TRAIT_ADRENALINE_RUSH, which halts all bleeding and halves wound pain
+	var/rushtrait = TRUE
 
 /datum/status_effect/buff/adrenaline_rush/on_apply()
 	. = ..()
-	ADD_TRAIT(owner, TRAIT_ADRENALINE_RUSH, INNATE_TRAIT)
+	if(rushtrait)
+		ADD_TRAIT(owner, TRAIT_ADRENALINE_RUSH, INNATE_TRAIT)
 	var/mob/living/carbon/human/human = owner
 	if(istype(human))
-		human.playsound_local(get_turf(human), 'sound/misc/adrenaline_rush.ogg', 100, TRUE)
+		if(!calmer_rush)
+			human.playsound_local(get_turf(human), 'sound/misc/adrenaline_rush.ogg', 100, TRUE)
 		human.blood_volume = min((human.blood_volume + blood_restore), BLOOD_VOLUME_NORMAL)
 		if(adrenaline_stam)
 			human.stamina -= max((human.stamina - (human.max_stamina / 2)), 0)
@@ -2057,11 +2109,14 @@
 	effectedstats = list(STATKEY_CON = 3)
 
 /datum/status_effect/buff/adrenaline_rush/psydon
-	blood_restore = 0
 	alert_type = /atom/movable/screen/alert/status_effect/buff/adrenaline_rush/psydon
 	examine_text = "SUBJECTPRONOUN is enduring!"
 	duration = 15 SECONDS //This is on a 30 second cooldown miracle.
+	blood_restore = 0
 	adrenaline_stam = FALSE
+	calmer_rush = TRUE // stops the badumpbadump sound effect, given ENDURE already has its own.
+	rushtrait = FALSE
+	effectedstats = list(STATKEY_WIL = 3) // on pair with graggar, but WIL
 
 /datum/status_effect/buff/nocblessing
 	id = "nocblessing"
@@ -2074,6 +2129,17 @@
 	desc = "Gazing Noc helps me think."
 	icon_state = "buff"
 
+// Middling massage is given by masseurs without TRAIT_GOOD_MASSEUR. Placebo effect basically.
+/datum/status_effect/buff/middling_massage
+	id = "middlingmassage"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/middling_massage
+	duration = 30 MINUTES
+
+/atom/movable/screen/alert/status_effect/buff/middling_massage
+	name = "Decent Massage"
+	desc = "That massage worked the tension out of my muscles!"
+	icon_state = "buff"
+
 /datum/status_effect/buff/massage
 	id = "massage"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/massage
@@ -2082,7 +2148,7 @@
 
 /atom/movable/screen/alert/status_effect/buff/massage
 	name = "Massage"
-	desc = "My muscles feel relaxed"
+	desc = "My muscles feel relaxed!"
 	icon_state = "buff"
 
 /datum/status_effect/buff/goodmassage
@@ -2093,7 +2159,7 @@
 
 /atom/movable/screen/alert/status_effect/buff/goodmassage
 	name = "Good Massage"
-	desc = "My muscles feel relaxed and better than before"
+	desc = "My muscles feel relaxed and better than before!"
 	icon_state = "buff"
 
 /datum/status_effect/buff/greatmassage
@@ -2408,6 +2474,60 @@
 	REMOVE_TRAIT(owner, TRAIT_GRABIMMUNE, TRAIT_STATUS_EFFECT)
 	. = ..()
 
+/atom/movable/screen/alert/status_effect/buff/trackless
+	name = "Trackless"
+	desc = "I will leave no tracks."
+	icon = 'icons/mob/actions/gnollmiracles.dmi'
+	icon_state = "stalk"
+
+/datum/status_effect/buff/trackless
+	id = "trackless"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/trackless
+	duration = GNOLL_TRACKLESS_DURATION
+
+/datum/status_effect/buff/trackless/on_apply()
+	ADD_TRAIT(owner, TRAIT_TRACKLESS, TRAIT_STATUS_EFFECT)
+	. = ..()
+
+/datum/status_effect/buff/trackless/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_TRACKLESS, TRAIT_STATUS_EFFECT)
+	to_chat(owner, span_notice("My footsteps can be tracked again."))
+	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/relentless
+	name = "Relentless"
+	desc = "I will not be slowed down by ordinary wounds."
+	icon = 'icons/mob/actions/graggarmiracles.dmi'
+	icon_state = "vicious_roar"
+
+/datum/status_effect/buff/relentless
+	id = "relentless"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/relentless
+	duration = GNOLL_RELENTLESS_DURATION
+
+/datum/status_effect/buff/relentless/on_apply()
+	ADD_TRAIT(owner, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_STATUS_EFFECT)
+	owner.updatehealth()
+	. = ..()
+
+/datum/status_effect/buff/relentless/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_STATUS_EFFECT)
+	owner.updatehealth()
+	to_chat(owner, span_notice("Ordinary wounds slow me again."))
+	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/pack_tactics
+	name = "Pack Tactics"
+	desc = "Together in a pack, we stands stronger."
+	icon = 'icons/mob/actions/graggarmiracles.dmi'
+	icon_state = "vicious_roar"
+
+/datum/status_effect/buff/pack_tactics
+	id = "pack_tactics"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/pack_tactics
+	effectedstats = list(STATKEY_STR = 1)
+	duration = GNOLL_PACK_TACTICS_DURATION
+
 /atom/movable/screen/alert/status_effect/buff/phase
 	name = "Phase"
 	desc = "I'm slipping between the realms!"
@@ -2530,6 +2650,41 @@
 	. = ..()
 	to_chat(owner, span_warning("Not yet, not here... your search continues."))
 
+// TA EDIT START - escalating buffs on bleed out tied to TRAIT_HAROFENGI
+/atom/movable/screen/alert/status_effect/buff/harofengi_t1
+	name = "Harðfengi smoulders"
+	desc = "Stay your ground!"
+	icon_state = "buff"
+
+/atom/movable/screen/alert/status_effect/buff/harofengi_t2
+	name = "Harðfengi surges"
+	desc = "Face the storm!"
+	icon_state = "buff"
+
+/atom/movable/screen/alert/status_effect/buff/harofengi_t3
+	name = "Harðfengi ascendant"
+	desc = "BRING THEM DOWN!"
+	icon_state = "buff"
+
+/datum/status_effect/buff/harofengi_t1
+	id = "harofengi_t1"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/harofengi_t1
+	effectedstats = list(STATKEY_CON = 3, STATKEY_WIL = 1)
+	duration = -1
+
+/datum/status_effect/buff/harofengi_t2
+	id = "harofengi_t2"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/harofengi_t2
+	effectedstats = list(STATKEY_STR = 1, STATKEY_SPD = 2, STATKEY_CON = 4)
+	duration = -1
+
+/datum/status_effect/buff/harofengi_t3
+	id = "harofengi_t3"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/harofengi_t3
+	effectedstats = list(STATKEY_STR = 4, STATKEY_SPD = 5, STATKEY_CON = 6)
+	duration = -1
+// TA EDIT END
+
 /datum/status_effect/buff/stagehands_silence
 	id = "Stagehand"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/stagehands_silence
@@ -2541,7 +2696,7 @@
 
 
 /atom/movable/screen/alert/status_effect/buff/stagehands_silence
-	name = "Stangehand's Silence"
+	name = "Stagehand's Silence"
 	desc = "The slow quicken. My footsteps are quiet and I can move faster while sneaking."
 
 /datum/status_effect/buff/stagehands_silence/on_apply()
@@ -2622,7 +2777,7 @@
 
 /atom/movable/screen/alert/status_effect/buff/artificerstr
 	name = "Artificer Athletic"
-	desc = "This armor fills me with atheletic power and strength."
+	desc = "This armor fills me with athletic power and strength."
 	icon_state = "buff"
 
 //construct buffing
@@ -2932,7 +3087,7 @@
 
 /datum/status_effect/buff/overclock/on_apply()
 	. = ..()
-	to_chat(owner, span_warning("The interals of my prosthetics wind up faster, vibrating as they work harder for a little while."))
+	to_chat(owner, span_warning("The internals of my prosthetics wind up faster, vibrating as they work harder for a little while."))
 
 /datum/status_effect/buff/overclock/on_remove()
 	. = ..()

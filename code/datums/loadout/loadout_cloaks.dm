@@ -151,17 +151,17 @@
 
 /datum/loadout_item/cloakgoldenorder
 	name = "Cloak, Golden Order"
-	path = /obj/item/clothing/cloak/cape/inquisitorgold
+	path = /obj/item/clothing/cloak/cape/puritan/gold
 	sort_category = "Cloaks"
 
 /datum/loadout_item/cloaksilverorder
 	name = "Cloak, Silver Order"
-	path = /obj/item/clothing/cloak/cape/inquisitorsilver
+	path = /obj/item/clothing/cloak/cape/puritan/silver
 	sort_category = "Cloaks"
 
 /datum/loadout_item/surcoatheavy
 	name = "Surcoat, Overvestments"
-	path = /obj/item/clothing/cloak/tabard/stabard/crusader/heavy
+	path = /obj/item/clothing/cloak/tabard/stabard/overvestments
 	sort_category = "Cloaks"
 
 /datum/loadout_item/surcoatgoldenorder
@@ -192,6 +192,11 @@
 /datum/loadout_item/surcoatsilverorderuni
 	name = "Surcoat, Silver Order, Undivided"
 	path = /obj/item/clothing/cloak/tabard/stabard/crusader/t/undivided
+	sort_category = "Cloaks"
+
+/datum/loadout_item/frayedcloak
+	name = "Frayed Cloak"
+	path = /obj/item/clothing/cloak/templar/astratancleric/grey
 	sort_category = "Cloaks"
 
 /datum/loadout_item/scaledcloak
@@ -230,13 +235,18 @@
 	sort_category = "Cloaks"
 
 /datum/loadout_item/ranger_cloak_gray
-	name = "Ranger Cloak, Neutral Gray"
+	name = "Ranger Cloak, Cloudy Gray"
 	path = /obj/item/clothing/cloak/rangercloak/gray
 	sort_category = "Cloaks"
 
 /datum/loadout_item/duelistscloak
 	name = "Duelist's Cape"
 	path = /obj/item/clothing/cloak/half/duelcape
+	sort_category = "Cloaks"
+
+/datum/loadout_item/duelistscloak_alt
+	name = "Duelist's Cape, Alternate"
+	path = /obj/item/clothing/cloak/half/duelcape_alt
 	sort_category = "Cloaks"
 
 /datum/loadout_item/toga
@@ -248,5 +258,17 @@
 	name = "Toga, Dress"
 	path = /obj/item/clothing/cloak/tabard/toga/dress
 	sort_category = "Cloaks"
+
+/datum/loadout_item/gronncoat
+	name = "Snowcloak"
+	path = /obj/item/clothing/suit/roguetown/armor/longcoat/snowcoat
+	sort_category = "Cloaks"
+	cost = 2
+
+/datum/loadout_item/gronndress
+	name = "Snowdress"
+	path = /obj/item/clothing/suit/roguetown/armor/longcoat/snowdress
+	sort_category = "Cloaks"
+	cost = 2
 
 */

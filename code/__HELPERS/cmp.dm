@@ -13,6 +13,9 @@
 /proc/cmp_name_asc(atom/a, atom/b)
 	return sorttext(b.name, a.name)
 
+/proc/cmp_init_name_asc(atom/a, atom/b)
+	return sorttext(initial(b.name), initial(a.name))
+
 /proc/cmp_name_dsc(atom/a, atom/b)
 	return sorttext(a.name, b.name)
 
@@ -91,6 +94,9 @@ GLOBAL_VAR_INIT(cmp_field, "name")
 		return A.plane - B.plane
 	else
 		return A.layer - B.layer
+
+/proc/cmp_atom_pixel_y_dsc(atom/A, atom/B)
+	return B.pixel_y - A.pixel_y
 
 /proc/cmp_job_display_asc(datum/job/A, datum/job/B)
 	return A.display_order - B.display_order

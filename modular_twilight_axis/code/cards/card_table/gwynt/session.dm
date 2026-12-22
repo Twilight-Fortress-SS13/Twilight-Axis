@@ -697,9 +697,9 @@
 	var/highest = 0
 	for(var/datum/ccg_played_card/played in board[enemy][CCG_ROW_INFANTRY])
 		var/datum/ccg_card/card = ccg_card(played.card_id)
+		row_total += played.current_power
 		if(card?.hero)
 			continue
-		row_total += played.current_power
 		highest = max(highest, played.current_power)
 	if(row_total < 10 || highest <= 0)
 		return
@@ -731,12 +731,15 @@
 					if(!card?.hero)
 						destroy_played_card(side, row, played)
 
-/datum/ccg_match/proc/destroy_played_card(side, row, datum/ccg_played_card/played)
+/datum/ccg_match/proc/destroy_played_card(side, row, datum/ccg_played_card/played, summon_next_round = FALSE)
 	board[side][row] -= played
 	discarded[side] += played.card_id
 	var/datum/ccg_card/card = ccg_card(played.card_id)
 	if(card?.effect == CCG_EFFECT_AVENGER && card.avenger_card && ccg_card(card.avenger_card))
-		add_played_card(side, row, card.avenger_card, played.owner_side)
+		if(summon_next_round)
+			carryover_cards[side] += card.avenger_card
+		else
+			add_played_card(side, row, card.avenger_card, played.owner_side)
 
 /datum/ccg_match/proc/remove_last_played(side, row)
 	var/list/row_cards = board[side][row]
@@ -827,8 +830,8 @@
 				var/final_bond_count = bond_counts[played.card_id]
 				if(card.effect == CCG_EFFECT_BOND && final_bond_count > 1 && !card.hero)
 					value *= final_bond_count
-				if(card.effect != CCG_EFFECT_MORALE && !card.hero)
-					value += morale
+				if(!card.hero)
+					value += morale - (card.effect == CCG_EFFECT_MORALE ? 1 : 0)
 				if(horn && !card.hero)
 					value *= 2
 				played.current_power = value
@@ -879,11 +882,17 @@
 		var/list/carryover_for_side = carryover_cards[side] || list()
 		var/list/side_carryover = carryover_for_side.Copy()
 		for(var/row in list(CCG_ROW_INFANTRY, CCG_ROW_ARCHERS, CCG_ROW_SIEGE))
-			for(var/datum/ccg_played_card/played in board[side][row])
+			var/list/board_row = board[side][row]
+			var/list/row_cards = board_row.Copy()
+			for(var/datum/ccg_played_card/played in row_cards)
 				if(played.card_id in side_carryover)
 					side_carryover -= played.card_id
 					continue
-				discarded[side] += played.card_id
+				var/datum/ccg_card/card = ccg_card(played.card_id)
+				if(card?.effect == CCG_EFFECT_AVENGER)
+					destroy_played_card(side, row, played, TRUE)
+				else
+					discarded[side] += played.card_id
 	for(var/datum/ccg_played_card/played in weather_board)
 		discarded[played.owner_side] += played.card_id
 	for(var/side in list(CCG_SIDE_ONE, CCG_SIDE_TWO))

@@ -121,9 +121,9 @@
 	H.visible_message(span_danger("<b>[H] launches toward [preferred_target] with storming intent!</b>"))
 
 	var/old_pass = H.pass_flags
-	var/old_throwing = H.throwing
+	var/datum/thrownthing/leap = new(H, thrower = H)
 	H.pass_flags |= PASSMOB
-	H.throwing = TRUE
+	H.throwing = leap
 	var/prev_pixel_z = H.pixel_z
 
 	animate(H, pixel_z = prev_pixel_z + 18, time = 1, easing = EASE_OUT)
@@ -165,7 +165,7 @@
 	animate(transform = prev_transform, time = 2)
 
 	H.pass_flags = old_pass
-	H.throwing = old_throwing
+	qdel(leap)
 
 	if(!hit_target && get_dist(H, preferred_target) <= 1)
 		hit_target = preferred_target
@@ -187,6 +187,23 @@
 		oraora_lame(H, hit_target)
 	StartCooldown(get_adjusted_cooldown())
 	return TRUE
+
+/datum/action/cooldown/spell/storm_of_psydon/proc/dash_reaches(atom/target)
+	var/turf/current = get_turf(owner)
+	var/turf/goal = get_turf(target)
+	if(!current || !goal || current.z != goal.z)
+		return FALSE
+	for(var/i in 1 to dash_range)
+		if(get_dist(current, goal) <= 1)
+			return TRUE
+		var/turf/next = get_step(current, get_dir(current, goal))
+		if(!next || next.density)
+			return FALSE
+		for(var/obj/structure/S in next.contents)
+			if(S.density && !S.climbable)
+				return FALSE
+		current = next
+	return get_dist(current, goal) <= 1
 
 /datum/action/cooldown/spell/storm_of_psydon/proc/release_momentum(mob/living/carbon/human/H, datum/status_effect/buff/arcyne_momentum/M, stacks)
 	if(M)

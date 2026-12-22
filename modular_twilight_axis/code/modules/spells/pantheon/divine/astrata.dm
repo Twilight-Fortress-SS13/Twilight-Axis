@@ -99,8 +99,11 @@
 	spell_tier = CLERIC_T0
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	var/spell_mode = IGNITION_MODE_FIRE
-	var/labels = list("IGNITE", "FOCUS", "STRIKE")
+	modes = list(
+		list("name" = "Ignite", "tag" = "IGNITE", "color" = GLOW_COLOR_FIRE, "maptext_x" = 5),
+		list("name" = "Focus", "tag" = "FOCUS", "color" = "#ff6a3d", "maptext_x" = 5),
+		list("name" = "Solar Strike", "tag" = "STRIKE", "color" = "#ff6a3d", "maptext_x" = 5),
+	)
 
 /datum/action/cooldown/spell/TAignition/proc/get_available_spell_tier(mob/living/carbon/caster)
 	var/applied_spell_tier = spell_tier
@@ -109,27 +112,6 @@
 		if(human_caster.devotion)
 			applied_spell_tier = max(applied_spell_tier, human_caster.devotion.level)
 	return applied_spell_tier
-
-/datum/action/cooldown/spell/TAignition/toggle_alt_mode(mob/user)
-	spell_mode = (spell_mode % IGNITION_MODE_SOLARSTRIKE) + 1
-	get_available_spell_tier()
-	update_mode_maptext()
-	return TRUE
-
-/datum/action/cooldown/spell/TAignition/proc/update_mode_maptext()
-	var/label_color = (spell_mode == IGNITION_MODE_FIRE) ? GLOW_COLOR_FIRE : "#ff6a3d"
-	for(var/datum/hud/hud as anything in viewers)
-		var/atom/movable/screen/movable/action_button/B = viewers[hud]
-		var/atom/movable/screen/arc_maptext_holder/holder
-		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
-			holder = existing
-			break
-		if(!holder)
-			holder = new(B)
-			B.vis_contents.Add(holder)
-		holder.maptext = MAPTEXT(labels[spell_mode])
-		holder.maptext_x = 5
-		holder.color = label_color
 
 /datum/action/cooldown/spell/TAignition/cast(atom/cast_on, mob/user = usr, applied_spell_tier)
 	..()
@@ -142,7 +124,7 @@
 		var/skill_user = user.get_skill_level(associated_skill)
 		var/damage_final = 15*skill_user+30
 		var/def_zone = user.zone_selected
-		if(spell_mode == IGNITION_MODE_FIRE)
+		if(current_mode == IGNITION_MODE_FIRE)
 			if(!L)
 				return FALSE
 			if(L.anti_magic_check(TRUE, TRUE))
@@ -158,14 +140,14 @@
 					firebust = 10
 					L.apply_status_effect(/datum/status_effect/debuff/staggered, 6 SECONDS)
 					L.apply_status_effect(/datum/status_effect/debuff/exposed, 6 SECONDS)
-					L.Slowdown(6)
+					L.apply_status_effect(/datum/status_effect/debuff/slowed, 6)
 					L.OffBalance(1 SECONDS)
 					L.Immobilize(1 SECONDS)
 				L.adjust_fire_stacks(firebust, /datum/status_effect/fire_handler/fire_stacks/divine)
 				L.ignite_mob()
 			if(!L.mind || istype(L, /mob/living/simple_animal)) //Firestacks not effective VS carbon-AL enemy. Simple mobs don't take fire damage.
 				L.adjustFireLoss(10*(firebust*(user.get_skill_level(associated_skill) - 1))) //10 * skill-1. Legendary cast take 50 burn damage for non-minded creatures.
-		if(spell_mode == IGNITION_MODE_FOCUS)
+		if(current_mode == IGNITION_MODE_FOCUS)
 			if(applied_spell_tier <= CLERIC_T0)
 				to_chat(user, span_warning("You not skilled for use that form of this miracle!"))
 				return FALSE
@@ -182,7 +164,7 @@
 				L.apply_damage(damage_final, BURN, def_zone, 0)
 				L.ignite_mob()
 			apply_focus_stack(L, 1, def_zone)
-		if(spell_mode == IGNITION_MODE_SOLARSTRIKE)
+		if(current_mode == IGNITION_MODE_SOLARSTRIKE)
 			if(applied_spell_tier <= CLERIC_T2)
 				to_chat(user, span_warning("You not skilled for use that form of this miracle!"))
 				return FALSE
@@ -258,17 +240,36 @@
 	/// Amount of PQ gained for reviving people
 	var/revive_pq = PQ_GAIN_REVIVE
 
-/obj/effect/proc_holder/spell/invoked/TArevive/start_recharge()
-	var/old_recharge = recharge_time
+/obj/effect/proc_holder/spell/invoked/TArevive/proc/get_display_desc(mob/user)
+	. = desc
+	var/mob/living/caster = isliving(user) ? user : null
+	if(caster?.patron?.type != /datum/patron/divine/astrata)
+		return
+	if(GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "revival"))
+		. += "<br>" + span_honeyyellow("<b>Воскрешение I:</b> Священные символы поблизости больше не вспыхивают.") // TA EDIT
+	if(GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "revival_2"))
+		. += "<br>" + span_honeyyellow("<b>Воскрешение II:</b> Перезарядка сокращена вдвое.") // TA EDIT
+
+/obj/effect/proc_holder/spell/invoked/TArevive/calculate_cooldown(mob/living/user)
 	// Because the cooldown for anastasis is so incredibly low, not having tech impacts them more heavily than other faiths
 	var/tech_resurrection_modifier = SSchimeric_tech.get_resurrection_multiplier()
+	. = initial(recharge_time)
 	if(tech_resurrection_modifier > 1)
-		recharge_time = initial(recharge_time) * (tech_resurrection_modifier * 1.25)
-	else
-		recharge_time = initial(recharge_time)
-	if(charge_counter >= old_recharge && old_recharge > 0)
-		charge_counter = recharge_time
-	. = ..()
+		. *= tech_resurrection_modifier * 1.25
+	if(user?.patron?.type == /datum/patron/divine/astrata && GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival_2"))
+		. *= 0.5
+
+/obj/effect/proc_holder/spell/invoked/TArevive/get_cooldown_breakdown(mob/living/user)
+	var/list/breakdown = list()
+	var/base = initial(recharge_time)
+	var/tech_resurrection_modifier = SSchimeric_tech.get_resurrection_multiplier()
+	var/adjusted = base
+	if(tech_resurrection_modifier > 1)
+		adjusted *= tech_resurrection_modifier * 1.25
+		breakdown += span_smallred("	Влияние Химерического Сердца: +[DisplayTimeText(adjusted - base)]")
+	if(user?.patron?.type == /datum/patron/divine/astrata && GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival_2"))
+		breakdown += span_smallgreen("	Воскрешение II: -[DisplayTimeText(adjusted / 2)]")
+	return breakdown
 
 /obj/effect/proc_holder/spell/invoked/TArevive/cast(list/targets, mob/living/user)
 	..()
@@ -285,8 +286,9 @@
 		to_chat(user, span_warning("Let there be light."))
 		revert_cast()
 		return FALSE
-	for(var/obj/structure/fluff/psycross/S in oview(5, user))
-		S.AOE_flash(user, range = 8)
+	if(user.patron?.type != /datum/patron/divine/astrata || !GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival"))
+		for(var/obj/structure/fluff/psycross/S in oview(5, user))
+			S.AOE_flash(user, range = 8)
 	if(target.mob_biotypes & MOB_UNDEAD) //positive energy harms the undead
 		if(alert(user, "[target]'s body rattles and seizes under the divine force. This will likely unmake them permanently. Continue?", "Divine Revival", "PURGE THE UNCLEAN!", "Stop") != "PURGE THE UNCLEAN!")
 			to_chat(user, span_notice("You halt the rite before the divine force can fully take hold."))
@@ -296,7 +298,8 @@
 		playsound(target.loc, 'sound/magic/churn.ogg', 100, TRUE)
 		target.dust()
 		return TRUE
-	if(alert(target, "They are calling for you. Are you ready?", "Revival", "I need to wake up", "Don't let me go") != "I need to wake up")
+	var/mob/dead/observer/underworld_spirit = target.get_spirit()
+	if(alert(underworld_spirit || target, "They are calling for you. Are you ready?", "Revival", "I need to wake up", "Don't let me go") != "I need to wake up")
 		target.visible_message(span_notice("Nothing happens. They are not being let go."))
 		return FALSE
 	target.adjustOxyLoss(-target.getOxyLoss()) //Ye Olde CPR
@@ -305,15 +308,13 @@
 		revert_cast()
 		return FALSE
 
-	var/mob/living/carbon/spirit/underworld_spirit = target.get_spirit()
 	//GET OVER HERE!
-	if(underworld_spirit)
-		var/mob/dead/observer/ghost = underworld_spirit.ghostize()
-		qdel(underworld_spirit)
-		ghost.mind.transfer_to(target, TRUE)
 	target.grab_ghost(force = TRUE) // even suicides
 	target.emote("breathgasp")
 	target.Jitter(100)
+	if(target.mind && user.patron?.type == /datum/patron/divine/astrata && !target.mind.church_sunblessed_favor_given)
+		target.mind.church_sunblessed_favor_given = TRUE
+		GLOB.church_favor.earn(25, "ASTRATA - SUNBLESSED REVIVAL")
 	record_round_statistic(STATS_ASTRATA_REVIVALS)
 	target.update_body()
 	target.visible_message(span_notice("[target] is revived by holy light!"), span_green("I awake from the void."))

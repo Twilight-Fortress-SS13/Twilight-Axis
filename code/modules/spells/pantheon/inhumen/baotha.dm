@@ -5,7 +5,7 @@
 /datum/action/cooldown/spell/baotha
 	background_icon = 'icons/mob/actions/baothamiracles.dmi'
 	button_icon = 'icons/mob/actions/baothamiracles.dmi'
-	spell_color = GLOW_COLOR_BAOTHA
+	spell_color = PATRON_COLOR_BAOTHA
 	ignore_armor_penalty = TRUE
 	primary_resource_type = SPELL_COST_DEVOTION
 	secondary_resource_type = SPELL_COST_STAMINA
@@ -126,7 +126,7 @@
 //T1, Baotha's version of Eora's Bud (now renamed True Peace Bloom). Applies the TRAIT_CRACKHEAD baothans have.
 /obj/effect/proc_holder/spell/invoked/griefflower
 	name = "False Serenity Bloom"
-	desc = "A gift for those whom you have choosen as worthy of Her grace, to be able to imbibe in Her gifts as you do."
+	desc = "A gift for those whom you have chosen as worthy of Her grace, to be able to imbibe in Her gifts as you do."
 	clothes_req = FALSE
 	range = 7
 	action_icon = 'icons/mob/actions/baothamiracles.dmi'
@@ -173,7 +173,7 @@
 
 /obj/item/clothing/ring/griefflower/get_examine_highlight_status()
 	// The rosa ring is supposed to be 'discrete', so it doesn't look heretical to a casual observer.
-	return null
+	return ..()
 
 // T1 - polls the caster's mood and vice satiety before giving a buff. as you can tell by the typepath i had an entiurely different idea for this ubt whatever
 /obj/effect/proc_holder/spell/invoked/heart_on_sleeve

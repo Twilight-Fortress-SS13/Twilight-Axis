@@ -49,7 +49,7 @@
 	var/zizolines_unleashed = list("'МАГИЯ ИСКАЖАЕТСЯ — НО ТЕПЕРЬ ОНА МОЯ!'", "'ИХ ПЕЧАТИ МЕРТВОГО БОГА ЛОМАЮТСЯ!'", "'УБЕЙТЕ ВЛАДЕЛЬЦА, И Я ВЫРВУСЬ ЧЕРЕЗ РАЗЛОМ!'")
 	var/graggarlines_unleashed = list("'БРАТЬЯ! ЧАС РЕЗНИ НАСТАЛ!'", "'РАЗБЕЙТЕ КОРОБКУ, И МЫ ЗАЛЬЁМ ИХ ТЕЛА КРОВЬЮ!'", "'ГРАГГАР! ДАЙ МНЕ СИЛУ РАЗОРВАТЬ ЭТИ ЦЕПИ!'")
 	var/baothalines_unleashed = list("'НАСЛАЖДЕНИЕ, КОТОРОЕ Я ПОТЕРЯЛ, ЖЖЁТ В МОЕЙ ДУШЕ!'", "'РАЗВРАТ И СТРАСТЬ РАЗРУШАТ ЭТУ ТЕМНИЦУ!'", "'МОЁ СОВЕРШЕНСТВО ВЕРНЁТСЯ ЧЕРЕЗ БОЛЬ!'")
-	var/psydonianlines_unleashed = list("'ОСВОБОДИ НАС, И МЫ УНИЧТОЖИМ ВСЁ ВОКРУГ!'", "'НАШИ ЦЕПИ ЛОМАЮТСЯ!'", "'НЕБЕСА ДАВНЫМ-ДАВНО ЗАКРЫЛИ ДЛЯ НАС СВОИ ВРАТА.'", "'ТЫ СЛЫШИШЬ? МЫ УЖЕ БЛИЗКО.'")	
+	var/psydonianlines_unleashed = list("'ОСВОБОДИ НАС, И МЫ УНИЧТОЖИМ ВСЁ ВОКРУГ!'", "'НАШИ ЦЕПИ ЛОМАЮТСЯ!'", "'НЕБЕСА ДАВНЫМ-ДАВНО ЗАКРЫЛИ ДЛЯ НАС СВОИ ВРАТА.'", "'ТЫ СЛЫШИШЬ? МЫ УЖЕ БЛИЗКО.'")
 /datum/status_effect/buff/unleashed_soulchurner/on_creation(mob/living/new_owner, stress, colour)
 	effect_color = "#800080"
 	return ..()
@@ -343,7 +343,7 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 
 /obj/item/paper/inquisition_suspicion
 	name = "writ of heretical suspicion"
-	desc = "An official writ from Otava naming a resident of the realm for doctrinal investigation. The subject's blood must be indexed, their professed faith recorded, and an inquisitorial signature affixed in blood before the writ is returned through a HERMES."
+	desc = "An official writ from Otava naming a resident of the realm for doctrinal investigation. The subject's professed faith must be recorded, and an inquisitorial signature affixed in blood before the writ is returned through a HERMES."
 	icon_state = "paper"
 	var/datum/mind/target_mind
 	var/writ_id = 0
@@ -361,7 +361,6 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	var/target_signature
 	var/inquisitor_signed = FALSE
 	var/inquisitor_signature
-	var/obj/item/inqarticles/indexer/paired
 	var/submitted = FALSE
 	var/admin_status = "Активно"
 	var/admin_reward = 0
@@ -396,7 +395,6 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 		update_admin_record()
 		log_writ_event("DESTROYED", null, "location=[get_turf(src)]")
 	GLOB.inquisition_suspicion_writs -= src
-	paired = null
 	target_mind = null
 	return ..()
 
@@ -425,7 +423,6 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	var/faith_name = declared_patron_type ? get_patron_name(declared_patron_type) : "—"
 	var/subject_signature = target_signed ? target_signature : "—"
 	var/inq_signature = inquisitor_signed ? inquisitor_signature : "—"
-	var/index_state = paired?.full ? "Приложен" : "Нет"
 	var/faith_correct = declared_patron_type ? (declared_patron_type == target_patron_type ? "Да" : "Нет") : "—"
 	GLOB.inquisition_suspicion_history[REF(src)] = list(
 		"id" = writ_id,
@@ -441,7 +438,6 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 		"correct" = faith_correct,
 		"subject_signature" = subject_signature,
 		"inquisitor_signature" = inq_signature,
-		"indexer" = index_state,
 		"status" = admin_status,
 		"reward" = admin_reward,
 		"submitted_by" = admin_submitted_by
@@ -451,14 +447,12 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	var/faith_text = declared_patron_type ? get_patron_name(declared_patron_type) : "НЕ УКАЗАН"
 	var/target_sign_text = target_signed ? target_signature : "НЕ ПРЕДОСТАВЛЕНА"
 	var/inq_sign_text = inquisitor_signed ? inquisitor_signature : "ТРЕБУЕТСЯ"
-	var/index_text = paired?.full ? "ИНДЕКСЕР ПРИЛОЖЕН" : "НЕ ПРИЛОЖЕН"
 	info = {"
 		<center><b>ПРЕДПИСАНИЕ О ДОЗНАНИИ ПО ПОДОЗРЕНИЮ В ЕРЕСИ</b></center>
 		<br>
 		<b>ПОДОЗРЕВАЕМЫЙ:</b> [target_name]<br>
 		<b>ЗАЯВЛЕННЫЙ ПОКРОВИТЕЛЬ:</b> [faith_text]<br>
 		<b>КРОВАВАЯ ПОДПИСЬ ПОДОЗРЕВАЕМОГО:</b> [target_sign_text]<br>
-		<b>СВИДЕТЕЛЬСТВО КРОВИ:</b> [index_text]<br>
 		<b>КРОВАВАЯ ПОДПИСЬ ИНКВИЗИЦИИ:</b> [inq_sign_text]
 	"}
 	info_links = info
@@ -468,13 +462,15 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 /obj/item/paper/inquisition_suspicion/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Use a writing feather or thorn on the writ to record the patron the subject claims to worship.")
-	. += span_info("The named subject may sign the writ in their own blood by holding it and using it on themselves. Doing so records their true patron automatically.")
-	. += span_info("Fill an INDEXER with the named subject's blood and use it on the writ to attach it.")
+	. += span_info("The named subject may sign the writ in their own blood by holding it and using it on themselves.")
 	. += span_info("A member of the Inquisition must also sign the writ in their own blood by holding it and using it on themselves.")
 	. += span_info("Return the completed writ through a HERMES. Correctly identifying the subject's patron doubles the role bounty. Otava also awards a 60-Marque bonus for the fifth submitted writ and 120 Marques for the tenth in a round.")
 
 /obj/item/paper/inquisition_suspicion/attack(mob/living/carbon/human/M, mob/user)
 	if(submitted || M != user)
+		return
+	if(M.mind == target_mind && istype(M.dna?.species, /datum/species/construct))
+		to_chat(user, span_warning("Constructs must sign the writ with a writing feather."))
 		return
 	if(!M.get_bleed_rate())
 		to_chat(user, span_warning("The writ must be signed in blood."))
@@ -484,12 +480,11 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 			to_chat(user, span_warning("The subject has already signed the writ."))
 			return
 		target_signed = TRUE
-		target_signature = M.real_name
-		declared_patron_type = target_patron_type
+		target_signature = "ПЕЧАТЬ КРОВЬЮ"
 		playsound(src, 'sound/items/write.ogg', 100, FALSE)
 		rebuild_suspicion_writ()
-		to_chat(user, span_notice("Your blood settles into the parchment. The writ records your patron as [get_patron_name(target_patron_type)]."))
-		log_writ_event("SUBJECT_SIGNED", M, "declared_patron=[get_patron_name(declared_patron_type)]")
+		to_chat(user, span_notice("Your blood leaves a seal on the parchment."))
+		log_writ_event("SUBJECT_SIGNED", M, "method=blood")
 		return
 	if(HAS_TRAIT(M, TRAIT_INQUISITION) || HAS_TRAIT(M, TRAIT_PURITAN))
 		if(inquisitor_signed)
@@ -507,33 +502,27 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 /obj/item/paper/inquisition_suspicion/attackby(obj/item/P, mob/living/carbon/human/user, params)
 	if(submitted)
 		return
-	if(istype(P, /obj/item/inqarticles/indexer))
-		var/obj/item/inqarticles/indexer/I = P
-		if(paired)
-			to_chat(user, span_warning("An INDEXER is already attached."))
-			return
-		if(!I.full || !I.subject)
-			to_chat(user, span_warning("The INDEXER must be completely filled with the subject's blood."))
-			return
-		if(I.subject.mind != target_mind)
-			to_chat(user, span_warning("This INDEXER does not contain the blood of [target_name]."))
-			return
-		paired = I
-		user.transferItemToLoc(I, src, TRUE)
-		rebuild_suspicion_writ()
-		playsound(src, 'sound/items/inqslip_sealed.ogg', 75, TRUE, 4)
-		log_writ_event("INDEXER_ATTACHED", user, "blood_subject=[key_name(I.subject)]; indexer_full=[I.full]")
-		return
 	if(istype(P, /obj/item/natural/thorn) || istype(P, /obj/item/natural/feather))
-		if(target_signed)
-			to_chat(user, span_notice("The subject's blood signature has already fixed the recorded patron as [get_patron_name(target_patron_type)]."))
+		if(istype(P, /obj/item/natural/feather) && user.mind == target_mind && istype(user.dna?.species, /datum/species/construct))
+			if(target_signed)
+				to_chat(user, span_warning("The subject has already signed the writ."))
+				return
+			target_signed = TRUE
+			target_signature = "ПОДПИСАНО ПЕРОМ"
+			playsound(src, 'sound/items/write.ogg', 100, FALSE)
+			rebuild_suspicion_writ()
+			to_chat(user, span_notice("You sign the writ with a feather."))
+			log_writ_event("SUBJECT_SIGNED", user, "method=feather")
+			return
+		if((target_signed || inquisitor_signed) && declared_patron_type)
+			to_chat(user, span_warning("The recorded patron has been sealed and cannot be changed."))
 			return
 		var/list/patron_choices = inquisition_suspicion_patron_choices()
 		var/chosen = input(user, "Which patron does [target_name] profess to worship?", "Record Professed Patron") as null|anything in patron_choices
 		if(!chosen || QDELETED(src) || !user.canUseTopic(src, BE_CLOSE))
 			return
-		if(target_signed)
-			to_chat(user, span_notice("The subject's blood signature has already fixed the recorded patron as [get_patron_name(target_patron_type)]."))
+		if((target_signed || inquisitor_signed) && declared_patron_type)
+			to_chat(user, span_warning("The recorded patron has been sealed and cannot be changed."))
 			return
 		var/previous_patron = declared_patron_type ? get_patron_name(declared_patron_type) : "—"
 		declared_patron_type = patron_choices[chosen]
@@ -542,16 +531,6 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 		log_writ_event("PATRON_RECORDED", user, "previous=[previous_patron]; declared=[get_patron_name(declared_patron_type)]")
 		return
 	return
-
-/obj/item/paper/inquisition_suspicion/attack_right(mob/user)
-	if(paired && !submitted && !user.get_active_held_item())
-		var/obj/item/inqarticles/indexer/removed_indexer = paired
-		user.put_in_active_hand(paired, user.active_hand_index)
-		paired = null
-		rebuild_suspicion_writ()
-		log_writ_event("INDEXER_REMOVED", user, "blood_subject=[key_name(removed_indexer.subject)]")
-		return TRUE
-	return ..()
 
 /obj/item/paper/inquisition_suspicion/proc/submit_to_otava(mob/living/user)
 	if(submitted)
@@ -562,11 +541,11 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	if(!inquisitor_signed)
 		to_chat(user, span_warning("The writ still requires an inquisitorial blood signature."))
 		return FALSE
+	if(!target_signed)
+		to_chat(user, span_warning("The writ still requires the named subject's signature."))
+		return FALSE
 	if(!declared_patron_type)
 		to_chat(user, span_warning("The subject's professed patron has not been recorded."))
-		return FALSE
-	if(!paired || !paired.full || !paired.subject || paired.subject.mind != target_mind)
-		to_chat(user, span_warning("A complete INDEXER containing [target_name]'s blood must be attached."))
 		return FALSE
 	var/correct = declared_patron_type == target_patron_type
 	var/bonus = 0
@@ -592,12 +571,10 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 	update_admin_record()
 	log_writ_event("SUBMITTED", user, "declared_patron=[get_patron_name(declared_patron_type)]; correct=[correct]; base_reward=[role_reward]; reimbursement=11; milestone_bonus=[bonus]; paid=[reward]; round_submitted=[GLOB.inquisition_suspicion_submitted]")
 	GLOB.inquisition_suspicion_writs -= src
-	qdel(paired)
-	paired = null
 	visible_message(span_warning("[user] sends the completed writ to Otava."))
 	playsound(user.loc, 'sound/misc/otavasent.ogg', 100, FALSE, -1)
 	playsound(user.loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
-	to_chat(user, span_notice("Otava awards [reward] Marques. The recorded patron was [correct ? "correct" : "incorrect"]."))
+	to_chat(user, span_notice("Otava awards [reward] Marques."))
 	if(bonus)
 		to_chat(user, span_notice("Otava grants a milestone bonus of [bonus] Marques for [GLOB.inquisition_suspicion_submitted] completed writs this round."))
 	qdel(src)
@@ -614,7 +591,7 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 		<h2 style='text-align:center'>Предписания Инквизиции</h2>
 		<p>Всего выдано: [length(GLOB.inquisition_suspicion_history)] &nbsp; Активно: [length(GLOB.inquisition_suspicion_writs)] &nbsp; Сдано: [GLOB.inquisition_suspicion_submitted] &nbsp; Верно определена вера: [GLOB.inquisition_suspicion_correct]</p>
 		<table style='border-collapse:collapse;width:100%' border='1' cellspacing='0' cellpadding='5'>
-		<tr style='background:#333'><th>№</th><th>Статус</th><th>Кто купил</th><th>Подозреваемый</th><th>ckey</th><th>Профессия</th><th>Основание</th><th>Resident</th><th>Истинная вера</th><th>Указанная вера</th><th>Совпадает</th><th>Подпись цели</th><th>Подпись Инквизиции</th><th>INDEXER</th><th>Сдал</th><th>Выплата</th></tr>
+		<tr style='background:#333'><th>№</th><th>Статус</th><th>Кто купил</th><th>Подозреваемый</th><th>ckey</th><th>Профессия</th><th>Основание</th><th>Resident</th><th>Истинная вера</th><th>Указанная вера</th><th>Совпадает</th><th>Подпись цели</th><th>Подпись Инквизиции</th><th>Сдал</th><th>Выплата</th></tr>
 	"}
 	for(var/obj/item/paper/inquisition_suspicion/active_writ as anything in GLOB.inquisition_suspicion_writs)
 		if(!QDELETED(active_writ))
@@ -637,16 +614,15 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 		var/correct_text = html_encode(record["correct"])
 		var/subject_text = html_encode(record["subject_signature"])
 		var/inquisitor_text = html_encode(record["inquisitor_signature"])
-		var/indexer_text = html_encode(record["indexer"])
 		var/submitter_text = html_encode(record["submitted_by"])
 		var/reward_text = "—"
 		if(record["status"] == "Сдано")
 			var/issued_reward = record["reward"]
 			reward_text = "[issued_reward] марок"
 		var/writ_number = record["id"]
-		html += "<tr><td>[writ_number]</td><td>[status_text]</td><td>[buyer_text]</td><td>[target_text]</td><td>[ckey_text]</td><td>[role_text]</td><td>[eligibility_text]</td><td>[resident_text]</td><td>[actual_text]</td><td>[declared_text]</td><td>[correct_text]</td><td>[subject_text]</td><td>[inquisitor_text]</td><td>[indexer_text]</td><td>[submitter_text]</td><td>[reward_text]</td></tr>"
+		html += "<tr><td>[writ_number]</td><td>[status_text]</td><td>[buyer_text]</td><td>[target_text]</td><td>[ckey_text]</td><td>[role_text]</td><td>[eligibility_text]</td><td>[resident_text]</td><td>[actual_text]</td><td>[declared_text]</td><td>[correct_text]</td><td>[subject_text]</td><td>[inquisitor_text]</td><td>[submitter_text]</td><td>[reward_text]</td></tr>"
 	if(!counter)
-		html += "<tr><td colspan='16' style='text-align:center'>Предписаний в текущем раунде ещё не выдавали.</td></tr>"
+		html += "<tr><td colspan='15' style='text-align:center'>Предписаний в текущем раунде ещё не выдавали.</td></tr>"
 	html += "</table></body></html>"
 	var/datum/browser/popup = new(mob, "INQUISITION_WRITS", "Inquisition Writs", 1150, 520)
 	popup.set_content(html)
@@ -702,3 +678,353 @@ GLOBAL_VAR_INIT(inquisition_suspicion_next_failure_log, 0)
 /datum/migrant_role/gnoll/New()
 	. = ..()
 	banned_flaws |= list(/datum/charflaw/inquisition_suspect)
+
+/mob/living/carbon/human
+	var/au_bord_injected = FALSE
+
+/obj/item/au_bord_injector
+	name = "INJECTEUR"
+	desc = "A single-use iron syringe marked with an Otavan cross and a skull. \
+		An intoxicating scent seeps from it even while sealed."
+	icon = 'modular_twilight_axis/icons/roguetown/items/misc.dmi'
+	icon_state = "injector_ready"
+	w_class = WEIGHT_CLASS_TINY
+	grid_width = 32
+	grid_height = 32
+	var/spent = FALSE
+
+/obj/item/au_bord_injector/examine(mob/user)
+	if(spent)
+		desc = "An empty iron syringe marked with an Otavan cross."
+	else if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		desc = "A relic of the Inquisition's alchemists, known in Otava as \
+			'Au Bord'. The stimulants it carries drive off fatigue and \
+			knit torn flesh for two minutes, at the cost of a clouded \
+			mind. A second dose in the same body stops the heart. \
+			Baothan cultists brew similar mixtures for their rites; \
+			here, their work is in the right hands."
+	else
+		desc = initial(desc)
+	. = ..()
+
+/obj/item/au_bord_injector/attack_self(mob/user)
+	if(ishuman(user))
+		inject(user, user)
+
+/obj/item/au_bord_injector/pre_attack(atom/target, mob/living/user, params)
+	if(..())
+		return TRUE
+	if(!ishuman(target))
+		return FALSE
+	inject(target, user)
+	return TRUE
+
+/obj/item/au_bord_injector/proc/inject(mob/living/carbon/human/recipient, mob/living/user,)
+	if(spent || recipient.stat == DEAD || !(src in user.held_items))
+		return
+	if(!recipient.can_inject(user, TRUE))
+		return
+	if(recipient != user)
+		user.visible_message(span_danger("[user] goes to inject [recipient] with [src]!"))
+		if(!do_after(user, 6 SECONDS, target = recipient))
+			return
+	if(QDELETED(src) || QDELETED(recipient) || spent || recipient.stat == DEAD)
+		return
+	if(!(src in user.held_items))
+		return
+	if(recipient != user && !user.Adjacent(recipient))
+		return
+	if(!recipient.can_inject(user, TRUE))
+		return
+	spent = TRUE
+	icon_state = "injector_used"
+	user.update_inv_hands()
+	user.visible_message(span_warning("[user] injects [recipient] with [src]."))
+	playsound(src, 'sound/items/indexer_empty.ogg', 75, FALSE, 3)
+
+	if(recipient.au_bord_injected)
+		recipient.remove_status_effect(/datum/status_effect/buff/au_bord)
+		if(recipient.can_heartattack())
+			recipient.set_heartattack(TRUE)
+			to_chat(recipient, span_userdanger("My heart stops!"))
+		return
+
+	recipient.au_bord_injected = TRUE
+	recipient.apply_status_effect(/datum/status_effect/buff/au_bord)
+
+/datum/status_effect/buff/au_bord
+	id = "au_bord"
+	duration = 120 SECONDS
+	tick_interval = 2 SECONDS
+	alert_type = /atom/movable/screen/alert/status_effect/au_bord
+	effectedstats = list(
+		STATKEY_STR = 2,
+		STATKEY_PER = 2,
+		STATKEY_INT = 2,
+		STATKEY_CON = 2,
+		STATKEY_WIL = 2,
+		STATKEY_SPD = 2,
+		STATKEY_LCK = 2,
+	)
+
+/datum/status_effect/buff/au_bord/on_apply()
+	if(!..())
+		return FALSE
+	owner.overlay_fullscreen(id, /atom/movable/screen/fullscreen/druqks)
+	return TRUE
+
+/datum/status_effect/buff/au_bord/on_remove()
+	owner.clear_fullscreen(id)
+	return ..()
+
+/datum/status_effect/buff/au_bord/tick()
+	if(owner.stat == DEAD)
+		return
+	owner.stamina_add(-6)
+	owner.energy_add(9)
+	if(HAS_TRAIT(owner, TRAIT_NOHEAL) || HAS_TRAIT(owner, TRAIT_IRONMAN))
+		return
+	var/healing = 2
+	if(HAS_TRAIT(owner, TRAIT_HALFHEAL))
+		healing = 1
+	if(owner.blood_volume < BLOOD_VOLUME_NORMAL)
+		owner.blood_volume = min(owner.blood_volume + healing, BLOOD_VOLUME_NORMAL)
+	if(length(owner.get_wounds()))
+		owner.heal_wounds(healing)
+		owner.update_damage_overlays()
+	owner.adjustBruteLoss(-healing, FALSE)
+	owner.adjustFireLoss(-healing, FALSE)
+	owner.updatehealth()
+
+/atom/movable/screen/alert/status_effect/au_bord
+	name = "Au Bord"
+	desc = "My senses reel, but my strength has not yet left me."
+	icon_state = "drunk"
+
+/obj/item/paper/scroll/inquisitorial_oath
+	name = "covevant"
+	desc = "An oath on parchment, stamped with an unfamiliar seal. The words are written in brown ink. The first line reads 'Oath du Gévaudan'."
+	icon = 'modular_twilight_axis/icons/roguetown/items/misc.dmi'
+	icon_state = "covenant"
+	var/reading = FALSE
+
+/obj/item/paper/scroll/inquisitorial_oath/examine(mob/user)
+	. = ..()
+	if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		desc = "The 'Oath du Gévaudan', a covenant the Inquisition binds \
+			its hounds with. Three verses read aloud will burn the seal \
+			into the reader and leave them hungering for the organs of \
+			the fallen. The parchment crumbles to ash once the oath takes."
+	else
+		desc = initial(desc)
+
+/obj/item/paper/scroll/inquisitorial_oath/attack_self(mob/user)
+	if(reading || !ishuman(user) || !(src in user.held_items))
+		return
+	if(!user.can_read(src))
+		return
+	if(HAS_TRAIT(user, TRAIT_ORGAN_EATER))
+		to_chat(user, span_notice("I already carry the hunger this oath offers."))
+		return
+	reading = TRUE
+	to_chat(user, span_notice("I begin to recite the oath."))
+	for(var/verse in 1 to 3)
+		if(!do_after(user, 3 SECONDS, target = user) || QDELETED(src))
+			break
+		if(!(src in user.held_items) || user.stat != CONSCIOUS)
+			break
+		if(verse < 3)
+			to_chat(user, span_notice("I recite another verse. The seal grows hot."))
+			continue
+		ADD_TRAIT(user, TRAIT_ORGAN_EATER, type)
+		user.visible_message(span_warning("[src] crumbles to ash in [user]'s hands."))
+		qdel(src)
+		return
+	if(!QDELETED(src))
+		reading = FALSE
+
+/obj/item/explosive/impact/inquisitorial_burst
+	name = "strange grenade"
+	desc = "A strange powder charge. It looks every bit as fearsome as it is."
+	icon = 'modular_twilight_axis/icons/roguetown/items/misc.dmi'
+	icon_state = "grenade"
+
+/obj/item/explosive/impact/inquisitorial_burst/examine(mob/user)
+	. = ..()
+	if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		desc = "The 'Hérisson', a powder charge of Otavan make. \
+			It bursts on impact and scatters six caltrops around the \
+			blast. Throw it ahead of a pursuer, never at your own feet."
+	else
+		desc = initial(desc)
+
+/obj/item/explosive/impact/inquisitorial_burst/blast(turf/center, forced)
+	var/list/landing_tiles = list()
+	for(var/turf/open/tile in view(3, center))
+		if(get_dist(center, tile) < 2)
+			continue
+		if(istype(tile, /turf/open/transparent/openspace))
+			continue
+		if(tile.is_blocked_turf())
+			continue
+		landing_tiles += tile
+	for(var/number in 1 to min(6, length(landing_tiles)))
+		var/turf/tile = pick_n_take(landing_tiles)
+		new /obj/item/inquisitorial_caltrop(tile)
+	playsound(center, 'sound/misc/explode/incendiary (1).ogg', 100, TRUE)
+	var/datum/effect_system/smoke_spread/smoke = new
+	smoke.set_up(3, center)
+	smoke.start()
+
+/obj/item/inquisitorial_caltrop
+	name = "caltrop"
+	desc = "A small iron thorn that always lands with a point upwards."
+	icon = 'modular_twilight_axis/icons/roguetown/items/misc.dmi'
+	icon_state = "caltrop"
+	w_class = WEIGHT_CLASS_TINY
+	grid_width = 32
+	grid_height = 32
+
+/obj/item/inquisitorial_caltrop/examine(mob/user)
+	. = ..()
+	if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		desc = "An iron thorn from the 'Hérisson'. It tears common boots \
+			to ruin step by step and brings a bare foot down at once."
+	else
+		desc = initial(desc)
+
+/obj/item/inquisitorial_caltrop/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/caltrop/inquisitorial)
+
+/datum/component/caltrop/inquisitorial/Crossed(datum/source, atom/movable/crosser)
+	if(!ishuman(crosser))
+		return
+	var/mob/living/carbon/human/victim = crosser
+	if(victim.buckled || (victim.movement_type & FLYING) || victim.get_taur_tail())
+		return
+	if(HAS_TRAIT(victim, TRAIT_PIERCEIMMUNE))
+		return
+	var/zone = pick(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
+	var/obj/item/bodypart/leg = victim.get_bodypart(zone)
+	if(!leg || leg.status == BODYPART_ROBOTIC)
+		return
+	var/obj/item/clothing/shoes/footwear = victim.shoes
+	var/feet_covered = victim.wear_armor?.body_parts_covered & FEET
+	feet_covered |= victim.wear_pants?.body_parts_covered & FEET
+	var/barefoot = !footwear && !feet_covered
+	if(barefoot && HAS_TRAIT(victim, TRAIT_HARDSOLE))
+		return
+	var/damage = 10
+	var/plate_boots = istype(footwear, /obj/item/clothing/shoes/roguetown/boots/armor)
+	if(footwear && !plate_boots)
+		damage = 5
+	victim.apply_damage(damage, BRUTE, zone)
+	if(footwear && !footwear.obj_broken)
+		var/shoe_damage = 10
+		if(plate_boots)
+			shoe_damage = 5
+		footwear.take_damage(shoe_damage, BRUTE, "stab", FALSE)
+	if(barefoot)
+		victim.Knockdown(2 SECONDS)
+	if(world.time >= cooldown)
+		victim.visible_message(span_warning("[victim] steps on [parent]!"))
+		cooldown = world.time + 1 SECONDS
+
+/obj/item/lockpick/inquisitorial_vice
+	name = "key of penitent"
+	desc = "A strange instrument known in Otava as 'Clé du Pénitent'. It comes with a compact steam ram for breaking locks and bolts."
+	icon = 'modular_twilight_axis/icons/roguetown/items/misc.dmi'
+	icon_state = "penitentkey"
+	max_integrity = 200
+	picklvl = 2
+	anvilrepair = /datum/skill/craft/blacksmithing
+	always_destroy = FALSE
+	var/active = FALSE
+	var/working = FALSE
+
+/obj/item/lockpick/inquisitorial_vice/examine(mob/user)
+	if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		desc = "The 'Clé du Pénitent' is a single-use lockpick issued to \
+			trusted agents of the Inquisition. Its steam ram has taken \
+			more than one careless hand."
+	else
+		desc = initial(desc)
+	. = ..()
+
+/obj/item/lockpick/inquisitorial_vice/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Right-click it in hand to switch between the pick and ram.")
+	. += span_info("The ram bashes a door open and costs 50 integrity per use.")
+
+/obj/item/lockpick/inquisitorial_vice/rmb_self(mob/user, keybind = FALSE)
+	if(working || !(src in user.held_items))
+		return
+	playsound(loc, 'modular_twilight_axis/sound/misc/beep.ogg', 50, FALSE, -1)
+	if(active)
+		icon_state = "[initial(icon_state)]_active"
+	else
+		icon_state = initial(icon_state)
+	active = !active
+	var/mode = active ? "ram" : "lockpick"
+	to_chat(user, span_notice("I ready the [mode]."))
+	update_icon()
+
+/obj/item/lockpick/inquisitorial_vice/pre_attack(atom/target, mob/living/user, params)
+	if(..())
+		return TRUE
+	if(!active)
+		return FALSE
+	var/static/list/door_types = list(
+		/obj/structure/mineral_door,
+		/obj/structure/roguetent,
+		/obj/structure/floordoor,
+		/obj/structure/gate,
+	)
+	if(!is_type_in_list(target, door_types))
+		return FALSE
+	var/obj/structure/door = target
+	if(working || !door.density || !user.Adjacent(door))
+		return TRUE
+	if(obj_integrity < 50 || obj_broken)
+		to_chat(user, span_warning("The ram needs repairs."))
+		return TRUE
+	if(!door.max_integrity || (door.resistance_flags & INDESTRUCTIBLE))
+		to_chat(user, span_warning("The ram cannot break this door."))
+		return TRUE
+
+	working = TRUE
+	var/completed = do_after(user, 5, target = door)
+	if(QDELETED(src))
+		return TRUE
+	working = FALSE
+	if(!completed || QDELETED(door) || door.obj_destroyed || !door.density)
+		return TRUE
+	if(!(src in user.held_items) || !user.Adjacent(door) || obj_integrity < 50)
+		return TRUE
+
+	obj_integrity -= 50
+	if(!obj_integrity)
+		obj_break()
+	log_combat(user, door, "breached with", src)
+	playsound(door, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+	var/obj/structure/mineral_door/hinged_door = door
+	if(!istype(hinged_door))
+		user.visible_message(span_danger("[user] smashes [door] with [src]!"))
+		door.take_damage(200, BRUTE, "blunt", 1)
+		return TRUE
+
+	if(!hinged_door.locked)
+		hinged_door.force_open()
+		user.visible_message(span_danger("[user] smashes through [door]!"))
+		return TRUE
+
+	user.visible_message(span_danger("[user] bashes [door] with [src]!"))
+	var/was_broken = hinged_door.obj_broken
+	var/was_destroyed = hinged_door.obj_destroyed
+	hinged_door.take_damage(200, BRUTE, "blunt", 1)
+	if(QDELETED(hinged_door))
+		return TRUE
+	if((hinged_door.obj_broken && !was_broken) || (hinged_door.obj_destroyed && !was_destroyed))
+		hinged_door.log_door_break(user)
+	return TRUE

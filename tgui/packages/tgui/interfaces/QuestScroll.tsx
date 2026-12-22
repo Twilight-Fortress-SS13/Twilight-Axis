@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { Button } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { BeastWrit } from './QuestScroll/BeastWrit';
@@ -15,6 +17,7 @@ import {
   RetrievalProgressLine,
   WhisperLine,
 } from './QuestScroll/Marginalia';
+import { PurgeWrit } from './QuestScroll/PurgeWrit';
 import { RecoveryWrit } from './QuestScroll/RecoveryWrit';
 import {
   COMMISSION_SEAL,
@@ -38,6 +41,7 @@ import {
   parchment,
   titleHint,
   WRIT_TYPE_CARRIAGE,
+  WRIT_TYPE_PURGE,
   WRIT_TYPE_RECOVERY,
   WRIT_TYPE_TOWNER,
   writBody,
@@ -50,14 +54,43 @@ const BountyHeader = (props: {
   levyRate: number;
   levyExempt: boolean;
   guildCutRate: number;
+  fellowshipSize: number;
+  fellowshipExtras: number;
+  fellowshipMissing: number;
+  fellowshipSplit: boolean;
+  fellowshipThreatPct: number;
+  fellowshipRewardPct: number;
 }) => {
-  const { reward, levyRate, levyExempt, guildCutRate } = props;
+  const {
+    reward,
+    levyRate,
+    levyExempt,
+    guildCutRate,
+    fellowshipSize,
+    fellowshipExtras,
+    fellowshipMissing,
+    fellowshipSplit,
+    fellowshipThreatPct,
+    fellowshipRewardPct,
+  } = props;
   const net = netReward(reward, levyRate, levyExempt, guildCutRate);
   return (
     <div style={bountyHeader}>
       <span style={marginaliaLabel}>Bounty as it now stands:</span>
       <b>{reward} mammon</b>
       {net !== reward && <span>({net} in hand after deductions)</span>}
+      {(fellowshipSize > 1 || fellowshipMissing > 0) && (
+        <>
+          <span>
+            Fellowship Size: {fellowshipSize}
+            {fellowshipExtras > 0 &&
+              ` (+${fellowshipExtras} > Contract Requirement. +${fellowshipThreatPct}% threat +${fellowshipRewardPct}% reward)`}
+            {fellowshipMissing > 0 &&
+              ` (-${fellowshipMissing} < Contract Requirement.${fellowshipThreatPct < 0 ? ` ${fellowshipThreatPct}% threat.` : ''} Reward cut to those present)`}
+          </span>
+          <span>Rewards: {fellowshipSplit ? 'Split' : 'Turned In'}</span>
+        </>
+      )}
     </div>
   );
 };
@@ -73,6 +106,7 @@ type MarginaliaSectionProps = {
 const MarginaliaSection = (props: MarginaliaSectionProps) => {
   const { data, showProgress, hasWhisper, hasBlockadeTimer, hasHuntTimer } =
     props;
+  const { act } = useBackend();
   return (
     <Marginalia>
       {hasWhisper && (
@@ -103,6 +137,11 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
           seconds={data.blockade_timer_seconds ?? 0}
         />
       )}
+      {hasBlockadeTimer && !!data.blockade_can_call_wave && (
+        <div style={marginaliaLine}>
+          <Button onClick={() => act('call_wave')}>Provoke the next group of enemies</Button>
+        </div>
+      )}
       {hasHuntTimer && (
         <BlockadeTimer
           label={data.hunt_timer_label || ''}
@@ -111,7 +150,14 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
       )}
       {!!data.blockade_armed && !data.blockade_timer_label && (
         <div style={marginaliaLine}>
-          <i>Travel to the blockade, waves descend on arrival.</i>
+          <i>Travel to the blockade. The first wave begins when you arrive.</i>
+        </div>
+      )}
+      {(!!data.armed || !!data.blockade_armed) && !data.complete && (
+        <div style={marginaliaLine}>
+          <i>
+            Fellows who are not within two screens of you when the contract starts does not count toward its final scaling.
+          </i>
         </div>
       )}
       {!!data.is_towner && !data.complete && (
@@ -197,6 +243,15 @@ const WRIT_TYPE_RENDERERS: Record<string, WritRenderer> = {
       {...sealPropsOf(props)}
     />
   ),
+  [WRIT_TYPE_PURGE]: (props) => (
+    <PurgeWrit
+      realm={props.realm}
+      named={props.data.named_target}
+      patron={props.data.faction_patron}
+      crimes={props.crimes}
+      {...factionGroupPropsOf(props)}
+    />
+  ),
   [WRIT_TYPE_TOWNER]: (props) => (
     <TownerWrit
       intro={props.data.towner_intro}
@@ -221,6 +276,7 @@ const FACTION_WRIT_RENDERERS: Record<string, WritRenderer> = {
   [FACTION_CAT_UNDEAD]: (props) => (
     <UndeadWrit
       realm={props.realm}
+      ringleader={props.data.band_leader}
       {...factionGroupPropsOf(props)}
       {...rewardPropsOf(props)}
       {...sealPropsOf(props)}
@@ -230,6 +286,7 @@ const FACTION_WRIT_RENDERERS: Record<string, WritRenderer> = {
   [FACTION_CAT_GOBLINOID]: (props) => (
     <GoblinoidWrit
       realm={props.realm}
+      ringleader={props.data.band_leader}
       {...factionGroupPropsOf(props)}
       {...rewardPropsOf(props)}
       {...sealPropsOf(props)}
@@ -331,6 +388,7 @@ export const QuestScroll = () => {
     hasBlockadeTimer ||
     hasHuntTimer ||
     !!data.blockade_armed ||
+    !!data.armed ||
     hasTownerSeal;
   const hasSealBanners = !!(data.shows_commission_seal || data.levy_exempt);
 
@@ -349,7 +407,20 @@ export const QuestScroll = () => {
               levyRate={levyRate}
               levyExempt={levyExempt}
               guildCutRate={guildCutRate}
+              fellowshipSize={data.fellowship_size ?? 0}
+              fellowshipExtras={data.fellowship_extras ?? 0}
+              fellowshipMissing={data.fellowship_missing ?? 0}
+              fellowshipSplit={!!data.fellowship_split}
+              fellowshipThreatPct={data.fellowship_threat_pct ?? 0}
+              fellowshipRewardPct={data.fellowship_reward_pct ?? 0}
             />
+          )}
+
+          {!!data.proclaimed && (
+            <div style={{ textAlign: 'center', fontStyle: 'italic' }}>
+              Proclaimed contract: threat increased by{' '}
+              {data.proclamation_threat_pct}%.
+            </div>
           )}
 
           <div style={writBody}>
@@ -440,6 +511,20 @@ export const QuestScroll = () => {
               }}
             >
               The matter lies within {data.target_region}.
+            </div>
+          )}
+
+          {!!data.blockade_triumph_note && (
+            <div
+              style={{
+                textAlign: 'center',
+                fontStyle: 'italic',
+                fontSize: '0.88em',
+                color: 'hsl(30, 35%, 40%)',
+                marginTop: '6px',
+              }}
+            >
+              {data.blockade_triumph_note}
             </div>
           )}
         </div>

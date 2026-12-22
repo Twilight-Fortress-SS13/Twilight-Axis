@@ -91,6 +91,11 @@
 	cost = 5
 	contains = list(/obj/item/clothing/mask/cigarette/rollie/nicotine)
 
+/datum/supply_pack/rogue/Things/blunt
+	name = "Westleach Blunt"
+	cost = 7
+	contains = list(/obj/item/clothing/mask/cigarette/rollie/blunt)
+
 /datum/supply_pack/rogue/Things/swampweed
 	name = "Swampweed Zig"
 	cost = 10
@@ -182,7 +187,7 @@
 /datum/supply_pack/rogue/Things/smokebomb
 	name = "Smoke Bomb"
 	cost = 30
-	contains = list(/obj/item/bomb/smoke)
+	contains = list(/obj/item/explosive/impact/smoke/bomb)
 
 /datum/supply_pack/rogue/Things/clotchkit
 	name = "Sewing Kit"

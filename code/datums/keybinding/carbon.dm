@@ -97,15 +97,15 @@
 		return FALSE
 	var/mob/living/carbon/human/H = user.mob
 
-	// Check new V2 spell system first
+	// Check new V2 spell system first (arc mode, ward cycling, etc.)
+	var/datum/action/cooldown/spell/v2_generic = H.click_intercept
+	if(istype(v2_generic) && v2_generic.toggle_alt_mode(H))
+		return TRUE
+
+	// if there's no modes, it might be an arc mode spell
 	var/datum/action/cooldown/spell/projectile/v2_spell = H.click_intercept
 	if(istype(v2_spell))
 		v2_spell.toggle_arc_mode(H)
-		return TRUE
-
-	// Check for generic alt mode (ward cycling, etc.)
-	var/datum/action/cooldown/spell/v2_generic = H.click_intercept
-	if(istype(v2_generic) && v2_generic.toggle_alt_mode(H))
 		return TRUE
 
 	// Fall back to old proc_holder system
@@ -148,6 +148,24 @@
 		return FALSE
 	H.try_guard()
 	return TRUE
+
+/datum/keybinding/carbon/special //TA EDIT - START
+	hotkey_keys = list("Y")
+	name = "special"
+	full_name = "Special"
+	description = "Use your weapon special attack while in combat mode and your weapon skill at least journeyman"
+	category = CATEGORY_CARBON
+
+/datum/keybinding/carbon/special/down(client/user, atom/target)
+	if(!ishuman(user.mob))
+		return FALSE
+	var/mob/living/carbon/human/H = user.mob
+	if(!H.cmode)
+		to_chat(H, span_warning("I need to be in combat mode to use my weapon special attack"))
+		return FALSE
+	if(H.incapacitated())
+		return FALSE
+	H.try_special(target) // TA EDIT - END
 
 /datum/keybinding/carbon/bite_intent
 	hotkey_keys = list("H")

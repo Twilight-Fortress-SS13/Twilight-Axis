@@ -13,7 +13,8 @@
 										/mob/living/simple_animal/hostile/retaliate/rogue/goat = 10,
 									/mob/living/simple_animal/hostile/retaliate/rogue/goatmale = 10,
 									/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit = 50,
-									/mob/living/simple_animal/hostile/retaliate/rogue/chicken = 10)
+									/mob/living/simple_animal/hostile/retaliate/rogue/chicken = 10,
+									/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster = 5)
 	var/attraction_chance = 100
 	var/deployed = 0
 	var/deploy_speed = 2 SECONDS
@@ -26,7 +27,7 @@
 	. = ..()
 	. += span_info("Activate the bait in your hand to plant it down. Left-click it, once planted, to gather it back up.")
 	. += span_info("Planted bait can attract various creechers for hunting, but only if it is left alone for long enough. Ensure no one is within seven paces of the bait, or can otherwise see it without obstruction.")
-	. += span_info("The deeper that bait is planted within the wilderness, the less time it'll take for it to attract more creechers. For the best results, hunters traditionally nestle it amongst the trees and tallgrass.")
+	. += span_info("The deeper that bait is planted within the wilderness, the less time it'll take for it to attract more creechers. For the best results, hunters traditionally nestle it amongst the trees and tall grass.")
 	. += span_info("Certain types of bait attract certain kinds of creechers. Sweeter treats allure calmer creechers, while meatier treats allure harsher creechers.")
 	. += span_info("More bait can be crafted by combining sacks with jackberries, raw meat, and more.")
 
@@ -104,7 +105,9 @@
 								for(var/wolf_family_type in get_wolf_family_types())
 									new wolf_family_type(T)
 							else
-								new M(T) // TA EDIT END
+								var/mob/living/spawned = new M(T)
+								var/datum/component/domestic_animal/domestic = spawned.GetComponent(/datum/component/domestic_animal)
+								domestic?.fatten_all() // TA EDIT END
 							if(refund_bag)
 								if(prob(66))
 									new /obj/item/storage/roguebag/crafted(T)
@@ -135,6 +138,7 @@
 	attracted_types = list(/mob/living/simple_animal/hostile/retaliate/rogue/goat = 25,
 							/mob/living/simple_animal/hostile/retaliate/rogue/goatmale = 25,
 							/mob/living/simple_animal/hostile/retaliate/rogue/chicken = 20,
+							/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster = 10,
 							/mob/living/simple_animal/hostile/retaliate/rogue/cow = 5,
 							/mob/living/simple_animal/hostile/retaliate/rogue/bull = 5,
 							/mob/living/simple_animal/hostile/retaliate/rogue/swine = 15,

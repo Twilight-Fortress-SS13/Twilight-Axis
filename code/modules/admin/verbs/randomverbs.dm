@@ -1,3 +1,22 @@
+/client/proc/cmd_admin_add_divine_favor()
+	set category = "Admin.Special"
+	set name = "Add Divine Favor"
+	set desc = "Add divine favor to the church's shared pool."
+
+	if(!check_rights(R_ADMIN))
+		return
+
+	var/amount = input(usr, "How much divine favor should be added?", "Add Divine Favor") as num|null
+	if(isnull(amount) || !check_rights(R_ADMIN))
+		return
+	if(!GLOB.church_favor.add(amount, "DIVINE BLESSING"))
+		to_chat(src, span_warning("Enter an amount greater than zero."))
+		return
+
+	log_admin("[key_name(src)] added [amount] divine favor to the church.")
+	message_admins(span_adminnotice("[key_name_admin(src)] added [amount] divine favor to the church."))
+	SSblackbox.record_feedback("tally", "admin_verb", 1, "Add Divine Favor")
+
 /client/proc/cmd_admin_drop_everything(mob/M in GLOB.mob_list)
 	set category = null
 	set name = "Drop Everything"
@@ -455,6 +474,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 
 	var/msg = span_adminnotice("[admin] has respawned [player_key] as [new_character.real_name].")
 	message_admins(msg)
+	log_admin("[key_name(src)] has respawned [player_key] as [new_character.real_name].")
 	admin_ticket_log(new_character, msg)
 
 	to_chat(new_character, "You have been fully respawned. Enjoy the game.")
@@ -697,6 +717,9 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	set category = "Admin.Special"
 	set name = "Check Contents"
 
+	if(!check_rights(R_ADMIN))
+		return
+	log_admin_view(M, "had their contents checked")
 	var/list/L = M.get_contents()
 	for(var/t in L)
 		to_chat(usr, "[t]")
@@ -728,9 +751,11 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(new_are)
 		to_chat(usr, "Random events enabled")
 		message_admins("Admin [key_name_admin(usr)] has enabled random events.")
+		log_admin("[key_name(usr)] has enabled random events.")
 	else
 		to_chat(usr, "Random events disabled")
 		message_admins("Admin [key_name_admin(usr)] has disabled random events.")
+		log_admin("[key_name(usr)] has disabled random events.")
 	SSblackbox.record_feedback("nested tally", "admin_toggle", 1, list("Toggle Random Events", "[new_are ? "Enabled" : "Disabled"]")) //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 
@@ -843,6 +868,8 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		ADMIN_PUNISHMENT_DIVINE_WRATH,
 		ADMIN_PUNISHMENT_CHANDELIER,
 		ADMIN_PUNISHMENT_ANNOYING_VOICE,
+		ADMIN_PUNISHMENT_NECKBOLT,
+		ADMIN_PUNISHMENT_NECKBOLT_LETHAL,
 		"Fear (area)", // TA EDIT
 	)
 
@@ -992,7 +1019,41 @@ Traitors and the like can also be revived with the previous role mostly intact.
 				return
 			humie.AddComponent(/datum/component/annoying_voice)
 			message_admins("[humie] has been given an annoying voice!")
+		if(ADMIN_PUNISHMENT_NECKBOLT, ADMIN_PUNISHMENT_NECKBOLT_LETHAL)
+			var/angle = rand(0, 359)
+			var/dx = sin(angle)
+			var/dy = cos(angle)
+			var/dist = 8 / max(abs(dx), abs(dy)) // one tile past the 15x15 view edge
+			var/turf/start = locate(CLAMP(target.x + round(dx * dist), 1, world.maxx), CLAMP(target.y + round(dy * dist), 1, world.maxy), target.z)
+			var/obj/projectile/bullet/reusable/bolt/smite/bolt = new(start)
+			bolt.lethal = (punishment == ADMIN_PUNISHMENT_NECKBOLT_LETHAL)
+			bolt.def_zone = BODY_ZONE_PRECISE_NECK
+			bolt.preparePixelProjectile(target, start)
+			bolt.fire()
 	punish_log(target, punishment)
+
+/obj/projectile/bullet/reusable/bolt/smite
+	armor_penetration = PEN_BSTEEL
+	pass_flags = PASSTABLE | PASSMOB
+	steady_aim = TRUE
+	aim_peak = 110 // offsets the -10 farsight penalty at 8 tiles
+	var/lethal = FALSE
+
+// Phase through walls, doors and anything else that isn't the target
+/obj/projectile/bullet/reusable/bolt/smite/Bump(atom/A)
+	if(A == original)
+		return ..()
+	trajectory_ignore_forcemove = TRUE
+	forceMove(trajectory.return_turf())
+	trajectory_ignore_forcemove = FALSE
+	if(can_hit_target(original, permutated))
+		return ..(original)
+
+/obj/projectile/bullet/reusable/bolt/smite/on_hit(atom/target, blocked = FALSE)
+	. = ..()
+	if(lethal && target == original && isliving(target))
+		var/mob/living/L = target
+		L.death()
 
 // ANNOYING VOICE DATUM TO HANDLE ANNOYING VOICE.
 /datum/component/annoying_voice
@@ -1032,6 +1093,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		to_chat(usr, span_warning("Tracking is disabled in the server configuration file."))
 		return
 
+	log_admin("[key_name(usr)] viewed the playtime list")
 	var/list/msg = list()
 	msg += "<html><head><title>Playtime Report</title></head><body><b>Player Playtime</b><BR><UL>"
 	for(var/client/C in GLOB.clients)
@@ -1049,6 +1111,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		to_chat(usr, span_warning("Tracking is disabled in the server configuration file."))
 		return
 
+	log_admin_view(C, "had their playtime viewed")
 	var/list/body = list()
 	body += "<html><head><title>Playtime for [C.key]</title></head><BODY>"
 	body += C.get_exp_breakdown()

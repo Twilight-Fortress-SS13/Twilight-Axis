@@ -90,7 +90,7 @@
 	if(M.atkswinging)
 		M.stop_attack()
 	var/obj/item/I = M.get_active_held_item()
-	if(I)
+	if(I && !I.on_drop_key(M))
 		user.mob.dropItemToGround(I, silent = FALSE)
 	return TRUE
 
@@ -336,20 +336,7 @@
 	if(!isliving(user.mob))
 		return FALSE
 	var/mob/living/C = user.mob
-	var/datum/hud/H = C.hud_used
-	if(H?.rearrange_mode)
-		H.rearrange_hint(C)
-		return TRUE
-	var/count = 0
-	for(var/datum/action/A as anything in C.actions)
-		var/atom/movable/screen/movable/action_button/B = H ? A.viewers[H] : null
-		if(B && B.moved)
-			continue
-		count++
-		if(count == action_taken)
-			A.Trigger()
-			return TRUE
-	return FALSE
+	return C.trigger_hotbar_action(action_taken) // TA EDIT
 
 /datum/keybinding/living/actions/action_1
 	hotkey_keys = list("Alt1")
@@ -424,3 +411,22 @@
 	description = "Select the ninth action."
 	category = CATEGORY_HUMAN
 	action_taken = 9
+
+/datum/keybinding/living/actions/wheel_selected // TA EDIT START
+	hotkey_keys = list("Alt0")
+	name = "wheel_selected_action"
+	full_name = "Use Selected Action"
+	description = "Use the action selected by scrolling the mouse wheel."
+	category = CATEGORY_HUMAN
+
+/datum/keybinding/living/actions/wheel_selected/down(client/user)
+	if(!isliving(user.mob))
+		return FALSE
+	var/mob/living/C = user.mob
+	var/datum/hud/H = C.hud_used
+	if(!H || H.rearrange_mode || H.free_position_mode)
+		return FALSE
+	var/datum/action/A = H.wheel_selected_action
+	if(!A || A.owner != C || !(A in C.actions) || !A.is_wheel_selectable())
+		return FALSE
+	return A.select_for_wheel() // TA EDIT END

@@ -122,11 +122,13 @@
 			H.adjust_hydration(hydration)
 		if(M.blood_volume < BLOOD_VOLUME_NORMAL)
 			M.blood_volume = min(M.blood_volume+WATER_BLOOD_RESTORE, BLOOD_VOLUME_NORMAL)
+		if(M.bodytemperature > BODYTEMP_NORMAL_MIN + 5) // TA EDIT
+			M.adjust_bodytemperature(-5) // TA EDIT
 	..()
 #undef WATER_BLOOD_RESTORE
 
 /datum/reagent/water/gross
-	description = "Marshy, stagnant water putrified with froth, beloved of Pestra. Not for drinking by ordinary folk."
+	description = "Marshy, stagnant water putrefied with froth, beloved of Pestra. Not for drinking by ordinary folk."
 	taste_description = "something vile"
 	color = "#98934b"
 	harmful = TRUE
@@ -247,15 +249,12 @@
 	return TRUE
 
 /datum/reagent/water/reaction_turf(turf/T, reac_volume)
+	T.quench()
+
 	if(isopenturf(T))
 		var/turf/open/OT = T
 		if(reac_volume >= 5)
 			OT.add_water(reac_volume * 3) //nuprocet)
-
-		var/obj/effect/hotspot/hotspot = (locate(/obj/effect/hotspot) in T)
-		if(hotspot)
-			new /obj/effect/temp_visual/small_smoke(T)
-			qdel(hotspot)
 
 	if(iswallturf(T))
 		if(!T.color)
@@ -305,6 +304,10 @@
 	if(method == TOUCH)
 		M.adjust_fire_stacks(-(reac_volume / 10))
 		M.SoakMob(FULL_BODY)
+	if(method == TOUCH || method == VAPOR || method == PATCH) // TA EDIT
+		var/cooling = min(reac_volume * (100 / 120), max(0, M.bodytemperature - BODYTEMP_COLD_LEVEL_ONE_MAX)) // TA EDIT
+		if(cooling > 0) // TA EDIT
+			M.adjust_bodytemperature(-cooling) // TA EDIT
 //		for(var/obj/effect/decal/cleanable/blood/target in M)
 //			qdel(target)
 	..()
@@ -335,12 +338,12 @@
 	var/old_count = LAZYACCESS(data, "misc")
 	LAZYSET(data, "misc", old_count + 1)
 	M.jitteriness = min(M.jitteriness+4,10)
-	if(data >= 25)		// 10 units, 45 seconds @ metabolism 0.4 units & tick rate 1.8 sec
+	if(old_count + 1 >= 25) // TA EDIT
 		if(!M.stuttering)
 			M.stuttering = 1
 		M.stuttering = min(M.stuttering+4, 10)
 		M.Dizzy(5)
-	if(data >= 60)	// 30 units, 135 seconds
+	if(old_count + 1 >= 60) // TA EDIT
 		M.jitteriness = 0
 		M.stuttering = 0
 		holder.remove_reagent(type, volume)	// maybe this is a little too perfect and a max() cap on the statuses would be better??
@@ -667,7 +670,7 @@
 
 /datum/reagent/sulfur
 	name = "sulfur"
-	description = "A sickly yellow solid mostly known for its nasty smell. It's actually much more helpful than it looks in biochemisty."
+	description = "A sickly yellow solid mostly known for its nasty smell. It's actually much more helpful than it looks in biochemistry."
 	reagent_state = SOLID
 	color = "#BF8C00" // rgb: 191, 140, 0
 	taste_description = "rotten eggs"
@@ -900,7 +903,7 @@
 						H.update_inv_armor()
 				else if(H.wear_pants)
 					if(SEND_SIGNAL(H.wear_pants, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_STRENGTH_BLOOD))
-						H.update_inv_w_uniform()
+						H.update_inv_pants()
 				if(H.shoes)
 					if(SEND_SIGNAL(H.shoes, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_STRENGTH_BLOOD))
 						H.update_inv_shoes()
@@ -1344,7 +1347,7 @@
 			var/mob/living/carbon/human/H = M
 			H.hair_color = pick(potential_colors)
 			H.facial_hair_color = pick(potential_colors)
-			H.update_hair()
+			H.rebuild_obscured_flags()
 
 /datum/reagent/barbers_aid
 	name = "Barber's Aid"
@@ -1589,7 +1592,7 @@
 
 /datum/reagent/cellulose
 	name = "cellulose fibers"
-	description = "A crystaline polydextrose polymer, plants swear by this stuff."
+	description = "A crystalline polydextrose polymer, plants swear by this stuff."
 	reagent_state = SOLID
 	color = "#E6E6DA"
 	taste_mult = 0

@@ -100,14 +100,15 @@
 					best_layer = C
 			protection += get_trophy_armor_bonus_for_zone(def_zone, d_type)
 			// DR tier formula: damage * 1 / (1 + 0.2 * tier)
-			if(protection > 0)
-				var/dr_mult = 1 / (1 + 0.2 * protection)
+			if(protection > 0) //TA EDIT START
 				if(d_type in ARMOR_DR_PIERCE_TYPES)
 					// Bullet: armor takes the blocked portion (what doesn't reach HP)
+					var/dr_mult = 1 - (0.2 * protection)
 					intdamage *= (1 - dr_mult)
 				else
 					// Blunt/Fire: armor takes the DR-reduced amount
-					intdamage *= dr_mult
+					var/dr_mult = 1 / (1 + 0.2 * protection)
+					intdamage *= dr_mult //TA EDIT END
 			if(intdamfactor != 1)
 				intdamage *= intdamfactor
 
@@ -221,6 +222,7 @@
 
 		if(check_shields(P, P.damage, "the [P.name]", PROJECTILE_ATTACK, P.armor_penetration))
 			P.on_hit(src, 100, def_zone)
+			P.handle_drop()
 			return BULLET_ACT_HIT
 
 	return ..(P, def_zone)
@@ -368,7 +370,7 @@
 	. = ..()
 	if(.)
 		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
-		if(check_shields(M, damage, "the [M.name]", MELEE_ATTACK, M.armor_penetration))
+		if(check_shields(M, damage, "the [M.name]", MELEE_ATTACK))
 			return FALSE
 		var/zones = M.zone_selected
 		if(!M.ckey)
@@ -380,7 +382,10 @@
 		var/obj/item/bodypart/affecting = get_bodypart(M.ckey ? ran_zone(dam_zone) : check_zone(dam_zone))
 		if(!affecting)
 			affecting = get_bodypart(BODY_ZONE_CHEST)
-		var/armor = run_armor_check(affecting, M.d_type, armor_penetration = M.armor_penetration, damage = damage)
+		var/datum/intent/attack_intent = M.a_intent
+		var/d_type = attack_intent.item_d_type
+		var/pen_info = get_pen_info(src, M, get_best_worn_armor(affecting.body_zone, d_type), affecting.body_zone, d_type, attack_intent.penfactor)
+		var/armor = run_armor_check(affecting, d_type, armor_penetration = attack_intent.penfactor, damage = damage, blade_dulling = attack_intent.blade_class, pen_info = pen_info)
 		next_attack_msg.Cut()
 
 		var/nodmg = FALSE
@@ -398,11 +403,11 @@
 		if(nodmg)
 			return FALSE
 
-/mob/living/carbon/human/ex_act(severity, target, epicenter, devastation_range, heavy_impact_range, light_impact_range, flame_range)
+/mob/living/carbon/human/ex_act(severity, target, epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flame_range)
 	..()
 	if (!severity)
 		return
-	var/ddist = devastation_range
+	var/ddist = extreme_impact_range
 	var/hdist = heavy_impact_range
 	var/ldist = light_impact_range
 	var/fdist = flame_range
@@ -529,7 +534,6 @@
 		if(head_clothes)
 			if(!(head_clothes.resistance_flags & UNACIDABLE))
 				head_clothes.acid_act(acidpwr, acid_volume)
-				update_inv_glasses()
 				update_inv_wear_mask()
 				update_inv_neck()
 				update_inv_head()
@@ -552,7 +556,6 @@
 		if(chest_clothes)
 			if(!(chest_clothes.resistance_flags & UNACIDABLE))
 				chest_clothes.acid_act(acidpwr, acid_volume)
-				update_inv_w_uniform()
 				update_inv_wear_suit()
 			else
 				to_chat(src, span_notice("My [chest_clothes.name] protects my body from the acid!"))
@@ -584,7 +587,6 @@
 			if(!(arm_clothes.resistance_flags & UNACIDABLE))
 				arm_clothes.acid_act(acidpwr, acid_volume)
 				update_inv_gloves()
-				update_inv_w_uniform()
 				update_inv_wear_suit()
 			else
 				to_chat(src, span_notice("My [arm_clothes.name] protects my arms and hands from the acid!"))
@@ -610,7 +612,6 @@
 			if(!(leg_clothes.resistance_flags & UNACIDABLE))
 				leg_clothes.acid_act(acidpwr, acid_volume)
 				update_inv_shoes()
-				update_inv_w_uniform()
 				update_inv_wear_suit()
 			else
 				to_chat(src, span_notice("My [leg_clothes.name] protects my legs and feet from the acid!"))
@@ -633,7 +634,7 @@
 				emote("scream")
 				facial_hairstyle = "Shaved"
 				hairstyle = "Bald"
-				update_hair()
+				rebuild_obscured_flags()
 				ADD_TRAIT(src, TRAIT_DISFIGURED, TRAIT_GENERIC)
 
 		update_damage_overlays()
@@ -694,6 +695,18 @@
 			examination += "[m1] [IsSleeping() ? "asleep" : "unconscious"]."
 	else
 		examination += span_dead("[m1] dead.")
+
+	switch(get_temperature_state()) // TA EDIT
+		if("Очень холодно") // TA EDIT
+			examination += span_warning("[m1] сильно мёрзнет.") // TA EDIT
+		if("Холодно") // TA EDIT
+			examination += span_info("[m1] ощущает холод.") // TA EDIT
+		if("Нормальная температура") // TA EDIT
+			examination += span_info("[m1] чувствует себя комфортно по температуре.") // TA EDIT
+		if("Жарко") // TA EDIT
+			examination += span_warning("[m1] сильно потеет.") // TA EDIT
+		if("Очень жарко") // TA EDIT
+			examination += span_danger("[m1] страдает от сильной жары.") // TA EDIT
 
 	switch(blood_volume)
 		if(-INFINITY to BLOOD_VOLUME_SURVIVE)

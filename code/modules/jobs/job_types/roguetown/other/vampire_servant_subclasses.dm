@@ -32,7 +32,7 @@
 		/datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/stealing = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/stealing = SKILL_LEVEL_JOURNEYMAN, // TA EDIT
 		/datum/skill/misc/medicine = SKILL_LEVEL_JOURNEYMAN, //Vampire maids also have to tend the bloodbags.
 		/datum/skill/misc/athletics = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_JOURNEYMAN, //Lets them do spy stuff, since they're just a "harmless" maid to most. Still need the actual lockpick set though.
@@ -49,6 +49,9 @@
 		/datum/skill/labor/lumberjacking = SKILL_LEVEL_EXPERT, //Sunlight limits their time outside, higher than forgemaster so they can supply them better
 		//They do not get mining or engineering talent, go forgemaster for that
 	)
+	subclass_choices = list(
+		/datum/class_choice/vampservant_occupation,
+	)
 
 
 /datum/outfit/job/roguetown/other/vampservant/pre_equip(mob/living/carbon/human/H)
@@ -56,22 +59,6 @@
 	to_chat(H, span_warning("Servitude unto death, was your motto; O' how long it has been since you've died, how sweet the taste of blood; yet you still serve your master's tireless chores. Tend the mansion, heed your lord's command, assist with construction, their will be done."))
 	if(H.mind)
 		H.set_blindness(0)
-		var/choice_list = list("Butler", "Maid")
-		var/choice = input(H, "What is your occupation?", "WHAT MASQUERADE DO YOU BEAR?") as anything in choice_list
-
-		switch(choice)
-			if("Maid")
-				head = /obj/item/clothing/head/roguetown/maidband
-				armor = /obj/item/clothing/suit/roguetown/shirt/dress/maidfancy
-				cloak = /obj/item/clothing/cloak/apron/waist/fancymaid
-				belt = /obj/item/storage/belt/rogue/leather/sash/maid
-				shoes = /obj/item/clothing/shoes/roguetown/simpleshoes
-			if("Butler")
-				pants = /obj/item/clothing/under/roguetown/tights/formalfancy
-				shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/formal
-				shoes = /obj/item/clothing/shoes/roguetown/shortboots
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/vest/black
-				belt = /obj/item/storage/belt/rogue/leather/suspenders
 
 	backr = /obj/item/storage/backpack/rogue/satchel
 	beltl = /obj/item/flashlight/flare/torch/lantern //useful for lighting the candles when the lord kills the sun
@@ -86,9 +73,29 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
 
+/datum/class_choice/vampservant_occupation
+	name = "Occupation"
+	desc = "WHAT MASQUERADE DO YOU BEAR?"
+	options = list(
+		"Butler" = list(
+			"pants" = /obj/item/clothing/under/roguetown/tights/formalfancy,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/formal,
+			"shoes" = /obj/item/clothing/shoes/roguetown/shortboots,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/vest/black,
+			"belt" = /obj/item/storage/belt/rogue/leather/suspenders,
+		),
+		"Maid" = list(
+			"head" = /obj/item/clothing/head/roguetown/maidband,
+			"armor" = /obj/item/clothing/suit/roguetown/shirt/dress/maidfancy,
+			"cloak" = /obj/item/clothing/cloak/apron/waist/fancymaid,
+			"belt" = /obj/item/storage/belt/rogue/leather/sash/maid,
+			"shoes" = /obj/item/clothing/shoes/roguetown/simpleshoes,
+		),
+	)
+
 /datum/advclass/vampforgemaster
 	name = "Vampiric Forgemaster"
-	tutorial = "You were promised forever to perfect your craft and you recieved it, at a cost of eternal servitude and a never-ending taste for blood. Now you solely smith for your lord's army and allies, their will be done."
+	tutorial = "You were promised forever to perfect your craft and you received it, at a cost of eternal servitude and a never-ending taste for blood. Now you solely smith for your lord's army and allies, their will be done."
 	allowed_sexes = list(MALE, FEMALE)
 	outfit = /datum/outfit/job/roguetown/other/vampforgemaster
 	traits_applied = list(TRAIT_TRAINED_SMITH, TRAIT_SMITHING_EXPERT, TRAIT_HOMESTEAD_EXPERT, TRAIT_UNCONVERTIBLE) //Extra for price-checking since your role might also be to fund your master, homestead for lumberjack skill
@@ -123,31 +130,16 @@
 		/datum/skill/labor/lumberjacking = SKILL_LEVEL_JOURNEYMAN, //Capable but often better supplied
 		// They do not much for farming, nor any medical talent or the jack-of-all-trades of servants, pick that if you want those quirks.
 	)
+	subclass_choices = list(
+		/datum/class_choice/vampforgemaster_occupation,
+	)
 
 
 /datum/outfit/job/roguetown/other/vampforgemaster/pre_equip(mob/living/carbon/human/H)
 	..()
-	to_chat(H, span_warning("You were promised forever to perfect your craft and you recieved it, at a cost of eternal servitude and a never-ending taste for blood. Now you solely smith for your lord's army and allies, their will be done."))
+	to_chat(H, span_warning("You were promised forever to perfect your craft and you received it, at a cost of eternal servitude and a never-ending taste for blood. Now you solely smith for your lord's army and allies, their will be done."))
 	if(H.mind)
 		H.set_blindness(0)
-		var/choice_list = list("Smith", "Artificer") //Doesn't get arcayne, inherently. Sorry but I'm not having servants do enchantments.
-		var/choice = input(H, "What is your occupation?", "WHAT MASQUERADE DO YOU BEAR?") as anything in choice_list
-
-		switch(choice)
-			if("Smith") //Similar to towner blacksmith in appearance
-				head = /obj/item/clothing/head/roguetown/hatblu
-				cloak = /obj/item/clothing/cloak/apron/blacksmith
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/vest
-				pants = /obj/item/clothing/under/roguetown/trou //More rugged appearance
-				shoes = /obj/item/clothing/shoes/roguetown/boots/leather
-				shirt = /obj/item/clothing/suit/roguetown/shirt/shortshirt
-			if("Artificer") //Pretty much town artificer in appearance
-				head = /obj/item/clothing/head/roguetown/articap
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/jacket/artijacket
-				cloak = /obj/item/clothing/cloak/apron/waist/brown
-				pants = /obj/item/clothing/under/roguetown/trou/artipants
-				shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/artificer
-				shoes = /obj/item/clothing/shoes/roguetown/boots/leather
 
 	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves/blacksmith
 	beltl = /obj/item/rogueweapon/pick //intended, you'll be upgrading that pretty fast.
@@ -166,10 +158,32 @@
 		/obj/item/flint = 1
 		)
 
+/datum/class_choice/vampforgemaster_occupation
+	name = "Occupation"
+	desc = "WHAT MASQUERADE DO YOU BEAR?"
+	options = list( //Doesn't get arcayne, inherently. Sorry but I'm not having servants do enchantments.
+		"Smith" = list( //Similar to towner blacksmith in appearance
+			"head" = /obj/item/clothing/head/roguetown/hatblu,
+			"cloak" = /obj/item/clothing/cloak/apron/blacksmith,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/vest,
+			"pants" = /obj/item/clothing/under/roguetown/trou, //More rugged appearance
+			"shoes" = /obj/item/clothing/shoes/roguetown/boots/leather,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/shortshirt,
+		),
+		"Artificer" = list( //Pretty much town artificer in appearance
+			"head" = /obj/item/clothing/head/roguetown/articap,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/jacket/artijacket,
+			"cloak" = /obj/item/clothing/cloak/apron/waist/brown,
+			"pants" = /obj/item/clothing/under/roguetown/trou/artipants,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/artificer,
+			"shoes" = /obj/item/clothing/shoes/roguetown/boots/leather,
+		),
+	)
+
 //Exists so vampires have something to revive people they accidentally kill from feeding, any allies or potentally slip into the clinic and process their vamp allies through. Weakest of laboring outside of their medical niché vs other servants
 /datum/advclass/vampphysician
 	name = "Vampiric Physician"
-	tutorial = "You were promised forever to further your medical research and perfect your art of needle and scapel alike and recieve it at the cost of eternal servitude and a never ending taste for blood. Now you serve your lord eternal, from a fatal feeding frenzy to granting fallen travellers that very same chance you had. Now you'll be sewing and stitching a future, in your lord's vision."
+	tutorial = "You were promised forever to further your medical research and perfect your art of needle and scalpel alike and receive it at the cost of eternal servitude and a never ending taste for blood. Now you serve your lord eternal, from a fatal feeding frenzy to granting fallen travellers that very same chance you had. Now you'll be sewing and stitching a future, in your lord's vision."
 	allowed_sexes = list(MALE, FEMALE)
 	outfit = /datum/outfit/job/roguetown/other/vampphysician
 	traits_applied = list(TRAIT_MEDICINE_EXPERT, TRAIT_ALCHEMY_EXPERT, TRAIT_NOSTINK, TRAIT_HOMESTEAD_EXPERT, TRAIT_EMPATH, TRAIT_STEELHEARTED, TRAIT_UNCONVERTIBLE) //Medical class, specialises in accidental killings or reviving fallen allies. !!!UNTIL LUX REVIVALS WORK ON VAMPS OR A MAP REWORK HAPPENS. YOU'LL NEED TO EITHER HAVE ZURCH ACCESS OR BREAK INTO THE CLINIC FOR A CHAIR TO REVIVE VAMPS!!!
@@ -202,7 +216,7 @@
 
 /datum/outfit/job/roguetown/other/vampphysician/pre_equip(mob/living/carbon/human/H)
 	..()
-	to_chat(H, span_warning("You were promised forever to further your medical research and perfect your art of needle and scapel alike and recieve it at the cost of eternal servitude and a never ending taste for blood. Now you serve your lord eternal, from a fatal feeding frenzy to granting fallen travellers that very same chance you had. Now you'll be sewing and stitching a future, in your lord's vision."))
+	to_chat(H, span_warning("You were promised forever to further your medical research and perfect your art of needle and scalpel alike and receive it at the cost of eternal servitude and a never ending taste for blood. Now you serve your lord eternal, from a fatal feeding frenzy to granting fallen travellers that very same chance you had. Now you'll be sewing and stitching a future, in your lord's vision."))
 	mask = /obj/item/clothing/mask/rogue/physician //intentional look, rest is intentionally closer to barber doc appearance with a mix of the OG court physician getup from old roguetown code.
 	head = /obj/item/clothing/head/roguetown/physician
 	neck = /obj/item/clothing/neck/roguetown/coif //Non-combat role, get it upgraded

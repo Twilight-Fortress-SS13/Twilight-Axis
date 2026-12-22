@@ -60,6 +60,7 @@
 	return TRUE
 
 /datum/action/cooldown/spell/void_beam/proc/windup_and_fire(mob/living/carbon/human/H, atom/target)
+	H.changeNext_move(beam_delay)
 	H.apply_status_effect(/datum/status_effect/swingdelay/penalty, beam_delay + 2)
 	var/list/warnings = list()
 	var/last_dir = null
@@ -87,6 +88,13 @@
 	var/turf/origin = get_turf(H)
 	line = build_beam_line(origin, last_dir)
 	void_beam_detonate(line, H, origin, last_dir, beam_damage, push_dist, expose_duration, src, name)
+
+/datum/action/cooldown/spell/void_beam/get_impact_turfs(atom/center)
+	var/turf/origin = get_turf(owner)
+	var/beam_dir = cardinal_toward(origin, get_turf(center))
+	if(!beam_dir)
+		return list()
+	return build_beam_line(origin, beam_dir)
 
 /datum/action/cooldown/spell/void_beam/proc/build_beam_line(turf/origin, beam_dir)
 	var/list/turf/line = list()
@@ -140,7 +148,7 @@
 	if(!length(line))
 		return
 
-	playsound(origin, 'sound/magic/soulshot.ogg', 90, TRUE, 4)
+	playsound(origin, 'sound/magic/obeliskbeam.ogg', 90, TRUE, 4)
 	var/index = 0
 	var/last_index = length(line)
 	var/list/struck = list()
@@ -173,8 +181,8 @@
 			if(istype(caster) && !QDELETED(caster) && ishuman(L))
 				if(arcyne_strike(caster, L, null, damage, caster.zone_selected, \
 					BCLASS_PIERCE, spell_name = spell_name, \
-					damage_type = BRUTE, \
-					skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					damage_type = BURN, \
+					skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED) //TA EDIT
 					continue
 			else
 				L.adjustBruteLoss(SPELL_DMG_VS(L, damage))
@@ -197,3 +205,7 @@
 	duration = 6
 
 #undef VOID_BEAM_SLOWDOWN_ID
+
+/obj/effect/temp_visual/telegraph/telomancy
+	light_color = GLOW_COLOR_ARCANE
+	duration = 3 SECONDS

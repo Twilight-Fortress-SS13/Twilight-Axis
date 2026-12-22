@@ -28,7 +28,7 @@
 	return FALSE
 
 
-/obj/effect/proc_holder/spell/invoked/mastersillusion
+/obj/effect/proc_holder/spell/self/mastersillusion // TA EDIT
 	name = "Set Decoy"
 	desc = "Creates a body double of yourself and makes you invisible, after a delay your clone explodes into smoke."
 	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
@@ -47,7 +47,7 @@
 	var/firstcast = TRUE
 	ignore_combat_tag = TRUE
 
-/obj/effect/proc_holder/spell/invoked/mastersillusion/cast(list/targets, mob/living/carbon/human/user = usr)
+/obj/effect/proc_holder/spell/self/mastersillusion/cast(list/targets, mob/living/carbon/human/user = usr) // TA EDIT
 	if(firstcast)
 		to_chat(user, span_italics("...Oh, oh, thy visage is so grand! Let us prepare it for tricks!"))
 		firstcast = FALSE
@@ -80,14 +80,17 @@
 	d_intent = INTENT_PARRY
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
 	del_on_death = TRUE
-	loot = list(/obj/item/bomb/smoke/decoy)
+	loot = list(/obj/item/explosive/impact/smoke/bomb/decoy)
 	ai_controller = /datum/ai_controller/rat/undead/summoned
 
 
-/obj/item/bomb/smoke/decoy/Initialize(mapload)
+/obj/item/explosive/impact/smoke/bomb/decoy/Initialize(mapload)
 	. = ..()
 	playsound(loc, 'sound/magic/decoylaugh.ogg', 50)
-	explode()
+	return INITIALIZE_HINT_LATELOAD
+
+/obj/item/explosive/impact/smoke/bomb/decoy/LateInitialize()
+	detonate()
 
 /mob/living/simple_animal/hostile/rogue/xylixdouble/Initialize(mapload, mob/living/carbon/human/copycat)
 	. = ..()
@@ -298,14 +301,14 @@
 	overlay_state = "abscond"
 	chargedrain = 1
 	chargetime = 0 SECONDS
-	recharge_time = 60 SECONDS
+	recharge_time = 20 SECONDS // TA EDIT
 	hide_charge_effect = TRUE
 	gesture_required = FALSE // Slippery
-	devotion_cost = 100
+	devotion_cost = 60 // TA EDIT
 	miracle = TRUE
 	ignore_los = TRUE
 	var/area_of_effect = 1
-	var/max_range = 4
+	var/max_range = 5 // TA EDIT
 	var/turf/destination_turf
 	var/turf/user_turf
 	var/mutable_appearance/tile_effect
@@ -384,17 +387,14 @@
 					to_chat(user, span_info("Too close!"))
 					revert_cast()
 					return FALSE
-				to_chat(user, span_info("I begin to slip away!"))
+				// TA EDIT START
+				to_chat(user, span_info("I slip away!"))
 				lockon(T, user)
-				if(do_after(user, 3 SECONDS))
-					S.set_up(1, O)
-					S.start()
-					tp(user)
-					return TRUE
-				else
-					reset(silent = TRUE)
-					revert_cast()
-				return FALSE
+				S.set_up(1, O)
+				S.start()
+				tp(user)
+				return TRUE
+				// TA EDIT END
 			else
 				to_chat(user, span_info("The path is blocked!"))
 				revert_cast()
@@ -479,7 +479,7 @@
 
 /obj/effect/proc_holder/spell/invoked/mimicry/cast(list/targets, mob/living/user)
 	var/turf/T = get_turf(targets[1])
-	var/pickedsound = input(user, "Choose a sound, my wise bureaucrat.", "Mimic Sound") as anything in soundpick
+	var/pickedsound = tgui_input_list(user, "Choose a sound, my wise bureaucrat.", "Mimic Sound", soundpick)
 	if(!pickedsound)
 		revert_cast()
 		return FALSE
@@ -519,7 +519,7 @@
 	if(vendettatarget != user)
 		user.visible_message("[user] locks eyes with [vendettatarget].")
 		to_chat(user, span_notice("I have formed a Vendetta against [vendettatarget], our battle shall be dramatic!"))
-		to_chat(vendettatarget, span_notice("A Vendetta has been made agaisnt me and [user], our fight shall be dramatic!"))
+		to_chat(vendettatarget, span_notice("A Vendetta has been made against me and [user], our fight shall be dramatic!"))
 		vendettatarget.apply_status_effect(/datum/status_effect/buff/vendetta)
 		user.apply_status_effect(/datum/status_effect/buff/vendetta)
 		if(istype(vendettatarget.patron, /datum/patron/inhumen)) // make the fight even more interesting
@@ -579,7 +579,7 @@
 		revert_cast()
 		return FALSE
 	else
-		var/boonwoe = input(usr, "Boon or Woe, my poor fool?", "Boon/Woe") as anything in boonwoechoice
+		var/boonwoe = tgui_input_list(usr, "Boon or Woe, my poor fool?", "Boon/Woe", boonwoechoice)
 		if(boonwoe == "Nevermind")
 			revert_cast()
 			return FALSE
@@ -834,7 +834,7 @@
 /obj/effect/proc_holder/spell/invoked/xylixlian_luck/Initialize(mapload)
 	. = ..()
 
-	last_used = world.time	
+	last_used = world.time
 
 /obj/effect/proc_holder/spell/invoked/xylixlian_luck/cast(list/targets,mob/living/carbon/human/user = usr)
 	user.play_overhead_indicator('modular_twilight_axis/icons/mob/overhead_effects.dmi', "xylix_fortune", 30, MUTATIONS_LAYER, soundin = 'modular_twilight_axis/sound/slotmachine.ogg', y_offset = 24)
@@ -844,9 +844,9 @@
 	luck_bonus -= used_times * 5
 	luck_bonus += 1.9444 * ((world.time - last_used) / bonus_luck_threshould)
 	var/list/patronChances = list(
-								XYLIX = 100 - luck_bonus,			RAVOX = 60 -luck_bonus/2, 
-								EORA = 70 - luck_bonus/2,			NOTHING = 80 - luck_bonus, 
-								MALUM = 50 - luck_bonus/2,			NOC = 50 - luck_bonus, 
+								XYLIX = 100 - luck_bonus,			RAVOX = 60 -luck_bonus/2,
+								EORA = 70 - luck_bonus/2,			NOTHING = 80 - luck_bonus,
+								MALUM = 50 - luck_bonus/2,			NOC = 50 - luck_bonus,
 								ASTRATA = 15 + luck_bonus * 1.5,	ZIZO = ceil(10-luck_bonus)
 								)
 

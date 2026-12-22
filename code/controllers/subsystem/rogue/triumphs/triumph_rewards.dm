@@ -38,7 +38,7 @@
 
 /obj/item/clothing/neck/roguetown/ornateamulet/noble/triumph
 	name = "ornate amulet"
-	desc = "An opulent, golden necklace. When it catches the candelight, it offers a warped yet unmarred reflection of its wearer's guise."
+	desc = "An opulent, golden necklace. When it catches the candlelight, it offers a warped yet unmarred reflection of its wearer's guise."
 	sellprice = 33
 
 /obj/item/clothing/neck/roguetown/psicross/g/triumph
@@ -117,7 +117,7 @@
 
 /obj/item/clothing/ring/gold/triumph
 	name = "ornate gold ring"
-	desc = "A ring of golden beauty, who's story could only be retold by a lonesome tongue."
+	desc = "A ring of golden beauty, whose story could only be retold by a lonesome tongue."
 	sellprice = 33
 
 /obj/item/clothing/head/roguetown/circlet/triumph
@@ -162,7 +162,7 @@
 /obj/item/clothing/head/roguetown/grenzelhofthat/triumph/attack_right(mob/user)
 	..()
 	if(!picked)
-		var/choice = input(user, "Choose a color.", "Grenzelhoft colors") as anything in COLOR_MAP
+		var/choice = tgui_input_list(user, "Choose a color.", "Grenzelhoft colors", COLOR_MAP)
 		var/playerchoice = COLOR_MAP[choice]
 		picked = TRUE
 		detail_color = playerchoice
@@ -179,14 +179,14 @@
 /obj/item/clothing/head/roguetown/grenzelhofthat/triumph/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
 		add_overlay(pic)
 
 	if(get_altdetail_tag())
-		var/mutable_appearance/pic2 = mutable_appearance(icon(icon, "[icon_state][altdetail_tag]"))
+		var/mutable_appearance/pic2 = mutable_appearance(icon, "[icon_state][altdetail_tag]")
 		pic2.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
 			pic2.color = get_altdetail_color()

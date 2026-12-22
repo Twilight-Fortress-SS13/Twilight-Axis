@@ -1,17 +1,26 @@
-GLOBAL_LIST_INIT(forgottenking_aggro, list(
-	"И грядет мое царствие...",
-	"Я же БОГ. Как ты намереваешься убить БОГА?",
-	"Я правил этой землей. И буду править снова!",
-	"ТЫ УМРЕШЬ ЗА ЭТУ ДЕРЗОСТЬ!!!",
-	"Склонись перед своим Королем!",
-	"Ты будешь служить мне в смерти!",
-	"Ваша ярость длится мгновения. Моя - вечно.",
-	"ЗАБЫТЫЙ?! Я НЕ БЫЛ ЗАБЫТ! Я был... Я был...",
-	"Сюда, смертные. Я обрушу на вас свой гнев!",
-	"Сражаешься как герой! Именно поэтому ты умрешь первым.",
-	"Я не могу пасть!",
-	"*laugh",
-))
+/datum/npc_voice/ta_forgottenking
+	engage = list(
+		"И грядет мое царствие...",
+		"Я же БОГ. Как ты намереваешься убить БОГА?",
+		"Я правил этой землей. И буду править снова!",
+		"ТЫ УМРЕШЬ ЗА ЭТУ ДЕРЗОСТЬ!!!",
+		"Склонись перед своим Королем!",
+		"Ты будешь служить мне в смерти!",
+		"Ваша ярость длится мгновения. Моя - вечно.",
+		"ЗАБЫТЫЙ?! Я НЕ БЫЛ ЗАБЫТ! Я был... Я был...",
+		"Сюда, смертные. Я обрушу на вас свой гнев!",
+		"Сражаешься как герой! Именно поэтому ты умрешь первым.",
+		"Я не могу пасть!",
+		"*laugh",
+	)
+
+/datum/npc_voice/ta_forgottenking/New()
+	. = ..()
+	taunt = engage
+
+/datum/npc_voice/ta_forgottenking/pick_death_line(has_allies, outnumbered)
+	var/datum/npc_voice/fighter/voice = GLOB.npc_voices[/datum/npc_voice/fighter]
+	return voice?.pick_death_line(has_allies, outnumbered)
 
 /mob/living/carbon/human/species/human/northern/dungeonboss/forgottenking
 	ai_controller = /datum/ai_controller/human_npc
@@ -35,7 +44,7 @@ GLOBAL_LIST_INIT(forgottenking_aggro, list(
 /mob/living/carbon/human/species/human/northern/dungeonboss/forgottenking/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.forgottenking_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/ta_forgottenking)
 	name = "Forgotten King"
 	real_name = name
 	job = "King Dungeon Boss"
@@ -61,7 +70,6 @@ GLOBAL_LIST_INIT(forgottenking_aggro, list(
 	for(var/obj/item/held_item in held_items)
 		ADD_TRAIT(held_item, TRAIT_NODROP, TRAIT_GENERIC)
 	def_intent_change(INTENT_PARRY)
-	AddComponent(/datum/component/npc_death_line)
 	dna.species.handle_body(src)
 	src.regenerate_icons() //Fixes the weird body with random genders for NPCs.
 	skeletonize()

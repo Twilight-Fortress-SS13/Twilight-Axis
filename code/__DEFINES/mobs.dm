@@ -50,6 +50,7 @@
 #define MOB_SIZE_SMALL 1
 #define MOB_SIZE_HUMAN 2
 #define MOB_SIZE_LARGE 3
+#define MOB_SIZE_MASSIVE 4
 
 //Ventcrawling defines
 #define VENTCRAWLER_NONE	0
@@ -239,24 +240,6 @@
 #define SENTIENCE_MINEBOT 4
 #define SENTIENCE_BOSS 5
 
-//Mob AI Status
-
-//Hostile simple animals
-//If you add a new status, be sure to add a list for it to the simple_animals global in _globalvars/lists/mobs.dm
-#define AI_ON		1
-#define AI_IDLE		2
-#define AI_OFF		3
-#define AI_Z_OFF	4
-
-// these are exclusively for hostile humantype mobs
-#define NPC_AI_OFF		0
-#define NPC_AI_IDLE		1
-#define NPC_AI_COMBAT	2
-#define NPC_AI_RETREAT	3
-#define NPC_AI_HUNT		4
-#define NPC_AI_FLEE		5
-#define NPC_AI_SLEEP	6
-
 //determines if a mob can smash through it
 #define ENVIRONMENT_SMASH_NONE			0
 #define ENVIRONMENT_SMASH_STRUCTURES	(1<<0)	//crates, lockers, ect
@@ -268,8 +251,6 @@
 #define GALOSHES_DONT_HELP		(1<<2)
 #define SLIDE_ICE				(1<<3)
 #define SLIP_WHEN_CRAWLING		(1<<4) //clown planet ruin
-
-#define MAX_CHICKENS 50
 
 ///Flags used by the flags parameter of electrocute act.
 
@@ -291,6 +272,12 @@
 #define MEGAFAUNA_DEFAULT_RECOVERY_TIME 5
 
 #define SHADOW_SPECIES_LIGHT_THRESHOLD 0.2
+
+// recent examine defines
+/// How long it takes for an examined atom to be removed from recent_examines. Should be the max of the below time windows
+#define RECENT_EXAMINE_MAX_WINDOW (2 SECONDS)
+/// If you examine the same atom twice in this timeframe, we call examine_more() instead of examine()
+#define EXAMINE_MORE_WINDOW (1 SECONDS)
 
 // Offsets defines
 
@@ -526,7 +513,7 @@
 //HUMEN SKIN TONES
 #define SKIN_COLOR_GRENZELHOFT "fff0e9"
 #define SKIN_COLOR_HAMMERHOLD "ffe0d1"
-#define SKIN_COLOR_AVAR "fcccb3"
+#define SKIN_COLOR_AAVNR "fcccb3"
 #define SKIN_COLOR_ROCKHILL "edc6b3"
 #define SKIN_COLOR_OTAVA "e2b9a3"
 #define SKIN_COLOR_ETRUSCA "d9a284"
@@ -572,7 +559,7 @@
 #define SKIN_COLOR_BLOOD "9e2f2f"
 
 //HALF ELF SKIN TONES
-#define SKIN_COLOR_GRENZEL_AVAR "fff0e9"
+#define SKIN_COLOR_GRENZEL_AAVNR "fff0e9"
 #define SKIN_COLOR_TIMBER_GRONN "ffe0d1"
 #define SKIN_COLOR_GIZA_AZURE "fcccb3"
 #define SKIN_COLOR_WALNUT_STINE "edc6b3"
@@ -581,7 +568,7 @@
 #define SKIN_COLOR_KAZE_LOTUS "E0D5B8"
 #define SKIN_COLOR_ETRUSCA_LIRVAS "d9a284"
 #define SKIN_COLOR_FREE_FOLK "c9a893"
-#define SKIN_COLOR_AVAR_BORNE "ba9882"
+#define SKIN_COLOR_AAVNR_BORNE "ba9882"
 #define SKIN_COLOR_SHALVINE_AZURE "ac8369"
 #define SKIN_COLOR_LALVE_NALEDI "9c6f52"
 #define SKIN_COLOR_NALEDI_OTAVA "4e3729"

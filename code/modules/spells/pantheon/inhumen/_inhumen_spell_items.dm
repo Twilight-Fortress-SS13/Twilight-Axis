@@ -446,7 +446,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 
 	var/turf/T = get_turf(target)
 	if(T)
-		explosion(T, devastation_range = null, heavy_impact_range = null, light_impact_range = 4, flame_range = 8, smoke = TRUE, soundin = pick('sound/misc/explode/bottlebomb (1).ogg','sound/misc/explode/bottlebomb (2).ogg'))
+		explosion(T, extreme_impact_range = null, heavy_impact_range = null, light_impact_range = 4, flame_range = 8, smoke = TRUE, soundin = pick('sound/misc/explode/bottlebomb (1).ogg','sound/misc/explode/bottlebomb (2).ogg'))
 
 	for(var/mob/living/M in range(4, target))
 		if(M == target)
@@ -615,11 +615,11 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		to_chat(user, span_warning("The vial contains no transactable value."))
 		return
 
-	var/choice = input(user, "How shall the First Law resolve?", "First Law") as null|anything in list(
+	var/choice = tgui_input_list(user, "How shall the First Law resolve?", "First Law", null|list(
 		"Coin begets Coin!",
 		"Return as Stones",
 		"Cancel"
-	)
+	))
 
 	if(!choice || choice == "Cancel")
 		return
@@ -802,7 +802,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		"Meat Handpie" = /obj/item/reagent_containers/food/snacks/rogue/handpie/meat,
 	)
 
-	var/choice = input(user, "What form shall your feast take?", "Feast of the Free") as null|anything in options  //TA EDIT
+	var/choice = tgui_input_list(user, "What form shall your feast take?", "Feast of the Free", null|options)
 	if(!choice)
 		return
 
@@ -826,7 +826,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 
 	if(ishungry && prob(25))
 		to_chat(user, span_notice("Matthios takes pity on your mortal limitations. You compulsively shout in gratitude!"))
-		user.say(pick("PRAISE YOU, O' GENEROUS MATTHIOS!!","AT LAST, THE TRUE GOLD OF CULINARY ALCHEMY!!","BLESSED BE THY HANDS WHICH GRANT ME SUSTENANCE, MATTHIOS!!","I SHALL GIVE ALL FOR THY SMILE, LORD OF NO REALM!!"), language = /datum/language/common) //TA EDIT
+		user.say(user.regionalize_miracle_invocation(pick("PRAISE YOU, O' GENEROUS MATTHIOS!!","AT LAST, THE TRUE GOLD OF CULINARY ALCHEMY!!","BLESSED BE THY HANDS WHICH GRANT ME SUSTENANCE, MATTHIOS!!","I SHALL GIVE ALL FOR THY SMILE, LORD OF NO REALM!!")), language = /datum/language/common) //TA EDIT
 
 	to_chat(user, span_notice("The mixture responds to your needs, shaping and taking the desired form. It feels warm and tasty!")) //TA EDIT
 
@@ -1557,76 +1557,76 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 
 	return TRUE
 
+#define MGUILDED_FILTER "stolen_fyre_amulet"
+
 //EQUIPPABLES
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded
-	name = "ornate amulet of Matthios"
-	desc = "He was ever the one to make you ask questions: Why are we still here? Just to suffer? Nae. We are here to make a change. And a change we shall make, together."
-	icon_state = "matthios"
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded
+	name = "ornate amulet of Astrata"
+	desc = "Her command is absolute, and Her tyranny is unmarrable. Reclaim this world, child of mine, from those who'd seek to destroy it."
+	icon_state = "astrata_g"
 	resistance_flags = FIRE_PROOF
-	slot_flags = ITEM_SLOT_NECK | ITEM_SLOT_RING
 	smeltresult = /obj/item/natural/ash
-	aura_color = "#ffe761"
-	var/stolen_fyre = FALSE
+	var/fortune_buffing = FALSE
 	var/grant_chant = FALSE
-	var/active_item = FALSE
-	var/swap_type = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/astrata
-	var/swap_message = "The gilded amulet transmutates to a different form. You feel a smile, as you profane Her fyre the same way as He did."
+	var/active_item = FALSE //Matthios == TRVE?
 	is_important = TRUE
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/proc/swap_form(mob/living/carbon/human/user)
-	var/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/new_amulet = new swap_type(user.loc)
-	if(user.is_holding(src))
-		user.temporarilyRemoveItemFromInventory(src)
-		user.put_in_hands(new_amulet)
-	else
-		new_amulet.forceMove(get_turf(user))
-	qdel(src)
-
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/examine(mob/user)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/examine(mob/user)
 	. = ..()
 	if(HAS_TRAIT(user, TRAIT_FREEMAN))
 		. += span_notice("<i>As coin begets coin, so too does Her pride beget ruin. She believes Her will absolute, yet She stands as anything but. The theft of Her fyre was merely the first proof. The future belongs to the free. To humenkind. Not to the rule of a weak tyrant and their blood-bound puppets.</i>")
 		. += span_warning("This amulet can be swapped into another form by using it on your hand.")
-		. += span_warning("Grants +1 LUC if you use it while undisguised.")
+		. += span_warning("When worn on the ring finger, wrists, or neck it grants Theives' cant.")
+		. += span_warning("Undisguised and worn in these slots also grants +1 FOR.")
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/attack_self(mob/living/carbon/human/user)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/proc/swap_form(mob/living/carbon/human/user)
+	playsound(user.loc, 'sound/magic/swap.ogg', 25, TRUE, -2)
+	if(active_item) //Astrata Form
+		active_item = FALSE
+		name = "ornate amulet of Astrata"
+		desc = "Her command is absolute, and Her tyranny is unmarrable. Reclaim this world, child of mine, from those who'd seek to destroy it."
+		remove_filter(MGUILDED_FILTER)
+	else //Matthios form
+		active_item = TRUE
+		name = "ornate amulet of Matthios"
+		desc = "He was ever the one to make you ask questions: Why are we still here? Just to suffer? Nae. We are here to make a change. And a change we shall make, together."
+		add_filter(MGUILDED_FILTER, 2, list("type" = "outline", "color" = "#ffe761", "alpha" = 40, "size" = 2))
+	update_icon()
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/update_icon()
+	if(active_item)
+		icon_state = "matthios"
+	else
+		icon_state = "astrata_g"
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/attack_self(mob/living/carbon/human/user)
 	if(!HAS_TRAIT(user, TRAIT_FREEMAN))
 		return
+	to_chat(user, span_warning("I begin to shift the form of the amulet into another..."))
 	if(!do_after(user, 1 SECONDS))
 		return
-	playsound(user.loc, 'sound/magic/swap.ogg', 25, TRUE, -2)
-	if(findtext(LOWER_TEXT(name), "ruined"))
-		to_chat(user, span_warning("[src] crumbles into ash in your hands."))
-		new /obj/item/natural/ash(get_turf(src))
-		qdel(src)
-		return
-	to_chat(user, span_warning(swap_message))
 	swap_form(user)
+	if(active_item)
+		to_chat(user, span_warning("The gilded amulet settles back into familiar weight. You feel a grin, as He commends you for your boldness."))
+	else
+		to_chat(user, span_warning("The gilded amulet transmutates to a different form. You feel a smile, as you profane Her fyre the same way as He did."))
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ICON)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/get_examine_highlight_status()
+	if(active_item)
+		return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ICON)
+	else
+		return ..()
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/astrata
-	name = "ornate amulet of Astrata"
-	desc = "Her command is absolute, and Her tyranny is unmarrable. Reclaim this world, child of mine, from those who'd seek to destroy it."
-	icon_state = "astrata_g"
-	aura_color = null
-	swap_type = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded
-	swap_message = "The gilded amulet settles back into familiar weight. You feel a grin, as He commends you for your boldness."
-	stolen_fyre = TRUE
-	is_important = TRUE
-
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/astrata/get_examine_highlight_status()
-	return null
-
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/equipped(mob/living/carbon/human/user, slot)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
-	if(obj_broken || active_item)
+	if(obj_broken)
 		return
-	if((slot == SLOT_NECK || slot == SLOT_RING) && user.patron && (user.patron.type in ALL_INHUMEN_PATRONS))
-		if(!stolen_fyre && HAS_TRAIT(user, TRAIT_FREEMAN))
+	if(!HAS_TRAIT(user, TRAIT_FREEMAN))
+		return
+	if((slot == SLOT_NECK || slot == SLOT_WRISTS || slot == SLOT_RING) && user.patron && (user.patron.type in ALL_INHUMEN_PATRONS))
+		if(active_item)
 			user.change_stat(STATKEY_LCK, 1, "matthios_boldness")
-		active_item = TRUE
+			fortune_buffing = TRUE
 		if(!user.has_language(/datum/language/thievescant))
 			to_chat(user, span_info("You gain insight on Thieves' Cant.<br><br><i>Keep in mind these are 'words' that come out as gestures, so blend it between normal speech to make it not so obvious.<br><font color=yellow>(Prefix: ,y)</font></i>"))
 			user.grant_language(/datum/language/thievescant)
@@ -1634,21 +1634,24 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		else
 			to_chat(user, span_info("You already know Thieves' Cant, but praise be Matthios anyway!"))
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/dropped(mob/living/carbon/human/user)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/dropped(mob/living/carbon/human/user)
 	. = ..()
-	if(!active_item)
-		return
-	active_item = FALSE
-	if(!stolen_fyre && HAS_TRAIT(user, TRAIT_FREEMAN))
+	update_icon() //so we keep our disguise
+	if(fortune_buffing)
 		user.change_stat(STATKEY_LCK, 0, "matthios_boldness")
+		fortune_buffing = FALSE
 	if(grant_chant)
 		to_chat(user, span_info("The knowledge fades from my mind."))
 		user.remove_language(/datum/language/thievescant)
 		grant_chant = FALSE
 
+#undef MGUILDED_FILTER
+
+// everything else I guess
+
 /obj/item/clothing/gloves/roguetown/fingerless_leather/muffle_matthios
 	name = "gilded fingerless gloves"
-	desc = "Those who grasp at Fyre, are bount to be burned."
+	desc = "Those who grasp at Fyre, are bound to be burned."
 	sewrepair = TRUE
 	armor = ARMOR_LEATHER
 	color = "#fce517" // we golden
@@ -1666,7 +1669,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		ADD_TRAIT(user, TRAIT_SILENT_LOCKPICK, "matthiosboon")
 
 /obj/item/clothing/gloves/roguetown/fingerless_leather/muffle_matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ARMOR))
 
 /obj/item/clothing/gloves/roguetown/fingerless_leather/muffle_matthios/dropped(mob/living/carbon/human/user)
 	. = ..()
@@ -1700,7 +1703,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 			to_chat(user, span_warning("You look ridiculous and stupid. You are an amateur and a fool!"))
 
 /obj/item/clothing/mask/rogue/spectacles/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC))
 
 /obj/item/clothing/mask/rogue/spectacles/matthios/dropped(mob/living/carbon/human/user)
 	. = ..()
@@ -1788,116 +1791,32 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		REMOVE_TRAIT(user, TRAIT_LIGHT_STEP, "matthiosboon")
 
 /obj/item/clothing/shoes/roguetown/boots/muffle_matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ARMOR) //These were always meant to be valid I don't get why this was forgotten about
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ARMOR)) //These were always meant to be valid I don't get why this was forgotten about
 
 //THROWABLES
-/obj/item/impact_grenade/truthsnuke/lesser
-	name = "Incomplete TRUTHSNUKE"
-	desc = "A fragile canister, filled with an explosive surprise. Shards of flint line its thin sleeve, aching to ignite at the slightest disturbance. The fire of Astrata does not seem to be imbuing it, but..."
-
-/obj/item/impact_grenade/truthsnuke/lesser/explodes()
-	STOP_PROCESSING(SSfastprocess, src)
-
-	var/turf/T = get_turf(src)
-	if(!T)
-		qdel(src)
-		return
-
-	// Affect mobs
-	for(var/mob/living/target in range(3, T))
-
-		if(QDELETED(target))
-			continue
-
-		if(HAS_TRAIT(target, TRAIT_NOBLE) || HAS_TRAIT(target, TRAIT_CLERGY))
-			target.visible_message(
-				span_danger("[target]'s skin begins to SLOUGH AND BURN HORRIFICALLY, glowing like molten metal!"),
-				span_userdanger("MY LIMBS BURN IN AGONY...")
-			)
-
-			target.Stun(8 SECONDS)
-			target.emote("agony")
-			target.adjustFireLoss(50)
-			target.adjust_fire_stacks(9, /datum/status_effect/fire_handler/fire_stacks/divine)
-			target.ignite_mob()
-
-			playsound(target, 'sound/magic/churn.ogg', 100, TRUE)
-			explosion(get_turf(target), light_impact_range = 1, flame_range = 1, smoke = FALSE)
-
-			addtimer(CALLBACK(src, PROC_REF(truthsnuke_transmute_target), target), 8 SECONDS)
-			continue
-
-		var/is_heretic = HAS_TRAIT(target, TRAIT_FREEMAN) || HAS_TRAIT(target, TRAIT_CABAL) || HAS_TRAIT(target, TRAIT_HORDE) || HAS_TRAIT(target, TRAIT_DEPRAVED)
-
-		target.apply_status_effect(/datum/status_effect/buff/alch/fire_resist)
-
-		if(is_heretic)
-			to_chat(target, span_artery("They called us Inhumen. They called this Heresy. Yet here we stand—unbroken, unburned. Let the world choke on truth."))
-			target.visible_message(span_notice("[target] stands untouched amidst the inferno."))
-			target.emote("laugh")
-		else
-			target.emote("agony")
-			target.Stun(2 SECONDS)
-			target.Knockdown(2 SECONDS)
-			target.adjustFireLoss(40)
-			to_chat(target, span_artery("IT BURNS! THE TRUTH! IT BURNS!!!"))
-
-	// Affect structures / turfs
-	for(var/turf/affected in range(3, T))
-
-		for(var/obj/structure/mineral_door/D in affected)
-			if(!(D.resistance_flags & INDESTRUCTIBLE))
-				qdel(D)
-
-		for(var/obj/structure/roguewindow/W in affected)
-			if(!(W.resistance_flags & INDESTRUCTIBLE))
-				qdel(W)
-
-		for(var/obj/O in affected)
-			if(QDELETED(O))
-				continue
-			if(O == src)
-				continue
-			if(!(O.resistance_flags & INDESTRUCTIBLE))
-				O.visible_message(span_danger("[O] is torn apart by the blast!"))
-				qdel(O)
-
-		if(istype(affected, /turf/closed) && !istype(affected, /turf/closed/indestructible))
-			var/turf/closed/C = affected
-			C.ChangeTurf(/turf/open/floor/rogue/dirt)
-			continue
-
-		if(istype(affected, /turf/open) && !istype(affected, /turf/open/floor/rogue/dirt))
-			var/turf/open/O = affected
-			O.ChangeTurf(/turf/open/floor/rogue/dirt)
-
-	// Throw mobs outward
-	for(var/mob/living/M in range(3, T))
-		if(QDELETED(M))
-			continue
-		var/dir = get_dir(T, M)
-		M.throw_at(get_edge_target_turf(M, dir), 6, 3)
-
-	explosion(T,devastation_range = 0,heavy_impact_range = 0,light_impact_range = 4,flame_range = 8,flash_range = 8,smoke = TRUE,soundin = pick('sound/misc/explode/bottlebomb (1).ogg','sound/misc/explode/bottlebomb (2).ogg'))
-
-	qdel(src)
-
 //I'll leave it as an admin spawnable cause why not, but as is right now there's no way anything can get access to this.
-/obj/item/impact_grenade/truthsnuke
+/obj/item/explosive/impact/truthsnuke
 	name = "TRUTHSNUKE"
 	desc = "A fragile canister, filled with an explosive surprise. Shards of flint line its thin sleeve, aching to ignite at the slightest disturbance. It glows with a divine might, and once again stolen fire."
 	aura_color = "#fbff00"
+	/// Radius in which mobs are judged and the land is razed
+	var/nukerange = 15
+	/// Radius in which mobs are flung outwards
+	var/fling = 12
+	var/lightrange = 10
+	var/flamerange = 15
 
-/obj/item/impact_grenade/truthsnuke/explodes()
-	STOP_PROCESSING(SSfastprocess, src)
+/obj/item/explosive/impact/truthsnuke/lesser
+	name = "Incomplete TRUTHSNUKE"
+	desc = "A fragile canister, filled with an explosive surprise. Shards of flint line its thin sleeve, aching to ignite at the slightest disturbance. The fire of Astrata does not seem to be imbuing it, but..."
+	nukerange = 3
+	fling = 3
+	lightrange = 4
+	flamerange = 8
 
-	var/turf/T = get_turf(src)
-	if(!T)
-		qdel(src)
-		return
-
+/obj/item/explosive/impact/truthsnuke/blast(turf/T, forced)
 	// Affect mobs
-	for(var/mob/living/target in range(15, T))
+	for(var/mob/living/target in range(nukerange, T))
 
 		if(QDELETED(target))
 			continue
@@ -1918,7 +1837,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 			playsound(target, 'sound/magic/churn.ogg', 100, TRUE)
 			explosion(get_turf(target), light_impact_range = 1, flame_range = 1, smoke = FALSE)
 
-			addtimer(CALLBACK(src, PROC_REF(truthsnuke_transmute_target), target), 8 SECONDS)
+			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(truthsnuke_transmute), target), 8 SECONDS)
 			continue
 
 		var/is_heretic = HAS_TRAIT(target, TRAIT_FREEMAN) || HAS_TRAIT(target, TRAIT_CABAL) || HAS_TRAIT(target, TRAIT_HORDE) || HAS_TRAIT(target, TRAIT_DEPRAVED)
@@ -1926,7 +1845,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		target.apply_status_effect(/datum/status_effect/buff/alch/fire_resist)
 
 		if(is_heretic)
-			to_chat(target, span_artery("They called us Inhumen. They called this Heresy. Yet here we stand—unbroken, unburned. Let the world choke on truth."))
+			to_chat(target, span_artery("They called us Inhumen. They called this Heresy. Yet here we stand, unbroken, unburned. Let the world choke on truth."))
 			target.visible_message(span_notice("[target] stands untouched amidst the inferno."))
 			target.emote("laugh")
 		else
@@ -1937,7 +1856,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 			to_chat(target, span_artery("IT BURNS! THE TRUTH! IT BURNS!!!"))
 
 	// Affect structures / turfs
-	for(var/turf/affected in range(15, T))
+	for(var/turf/affected in range(nukerange, T))
 
 		for(var/obj/structure/mineral_door/D in affected)
 			if(!(D.resistance_flags & INDESTRUCTIBLE))
@@ -1966,17 +1885,15 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 			O.ChangeTurf(/turf/open/floor/rogue/dirt)
 
 	// Throw mobs outward
-	for(var/mob/living/M in range(12, T))
+	for(var/mob/living/M in range(fling, T))
 		if(QDELETED(M))
 			continue
 		var/dir = get_dir(T, M)
 		M.throw_at(get_edge_target_turf(M, dir), 6, 3)
 
-	explosion(T,devastation_range = 0,heavy_impact_range = 0,light_impact_range = 10,flame_range = 15,flash_range = 15,smoke = TRUE,soundin = pick('sound/misc/explode/bottlebomb (1).ogg','sound/misc/explode/bottlebomb (2).ogg'))
+	explosion(T, light_impact_range = lightrange, flame_range = flamerange, flash_range = flamerange, smoke = TRUE, soundin = pick('sound/misc/explode/bottlebomb (1).ogg','sound/misc/explode/bottlebomb (2).ogg'))
 
-	qdel(src)
-
-/obj/item/impact_grenade/truthsnuke/proc/truthsnuke_transmute_target(mob/living/target)
+/proc/truthsnuke_transmute(mob/living/target)
 	if(!target || QDELETED(target))
 		return
 
@@ -2014,30 +1931,26 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 
 	target.death()
 
-/obj/item/impact_grenade/pocketsand
+/obj/item/explosive/impact/pocketsand
 	name = "pocket sand"
 	desc = "A fistful of fine, irritating sand. Guaranteed to be clawing at the eyes of the unwise."
 	icon_state = "clod1"
 	icon = 'icons/roguetown/items/natural.dmi'
 
-/obj/item/impact_grenade/pocketsand/explodes()
-	STOP_PROCESSING(SSfastprocess, src)
-	var/turf/T = get_turf(src)
-	if(T)
-		for(var/mob/living/target in range(0, T))
-			if(!target.mind || istype(target, /mob/living/simple_animal))
-				target.adjustBruteLoss(5)
-			if(iscarbon(target))
-				target.blur_eyes(5)
-				target.adjust_blurriness(10)
-				target.blind_eyes(1.5)
-			target.visible_message(
-				span_warning("[target] is blasted with a cloud of sand!"),
-				span_warning("Sand gets into my eyes! I can't see!")
-			)
-			target.emote("pain")
-			target.apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
-		qdel(src)
+/obj/item/explosive/impact/pocketsand/blast(turf/T, forced)
+	for(var/mob/living/target in T)
+		if(!target.mind || istype(target, /mob/living/simple_animal))
+			target.adjustBruteLoss(5)
+		if(iscarbon(target))
+			target.blur_eyes(5)
+			target.adjust_blurriness(10)
+			target.blind_eyes(1.5)
+		target.visible_message(
+			span_warning("[target] is blasted with a cloud of sand!"),
+			span_warning("Sand gets into my eyes! I can't see!")
+		)
+		target.emote("pain")
+		target.apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
 
 //MISC
 
@@ -2055,7 +1968,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	AddComponent(/datum/component/cursed_item, (TRAIT_FREEMAN||TRAIT_XYLIX), "BLESSED POUCH")
 
 /obj/item/storage/belt/rogue/pouch/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_MISC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_MISC))
 
 /obj/item/storage/backpack/rogue/backpack/matthios
 	name = "smuggling bag"
@@ -2071,7 +1984,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	AddComponent(/datum/component/cursed_item, (TRAIT_FREEMAN||TRAIT_XYLIX), "BLESSED RUCKSACK")
 
 /obj/item/storage/backpack/rogue/backpack/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_MISC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_MISC))
 
 /obj/item/rope/chain/matthios
 	name = "gilded chain"
@@ -2082,7 +1995,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	smeltresult = /obj/item/natural/ash
 
 /obj/item/rope/chain/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC))
 
 /obj/item/melee/touch_attack/lesserknock/matthios
 	name = "gilded lockpick"
@@ -2101,4 +2014,4 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	qdel(src)
 
 /obj/item/melee/touch_attack/lesserknock/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC))

@@ -82,6 +82,8 @@
 #define ADMIN_PUNISHMENT_DIVINE_WRATH "Divine Wrath"
 #define ADMIN_PUNISHMENT_CHANDELIER "Chandelier'd"
 #define ADMIN_PUNISHMENT_ANNOYING_VOICE "Annoying Voice"
+#define ADMIN_PUNISHMENT_NECKBOLT "Bolt to the Neck"
+#define ADMIN_PUNISHMENT_NECKBOLT_LETHAL "Bolt to the Neck (Lethal)"
 
 
 #define AHELP_ACTIVE 1
@@ -110,3 +112,10 @@
 
 // List of curses
 #define CURSE_MASTER_LIST list("brokedick")
+
+#define TESTING_BYPASS_FILE "data/testing_bypass.txt"
+#define TESTING_BYPASS_VERB "Toggle Testing Bypass"
+#define TESTING_BYPASS_PQ "PQ requirements"
+#define TESTING_BYPASS_TRIUMPHS "triumph costs"
+#define TESTING_BYPASS_RESPAWN_DELAY "same job respawn delays"
+#define TESTING_BYPASS_GUEST_SAVES "guest save restrictions"

@@ -56,7 +56,7 @@
 		ORGAN_SLOT_APPENDIX = /obj/item/organ/appendix,
 		ORGAN_SLOT_GUTS = /obj/item/organ/guts,
 		// Customizable eyes means overriden eyes get thrown out.
-		// HUD organ deals with less parenting problems aswell.
+		// HUD organ deals with less parenting problems as well.
 		ORGAN_SLOT_HUD = /obj/item/organ/dullahan_vision,
 		)
 	bodypart_features = list(
@@ -197,11 +197,11 @@
 		"Grenzel-Azuria" = SKIN_COLOR_GRENZEL_WOODS,
 		"Etrusca-Lirvas" = SKIN_COLOR_ETRUSCA_LIRVAS,
 		"Free Roamers" = SKIN_COLOR_FREE_FOLK,
-		"Aavnic"	= SKIN_COLOR_AVAR_BORNE,
+		"Aavnic"	= SKIN_COLOR_AAVNR_BORNE,
 		"Shalvine Roamer" = SKIN_COLOR_SHALVINE_AZURE,
 		"Lalve-Steppes" = SKIN_COLOR_LALVE_NALEDI,
 		"Naledi-Otava" = SKIN_COLOR_NALEDI_OTAVA,
-		"Grezel-Aavnic" = SKIN_COLOR_GRENZEL_AVAR,
+		"Grezel-Aavnic" = SKIN_COLOR_GRENZEL_AAVNR,
 		"Hammer-Gronn" = SKIN_COLOR_HAMMER_GRONN,
 		"Commorah" = SKIN_COLOR_COMMORAH,
 		"Gloomhaven" = SKIN_COLOR_GLOOMHAVEN,

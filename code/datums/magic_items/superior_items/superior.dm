@@ -1,7 +1,7 @@
 ///T2 Enchantments
 /datum/magic_item/superior/nightvision
 	name = "night vision"
-	description = "It has a sigil of Noc's eye."
+	description = "It bears a sigil of Noc's eye."
 	glow_color = "#B0C4DE"
 	var/active_item = FALSE
 
@@ -21,11 +21,11 @@
 	if(active_item)
 		REMOVE_TRAIT(user, TRAIT_DARKVISION, "[type]")
 		active_item = FALSE
-		to_chat(user, span_notice("I feel mundane once more"))
+		to_chat(user, span_notice("I feel mundane once more."))
 
 /datum/magic_item/superior/featherstep
 	name = "feather step"
-	description = "It feels as light as a feather"
+	description = "It feels as light as a feather."
 	glow_color = "#66CDAA"
 	var/active_item = FALSE
 
@@ -47,7 +47,7 @@
 		active_item = FALSE
 		REMOVE_TRAIT(user, TRAIT_LIGHT_STEP, "[type]")
 		user.change_stat(STATKEY_SPD, 0, "featherstep_enchant")
-		to_chat(user, span_notice("I feel mundane once more"))
+		to_chat(user, span_notice("I feel mundane once more."))
 
 /datum/magic_item/superior/climbing
 	name = "spider's movement"
@@ -60,7 +60,7 @@
 /datum/magic_item/superior/climbing/on_equip(obj/item/i, mob/living/user, slot)
 	. = ..()
 	if(user.get_skill_level(/datum/skill/misc/climbing)== 6)
-		to_chat(user, span_notice("I'm too skilled to use this"))
+		to_chat(user, span_notice("I'm too skilled to use this."))
 		return
 	if(slot == ITEM_SLOT_HANDS)
 		return
@@ -83,21 +83,18 @@
 			user.adjust_skillrank(/datum/skill/misc/climbing, -1, TRUE)
 		else
 			user.adjust_skillrank(/datum/skill/misc/climbing, -2, TRUE)
-		to_chat(user, span_notice("I feel mundane once more"))
+		to_chat(user, span_notice("I feel mundane once more."))
 
-/datum/magic_item/superior/thievery
-	name = "fast fingers"
-	description = "It looks like it fits just right"
+/datum/magic_item/superior/lockpicking
+	name = "lockpicking"
+	description = "It looks like it fits just right."
 	glow_color = "#483D8B"
 	var/active_item = FALSE
-	var/masterstealer = FALSE
-	var/legendstealer = FALSE
-	var/legendlockpick = FALSE
 
-/datum/magic_item/superior/thievery/on_equip(obj/item/i, mob/living/user, slot)
+/datum/magic_item/superior/lockpicking/on_equip(obj/item/i, mob/living/user, slot)
 	. = ..()
-	if((user.get_skill_level(/datum/skill/misc/stealing)== 6) && (user.get_skill_level(/datum/skill/misc/lockpicking)== 6))
-		to_chat(user, span_notice("I'm too skilled to use this"))
+	if(user.get_skill_level(/datum/skill/misc/lockpicking) == 6)
+		to_chat(user, span_notice("I'm too skilled to use this."))
 		return
 	if(slot == ITEM_SLOT_HANDS)
 		return
@@ -105,34 +102,15 @@
 		return
 	else
 		active_item = TRUE
-		if (user.get_skill_level(/datum/skill/misc/stealing) == 6)
-			legendstealer = TRUE
-			masterstealer = FALSE
-		if (user.get_skill_level(/datum/skill/misc/stealing)== 5)
-			user.adjust_skillrank(/datum/skill/misc/stealing, 1, TRUE)
-			masterstealer = TRUE
-		else
-			user.adjust_skillrank(/datum/skill/misc/stealing, 2, TRUE)
+		user.adjust_skillrank(/datum/skill/misc/lockpicking, 1, TRUE)
+		to_chat(user, span_notice("I feel more dextrous!"))
 
-		if (user.get_skill_level(/datum/skill/misc/lockpicking)== 6)
-			legendlockpick = TRUE
-		else
-			user.adjust_skillrank(/datum/skill/misc/lockpicking, 1, TRUE)
-
-		to_chat(user, span_notice("I feel more dexterious!"))
-
-/datum/magic_item/superior/thievery/on_drop(obj/item/i, mob/living/user)
+/datum/magic_item/superior/lockpicking/on_drop(obj/item/i, mob/living/user)
 	. = ..()
 	if(active_item)
 		active_item = FALSE
-		if (!legendstealer)
-			if (masterstealer)
-				user.adjust_skillrank(/datum/skill/misc/stealing, -1, TRUE)
-			else
-				user.adjust_skillrank(/datum/skill/misc/stealing, -2, TRUE)
-		if(!legendlockpick)
-			user.adjust_skillrank(/datum/skill/misc/lockpicking, -1, TRUE)
-		to_chat(user, span_notice("I feel mundane once more"))
+		user.adjust_skillrank(/datum/skill/misc/lockpicking, -1, TRUE)
+		to_chat(user, span_notice("I feel mundane once more."))
 
 /datum/magic_item/superior/smithing
 	name = "smithing"

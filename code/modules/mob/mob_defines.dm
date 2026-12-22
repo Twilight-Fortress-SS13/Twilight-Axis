@@ -42,7 +42,7 @@
 
 	/* A bunch of this stuff really needs to go under their own defines instead of being globally attached to mob.
 	A variable should only be globally attached to turfs/objects/whatever, when it is in fact needed as such.
-	The current method unnecessarily clusters up the variable list, especially for humans (although rearranging won't really clean it up a lot but the difference will be noticable for other mobs).
+	The current method unnecessarily clusters up the variable list, especially for humans (although rearranging won't really clean it up a lot but the difference will be noticeable for other mobs).
 	I'll make some notes on where certain variable defines should probably go.
 	Changing this around would probably require a good look-over the pre-existing code.
 	*/
@@ -165,6 +165,8 @@
 
 	/// What job does this mob have
 	var/job = null//Living
+	/// Job title shown on examine in place of the real one.
+	var/fake_title
 	var/migrant_type = null
 	var/advjob = null
 	var/datum/advclass/licker_subclass = null
@@ -334,3 +336,5 @@
 
 	/// cooldown for the next time this person can offer
 	COOLDOWN_DECLARE(offer_cooldown)
+	/// cooldown for certain chatspammy messages. currently, only used for the niche case of NODROP_LITE
+	COOLDOWN_DECLARE(chat_antispam)

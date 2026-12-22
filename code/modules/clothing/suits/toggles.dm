@@ -62,9 +62,7 @@
 		H.update_inv_wear_suit()
 		H.update_inv_cloak()
 		H.update_inv_neck()
-		H.update_inv_head()
 		H.update_inv_pants()
-		H.update_body_parts(TRUE)
 		H.update_fov_angles()
 
 // Logic for raising and lowering the hood.
@@ -98,6 +96,8 @@
 	new_hood.connected_cloak = src
 	src.connected_hood = new_hood
 	new_hood.color = src.color
+	new_hood.detail_color = src.get_detail_color() // TA EDIT
+	new_hood.altdetail_color = src.get_altdetail_color() // TA EDIT
 	// Copy the cloak's overlays to the new hood.
 	for(var/mutable_appearance/O in src.overlays)
 		new_hood.add_overlay(O)
@@ -112,7 +112,6 @@
 		H.update_inv_wear_suit()
 		H.update_inv_cloak()
 		H.update_inv_head()
-		H.update_body_parts(TRUE)
 		H.update_fov_angles()
 
 
@@ -123,6 +122,12 @@
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 
 /obj/item/clothing/head/hooded/Destroy()
+	var/turf/drop_turf = get_turf(src)
+	var/datum/component/storage/attachments = GetComponent(attachment_component)
+	if(drop_turf && attachments)
+		for(var/obj/item/attachment as anything in attachments.contents())
+			attachments.remove_from_storage(attachment, drop_turf)
+			attachment.item_flags &= ~IN_STORAGE
 	if(connected_cloak)
 		var/list/stored_items = contents.Copy() // TA EDIT START
 		for(var/obj/item/I in stored_items)

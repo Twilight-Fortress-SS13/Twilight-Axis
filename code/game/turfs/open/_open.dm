@@ -21,8 +21,8 @@
 	. = slowdown
 	if(platform_atom_count > 0)
 		return
-	for(var/obj/obj in contents)
-		. += obj.object_slowdown
+	if(ta_snow_slowdown && !user?.ta_ignores_snow()) // TA EDIT
+		. += ta_snow_slowdown // TA EDIT
 	if(active_hotspot)
 		. += 15
 
@@ -135,3 +135,29 @@
 
 /turf/open/proc/ClearWet()//Nuclear option of immediately removing slipperyness from the tile instead of the natural drying over time
 	qdel(GetComponent(/datum/component/wet_floor))
+
+/turf/open/shovel_act(mob/living/user, obj/item/I)
+	..()
+	var/datum/component/spade/scoop = I.GetComponent(/datum/component/spade)
+	if(!scoop)
+		return FALSE
+	user.changeNext_move(user.used_intent.clickcd)
+	if(SSta_snowdrifts.try_shovel_snow(src, user, I)) // TA EDIT
+		return TRUE // TA EDIT
+	return scoop_turf(user, scoop)
+
+/turf/open/proc/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	if(SSseason.thaw_path_turf(src))
+		return scoop_away_snow(user)
+	if(scoop.mode != SCOOP_MODE_HOLE)
+		return TRUE
+	if(!scoop.heldclod)
+		return FALSE
+	scoop.drop_clod(src)
+	playsound(src, 'sound/items/empty_shovel.ogg', 100, TRUE)
+	return TRUE
+
+/turf/open/proc/scoop_away_snow(mob/living/user)
+	playsound(src, 'sound/items/dig_shovel.ogg', 100, TRUE)
+	to_chat(user, span_notice("You scoop away the snow."))
+	return TRUE

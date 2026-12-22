@@ -10,6 +10,7 @@
 	layer = BELOW_MOB_LAYER //so it isn't hidden behind objects when on the floor
 	var/mob/living/carbon/owner = null
 	var/mob/living/carbon/original_owner = null
+	var/from_player = FALSE
 	var/status = BODYPART_ORGANIC
 	var/needs_processing = FALSE
 
@@ -115,10 +116,13 @@
 /obj/item/bodypart/proc/operator""()
 	return "\proper"+name
 
+/obj/item/bodypart/refused_as_feed()
+	return from_player || status != BODYPART_ORGANIC
+
 /obj/item/bodypart/proc/adjust_marking_overlays(list/appearance_list)
 	return
 
-/obj/item/bodypart/proc/get_specific_markings_overlays(list/specific_markings, aux = FALSE, mob/living/carbon/human/human_owner, override_color)
+/obj/item/bodypart/proc/get_specific_markings_overlays(list/specific_markings, aux = FALSE, mob/living/carbon/human/human_owner, override_color, image/auxiliary_limb) // TA EDIT
 	var/list/appearance_list = list()
 	var/specific_layer = (aux || aux_layer == LEG_PART_LAYER) ? aux_layer : BODYPARTS_LAYER
 	var/specific_render_zone = aux ? aux_zone : body_zone
@@ -143,16 +147,62 @@
 			accessory_overlay.color = "#[override_color]"
 		else
 			accessory_overlay.color = "#[color]"
+		if(!aux && aux_layer == HANDS_PART_LAYER && auxiliary_limb) // TA EDIT START
+			var/list/split_icons = get_arm_marking_icons(BM.icon, accessory_overlay.icon_state, auxiliary_limb.icon, auxiliary_limb.icon_state, pixel_y_offset)
+			if(split_icons)
+				accessory_overlay.icon = split_icons[1]
+				accessory_overlay.icon_state = ""
+				var/mutable_appearance/foreground_marking = mutable_appearance(split_icons[2], "", -aux_layer)
+				foreground_marking.pixel_y = accessory_overlay.pixel_y
+				foreground_marking.color = accessory_overlay.color
+				appearance_list += foreground_marking // TA EDIT END
 		appearance_list += accessory_overlay
 	return appearance_list
 
-/obj/item/bodypart/proc/get_markings_overlays(override_color)
+// TA EDIT START
+/proc/get_arm_marking_icons(marking_file, marking_state, aux_file, aux_state, pixel_y_offset = 0)
+	var/static/list/split_cache = list()
+	var/cache_key = "[marking_file]|[marking_state]|[aux_file]|[aux_state]|[pixel_y_offset]"
+	var/list/cached = split_cache[cache_key]
+	if(cached)
+		return cached
+	if(!icon_exists(aux_file, aux_state) || !icon_exists(marking_file, marking_state))
+		return
+	var/icon/body_marking = icon()
+	var/icon/hand_marking = icon()
+	for(var/direction in list(SOUTH, NORTH, EAST, WEST))
+		var/icon/body_frame = icon(marking_file, marking_state, direction, 1)
+		var/icon/hand_frame = icon(body_frame)
+		var/icon/aux_frame = icon(aux_file, aux_state, direction, 1)
+		var/marking_width = body_frame.Width()
+		var/marking_height = body_frame.Height()
+		var/aux_width = aux_frame.Width()
+		var/aux_height = aux_frame.Height()
+		hand_frame.DrawBox(null, 1, 1, marking_width, marking_height)
+		for(var/y in 1 to marking_height)
+			var/aux_y = y + pixel_y_offset
+			if(aux_y < 1 || aux_y > aux_height)
+				continue
+			for(var/x in 1 to min(marking_width, aux_width))
+				var/pixel_color = body_frame.GetPixel(x, y)
+				if(!pixel_color || !aux_frame.GetPixel(x, aux_y))
+					continue
+				hand_frame.DrawBox(pixel_color, x, y)
+				body_frame.DrawBox(null, x, y)
+		body_marking.Insert(body_frame, icon_state = "", dir = direction)
+		hand_marking.Insert(hand_frame, icon_state = "", dir = direction)
+	cached = list(fcopy_rsc(body_marking), fcopy_rsc(hand_marking))
+	split_cache[cache_key] = cached
+	return cached
+// TA EDIT END
+
+/obj/item/bodypart/proc/get_markings_overlays(override_color, image/auxiliary_limb) // TA EDIT
 	if((!markings && !aux_markings) || !owner || !ishuman(owner))
 		return
 	var/mob/living/carbon/human/human_owner = owner
 	var/list/appearance_list = list()
 	if(markings)
-		appearance_list += get_specific_markings_overlays(markings, FALSE, human_owner, override_color)
+		appearance_list += get_specific_markings_overlays(markings, FALSE, human_owner, override_color, auxiliary_limb) // TA EDIT
 	if(aux_markings)
 		appearance_list += get_specific_markings_overlays(aux_markings, TRUE, human_owner, override_color)
 	adjust_marking_overlays(appearance_list)
@@ -496,7 +546,6 @@
 	if(owner)
 		owner.updatehealth()
 		owner.update_body() //if our head becomes robotic, we remove the lizard horns and human hair.
-		owner.update_hair()
 		owner.update_damage_overlays()
 
 /obj/item/bodypart/proc/is_organic_limb()
@@ -665,6 +714,11 @@
 	icon_state = "" //to erase the default sprite, we're building the visual aspects of the bodypart through overlays alone.
 
 	. = list()
+	var/datum/component/ooze_color_shift/color_shift
+	if(!dropped && owner && isooze(owner))
+		color_shift = owner.GetComponent(/datum/component/ooze_color_shift)
+		if(!color_shift?.shifting)
+			color_shift = null
 	var/icon_gender = (body_gender == FEMALE) ? "f" : "m" //gender of the icon, if applicable
 
 	var/image_dir = 0
@@ -733,6 +787,13 @@
 			limb.color = "#[draw_color]"
 			if(aux_zone && !hideaux)
 				aux.color = "#[draw_color]"
+			if(color_shift && !no_update && !rotted && !(HAS_TRAIT(owner, TRAIT_ROTMAN) && !owner.mind) && !mutation_color && draw_color == owner.dna.features["mcolor"])
+				var/list/limb_overlays = .
+				limb_overlays[1] = color_shift.add_body_visual(limb)
+				if(aux)
+					var/aux_index = limb_overlays.Find(aux)
+					if(aux_index)
+						limb_overlays[aux_index] = color_shift.add_body_visual(aux)
 
 	var/draw_organ_features = TRUE
 	var/draw_bodypart_features = TRUE
@@ -745,7 +806,7 @@
 
 	// Markings overlays
 	if(!skeletonized && draw_bodypart_features)
-		var/list/marking_overlays = get_markings_overlays(override_color)
+		var/list/marking_overlays = get_markings_overlays(override_color, aux) // TA EDIT
 		if(marking_overlays)
 			. += marking_overlays
 
@@ -761,8 +822,11 @@
 						should_draw = TRUE
 				if(!should_draw)
 					continue
-			var/mutable_appearance/organ_appearance = organ.get_bodypart_overlay(src)
+			var/organ_appearance = organ.get_bodypart_overlay(src)
 			if(organ_appearance)
+				if(color_shift && islist(organ_appearance) && !istype(organ, /obj/item/organ/eyes) && color_shift.prepare_accessory(organ, organ.accessory_type, organ.accessory_colors))
+					var/datum/sprite_accessory/accessory = SPRITE_ACCESSORY(organ.accessory_type)
+					organ_appearance = color_shift.add_accessory_visuals(accessory, src, organ, organ_appearance, organ.accessory_colors)
 				. += organ_appearance
 
 	// Feature overlays
@@ -776,6 +840,9 @@
 			var/overlays = feature.get_bodypart_overlay(src)
 			if(!overlays)
 				continue
+			if(color_shift && color_shift.prepare_accessory(feature, feature.accessory_type, feature.accessory_colors))
+				var/datum/sprite_accessory/accessory = SPRITE_ACCESSORY(feature.accessory_type)
+				overlays = color_shift.add_accessory_visuals(accessory, src, null, overlays, feature.accessory_colors)
 			. += overlays
 
 /obj/item/bodypart/deconstruct(disassembled = TRUE)

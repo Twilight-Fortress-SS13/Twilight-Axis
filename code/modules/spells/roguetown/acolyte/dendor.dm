@@ -58,6 +58,7 @@
 // What the blazes is a corn?
 // Given to soilsons and farmers.
 /obj/effect/proc_holder/spell/targeted/blesscrop/secular
+	desc = "Bless up to five crops around you. Revives dead plants, gives them nutrition and water if low and boosts their growth." // TA EDIT
 	miracle = FALSE
 	devotion_cost = 0
 	req_items = list()
@@ -78,13 +79,18 @@
 	. = ..()
 	var/growed = FALSE
 	var/amount_blessed = 0
+	var/favor_crops = 0
 	for(var/obj/structure/soil/soil in view(4))
+		if(miracle && soil.plant && soil.blessed_time <= 0)
+			favor_crops++
 		soil.bless_soil()
 		growed = TRUE
 		amount_blessed++
 		// Blessed only up to 5 crops
 		if(amount_blessed >= 5)
 			break
+	if(favor_crops)
+		GLOB.church_favor.earn(1, "DENDOR - BLESSED HARVEST", favor_crops)
 	if(growed)
 		visible_message(span_green("[usr] blesses the nearby crops with Dendor's Favour!"))
 	return growed
@@ -233,6 +239,6 @@
 
 	if (!first_cast)
 		to_chat(user, span_boldwarning("So it is murmured in the Earth and Air: the Call of the Moon is sacred, and to share knowledge gleaned from it with those not of Him is a SIN."))
-		to_chat(user, span_boldwarning("Ware thee well, child of Dendor."))
+		to_chat(user, span_boldwarning("Fare thee well, child of Dendor."))
 		first_cast = TRUE
 	. = ..()

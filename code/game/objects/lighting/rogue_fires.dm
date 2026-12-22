@@ -24,14 +24,14 @@
 
 /obj/machinery/light/rogue/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("If extinguished, this can be rekindled by left-clicking it with a torch, lamptern, flint, or any other source of ignition. In a pinch, the sparks that're born from sharpening bladed weapons and hitting stones together can suffice.")
+	. += span_info("If extinguished, this can be rekindled by left-clicking it with a torch, lamptern, flint, or other ignition source. In a pinch, the sparks that're born from sharpening bladed weapons and hitting stones together can suffice.")
 
 /obj/machinery/light/rogue/firebowl/CanPass(atom/movable/mover, turf/target)
 	if(istype(mover) && (mover.pass_flags & PASSTABLE))
 		return 1
 	if(mover.throwing)
 		return 1
-	if(locate(/obj/structure/table) in get_turf(mover))
+	if(has_table_surface(get_turf(mover)))
 		return 1
 	return !density
 
@@ -47,6 +47,8 @@
 			H.visible_message("<span class='info'>[H] warms [user.p_their()] hand over the fire.</span>")
 
 			if(do_after(H, 15, target = src))
+				if(H.bodytemperature < BODYTEMP_NORMAL_MIN) // TA EDIT
+					H.ta_climate_warm_from_source(10) // TA EDIT
 				var/obj/item/bodypart/affecting = H.get_bodypart("[(user.active_hand_index % 2 == 0) ? "r" : "l" ]_arm")
 				to_chat(H, "<span class='warning'>HOT!</span>")
 				if(affecting && affecting.receive_damage( 0, 5 ))		// 5 burn damage
@@ -147,6 +149,20 @@
 		burn_out()
 		return TRUE
 	return ..()
+
+/obj/machinery/light/rogue/campfire/fireplace/OnCrafted(dirin)
+	pixel_x = 0
+	pixel_y = 0
+	switch(dirin)
+		if(NORTH)
+			pixel_y = 32
+		if(SOUTH)
+			pixel_y = -32
+		if(EAST)
+			pixel_x = 32
+		if(WEST)
+			pixel_x = -32
+	. = ..()
 
 /obj/machinery/light/rogue/candle
 	name = "candles"
@@ -400,7 +416,7 @@
 
 /obj/machinery/light/rogue/chand
 	name = "chandelier"
-	desc = "A dazzling and resplendant array of candles held aloft by a dozen slender metal arms joined together and suspended from the ceiling."
+	desc = "A dazzling and resplendent array of candles held aloft by a dozen slender metal arms joined together and suspended from the ceiling."
 	icon_state = "chand1"
 	base_state = "chand"
 	icon = 'icons/roguetown/misc/tallwide.dmi'
@@ -467,7 +483,7 @@
 		return 1
 	if(mover.throwing)
 		return 1
-	if(locate(/obj/structure/table) in get_turf(mover))
+	if(has_table_surface(get_turf(mover)))
 		return 1
 	else
 		return !density
@@ -488,7 +504,7 @@
 
 /obj/machinery/light/rogue/hearth/attack_right(mob/user)
 	var/datum/skill/craft/cooking/cs = user?.get_skill_level(/datum/skill/craft/cooking)
-	var/cooktime_divisor = get_cooktime_divisor(cs)
+	var/cooktime_divisor = get_skill_speed_divisor(cs)
 	var/fan_time = 2 SECONDS / cooktime_divisor
 	if(!on)
 		to_chat(user, span_notice("[src] is not lit."))
@@ -599,6 +615,7 @@
 			if(istype(H))
 				H.visible_message(span_info("[H] warms [user.p_their()] hand over the embers."))
 				if(do_after(H, 50, target = src))
+					H.ta_climate_warm_from_source(75) // TA EDIT
 					var/obj/item/bodypart/affecting = H.get_bodypart("[(user.active_hand_index % 2 == 0) ? "r" : "l" ]_arm")
 					to_chat(H, span_warning("HOT!"))
 					if(affecting && affecting.receive_damage( 0, 5 ))		// 5 burn damage
@@ -766,7 +783,7 @@
 /obj/machinery/light/rogue/campfire/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Resting by a campfire gradually restores energy and stamina, while also healing wounds and dislocations. Sleeping next to a campfire further enhances the boons of a good nite's rest.")
-	. += span_info("If the fire is gone, then it may have simply ran out of fuel as well. Left-click it with something flammable, such as a book or stick, before rekindling to keep yourself warm.")
+	. += span_info("If the fire is gone, then it may have simply run out of fuel as well. Left-click it with something flammable, such as a book or stick, before rekindling to keep yourself warm.")
 	. += span_info("You can place a kettle on the campfire to boil liquids or prepare stews. <b>Middle-Click</b> removes it.")
 
 /obj/machinery/light/rogue/campfire/examine(mob/user)
@@ -782,7 +799,7 @@
 
 /obj/machinery/light/rogue/campfire/attack_right(mob/user)
 	var/datum/skill/craft/cooking/cs = user?.get_skill_level(/datum/skill/craft/cooking)
-	var/cooktime_divisor = get_cooktime_divisor(cs)
+	var/cooktime_divisor = get_skill_speed_divisor(cs)
 	var/fan_time = 2 SECONDS / cooktime_divisor
 	if(!on)
 		to_chat(user, span_notice("[src] is not lit."))
@@ -796,6 +813,19 @@
 		fan_crafts(FAN_PROGRESS_BONUS)
 
 /obj/machinery/light/rogue/campfire/attackby(obj/item/W, mob/living/user, params)
+	// TA ADDITION START
+	if(istype(W, /obj/item/alch))
+		var/obj/item/alch/alch_item = W
+		if(alch_item.smoke_type)
+			var/datum/pollutant/smoke/smoke = alch_item.smoke_type
+			alch_item.create_cloud(smoke, alch_item, src)
+		return
+	else if(istype(W, /obj/item/natural/worms/leech))
+		var/obj/item/natural/worms/leech/alch_item = W
+		var/datum/pollutant/smoke/smoke = alch_item.smoke_type
+		alch_item.create_cloud(smoke, alch_item, src)
+		return
+	// TA ADDITION END
 	if(!attachment)
 		if(istype(W, /obj/item/reagent_containers/glass/bucket/pot/kettle))
 			// TA eddit start - check crafting for turnin (important for pig-spit)
@@ -864,7 +894,23 @@
 	if(on)
 		var/mob/living/carbon/human/H = user
 		if(ishuman(H))
+			if(H.doing || H.stat || !Adjacent(H) || H.bodytemperature >= BODYTEMP_NORMAL_MAX || H.ta_climate_undead_temperature_immune()) // TA EDIT START
+				return TRUE
 			H.visible_message(span_info("[H] warms [user.p_their()] hand near the fire."))
+			var/list/warming = list(world.time, 75)
+			do_after(H, 10 SECONDS, target = src, extra_checks = CALLBACK(src, PROC_REF(ta_climate_warm_hands_tick), H, warming))
+			return TRUE // TA EDIT END
+
+/obj/machinery/light/rogue/campfire/proc/ta_climate_warm_hands_tick(mob/living/carbon/human/H, list/warming)
+	if(QDELETED(src) || !on || QDELETED(H) || H.stat || !Adjacent(H))
+		return FALSE
+	var/elapsed = world.time - warming[1]
+	if(elapsed >= 1 SECONDS && warming[2] > 0)
+		var/amount = min(warming[2], 7.5 * elapsed / (1 SECONDS))
+		warming[1] = world.time
+		warming[2] -= amount
+		H.ta_climate_warm_from_source(amount)
+	return TRUE
 
 /obj/machinery/light/rogue/campfire/process()
 	..()
@@ -956,7 +1002,7 @@
 		return 1
 	if(mover.throwing)
 		return 1
-	if(locate(/obj/structure/table) in get_turf(mover))
+	if(has_table_surface(get_turf(mover)))
 		return 1
 	if(locate(/obj/machinery/light/rogue/firebowl) in get_turf(mover))
 		return 1
@@ -993,3 +1039,21 @@
 
 
 #undef FAN_PROGRESS_BONUS
+
+/obj/machinery/light/rogue/candle/incense
+	name = "incense"
+	icon_state = "incense1"
+	base_state = "incense"
+	bulb_colour = "#ffa35c"
+
+/obj/machinery/light/rogue/candle/silver
+	name = "silver candle"
+	icon_state = "silvercandle1"
+	base_state = "silvercandle"
+	bulb_colour = "#ffa35c"
+
+/obj/machinery/light/rogue/candle/goldcandle
+	name = "gold candle"
+	icon_state = "goldcandle1"
+	base_state = "goldcandle"
+	bulb_colour = "#ffa35c"

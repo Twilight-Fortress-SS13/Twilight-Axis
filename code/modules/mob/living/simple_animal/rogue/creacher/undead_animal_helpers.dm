@@ -23,7 +23,7 @@
 	if(!ishuman(target) || !istype(affecting))
 		return
 	var/mob/living/carbon/human/H = target
-	if(!H.mind || HAS_TRAIT(H, TRAIT_ZOMBIE_IMMUNE))
+	if(!H.mind || HAS_TRAIT(H, TRAIT_ZOMBIE_IMMUNE) || HAS_TRAIT(H, TRAIT_DNR))
 		return
 	if(H.mind.has_antag_datum(/datum/antagonist/zombie) || H.has_status_effect(/datum/status_effect/zombie_infection))
 		return
@@ -51,7 +51,7 @@ GLOBAL_LIST_INIT(animal_to_undead, list(
 	/mob/living/simple_animal/hostile/retaliate/rogue/wolf = /mob/living/simple_animal/hostile/retaliate/rogue/wolf_undead,
 	/mob/living/simple_animal/hostile/retaliate/rogue/fox = /mob/living/simple_animal/hostile/retaliate/rogue/fox/undead,
 	/mob/living/simple_animal/hostile/retaliate/rogue/boar = /mob/living/simple_animal/hostile/retaliate/rogue/boar/undead,
-	/mob/living/simple_animal/hostile/retaliate/rogue/boar/undead = /mob/living/carbon/human/species/wildshape/terrorhog,
+	/mob/living/simple_animal/hostile/retaliate/rogue/boar/undead = /mob/living/simple_animal/hostile/retaliate/rogue/terrorhog,
 	/mob/living/simple_animal/hostile/retaliate/rogue/troll = /mob/living/simple_animal/hostile/retaliate/rogue/troll/undead,
 	/mob/living/simple_animal/hostile/retaliate/rogue/troll/axe = /mob/living/simple_animal/hostile/retaliate/rogue/troll/undead,
 	/mob/living/simple_animal/hostile/retaliate/rogue/troll/bog = /mob/living/simple_animal/hostile/retaliate/rogue/troll/undead,
@@ -73,7 +73,8 @@ GLOBAL_LIST_INIT(animal_to_undead, list(
 		return COMPONENT_INCOMPATIBLE
 
 	var/mob/living/simple_animal/mob = parent
-	if(mob.stat != DEAD || !get_undead_type(mob.type))
+	undead_to_spawn = get_undead_type(mob.type)
+	if(mob.stat != DEAD || HAS_TRAIT(mob, TRAIT_DNR) || !undead_to_spawn)
 		// Not an error, we don't want this logged.
 		return COMPONENT_INCOMPATIBLE_SILENT
 
@@ -123,8 +124,9 @@ GLOBAL_LIST_INIT(animal_to_undead, list(
 
 	playsound(mob, 'sound/combat/fracture/fracturewet (2).ogg', 100, TRUE)
 	animate(mob)
-	var/undead_type = get_undead_type(mob.type) // TA EDIT
-	new undead_type(mob.loc)
+	new undead_to_spawn(mob.loc)
+	record_round_statistic(STATS_DEADITES_WOKEN_UP)
+	record_round_statistic(STATS_ANIMALS_DEADITED)
 	mob.visible_message(span_danger("[mob] walks again... As a terrifying deadite!"))
 
 	qdel(mob)

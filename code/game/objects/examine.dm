@@ -19,6 +19,8 @@
 	var/word
 	var/style = "info"
 	switch(item_quality)
+		if(ITEM_QUALITY_GIFT)
+			word = "gift"
 		if(ITEM_QUALITY_WORN)
 			word = "worn"
 			style = "warning"
@@ -50,9 +52,29 @@
 		return null
 	return list("text" = "Quality: <b>[capitalize(word)]</b> ([qpct]% value)", "style" = style)
 
+/obj/item/proc/can_reveal_heresy(mob/user, severity) // TA EDIT START
+	if(!user)
+		return FALSE
+	if(isliving(user))
+		var/mob/living/L = user
+		if(istype(L.patron, /datum/patron/inhumen))
+			return FALSE
+	/*switch(severity)
+		if(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING)
+			return TRUE
+		if(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS)
+			if(HAS_TRAIT(user, TRAIT_INQUISITION) || HAS_TRAIT(user, TRAIT_CLERGY))
+				return TRUE
+		if(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD)
+			if(HAS_TRAIT(user, TRAIT_INQUISITION))
+				return TRUE*/
+	return TRUE // TA EDIT END
+
 /obj/item/examine(mob/user)
 	. = ..()
 	. += integrity_check()
+	if(mailedto && !istype(src, /obj/item/paper) && !istype(src, /obj/item/smallDelivery))
+		. += span_small("It's addressed to [mailedto].")
 
 	var/derived_cat = get_derived_category(type)
 	var/display_cat = derived_cat
@@ -92,6 +114,8 @@
 	var/list/seals = list()
 	if(atc_sealed)
 		seals += "ATC seal"
+	if(stockpile_stamp_applies())
+		seals += "stockpile stamp"
 	if(unmintable)
 		seals += "town-property stamp"
 	if(length(seals))
@@ -130,9 +154,27 @@
 	var/examine_highlight_status = get_examine_highlight_status()
 	if(examine_highlight_status)
 		var/severity = examine_highlight_status[1]
-		var/heresy_desc = get_examine_highlight_description(examine_highlight_status, itis = TRUE, allcaps = FALSE)
-		var/heresy_tooltip = get_examine_highlight_explanation(severity)
-		. += span_info(SPAN_TOOLTIP_DANGEROUS_HTML(heresy_tooltip, heresy_desc))
+		if(can_reveal_heresy(user, severity)) // TA EDIT START
+			var/heresy_desc = get_examine_highlight_description(examine_highlight_status, itis = FALSE, allcaps = FALSE)
+			var/heresy_tooltip = get_examine_highlight_explanation(severity)
+			. += span_info(SPAN_TOOLTIP_DANGEROUS_HTML(heresy_tooltip, heresy_desc)) // TA EDIT END
+
+	if(isbait)
+		var/baitquality
+		if(HAS_TRAIT(src, TRAIT_GREAT_QUALITY_BAIT))
+			baitquality = "excellent"
+		else if(HAS_TRAIT(src, TRAIT_GOOD_QUALITY_BAIT))
+			baitquality = "good"
+		else if(HAS_TRAIT(src, TRAIT_BASIC_QUALITY_BAIT))
+			baitquality = "passable"
+		var/quality_text = baitquality ? "It is \a [baitquality] bait for fish." : "It is bait for fish."
+		if(HAS_TRAIT(src, TRAIT_BAIT_UNCONSUMABLE))
+			. += span_info("[quality_text] It is never used up.")
+		else
+			var/catches = expected_bait_catches(user)
+			. += span_info("[quality_text] In my hands, this bait will last about [catches] [catches == 1 ? "catch" : "catches"].")
+		if(HAS_TRAIT(user, TRAIT_EXPERT_FISHER))
+			. += span_tinynotice("Thanks to your experience, you can examine it again to see what it catches.")
 
 	for(var/datum/examine_effect/E in examine_effects)
 		E.trigger(user)
@@ -186,3 +228,19 @@
 				if(80 to 99)
 					result = span_warning("It's a little damaged.")
 	return result
+
+/obj/item/examine_more(mob/user)
+	. = ..()
+	if(!isbait || !HAS_TRAIT(user, TRAIT_EXPERT_FISHER))
+		return
+	var/list/favoured_by = list()
+	for(var/obj/item/reagent_containers/food/snacks/fish/fish_type as anything in SSfishing.fish_properties)
+		if(!(initial(fish_type.fish_flags) & FISH_FLAG_SHOW_IN_CATALOG))
+			continue
+		for(var/identifier in SSfishing.fish_properties[fish_type][FISH_PROPERTIES_FAV_BAIT])
+			if(is_matching_bait(src, identifier))
+				favoured_by += capitalize(initial(fish_type.name))
+				break
+	if(!length(favoured_by))
+		return
+	. += span_info("Fish that favour this bait: [english_list(favoured_by)].")

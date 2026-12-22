@@ -213,6 +213,7 @@
 				return FALSE
 
 			preferences.virtue_origin = chosen_origin
+			preferences.validate_regional_patron(user) // TA EDIT
 			to_chat(user, preferences.process_virtue_text(chosen_origin))
 			if(user)
 				preferences.ShowChoices(user)
@@ -377,3 +378,6 @@
 	data["current_origin_type"] = current_origin ? "[current_origin.type]" : null
 	data["current_species_name"] = current_species ? origin_picker_species_name(current_species) : "Неизвестно"
 	return data
+
+/datum/preferences
+	var/list/emote_favourites = list()

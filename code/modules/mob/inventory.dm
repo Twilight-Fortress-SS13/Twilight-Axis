@@ -288,6 +288,11 @@
 	* If the item can be dropped, it will be forceMove()'d to the ground and the turf's Entered() will be called.
 */
 /mob/proc/dropItemToGround(obj/item/I, force = FALSE, silent = TRUE)
+	if(I && !force && stat && HAS_TRAIT(I, TRAIT_NODROP_LITE) && (I in held_items)) // we have to check this HERE because we do want them to be able to _voluntarily_ drop things, just not have them disarmed by sleep/crit/etc!
+		if(COOLDOWN_FINISHED(src, chat_antispam)) // this is called EVERY LIFE() TICK while you're unconscious so we do not want to spam the chat
+			visible_message(span_warning("Even unconscious, [src]'s hands still grasp [I] tightly...")) // make it obvious what's happening
+			COOLDOWN_START(src, chat_antispam, 10 MINUTES) // this, uh, shouldn't be frequent by any means
+		return FALSE
 	. = doUnEquip(I, force, drop_location(), FALSE, silent = silent)
 	if(. && I) //ensure the item exists and that it was dropped properly.
 		I.pixel_x = initial(I.pixel_x) += rand(-6,6)
@@ -308,7 +313,7 @@
 /mob/proc/doUnEquip(obj/item/I, force, newloc, no_move, invdrop = TRUE, silent = FALSE) //Force overrides TRAIT_NODROP for things like wizarditis and admin undress.
 													//Use no_move if the item is just gonna be immediately moved afterward
 													//Invdrop is used to prevent stuff in pockets dropping. only set to false if it's going to immediately be replaced
-	if(!I) //If there's nothing to drop, the drop is automatically succesfull. If(unEquip) should generally be used to check for TRAIT_NODROP.
+	if(!I) //If there's nothing to drop, the drop is automatically successfull. If(unEquip) should generally be used to check for TRAIT_NODROP.
 		update_inv_hands()
 		update_a_intents()
 		return TRUE
@@ -452,7 +457,7 @@
 
 /obj/item/proc/equip_to_best_slot(mob/M)
 	if(src != M.get_active_held_item())
-		to_chat(M, span_warning("I are not holding anything to equip!"))
+		to_chat(M, span_warning("I am not holding anything to equip!"))
 		return FALSE
 
 	if(M.equip_to_appropriate_slot(src))

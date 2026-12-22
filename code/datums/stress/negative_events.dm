@@ -107,6 +107,11 @@
 	stressadd = 4
 	desc = span_red("YUCK!")
 
+/datum/stressevent/took_altar_offering
+	timer = 20 MINUTES
+	stressadd = 10
+	desc = span_boldred("Я похитил подношение с алтаря Десяти! Боги недовольны мной.") // TA EDIT
+
 /datum/stressevent/psycurse
 	timer = 5 MINUTES
 	stressadd = 5
@@ -316,7 +321,7 @@
 
 /datum/stressevent/unlanded_noble_bloody_equipment
 	stressadd = 1
-	desc = span_red("I should have better hygeine than this...")
+	desc = span_red("I should have better hygiene than this...")
 	timer = 999 MINUTES // removed via code
 
 /datum/stressevent/unlanded_noble_poor_sleep
@@ -444,10 +449,7 @@
 	desc = span_boldred("I have lost my hood! My faith wavers without it. I feel ashamed.")
 	timer = 999 MINUTES
 
-/datum/stressevent/dungeoneerhoodlost
-	stressadd = 3
-	desc = span_boldred("I have lost my hood! It's not right. I feel ashamed.")
-	timer = 999 MINUTES
+//TA EDIT
 
 /datum/stressevent/headless
 	stressadd = 3
@@ -461,7 +463,7 @@
 
 /datum/stressevent/fermented_crab_bad
 	stressadd = 2
-	desc = span_red("That fermented crab was truly rancid, abhorrent and disgusting.")
+	desc = span_red("That fermented crab was truly rancid, abhorrent, and disgusting.")
 	timer = 3 MINUTES
 
 /datum/stressevent/vampiric_reality
@@ -504,7 +506,7 @@
 /datum/stressevent/revenant_cross // When a revenant looks at a necran cross that's blessed.
 	timer = 2 MINUTES
 	stressadd = 3
-	desc = span_boldred("The undermaiden is watching me with disgust!")
+	desc = span_boldred("The Undermaiden is watching me with disgust!")
 
 /datum/stressevent/hatezizo
 	timer = 666 MINUTES
@@ -577,7 +579,7 @@
 /datum/stressevent/lesser_sun_sensitivity
 	timer = 2 MINUTES
 	stressadd = 1
-	desc = span_red("I'm shielded from the the sunlight, but still! It's too bright outside!") // always a hater, aren't ya?! shame on u, astrata shames u
+	desc = span_red("I'm shielded from the sunlight, but still! It's too bright outside!") // always a hater, aren't ya?! shame on u, astrata shames u
 
 /datum/stressevent/water_splashed_noble
 	timer = 30 SECONDS

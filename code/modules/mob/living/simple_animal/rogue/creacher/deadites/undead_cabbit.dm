@@ -4,6 +4,9 @@
 	ai_controller = /datum/ai_controller/undead/cabbit
 	move_base_delay = MOVEMENT_DELAY_SPD_23
 	faction = list(FACTION_UNDEAD)
+	becomes_livestock = FALSE
+	tame_chance = 0
+	bonus_tame_chance = 0
 
 	icon = 'icons/roguetown/mob/monster/deadites/cabbit_undead.dmi'
 	name = "deadite cabbit"
@@ -48,7 +51,7 @@
 	blade_class = BCLASS_CUT
 
 /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/undead/attempt_dodge(datum/intent/attack_intent, mob/living/user)
-	if(!user?.dualwield_twoswing && world.time < last_dodge + dodgetime)
+	if(!user?.dualwield_processing && world.time < last_dodge + dodgetime)
 		return FALSE
 
 	if(pulledby || pulling)

@@ -6,7 +6,7 @@
 	cant_hold = list(
 		/obj/item/storage,
 		/obj/item/rogueweapon,
-		/obj/item/bomb,
+		/obj/item/explosive/fused/bottle,
 		/obj/item/flashlight,
 		/obj/item/recipe_book,
 	)
@@ -68,7 +68,7 @@
 		AddComponent(attachment_component)
 	if(ishuman(loc) && dynamic_hair_suffix)
 		var/mob/living/carbon/human/H = loc
-		H.update_hair()
+		H.rebuild_obscured_flags()
 
 /obj/item/clothing/head/get_examine_name(mob/user)
 	var/default_examine_name = ..()
@@ -110,7 +110,7 @@
 					options["[C.name] (Hidden)"] = C
 				else
 					options["[C.name] (Shown)"] = C
-			var/choice = input(user, "Choose clothing to layer:","Layering") as null|anything in options
+			var/choice = tgui_input_list(user, "Choose clothing to layer:","Layering", null|options)
 			if(choice)
 				var/clothes_to_change = options[choice]
 				if(isclothing(clothes_to_change))
@@ -165,7 +165,7 @@
 			return
 		else
 			R.visible_message(span_notice("[src] lands neatly on top of [R]!"), span_notice("[src] lands perfectly on top of you."))
-			R.place_on_head(src) //hats aren't designed to snugly fit borg heads or w/e so they'll always manage to knock eachother off
+			R.place_on_head(src) //hats aren't designed to snugly fit borg heads or w/e so they'll always manage to knock each other off
 */
 
 

@@ -24,6 +24,11 @@
 	path = /obj/item/clothing/suit/roguetown/shirt/undershirt/puritan
 	sort_category = "Shirts"
 
+/datum/loadout_item/nobleshirt
+	name = "Imperial Shirt"
+	path = /obj/item/clothing/suit/roguetown/shirt/noble
+	sort_category = "Shirts"
+
 /datum/loadout_item/longshirt
 	name = "Shirt"
 	path = /obj/item/clothing/suit/roguetown/shirt/undershirt/black
@@ -258,6 +263,16 @@
 /datum/loadout_item/blouse
 	name = "Blouse"
 	path = /obj/item/clothing/suit/roguetown/shirt/undershirt/blouse
+	sort_category = "Shirts"
+
+/datum/loadout_item/tuniclight
+	name = "Winter Tunic, Light"
+	path = /obj/item/clothing/suit/roguetown/shirt/tunic/light
+	sort_category = "Shirts"
+
+/datum/loadout_item/tunicheavy
+	name = "Winter Tunic, Heavy"
+	path = /obj/item/clothing/suit/roguetown/shirt/tunic/heavy
 	sort_category = "Shirts"
 
 */

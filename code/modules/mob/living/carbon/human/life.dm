@@ -28,7 +28,7 @@
 
 	// Sleep gate: skip Life() for idle NPCs to save cycles, but only if fully conscious.
 	// If not conscious, we must run Life() so update_stat() can transition us back and re-wake the AI.
-	if(!client && stat == CONSCIOUS && ai_controller?.ai_status != AI_STATUS_ON)
+	if(!client && stat == CONSCIOUS && ai_controller && ai_controller.ai_status != AI_STATUS_ON)
 		return
 
 	. = ..()
@@ -36,9 +36,10 @@
 	if (QDELETED(src))
 		return 0
 
+	ta_climate_handle_life_temperature() // TA EDIT
 	SEND_SIGNAL(src, COMSIG_HUMAN_LIFE)
 
-	if(mind)
+	if(mind && mind.sleep_adv)
 		mind.sleep_adv.add_stress_cycle(get_stress_amount())
 		for(var/datum/antagonist/A as anything in mind.antag_datums)
 			A.on_life(src)
@@ -49,7 +50,7 @@
 			if(has_status_effect(/datum/status_effect/debuff/sleepytime))
 				remove_status_effect(/datum/status_effect/debuff/sleepytime)
 				remove_stress(/datum/stressevent/sleepytime)
-				if(mind)
+				if(mind && mind.sleep_adv)
 					mind.sleep_adv.advance_cycle()
 	if(leprosy == 1)
 		adjustToxLoss(2)
@@ -60,11 +61,13 @@
 	handle_heart()
 	update_energy()
 	update_stamina()
+	update_health_hud()
 	for(var/datum/charflaw/cf in charflaws)
 		if(!cf.ephemeral && mind)
 			cf.flaw_on_life(src)
 	if(health <= 0)
 		adjustOxyLoss(0.5)
+#ifndef LOCALTEST
 	if(!client && !ai_controller && !HAS_TRAIT(src, TRAIT_NOSLEEP))
 		if(mob_timers["slo"])
 			if(world.time > mob_timers["slo"] + 90 SECONDS)
@@ -74,7 +77,7 @@
 	else
 		if(mob_timers["slo"])
 			mob_timers["slo"] = null
-
+#endif
 	if(dna?.species)
 		dna.species.spec_life(src) // for mutantraces
 
@@ -126,11 +129,7 @@
 		if(STUBBLE in dna.species.species_traits)
 			if(gender == MALE)
 				has_stubble = TRUE
-				update_hair()
-
-/mob/living/carbon/human/handle_environment()
-
-	dna.species.handle_environment(src)
+				rebuild_obscured_flags()
 
 /mob/living/carbon/human/proc/get_thermal_protection()
 	var/thermal_protection = 0 //Simple check to estimate how protected we are against multiple temperatures
@@ -198,6 +197,8 @@
 		return
 	if(HAS_TRAIT(src, TRAIT_NOBREATH))
 		return
+	if(m_intent == MOVE_INTENT_SNEAK) //TA EDIT
+		return
 	breathe_tick++
 	var/mask_sound
 	if(istype(wear_mask, /obj/item/clothing/mask/rogue/facemask/steel/confessor))
@@ -216,26 +217,26 @@
 /mob/living/carbon/human/proc/get_heat_protection_flags(temperature) //Temperature is the temperature you're being exposed to.
 	var/thermal_protection_flags = 0
 	//Handle normal clothing
-	if(head)
+	if(head && !head.obj_broken) // TA EDIT
 		if(head.max_heat_protection_temperature && head.max_heat_protection_temperature >= temperature)
-			thermal_protection_flags |= head.heat_protection
-	if(wear_armor)
+			thermal_protection_flags |= ta_climate_effective_thermal_flags(head, head.heat_protection) // TA EDIT
+	if(wear_armor && !wear_armor.obj_broken) // TA EDIT
 		if(wear_armor.max_heat_protection_temperature && wear_armor.max_heat_protection_temperature >= temperature)
-			thermal_protection_flags |= wear_armor.heat_protection
-	if(wear_pants)
+			thermal_protection_flags |= ta_climate_effective_thermal_flags(wear_armor, wear_armor.heat_protection) // TA EDIT
+	if(wear_pants && !wear_pants.obj_broken) // TA EDIT
 		if(wear_pants.max_heat_protection_temperature && wear_pants.max_heat_protection_temperature >= temperature)
-			thermal_protection_flags |= wear_pants.heat_protection
-	if(shoes)
+			thermal_protection_flags |= ta_climate_effective_thermal_flags(wear_pants, wear_pants.heat_protection) // TA EDIT
+	if(shoes && !shoes.obj_broken) // TA EDIT
 		if(shoes.max_heat_protection_temperature && shoes.max_heat_protection_temperature >= temperature)
-			thermal_protection_flags |= shoes.heat_protection
-	if(gloves)
+			thermal_protection_flags |= ta_climate_effective_thermal_flags(shoes, shoes.heat_protection) // TA EDIT
+	if(gloves && !gloves.obj_broken) // TA EDIT
 		if(gloves.max_heat_protection_temperature && gloves.max_heat_protection_temperature >= temperature)
-			thermal_protection_flags |= gloves.heat_protection
-	if(wear_mask)
+			thermal_protection_flags |= ta_climate_effective_thermal_flags(gloves, gloves.heat_protection) // TA EDIT
+	if(wear_mask && !wear_mask.obj_broken) // TA EDIT
 		if(wear_mask.max_heat_protection_temperature && wear_mask.max_heat_protection_temperature >= temperature)
-			thermal_protection_flags |= wear_mask.heat_protection
+			thermal_protection_flags |= ta_climate_effective_thermal_flags(wear_mask, wear_mask.heat_protection) // TA EDIT
 
-	return thermal_protection_flags
+	return thermal_protection_flags | ta_climate_extra_heat_clothing_flags(temperature) | ta_climate_trait_thermal_flags() // TA EDIT
 
 /mob/living/carbon/human/proc/get_heat_protection(temperature) //Temperature is the temperature you're being exposed to.
 	var/thermal_protection_flags = get_heat_protection_flags(temperature)
@@ -273,26 +274,26 @@
 	var/thermal_protection_flags = 0
 	//Handle normal clothing
 
-	if(head)
+	if(head && !head.obj_broken) // TA EDIT
 		if(head.min_cold_protection_temperature && head.min_cold_protection_temperature <= temperature)
-			thermal_protection_flags |= head.cold_protection
-	if(wear_armor)
+			thermal_protection_flags |= ta_climate_effective_thermal_flags(head, head.cold_protection) // TA EDIT
+	if(wear_armor && !wear_armor.obj_broken) // TA EDIT
 		if(wear_armor.min_cold_protection_temperature && wear_armor.min_cold_protection_temperature <= temperature)
-			thermal_protection_flags |= wear_armor.cold_protection
-	if(wear_pants)
+			thermal_protection_flags |= ta_climate_effective_thermal_flags(wear_armor, wear_armor.cold_protection) // TA EDIT
+	if(wear_pants && !wear_pants.obj_broken) // TA EDIT
 		if(wear_pants.min_cold_protection_temperature && wear_pants.min_cold_protection_temperature <= temperature)
-			thermal_protection_flags |= wear_pants.cold_protection
-	if(shoes)
+			thermal_protection_flags |= ta_climate_effective_thermal_flags(wear_pants, wear_pants.cold_protection) // TA EDIT
+	if(shoes && !shoes.obj_broken) // TA EDIT
 		if(shoes.min_cold_protection_temperature && shoes.min_cold_protection_temperature <= temperature)
-			thermal_protection_flags |= shoes.cold_protection
-	if(gloves)
+			thermal_protection_flags |= ta_climate_effective_thermal_flags(shoes, shoes.cold_protection) // TA EDIT
+	if(gloves && !gloves.obj_broken) // TA EDIT
 		if(gloves.min_cold_protection_temperature && gloves.min_cold_protection_temperature <= temperature)
-			thermal_protection_flags |= gloves.cold_protection
-	if(wear_mask)
+			thermal_protection_flags |= ta_climate_effective_thermal_flags(gloves, gloves.cold_protection) // TA EDIT
+	if(wear_mask && !wear_mask.obj_broken) // TA EDIT
 		if(wear_mask.min_cold_protection_temperature && wear_mask.min_cold_protection_temperature <= temperature)
-			thermal_protection_flags |= wear_mask.cold_protection
+			thermal_protection_flags |= ta_climate_effective_thermal_flags(wear_mask, wear_mask.cold_protection) // TA EDIT
 
-	return thermal_protection_flags
+	return thermal_protection_flags | ta_climate_extra_cold_clothing_flags(temperature) | ta_climate_trait_thermal_flags() // TA EDIT
 
 /mob/living/carbon/human/proc/get_cold_protection(temperature)
 	temperature = max(temperature, 2.7) //There is an occasional bug where the temperature is miscalculated in ares with a small amount of gas on them, so this is necessary to ensure that that bug does not affect this calculation. Space's temperature is 2.7K and most suits that are intended to protect against any cold, protect down to 2.0K.

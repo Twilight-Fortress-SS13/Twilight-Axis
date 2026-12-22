@@ -78,6 +78,34 @@
 			if(L.has_status_effect(/datum/status_effect/debuff/vampbite))
 				add_filter("druqks_color", 2, color_matrix_filter(list(0,0,1,0, 0,1,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0)))
 
+/**
+ * Things placed on this mask the lighting plane. Doesn't render directly.
+ *
+ * Gets masked by blocking plane. Use for things that you want blocked by
+ * mobs, items, etc.
+ */
+/atom/movable/screen/plane_master/emissive
+	name = "emissive plane master"
+	plane = EMISSIVE_PLANE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	render_target = EMISSIVE_RENDER_TARGET
+
+/atom/movable/screen/plane_master/emissive/Initialize(mapload)
+	. = ..()
+	add_filter("em_block_masking", 1, color_matrix_filter(EM_MASK_MATRIX))
+
+/**
+ * Things placed on this always mask the lighting plane. Doesn't render directly.
+ *
+ * Always masks the light plane, isn't blocked by anything. Use for on mob glows,
+ * magic stuff, etc.
+ */
+/atom/movable/screen/plane_master/emissive_unblockable
+	name = "unblockable emissive plane master"
+	plane = EMISSIVE_UNBLOCKABLE_PLANE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	render_target = EMISSIVE_UNBLOCKABLE_RENDER_TARGET
+
 /atom/movable/screen/plane_master/lighting
 	name = "lighting plane master"
 	plane = LIGHTING_PLANE
@@ -118,18 +146,31 @@
 	plane = GAME_PLANE_FOV_HIDDEN
 	appearance_flags = PLANE_MASTER
 	blend_mode = BLEND_OVERLAY
+	var/backdrop_initialized = FALSE // TA EDIT START
+	var/backdrop_ambient_occlusion
+	var/backdrop_blur
+	var/backdrop_druqks // TA EDIT END
 
-/atom/movable/screen/plane_master/game_world_fov_hidden/backdrop(mob/mymob)
+/atom/movable/screen/plane_master/game_world_fov_hidden/backdrop(mob/mymob, skip_unchanged = FALSE) // TA EDIT START
+	var/use_ambient_occlusion = !!(istype(mymob) && mymob.client && mymob.client.prefs && mymob.client.prefs.ambientocclusion)
+	var/blur = (istype(mymob) && mymob.eye_blurry) ? CLAMP(mymob.eye_blurry*0.1,0.6,3) : 0
+	var/use_druqks = FALSE
+	if(isliving(mymob))
+		var/mob/living/L = mymob
+		use_druqks = !!L.has_status_effect(/datum/status_effect/buff/druqks)
+	if(skip_unchanged && backdrop_initialized && length(filters) && backdrop_ambient_occlusion == use_ambient_occlusion && backdrop_blur == blur && backdrop_druqks == use_druqks)
+		return
+	backdrop_initialized = TRUE
+	backdrop_ambient_occlusion = use_ambient_occlusion
+	backdrop_blur = blur
+	backdrop_druqks = use_druqks // TA EDIT END
 	clear_filters()
-	if(istype(mymob) && mymob.client && mymob.client.prefs && mymob.client.prefs.ambientocclusion)
+	if(use_ambient_occlusion) // TA EDIT
 		filters += AMBIENT_OCCLUSION
-	if(istype(mymob) && mymob.eye_blurry)
-		filters += GAUSSIAN_BLUR(CLAMP(mymob.eye_blurry*0.1,0.6,3))
-	if(istype(mymob))
-		if(isliving(mymob))
-			var/mob/living/L = mymob
-			if(L.has_status_effect(/datum/status_effect/buff/druqks))
-				add_filter("druqks_color", 2, color_matrix_filter(list(0,0,1,0, 0,1,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0)))
+	if(blur) // TA EDIT START
+		filters += GAUSSIAN_BLUR(blur)
+	if(use_druqks)
+		add_filter("druqks_color", 2, color_matrix_filter(list(0,0,1,0, 0,1,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0))) // TA EDIT END
 	filters += filter(type = "alpha", render_source = FIELD_OF_VISION_BLOCKER_RENDER_TARGET, flags = MASK_INVERSE)
 
 /atom/movable/screen/plane_master/game_world_above
@@ -150,7 +191,41 @@
 			if(L.has_status_effect(/datum/status_effect/buff/druqks))
 				add_filter("druqks_color", 2, color_matrix_filter(list(0,0,1,0, 0,1,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0)))
 
-/atom/movable/screen/plane_master/game_world_below
+/atom/movable/screen/plane_master/canopy
+	name = "canopy plane master"
+	plane = CANOPY_PLANE
+	appearance_flags = PLANE_MASTER
+	blend_mode = BLEND_OVERLAY
+
+/atom/movable/screen/plane_master/canopy/backdrop(mob/mymob)
+	clear_filters()
+	mouse_opacity = initial(mouse_opacity)
+	if(!istype(mymob))
+		return
+	if(mymob.client?.prefs?.ambientocclusion)
+		filters += AMBIENT_OCCLUSION
+	if(mymob.eye_blurry)
+		filters += GAUSSIAN_BLUR(CLAMP(mymob.eye_blurry*0.1,0.6,3))
+	if(isliving(mymob))
+		var/mob/living/L = mymob
+		if(L.has_status_effect(/datum/status_effect/buff/druqks))
+			filters += filter(type = "color", color = list(0,0,1,0, 0,1,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0))
+	if(mymob.cmode)
+		filters += filter(type = "alpha", render_source = CANOPY_CUTOUT_RENDER_TARGET, flags = MASK_INVERSE)
+		mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
+/atom/movable/screen/plane_master/canopy_cutout
+	name = "canopy cutout plane master"
+	plane = CANOPY_CUTOUT_PLANE
+	render_target = CANOPY_CUTOUT_RENDER_TARGET
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	appearance_flags = PLANE_MASTER
+
+/atom/movable/screen/plane_master/canopy_cutout/Initialize(mapload)
+	. = ..()
+	filters += filter(type = "alpha", render_source = FIELD_OF_VISION_BLOCKER_RENDER_TARGET, flags = MASK_INVERSE)
+
+/atom/movable/screen/plane_master/game_world_below // TA EDIT START
 	name = "lowest game world plane master"
 	plane = GAME_PLANE_LOWER
 	appearance_flags = PLANE_MASTER
@@ -191,8 +266,7 @@
 				add_filter("druqks_ripple", 1, ripple_filter(0, 50, 1, x = 80))
 				var/filter = get_filter("druqks_ripple")
 				add_filter("druqks_color", 2, color_matrix_filter(list(0,0,1,0, 0,1,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0)))
-				animate(filter, 1 SECONDS, -1, radius=480, size=50, flags=ANIMATION_PARALLEL)
-
+				animate(filter, 1 SECONDS, -1, radius=480, size=50, flags=ANIMATION_PARALLEL) // TA EDIT END
 
 /atom/movable/screen/plane_master/field_of_vision_blocker
 	name = "field of vision blocker plane master"

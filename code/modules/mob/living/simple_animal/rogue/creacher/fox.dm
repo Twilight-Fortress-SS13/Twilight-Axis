@@ -1,5 +1,6 @@
 //Subtype of wolf, but non-hostile until attacked instead of default hostile.
 /mob/living/simple_animal/hostile/retaliate/rogue/fox
+	mob_size = MOB_SIZE_SMALL
 	attack_aim = MOB_AIM_LOW
 	icon = 'icons/roguetown/mob/monster/fox.dmi'
 	name = "venard"
@@ -12,9 +13,7 @@
 	emote_hear = null
 	emote_see = null
 	speak_chance = 1
-	turns_per_move = 3
 	see_in_dark = 6
-	move_to_delay = 3
 	base_intents = list(/datum/intent/simple/bite/volf)	//Same as volf, simplicity is key
 	aggressive = 1
 	threat_point = THREAT_TRASH
@@ -42,27 +41,19 @@
 	maxHealth = FOX_HEALTH		//Wolf is 120
 	melee_damage_lower = 10		//Wolf is 19
 	melee_damage_upper = 20		//Wolf is 29
-	vision_range = 7
-	aggro_vision_range = 9
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	retreat_distance = 0
-	minimum_distance = 0
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks,
 					//obj/item/bodypart,
 					//obj/item/organ,
 					/obj/item/natural/bone,
 					/obj/item/natural/hide)
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 6
 	STASTR = 5
 	STASPD = 13	//Fast
 	ai_controller = null
 	simple_detect_bonus = 20
 	deaggroprob = 0
-	del_on_deaggro = 44 SECONDS
-	retreat_health = 0.3
 	food = 0
 	attack_sound = list('sound/vo/mobs/vw/attack (1).ogg','sound/vo/mobs/vw/attack (2).ogg','sound/vo/mobs/vw/attack (3).ogg','sound/vo/mobs/vw/attack (4).ogg')
 	dodgetime = 30
@@ -70,8 +61,6 @@
 	eat_forever = TRUE
 
 //new ai, old ai off
-	AIStatus = AI_OFF
-	can_have_ai = FALSE
 	ai_controller = /datum/ai_controller/volf
 	move_base_delay = MOVEMENT_DELAY_SPD_3
 
@@ -104,8 +93,7 @@
 		return
 	else
 		emote("aggro")
-		Retaliate()
-		GiveTarget(user)
+		ai_controller?.force_aggro(user)
 		return
 
 /mob/living/simple_animal/hostile/retaliate/rogue/fox/Life()
@@ -114,8 +102,7 @@
 		return
 	else
 		if(pulledby)
-			Retaliate()
-			GiveTarget(pulledby)
+			ai_controller?.force_aggro(pulledby)
 
 
 
@@ -123,6 +110,9 @@
 	name = "Mimi the Fox"
 	desc = "An adorable creechur adopted by the Guild of Craft as their mascot."
 	density = 0 // You can walk through them
+	becomes_livestock = FALSE
+	tame_chance = 0
+	bonus_tame_chance = 0
 	aggressive = FALSE
 	ai_controller = /datum/ai_controller/generic
 	move_base_delay = MOVEMENT_DELAY_SLOW
@@ -144,3 +134,77 @@
 	. = ..()
 	if(!QDELETED(src) && !gibbed)
 		src.AddComponent(/datum/component/deadite_animal_reanimation)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/fox
+	var/becomes_livestock = TRUE
+	tame_chance = 15
+	bonus_tame_chance = 10
+
+/mob/living/simple_animal/hostile/retaliate/rogue/fox/tamed(mob/user)
+	if(!becomes_livestock || stat == DEAD)
+		return ..()
+	var/pen_type = prob(50) ? /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame : /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/male
+	var/mob/living/simple_animal/pen_fox = new pen_type(loc)
+	pen_fox.tamed(user)
+	qdel(src)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame
+	name = "venard vixen"
+	gender = FEMALE
+	tame = TRUE
+	pet_passive = TRUE
+	aggressive = FALSE
+	becomes_livestock = FALSE
+	tame_chance = 0
+	bonus_tame_chance = 0
+	faction = list(FACTION_WOLFS)
+	livestock_profile = /datum/livestock_profile/fox
+	diet = FOX_DIET
+	ai_controller = /datum/ai_controller/generic/retaliate
+	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/male
+	childtype = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/kit = 50,
+		/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/kit/male = 50,
+	)
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1)
+	butcher_results = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
+		/obj/item/natural/bone = 2,
+	)
+	perfect_butcher_results = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
+		/obj/item/natural/bone = 2,
+		/obj/item/alch/sinew = 1,
+	)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/ai_retaliate)
+	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/male
+	name = "venard tod"
+	gender = MALE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/kit
+	name = "venard kit"
+	desc = "A young venard, not yet grown."
+	health = FOX_KIT_HEALTH
+	maxHealth = FOX_KIT_HEALTH
+	melee_damage_lower = 1
+	melee_damage_upper = 5
+	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame
+	head_butcher = null
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
+
+/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/kit/Initialize(mapload)
+	. = ..()
+	var/matrix/small = matrix()
+	small.Scale(FOX_KIT_SCALE)
+	transform = small
+
+/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/kit/male
+	gender = MALE
+	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/male

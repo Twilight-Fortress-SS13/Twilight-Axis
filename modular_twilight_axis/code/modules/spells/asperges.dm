@@ -205,7 +205,6 @@
 				var/mob/living/carbon/human/H = target
 				if(istype(H))
 					H.update_inv_wear_suit()
-					H.update_inv_w_uniform()
 
 			to_chat(user, span_notice("I render [clean_name] clean of filth."))
 
@@ -254,23 +253,25 @@
 
 	var/convert_message = "[caster.real_name] is trying to guide you onto PSYDON's path. Will you embrace Him, and forswear any lesser gods'? THIS WILL CHANGE YOUR PATRON."
 
-	var/list/result = list(new_convert)
+	var/list/result = list()
+	var/list/poll_done = list()
 	if(istype(new_convert.patron, /datum/patron/old_god))
 		to_chat(caster, span_info("[new_convert] already walks PSYDON's path."))
 		return FALSE
-	showCandidatePollWindow(new_convert, 10 SECONDS, convert_message, result, null, world.time, flashwindow = FALSE)
+	INVOKE_ASYNC(src, PROC_REF(poll_conversion), new_convert, convert_message, result, poll_done)
 
 	if(!do_mob(caster, new_convert, 10 SECONDS, can_move = FALSE) || caster.cmode || new_convert.cmode)
 		to_chat(caster, span_info("I lose focus! The rite fails."))
 		return FALSE
 
+	UNTIL(length(poll_done))
 	if(!length(result))
 		to_chat(caster, span_warning("[new_convert] clings still to their misguided faith... or they already walk PSYDON's path."))
 		return FALSE
 
 	var/datum/patron/old_patron = new_convert.patron
 
-	caster.say("Embrace the truth; PSYDON lyves!!")
+	caster.say(caster.regionalize_miracle_invocation("Embrace the truth; PSYDON lyves!!"))
 
 	if(istype(old_patron, /datum/patron/inhumen))
 		REMOVE_TRAIT(new_convert, TRAIT_HERESIARCH, TRAIT_GENERIC)
@@ -279,7 +280,6 @@
 		if(new_convert.real_name in GLOB.excommunicated_players)
 			GLOB.excommunicated_players -= new_convert.real_name
 		REMOVE_TRAIT(new_convert, TRAIT_EXCOMMUNICATED, TRAIT_GENERIC)
-		new_convert.remove_status_effect(/datum/status_effect/debuff/excomm)
 		new_convert.remove_stress(/datum/stressevent/excommunicated)
 
 	var/was_cleric = FALSE
@@ -294,11 +294,11 @@
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/gravemark)
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_order)
 
-		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_blast))
-			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast)
+		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_bolt))
+			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt)
 
-		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/unholy_blast))
-			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/unholy_blast)
+		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen))
+			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 
 		new_convert.devotion.Destroy()
 

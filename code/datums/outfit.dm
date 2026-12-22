@@ -109,6 +109,12 @@
 		*/
 	var/list/backpack_contents = null
 
+	///Items to go in the armour decor slot.
+	var/list/chest_decor = null
+
+	///Items to go in the head armour's decor slot.
+	var/list/head_decor = null
+
 	/// Internals box. Will be inserted at the start of backpack_contents
 	var/box
 
@@ -138,6 +144,13 @@
 	var/list/chameleon_extras
 
 	var/preload = TRUE
+
+	var/datum/advclass/advclass
+	var/list/class_choices
+	var/list/class_answers
+	var/list/given_class_answers
+	var/datum/wanted_bounty/wanted_bounty
+	var/name_role
 
 /**
 	* Called at the start of the equip proc
@@ -169,6 +182,77 @@
 	//to be overridden for toggling internals, id binding, access etc
 	return
 
+/datum/outfit/proc/get_class_choices()
+	if(advclass)
+		return advclass.subclass_choices
+	for(var/i in 1 to length(class_choices))
+		var/choice_type = class_choices[i]
+		if(ispath(choice_type))
+			class_choices[i] = new choice_type()
+	return class_choices
+
+/// Asks the advclass's choices plus any extra questions in one modal, applies the choices and returns all answers.
+/datum/outfit/proc/ask_class_choices(mob/living/carbon/human/H, list/extra_questions, list/extra_defaults, list/extra_validators, list/extra_descriptions, list/extra_option_descriptions)
+	var/list/choices = list()
+	var/list/given_choices = list()
+	for(var/datum/class_choice/choice as anything in get_class_choices())
+		if(!choice.given_met(given_class_answers))
+			continue
+		if(choice.name in given_class_answers)
+			given_choices += choice
+			continue
+		var/list/options = choice.get_options(H)
+		if(length(options))
+			choices[choice] = options
+	var/list/questions = list()
+	var/list/requires = list()
+	var/list/defaults = extra_defaults ? extra_defaults.Copy() : list()
+	var/list/validators = extra_validators ? extra_validators.Copy() : list()
+	var/list/descriptions = list()
+	var/list/option_descriptions = list()
+	if(name_role)
+		questions["Name"] = MAX_NAME_LEN
+		if(!defaults["Name"])
+			defaults["Name"] = H.real_name
+		validators["Name"] = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(chosen_name_change_error), H.real_name)
+		descriptions["Name"] = "What should your [name_role] name be?"
+	for(var/question in extra_questions)
+		questions[question] = extra_questions[question]
+	for(var/datum/class_choice/choice as anything in choices)
+		questions[choice.name] = choices[choice]
+		if(choice.requires)
+			var/list/needed = choice.requires - given_class_answers
+			if(length(needed))
+				requires[choice.name] = needed
+		if(choice.desc)
+			descriptions[choice.name] = choice.desc
+		var/list/option_descs = choice.get_option_descriptions()
+		if(length(option_descs))
+			option_descriptions[choice.name] = option_descs
+	for(var/question in extra_descriptions)
+		descriptions[question] = extra_descriptions[question]
+	for(var/question in extra_option_descriptions)
+		option_descriptions[question] = extra_option_descriptions[question]
+	wanted_bounty?.add_questions(questions, requires, descriptions, option_descriptions)
+	var/list/answers
+	if(length(questions))
+		answers = tgui_input_choices(H, length(choices) ? "Choose your equipment." : null, advclass?.name || name, questions, requires, defaults, validators, descriptions, option_descriptions)
+	class_answers = given_class_answers ? given_class_answers.Copy() : list()
+	if(answers)
+		for(var/question in answers)
+			class_answers[question] = answers[question]
+	else
+		for(var/datum/class_choice/choice as anything in choices)
+			if(choice.requires_met(class_answers))
+				class_answers[choice.name] = choices[choice][1]
+	for(var/datum/class_choice/choice as anything in get_class_choices())
+		if(((choice in choices) || (choice in given_choices)) && (choice.name in class_answers))
+			choice.apply(H, src, class_answers[choice.name])
+	if(name_role && answers)
+		H.apply_chosen_name(UNLINT(html_decode(answers["Name"])), name_role)
+	wanted_bounty?.apply(H, class_answers)
+	return class_answers
+
 /**
 	* Equips all defined types and paths to the mob passed in
 	*
@@ -178,7 +262,13 @@
 	* If visualsOnly is true, you can omit any work that doesn't visually appear on the character sprite
 	*/
 /datum/outfit/proc/equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	// Move Forlorne owners first so anything dropped while equipping lands where they end up
+	if(!visualsOnly)
+		var/datum/charflaw/forlorne/forlorne_vice = H.get_flaw(/datum/charflaw/forlorne)
+		forlorne_vice?.send_away(H)
 	pre_equip(H, visualsOnly)
+	if(!visualsOnly && (length(get_class_choices()) || wanted_bounty || name_role) && isnull(class_answers))
+		ask_class_choices(H)
 
 	//Start with uniform,suit,backpack for additional slots
 	if(uniform)
@@ -237,6 +327,8 @@
 			U.attach_accessory(SSwardrobe.provide_type(accessory, H))
 		else
 			WARNING("Unable to equip accessory [accessory] in outfit [name]. No uniform present!")
+	decorate(H, H.wear_armor, chest_decor, visualsOnly)
+	decorate(H, H.head, head_decor, visualsOnly)
 
 	if(!visualsOnly)
 		// gives a 50/50 chance for hands to be swapped
@@ -280,8 +372,12 @@
 							if(!item || !SEND_SIGNAL(item, COMSIG_TRY_STORAGE_INSERT, new_item, null, TRUE, TRUE))
 								item = H.get_item_by_slot(SLOT_CLOAK)
 								if(!item || !SEND_SIGNAL(item, COMSIG_TRY_STORAGE_INSERT, new_item, null, TRUE, TRUE))
-									addtimer(CALLBACK(src, PROC_REF(move_storage), new_item, H.loc), 3 SECONDS)
+									addtimer(CALLBACK(src, PROC_REF(move_storage), new_item, H), 3 SECONDS)
 
+	if(class_answers)
+		for(var/datum/class_choice/choice as anything in get_class_choices())
+			if(choice.name in class_answers)
+				choice.post_equip(H, class_answers[choice.name])
 	post_equip(H, visualsOnly)
 
 	if(istype(H.patron))
@@ -298,11 +394,22 @@
 	H.update_body()
 	return TRUE
 
-/datum/outfit/proc/move_storage(obj/item/new_item, turf/T)
+/datum/outfit/proc/move_storage(obj/item/new_item, atom/dest)
+	var/turf/T = get_turf(dest)
 	if(!new_item || !T || QDELETED(new_item))
 		return FALSE
 	new_item.forceMove(T)
 	return TRUE
+
+/datum/outfit/proc/decorate(mob/living/carbon/human/H, obj/item/worn, list/paths, visualsOnly)
+	for(var/path in paths)
+		var/obj/item/decor = SSwardrobe.provide_type(path, H)
+		if(worn && SEND_SIGNAL(worn, COMSIG_TRY_STORAGE_CAN_INSERT, decor, null, TRUE) && SEND_SIGNAL(worn, COMSIG_TRY_STORAGE_INSERT, decor, null, TRUE))
+			continue
+		if(visualsOnly)
+			qdel(decor)
+			continue
+		addtimer(CALLBACK(src, PROC_REF(move_storage), decor, H), 3 SECONDS)
 
 /client/proc/test_spawn_outfits()
 	for(var/path in subtypesof(/datum/outfit/job/roguetown))
@@ -484,6 +591,8 @@
 				num_to_load = 1
 			for(var/i in 1 to num_to_load)
 				preload += type_to_load
+	preload += chest_decor
+	preload += head_decor
 
 	return preload
 

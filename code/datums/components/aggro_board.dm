@@ -23,9 +23,11 @@
 		return COMPONENT_INCOMPATIBLE
 
 	var/mob/living/living_mob = parent
-	living_mob.AddElement(/datum/element/relay_attackers)
+	if(HAS_TRAIT(living_mob, TRAIT_AI_DISABLED))
+		return COMPONENT_INCOMPATIBLE_SILENT
 	if(!living_mob.ai_controller)
 		return COMPONENT_INCOMPATIBLE
+	living_mob.AddElement(/datum/element/relay_attackers)
 
 	// Initialize the aggro table
 	living_mob.ai_controller.blackboard[BB_MOB_AGGRO_TABLE] = list()
@@ -148,6 +150,7 @@
 	// Update the aggro table
 	victim.ai_controller.blackboard[BB_MOB_AGGRO_TABLE] = aggro_table
 
+	victim.ai_controller.reveal_target(attacker)
 	if(!victim.ai_controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET])
 		victim.ai_controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, attacker)
 
@@ -157,6 +160,14 @@
 
 	// Update highest threat mob
 	update_highest_threat(victim)
+
+/datum/component/ai_aggro_system/proc/forget_threat(mob/target)
+	var/mob/living/living_mob = parent
+	var/list/aggro_table = living_mob.ai_controller?.blackboard[BB_MOB_AGGRO_TABLE]
+	if(!aggro_table?[target])
+		return
+	aggro_table -= target
+	update_highest_threat(living_mob)
 
 /// Periodically decays threat levels
 /datum/component/ai_aggro_system/process()

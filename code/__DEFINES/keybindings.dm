@@ -5,6 +5,8 @@
 #define MAX_COMMANDS_PER_KEY 5
 /// Maximum keys per keybind
 #define MAX_KEYS_PER_KEYBIND 3
+#define HOTBAR_SLOTS_PER_ROW 12 // TA EDIT
+#define MAX_DYNAMIC_HOTBARS 5 // TA EDIT
 /// Max amount of keypress messages per second over two seconds before client is autokicked
 #define MAX_KEYPRESS_AUTOKICK 150
 /// Max keys that can be held down at once by a client

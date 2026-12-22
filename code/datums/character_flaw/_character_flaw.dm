@@ -215,7 +215,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	if(!H.wear_mask)
 		H.equip_to_slot_or_del(new glasses_type(H), SLOT_WEAR_MASK)
 	else
-		new glasses_type(get_turf(H))
+		H.put_in_hands(new glasses_type(H))
 
 /datum/charflaw/proc/get_nearby_humans(mob/user, range)
 	. = list()
@@ -426,8 +426,8 @@ GLOBAL_LIST_INIT(averse_factions, list(
 /datum/charflaw/hunted
 	name = "Hunted"
 	desc = "Something in my past has made me a target. I'm always looking over my shoulder.	\
-	\nTHIS IS A DIFFICULT FLAW, YOU WILL BE HUNTED BY GNOLLS. \
-	EXPECT A MORE DIFFICULT EXPERIENCE. PLAY AT YOUR OWN RISK. IT REQUIRES AN EXTRA VICE."
+	\nTHIS IS A DIFFICULT FLAW, Gnolls DO-NOT NEED to ESCALATE against you if you have this vice. To reiterate: please expect \
+	random attacks and-or potential round removal, even if not permanent."
 	ui_fa_icon = "tooth"
 	needs_extra_vice = TRUE
 	var/logged = FALSE
@@ -463,7 +463,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	var/mob/living/carbon/human/H = user
 	if(logged == FALSE)
 		if(H.name) // If you don't check this, the log entry wont have a name as flaw_on_life is checked at least once before the name is set.
-			log_hunted("[H.ckey] playing as [H.name] had the targeted flaw by vice.") // we log this in the same place as hunted because making a seperate log for it would be silly
+			log_hunted("[H.ckey] playing as [H.name] had the targeted flaw by vice.") // we log this in the same place as hunted because making a separate log for it would be silly
 			logged = TRUE
 
 /datum/charflaw/targeted/apply_post_equipment(mob/user)
@@ -616,6 +616,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 				else
 					concious_timer = rand(7 MINUTES, 15 MINUTES)
 					to_chat(user, span_boldwarning("I can't keep my eyes open any longer..."))
+					SEND_SIGNAL(user, COMSIG_MOB_SLEEP)
 					user.Sleeping(rand(30 SECONDS, 50 SECONDS))
 					user.visible_message(span_warning("[user] suddenly collapses!"))
 			do_sleep = FALSE
@@ -627,7 +628,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 			user.emote("yawn", forced = TRUE)
 			next_sleep = world.time + rand(7 SECONDS, 11 SECONDS)
 			if(drugged_up)
-				to_chat(user, span_blue("The drugs keeps me awake, for now..."))
+				to_chat(user, span_blue("The drugs keep me awake, for now..."))
 			else
 				to_chat(user, span_blue("I'm getting drowsy..."))
 
@@ -649,7 +650,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 
 /datum/charflaw/sleepless
 	name = "Sleepless"
-	desc = "I do not sleep. I cannot sleep. I've tried everything."
+	desc = "I do not sleep. I cannot sleep. Only potent alchemical creations can grant me any rest."
 	ui_fa_icon = "face-tired"
 	var/drugged_up = FALSE
 	var/dream_prob = 1000
@@ -658,7 +659,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	ADD_TRAIT(user, TRAIT_NOSLEEP, TRAIT_GENERIC)
 
 /proc/sleepless_drug_up(mob/living/living)
-	var/datum/charflaw/sleepless/sleeper = living.get_flaw()
+	var/datum/charflaw/sleepless/sleeper = living.get_flaw(/datum/charflaw/sleepless)
 	if (!istype(sleeper, /datum/charflaw/sleepless))
 		return
 	sleeper.drugged_up = TRUE
@@ -771,7 +772,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 			send_ooc_note("<b>MEISTER:</b> [alimony]m was taken in debts owed.", name = deadbeat.real_name)
 	else
 		if(bankamt > 0 && SStreasury.burn(account, bankamt, "Defaulted Debts"))
-			send_ooc_note("<b>MEISTER:</b> [bankamt]m was taken in defaulted debts.", name = deadbeat.real_name)
+			send_ooc_note("<b>MEISTER:</b> [format_mammon(bankamt)]m was taken in defaulted debts.", name = deadbeat.real_name)
 		deadbeat.add_stress(/datum/stressevent/debt)
 		if(!bounty_added)
 			if(ishuman(deadbeat))
@@ -780,7 +781,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 				var/height = build_coalesce_description_nofluff(d_list, H, list(MOB_DESCRIPTOR_SLOT_HEIGHT), "%DESC1%")
 				var/body = build_coalesce_description_nofluff(d_list, H, list(MOB_DESCRIPTOR_SLOT_BODY), "%DESC1%")
 				var/voice = build_coalesce_description_nofluff(d_list, H, list(MOB_DESCRIPTOR_SLOT_VOICE), "%DESC1%")
-				add_bounty(H.real_name, H.dna.species, H.gender, height, body, voice, rand(100, 200), FALSE, "Failure to pay outstanding debts.", "The Justiciary of Azuria")
+				add_bounty(H.real_name, H.dna.species, H.gender, height, body, voice, rand(100, 200), "Failure to pay outstanding debts.", "The Justiciary of Azuria")
 			bounty_added = TRUE
 
 /datum/charflaw/averse
@@ -877,7 +878,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 			break
 	if(!averse_found)
 		var/list/options = list("Pick a Random Aversion", "Keep Current (-3 TRI)")
-		var/choice = input(user, "There are no viable candidates for your Aversion. What do you do?", "AVERSION ALERT") as anything in options
+		var/choice = tgui_input_list(user, "There are no viable candidates for your Aversion. What do you do?", "AVERSION ALERT", options)
 		if(choice == "Keep Current (-3 TRI)" || !choice)
 			user.adjust_triumphs(-3)
 			paid_triumphs = TRUE
@@ -903,7 +904,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 
 /datum/charflaw/wanted
 	name = "Wanted (+2 TRI)"
-	desc = "You're a known criminal; your name can be found on the EXCIDIUM. Your crime may have been a misdeed worthy of a fine, or a great offense against the powers at play. Only Adventurers, Pilgrims (Migrants), Traders, Vagabonds and Lunatics may pick this vice and it requires another."
+	desc = "I am a known criminal; my name is found on the EXCIDIUM. My crime may have been a misdeed worthy of a fine, or a great offense against the powers at play. Only Adventurers, Pilgrims (Migrants), Traders, Vagabonds and Lunatics may pick this vice."
 	ui_fa_icon = "handcuffs"
 	needs_extra_vice = TRUE
 
@@ -924,6 +925,53 @@ GLOBAL_LIST_INIT(averse_factions, list(
 		addtimer(CALLBACK(src, PROC_REF(apply_bounty_when_ready), H), 5 SECONDS)
 		return
 	wretch_select_bounty(H)
+
+/datum/charflaw/forlorne
+	name = "Forlorne (+1 TRI)"
+	desc = "I am alone and lost. I must pray to the Gods to find back home. \
+	\nNO HEALS WILL BE GIVEN OUT FOR UNLUCKY SPAWNS. USE AT YOUR OWN PERIL."
+	ui_fa_icon = "map-location-dot"
+	needs_extra_vice = TRUE
+	var/turf/origin_turf
+	var/turf/forlorne_turf
+	var/triumph_given = FALSE
+
+/datum/charflaw/forlorne/apply_post_equipment(mob/user)
+	. = ..()
+	user.adjust_triumphs(1)
+	triumph_given = TRUE
+	send_away(user)
+	if(!forlorne_turf)
+		return
+	ADD_TRAIT(user, TRAIT_NO_AMBUSH, "forlorne")
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(___TraitRemove), user, TRAIT_NO_AMBUSH, "forlorne"), 30 SECONDS)
+	to_chat(user, span_userdanger("I am lost..."))
+	to_chat(user, span_warning("No heals will be given out for unlucky spawns."))
+
+/// Called before the outfit is equipped so nothing dropped during equipping is left behind at the original spawn.
+/datum/charflaw/forlorne/proc/send_away(mob/user)
+	if(forlorne_turf)
+		return
+	var/list/spots = list()
+	for(var/obj/effect/landmark/forlorne/L as anything in GLOB.forlorne_landmarks)
+		if(isturf(L.loc))
+			spots += L.loc
+	if(!length(spots))
+		return
+	origin_turf = get_turf(user)
+	forlorne_turf = pick(spots)
+	user.forceMove(forlorne_turf)
+	new /obj/item/flashlight/flare/light/forlorne(forlorne_turf)
+
+/// Becoming certain antagonists cancels this vice: the triumph is refunded and, if they haven't moved yet, they go back to where they would have spawned.
+/datum/charflaw/forlorne/proc/antag_override(mob/living/carbon/human/user)
+	if(triumph_given)
+		user.adjust_triumphs(-1)
+		triumph_given = FALSE
+	if(forlorne_turf && origin_turf && get_turf(user) == forlorne_turf)
+		user.forceMove(origin_turf)
+	user.charflaws -= src
+	qdel(src)
 
 /datum/charflaw/dnr
 	name = "Last Legs"
@@ -998,3 +1046,35 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	desc = "Something lingers in my blood that the Inquisition's instruments are quick to mistake for a curse."
 	ui_fa_icon = "vial"
 	needs_extra_vice = TRUE
+
+/datum/charflaw/nistean
+	name = "Nistean"
+	desc = "For religious or digestive reasons, I've sworn off meat. Abyssor's gifts, however, are fair game."
+	ui_fa_icon = "fish-fins"
+	needs_extra_vice = TRUE
+
+/datum/charflaw/nistean/on_mob_creation(mob/user)
+	. = ..()
+	ADD_TRAIT(user, TRAIT_NISTEAN, "[type]")
+
+/datum/charflaw/vegan
+	name = "Végétal"
+	desc = "For religious or digestive reasons, I've sworn off meat, dairy, and everything else that comes from animals."
+	ui_fa_icon = "seedling"
+	needs_extra_vice = TRUE
+
+/datum/charflaw/vegan/on_mob_creation(mob/user)
+	. = ..()
+	ADD_TRAIT(user, TRAIT_VEGAN, "[type]")
+
+/datum/charflaw/tainted
+	name = "Tainted"
+	desc = "My lux bears some manner of curse; it cannot be safely transplanted. You will be unable to donate lux to revive others."
+	restricted_species = list(/datum/species/tieberian, /datum/species/construct/metal)
+	ui_fa_icon = "circle-half-stroke"
+	needs_extra_vice = TRUE
+
+/datum/charflaw/tainted/on_mob_creation(mob/user)
+	. = ..()
+	ADD_TRAIT(user, TRAIT_TAINTEDLUX, "[type]")
+

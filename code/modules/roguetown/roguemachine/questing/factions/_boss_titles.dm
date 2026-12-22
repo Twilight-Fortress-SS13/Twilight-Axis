@@ -1,0 +1,47 @@
+GLOBAL_LIST_INIT(boss_class_titles, list(
+	BOSS_CLASS_TANK = list("%N the Bulwark", "%N the Shield", "%N the Bastion", "%N the Wall"),
+	BOSS_CLASS_DUELIST = list("%N the Fencer", "%N the Duelist", "%N the Champion", "%N the Warrior"),
+	BOSS_CLASS_RANGER = list("%N the Bow", "%N the Hunter", "%N the Archer", "%N the Scout"),
+	BOSS_CLASS_PYROMANCER = list("%N the Pyromancer", "%N the Firebrand", "%N the Inferno", "%N the Flame"),
+	BOSS_CLASS_FULGURMANCER = list("%N the Fulgurmancer", "%N the Lightning", "%N the Storm", "%N the Thunder"),
+	BOSS_CLASS_GEOMANCER = list("%N the Geomancer", "%N the Rock", "%N the Earthmover", "%N the Stone"),
+	BOSS_CLASS_TELOMANCER = list("%N the Telomancer", "%N the Arcanist", "%N the Archwyzzard", "%N the Blaster"),
+	BOSS_CLASS_CRYOMANCER = list("%N the Cryomancer", "%N the Frozen One", "%N the Chill", "%N the Ice"),
+	BOSS_CLASS_FERRAMANCER = list("%N the Ferramancer", "%N the Iron Mage", "%N the Mageblade", "%N the Warmage"),
+	BOSS_CLASS_SPELLBLADE = list("%N the Spellblade", "%N the Mageblade", "%N the Caedoist"),
+	BOSS_CLASS_PHALANGITE = list("%N the Phalangite", "%N the Spellpike", "%N the Spellberdier"),
+	BOSS_CLASS_MACEBEARER = list("%N the Macebearer", "%N the Magehammer", "%N the Spellhammer"),
+	BOSS_CLASS_SPELLFIST = list("%N the Spellfist", "%N the Magefist", "%N the Disciple of Naledi", "%N, Master of Arcyne Fist"),
+	BOSS_CLASS_GOBLIN_CHIEF = list("Chief %N", "Grug-%N", "%N-Biter", "Big %N"),
+	BOSS_CLASS_MOON_GOBLIN_CHIEF = list("Moonchief %N", "%N-Under-the-Dark", "%N the Pale", "%N of the Vaults"),
+	BOSS_CLASS_HELL_GOBLIN_CHIEF = list("Hellchief %N", "Firechief %N", "%N-Coalbiter", "Big %N the Scorched"),
+	BOSS_CLASS_WARLORD = list("Warlord %N", "%N Skullcleaver", "%N the Mighty", "%N the Pillager", "Chieftain %N"),
+	BOSS_CLASS_SCOURGE = list("%N the Scourge", "%N the Venomed", "%N of the Shadow", "Matron %N", "%N the Spiderkin"),
+	BOSS_CLASS_LICH = list("%N the Deathknight", "%N the Unsleeping", "%N the Bound", "%N the Undying"),
+	BOSS_CLASS_WATCHER = list("%N the Watcher", "%N the Watchful", "%N of the Ember", "%N the Cinder Eye"),
+	BOSS_CLASS_HERETIC = list("%N the Heretic", "%N the Apostate", "%N the Forsworn", "%N the Defiler"),
+	BOSS_CLASS_ZIZITE = list("%N the Nuanced", "%N the Exarch", "%N the Ascended", "%N the Herald"),
+	BOSS_CLASS_GRAGGARITE = list("%N the Chainbreaker", "%N the Unsubtle", "%N the Extremely Angry", "%N the Liver Eater"),
+	BOSS_CLASS_DOPPELGANGER = list("Wyrd %N", "%N the Faceless", "%N the Mimic", "%N the Mirror", "%N the Mountain Spirit", "%N the Impostor", "%N the Facestealer", "%N The Changeling"),
+	BOSS_CLASS_BERSERKER = list("%N the Berserker", "%N the Barbarian", "%N the Mad", "%N the Wolfskin"),
+	BOSS_CLASS_PUGILIST = list("%N the Pugilist", "%N the Fist", "%N the Brawler", "%N the Monk"),
+	BOSS_CLASS_THESPIAN = list("%N the Thespian", "%N the Gladiator", "%N the Bronze", "%N the Pitfighter", "%N of Raneshen", "%N the Trident"),
+	BOSS_CLASS_FALLEN_PALADIN = list("%N the Fallen", "%N the Oathbreaker", "%N the Disgraced", "%N the Excommunicated", "%N the Penitent","%N the Defrocked"),
+))
+
+GLOBAL_LIST_INIT(boss_female_only_titles, list("Matron %N"))
+
+/proc/get_boss_class_titles(boss_type, gender)
+	if(!ispath(boss_type, /mob/living))
+		return null
+	var/mob/living/boss_path = boss_type
+	var/boss_class = initial(boss_path.boss_class)
+	if(!boss_class)
+		return null
+	. = list()
+	for(var/title in GLOB.boss_class_titles[boss_class])
+		if(!title)
+			continue
+		if(gender != FEMALE && (title in GLOB.boss_female_only_titles))
+			continue
+		. += title

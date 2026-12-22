@@ -2,7 +2,7 @@
 	id = REALM_GRONN
 	name = "Gronn"
 	roll_weight = TRADE_REALM_WEIGHT_DISTANT
-	demanded_categories = list(NAVIGATOR_BUCKET_WEAPONS, NAVIGATOR_BUCKET_ARMOR_HEAVY, NAVIGATOR_BUCKET_POTTERY, NAVIGATOR_BUCKET_SEAFOOD, NAVIGATOR_BUCKET_TOOLS, NAVIGATOR_BUCKET_MISCELLANEOUS)
+	demanded_categories = list(NAVIGATOR_BUCKET_WEAPONS, NAVIGATOR_BUCKET_ARMOR_HEAVY_METAL, NAVIGATOR_BUCKET_POTTERY, NAVIGATOR_BUCKET_SEAFOOD, NAVIGATOR_BUCKET_TOOLS, NAVIGATOR_BUCKET_MISCELLANEOUS)
 	ship_name_words = list(
 		"Fjord", "Iskarn", "Volf", "Beorn", "Ravn",
 		"Skuld", "Storm", "Aurora", "Glacier", "Ulfr",
@@ -72,7 +72,7 @@
 		list("recipe" = /datum/brewing_recipe/fermentedcrab),
 	)
 	cultural_stock_pool = list(
-		/datum/supply_pack/rogue/food/honey,
+		/datum/supply_pack/rogue/gronn/honey,
 		/datum/supply_pack/rogue/merc_weapons/beardedaxe,
 		/datum/supply_pack/rogue/merc_weapons/handclaw_iron,
 		/datum/supply_pack/rogue/merc_weapons/handclaw_steel,

@@ -1,4 +1,4 @@
-// A skill, currently meant to be for towner towner (excluding towner, the more freeform role atm)
+// A skill, currently meant to be for economic roles
 // Allows you to take on an apprentice, giving them one of the skill gating traits
 // And giving them Novice in corresponding skills.
 // Meant to be used once per round per character. Cannot have more than one apprentice per character.
@@ -6,7 +6,8 @@
 /obj/effect/proc_holder/spell/invoked/takeapprentice
 	name = "Take Apprentice"
 	desc = "You can take on an apprentice, giving them a trait and Novice in corresponding skills. You can only have one apprentice and you cannot take someone who already have a mentor as your apprentice. \n\
-	Should your apprentice disappears completely (e.g. leaving the round), you may take on another apprentice."
+	Should your apprentice disappears completely (e.g. leaving the round), you may take on another apprentice. \n\
+	It will also passes on special job related traits like Herdsman."
 	overlay_state = "craft_buff"
 	releasedrain = 50
 	chargedrain = 0
@@ -51,9 +52,14 @@
 		),
 		TRAIT_SEEPRICES = list(
 			/datum/skill/misc/reading, // I dunno what skills to give them as this is not a true
-			/datum/skill/misc/lockpicking, // Yes I hate thieves but this should come with something
-			/datum/skill/misc/stealing // Gating trait so I just give them some that make sense
+			/datum/skill/misc/stealing, // Gating trait so I just give them some that make sense // TA EDIT
+			/datum/skill/misc/lockpicking // Yes I hate thieves but this should come with something
 		)
+	)
+	var/list/traits_to_job_traits = list(
+		TRAIT_HOMESTEAD_EXPERT = list(
+			TRAIT_HERDSMAN,
+		),
 	)
 
 /obj/effect/proc_holder/spell/invoked/takeapprentice/cast(list/targets, mob/user = usr)
@@ -90,8 +96,9 @@
 	if(!length(choices))
 		to_chat(user, span_warning("Somehow, you do not have any traits that [L.name] can learn."))
 		revert_cast()
+		return
 
-	var/chosen_trait = input(user, "Choose a trait for [L.name] to learn.", "IMPART YOUR KNOWLEDGE") as null|anything in choices
+	var/chosen_trait = tgui_input_list(user, "Choose a trait for [L.name] to learn.", "IMPART YOUR KNOWLEDGE", null|choices)
 	if(alert(L, "[user.name] is offering to take you as an apprentice, teaching you the basics of being a [chosen_trait]. Do you accept?", "Apprenticeship", "SERVE AND LEARN", "I REFUSE") == "I REFUSE")
 		// Daga Kotowaru
 		to_chat(user, span_warning("[L.name] has declined your offer to take them as an apprentice."))
@@ -105,6 +112,9 @@
 
 	// Give the trait and skills.
 	ADD_TRAIT(L, chosen_trait, TRAIT_GENERIC)
+	for(var/job_trait in traits_to_job_traits[chosen_trait])
+		if(HAS_TRAIT(user, job_trait))
+			ADD_TRAIT(L, job_trait, TRAIT_GENERIC)
 	for(var/skill in traits_to_skills[chosen_trait])
 		// We can just skip the check because it only adjust up to 1 anyway
 		to_chat(L, span_greentext("[user] has taken you as an apprentice, teaching you the basics of being an [chosen_trait]."))

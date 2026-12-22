@@ -45,8 +45,18 @@ TGS:
           - code/__DEFINES/tgs.dm
           - code/__DEFINES/tgs.config.dm
           - code/modules/discord/tgs_commands.dm
+          - code/modules/admin/chat_commands.dm
           - code/modules/tgs/**
 Donator:
   - changed-files:
       - any-glob-to-any-file:
           - code/datums/loadout/loadout_donators.dm
+
+Binary Change:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/*.dll'
+          - '**/*.so'
+          - '**/*.exe'
+          - '**/*.pdb'
+          - '**/*.dylib'

@@ -195,8 +195,12 @@
  */
 /datum/action/proc/update_button_name(atom/movable/screen/movable/action_button/button, force = FALSE)
 	button.name = name
-	if(desc)
-		button.desc = desc
+	var/display_desc = get_display_desc(owner)
+	if(display_desc)
+		button.desc = display_desc
+
+/datum/action/proc/get_display_desc(mob/user)
+	return desc
 
 /**
  * Creates the background underlay for the button
@@ -268,7 +272,7 @@
  * force - whether an update is forced regardless of existing status
  */
 /datum/action/proc/update_button_status(atom/movable/screen/movable/action_button/current_button, force = FALSE)
-	if(current_button.our_hud?.rearrange_mode)
+	if(current_button.our_hud?.rearrange_mode || current_button.our_hud?.free_position_mode) // TA EDIT
 		return
 	if(IsAvailable())
 		current_button.color = null

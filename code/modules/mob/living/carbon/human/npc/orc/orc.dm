@@ -43,8 +43,17 @@
 /mob/living/carbon/human/species/orc/npc/warlord
 	npc_archetype = /datum/npc_archetype/orc/warlord
 	threat_point = THREAT_DEADLY
+	boss_class = BOSS_CLASS_WARLORD
 
 /mob/living/carbon/human/species/orc/npc/juggernaut
 	npc_archetype = /datum/npc_archetype/orc/warlord/juggernaut
 	threat_point = THREAT_ELITE
 	ambush_faction = "orcs"
+
+/mob/living/carbon/human/species/orc/npc/warlord/graggarite
+	npc_archetype = /datum/npc_archetype/orc/warlord/graggarite
+	threat_point = THREAT_ELITE_PLUS
+
+/mob/living/carbon/human/species/orc/npc/juggernaut/graggarite
+	npc_archetype = /datum/npc_archetype/orc/warlord/juggernaut/graggarite
+	threat_point = THREAT_ELITE_PLUS

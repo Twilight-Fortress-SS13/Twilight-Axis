@@ -46,7 +46,7 @@
 		BT.on_gain()
 
 	//Update the body's icon so it doesnt appear debrained anymore
-	C.update_hair()
+	C.rebuild_obscured_flags()
 
 /obj/item/organ/brain/Remove(mob/living/carbon/C, special = 0, no_id_transfer = FALSE)
 	. = ..()
@@ -57,7 +57,7 @@
 
 	if((!gc_destroyed || (owner && !owner.gc_destroyed)) && !no_id_transfer)
 		transfer_identity(C)
-	C.update_hair()
+	C.rebuild_obscured_flags()
 
 /obj/item/organ/brain/prepare_eat(mob/living/carbon/human/H)
 	if( HAS_TRAIT(H, TRAIT_ROTMAN))//braaaaaains... otherwise, too important to eat.
@@ -122,13 +122,13 @@
 			else
 				. += span_info("I can feel the small spark of life still left in this one.")
 		else if(organ_flags & ORGAN_FAILING)
-			. += span_info("It seems particularly lifeless and is rather damaged... You may be able to restore it with some <b>mannitol</b> incase it becomes functional again later.")
+			. += span_info("It seems particularly lifeless and is rather damaged... You may be able to restore it with some <b>mannitol</b> in case it becomes functional again later.")
 		else
 			. += span_info("This one seems particularly lifeless. Perhaps it will regain some of its luster later.")
 	else
 		if(decoy_override)
 			if(organ_flags & ORGAN_FAILING)
-				. += span_info("It seems particularly lifeless and is rather damaged... You may be able to restore it with some <b>mannitol</b> incase it becomes functional again later.")
+				. += span_info("It seems particularly lifeless and is rather damaged... You may be able to restore it with some <b>mannitol</b> in case it becomes functional again later.")
 			else
 				. += span_info("This one seems particularly lifeless. Perhaps it will regain some of its luster later.")
 		else

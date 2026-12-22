@@ -1,6 +1,6 @@
 /datum/status_effect/debuff/hag_curse
 	id = "Generic hag curse"
-	alert_type = /atom/movable/screen/alert/status_effect/debuff/excomm
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/hag_curse
 	// We neither need processing, and are removed by special conditions.
 	duration = -1
 	needs_processing = FALSE
@@ -66,8 +66,8 @@
 		food.become_rotten()
 
 	var/obj/effect/temp_visual/spore/H = new /obj/effect/temp_visual/spore(get_turf(L))
-	H.color = "#4b5320" 
-	
+	H.color = "#4b5320"
+
 	curse_points--
 
 	if(curse_points <= 0)
@@ -85,8 +85,8 @@
 	id = "storm_weakness"
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/hag_curse/storm_weakness
 	effectedstats = list(STATKEY_CON = -5)
-	duration = -1
-	needs_processing = FALSE
+	duration = 30 MINUTES // TA EDIT - ORIGINAL: -1
+	needs_processing = TRUE // TA EDIT - ORIGINAL: FALSE
 
 /atom/movable/screen/alert/status_effect/debuff/hag_curse/storm_weakness
 	name = "Storm-Scarred"

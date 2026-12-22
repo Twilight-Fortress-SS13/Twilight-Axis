@@ -222,13 +222,16 @@ SUBSYSTEM_DEF(ticker)
 			if(!lobby_start)
 				lobby_start = world.time
 
-			var/admin_window = min(GAMEMODE_VOTE_ADMIN_WINDOW, max(0, (start_at - lobby_start) - GAMEMODE_VOTE_END_BUFFER - GAMEMODE_VOTE_MIN_PERIOD))
+			var/admin_window = min(GAMEMODE_VOTE_ADMIN_WINDOW, max(0, (start_at - lobby_start) - GAMEMODE_VOTE_MIN_PERIOD))
 			if(!gamemode_voted && world.time >= (lobby_start + admin_window))
 				gamemode_voted = TRUE
 				if(SSgamemode.allow_vote)
-					// Display period only; the lobby countdown force-closes this vote at the end buffer (below).
-					var/vote_period = max(GAMEMODE_VOTE_MIN_PERIOD, timeLeft - GAMEMODE_VOTE_END_BUFFER)
-					SSvote.initiate_vote("storyteller", "Gamemode", vote_period)
+					var/vote_period = max(GAMEMODE_VOTE_MIN_PERIOD, timeLeft)
+					if(SSvote.initiate_vote("storyteller", "Gamemode", vote_period))
+						SSvote.ticker_managed_storyteller_vote = TRUE
+						SSvote.roundstart_storyteller_winner = null
+						SSvote.roundstart_storyteller_population = 0
+						SSvote.roundstart_storyteller_recorded = FALSE
 				else
 					message_admins("Gamemode player vote suppressed (Allow Player Vote = No); using the admin-configured gamemode.")
 					log_admin("Gamemode player vote suppressed (Allow Player Vote = No).")
@@ -241,11 +244,6 @@ SUBSYSTEM_DEF(ticker)
 			if(timeLeft < 0)
 				return
 			timeLeft -= wait
-
-			// Single clock: the lobby countdown owns the vote's lifetime. Once only the end buffer remains, close
-			// the gamemode vote here so the round still starts on time (at timeLeft <= 0) with a guaranteed gap after.
-			if(SSvote?.mode == STORYTELLER_VOTE && timeLeft <= GAMEMODE_VOTE_END_BUFFER)
-				SSvote.end_vote()
 
 			if(timeLeft <= 300 && !tipped)
 #ifdef MATURESERVER
@@ -260,6 +258,8 @@ SUBSYSTEM_DEF(ticker)
 					timeLeft = null
 					Master.SetRunLevel(RUNLEVEL_LOBBY)
 				else
+					if(SSvote.mode == STORYTELLER_VOTE && SSvote.ticker_managed_storyteller_vote)
+						SSvote.end_vote()
 					SEND_SIGNAL(src, COMSIG_TICKER_ENTER_SETTING_UP)
 					current_state = GAME_STATE_SETTING_UP
 					Master.SetRunLevel(RUNLEVEL_SETUP)
@@ -381,6 +381,7 @@ SUBSYSTEM_DEF(ticker)
 		if(player.ready != PLAYER_READY_TO_PLAY || !player.client?.prefs)
 			continue
 		roundstart_character_slots[player.ckey] = player.client.prefs.loaded_slot // TA EDIT END
+	update_dynamic_job_slots() // TA EDIT
 	can_continue = can_continue && SSjob.DivideOccupations(list()) 				//Distribute jobs
 
 	CHECK_TICK
@@ -478,11 +479,13 @@ SUBSYSTEM_DEF(ticker)
 
 /datum/controller/subsystem/ticker/proc/PostSetup()
 	set waitfor = FALSE
+	SSta_climate_weather?.ta_climate_roll_round_weather_modifier() // TA EDIT
 
 	SSgamemode.current_storyteller?.process(STORYTELLER_WAIT_TIME * 0.1) // we want this asap
 	SSgamemode.current_storyteller?.round_started = TRUE
 
 	world.TgsAnnounceRoundStart()
+	SSvote.record_roundstart_storyteller_vote()
 
 	setup_done = TRUE
 
@@ -530,15 +533,13 @@ SUBSYSTEM_DEF(ticker)
 	for(var/i in GLOB.new_player_list)
 		var/mob/dead/new_player/player = i
 		if(!player)
-			message_admins("THERES A FUCKING NULL IN THE NEW_PLAYER_LIST, REPORT IT TO AZURE DEVELOPMENT STAFF NOW!")
+			message_admins("THERE'S A FUCKING NULL IN THE NEW_PLAYER_LIST, REPORT IT TO AZURE DEVELOPMENT STAFF NOW!")
 			continue
 		if(!player.mind)
-			message_admins("THERES A MIND LACKING PLAYER IN THE NEW_PLAYER_LIST, REPORT IT TO AZURE DEVELOPMENT STAFF NOW!")
+			message_admins("THERE'S A MIND LACKING PLAYER IN THE NEW_PLAYER_LIST, REPORT IT TO AZURE DEVELOPMENT STAFF NOW!")
 			continue
 		if(player.ready == PLAYER_READY_TO_PLAY)
 			GLOB.joined_player_list += player.ckey
-			update_wretch_slots()
-			update_mercenary_slots()
 			update_adventurer_slots()
 			player.create_character(FALSE)
 		CHECK_TICK
@@ -927,9 +928,11 @@ SUBSYSTEM_DEF(ticker)
 
 /// Returns universe state to normal (minus the water) after the sunstealer has been slain, some neat flavor to show its finally over.
 /datum/controller/subsystem/ticker/proc/on_sunstealer_death()
+	var/sun_was_hidden = GLOB.todoverride == "night"
 	GLOB.todoverride = null
 	sunstolen = FALSE
-	priority_announce("The air remains unnaturally cold as a wounded sun rises once more.", "A long night comes to an end", 'sound/misc/otavanlament.ogg') //THE WORLD IS TORN OPEN, THE ROT TO SEE. WHY DO YOU STILL ENDURE?
+	if(sun_was_hidden)
+		priority_announce("The air remains unnaturally cold as a wounded sun rises once more.", "A long night comes to an end", 'sound/misc/otavanlament.ogg') //THE WORLD IS TORN OPEN, THE ROT TO SEE. WHY DO YOU STILL ENDURE?
 	settod()
 	SSParticleWeather.run_weather(/datum/particle_weather/rain_gentle, TRUE)
 

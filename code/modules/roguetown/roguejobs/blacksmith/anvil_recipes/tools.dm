@@ -452,11 +452,28 @@
 	created_item = /obj/item/cooking/pan
 	display_category = ITEM_CAT_TOOLS_COOKWARE
 
+/datum/anvil_recipe/tools/iron/folding_grill
+	name = "Folding Grill (+1 Iron)"
+	category = "Iron"
+	req_bar = /obj/item/ingot/iron
+	additional_items = list(/obj/item/ingot/iron)
+	created_item = /obj/item/folding_grill_stored
+	craftdiff = SKILL_LEVEL_APPRENTICE
+	display_category = ITEM_CAT_TOOLS_COOKWARE
+
 /datum/anvil_recipe/tools/iron/keyring
 	name = "Keyrings (x3)"
 	category = "Iron"
 	req_bar = /obj/item/ingot/iron
 	created_item = /obj/item/storage/keyring
+	display_category = ITEM_CAT_TOOLS_SUNDRIES
+	createditem_num = 3
+
+/datum/anvil_recipe/tools/iron/fishinghooks
+	name = "Fishing Hooks (x3)"
+	category = "Iron"
+	req_bar = /obj/item/ingot/iron
+	created_item = /obj/item/fishing/hook/iron
 	display_category = ITEM_CAT_TOOLS_SUNDRIES
 	createditem_num = 3
 
@@ -500,6 +517,14 @@
 	req_bar = /obj/item/ingot/iron
 	created_item = /obj/item/rogueweapon/chisel
 	display_category = ITEM_CAT_TOOLS_WORKSHOP
+
+/datum/anvil_recipe/tools/iron/branding_iron
+	name = "Branding Iron"
+	category = "Iron"
+	req_bar = /obj/item/ingot/iron
+	created_item = /obj/item/branding_iron
+	display_category = ITEM_CAT_TOOLS_FIELD
+	i_type = "Tools"
 
 /datum/anvil_recipe/tools/iron/tongs
 	name = "Tongs, Iron"
@@ -689,6 +714,13 @@
 	created_item = /obj/item/kitchen/fork/silver
 	display_category = ITEM_CAT_TOOLS_COOKWARE
 	createditem_num = 3
+
+/datum/anvil_recipe/tools/silver/bowl
+	name = "Bowl, Silver"
+	category = "Silver"
+	req_bar = /obj/item/ingot/silver
+	created_item = /obj/item/reagent_containers/glass/bowl/silver
+	display_category = ITEM_CAT_TOOLS_COOKWARE
 
 // --------- GOLD RECIPES-----------
 

@@ -73,6 +73,11 @@
 	icon_state = "tongue-con"
 	say_mod = "crackles"
 	taste_sensitivity = 30 //It's dead, jim.
+	emote_verbs = list(
+		/mob/living/carbon/human/proc/emote_construct_tick,
+		/mob/living/carbon/human/proc/emote_construct_creak,
+		/mob/living/carbon/human/proc/emote_construct_spark,
+	)
 
 /obj/item/organ/tongue/lizard
 	name = "forked tongue"
@@ -256,6 +261,8 @@
 		/mob/living/carbon/human/proc/emote_lizard_hiss,
 		/mob/living/carbon/human/proc/emote_lizard_squeal,
 		/mob/living/carbon/human/proc/emote_lizard_thump,
+		/mob/living/carbon/human/proc/emote_lmeow,	//TA EDIT ADD
+		/mob/living/carbon/human/proc/emote_cpurr,	//TA EDIT ADD
 	)
 
 /obj/item/organ/tongue/moth

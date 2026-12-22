@@ -84,7 +84,7 @@
 	if(oldsated)
 		if(next_sate && world.time >= next_sate)
 			for(var/datum/charflaw/addiction/vice in H.charflaws) // TA EDIT START
-				if(vice != src && !vice.sated)
+				if(vice != src && !vice.sated && !istype(vice, /datum/charflaw/addiction/lovefiend))
 					next_sate = world.time + (5 MINUTES)
 					return // TA EDIT END
 			sated = FALSE
@@ -284,11 +284,12 @@
 // This bit is just an easter egg. Feel free to remove at your discretion.
 /datum/status_effect/debuff/addiction/nympho/on_creation(mob/living/new_owner, ...)
 	. = ..()
-	if(new_owner)
-		if(!HAS_TRAIT(new_owner, TRAIT_DECEIVING_MEEKNESS) && !HAS_TRAIT(new_owner, TRAIT_NOMOOD))
-			if(ishuman(new_owner) && (iself(new_owner) || ishalfelf(new_owner) || istiefling(new_owner) || isdarkelf(new_owner) || issunelf(new_owner)))
-				var/mob/living/carbon/human/H = new_owner
-				H.emote("eflick", intentional = TRUE)
+	if(ishuman(new_owner) && !HAS_TRAIT(new_owner, TRAIT_DECEIVING_MEEKNESS) && !HAS_TRAIT(new_owner, TRAIT_NOMOOD))
+		var/mob/living/carbon/human/H = new_owner
+		if(iself(H) || ishalfelf(H) || istiefling(H) || isdarkelf(H) || issunelf(H))
+			H.emote("eflick", intentional = TRUE)
+		else if(H.dna?.species?.can_wag_tail(H) && !H.dna.species.is_wagging_tail(H))
+			H.emote("wag", intentional = TRUE)
 
 /atom/movable/screen/alert/status_effect/debuff/addiction/nympho
 	name = "Nymphomania"

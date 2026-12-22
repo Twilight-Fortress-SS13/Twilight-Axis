@@ -10,6 +10,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 	display_order = JDO_COUNCILLOR
 	is_quest_giver = TRUE
+	quest_claim_barred = TRUE
 
 	tutorial = "You may have inherited this position, bought your way into it, or were appointed to it by merit--perish the thought! Whatever the case though, you work as an assistant and agent of the crown in matters of state. Whether this be aiding the steward, the sheriff, or the crown itself, or simply enjoying the free food of the keep, your duties vary day by day. You may be the lowest rung of the ladder, but that rung still towers over everyone else in town."
 
@@ -18,7 +19,7 @@
 	advclass_cat_rolls = list(CTAG_COUNCILLOR = 2)
 
 	give_bank_account = TRUE
-	noble_income = 20
+	noble_rank = NOBLE_RANK_PEER
 	min_pq = 5 //Probably a bad idea to have a complete newbie advising the monarch
 	max_pq = null
 	round_contrib_points = 2
@@ -88,6 +89,7 @@
 	name = "Huntmaster"
 	tutorial = "Formerly a commoner, or perhaps you just like spending time in the woods too much. Organizing the hunt for their lordship is difficult, and you may not be as rich as your peers, but you'll make it work."
 	outfit = /datum/outfit/job/roguetown/councillor/huntmaster
+	traits_applied = list(TRAIT_MONSTER_HUNTER) // They're literally the Huntsmaster, so getting the damage boost makes sense. Keep the rest of the traits off them though.
 	category_tags = list(CTAG_COUNCILLOR)
 	// Slightly worse than bow hunters
 	subclass_stats = list(
@@ -163,7 +165,7 @@
 	belt = /obj/item/storage/belt/rogue/leather/plaquesilver
 	beltl = /obj/item/rogueweapon/scabbard/sheath/noble
 	cloak = /obj/item/clothing/cloak/half/azuria //What peak is it sire? what do you think it is?
-	id = /obj/item/clothing/ring/silver
+	id = /obj/item/scomstone/bad //TA EDIT
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
 		/obj/item/storage/keyring/manorbase = 1,
@@ -195,7 +197,7 @@
 	beltl = /obj/item/rogueweapon/scabbard/sheath/royal
 	neck = /obj/item/clothing/neck/roguetown/ornateamulet/noble
 	cloak = /obj/item/clothing/cloak/half/azuria //What peak is it sire? what do you think it is?
-	id = /obj/item/clothing/ring/gold
+	id = /obj/item/scomstone/bad //TA EDIT
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
 		/obj/item/storage/keyring/steward,
@@ -220,7 +222,7 @@
 	beltl = /obj/item/rogueweapon/scabbard/sheath/noble
 	beltr = /obj/item/quiver/arrows
 	cloak = /obj/item/clothing/cloak/half/azuria //What peak is it sire? what do you think it is?
-	id = /obj/item/clothing/ring/silver
+	id = /obj/item/scomstone/bad //TA EDIT
 	backpack_contents = list(
 		/obj/item/hunting_map/white_stag = 1,
 		/obj/item/hunting_map/boars = 1,
@@ -249,7 +251,7 @@
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold/noble
 	beltl = /obj/item/rogueweapon/scabbard/sheath/noble
 	cloak = /obj/item/clothing/cloak/half/azuria //What peak is it sire? what do you think it is?
-	id = /obj/item/clothing/ring/silver
+	id = /obj/item/scomstone/bad //TA EDIT
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
 		/obj/item/storage/keyring/manorbase = 1,
