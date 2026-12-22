@@ -1,25 +1,32 @@
+#define RUMA_GUNIN_STATS list(STATKEY_CON = 3, STATKEY_WIL = 3, STATKEY_STR = 2, STATKEY_PER = 1, STATKEY_SPD = -1)
+#define RUMA_SASU_STATS list(STATKEY_SPD = 4, STATKEY_PER = 2, STATKEY_WIL = 2, STATKEY_STR = -1, STATKEY_CON = -1)
+#define RUMA_SASU_SKILLS \
+	/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT, \
+	/datum/skill/misc/tracking = SKILL_LEVEL_EXPERT, \
+	/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT, \
+	/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT, \
+	/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN, \
+	/datum/skill/misc/reading = SKILL_LEVEL_JOURNEYMAN
+
 /datum/advclass/mercenary/rumaclan
-	name = "Ruma Clan Gun-in"
-	tutorial = "A warrior from a band of Kazengite foreigners. The Ruma Clan were outcasts from the Xinyi Dynasty, believed to be associated with the rebels at the time. The clan departed to avoid repercussion. It is no organized group of soldiers, but rather a loose collection of experienced fighters."
+	name = "Ruma Clan Warrior"
+	tutorial = "A warrior from a band of Kazengite foreigners. The Ruma Clan were outcasts from the Xinyi Dynasty, believed to be associated with the rebels at the time. The clan departed to avoid repercussion. It is no organized group of soldiers, but rather a loose collection of experienced fighters. Your chosen weapon decides whether you fight as a Gun-in blade or a Sasu skirmisher."
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_SMALL) //no dwarf sprites
 	outfit = /datum/outfit/job/roguetown/mercenary/rumaclan
 	subclass_languages = list(/datum/language/kazengunese)
 	class_select_category = CLASS_CAT_KAZENGUN
-	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
+	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD, CTAG_MERCPARTY_MARKSMAN)
 	subclass_choices = list(
 		/datum/class_choice/rumaclan_tattoos,
 		/datum/class_choice/rumaclan_attire,
-		/datum/class_choice/rumaclan_gunin_weapon,
+		/datum/class_choice/rumaclan_weapon,
 	)
 	traits_applied = list(TRAIT_CRITICAL_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_HONORBOUND) //TA EDIT
 	cmode_music = sound("sound/music/combat_Kazengun_Runaway_Chariot.ogg") //'sound/music/combat_Kazengun_Overlord.ogg' also exists.
-	subclass_stats = list(
-		STATKEY_CON = 3,
-		STATKEY_WIL = 3,
-		STATKEY_STR = 2,
-		STATKEY_PER = 1,
-		STATKEY_SPD = -1
+	subclass_stashed_items = list(
+		"Wax Putty I" = /obj/item/waxputty,
+		"Wax Putty II" = /obj/item/waxputty,
 	)
 	subclass_skills = list(
 		/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
@@ -28,7 +35,6 @@
 		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
@@ -37,7 +43,7 @@
 
 /datum/outfit/job/roguetown/mercenary/rumaclan/pre_equip(mob/living/carbon/human/H)
 	..()
-	to_chat(H, span_warning("You are a warrior of the Clan, peerless with a blade. So long as the coin is good, you have no problem taking up most jobs on behalf of either yourself, your leading Seonjang, or the Clan as a whole."))
+	to_chat(H, span_warning("You are a warrior of the Clan. So long as the coin is good, you have no problem taking up most jobs on behalf of either yourself, your leading Seonjang, or the Clan as a whole."))
 	belt = /obj/item/storage/belt/rogue/leather
 	cloak = /obj/item/clothing/cloak/eastcloak1
 	shirt = /obj/item/clothing/suit/roguetown/armor/manual/meditation/chest/easttats/ruma //light brigadine.
@@ -78,39 +84,48 @@
 		"Foreign Robes" = /obj/item/clothing/suit/roguetown/shirt/dress/captainrobe,
 	)
 
-/datum/class_choice/rumaclan_gunin_weapon
+/datum/class_choice/rumaclan_weapon
 	name = "Weapon"
 	desc = "WHEN STEEL MUST SPEAK..."
 	options = list(
-		"Ruma Hwando (Onehanded sabre)" = list(
+		"Gun-in: Ruma Hwando (Onehanded sabre)" = list(
+			"stats" = RUMA_GUNIN_STATS,
 			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
 			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/steel,
 			"beltl" = /obj/item/rogueweapon/sword/sabre/mulyeog/rumahench,
 		),
-		"Samjeongdo" = list(
+		"Gun-in: Samjeongdo" = list(
+			"stats" = RUMA_GUNIN_STATS,
 			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
 			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/gold,
 			"beltl" = /obj/item/rogueweapon/sword/sabre/mulyeog/rumacaptain,
 		),
-		"Ssangsudo (Heavy sword)" = list(
+		"Gun-in: Ssangsudo (Heavy sword)" = list(
+			"stats" = RUMA_GUNIN_STATS,
 			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
 			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/noparry,
 			"beltl" = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo,
 		),
-		"Nodachi (Two-Handed sword)" = list(
+		"Gun-in: Nodachi (Two-Handed sword)" = list(
+			"stats" = RUMA_GUNIN_STATS,
 			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
 			"r_hand" = /obj/item/rogueweapon/greatsword/nodachi,
 			"backl" = /obj/item/rogueweapon/scabbard/gwstrap/nodachi,
 		),
-		"Naginata & Tanto (Polearm & dagger)" = list(
-			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT), //j-man suffices for the knife here.
+		"Gun-in: Naginata & Tanto (Polearm & dagger)" = list(
+			"stats" = RUMA_GUNIN_STATS,
+			"skills" = list(
+				/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+			),
 			"r_hand" = /obj/item/rogueweapon/spear/naginata,
 			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
 			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
 			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
 		),
-		"Kodachi & Tanto (Shortsword & dagger)" = list(
-			"skills" = list( //Gets two expert skills due to taking the weaker sword.
+		"Gun-in: Kodachi & Tanto (Shortsword & dagger)" = list(
+			"stats" = RUMA_GUNIN_STATS,
+			"skills" = list(
 				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
 			),
@@ -119,93 +134,34 @@
 			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
 			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
 		),
-		"Longbow & Kodachi" = list( //You lack the speed to skirmish, so engage with the bow and finish with the blade.
+		"Gun-in: Longbow & Kodachi" = list(
+			"stats" = RUMA_GUNIN_STATS,
 			"skills" = list(
-				/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN, //Balancing for the hefty damage.
+				/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN,
 				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 			),
 			"beltr" = /obj/item/quiver/arrows,
-			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow, //Note that you lack the perception to aim this well.
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow,
 			"beltl" = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
 			"r_hand" = /obj/item/rogueweapon/sword/short/kazengun,
 		),
-		"Longbow & Tanto" = list( //If you really want to lean into being a ranged combatant.
+		"Gun-in: Longbow & Tanto" = list(
+			"stats" = RUMA_GUNIN_STATS,
 			"skills" = list(
-				/datum/skill/combat/bows = SKILL_LEVEL_EXPERT, //Still not as good as a sasu with a recurve.
+				/datum/skill/combat/bows = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
 			),
 			"beltr" = /obj/item/quiver/arrows,
 			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow,
 			"beltl" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
 			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
 		),
-	)
-
-/datum/advclass/mercenary/rumaclan_sasu
-	name = "Ruma Clan Sasu"
-	tutorial = "A skirmisher from a band of Kazengite foreigners. The Ruma Clan were outcasts from the Xinyi Dynasty, believed to be associated with the rebels at the time. The clan departed to avoid repercussion. It is no organized group of soldiers, but rather a loose collection of experienced fighters."
-	allowed_sexes = list(MALE, FEMALE)
-	forbidden_races = list(RACES_SMALL) //no dwarf sprites
-	outfit = /datum/outfit/job/roguetown/mercenary/rumaclan_sasu
-	subclass_languages = list(/datum/language/kazengunese)
-	class_select_category = CLASS_CAT_KAZENGUN
-	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_MARKSMAN)
-	subclass_choices = list(
-		/datum/class_choice/rumaclan_tattoos,
-		/datum/class_choice/rumaclan_attire,
-		/datum/class_choice/rumaclan_sasu_weapon,
-	)
-	traits_applied = list(TRAIT_CRITICAL_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_HONORBOUND)
-	subclass_stats = list(
-		STATKEY_SPD = 4,
-		STATKEY_PER = 2,
-		STATKEY_WIL = 2,
-		STATKEY_STR = -1,
-		STATKEY_CON = -1
-	)
-	subclass_stashed_items = list(
-		"Wax Putty I" = /obj/item/waxputty,
-		"Wax Putty II" = /obj/item/waxputty,
-	)
-	subclass_skills = list(
-		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
-		/datum/skill/misc/tracking = SKILL_LEVEL_EXPERT,
-		/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT,
-		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/reading = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
-	)
-
-/datum/outfit/job/roguetown/mercenary/rumaclan_sasu/pre_equip(mob/living/carbon/human/H)
-	..()
-	H.set_blindness(0)
-	to_chat(H, span_warning("You are a skirmisher of the Clan, matchless with a bow. So long as the coin is good, you have no problem taking up most jobs on behalf of either yourself, your leading Seonjang, or the Clan as a whole."))
-	belt = /obj/item/storage/belt/rogue/leather
-	cloak = /obj/item/clothing/cloak/eastcloak1
-	shirt = /obj/item/clothing/suit/roguetown/armor/manual/meditation/chest/easttats/ruma //light brigadine.
-	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/eastpants2
-	shoes = /obj/item/clothing/shoes/roguetown/armor/rumaclan
-	gloves = /obj/item/clothing/gloves/roguetown/eastgloves2
-	backr = /obj/item/storage/backpack/rogue/satchel
-	backpack_contents = list(
-		/obj/item/flashlight/flare/torch/lantern = 1,
-		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
-		/obj/item/roguekey/mercenary = 1,
-		)
-	H.merctype = 9
-
-/datum/class_choice/rumaclan_sasu_weapon
-	name = "Weapon"
-	desc = "WHEN STEEL MUST SPEAK..."
-	options = list(
-		"Bow & Tanto" = list(
+		"Sasu: Bow & Tanto" = list(
+			"stats" = RUMA_SASU_STATS,
 			"skills" = list(
-				/datum/skill/combat/bows = SKILL_LEVEL_MASTER, //Dedicated bow user, best skill there.
+				RUMA_SASU_SKILLS,
+				/datum/skill/combat/bows = SKILL_LEVEL_MASTER,
 				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
 			),
 			"beltr" = /obj/item/quiver/arrows,
@@ -213,9 +169,11 @@
 			"beltl" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
 			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
 		),
-		"Bow & Kodachi" = list(
+		"Sasu: Bow & Kodachi" = list(
+			"stats" = RUMA_SASU_STATS,
 			"skills" = list(
-				/datum/skill/combat/bows = SKILL_LEVEL_EXPERT, //bit more of a hybrid, so a touch less bow skill.
+				RUMA_SASU_SKILLS,
+				/datum/skill/combat/bows = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 			),
 			"beltr" = /obj/item/quiver/arrows,
@@ -223,28 +181,11 @@
 			"beltl" = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
 			"r_hand" = /obj/item/rogueweapon/sword/short/kazengun,
 		),
-		"Sling & Tanto" = list(
+		"Sasu: Kodachi & Tanto" = list(
+			"stats" = RUMA_SASU_STATS,
 			"skills" = list(
-				/datum/skill/combat/slings = SKILL_LEVEL_MASTER, //Dedicated sling user, best skill there.
-				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
-			),
-			"beltr" = /obj/item/quiver/sling/iron,
-			"beltl" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
-			"backl" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
-			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
-		),
-		"Sling & Kodachi" = list(
-			"skills" = list(
-				/datum/skill/combat/slings = SKILL_LEVEL_EXPERT, //Another hybrid.
-				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
-			),
-			"beltr" = /obj/item/quiver/sling/iron,
-			"beltl" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
-			"backl" = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
-			"r_hand" = /obj/item/rogueweapon/sword/short/kazengun,
-		),
-		"Kodachi & Tanto" = list( //Melee versatility without sacrificing belt storage.
-			"skills" = list(
+				RUMA_SASU_SKILLS,
+				/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE,
 				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
 			),
@@ -253,8 +194,11 @@
 			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
 			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
 		),
-		"Kodachi, Tanto, & Tossblades" = list( //Melee and a touch of ranged versatility, but not much spare belt-room.
+		"Sasu: Kodachi, Tanto, & Tossblades" = list(
+			"stats" = RUMA_SASU_STATS,
 			"skills" = list(
+				RUMA_SASU_SKILLS,
+				/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE,
 				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
 			),
@@ -264,17 +208,18 @@
 			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
 			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
 		),
-		"Dual Tanto" = list( //Dual wield silliness, or simply to have a backup knife.
-			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
-			"traits" = list(TRAIT_DUALWIELDER), //Expect ~25% parry chance vs equal skill, good luck.
-			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
-			"backl" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
-			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
-			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
-		),
-		"Blacksteel Tanto" = list(
-			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
+		"Sasu: Blacksteel Tanto" = list(
+			"stats" = RUMA_SASU_STATS,
+			"skills" = list(
+				RUMA_SASU_SKILLS,
+				/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+			),
 			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
 			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/blacksteel/kazengun,
 		),
 	)
+
+#undef RUMA_GUNIN_STATS
+#undef RUMA_SASU_STATS
+#undef RUMA_SASU_SKILLS

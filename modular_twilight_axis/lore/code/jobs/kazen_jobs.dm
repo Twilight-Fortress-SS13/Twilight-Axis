@@ -1,22 +1,12 @@
 
 /datum/outfit/job/roguetown/mercenary/rumaclan/pre_equip(mob/living/carbon/human/H)
 	. = ..()
+	if(H.mind)
+		H.AddComponent(/datum/component/combo_core/ronin, RONIN_GATE_DURATION, RONIN_MAX_HISTORY)
 	backpack_contents = list(
 		/obj/item/roguekey/mercenary,
 		/obj/item/flashlight/flare/torch/lantern,
 		/obj/item/storage/belt/rogue/pouch/shucoin/poor,
-		)
-
-/datum/advclass/mercenary/rumaclan_sasu
-	tutorial = "A band of foreign outcast Kazengunites, the Ruma Clan were exiled from the Shogunate on charges of heresy and treason. It is no organized group of soldiers, but rather a loose collection of experienced fighters."
-
-/datum/outfit/job/roguetown/mercenary/rumaclan_sasu/pre_equip(mob/living/carbon/human/H)
-	. = ..()
-	backpack_contents = list(
-		/obj/item/roguekey/mercenary,
-		/obj/item/storage/belt/rogue/pouch/shucoin/poor,
-		/obj/item/rogueweapon/huntingknife/idagger,
-		/obj/item/rogueweapon/scabbard/sheath = 1,
 		)
 
 /datum/advclass/mercenary/seonjang //shitcode approved by free
