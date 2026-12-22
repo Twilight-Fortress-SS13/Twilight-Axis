@@ -144,7 +144,8 @@
 	//Weapon checks.
 	var/lengthdiff = IM?.wlength - IU?.wlength //The longer the weapon the better.
 	var/wieldeddiff = IM?.wielded - IU?.wielded //If ours is wielded but theirs is not.
-	var/weightdiff = (IM?.wbalance < IU?.wbalance) //If our weapon is heavy-balanced and theirs is not.
+	// TA EDIT - ORIGINAL: var/weightdiff = (IM?.wbalance < IU?.wbalance) //If our weapon is heavy-balanced and theirs is not.
+	var/weightdiff = IU?.wbalance - IM?.wbalance // TA EDIT - Lower wbalance means a heavier weapon.
 	var/wildcard = pick(-1,0,1)
 
 	var/list/wepdiffs = list(lengthdiff, wieldeddiff, weightdiff)
