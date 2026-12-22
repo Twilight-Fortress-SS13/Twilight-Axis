@@ -65,7 +65,7 @@ GLOBAL_LIST_INIT(zone_translations, list(
 /datum/emote/living/whisper
 	key_third_person = "шепчет"
 	message = "шепчет."
-	message_mime = "делает вид, что шепчет."
+	message_mime = "что-то шепчет."
 
 /datum/emote/living/cough
 	key_third_person = "кашляет"
@@ -211,7 +211,7 @@ GLOBAL_LIST_INIT(zone_translations, list(
 
 /datum/emote/living/look
 	key_third_person = "смотрит"
-	message = "смотрит в пустоту."
+	message = "смотрит."
 	message_param = "разглядывает %t."
 
 /mob/living/carbon/human/verb/emote_look()
