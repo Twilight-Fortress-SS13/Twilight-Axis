@@ -99,11 +99,7 @@
 	force_wielded = 45
 	max_blade_int = 350
 	max_integrity = 400
-	smeltresult = /obj/item/ingot/component/zizo
-
-/obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "FLAMBERGE")
+	smeltresult = /obj/item/ingot/darksteel
 
 /obj/item/rogueweapon/greatsword/grenz/flamberge/darksteel/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))

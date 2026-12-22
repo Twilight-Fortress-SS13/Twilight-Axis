@@ -271,11 +271,7 @@
 	icon = 'modular_twilight_axis/icons/roguetown/weapons/daggers32.dmi'
 	icon_state = "bloodknife"
 	sheathe_icon = "zizodagger"
-	smeltresult = /obj/item/ingot/component/zizo
-
-/obj/item/rogueweapon/huntingknife/idagger/steel/stalker/darksteel/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "DAGGER")
+	smeltresult = /obj/item/ingot/darksteel
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/stalker/darksteel/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
