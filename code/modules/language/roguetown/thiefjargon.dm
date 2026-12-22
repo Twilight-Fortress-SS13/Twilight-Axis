@@ -4,7 +4,7 @@
 	speech_verb = "says"
 	ask_verb = "asks"
 	exclaim_verb = "yells"
-	key = "y"
+	key = "t" //TA Edit
 	flags = TONGUELESS_SPEECH | SIGNLANG
 	code_switching = FALSE
 	space_chance = 66
