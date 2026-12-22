@@ -16,15 +16,33 @@
 	pixel_y = -16
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
-	force = 22
-	force_wielded = 26
-	max_integrity = 9999
+	// Match the Decaritterschwerte's base stats while keeping the sabre moveset.
+	force = 25
+	force_wielded = 28
+	max_integrity = 180
+	max_blade_int = 200
+	minstr = 7
+	wdefense = 4
+	wbalance = WBALANCE_NORMAL
 	is_important = TRUE
 	is_silver = TRUE
 	smeltresult = null
 	possible_item_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/cut/sabre/heavy, /datum/intent/sword/thrust/sabre, /datum/intent/sword/strike, /datum/intent/arc/moonblade)
 	gripped_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/cut/sabre/heavy, /datum/intent/sword/thrust/sabre, /datum/intent/sword/strike, /datum/intent/arc/moonblade)
 	special = /datum/special_intent/martyr_moonblade
+
+/obj/item/rogueweapon/sword/sabre/moonblade/getonmobprop(tag)
+	if(tag != "wielded")
+		return ..()
+	// Both two-handed sprites point right in the DMI. Raise the tip above the grip.
+	return list(
+		"shrink" = 0.5,
+		"sx" = 8, "sy" = 4, "nx" = -7, "ny" = 4,
+		"wx" = -10, "wy" = 4, "ex" = 11, "ey" = 4,
+		"northabove" = 0, "southabove" = 1, "eastabove" = 1, "westabove" = 0,
+		"nturn" = 55, "sturn" = -55, "wturn" = 45, "eturn" = -45,
+		"nflip" = WEST, "sflip" = 0, "wflip" = WEST, "eflip" = 0,
+	)
 
 /datum/intent/arc/moonblade
 	desc = "Fire a single shot over intervening creatures. Oath beams strike everyone in their path."
