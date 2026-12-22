@@ -1,6 +1,6 @@
 /obj/item/rogueweapon/sword/sabre/moonblade
 	name = "Moonblade"
-	desc = "Noc's silver sabre. It fires a single blessed shot. Under an oath, it channels a searing beam."
+	desc = "A relic from the Holy See's own vaults, this blessed silver sabre bears the crescent seal of Noc, the Nite-Scholar.<br>Only in the hands of one who has taken the Oath do the runes along its edge kindle with cold blue moonlight."
 	icon = 'modular_twilight_axis/icons/roguetown/weapons/martyrruneblade.dmi'
 	icon_state = "martyrruneblade"
 	item_state = "martyrruneblade"
@@ -16,10 +16,10 @@
 	pixel_y = -16
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
-	// Match the Decaritterschwerte's base stats while keeping the sabre moveset.
+	// Decaritterschwerte combat stats with Martyr relic durability.
 	force = 25
 	force_wielded = 28
-	max_integrity = 180
+	max_integrity = 9999
 	max_blade_int = 200
 	minstr = 7
 	wdefense = 4
@@ -74,7 +74,7 @@
 
 /datum/special_intent/martyr_moonblade
 	name = "Noc's Judgement"
-	desc = "Освящённая пуля поражает одну цель. ARC позволяет стрелять поверх союзников. Под клятвой клинок испускает луч, поражающий всех на линии огня."
+	desc = "Выпускает священную аркану собранную в клинке во врага. При клятве в клинке собирается больше арканы, выстреливая луч, что поражает всё на своём пути."
 	use_clickloc = TRUE
 	range = 10
 	stamcost = 25
