@@ -7,7 +7,6 @@
 					/datum/action/cooldown/spell/miracle/bloodmiracle			= CLERIC_T1,
 					/obj/effect/proc_holder/spell/invoked/infestation			= CLERIC_T1,
 					/obj/effect/proc_holder/spell/invoked/pestilent_blade		= CLERIC_T2,
-					/obj/effect/proc_holder/spell/invoked/pestra_heal			= CLERIC_T2,
 					/datum/action/cooldown/spell/miracle/reversed_absolve		= CLERIC_T2,
 					/datum/action/cooldown/spell/miracle/fortify				= CLERIC_T3,
 					/datum/action/cooldown/spell/miracle/create_rot				= CLERIC_T3,
@@ -18,7 +17,7 @@
 
 /obj/effect/proc_holder/spell/invoked/pestra_leech/radical
 	chargetime = 1 SECONDS
-	recharge_time = 20 SECONDS
+	recharge_time = 30 SECONDS
 	desc = "Manifest leeches inside of target, causing them to puke them out while absorbing some blood and causing minor poisoning."
 
 /obj/effect/proc_holder/spell/invoked/pestra_leech/radical/cast(list/targets, mob/living/user)
@@ -53,14 +52,14 @@
 	desc = "Transfer some of your wounds to the victim."
 	background_icon = 'icons/mob/actions/pestraspells.dmi'
 	button_icon = 'icons/mob/actions/pestraspells.dmi'
-	button_icon_state = "infestation0"
+	button_icon_state = "flextape"
 	sound = 'sound/combat/fracture/fracturewet (2).ogg'
 
 	associated_skill = /datum/skill/magic/holy
 
 	cast_range = 8
 	charge_time = 2 SECONDS
-	cooldown_time = 30 SECONDS
+	cooldown_time = 60 SECONDS
 
 /datum/action/cooldown/spell/miracle/reversed_absolve/cast(atom/cast_on)
 	. = ..()
@@ -133,7 +132,7 @@
 	desc = "Corrupt target's lux, making any healing useless for a 30 seconds!"
 	background_icon = 'icons/mob/actions/pestraspells.dmi'
 	button_icon = 'icons/mob/actions/pestraspells.dmi'
-	button_icon_state = "infestation0"
+	button_icon_state = "rot"
 	sound = 'sound/magic/whiteflame.ogg'
 
 	associated_skill = /datum/skill/magic/holy
@@ -161,7 +160,7 @@
 /datum/status_effect/debuff/corruption
 	id = "corruption"
 	effectedstats = list(STATKEY_CON = -2)
-	duration = 30 SECONDS
+	duration = 25 SECONDS
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/corruption
 
 /datum/status_effect/debuff/corruption/on_apply()
@@ -183,23 +182,25 @@
 	desc = "Cause target to rot, forcing them to cauterize the infection, otherwise the infection will spread into deadite infection. Corpses will be turned into deadite in 10 seconds. Can also be used of food, making it rotten."
 	background_icon = 'icons/mob/actions/pestraspells.dmi'
 	button_icon = 'icons/mob/actions/pestraspells.dmi'
-	button_icon_state = "infestation0"
+	button_icon_state = "fleshcraft"
 	sound = 'sound/magic/whiteflame.ogg'
 
 	associated_skill = /datum/skill/magic/holy
 
 	cast_range = 8
 	charge_time = 2.5 SECONDS
-	cooldown_time = 1.5 MINUTES
+	cooldown_time = 5 MINUTES
 
 /datum/action/cooldown/spell/miracle/create_rot/cast(atom/cast_on)
 	. = ..()
 	if(istype(cast_on, /obj/item/reagent_containers/food/snacks/rogue))
 		var/obj/item/reagent_containers/food/snacks/rogue/food = cast_on
 		food.become_rotten()
-		return TRUE
+		return FALSE
 	else if(ishuman(cast_on))
 		var/mob/living/carbon/human/C = cast_on
+		if(C == owner)
+			return FALSE
 		if(!C.mind)
 			return FALSE
 		if(C.has_status_effect(/datum/status_effect/zombie_infection))
@@ -212,11 +213,11 @@
 		return TRUE
 	return FALSE
 
-// You will have 1 minutes to burn infection and 5 minutes to prevent zombie
+// You will have 1.5 minutes to burn infection and 5 minutes to prevent zombie
 /datum/status_effect/debuff/infected
 	id = "infected"
 	effectedstats = list(STATKEY_CON = -1)
-	duration = 1 MINUTES
+	duration = 1.5 MINUTES
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/infected
 	var/burned = FALSE
 
@@ -235,7 +236,7 @@
 	. = ..()
 	UnregisterSignal(owner, COMSIG_PARENT_ATTACKBY)
 	if(!burned && !owner.has_status_effect(/datum/status_effect/zombie_infection))
-		owner.apply_status_effect(/datum/status_effect/zombie_infection)
+		owner.apply_status_effect(/datum/status_effect/zombie_infection, 4.5 MINUTES)
 
 /datum/status_effect/debuff/infected/tick()
 	. = ..()
@@ -276,7 +277,7 @@
 	maximum_possible_slots = 2
 	category_tags = list(CTAG_WRETCH)
 	subclass_stats = list(
-		STATKEY_INT = 3,
+		STATKEY_INT = 2,
 		STATKEY_WIL = 5,
 		STATKEY_CON = 5,
 		STATKEY_STR = -5,
@@ -286,12 +287,14 @@
 	// I don't know why keepers can EVERYTHING
 	traits_applied = list(TRAIT_MEDICINE_EXPERT, TRAIT_HOMESTEAD_EXPERT,
 							TRAIT_ALCHEMY_EXPERT, TRAIT_SEWING_EXPERT,
-							TRAIT_SURVIVAL_EXPERT, TRAIT_NOSTINK, TRAIT_STEELHEARTED)
+							TRAIT_SURVIVAL_EXPERT, TRAIT_NOSTINK,
+							TRAIT_NOPAIN, TRAIT_BLOOD_RESISTANCE,
+							TRAIT_ZOMBIE_IMMUNE,)
 	// Gets keeper traits, skills and stats, but more combat-like
 	subclass_skills = list(
 		/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN, // Just to riposte without weapon, I don't think they will fight with unarmed having 5 str...
-		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT, // I don't think keepers will be able to grab-combat, but it gives them chance to resist grabbing.
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN, // I don't think keepers will be able to grab-combat, but it gives them chance to resist grabbing.
 		/datum/skill/craft/crafting = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/masonry = SKILL_LEVEL_APPRENTICE,
@@ -326,11 +329,9 @@
 	l_hand = /obj/item/storage/belt/rogue/surgery_bag/full/physician
 	backpack_contents = list(/obj/item/rogueweapon/huntingknife/idagger/steel/parrying = 1,
 								/obj/item/rogueweapon/scabbard/sheath = 1,
-								/obj/item/heart_canister = 2,
-								/obj/item/heart_blood_vial/filled = 2,
-								/obj/item/heart_blood_canister/filled = 1,
-								/obj/item/heart_blood_vial = 5,
-								/obj/item/heart_blood_canister = 1)
+								/obj/item/heart_blood_vial/filled = 3,
+								/obj/item/heart_blood_canister/filled = 3,
+	)
 	H.set_patron(/datum/patron/divine/pestra/radical)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)
