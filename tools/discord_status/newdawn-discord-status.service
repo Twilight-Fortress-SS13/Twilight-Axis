@@ -1,0 +1,18 @@
+[Unit]
+Description=Update New Dawn Discord server status
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=newdawn-discord-status
+StateDirectoryMode=0700
+EnvironmentFile=/etc/newdawn-discord-status/config
+LoadCredential=discord-token:/etc/newdawn-discord-status/token
+ExecStart=/usr/bin/python3 /opt/newdawn-discord-status/status.py --token-file %d/discord-token --state /var/lib/newdawn-discord-status/message.json
+TimeoutStartSec=30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
