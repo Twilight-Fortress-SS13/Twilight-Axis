@@ -41,7 +41,6 @@ GLOBAL_LIST_EMPTY(serv_contracts)
 	var/days_served = 0
 	var/rate = 0
 	var/nature
-	var/day_timer_id
 	var/mood_timer_id
 
 /datum/serv_contract/New(mob/living/carbon/human/noble, mob/living/carbon/human/servant, obj/item/servant_contract/item, days, rate, nature)
@@ -53,7 +52,6 @@ GLOBAL_LIST_EMPTY(serv_contracts)
 	src.days = days
 	src.rate = rate
 	src.nature = nature
-	day_timer_id = addtimer(CALLBACK(src, PROC_REF(on_day_passed)), SERV_CONTRACT_DAY_LENGTH, TIMER_STOPPABLE | TIMER_LOOP | TIMER_DELETE_ME)
 	mood_timer_id = addtimer(CALLBACK(src, PROC_REF(mood_check)), SERV_CONTRACT_MOOD_INTERVAL, TIMER_STOPPABLE | TIMER_LOOP | TIMER_DELETE_ME)
 	RegisterSignal(noble, COMSIG_PARENT_QDELETING, PROC_REF(on_party_deleted))
 	RegisterSignal(servant, COMSIG_PARENT_QDELETING, PROC_REF(on_party_deleted))
@@ -62,9 +60,6 @@ GLOBAL_LIST_EMPTY(serv_contracts)
 	log_game("SERVITUDE CONTRACT: [servant.ckey] \\ [servant_name] employed by [noble.ckey] \\ [noble_name] for [days] dae\s at [rate] mammon a dae as [nature]")
 
 /datum/serv_contract/Destroy()
-	if(day_timer_id)
-		deltimer(day_timer_id)
-		day_timer_id = null
 	if(mood_timer_id)
 		deltimer(mood_timer_id)
 		mood_timer_id = null
@@ -175,7 +170,10 @@ GLOBAL_LIST_EMPTY(serv_contracts)
 	qdel(src)
 
 /datum/serv_contract/proc/time_left()
-	return max(0, timeleft(day_timer_id)) + max(0, days - days_served - 1) * SERV_CONTRACT_DAY_LENGTH
+	var/days_left = max(0, days - days_served)
+	if(days_left <= 0)
+		return 0
+	return (seconds_until_dawn() * 10) + (days_left - 1) * SERV_CONTRACT_DAY_LENGTH
 
 /datum/serv_contract/proc/mood_check()
 	var/mob/living/carbon/human/noble = noble_ref?.resolve()
@@ -356,6 +354,8 @@ GLOBAL_LIST_EMPTY(serv_contracts)
 		return "This contract has already been signed."
 	if(!noble_ref)
 		return "This contract has not been issued by a noble yet."
+	if(rate <= 0)
+		return "The noble must set a daily payment before signing."
 	var/mob/living/carbon/human/noble = noble_ref.resolve()
 	if(!noble || noble.stat == DEAD)
 		return "[noble_name] is dead or gone."

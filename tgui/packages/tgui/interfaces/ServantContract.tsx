@@ -88,6 +88,11 @@ const EditView = () => {
         value={data.rate || 0}
         onChange={(v: number) => act('set_rate', { rate: v })}
       />
+      {!data.rate && (
+        <div style={{ color: SEAL_RED, marginTop: 6 }}>
+          A daily payment must be set before this contract can be signed.
+        </div>
+      )}
       <div style={{ marginBottom: 4, marginTop: 14 }}>
         Nature of service:
       </div>
