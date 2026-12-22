@@ -192,6 +192,11 @@
 	desc = span_green("That person's face is a work of art!")
 	timer = 2 MINUTES
 
+/datum/stressevent/origin_companion
+	stressadd = -2
+	desc = span_green("A kinsman's familiar presence lifts the heart.")
+	timer = 2 MINUTES
+
 /datum/stressevent/night_owl
 	stressadd = -3
 	desc = span_green("This night is relaxing and peaceful.")
