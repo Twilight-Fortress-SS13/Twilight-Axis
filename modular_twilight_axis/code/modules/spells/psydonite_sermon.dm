@@ -136,7 +136,6 @@
 		if(new_convert.real_name in GLOB.excommunicated_players)
 			GLOB.excommunicated_players -= new_convert.real_name
 		REMOVE_TRAIT(new_convert, TRAIT_EXCOMMUNICATED, TRAIT_GENERIC)
-		new_convert.remove_status_effect(/datum/status_effect/debuff/excomm)
 		new_convert.remove_stress(/datum/stressevent/excommunicated)
 
 	var/was_cleric = FALSE
