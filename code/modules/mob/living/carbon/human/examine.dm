@@ -1365,7 +1365,7 @@
 		else if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
 			heretic_text += "<span style='color:#E91E63'>A Devotee of Delight.</span>" // TA EDIT
 	// TA EDIT start
-	else if(HAS_TRAIT(src, TRAIT_XYLIX))
+	else if(xylix_disguise_enabled && HAS_TRAIT(src, TRAIT_XYLIX))
 		if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
 			if(seer)
 				heretic_text += "Matthiosian."
