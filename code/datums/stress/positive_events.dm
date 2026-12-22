@@ -194,7 +194,7 @@
 
 /datum/stressevent/origin_companion
 	stressadd = -2
-	desc = span_green("A kinsman's familiar presence lifts the heart.")
+	desc = span_green("A familiar presence lifts the heart.")
 	timer = 2 MINUTES
 
 /datum/stressevent/night_owl
