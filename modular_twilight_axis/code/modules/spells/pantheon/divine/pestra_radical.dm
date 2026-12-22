@@ -65,6 +65,8 @@
 	. = ..()
 	var/mob/living/carbon/human/C = cast_on
 	var/mob/living/carbon/human/H = owner
+	if(C = H)
+		return FALSE
 	if(!ishuman(C))
 		return FALSE
 	if(C.stat == DEAD)
