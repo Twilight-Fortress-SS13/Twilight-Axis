@@ -85,7 +85,7 @@
 		STATKEY_SPD = -2,
 	)
 
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 
 	subclass_skills = list(
 		/datum/skill/combat/polearms = SKILL_LEVEL_MASTER,

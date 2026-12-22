@@ -33,7 +33,7 @@
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
 
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 	subclass_choices = list(
 		/datum/class_choice/profane_champion_weapon,
 	)

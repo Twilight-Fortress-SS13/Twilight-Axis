@@ -17,7 +17,7 @@
 //Due to their more, richer status they don't meddle with a mix of gilbranze, they use steel of the century. Vlord gets a full enchanted set but these guys just get steel, plain and simple.
 
 /datum/advclass/vampchamp
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 
 //The fragbeast class, powerful, jack-of-all-trades. Similar to knight banneret or knight with town buff.
 //Pretty insane when you look at it, but you need to remember unlike wretches, these guys absolutely WILL dust upon dying due to being bloodpool vampires. +5000 vitae cost.

@@ -55,7 +55,7 @@
 		"Wax Putty II" = /obj/item/waxputty,
 	)
 
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 
 	subclass_skills = list(
 		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,

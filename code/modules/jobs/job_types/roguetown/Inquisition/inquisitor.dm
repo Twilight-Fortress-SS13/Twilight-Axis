@@ -100,7 +100,7 @@
 		STATKEY_SPD = 2,
 	)
 
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 
 	subclass_skills = list(
 		/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
@@ -267,7 +267,7 @@
 		STATKEY_SPD = -3
 	)
 
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 
 	subclass_skills = list(
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,

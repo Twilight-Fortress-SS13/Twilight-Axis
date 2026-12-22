@@ -63,7 +63,7 @@
 		STATKEY_WIL = 1,
 	)
 
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 
 	subclass_skills = list(
 		/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,

@@ -174,7 +174,7 @@
 	required_tat_bucket = TAT_ROLE_BUCKET_WRETCH
 	min_pq = 50
 
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 
 /datum/outfit/job/roguetown/tat_class
 	name = "Pliant Soul"

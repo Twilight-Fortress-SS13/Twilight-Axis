@@ -43,7 +43,7 @@
 	)
 
 /datum/advclass/bandit
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 
 /datum/job/roguetown/bandit/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
 	..()

@@ -167,7 +167,7 @@
 	)
 
 /datum/advclass/knight
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 
 /datum/advclass/knight/heavy
 	name = "Heavy Knight"

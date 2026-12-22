@@ -55,7 +55,7 @@
 	vice_restrictions = list(/datum/charflaw/hunted, /datum/charflaw/targeted)
 
 /datum/advclass/gnoll
-	tempo_capable = TRUE // TA EDIT
+	tempo_capable = FALSE // TA EDIT
 	subclass_choices = list(
 		/datum/class_choice/gnoll_pelt,
 	)

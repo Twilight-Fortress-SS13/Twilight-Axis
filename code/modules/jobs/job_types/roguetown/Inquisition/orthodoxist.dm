@@ -35,4 +35,4 @@
 	same_job_respawn_delay = 30 MINUTES
 
 /datum/advclass/inq
-	tempo_capable = TRUE
+	tempo_capable = FALSE

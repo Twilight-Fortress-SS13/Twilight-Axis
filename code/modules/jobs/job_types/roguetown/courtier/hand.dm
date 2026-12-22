@@ -73,7 +73,7 @@
 		STATKEY_LCK = 1, //less lucky than the rest... go figure
 	)
 
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 
 	age_mod = /datum/class_age_mod/hand_blademaster
 	subclass_skills = list(
@@ -128,7 +128,7 @@
 		STATKEY_LCK = 2,
 	)
 
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 
 	age_mod = /datum/class_age_mod/hand_spymaster
 	subclass_skills = list(

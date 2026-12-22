@@ -6,7 +6,7 @@
 //Also account for the fact they are neonites, they have 9RP to work with.
 
 /datum/advclass/vampguard
-	tempo_capable = TRUE
+	tempo_capable = FALSE
 
 //Jack of all trades fighter, gains expert in their chosen weapon pick
 /datum/advclass/vampguard/vampguardsman
