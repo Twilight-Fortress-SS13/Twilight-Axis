@@ -62,7 +62,7 @@
 // TA ADDITION END
 
 /datum/status_effect/buff/healing/rejuvenationsong/tick()
-	if(HAS_TRAIT(owner, TRAIT_IRONMAN))
+	if(IS_ARTIFICIAL(owner))
 		return
 	var/obj/effect/temp_visual/heal/H = new /obj/effect/temp_visual/heal_rogue(get_turf(owner))
 	H.color = "#660759"
