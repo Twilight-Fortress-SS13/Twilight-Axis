@@ -385,11 +385,6 @@
 		BP.remove_crit_paralysis()
 	risen = TRUE
 	if(was_dead)
-		var/mob/living/carbon/spirit/underworld_spirit = H.get_spirit()
-		if(underworld_spirit)
-			var/mob/dead/observer/ghost = underworld_spirit.ghostize()
-			qdel(underworld_spirit)
-			ghost?.mind?.transfer_to(H, TRUE)
 		H.grab_ghost(force = TRUE)
 		H.emote("breathgasp")
 	var/turf/T = get_turf(H)
