@@ -69,7 +69,7 @@
 
 	. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
 
-	if(has_status_effect(/datum/status_effect/debuff/emberwine) && !HAS_TRAIT(src, TRAIT_NOMOOD))	// TA EDIT
+	if(!HAS_TRAIT(src, TRAIT_DETACHED) && has_status_effect(/datum/status_effect/debuff/emberwine))	// TA EDIT
 		. += "<span style='color: #ff80b5;'>[m1] looking horny.</span>"	// TA EDIT
 
 	if(user != src && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS) && HAS_TRAIT(user, TRAIT_ANTHRAXI))	// TA EDIT START
@@ -1365,7 +1365,7 @@
 		else if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
 			heretic_text += "<span style='color:#E91E63'>A Devotee of Delight.</span>" // TA EDIT
 	// TA EDIT start
-	else if(HAS_TRAIT(src, TRAIT_XYLIX))
+	else if(xylix_disguise_enabled && HAS_TRAIT(src, TRAIT_XYLIX))
 		if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
 			if(seer)
 				heretic_text += "Matthiosian."

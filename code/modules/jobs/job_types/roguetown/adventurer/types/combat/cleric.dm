@@ -491,6 +491,8 @@
 			shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T3, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_3)	//Minor regen, capped to T3, parity with other Holy and/or Arcyne caster - no others spend 15 minutes idling only to unlock their entire potencial.
+	// TA EDIT - ORIGINAL
+	/*
 	if(istype(H.patron, /datum/patron/divine))
 		if(HAS_TRAIT(H, TRAIT_INK_AFFINITY))
 			H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/painter)
@@ -500,7 +502,15 @@
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 	if(istype(H.patron, /datum/patron/old_god))
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //99% rock chance, 1% boulder, hilarious.
-
+	*/
+	// ORIGINAL END
+	if(istype(H.patron, /datum/patron/divine))
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
+	if(istype(H.patron, /datum/patron/inhumen))
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
+	if(istype(H.patron, /datum/patron/old_god))
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //99% rock chance, 1% boulder, hilarious.
+	// TA EDIT END
 	neck = apply_cleric_pre_equip(H)
 	if(istype(H.patron, /datum/patron/divine/dendor)) // ONLY missionary gets this, its meant to be a limited language.
 		H.grant_language (/datum/language/beast)

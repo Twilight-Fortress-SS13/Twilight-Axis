@@ -458,6 +458,11 @@
 	duration = 10 SECONDS
 	effectedstats = list(STATKEY_CON = -2)
 	var/static/mutable_appearance/rotten = mutable_appearance('icons/roguetown/mob/rotten.dmi', "rotten")
+	// TA ADDITION START
+	var/extended_duration = FALSE
+	var/next_spread = 0 // see I learned my lesson! :>
+	var/death_burst_done = FALSE
+	// TA ADDITION END
 
 /datum/status_effect/buff/infestation/on_apply()
 	if(owner.stat == DEAD)
@@ -468,17 +473,73 @@
 	target.Jitter(20)
 	target.add_overlay(rotten)
 	target.update_vision_cone()
+	// TA ADDITION START
+	if(!target.mind)
+		target.change_stat(STATKEY_SPD, -5) // rot take them
+	next_spread = world.time + 5 SECONDS
+	// TA ADDITION END
 
 /datum/status_effect/buff/infestation/on_remove()
 	var/mob/living/target = owner
 	target.cut_overlay(rotten)
 	target.update_vision_cone()
+	// TA ADDITION START
+	if(!target.mind)
+		target.change_stat(STATKEY_SPD, 5) // rot take them
+	// TA ADDITION END
 	. = ..()
 
 /datum/status_effect/buff/infestation/tick()
 	var/mob/living/target = owner
 	var/mob/living/carbon/M = target
-	target.adjustBruteLoss(2)
+	// TA ADDITION START
+	if(!extended_duration && !target.mind) // 30 seconds on npc so we don't need to worry too much about upkeep and can focus on healing friends
+		duration += 20 SECONDS
+		extended_duration = TRUE
+	if(!target.mind) // technically speaking we're just turning the brain rot into actual body rot, rotception
+		target.adjustToxLoss(3)
+		target.adjustBruteLoss(1)
+		target.adjustOxyLoss(2)
+		if(!target.getToxLoss())
+			target.adjustBruteLoss(3)
+		if(!target.getOxyLoss())
+			target.adjustBruteLoss(2)
+
+		if(world.time >= next_spread && !(HAS_TRAIT(target,TRAIT_NOBREATH)))
+			next_spread = world.time + 5 SECONDS
+
+			if(prob(15)) // I don't want this to be guaranteed or else it'll make pve boring
+				target.emote(pick("gag","cough","breathgasp"))
+				var/turf/open/T = get_turf(target)
+				if(istype(T))
+					T.pollute_turf(/datum/pollutant/rot, 5)
+
+				for(var/mob/living/carbon/C in range(2, target))
+					if(C == target || C.has_status_effect(/datum/status_effect/buff/infestation) || C.mind)
+						continue
+					if(!HAS_TRAIT(target,TRAIT_NOBREATH) && !target.mind)
+						C.visible_message(span_necrosis("[C] is engulfed by a cloud of pestilence!"), span_danger("The infestation spreads to me!"))
+						C.apply_status_effect(/datum/status_effect/buff/infestation)
+
+		if(target.stat == DEAD && !death_burst_done)
+			death_burst_done = TRUE
+			target.visible_message(span_userdanger("[target]'s corpse ruptures into a horrific cloud of rotting miasma!"))
+			var/turf/open/DT = get_turf(target)
+			if(istype(DT))
+				DT.pollute_turf(/datum/pollutant/rot, 15)
+
+			for(var/mob/living/carbon/C in range(5, target))
+				if(C == target)
+					continue
+				if(C.has_status_effect(/datum/status_effect/buff/infestation))
+					continue
+				if(!HAS_TRAIT(C,TRAIT_NOBREATH) && !C.mind)
+					C.visible_message(span_necrosis("[target] is contaminated by [C]!"), span_danger("The plague-ridden miasma descends upon me!"))
+					C.apply_status_effect(/datum/status_effect/buff/infestation)
+	else // i mean at least we got pestilent blade or something idk
+		target.adjustBruteLoss(2)
+	// TA ADDITION END
+	// TA REMOVAL - ORIGINAL: target.adjustBruteLoss(2)
 	var/prompt = pick(1,2,3)
 	var/message = pick(
 		"Ticks on my skin start to engorge with blood!",
