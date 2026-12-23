@@ -350,4 +350,4 @@
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)
 	wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/poacher(H) // Cuz of conflicts it will be poacher for now
-	H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+	H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
