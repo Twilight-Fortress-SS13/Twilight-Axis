@@ -22,14 +22,14 @@
 	var/max_stored_charge = 600
 	var/charge_per_source = 100
 	var/charge_per_prime = 200
-	var/idle_charge_cost = 5
-	var/swing_charge_cost = 10
-	var/hit_charge_cost = 20
-	var/special_charge_cost = 50
+	var/idle_charge_cost = 1
+	var/swing_charge_cost = 2
+	var/hit_charge_cost = 5
+	var/special_charge_cost = 20
 	var/engine_running = FALSE
 	var/running_force = 20
 	var/running_force_wielded = 35
-	var/list/running_gripped_intents = list(/datum/intent/sword/cut/zwei/greatsword, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave/greatsword, /datum/intent/rend)
+	var/list/running_gripped_intents = list(/datum/intent/sword/cut/zwei/greatsword/chainsword, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave/greatsword, /datum/intent/rend)
 
 	var/list/silent_gripped_intents
 	var/list/silent_swingsound
@@ -159,8 +159,10 @@
 
 /obj/item/rogueweapon/greatsword/silver/psy/relic/chainsword/proc/start_idle_loop()
 	rev_up_timer = null
-	if(engine_running)
-		engine_loop.start()
+	var/mob/living/holder = loc
+	if(!engine_running || !istype(holder))
+		return
+	engine_loop.start(holder)
 
 /obj/item/rogueweapon/greatsword/silver/psy/relic/chainsword/proc/use_charge(amount, mob/living/user)
 	if(!engine_running)
