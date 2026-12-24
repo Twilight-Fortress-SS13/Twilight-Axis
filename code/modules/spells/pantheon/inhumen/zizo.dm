@@ -484,6 +484,16 @@
 					src.apply_unlife_path(user, TRUE)
 				else
 					src.apply_unlife_path(user, FALSE)
+			ADD_TRAIT(user, TRAIT_NOSLEEP, "[type]")
+			user.bleeding_tier = 0
+			user.remove_status_effect(/datum/status_effect/debuff/bleeding)
+			user.remove_status_effect(/datum/status_effect/debuff/bleedingworse)
+			user.remove_status_effect(/datum/status_effect/debuff/bleedingworst)
+			user.remove_status_effect(/datum/status_effect/debuff/critwounded)
+			user.remove_status_effect(/datum/status_effect/debuff/sleepytime)
+			user.remove_stress(/datum/stressevent/sleepytime)
+			user.dna?.species?.update_needs(user)
+			user.energy = user.max_energy
 			// TA EDIT END
 	user.mind?.RemoveSpell(src)
 	qdel(src)
