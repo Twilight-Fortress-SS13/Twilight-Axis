@@ -215,6 +215,24 @@
 				/datum/reagent/medicine/manapot = 30)
 	craftdiff = 3
 
+/datum/crafting_recipe/roguetown/survival/bolt/light/fire
+	name = "fire light bolt (x4)"
+	display_category = ITEM_CAT_WEAPONS_AMMO
+	category = "Ranged"
+	result = list(
+		/obj/item/ammo_casing/caseless/rogue/bolt/light/fire,
+		/obj/item/ammo_casing/caseless/rogue/bolt/light/fire,
+		/obj/item/ammo_casing/caseless/rogue/bolt/light/fire,
+		/obj/item/ammo_casing/caseless/rogue/bolt/light/fire,
+	)
+	reqs = list(
+		/obj/item/alch/firedust = 1,
+		/obj/item/ammo_casing/caseless/rogue/bolt/light = 4,
+		/obj/item/paper = 4
+
+	)
+	always_availible = FALSE
+
 /datum/crafting_recipe/roguetown/survival/doublegrapeshot
 	name = "double grapeshot"
 	reqs = list(/obj/item/ammo_casing/caseless/rogue/twilight_cannonball/grapeshot = 2, /obj/item/paper = 1)
@@ -251,5 +269,4 @@
 	verbage_simple = "make"
 	verbage = "makes"
 	craftdiff = 0
-	tools = list(/obj/item/rogueweapon/hammer= 1)
-	always_availible = FALSE
+	tools = list(/obj/item/rogueweapon/hammer = 1)

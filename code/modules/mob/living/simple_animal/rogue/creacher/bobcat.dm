@@ -1,10 +1,11 @@
 //Bobcats are a faster, still hostile, predator — stronger than raccoons but weaker than volfs.
 /mob/living/simple_animal/hostile/retaliate/rogue/bobcat
+	mob_size = MOB_SIZE_SMALL
 	attack_aim = MOB_AIM_LOW
 	anatomy_type = /datum/anatomy/quadruped/trash
 	icon = 'icons/roguetown/mob/monster/bobcat.dmi'
 	name = "lynx"
-	desc = "An adorable albiet hated creacher of Azuria's northern coast, hunting livestock and vulnerable people alike."
+	desc = "An adorable albeit hated creacher of Azuria's northern coast, hunting livestock and vulnerable people alike."
 	icon_state = "bobcat"
 	icon_living = "bobcat"
 	icon_dead = "bobcat_dead"
@@ -12,9 +13,7 @@
 	emote_hear = null
 	emote_see = null
 	speak_chance = 1
-	turns_per_move = 3
 	see_in_dark = 6
-	move_to_delay = 3
 	base_intents = list(/datum/intent/simple/bite/volf)
 	aggressive = 1
 	threat_point = THREAT_LOW
@@ -40,32 +39,22 @@
 	maxHealth = BOBCAT_HEALTH
 	melee_damage_lower = 15
 	melee_damage_upper = 25
-	vision_range = 7
-	aggro_vision_range = 9
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	retreat_distance = 0
-	minimum_distance = 0
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks,
 					/obj/item/natural/bone,
 					/obj/item/natural/hide)
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 6
 	STASTR = 6
 	STASPD = 15
 	simple_detect_bonus = 40
 	deaggroprob = 0
-	del_on_deaggro = 44 SECONDS
-	retreat_health = 0.3
 	food = 0
 	attack_sound = list('sound/vo/mobs/vw/attack (1).ogg','sound/vo/mobs/vw/attack (2).ogg','sound/vo/mobs/vw/attack (3).ogg','sound/vo/mobs/vw/attack (4).ogg')
 	dodgetime = 30
 	eat_forever = TRUE
 
 //new ai, old ai off
-	AIStatus = AI_OFF
-	can_have_ai = FALSE
 	ai_controller = /datum/ai_controller/volf
 	move_base_delay = MOVEMENT_DELAY_SPD_3
 
@@ -79,7 +68,7 @@
 
 /obj/effect/decal/remains/bobcat
 	name = "remains"
-	desc = "These are the dessicated remains of a lively lynx. It was not fast enough."
+	desc = "These are the desiccated remains of a lively lynx. It was not fast enough."
 	gender = PLURAL
 	icon_state = "bones"
 	icon = 'icons/roguetown/mob/monster/bobcat.dmi'
@@ -99,13 +88,11 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/bobcat/taunted(mob/user)
 	emote("aggro")
-	Retaliate()
-	GiveTarget(user)
+	ai_controller?.force_aggro(user)
 	return
 
 /mob/living/simple_animal/hostile/retaliate/rogue/bobcat/Life()
 	..()
 	if(pulledby)
-		Retaliate()
-		GiveTarget(pulledby)
+		ai_controller?.force_aggro(pulledby)
 

@@ -8,11 +8,21 @@
 	outfit = /datum/outfit/job/roguetown/adventurer/peasant
 	cmode_music = sound("sound/music/cmode/towner/combat_towner2.ogg")
 	category_tags = list(CTAG_PILGRIM, CTAG_TOWNER)
+	subclass_spells = list(
+		/obj/effect/proc_holder/spell/targeted/blesscrop/secular,
+		/obj/effect/proc_holder/spell/invoked/takeapprentice,
+	)
 	subclass_stats = list(
 		STATKEY_STR = 1,
 		STATKEY_INT = -1
 	)
-	traits_applied = list(TRAIT_HOMESTEAD_EXPERT)
+	traits_applied = list(TRAIT_HOMESTEAD_EXPERT, TRAIT_HERDSMAN)
+	subclass_choices = list(
+		/datum/class_choice/herd_specialty,
+		/datum/class_choice/farming_stock,
+		/datum/class_choice/seed_pack,
+		/datum/class_choice/seed_pack/second,
+	)
 	subclass_skills = list(
 		/datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_NOVICE,
@@ -20,6 +30,7 @@
 		/datum/skill/craft/crafting = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 		/datum/skill/labor/farming = SKILL_LEVEL_EXPERT,
+		/datum/skill/labor/butchering = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
@@ -34,7 +45,7 @@
 	head = /obj/item/clothing/head/roguetown/cap
 	shoes = /obj/item/clothing/shoes/roguetown/simpleshoes
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
-	backl = /obj/item/storage/backpack/rogue/satchel
+	backl = /obj/item/storage/backpack/rogue/backpack
 	neck = /obj/item/storage/belt/rogue/pouch/coins/poor
 	armor = /obj/item/clothing/suit/roguetown/armor/workervest
 	mouth = /obj/item/rogueweapon/huntingknife
@@ -46,30 +57,15 @@
 	backpack_contents = list(
 						/obj/item/seeds/wheat=1,
 						/obj/item/seeds/apple=1,
-						/obj/item/ash=1,
+						/obj/item/natural/ash=1,
 						/obj/item/flashlight/flare/torch = 1,
-						/obj/item/rogueweapon/scabbard/sheath = 1
+						/obj/item/rogueweapon/scabbard/sheath = 1,
+						/obj/item/leash = 1,
+						/obj/item/rogueweapon/huntingknife/scissors = 1,
+						/obj/item/branding_iron = 1,
+						/obj/item/natural/bundle/cloth/roll = 1,
 						)
 	beltl = /obj/item/rogueweapon/sickle
 	backr = /obj/item/rogueweapon/hoe
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_WORKING_CLASS, H)
-	if(H.mind)
-		var/seeds = list(
-			"Berry seeds" = /obj/item/storage/roguebag/farmer_berries,
-			"Rocknut seeds" = /obj/item/storage/roguebag/farmer_rocknut,
-			"Exotic fruit seeds" = /obj/item/storage/roguebag/farmer_fruits,
-			"Some extra smokes" = /obj/item/storage/roguebag/farmer_smokes,
-			"Seeds from Naledi" = /obj/item/storage/roguebag/farmer_naledi,
-		)
-		var/seedbag_names = list()
-		for (var/name in seeds)
-			seedbag_names += name
-		for (var/i = 1 to 2)
-			var/seed_choice = input(H, "Choose your starting seed packs", "Select") as anything in seedbag_names
-			if (i == 1)
-				l_hand = seeds[seed_choice]
-			else
-				r_hand = seeds[seed_choice]
-		H.set_blindness(0)
-		H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/blesscrop/secular)

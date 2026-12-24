@@ -88,28 +88,9 @@
 			pic.color = get_detail_color()
 		add_overlay(pic)
 
-/obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate
-	name = "scourge pouncer"
-	desc = "Segmented armour set consisting of overlapping avantyne plates riveted inside a Drow-crafted hide garment. While less sophisticated than the armor of Her true champions, this set is favoured by the Drow legionnaires who venture into the surface world."
-	icon = 'modular_twilight_axis/icons/roguetown/clothing/armor.dmi'
-	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/armor.dmi'
-	icon_state = "shadowfullplate"
-	item_state = "shadowfullplate"
-
-/obj/item/clothing/suit/roguetown/armor/plate/twilight_shadowplate
-	name = "scourge half-plate"
-	desc = "As close as most Dark Elves are willing to get to actual plate armor. This set consists of an avantyne cuirass and pauldrons with an underlying layer of sturdy Drow-crafted leather."
-	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/armor.dmi'
-	icon_state = "shadowplate"
-	item_state = "shadowplate"
-	allowed_race = NON_DWARVEN_RACE_TYPES
-	smeltresult = /obj/item/ingot/drow
-	smelt_bar_num = 2
-	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
-
 /obj/item/clothing/head/roguetown/helmet/baotha_ta
 	name = "saccharine sallet"
-	desc = "Lo', the twins of beauty; Eora and Belladoth, they sought a prize which but one may have.."
+	desc = "Lo', the Last Empress of the Elves; the one who was destined to take the throne of Holy Celestia, yet rejected it mere minutes after her ascention.."
 	icon_state = "baothahelm"
 	item_state = "baothahelm"
 	body_parts_covered = HEAD | HAIR | EARS | MOUTH | EYES
@@ -121,12 +102,21 @@
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_DEPRAVED, "HELMET")
 
+//TA Addition start
+/obj/item/clothing/head/roguetown/helmet/baotha_ta/equipped(mob/user, slot)
+	RegisterSignal(user, COMSIG_CURSED_ITEM_BURNED)
+	. = ..()
+
+/obj/item/clothing/head/roguetown/helmet/baotha_ta/proc/demilitirize()
+	SIGNAL_HANDLER
+	max_integrity = 50
+//TA Addition end
 /obj/item/clothing/head/roguetown/helmet/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/neck/roguetown/coif/baotha_ta
 	name = "saccharine veil"
-	desc = "And yet, their methods differed; Belladoth proposed with Her lust and temptation, Eora with Her love and warmth.."
+	desc = "For she did not care for the people who caused her naught but suffering; she only cared to numb her sorrows, and make them understand.."
 	icon_state = "baothacoif"
 	item_state = "baothacoif"
 	armor = ARMOR_MAILLE
@@ -154,11 +144,11 @@
 	qdel(src)
 
 /obj/item/clothing/neck/roguetown/coif/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/plate/fluted/baotha_ta
 	name = "saccharine plate armor"
-	desc = "Is it not obvious what Ravox would've chosen? Yet upon the dae of His choice, She refused to gift any chance to Her sister.."
+	desc = "She promised to guide and protect them, yet suffered nothing but pain from their misguided adherence to the Old Order.."
 	icon_state = "baothaplate"
 	item_state = "baothaplate"
 	max_integrity = ARMOR_INT_CHEST_PLATE_ANTAG - 250 //TA EDIT
@@ -180,13 +170,12 @@
 	qdel(src)
 
 /obj/item/clothing/suit/roguetown/armor/plate/fluted/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/baotha_ta
 	name = "saccharine vestments"
-	desc = "A gemmed chalice, Eora's own, swilled with Psydonia's most noxious venoms - and but a simple sip was enough to bring Her to death's door.."
+	desc = "So upon her lover's deathbed, she had declared that no soul must live in suffering, for life exists to bring joy, not sorrow.."
 	icon_state = "baothagamb"
-	armor_class = ARMOR_CLASS_LIGHT
 	armor = ARMOR_BRIGANDINE
 	color = null
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 150
@@ -210,11 +199,11 @@
 	qdel(src)
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/wrists/roguetown/bracers/leather/baotha_ta
 	name = "saccharine cuffs"
-	desc = "A betrayal without compare, and a sin without redemption; or so, She believed.."
+	desc = "A betrayal without compare, yet was it truly? For the Empire was long since forefit to the War in Heaven.."
 	icon_state = "baothabracers"
 	chunkcolor = "#6d1c87"
 	armor = ARMOR_MAILLE
@@ -234,11 +223,11 @@
 	qdel(src)
 
 /obj/item/clothing/wrists/roguetown/bracers/leather/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/under/roguetown/skirt/baotha_ta
 	name = "saccharine fauldcoat"
-	desc = "Only did Belladona's haze clear, once She heard Eora's gasps and Ravox's fright; what else could She've done besides fleeing the heavens?"
+	desc = "So why should she suffer for the people who destroyed everything she held dear?"
 	armor = ARMOR_MAILLE
 	icon_state = "baothaskirt"
 	chunkcolor = "#6d1c87"
@@ -260,11 +249,11 @@
 	qdel(src)
 
 /obj/item/clothing/under/roguetown/skirt/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/gloves/roguetown/plate/baotha_ta
 	name = "saccharine gauntlets"
-	desc = "Belladonna's ego died on that dae, and Baotha's venomous id rose in Her stead; for it was better to numb the regret than to face the guilt.."
+	desc = "The Last Empress of the Elves died upon that dae, and Baotha was ascended not for her people, but for her own gains; for it was better to numb the regret than to face the guilt.."
 	icon_state = "baothagloves"
 	item_state = "baothagloves"
 	chunkcolor = "#6d1c87"
@@ -284,11 +273,11 @@
 	qdel(src)
 
 /obj/item/clothing/gloves/roguetown/plate/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/shoes/roguetown/boots/armor/baotha_ta
 	name = "saccharine heels"
-	desc = "..yet, even as She indulges and mourns beneath the stars, one must wonder; is She truly damned by the Pantheon, or by Herself alone?"
+	desc = "..yet, even as She indulges and mourns beneath the stars, one must wonder; is She truly damned by her people, or by Herself alone?"
 	icon_state = "baothaboots"
 	item_state = "baothaboots"
 	chunkcolor = "#6d1c87"
@@ -298,8 +287,7 @@
 
 /obj/item/clothing/shoes/roguetown/boots/armor/baotha_ta/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_HEELS, 2)
-	stepnoise_flag = STEPNOISE_HEELS // This will prevent default footstep noise from being made by the heels (sounds odd)
+	stepnoise_flag = STEPNOISE_HEELS
 
 /obj/item/clothing/shoes/roguetown/boots/armor/baotha_ta/Initialize()
 	. = ..()
@@ -313,7 +301,7 @@
 	qdel(src)
 
 /obj/item/clothing/shoes/roguetown/boots/armor/baotha_ta/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
 /obj/item/clothing/suit/roguetown/armor/plate/cuirass/legion
 	name = "elyrian lorica masculata"
@@ -332,25 +320,33 @@
 	icon_state = "legionplate"
 	item_state = "legionplate"
 
-/obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/bloodraider
-	name = "raider's cuirass"
-	desc = "An elegant cuirass that doesn't restrict movement, intimidates enemies, and is simply beautiful. What more could you need?"
-	icon = 'modular_twilight_axis/icons/clothing/bloodraider.dmi'
-	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/bloodraider.dmi'
+/obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/darksteel
+	name = "darksteel half-plate"
+	desc = "Fluted darksteel plate wrought in the deep forges of the Underdark, its channels etched to draw blood away from the \
+	wearer's heart and back toward the blade. Worn by those who march to war in the Spider Queen's name."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
+	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
+	icon_state = "bloodhalfplate"
+	item_state = "bloodhalfplate"
+	allowed_race = list(/datum/species/elf/wood, /datum/species/human/halfelf, /datum/species/elf/dark)
+	smeltresult = /obj/item/ingot/darksteel
+
+/obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/darksteel/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/darksteel_rejection)
+
+/obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/darksteel/light
+	name = "darksteel cuirass"
+	desc = "A darksteel cuirass fluted like a spider's carapace, light enough for a raider who strikes and vanishes into the dark. \
+	The surface-dwellers call its craft beautiful, right up until they learn what it was forged for."
 	icon_state = "bloodcuirass"
 	item_state = "bloodcuirass"
-	allowed_race = list(/datum/species/elf/wood, /datum/species/human/halfelf, /datum/species/elf/dark)
-	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
+	body_parts_covered = COVERAGE_VEST
 	max_integrity = ARMOR_INT_CHEST_PLATE_ANTAG - 400
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
 	smelt_bar_num = 1
-
-/obj/item/clothing/suit/roguetown/armor/plate/cuirass/bloodraider/ComponentInitialize()
-	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
-
-/obj/item/clothing/suit/roguetown/armor/plate/cuirass/bloodraider/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
 
 /obj/item/clothing/suit/roguetown/armor/plate/scale/inqcoat/overseer
 	name = "confessor coat"
@@ -362,3 +358,27 @@
 	item_state = "viceseercoat"
 	color = null
 	boobed = TRUE
+
+/obj/item/clothing/suit/roguetown/armor/plate/hussar
+	name = "hussar's plate harness"
+	desc = "An ornate suit of plate armour made with Aavnr's finest Vyšvou steel, meant to be used by the Potentate's elite cavalry. A frame is attached to the back of the cuirass, and raptor feathers create the illusion of an angel's wings."
+	icon_state = "hussar"
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/32х48/armor.dmi'
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/armor.dmi'
+	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	equip_delay_self = 5 SECONDS
+	unequip_delay_self = 5 SECONDS
+	equip_delay_other = 2 SECONDS
+	strip_delay = 4 SECONDS
+	smelt_bar_num = 2
+	boobed = FALSE
+	worn_x_dimension = 32
+	worn_y_dimension = 36
+	allowed_race = NON_DWARVEN_RACE_TYPES
+
+/obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate/shadowhalfplate
+	name = "scourge half-plate"
+	desc = "Less gilding, more darksteel. This is armor made for the front of the line, not the center of the court."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/armor.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/armor.dmi'
+	icon_state = "shadowhalfplate"

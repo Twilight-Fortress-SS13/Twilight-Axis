@@ -8,6 +8,8 @@
 	var/datum/family_member/founder
 	var/datum/family_member/house_leader
 	var/closed = FALSE
+	var/member_resync_pending = FALSE
+	var/member_resync_restart_requested = FALSE
 
 	var/list/family_curses = list()
 	var/list/curse_history = list()
@@ -56,6 +58,8 @@
 
 /datum/heritage/proc/ConductWedding(datum/family_member/bride, datum/family_member/groom, mob/living/carbon/human/officiant)
 	if(!bride || !groom || !officiant)
+		return FALSE
+	if(!familytree_spouse_estates_compatible(bride.person, groom.person) || !familytree_polygamy_compatible(bride.person, groom.person))
 		return FALSE
 
 	if(!MarryMembers(bride, groom))
@@ -279,7 +283,7 @@
 	for(var/datum/family_node/node as anything in member_nodes)
 		if(!node.person || node.person == new_person)
 			continue
-		SSfamilytree.introduce_pair(new_person, node.person)
+		SSfamilytree.introduce_pair(new_person, node.person, 0, FALSE)
 
 /datum/heritage/proc/AddToFamily(mob/living/carbon/human/person, datum/family_member/parent1, datum/family_member/parent2, adopt = FALSE)
 	var/datum/family_member/new_member = CreateFamilyMember(person)
@@ -308,13 +312,10 @@
 	return new_member
 
 /datum/heritage/proc/MarryMembers(datum/family_member/person1, datum/family_member/person2)
-	if(!person1 || !person2)
+	if(!person1 || !person2 || person1 == person2)
 		return FALSE
-
-	if(person2 in person1.get_spouse_members())
+	if(!person1.AddSpouse(person2))
 		return FALSE
-
-	person1.AddSpouse(person2)
 
 	if(person1.person && person2.person)
 		pass()

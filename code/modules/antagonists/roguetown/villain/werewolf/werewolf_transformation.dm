@@ -61,6 +61,7 @@
 
 /mob/living/carbon/human/species/werewolf/death(gibbed, nocutscene = FALSE)
 	werewolf_untransform(TRUE, gibbed)
+	update_wretch_slots() //TA EDIT
 
 /mob/living/carbon/human/proc/werewolf_transform()
 	if(!mind)
@@ -72,9 +73,7 @@
 	icon = null
 	var/oldinv = invisibility
 	invisibility = INVISIBILITY_MAXIMUM
-	cmode = FALSE
-	if(client)
-		SSdroning.play_area_sound(get_area(src), client)
+	set_cmode(FALSE)
 //	stop_cmusic()
 
 	fully_heal(FALSE)

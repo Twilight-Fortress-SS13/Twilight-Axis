@@ -148,7 +148,7 @@
 	to_chat(src, span_notice("As a split personality, you cannot do anything but observe. However, you will eventually gain control of my body, switching places with the current personality."))
 	to_chat(src, span_warning("<b>Do not commit suicide or put the body in a deadly position. Behave like you care about it as much as the owner.</b>"))
 
-/mob/living/split_personality/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null)
+/mob/living/split_personality/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null, message_mode = null, npc_speech = FALSE)
 	to_chat(src, span_warning("I cannot speak, my other self is controlling my body!"))
 	return FALSE
 
@@ -162,7 +162,7 @@
 	desc = ""
 	scan_desc = ""
 	gain_text = ""
-	lose_text = span_notice("I are free of my brainwashing.")
+	lose_text = span_notice("I am free of my brainwashing.")
 	can_gain = FALSE
 	var/codeword
 	var/objective

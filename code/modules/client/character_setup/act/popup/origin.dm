@@ -21,4 +21,5 @@
 			V = new V.type()
 			verbose_pref_log_change(user, "notice", "Origin", virtue_origin.name, V.name)
 			virtue_origin = V
+			validate_regional_patron(user) // TA EDIT
 			return CHARACTER_ACT_DATA_UPDATE

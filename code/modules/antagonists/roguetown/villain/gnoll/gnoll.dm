@@ -9,7 +9,6 @@
 	storyteller_antag_flags = STORYTELLER_ANTAG_SOFT
 
 /datum/antagonist/gnoll/on_gain()
-	greet()
 	owner.special_role = "Gnoll"
 	if(ishuman(owner.current))
 		ADD_TRAIT(owner.current, TRAIT_OUTLAW, TRAIT_GENERIC)
@@ -20,11 +19,6 @@
 	. = ..()
 	if(owner)
 		owner.special_role = null
-
-/datum/antagonist/gnoll/greet()
-	// this might be unneeded but admins wanted to stress this from the sounds of it
-	to_chat(owner.current, span_redinfo("Please keep in mind that Hunted targets are still permitted ERP protections."))
-	return ..()
 
 /mob/living/carbon/human/proc/gnoll_feed(mob/living/carbon/human/target, healing_amount = 10)
 	if(!istype(target))
@@ -46,23 +40,63 @@
 	to_chat(src, span_warning("I feed on succulent flesh. I feel reinvigorated."))
 	return src.reagents.add_reagent(/datum/reagent/medicine/healthpot, healing_amount)
 
-/datum/intent/simple/werewolf/gnoll
-
 /obj/item/rogueweapon/werewolf_claw/gnoll
 	name = "Gnoll Claw"
-	// We are smarter, we can use our solid, steel-like claws to defend ourselves.
-	wdefense = 6
-	force = 27
+	wlength = WLENGTH_SHORT
+	wbalance = WBALANCE_NORMAL
+	wdefense = 5 // TA EDIT
+	force = 30 // TA EDIT
 	possible_item_intents = list(/datum/intent/simple/gnoll_cut, /datum/intent/simple/werewolf/gnoll, /datum/intent/mace/smash/werewolf/gnoll, /datum/intent/mace/strike/gnoll)
+	alt_grips = list(/datum/alt_grip/gnoll_dig)
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_GENERIC)
+	AddComponent(/datum/component/spade, TRUE)
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/on_drop_key(mob/living/user)
+	user.temporarilyRemoveItemFromInventory(src, force = TRUE)
+	qdel(src)
+	return TRUE
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Dropping the claw retracts it, freeing that hand. Using Gnoll claws.")
+	. += span_info("In the digging grip, the 'SCOOP' intent will dig like a shovel.")
+	. += span_info("Right clicking the claw while it's not in your active hand will swap between the modes for SCOOP: digging a hole, sifting for clay and stone, or sifting for bait.")
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic
+	force = GNOLL_CLAW_FORCE_GENERIC
+	wdefense = GNOLL_CLAW_WDEFENSE_GENERIC
+	special = /datum/special_intent/dagger_dash
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/right
+	icon_state = "claw_r"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/left
+	icon_state = "claw_l"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/light // TA EDIT START
+	force = 30
+	wdefense = 5
+	wbalance = WBALANCE_SWIFT
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/light/right
+	icon_state = "claw_r"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/light/left
+	icon_state = "claw_l" // TA EDIT END
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/champion
+	force = GNOLL_CLAW_FORCE_CHAMPION
+	wdefense = GNOLL_CLAW_WDEFENSE_CHAMPION
 	special = /datum/special_intent/shin_swipe
 
-/obj/item/rogueweapon/werewolf_claw/gnoll/right
+/obj/item/rogueweapon/werewolf_claw/gnoll/champion/right
 	icon_state = "claw_r"
-	wlength = WLENGTH_SHORT
 
-/obj/item/rogueweapon/werewolf_claw/gnoll/left
+/obj/item/rogueweapon/werewolf_claw/gnoll/champion/left
 	icon_state = "claw_l"
-	wlength = WLENGTH_SHORT
 
 /datum/intent/simple/werewolf/gnoll
 	name = "claw"
@@ -72,16 +106,20 @@
 	animname = "chop"
 	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
 	hitsound = "genslash"
-	penfactor = PEN_MEDIUM
+	penfactor = PEN_LIGHT // TA EDIT - ORIGINAL: PEN_MEDIUM
 	candodge = TRUE
 	canparry = TRUE
 	miss_text = "slashes the air!"
 	miss_sound = "bluntwooshlarge"
 	item_d_type = "slash"
-	damfactor = 1.4
+	damfactor = 1.2 // TA EDIT - ORIGINAL: 1.4
+	// TA REMOVAL START
+	/*
 	swingdelay = 0.8 SECONDS
 	swingdelay_type = SWINGDELAY_PENALTY
 	clickcd = CLICK_CD_CHARGED
+	*/
+	// TA REMOVAL END
 
 /datum/intent/mace/smash/werewolf/gnoll
 	name = "thrash"
@@ -94,7 +132,7 @@
 /datum/intent/simple/gnoll_cut
 	name = "cutting claw"
 	hitsound = "genslash"
-	penfactor = PEN_LIGHT
+	penfactor = PEN_MEDIUM // TA EDIT - ORIGINAL: PEN_LIGHT
 	candodge = TRUE
 	canparry = TRUE
 	miss_text = "slashes the air!"

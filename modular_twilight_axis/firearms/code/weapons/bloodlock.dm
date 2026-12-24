@@ -5,7 +5,7 @@
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock
 	name = "bloodlock rifle"
-	desc = "Оружие скованное тёмными эльфами, глубоко во тьме Подземий. Выглядит..</br><font color='FF0000'>..живым?</font>"
+	desc = "Ружьё из тёмной стали, выкованное в глубинных горнах Подземья. Вдоль ствола тянутся канавки для крови, давно забитые засохшей бурой коркой. Выглядит..</br><font color='FF0000'>..живым?</font>"
 	icon = 'modular_twilight_axis/firearms/icons/bloodlock.dmi'
 	icon_state = "bloodlock"
 	icon_state_ready = "bloodlock_r"
@@ -15,7 +15,7 @@
 	load_sound = 'modular_twilight_axis/firearms/sound/musketload.ogg'
 	obj_flags = CAN_BE_HIT | CLAMP_BREAK
 	anvilrepair = null
-	smeltresult = /obj/item/ingot/component/zizo
+	smeltresult = /obj/item/ingot/darksteel
 	damfactor = 1.1
 	reload_stamina_cost = 0
 	var/list/weighted_fire_sound = list(
@@ -31,6 +31,8 @@
 	var/bloodlock_loss_timer
 	var/previous_maxbloodpool = 0
 	var/last_slot
+	var/next_bloodmark = 0
+	var/bloodmark_cooldown = 30 SECONDS
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock/shoot_live_shot(mob/living/user as mob|obj, pointblank = 0, mob/pbtarget = null, message = 1)
 	fire_sound = pickweight(weighted_fire_sound)
@@ -39,10 +41,37 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "GUN")
+	RegisterSignal(src, COMSIG_PROJECTILE_ON_HIT, PROC_REF(onBloodlockHit))
 	addtimer(CALLBACK(src, PROC_REF(bloodlock_random_phrase)), BLOODLOCK_PHRASE_TIME)
 
+/obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock/proc/onBloodlockHit(datum/source, atom/movable/firer, atom/target, angle)
+	SIGNAL_HANDLER
+	if(!isliving(firer) || !isliving(target) || firer == target)
+		return
+	if(!HAS_TRAIT(firer, TRAIT_BLOODRAIDER))
+		return
+
+	var/mob/living/victim = target
+	if(victim.stat == DEAD || HAS_TRAIT(victim, TRAIT_BLOODRAIDER))
+		return
+
+	if(world.time < next_bloodmark)
+		firer.balloon_alert(firer, "mark recharging")
+		return
+
+	next_bloodmark = world.time + bloodmark_cooldown
+	victim.apply_status_effect(/datum/status_effect/debuff/bloodmark, firer)
+	addtimer(CALLBACK(src, PROC_REF(onBloodmarkReady), WEAKREF(firer)), bloodmark_cooldown)
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock/proc/onBloodmarkReady(datum/weakref/shooter_ref)
+	var/mob/living/shooter = shooter_ref?.resolve()
+	if(!shooter || QDELETED(shooter) || shooter.stat == DEAD)
+		return
+
+	shooter.balloon_alert(shooter, "<font color='#ac0000'>mark ready</font>")
+
 /obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/twilight_runelock/rifle/twilight_bloodlock/examine(mob/living/carbon/human/user)
 	. = ..()
@@ -66,30 +95,24 @@
 		ungrip(user)
 		return
 	if(!cocked)
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			if(HAS_TRAIT(H, TRAIT_ARCYNE) && HAS_TRAIT(H, TRAIT_VAMPBITE))
-				if(H.bloodpool < vitae_cost)
-					to_chat(H, span_warning("Оружию требуется больше крови!"))
-					if(prob(5))
-						to_chat(H, "<span style='color:#5E2129'>The bloodlock</span> slurs, " + span_cult(pick("<i>\"Мне не хватает твоей крови. Найди кого-нибудь!\"</i>", "<i>\"Мне нужно больше крови.\"</i>", "<i>\"Ну же, забери чью-нибудь кровь для меня!\"</i>", "<i>\"Мне нечем запитаться...\"</i>")))
-					return
-				to_chat(H, span_info("Оружие начинает вибрировать и запитываться..."))
-				if(prob(5))
-					to_chat(H, "<span style='color:#5E2129'>The bloodlock</span> slurs, " + span_cult(pick("<i>\"Да, да, ДА! Какое же блаженство...\"</i>", "<i>\"Этот прилив сил... Пристрели шавку!\"</i>", "<i>\"Они поплатятся за то, что подняли на тебя клинок!\"</i>")))
-				playsound(src,'modular_twilight_axis/firearms/sound/bloodlock_reload.ogg', 100, FALSE)
-				var/adj_reload_time = reload_time
-				if(H.mind)
-					var/skill = H.get_skill_level(/datum/skill/combat/twilight_firearms)
-					if(skill)
-						adj_reload_time = reload_time / skill
-				if(move_after(H, adj_reload_time SECONDS, target = H))
-					H.adjust_bloodpool(-vitae_cost)
-					H.update_action_buttons()
-					playsound(H, 'modular_twilight_axis/firearms/sound/musketcock.ogg', 100, FALSE)
-					cocked = TRUE
-			else
-				to_chat(H, span_warning("Я совершенно не понимаю, как этим пользоваться!"))
+		var/mob/living/carbon/human/H = user
+		if(ishuman(user) && HAS_TRAIT(H, TRAIT_ARCYNE) && HAS_TRAIT(H, TRAIT_VAMPBITE))
+			if(H.bloodpool < vitae_cost)
+				to_chat(H, span_warning("Оружию требуется больше крови!"))
+				return
+			if(prob(5))
+				to_chat(H, "<span style='color:#5E2129'>The bloodlock</span> slurs, " + span_cult(pick("<i>\"Да, да, ДА! Какое же блаженство...\"</i>", "<i>\"Этот прилив сил... Пристрели шавку!\"</i>", "<i>\"Они поплатятся за то, что подняли на тебя клинок!\"</i>")))
+			playsound(src,'modular_twilight_axis/firearms/sound/bloodlock_reload.ogg', 100, FALSE)
+			var/adj_reload_time = reload_time
+			if(H.mind)
+				var/skill = H.get_skill_level(/datum/skill/combat/twilight_firearms)
+				if(skill)
+					adj_reload_time = reload_time / skill
+			if(do_after(H, adj_reload_time SECONDS, src))
+				H.adjust_bloodpool(-vitae_cost)
+				H.update_action_buttons()
+				playsound(H, 'modular_twilight_axis/firearms/sound/musketcock.ogg', 100, FALSE)
+				cocked = TRUE
 		else
 			to_chat(user, span_warning("Я совершенно не понимаю, как этим пользоваться!"))
 	else
@@ -379,8 +402,7 @@
 
 	to_chat(H, span_warning("Оружие начинает тревожно вибрировать при виде близнеца."))
 	if(prob(50))
-		if(prob(50))
-			to_chat(H, "<span style='color:#5E2129'>The bloodlock</span> whispers, " + span_cult(pick("<i>\"Какого Зизо?! Фальшивка!\"</i>", "<i>\"Нон... нон... НОН! УБЕЙ ВЛАДЕЛЬЦА ЭТОЙ ФАЛЬШИВКИ И УНИЧТОЖЬ ЕЁ!\"</i>", "<i>\"Пристрели владельца и уничтожь фальшивку, пока они нас не заметили!\"</i>", "<i>\"УБЕЙ, УБЕЙ, УБЕЙ!!\"</i>", "<i>\"Уничтожь самозванцев!\"</i>", "<i>\"Ха... Нам стоит покончить с фальшивкой, пока она не сделала это первой!\"</i>")))
+		to_chat(H, "<span style='color:#5E2129'>The bloodlock</span> whispers, " + span_cult(pick("<i>\"Какого Зизо?! Фальшивка!\"</i>", "<i>\"Нон... нон... НОН! УБЕЙ ВЛАДЕЛЬЦА ЭТОЙ ФАЛЬШИВКИ И УНИЧТОЖЬ ЕЁ!\"</i>", "<i>\"Пристрели владельца и уничтожь фальшивку, пока они нас не заметили!\"</i>", "<i>\"УБЕЙ, УБЕЙ, УБЕЙ!!\"</i>", "<i>\"Уничтожь самозванцев!\"</i>", "<i>\"Ха... Нам стоит покончить с фальшивкой, пока она не сделала это первой!\"</i>")))
 
 #undef BLOODLOCK_AWAKEN_TIME
 #undef BLOODLOCK_LOSS_TIME

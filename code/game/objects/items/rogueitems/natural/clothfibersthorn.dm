@@ -25,7 +25,7 @@
 	. = ..()
 	. += span_info("Fibers can be acquired by cutting grass or by foraging through bushes, alongside thorns. Likewise, two fibers can be crafted into a piece of cloth, once you have a needle.")
 	. += span_info("A thorn and fiber can be combined into a needle, by left-clicking the 'CRAFT' button on your HUD's upper-left corner and selecting the 'needle' recipe.")
-	. += span_info("Crafting recipes can require certain tools, stations, and skills. Your chances to successfully craft an item are reducable if you don't match the minimum skill requirement.")
+	. += span_info("Crafting recipes can require certain tools, stations, and skills. Your chances to successfully craft an item are reducible if you don't match the minimum skill requirement.")
 	. += span_info("Having a high Intelligence bonus or partial skills in whatever's required can increase your chance to successfully craft an item that's beyond your current skill level.")
 	. += span_info("Fibers can also be 'slapcrafted' into new items by left-clicking them with certain tools and materials. 'Slapcrafted' items don't require a Crafting skill to make.")
 	. += span_info("'Slapcrafts' for fibers include tools, bows, torches, amulets, bouquets, needles, bags, and flower crowns.")
@@ -75,7 +75,7 @@
 		)
 
 /obj/item/natural/fibers/attackby(obj/item/W, mob/user, params)
-	if(istype(W, /obj/item/bomb) && !istype(W, /obj/item/bomb/tripbomb))
+	if(istype(W, /obj/item/explosive) && !W.anchored)
 		if(!user.cmode || !HAS_TRAIT(user, TRAIT_BOMBER_EXPERT))
 			return
 		W.attackby(src, user, params)
@@ -157,7 +157,7 @@
 /obj/item/natural/cloth/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Right-clicking a washbin or pool of water allows you to soak the cloth, which can then clean up various stains-and-dirtiness by left-clicking them.")
-	. += span_info("Left-clicking someone will banadage the targeted limb. Examine yourself - or click the heart on your HUD - to check your limbs, and click any highlighted mentions of the bandaging to remove it.")
+	. += span_info("Left-clicking someone will bandage the targeted limb. Examine yourself - or click the heart on your HUD - to check your limbs, and click any highlighted mentions of the bandaging to remove it.")
 	. += span_info("Bandaged limbs will bleed much slower. If the underlying wounds are severe enough, however, the bandagings'll eventually bleed through and negate its effectiveness.")
 	. += span_info("This scales with the bandaged individual's Constitution. The higher their Constitution is, the longer it'll take for the effects of blood loss to be felt.")
 	. += span_info("Drinking water and, to a lesser extent, lifeblood can help counteract the effects of blood loss. Lifeblood, needles, cauteries, and miracles can stop a wound from bleeding.")
@@ -283,19 +283,19 @@
 			detail_color = "#6a9295"
 			update_icon()
 	if(C.reagents.has_reagent(/datum/reagent/water/medicine, 10) && !medicine_amount)
-		to_chat(user, span_notice("You start soaking the [src] in Pestran Medicine..."))
+		to_chat(user, span_notice("You start soaking the [src] in Pestran medicine..."))
 		if(do_after(user, 3 SECONDS, target = src))
 			C.reagents.remove_reagent(/datum/reagent/water/medicine, 10)
 			medicine_quality = 0.6 //cheap yet not very common
 			medicine_amount += 30 // medicine_amount is equal to half the medication duration on a bandage, this will heal a total of 36 on a targeted area
-			desc += " It has been soaked in Pestran Medicine."
+			desc += " It has been soaked in Pestran medicine."
 			detail_color = "#428b42"
 			update_icon()
 
 /obj/item/natural/cloth/update_icon()
 	cut_overlays()
 	if(medicine_amount > 0)
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -372,7 +372,7 @@
 	. = ..()
 	. += span_info("Thorns can be acquired by foraging through bushes, alongside fibers.")
 	. += span_info("A thorn and fiber can be combined into a needle, by left-clicking the 'CRAFT' button on your HUD's upper-left corner and selecting the 'needle' recipe.")
-	. += span_info("Crafting recipes can require certain tools, stations, and skills. Your chances to successfully craft an item are reducable if you don't match the minimum skill requirement.")
+	. += span_info("Crafting recipes can require certain tools, stations, and skills. Your chances to successfully craft an item are reducible if you don't match the minimum skill requirement.")
 	. += span_info("Having a high Intelligence bonus or partial skills in whatever's required can increase your chance to successfully craft an item that's beyond your current skill level.")
 
 /obj/item/natural/thorn/Initialize(mapload)
@@ -520,11 +520,14 @@
 	amount = 10
 
 /obj/item/natural/bundle/stick/attackby(obj/item/W, mob/living/user)
+	if(istype(W, /obj/item/grown/log/tree/stick) && W.type != stacktype)
+		to_chat(user, span_info("You cannot bundle dowels with sticks! Unthinkable!"))
+		return
 	. = ..()
 	user.changeNext_move(CLICK_CD_MELEE)
 	if(user.used_intent?.blade_class == BCLASS_CUT)
 		playsound(get_turf(src.loc), 'sound/items/wood_sharpen.ogg', 100)
-		user.visible_message(span_info("[user] starts sharpening the sticks in [src]..."), span_info("I start sharpening the sticks in [src]...."))
+		user.visible_message(span_info("[user] starts sharpening the [stackname] in [src]..."), span_info("I start sharpening the [stackname] in [src]...."))
 		for(var/i in 1 to (amount - 1))
 			if(!do_after(user, 20))
 				break
@@ -534,7 +537,7 @@
 			// If there's only one stick left in the bundle...
 			if (amount == 1)
 				// Replace the bundle with a single stick
-				var/obj/item/ST = new stacktype(T)
+				var/obj/item/ST = spawn_single(T)
 				if(user.is_holding(src))
 					user.doUnEquip(src, TRUE, T, silent = TRUE)
 				qdel(src)
@@ -552,6 +555,17 @@
 			S.pixel_x = rand(-3, 3)
 			S.pixel_y = rand(-3, 3)
 		return
+
+//Wood dowel subtype
+/obj/item/natural/bundle/stick/dowel
+	name = "bundle of wood dowels"
+	icon_state = "dowelbundle1"
+	desc = "A bundle of wood dowels. You know where to stick em'."
+	stacktype = /obj/item/grown/log/tree/stick/dowel
+	stackname = "dowels"
+	icon1 = "dowelbundle1"
+	icon2 = "dowelbundle2"
+	icon3 = "dowelbundle3"
 
 /obj/item/natural/bundle/bone
 	name = "stack of bones"

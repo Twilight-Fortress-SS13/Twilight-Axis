@@ -45,6 +45,7 @@
 	displayed_damage = SPELL_DMG(120)
 	var/fragment_damage = SPELL_DMG(15)
 	var/impact_count = 12
+	impact_radius = METEOR_STRIKE_RADIUS + METEOR_SPLASH_RADIUS
 
 /datum/action/cooldown/spell/meteor_strike/cast(atom/cast_on)
 	. = ..()
@@ -66,7 +67,7 @@
 		return FALSE
 
 	var/list/valid_turfs = list()
-	for(var/turf/T in range(METEOR_STRIKE_RADIUS, centerpoint))
+	for(var/turf/T in ta_oneway_magic_range(METEOR_STRIKE_RADIUS, centerpoint)) // TA EDIT
 		if(T.density)
 			continue
 		valid_turfs += T
@@ -129,7 +130,7 @@
 		L.Knockdown(3)
 		new /obj/effect/temp_visual/spell_impact(get_turf(L), spell_color, spell_impact_intensity)
 	// Splash damage on adjacent tiles
-	for(var/turf/aoe_turf in range(METEOR_SPLASH_RADIUS, T))
+	for(var/turf/aoe_turf in ta_oneway_magic_range(METEOR_SPLASH_RADIUS, T)) // TA EDIT
 		if(aoe_turf == T)
 			continue
 		for(var/mob/living/L in aoe_turf.contents)

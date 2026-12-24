@@ -168,7 +168,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 
 	// language comma detection.
 	var/datum/language/message_language = get_message_language(message)
-	if(findtext(message, ",y", 1, 3) == 1 || findtext(message, ",mst", 1, 5) == 1) // TA EDIT
+	if(findtext(message, ",mst", 1, 5) == 1) // TA EDIT P.S. какого то хуя префикс ,y не работал. Переписал. Хз зачем это сделали
 		message_language = null // TA EDIT
 	if(message_language)
 		// No, you cannot speak in xenocommon just because you know the key
@@ -227,6 +227,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	if(client)
 		last_words = message
 		record_featured_stat(FEATURED_STATS_SPEAKERS, src)	//Yappin'
+	if(findtext(message, "Zizo"))	//scari
+		record_round_statistic(STATS_ZIZO_SAID)
 	var/regex/abyssor_regex = regex("Абиссор", "i")
 	if(abyssor_regex.Find(message))
 		record_round_statistic(STATS_ABYSSOR_REMEMBERED)
@@ -447,7 +449,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 				continue
 			if(get_dist(potential_listener, src) > message_range) //they're out of range of normal hearing
 				continue // don't check ghostwhisper prefs here, those are for admins
-			if(!is_in_zweb(src.z,potential_listener.z))
+			var/turf/potential_listener_turf = get_turf(potential_listener)
+			if(!is_in_zweb(speaker_turf.z,potential_listener_turf.z))
 				continue
 			listening |= potential_listener
 	// show to admins with ghostears/ghostwhisper on
@@ -460,7 +463,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		if(get_dist(observer, src) > message_range) //they're out of range of normal hearing
 			if(eavesdropping_modes[message_mode] && !(admin.prefs.chat_toggles & CHAT_GHOSTWHISPER)) //they're whispering and we have hearing whispers at any range off
 				continue
-		if(!is_in_zweb(src.z,observer.z))
+		var/turf/observer_turf = get_turf(observer)
+		if(!is_in_zweb(speaker_turf.z,observer_turf.z))
 			continue
 		listening |= observer
 		admin_listeners[observer] = TRUE
@@ -488,7 +492,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		if(istype(AM, /obj/item/listeningdevice)) // Very evil snowflake code.
 			hearall = TRUE
 		listener_has_ceiling = listener_ceiling && !istransparentturf(listener_ceiling)
-		if(!hearall && !Zs_too && !admin_listeners[AM] && AM.z != src.z)
+		if(!hearall && !Zs_too && !admin_listeners[AM] && speaker_turf.z != listener_turf.z)
 			continue
 		var/keenears = HAS_TRAIT(AM, TRAIT_KEENEARS)
 		if(!hearall && Zs_too && listener_turf.z != speaker_turf.z && !Zs_all)
@@ -512,13 +516,26 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 			var/mob/living/carbon/human/target = AM
 			var/name_to_highlight = target.nickname
 			if(name_to_highlight && name_to_highlight != "" && name_to_highlight != "Please Change Me")	//We don't need to highlight an unset or blank one.
-				highlighted_message = replacetext_char(message, name_to_highlight, "<b><font color = #[target.highlight_color]>[name_to_highlight]</font></b>")
+				highlighted_message = replacetext_char(message, name_to_highlight, "<b><font color = [target.highlight_color]>[name_to_highlight]</font></b>")
 			var/datum/species/dullahan/target_species = target.dna?.species
 			if(istype(target_species) && target_species.headless)
 				tocheck = target_species.my_head
+
+			if(target != src && message_mode != MODE_WHISPER && target.has_flaw(/datum/charflaw/addiction/clamorous))
+				var/chance = 5
+				if(Zs_yell)
+					chance += 10
+				if(Zs_all)
+					chance += 20
+				if(prob(chance))
+					target.sate_addiction(/datum/charflaw/addiction/clamorous)
 		if(eavesdrop_range && get_dist(source, tocheck) > message_range+keenears && !(admin_listeners[AM]))
 			AM.Hear(eavesrendered, src, message_language, eavesdropping, null, spans, message_mode, original_message)
 			heard_message += AM
+			if(ishuman(AM))
+				var/mob/living/carbon/human/H = AM
+				if(H.has_flaw(/datum/charflaw/paranoid))
+					H.add_stress(/datum/stressevent/parawhisper)
 		else
 			AM.Hear(rendered, src, message_language, highlighted_message || message, null, spans, message_mode, original_message)
 			heard_message += AM
@@ -624,7 +641,13 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 
 /mob/living/proc/treat_message(message, language, capitalize_message = TRUE)
 	if(HAS_TRAIT(src, TRAIT_ZOMBIE_SPEECH) && !ispath(language, /datum/language/undead))
-		message = "[repeat_string(rand(1, 3), "U")][repeat_string(rand(1, 6), "H")]..."
+		message = pick(
+		"[repeat_string(rand(1, 3), "U")][repeat_string(rand(1, 6), "H")]...",
+		"[repeat_string(rand(1, 3), "R")][repeat_string(rand(1, 2), "U")][repeat_string(rand(1, 3), "G")][repeat_string(rand(1, 2), "H")]...",
+		"G[repeat_string(rand(1, 4), "R")]G[repeat_string(rand(1, 2), "H")]...",
+		"[repeat_string(rand(1, 2), "U")][repeat_string(rand(1, 3), "R")][repeat_string(rand(1, 5), "H")]...",
+		"[repeat_string(rand(1, 3), "R")][repeat_string(rand(1, 2), "G")][repeat_string(rand(1, 4), "H")]...")
+		//five varients for non-zizocant! yippie! we are probably never going to use this outside of zombies but whatever.
 	else if(HAS_TRAIT(src, TRAIT_GARGLE_SPEECH))
 		message = vocal_cord_torn(message)
 

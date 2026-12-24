@@ -124,6 +124,34 @@
 			if(!.)
 				return
 
+	if(istype(attacking_item, /obj/item/storage/roguebag) && length(attacking_item.held_contents()))
+		if(actively_smelting)
+			to_chat(user, span_warning("\The [src] is currently smelting. Wait for it to finish."))
+			return TRUE
+		if(length(contained_items) >= max_contained_items)
+			to_chat(user, span_warning("\The [src] is already full!"))
+			return TRUE
+		var/added_any = FALSE
+		var/list/bag_items = list()
+		bag_items += attacking_item.held_contents()
+		for(var/obj/item/bagged_item in bag_items)
+			if(!bagged_item.smeltresult)
+				continue
+			if(length(contained_items) >= max_contained_items)
+				break
+			if(!attacking_item.release_held(bagged_item, get_turf(src)))
+				continue
+			var/count_before = length(contained_items)
+			add_item(bagged_item, user)
+			if(length(contained_items) > count_before)
+				added_any = TRUE
+		if(added_any)
+			to_chat(user, span_info("I dump all the smeltables inside [attacking_item] into [src]."))
+		else
+			to_chat(user, span_warning("There's nothing in [attacking_item] that can be smelted."))
+		attacking_item.update_icon()
+		return TRUE
+
 	if(attacking_item.firefuel)
 		. = ..()
 		// TA EDIT START
@@ -240,7 +268,14 @@
 		record_material_flow(MATERIAL_FLOW_IN, MATERIAL_SOURCE_DOMESTIC, path, 1)
 		if(source)
 			record_material_flow(MATERIAL_FLOW_OUT, MATERIAL_SOURCE_SMELTING, source.type, 1)
-	return new path(src, quality)
+	var/obj/item/result
+	if(ispath(path, /obj/item/ingot))
+		result = new path(src, quality)
+	else
+		result = new path(src)
+	if(source)
+		result.add_seals(source.get_seals())
+	return result
 
 /obj/machinery/light/rogue/smelter/proc/handle_smelting()
 	for(var/obj/item/item as anything in contained_items)
@@ -329,6 +364,7 @@
 		var/floor_mean_quality = SMELTERY_LEVEL_SPOIL
 		var/ore_deleted = 0
 		var/datum/component/unsellable/is_unsellable
+		var/input_seals = NONE
 		for(var/obj/item/item in contained_items)
 			floor_mean_quality += contained_items[item]
 			ore_deleted += 1
@@ -336,13 +372,15 @@
 				record_material_flow(MATERIAL_FLOW_OUT, MATERIAL_SOURCE_SMELTING, item.type, 1)
 			contained_items -= item
 			if(!is_unsellable)
-				is_unsellable = GetComponent(item, /datum/component/unsellable) // one alchemical apple unsellables the bunch
+				is_unsellable = item.GetComponent(/datum/component/unsellable) // one alchemical apple unsellables the bunch
+			input_seals |= item.get_seals()
 			qdel(item)
 		floor_mean_quality = floor(floor_mean_quality/ore_deleted)
 		for(var/i in 1 to max_contained_items)
 			var/obj/item/result = smelt_into(alloy, floor_mean_quality)
 			if(is_unsellable)
 				result.AddComponent(/datum/component/unsellable, is_unsellable.reason) // alloying with alchemical ores/bars also doesn't work to money launder. nice try though!
+			result.add_seals(input_seals)
 			contained_items += result
 	else
 		for(var/obj/item/item in contained_items)
@@ -392,6 +430,7 @@
 		// The smelting quality of all ores added together, divided by the number of ores, and then rounded to the lowest integer (this isn't done until after the for loop)
 		var/floor_mean_quality = SMELTERY_LEVEL_SPOIL
 		var/ore_deleted = 0
+		var/input_seals = NONE
 		for(var/obj/item/item in contained_items)
 			floor_mean_quality += contained_items[item]
 			ore_deleted += 1
@@ -399,13 +438,15 @@
 				record_material_flow(MATERIAL_FLOW_OUT, MATERIAL_SOURCE_SMELTING, item.type, 1)
 			contained_items -= item
 			if(!is_unsellable)
-				is_unsellable = GetComponent(item, /datum/component/unsellable) // one alchemical apple unsellables the bunch
+				is_unsellable = item.GetComponent(/datum/component/unsellable) // one alchemical apple unsellables the bunch
+			input_seals |= item.get_seals()
 			qdel(item)
 		floor_mean_quality = floor(floor_mean_quality/ore_deleted)
 		for(var/i in 1 to max_contained_items)
 			var/obj/item/result = smelt_into(alloy, floor_mean_quality)
 			if(is_unsellable)
 				result.AddComponent(/datum/component/unsellable, is_unsellable.reason) // alloying with alchemical ores/bars also doesn't work to money launder. nice try though!
+			result.add_seals(input_seals)
 			contained_items += result
 	else
 		for(var/obj/item/item in contained_items)
@@ -427,7 +468,7 @@
 /obj/machinery/light/rogue/smelter/hiron
 	icon = 'icons/roguetown/misc/forge.dmi'
 	name = "iron bloomery"
-	desc = "An object of humen make, this furnace is capable of making high quanities of iron."
+	desc = "An object of humen make, this furnace is capable of making high quantities of iron."
 	icon_state = "hironsmelter0"
 	base_state = "hironsmelter"
 	anchored = TRUE

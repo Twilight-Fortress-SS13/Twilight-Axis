@@ -11,6 +11,7 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	spawn_positions = 1
 	selection_color = JCOLOR_NOBLE
 	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED RACES_OOZE)
+	allowed_patrons = NON_PSYDON_PATRONS
 	allowed_sexes = list(MALE, FEMALE)
 	advclass_cat_rolls = list(CTAG_LORD = 20)
 
@@ -30,12 +31,13 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	min_pq = 10
 	max_pq = null
 	round_contrib_points = 4
+	quest_claim_barred = TRUE
 	give_bank_account = 250
 	cmode_music = sound("sound/music/combat_noble.ogg")
 	same_job_respawn_delay = 30 MINUTES
 
 	// Can't use the Throat when you can't talk properly or.. at all for that matter.
-	vice_restrictions = list(/datum/charflaw/mute, /datum/charflaw/unintelligible)
+	vice_restrictions = list(/datum/charflaw/mute, /datum/charflaw/unintelligible, /datum/charflaw/wanted)
 
 	job_subclasses = list(
 		/datum/advclass/lord/warrior,
@@ -76,12 +78,12 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		return
 	var/list/roleprefs = get_roleprefs(C)
 	if(href_list["primcolor"])
-		var/choice = input(usr, "Choose a Primary Color", "ROYAL STANDARD") as anything in COLOR_MAP
+		var/choice = tgui_input_list(usr, "Choose a Primary Color", "ROYAL STANDARD", COLOR_MAP)
 		if(choice)
 			roleprefs["primcolor"] = choice
 			update_subprefs_window(usr)
 	if(href_list["seccolor"])
-		var/choice = input(usr, "Choose a Secondary Color", "ROYAL STANDARD") as anything in COLOR_MAP
+		var/choice = tgui_input_list(usr, "Choose a Secondary Color", "ROYAL STANDARD", COLOR_MAP)
 		if(choice)
 			roleprefs["seccolor"] = choice
 			update_subprefs_window(usr)
@@ -98,6 +100,7 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		SSticker.set_ruler_mob(L)
 		var/realm = SSticker.realm_name || "Azure Peak"
 		to_world("<b><span class='notice'><span class='big'>[L.real_name] is [SSticker.rulertype] of [realm].</span></span></b>")
+		announce_ruling_faction(L)
 		if(istype(SSticker.regentmob, /mob/living/carbon/human))
 			var/mob/living/carbon/human/regentbuddy = SSticker.regentmob
 			to_chat(L, span_notice("Word reached me on the approach that [regentbuddy.real_name], the [regentbuddy.job], served as regent in my absence."))
@@ -154,41 +157,6 @@ GLOBAL_LIST_EMPTY(lord_titles)
 			mask = /obj/item/clothing/mask/rogue/lordmask/l
 	ADD_TRAIT(H, TRAIT_NOBLE, TRAIT_GENERIC)
 
-/datum/outfit/job/roguetown/lord/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/client/player = H?.client
-	if(player.prefs)
-		if(SSmapping.config.map_name == "Rockhill")
-			if(!istype(player.prefs.virtue_origin, /datum/virtue/origin/enigma) && !istype(player.prefs.virtue_origin, /datum/virtue/origin/valorian) && !istype(player.prefs.virtue_origin, /datum/virtue/origin/zybantian))
-				var/list/new_origins = list(
-					"Enigma" = /datum/virtue/origin/enigma,
-					"Valoria" = /datum/virtue/origin/valorian,
-					"Zybantu" = /datum/virtue/origin/zybantian
-				)
-				var/new_origin
-				var/choice = input(player, "Your origins are not compatible with the Kingdom. Where do you hail from?", "ANCESTRY") as anything in new_origins
-				if(choice)
-					new_origin = new_origins[choice]
-				else
-					to_chat(player, span_notice("No choice detected. Picking a random compatible origin."))
-					new_origin = pick(/datum/virtue/origin/enigma, /datum/virtue/origin/valorian, /datum/virtue/origin/zybantian)
-				change_origin(H, new_origin, "Royal line")
-		else
-			if(!istype(player.prefs.virtue_origin, /datum/virtue/origin/azuria) && !istype(player.prefs.virtue_origin, /datum/virtue/origin/grenzelhoft) && !istype(player.prefs.virtue_origin, /datum/virtue/origin/valorian))
-				var/list/new_origins = list(
-					"Azuria" = /datum/virtue/origin/azuria,
-					"Grenzelhoft" = /datum/virtue/origin/grenzelhoft,
-					"Valoria" = /datum/virtue/origin/valorian
-				)
-				var/new_origin
-				var/choice = input(player, "Your origins are not compatible with the Duchy. Where do you hail from?", "ANCESTRY") as anything in new_origins
-				if(choice)
-					new_origin = new_origins[choice]
-				else
-					to_chat(player, span_notice("No choice detected. Picking a random compatible origin."))
-					new_origin = pick(/datum/virtue/origin/grenzelhoft, /datum/virtue/origin/valorian, /datum/virtue/origin/azuria)
-				change_origin(H, new_origin, "Royal line")
-
 //	SSticker.rulermob = H
 /**
 	Warrior Lord subclass. An evolution from the Daring Twit. This is the original Lord Class.
@@ -240,9 +208,9 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	backpack_contents = list(
 		/obj/item/storage/keyring/lord = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/veryrich = 1,
-		/obj/item/rogueweapon/huntingknife/idagger/steel/decorated = 1, 
-		/obj/item/blueprint/mace_mushroom = 1, 
-		/obj/item/hunting_map/white_stag = 1, 
+		/obj/item/rogueweapon/huntingknife/idagger/steel/decorated = 1,
+		/obj/item/blueprint/mace_mushroom = 1,
+		/obj/item/hunting_map/white_stag = 1,
 		/obj/item/rogueweapon/scabbard/sheath/royal = 1
 	)
 
@@ -259,7 +227,7 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	But you have plenty of wealth, keen ears, and know a good deal from a bad one."
 	outfit = /datum/outfit/job/roguetown/lord/merchant
 	category_tags = list(CTAG_LORD)
-	noble_income = 275 // Decently high but shouldn't remove any need for economic management
+	//noble_income = 275 // Decently high but shouldn't remove any need for economic management //TA EDIT
 	traits_applied = list(TRAIT_NOBLE, TRAIT_SEEPRICES, TRAIT_CICERONE, TRAIT_KEENEARS, TRAIT_MEDIUMARMOR, TRAIT_DNR)
 	subclass_stats = list(
 		STATKEY_LCK = 5,
@@ -299,9 +267,9 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	backpack_contents = list(
 		/obj/item/storage/keyring/lord = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/veryrich = 1,
-		/obj/item/rogueweapon/huntingknife/idagger/steel/decorated = 1, 
-		/obj/item/blueprint/mace_mushroom = 1, 
-		/obj/item/hunting_map/white_stag = 1, 
+		/obj/item/rogueweapon/huntingknife/idagger/steel/decorated = 1,
+		/obj/item/blueprint/mace_mushroom = 1,
+		/obj/item/hunting_map/white_stag = 1,
 		/obj/item/rogueweapon/scabbard/sheath/royal = 1
 	)
 	if(H.mind)
@@ -358,13 +326,12 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	backpack_contents = list(
 		/obj/item/storage/keyring/lord = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/veryrich = 1,
-		/obj/item/rogueweapon/huntingknife/idagger/steel/decorated = 1, 
-		/obj/item/blueprint/mace_mushroom = 1, 
-		/obj/item/hunting_map/white_stag = 1, 
-		/obj/item/rogueweapon/scabbard/sheath/royal = 1
+		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/arcyne = 1,
+		/obj/item/rogueweapon/scabbard/sheath/royal = 1,
+		/obj/item/blueprint/mace_mushroom = 1,
+		/obj/item/hunting_map/white_stag = 1,
+		/obj/item/rogueweapon/spellbook/greater = 1
 	)
-
-	backpack_contents = list(/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1, /obj/item/rogueweapon/spellbook = 1, /obj/item/blueprint/mace_mushroom = 1, /obj/item/chalk = 1, /obj/item/hunting_map/white_stag = 1,)
 
 /**
 	Inbred Lord subclass. A joke class, evolution of the Inbred Wastrel.
@@ -411,9 +378,9 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	backpack_contents = list(
 		/obj/item/storage/keyring/lord = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/veryrich = 1,
-		/obj/item/rogueweapon/huntingknife/idagger/steel/decorated = 1, 
-		/obj/item/blueprint/mace_mushroom = 1, 
-		/obj/item/hunting_map/white_stag = 1, 
+		/obj/item/rogueweapon/huntingknife/idagger/steel/decorated = 1,
+		/obj/item/blueprint/mace_mushroom = 1,
+		/obj/item/hunting_map/white_stag = 1,
 		/obj/item/rogueweapon/scabbard/sheath/royal = 1
 	)
 	H.adjust_skillrank(/datum/skill/combat/crossbows, pick(0,1), TRUE)
@@ -463,7 +430,7 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	if(!length(recruitment))
 		to_chat(user, span_warning("There are no potential honoraries in range."))
 		return
-	var/inputty = input(user, "Select an honorary!", "[name]") as anything in recruitment
+	var/inputty = tgui_input_list(user, "Select an honorary!", "[name]", recruitment)
 	if(inputty)
 		var/mob/living/carbon/human/recruit = recruitment[inputty]
 		if(!QDELETED(recruit) && (recruit in get_hearers_in_view(title_range, user)))
@@ -516,7 +483,7 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	if(!length(recruitment))
 		to_chat(user, span_warning("There are no potential honoraries in range."))
 		return
-	var/inputty = input(user, "Select an honorary!", "[name]") as anything in recruitment
+	var/inputty = tgui_input_list(user, "Select an honorary!", "[name]", recruitment)
 	if(inputty)
 		var/mob/living/carbon/human/recruit = recruitment[inputty]
 		if(!QDELETED(recruit) && (recruit in get_hearers_in_view(nobility_range, user)))
@@ -593,7 +560,7 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	if(!length(recruitment))
 		to_chat(user, span_warning("There are no potential recruits in range."))
 		return
-	var/inputty = input(user, "Select a potential recruit!", "[name]") as anything in recruitment
+	var/inputty = tgui_input_list(user, "Select a potential recruit!", "[name]", recruitment)
 	if(inputty)
 		var/mob/living/carbon/human/recruit = recruitment[inputty]
 		if(!QDELETED(recruit) && (recruit in get_hearers_in_view(recruitment_range, user)))
@@ -629,9 +596,15 @@ GLOBAL_LIST_EMPTY(lord_titles)
 /obj/effect/proc_holder/spell/self/convertrole/proc/convert(mob/living/carbon/human/recruit, mob/living/carbon/human/recruiter)
 	if(QDELETED(recruit) || QDELETED(recruiter))
 		return FALSE
+	if(!can_finish_recruitment(recruiter))
+		to_chat(recruiter, span_warning("You no longer have authority to recruit."))
+		return FALSE
 	recruiter.say(replacetext(recruitment_message, "%RECRUIT", "[recruit]"), forced = "[name]")
 	var/prompt = alert(recruit, "Do you wish to become a [new_role]?", "[recruitment_faction] Recruitment", "Yes", "No")
 	if(QDELETED(recruit) || QDELETED(recruiter) || !(recruiter in get_hearers_in_view(recruitment_range, recruit)))
+		return FALSE
+	if(!can_finish_recruitment(recruiter))
+		to_chat(recruiter, span_warning("You no longer have authority to recruit."))
 		return FALSE
 	if(prompt != "Yes") //If they deny, we forcesay here.
 		if(refuse_message)
@@ -647,6 +620,9 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		SEND_SIGNAL(SSdcs, COMSIG_GLOB_ROLE_CONVERTED, recruiter, recruit, new_role)
 		message_admins("ROLE RECRUITMENT: [recruiter.real_name] ([recruiter.ckey]) has converted [recruit.real_name] ([recruit.ckey]) to [new_role]")
 		log_game("ROLE RECRUITMENT: [recruiter.real_name] ([recruiter.ckey]) has converted [recruit.real_name] ([recruit.ckey]) to [new_role]")
+	return TRUE
+
+/obj/effect/proc_holder/spell/self/convertrole/proc/can_finish_recruitment(mob/living/carbon/human/recruiter)
 	return TRUE
 
 /obj/effect/proc_holder/spell/self/convertrole/guard

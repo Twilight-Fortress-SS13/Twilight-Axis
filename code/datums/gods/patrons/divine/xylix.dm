@@ -4,6 +4,7 @@
 	desc = "The Laughing God, both famous and infamous for his sway over the forces of luck. Xylix is known for the inspiration of many a bards lyric. Speaks through his gift to man; the Tarot deck."
 	worshippers = "Gamblers, Bards, Artists, and the Silver-Tongued"
 	mob_traits = list(TRAIT_XYLIX)
+	added_verbs = list(/mob/living/proc/toggle_xylix_disguise)
 	miracles = list(/datum/action/cooldown/spell/touch/orison					= CLERIC_ORI,
 					/obj/effect/proc_holder/spell/self/xylixslip				= CLERIC_T0,
 					/obj/effect/proc_holder/spell/invoked/ventriloquism			= CLERIC_T0,
@@ -14,7 +15,7 @@
 					/obj/effect/proc_holder/spell/invoked/tipscales				= CLERIC_T1,
 					/datum/action/cooldown/spell/projectile/vicious_mockery		= CLERIC_T1,
 					/obj/effect/proc_holder/spell/invoked/vendetta				= CLERIC_T2,
-					/obj/effect/proc_holder/spell/invoked/mastersillusion		= CLERIC_T2,
+					/obj/effect/proc_holder/spell/self/mastersillusion			= CLERIC_T2, // TA EDIT
 					/obj/effect/proc_holder/spell/targeted/touch/parlor_trick	= CLERIC_T3,
 					/obj/effect/proc_holder/spell/invoked/abscond				= CLERIC_T4,
 					/obj/effect/proc_holder/spell/invoked/resurrect/xylix		= CLERIC_T4,
@@ -51,7 +52,7 @@
 	// Allows prayer near psycross
 	for(var/obj/structure/fluff/psycross/cross in view(4, get_turf(follower)))
 		if(cross.divine == FALSE)
-			to_chat(follower, span_danger("That defiled cross interupts my prayers!"))
+			to_chat(follower, span_danger("That defiled cross interrupts my prayers!"))
 			return FALSE
 		return TRUE
 	// Allows prayer in the church
@@ -77,3 +78,16 @@
 	if(prob(50))
 		*conditional_buff = TRUE
 		*situational_bonus = rand(1, 2.5)
+
+/mob/living/var/xylix_disguise_enabled = TRUE
+
+/mob/living/proc/toggle_xylix_disguise()
+	set name = "Toggle Faith Disguise"
+	set category = "RoleUnique.Xylix"
+	set desc = "Toggle whether followers of the Inhumen recognize you as one of their own on examination."
+
+	if(!HAS_TRAIT(src, TRAIT_XYLIX))
+		return
+
+	xylix_disguise_enabled = !xylix_disguise_enabled
+	to_chat(src, span_notice("Faith disguise [xylix_disguise_enabled ? "enabled" : "disabled"]."))

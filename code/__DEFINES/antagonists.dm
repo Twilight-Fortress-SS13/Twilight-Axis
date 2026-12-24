@@ -65,3 +65,12 @@
 
 #define CONTRACT_UPLINK_PAGE_CONTRACTS "CONTRACTS"
 #define CONTRACT_UPLINK_PAGE_HUB "HUB"
+
+/// Psila a Renegade starts the round with.
+#define RENEGADE_STARTING_PSILA 20
+/// Mammon worth of Vheslie goods one psilen buys through the Boon Menu.
+#define RENEGADE_PSILEN_WORTH 10
+/// Jobs that can never roll Renegade.
+#define RENEGADE_BLACKLISTED_ROLES list("Wretch", "Mercenary", "Adventurer", "Marshal", "Grand Duke", "Bishop", "Hag") // TA EDIT - ORIGINAL: ("Wretch", "Mercenary", "Adventurer", "Marshal", "Grand Duke", "Bishop")
+
+#define SKELETON_FLAVOR_QUESTION "Your character is now a skeleton. Would you like to clear your flavor text and OOC notes?"

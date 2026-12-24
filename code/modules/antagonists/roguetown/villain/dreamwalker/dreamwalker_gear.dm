@@ -88,7 +88,7 @@
 	wdefense = 8
 
 /obj/item/rogueweapon/halberd/glaive/dreamscape/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_DREAM_ITEM)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_DREAM_ITEM))
 
 /obj/item/rogueweapon/halberd/glaive/dreamscape/active
 	desc = "A strange spear, who knows where it came from. Strange harmonious sounds ring out as wind passes through the holes."
@@ -99,10 +99,12 @@
 	force_wielded = 35
 
 /obj/item/rogueweapon/halberd/glaive/dreamscape/active/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_WEAPON))
 
 /obj/item/rogueweapon/greatsword/bsword/dreamscape
 	name = "otherworldly sword"
+	wdefense_wbonus = 3 // TA EDIT
+	special = /datum/special_intent/wave_swing/greatsword // TA EDIT
 	desc = "A strange sword made out of a strange reflective metal."
 	icon_state = "dreamsword"
 	force = 25
@@ -117,7 +119,7 @@
 	alt_grips = list(/datum/alt_grip/mordhau/broadsword/dream_broadsword)
 
 /obj/item/rogueweapon/greatsword/bsword/dreamscape/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_DREAM_ITEM)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_DREAM_ITEM))
 
 /obj/item/rogueweapon/greatsword/bsword/dreamscape/active
 	name = "otherworldly sword"
@@ -129,7 +131,7 @@
 	wdefense = 5
 
 /obj/item/rogueweapon/greatsword/bsword/dreamscape/active/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_WEAPON))
 
 /obj/item/rogueweapon/spear/trident/dreamscape_trident
 	name = "otherworldly trident"
@@ -149,7 +151,7 @@
 	var/shockwave_damage = FALSE
 
 /obj/item/rogueweapon/spear/trident/dreamscape_trident/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_DREAM_ITEM)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_DREAM_ITEM))
 
 /obj/item/rogueweapon/spear/trident/dreamscape_trident/active
 	name = "Iridescent trident"
@@ -165,7 +167,7 @@
 	shockwave_damage = TRUE
 
 /obj/item/rogueweapon/spear/trident/dreamscape_trident/active/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_WEAPON))
 
 // Update weapon initializations with specific effects
 /obj/item/rogueweapon/greataxe/dreamscape/active/Initialize(mapload)
@@ -204,7 +206,7 @@
 	name = "otherworldly fullplate"
 	desc = "Strange iridescent full plate. It reflects light as if covered in shiny oil."
 	icon_state = "dreamplate"
-	max_integrity = ARMOR_INT_CHEST_PLATE_BLACKSTEEL
+	max_integrity = ARMOR_INT_CHEST_PLATE_ANTAG // TA EDIT - ORIGINAL: ARMOR_INT_CHEST_PLATE_BLACKSTEEL
 	item_flags = DREAM_ITEM
 	unenchantable = TRUE //Please sire, it has self-repairing plus antag-durability. YOU DO NOT NEED MORE.
 
@@ -213,10 +215,10 @@
 	AddComponent(/datum/component/dream_weapon, null, 20 SECONDS)
 
 /obj/item/clothing/suit/roguetown/armor/plate/full/dreamwalker/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR))
 
 /obj/item/clothing/under/roguetown/platelegs/dreamwalker
-	max_integrity = ARMOR_INT_LEG_BLACKSTEEL
+	max_integrity = ARMOR_INT_LEG_ANTAG // TA EDIT - ORIGINAL: ARMOR_INT_LEG_BLACKSTEEL
 	name = "otherworldly legplate"
 	desc = "Strange iridescent leg plate. It reflects light as if covered in shiny oil."
 	icon_state = "dreamlegs"
@@ -229,10 +231,10 @@
 	AddComponent(/datum/component/dream_weapon, null, 20 SECONDS)
 
 /obj/item/clothing/under/roguetown/platelegs/dreamwalker/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR))
 
 /obj/item/clothing/shoes/roguetown/boots/armor/dreamwalker
-	max_integrity = ARMOR_INT_SIDE_BLACKSTEEL
+	max_integrity = ARMOR_INT_SIDE_ANTAG // TA EDIT - ORIGINAL: ARMOR_INT_SIDE_BLACKSTEEL
 	name = "otherworldly boots"
 	desc = "Strange iridescent plated boots. It reflects light as if covered in shiny oil."
 	icon_state = "dreamboots"
@@ -245,13 +247,13 @@
 	AddComponent(/datum/component/dream_weapon, null, 20 SECONDS)
 
 /obj/item/clothing/shoes/roguetown/boots/armor/dreamwalker/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR))
 
 /obj/item/clothing/gloves/roguetown/plate/dreamwalker
 	name = "otherworldly gauntlets"
 	desc = "Strange iridescent plated gauntlets. It reflects light as if covered in shiny oil."
 	icon_state = "dreamgauntlets"
-	max_integrity = ARMOR_INT_SIDE_BLACKSTEEL
+	max_integrity = ARMOR_INT_SIDE_ANTAG // TA EDIT - ORIGINAL: ARMOR_INT_SIDE_BLACKSTEEL
 	item_flags = DREAM_ITEM
 	unenchantable = TRUE //Please sire, it has self-repairing plus antag-durability. YOU DO NOT NEED MORE.
 
@@ -260,13 +262,13 @@
 	AddComponent(/datum/component/dream_weapon, null, 20 SECONDS)
 
 /obj/item/clothing/gloves/roguetown/plate/dreamwalker/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR))
 
 /obj/item/clothing/neck/roguetown/bevor/dreamwalker
 	name = "otherworldly bevor"
 	desc = "Strange iridescent plated bevor. It reflects light as if covered in shiny oil."
 	icon_state = "dbevor"
-	max_integrity = ARMOR_INT_SIDE_BLACKSTEEL
+	max_integrity = ARMOR_INT_SIDE_ANTAG // TA EDIT - ORIGINAL: ARMOR_INT_SIDE_BLACKSTEEL
 	item_flags = DREAM_ITEM
 	unenchantable = TRUE //Please sire, it has self-repairing plus antag-durability. YOU DO NOT NEED MORE.
 
@@ -275,7 +277,7 @@
 	AddComponent(/datum/component/dream_weapon, null, 20 SECONDS)
 
 /obj/item/clothing/neck/roguetown/bevor/dreamwalker/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR))
 
 // Uses hauberk's int value as I don't want to make them TOO armored either!!
 /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/dreamwalker
@@ -290,7 +292,7 @@
 	AddComponent(/datum/component/dream_weapon, null, 20 SECONDS)
 
 /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/dreamwalker/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR))
 
 // Ditto!! I don't want them TOO armored!!!
 /obj/item/clothing/wrists/roguetown/bracers/dreamwalker
@@ -305,14 +307,14 @@
 	AddComponent(/datum/component/dream_weapon, null, 20 SECONDS)
 
 /obj/item/clothing/wrists/roguetown/bracers/dreamwalker/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR))
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/dreamwalker
 	name = "otherworldly squid helm"
 	desc = "A otherworldly squid helm. It reflects light as if covered in shiny oil."
 	adjustable = CAN_CADJUST
 	icon_state = "dreamsquidhelm"
-	max_integrity = ARMOR_INT_HELMET_BLACKSTEEL
+	max_integrity = ARMOR_INT_HELMET_ANTAG // TA EDIT - ORIGINAL: ARMOR_INT_HELMET_BLACKSTEEL
 	item_flags = DREAM_ITEM
 	unenchantable = TRUE //Please sire, it has self-repairing plus antag-durability. YOU DO NOT NEED MORE.
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/32x48/head.dmi'
@@ -328,7 +330,7 @@
 	AddComponent(/datum/component/dream_weapon, null, 20 SECONDS)
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/dreamwalker/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_DREAMWALKER_ARMOR))
 
 /datum/component/dreamwalker_repair
 	/// List of dream items being repaired
@@ -338,7 +340,7 @@
 	/// How much damage it takes before we spawn a repair shard
 	var/shard_threshold = 100
 	/// How much damage our repair shard repairs
-	var/shard_repair_value = 25
+	var/shard_repair_value = 50 // TA EDIT - ORIGINAL: 25
 	/// Type of shard to spawn
 	var/obj/effect/temp_visual/dream_shard/shard_type = /obj/effect/temp_visual/dream_shard
 
@@ -479,8 +481,8 @@
 	// Gotta be able to attack it!
 	mouse_opacity = 1
 	duration = 5 SECONDS
-	var/repair_value = 40
-	var/health = 15
+	var/repair_value = 50 // TA EDIT - ORIGINAL: 40
+	var/health = 25 // TA EDIT - ORIGINAL: 15
 	var/pickuppable = TRUE
 	var/dream_check = TRUE
 	var/effect_color = "#005180"

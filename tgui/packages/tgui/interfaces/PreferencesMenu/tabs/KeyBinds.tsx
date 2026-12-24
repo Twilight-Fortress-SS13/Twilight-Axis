@@ -20,6 +20,9 @@ export const KeyBinds = () => {
 
   return (
     <Section fill scrollable title="Keybinds (Auto-Saves on Change)">
+      <Button icon="keyboard" onClick={() => act('open_hotbar_edit')}>
+        Hotbar Edit
+      </Button>
       <LabeledGridList>
         {keybindings.map((kb) => (
           <Keybind key={kb.name} constantData={constantData} kb={kb} />

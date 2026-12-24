@@ -1,4 +1,4 @@
-/datum/advclass/hedgeknight //heavy knight class - just like black knight adventurer class. starts with heavy armor training and plate, but less weapon skills than brigand, sellsword and knave
+/datum/advclass/bandit/hedgeknight //heavy knight class - just like black knight adventurer class. starts with heavy armor training and plate, but less weapon skills than brigand, sellsword and knave
 	name = "Hedge Knight"
 	tutorial = "A noble fallen from grace, your tarnished armor sits upon your shoulders as a heavy reminder of the life you've lost. Take back what is rightfully yours."
 	allowed_sexes = list(MALE, FEMALE)
@@ -7,6 +7,10 @@
 	category_tags = list(CTAG_BANDIT)
 	maximum_possible_slots = 1 //Boss, you killed a squire. AMAZING this right here is why you are the best Boss!
 	cmode_music = sound("sound/music/cmode/antag/combat_thewall.ogg") // big chungus gets the wall too
+	subclass_choices = list(
+		/datum/class_choice/hedgeknight_weapon,
+		/datum/class_choice/ta_helm_decor, // TA EDIT
+	)
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_NOBLE) //Heavy armour gives medium already
 	subclass_stats = list(
 		STATKEY_CON = 3, //dark souls 3 dual greatshield moment
@@ -53,43 +57,29 @@
 					)
 
 	H.adjust_blindness(-3)
-	var/weapons = list("Flameberge", "Polemace", "Poleaxe", "Polehammer")
-	var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
 	H.set_blindness(0)
-	switch(weapon_choice)//Knight Captain equivalent pmuch
-		if("Flameberge")
-			r_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, 5, TRUE)
-		if("Polemace")
-			r_hand = /obj/item/rogueweapon/mace/goden/steel
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, 5, TRUE)
-		if("Poleaxe")
-			beltr = /obj/item/rogueweapon/greataxe/steel/knight
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, 5, TRUE)
-		if("Polehammer")
-			r_hand = /obj/item/rogueweapon/eaglebeak
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 5, TRUE) //This will NOT have any far reaching consequences
-	var/onhelm = list( //TA EDIT START
-		"Horns" = /obj/item/clothing/head/roguetown/onhelm/tw_d_horns,
-		"Howers" = /obj/item/clothing/head/roguetown/onhelm/tw_d_castle_red,
-		"Afreet" = /obj/item/clothing/head/roguetown/onhelm/tw_d_efreet,
-		"Sun" = /obj/item/clothing/head/roguetown/onhelm/tw_d_sun,
-		"Astrata" = /obj/item/clothing/head/roguetown/onhelm/tw_d_peace,
-		"Graggar" = /obj/item/clothing/head/roguetown/onhelm/tw_d_graggar,
-		"Feathers" = /obj/item/clothing/head/roguetown/onhelm/tw_d_feathers,
-		"Lion" = /obj/item/clothing/head/roguetown/onhelm/tw_d_lion,
-		"Dragon" = /obj/item/clothing/head/roguetown/onhelm/tw_d_dragon_red,
-		"Swan" = /obj/item/clothing/head/roguetown/onhelm/tw_d_swan,
-		"Le Fishe" = /obj/item/clothing/head/roguetown/onhelm/tw_d_fish,
-		"Mighty Windmill" = /obj/item/clothing/head/roguetown/onhelm/tw_d_windmill,
-		"Oathkeeper" = /obj/item/clothing/head/roguetown/onhelm/tw_d_oathtaker,
-		"Skull" = /obj/item/clothing/head/roguetown/onhelm/tw_d_skull,
-		"None"
-		)
-	var/onhelmchoice = input(H, "Choose your decor.", "RAISE UP THE SYMBOL") as anything in onhelm
-	if(onhelmchoice != "None")
-		mask = onhelm[onhelmchoice] //TA EDIT END
+
+/datum/class_choice/hedgeknight_weapon
+	name = "Weapon"
+	options = list( //Knight Captain equivalent pmuch
+		"Flamberge" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/greatsword/grenz/flamberge,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Grand Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Poleaxe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel/knight,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Eagle's Beak" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_MASTER), //This will NOT have any far reaching consequences
+			"r_hand" = /obj/item/rogueweapon/eaglebeak,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)

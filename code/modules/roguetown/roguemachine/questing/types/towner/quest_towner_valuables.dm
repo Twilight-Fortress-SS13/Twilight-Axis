@@ -35,34 +35,12 @@
 		/datum/advclass/merchant,
 		/datum/advclass/trader/jeweler,
 		/datum/advclass/veteran/calvaryman,
-		/datum/advclass/noble,
-		/datum/advclass/noble/squire,
-		/datum/advclass/heartfelt/lord/lord,
-		/datum/advclass/heartfelt/lord/archmage,
-		/datum/advclass/heartfelt/lord/chief,
+		/datum/advclass/heartfelt/count/count,
+		/datum/advclass/heartfelt/count/archmage,
 		/datum/advclass/heartfelt/hand/steward,
 		/datum/advclass/heartfelt/hand/advisor,
 		/datum/advclass/heartfelt/hand/marshal,
 		/datum/advclass/heartfelt/retinue/courtier,
-	)
-	eligible_regions = list(
-		THREAT_REGION_MOUNT_DECAP,
-		THREAT_REGION_AZUREAN_COAST,
-		THREAT_REGION_TERRORBOG,
-		THREAT_REGION_UNDERDARK,
-	)
-	eligible_factions = list(
-		QUEST_FACTION_HIGHWAYMAN,
-		QUEST_FACTION_SEA_GOBLIN,
-		QUEST_FACTION_GRONNMAN,
-		QUEST_FACTION_FOREST_GOBLIN,
-		QUEST_FACTION_ORC,
-		QUEST_FACTION_BOGMAN,
-		QUEST_FACTION_HELL_GOBLIN,
-		QUEST_FACTION_MOUNT_REAVER,
-		QUEST_FACTION_MADMAN,
-		QUEST_FACTION_DROW,
-		QUEST_FACTION_BLEAKISLE_REAVER,
 	)
 	varieties = list(
 		"heirloom" = list(
@@ -70,12 +48,16 @@
 			"blurb" = "An irreplaceable family heirloom.",
 			"tiers" = list(
 				TOWNER_POSTING_TIER_MEDIUM = list(
-					list("path" = /obj/item/clothing/neck/roguetown/ornateamulet/noble, "min" = 1, "max" = 1, "noun" = "heirloom amulet"),
-					list("path" = /obj/item/rogueweapon/sword/long/heirloom, "min" = 1, "max" = 1, "noun" = "old longsword"),
+					list("path" = /obj/item/clothing/neck/roguetown/ornateamulet/noble, "min" = 1, "max" = 1, "noun" = "heirloom amulet", "no_scale" = TRUE),
+					list("path" = /obj/item/rogueweapon/sword/long/heirloom, "min" = 1, "max" = 1, "noun" = "old longsword", "no_scale" = TRUE),
 				),
 				TOWNER_POSTING_TIER_HARD = list(
-					list("path" = /obj/item/clothing/ring/diamond, "min" = 1, "max" = 1, "noun" = "valuable heirloom ring"),
+					list("path" = /obj/item/clothing/ring/diamond, "min" = 1, "max" = 1, "noun" = "valuable heirloom ring", "no_scale" = TRUE),
 					list("path" = /obj/item/roguestatue/gold, "min" = 1, "max" = 2, "noun" = "golden statuettes"),
+				),
+				TOWNER_POSTING_TIER_PERILOUS = list(
+					list("path" = /obj/item/clothing/ring/diamondbs, "min" = 1, "max" = 1, "noun" = "blacksteel heirloom ring", "no_scale" = TRUE),
+					list("path" = /obj/item/roguestatue/gold, "min" = 2, "max" = 3, "noun" = "golden statuettes"),
 				),
 			),
 		),
@@ -95,6 +77,13 @@
 					list("path" = /obj/item/roguegem/violet, "min" = 0, "max" = 2, "noun" = "saffira"),
 					list("path" = /obj/item/roguegem/green, "min" = 0, "max" = 3, "noun" = "gemerald"),
 				),
+				TOWNER_POSTING_TIER_PERILOUS = list(
+					list("path" = /obj/item/roguegem/diamond, "min" = 1, "max" = 2, "noun" = "dorpel"),
+					list("path" = /obj/item/roguegem/jade, "min" = 1, "max" = 2, "noun" = "jade"),
+					list("path" = /obj/item/roguegem/violet, "min" = 1, "max" = 2, "noun" = "saffira"),
+					list("path" = /obj/item/roguegem/green, "min" = 1, "max" = 3, "noun" = "gemerald"),
+					list("path" = /obj/item/roguegem/blood_diamond, "min" = 1, "max" = 1, "noun" = "glut", "prob" = 30),
+				),
 			),
 		),
 		"coin" = list(
@@ -108,6 +97,10 @@
 					list("path" = /obj/item/roguecoin/gold/aspirantpile, "min" = 1, "max" = 1, "noun" = "gold pile"),
 					list("path" = /obj/item/roguecoin/silver/pile, "min" = 1, "max" = 1, "noun" = "silver pile"),
 				),
+				TOWNER_POSTING_TIER_PERILOUS = list(
+					list("path" = /obj/item/roguecoin/gold/aspirantpile, "min" = 1, "max" = 1, "noun" = "gold pile"),
+					list("path" = /obj/item/roguecoin/gold/pile, "min" = 1, "max" = 1, "noun" = "loose gold"),
+				),
 			),
 		),
 		"evidence" = list(
@@ -115,10 +108,13 @@
 			"blurb" = "Stolen documents containing compromising information.",
 			"tiers" = list(
 				TOWNER_POSTING_TIER_MEDIUM = list(
-					list("path" = /obj/item/paper/scroll/fake_evidence, "min" = 1, "max" = 1, "noun" = "document"),
+					list("path" = /obj/item/paper/scroll/fake_evidence, "min" = 1, "max" = 1, "noun" = "document", "no_scale" = TRUE),
 				),
 				TOWNER_POSTING_TIER_HARD = list(
-					list("path" = /obj/item/paper/scroll/fake_evidence, "min" = 1, "max" = 1, "noun" = "document"),
+					list("path" = /obj/item/paper/scroll/fake_evidence, "min" = 1, "max" = 1, "noun" = "document", "no_scale" = TRUE),
+				),
+				TOWNER_POSTING_TIER_PERILOUS = list(
+					list("path" = /obj/item/paper/scroll/fake_evidence, "min" = 1, "max" = 1, "noun" = "document", "no_scale" = TRUE),
 				),
 			),
 		),

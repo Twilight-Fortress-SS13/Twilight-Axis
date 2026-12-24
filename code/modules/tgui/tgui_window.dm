@@ -24,8 +24,26 @@
 	var/initial_inline_html
 	var/initial_inline_js
 	var/initial_inline_css
+	var/mouse_event_macro_set = FALSE
 
 	var/list/oversized_payloads = list()
+
+	/**
+	 * Static list used to map in macros that will then emit execute events to the tgui window
+	 * A small disclaimer though I'm no tech wiz: I don't think it's possible to map in right or middle
+	 * clicks in the current state, as they're keywords rather than modifiers.
+	 */
+	var/static/list/byondToTguiEventMap = list(
+		"MouseDown" = "byond/mousedown",
+		"MouseUp" = "byond/mouseup",
+		"Ctrl" = "byond/ctrldown",
+		"Ctrl+UP" = "byond/ctrlup",
+	)
+	var/static/list/mouse_macro_sets = list(
+		SKIN_MACROSET_HOTKEYS,
+		SKIN_MACROSET_CLASSIC_HOTKEYS,
+		SKIN_MACROSET_CLASSIC_INPUT,
+	)
 
 /**
  * public
@@ -46,14 +64,30 @@
 
 /datum/tgui_window/proc/handle_client_qdel()
 	SIGNAL_HANDLER
+	if(QDELETED(src)) // TA EDIT
+		return // TA EDIT
 	client = null
 	qdel(src)
 
 /datum/tgui_window/Destroy()
 	if(client)
 		UnregisterSignal(client, COMSIG_PARENT_QDELETING)
-		client.tgui_windows -= id
+		if(client.tgui_windows && client.tgui_windows[id] == src) // TA EDIT
+			client.tgui_windows -= id // TA EDIT
 		client = null
+	status = TGUI_WINDOW_CLOSED // TA EDIT START
+	visible = FALSE
+	locked = FALSE
+	locked_by = null
+	subscriber_object = null
+	subscriber_delegate = null
+	message_queue = null
+	sent_assets = null
+	initial_assets = null
+	initial_inline_html = null
+	initial_inline_js = null
+	initial_inline_css = null
+	oversized_payloads = null // TA EDIT END
 	return ..()
 
 /**
@@ -75,11 +109,11 @@
 		inline_html = "",
 		inline_js = "",
 		inline_css = "")
+	if(QDELETED(src) || QDELETED(client)) // TA EDIT
+		return // TA EDIT
 	log_tgui(client,
 		context = "[id]/initialize",
 		window = src)
-	if(!client)
-		return
 	src.initial_assets = assets
 	src.initial_inline_html = inline_html
 	src.initial_inline_js = inline_js
@@ -96,6 +130,8 @@
 	var/inline_assets_str = ""
 	for(var/datum/asset/asset in assets)
 		var/mappings = asset.get_url_mappings()
+		if(QDELETED(src) || QDELETED(client)) // TA EDIT
+			return // TA EDIT
 		for(var/name in mappings)
 			var/url = mappings[name]
 			// Not encoding since asset strings are considered safe
@@ -104,6 +140,8 @@
 			else if(copytext(name, -3) == ".js")
 				inline_assets_str += "Byond.loadJs('[url]', true);\n"
 		asset.send(client)
+		if(QDELETED(src) || QDELETED(client)) // TA EDIT
+			return // TA EDIT
 	if(length(inline_assets_str))
 		inline_assets_str = "<script>\n" + inline_assets_str + "</script>\n"
 	html = replacetextEx(html, "<!-- tgui:assets -->\n", inline_assets_str)
@@ -122,6 +160,8 @@
 	client << browse(html, "window=[id];[options]")
 	// Detect whether the control is a browser
 	is_browser = winexists(client, id) == "BROWSER"
+	if(QDELETED(src) || QDELETED(client)) // TA EDIT
+		return // TA EDIT
 	// Instruct the client to signal UI when the window is closed.
 	if(!is_browser && client)
 		winset(client, id, "on-close=\"uiclose [id]\"")
@@ -132,6 +172,8 @@
  * Reinitializes the panel with previous data used for initialization.
  */
 /datum/tgui_window/proc/reinitialize()
+	if(QDELETED(src) || QDELETED(client)) // TA EDIT
+		return // TA EDIT
 	initialize(
 		strict_mode = initial_strict_mode,
 		assets = initial_assets,
@@ -139,8 +181,12 @@
 		inline_js = initial_inline_js,
 		inline_css = initial_inline_css)
 	// Resend assets
+	if(QDELETED(src) || QDELETED(client)) // TA EDIT
+		return // TA EDIT
 	for(var/datum/asset/asset in sent_assets)
 		send_asset(asset)
+		if(QDELETED(src) || QDELETED(client)) // TA EDIT
+			return // TA EDIT
 
 /**
  * public
@@ -223,8 +269,10 @@
  * optional can_be_suspended bool
  */
 /datum/tgui_window/proc/close(can_be_suspended = TRUE)
-	if(!client)
+	if(QDELETED(src) || QDELETED(client)) // TA EDIT
 		return
+	if(mouse_event_macro_set)
+		remove_mouse_macro()
 	if(can_be_suspended && can_be_suspended())
 		log_tgui(client,
 			context = "[id]/close (suspending)",
@@ -255,7 +303,7 @@
  * optional force bool Send regardless of the ready status.
  */
 /datum/tgui_window/proc/send_message(type, payload, force)
-	if(!client)
+	if(QDELETED(src) || QDELETED(client)) // TA EDIT
 		return
 	var/message = TGUI_CREATE_MESSAGE(type, payload)
 	// Place into queue if window is still loading
@@ -277,7 +325,7 @@
  * optional force bool Send regardless of the ready status.
  */
 /datum/tgui_window/proc/send_raw_message(message, force)
-	if(!client)
+	if(QDELETED(src) || QDELETED(client)) // TA EDIT
 		return
 	// Place into queue if window is still loading
 	if(!force && status != TGUI_WINDOW_READY)
@@ -299,10 +347,12 @@
  * return bool - TRUE if any assets had to be sent to the client
  */
 /datum/tgui_window/proc/send_asset(datum/asset/asset)
-	if(!client || !asset)
+	if(QDELETED(src) || QDELETED(client) || !asset) // TA EDIT
 		return
 	sent_assets |= list(asset)
 	. = asset.send(client)
+	if(QDELETED(src) || QDELETED(client)) // TA EDIT
+		return FALSE // TA EDIT
 	if(istype(asset, /datum/asset/spritesheet))
 		var/datum/asset/spritesheet/spritesheet = asset
 		send_message("asset/stylesheet", spritesheet.css_filename())
@@ -317,7 +367,7 @@
  * Sends queued messages if the queue wasn't empty.
  */
 /datum/tgui_window/proc/flush_message_queue()
-	if(!client || !message_queue)
+	if(QDELETED(src) || QDELETED(client) || !message_queue) // TA EDIT
 		return
 	for(var/message in message_queue)
 		client << output(message, is_browser \
@@ -333,6 +383,8 @@
  * required inline_html string HTML to inject
  */
 /datum/tgui_window/proc/replace_html(inline_html = "")
+	if(QDELETED(src) || QDELETED(client)) // TA EDIT
+		return // TA EDIT
 	client << output(url_encode(inline_html), is_browser \
 		? "[id]:replaceHtml" \
 		: "[id].browser:replaceHtml")
@@ -343,11 +395,17 @@
  * Callback for handling incoming tgui messages.
  */
 /datum/tgui_window/proc/on_message(type, payload, href_list)
+	if(QDELETED(src) || QDELETED(client)) // TA EDIT
+		return // TA EDIT
+	if(pooled && status == TGUI_WINDOW_CLOSED) // TA EDIT
+		return // TA EDIT
 	// Status can be READY if user has refreshed the window.
 	if(type == "ready" && status == TGUI_WINDOW_READY)
 		// Resend the assets
 		for(var/asset in sent_assets)
 			send_asset(asset)
+			if(QDELETED(src) || QDELETED(client)) // TA EDIT
+				return // TA EDIT
 	// Mark this window as fatally errored which prevents it from
 	// being suspended.
 	if(type == "log" && href_list["fatal"])
@@ -368,6 +426,8 @@
 			subscriber_delegate)(type, payload, href_list)
 		if(prevent_default)
 			return
+	if(QDELETED(src) || QDELETED(client)) // TA EDIT
+		return // TA EDIT
 	// If not locked, handle these message types
 	switch(type)
 		if("ping")
@@ -427,4 +487,38 @@
 		payload["timeout"] = addtimer(CALLBACK(src, PROC_REF(remove_oversized_payload), payload_id), 1 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_STOPPABLE)
 
 /datum/tgui_window/proc/remove_oversized_payload(payload_id)
-	oversized_payloads -= payload_id
+	if(oversized_payloads) // TA EDIT
+		oversized_payloads -= payload_id // TA EDIT
+
+/datum/tgui_window/proc/set_mouse_macro()
+	if(QDELETED(src) || QDELETED(client) || mouse_event_macro_set) // TA EDIT
+		return
+
+	for(var/mouseMacro in byondToTguiEventMap)
+		var/command_template = ".output CONTROL PAYLOAD"
+		var/event_message = TGUI_CREATE_MESSAGE(byondToTguiEventMap[mouseMacro], null)
+		var/target_control = is_browser \
+			? "[id]:update" \
+			: "[id].browser:update"
+		var/with_id = replacetext(command_template, "CONTROL", target_control)
+		var/full_command = replacetext(with_id, "PAYLOAD", event_message)
+
+		for(var/macro_set in mouse_macro_sets)
+			var/list/params = list()
+			params["parent"] = macro_set
+			params["name"] = mouseMacro
+			params["command"] = full_command
+
+			if(QDELETED(src) || QDELETED(client)) // TA EDIT
+				return // TA EDIT
+			winset(client, "[macro_set][mouseMacro]Window[id]Macro", params)
+	if(!QDELETED(src) && !QDELETED(client)) // TA EDIT
+		mouse_event_macro_set = TRUE // TA EDIT
+
+/datum/tgui_window/proc/remove_mouse_macro()
+	if(!mouse_event_macro_set)
+		stack_trace("Unsetting mouse macro on tgui window that has none")
+	for(var/mouseMacro in byondToTguiEventMap)
+		for(var/macro_set in mouse_macro_sets)
+			winset(client, null, "[macro_set][mouseMacro]Window[id]Macro.parent=null")
+	mouse_event_macro_set = FALSE

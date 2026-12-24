@@ -38,6 +38,11 @@
 		is_high_tier = TRUE
 	// skill happens as per normal
 	human_target.check_for_injuries(user)
+	var/list/missing_organs = human_target.get_missing_organs()
+	if(length(missing_organs))
+		to_chat(user, span_boldwarning("Missing organs: [english_list(missing_organs)]."))
+	else
+		to_chat(user, span_notice("No missing organs detected."))
 	//but from here on out, is where the magic happens...
 	//anyway starting from something that diagnosis will now make -very clear- is when someone is rotting to death and needs immediate care, behold:
 	if(human_target.has_status_effect(/datum/status_effect/zombie_infection))
@@ -348,7 +353,7 @@
 				limb.skeletonized = FALSE
 		human_target.update_body()
 	else
-		to_chat(user, span_warning("No bodyparts were attached."))
+		to_chat(user, span_warning("No body parts were attached."))
 
 	return TRUE
 
@@ -359,7 +364,7 @@
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "infestation0"
 	releasedrain = 50
-	chargetime = 1 SECONDS
+	chargetime = 10
 	recharge_time = 20 SECONDS
 	range = 8
 	warnie = "spellwarning"
@@ -409,8 +414,6 @@
 		M.visible_message(span_warning("[M] is surrounded by a cloud of pestilent vermin!"), span_notice("You surround [M] in a cloud of pestilent vermin!"))
 		M.apply_status_effect(/datum/status_effect/buff/infestation/) //apply debuff
 		SEND_SIGNAL(src, COMSIG_INFESTATION_CHARGE_ADD, 10)
-		if(!M.mind)
-			M.visible_message(span_necrosis("The infestation contaminates [M] with a rapidly spreading disease."))
 		return TRUE
 	if(SSchimeric_tech.get_node_status("INFESTATION_ROT_SNACKS") && istype(target, /obj/item/reagent_containers/food/snacks))
 		var/obj/item/reagent_containers/food/snacks/snack = target
@@ -443,7 +446,7 @@
 		if(rotted_count <= 1)
 			snack.visible_message(span_warning("[snack] is swarmed by vermin and rapidly rots!"))
 		else
-			snack.visible_message(span_warning("Some food is swarmed by vermin and rapidly rots!"))
+			snack.visible_message(span_warning("some food is swarmed by vermin and rapidly rots!"))
 		SEND_SIGNAL(src, COMSIG_INFESTATION_CHARGE_ADD, total_charge)
 		return TRUE
 	revert_cast()
@@ -455,9 +458,11 @@
 	duration = 10 SECONDS
 	effectedstats = list(STATKEY_CON = -2)
 	var/static/mutable_appearance/rotten = mutable_appearance('icons/roguetown/mob/rotten.dmi', "rotten")
+	// TA ADDITION START
 	var/extended_duration = FALSE
 	var/next_spread = 0 // see I learned my lesson! :>
 	var/death_burst_done = FALSE
+	// TA ADDITION END
 
 /datum/status_effect/buff/infestation/on_apply()
 	if(owner.stat == DEAD)
@@ -468,21 +473,26 @@
 	target.Jitter(20)
 	target.add_overlay(rotten)
 	target.update_vision_cone()
+	// TA ADDITION START
 	if(!target.mind)
 		target.change_stat(STATKEY_SPD, -5) // rot take them
 	next_spread = world.time + 5 SECONDS
+	// TA ADDITION END
 
 /datum/status_effect/buff/infestation/on_remove()
 	var/mob/living/target = owner
 	target.cut_overlay(rotten)
 	target.update_vision_cone()
+	// TA ADDITION START
 	if(!target.mind)
 		target.change_stat(STATKEY_SPD, 5) // rot take them
+	// TA ADDITION END
 	. = ..()
 
 /datum/status_effect/buff/infestation/tick()
 	var/mob/living/target = owner
-	var/mob/living/carbon/C = target
+	var/mob/living/carbon/M = target
+	// TA ADDITION START
 	if(!extended_duration && !target.mind) // 30 seconds on npc so we don't need to worry too much about upkeep and can focus on healing friends
 		duration += 20 SECONDS
 		extended_duration = TRUE
@@ -504,12 +514,12 @@
 				if(istype(T))
 					T.pollute_turf(/datum/pollutant/rot, 5)
 
-				for(var/mob/living/carbon/M in range(2, target))
-					if(M == target || M.has_status_effect(/datum/status_effect/buff/infestation) || M.mind)
+				for(var/mob/living/carbon/C in range(2, target))
+					if(C == target || C.has_status_effect(/datum/status_effect/buff/infestation) || C.mind)
 						continue
 					if(!HAS_TRAIT(target,TRAIT_NOBREATH) && !target.mind)
-						M.visible_message(span_necrosis("[M] is engulfed by a cloud of pestilence!"), span_danger("The infestation spreads to me!"))
-						M.apply_status_effect(/datum/status_effect/buff/infestation)
+						C.visible_message(span_necrosis("[C] is engulfed by a cloud of pestilence!"), span_danger("The infestation spreads to me!"))
+						C.apply_status_effect(/datum/status_effect/buff/infestation)
 
 		if(target.stat == DEAD && !death_burst_done)
 			death_burst_done = TRUE
@@ -518,16 +528,18 @@
 			if(istype(DT))
 				DT.pollute_turf(/datum/pollutant/rot, 15)
 
-			for(var/mob/living/carbon/M in range(5, target))
-				if(M == target)
+			for(var/mob/living/carbon/C in range(5, target))
+				if(C == target)
 					continue
-				if(M.has_status_effect(/datum/status_effect/buff/infestation))
+				if(C.has_status_effect(/datum/status_effect/buff/infestation))
 					continue
-				if(!HAS_TRAIT(M,TRAIT_NOBREATH) && !M.mind)
-					M.visible_message(span_necrosis("[target] is contaminated by [M]!"), span_danger("The plague-ridden miasma descends upon me!"))
-					M.apply_status_effect(/datum/status_effect/buff/infestation)
+				if(!HAS_TRAIT(C,TRAIT_NOBREATH) && !C.mind)
+					C.visible_message(span_necrosis("[target] is contaminated by [C]!"), span_danger("The plague-ridden miasma descends upon me!"))
+					C.apply_status_effect(/datum/status_effect/buff/infestation)
 	else // i mean at least we got pestilent blade or something idk
 		target.adjustBruteLoss(2)
+	// TA ADDITION END
+	// TA REMOVAL - ORIGINAL: target.adjustBruteLoss(2)
 	var/prompt = pick(1,2,3)
 	var/message = pick(
 		"Ticks on my skin start to engorge with blood!",
@@ -547,8 +559,8 @@
 		"Lice suck my blood!",
 		"Crickets chirp in my ears!",
 		"Earwigs crawl into my ears!")
-	if(prompt == 1 && iscarbon(C))
-		C.add_nausea(pick(10,20))
+	if(prompt == 1 && iscarbon(M))
+		M.add_nausea(pick(10,20))
 		to_chat(target, span_warning(message))
 
 /atom/movable/screen/alert/status_effect/buff/infestation
@@ -559,7 +571,7 @@
 // Cure rot
 /obj/effect/proc_holder/spell/invoked/cure_rot
 	name = "Cure Rot"
-	desc = "Invoke Pestras will though a Psycross to cast out rot from people or regrow their flesh."
+	desc = "Invoke Pestra's will though a Psycross to cast out rot from people or regrow their flesh."
 	overlay_icon = 'icons/mob/actions/pestraspells.dmi'
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "rot"
@@ -583,7 +595,7 @@
 	var/is_lethal = TRUE
 
 /obj/effect/proc_holder/spell/invoked/cure_rot/priest
-	desc = "Burn out the rot by Astratas will."
+	desc = "Burn out the rot by Astrata's will."
 	is_lethal = FALSE
 
 /obj/effect/proc_holder/spell/invoked/cure_rot/cast(list/targets, mob/living/user)
@@ -747,12 +759,12 @@
 			target.visible_message(span_info("[target] stirs for a moment, the miracle dissipates."), span_blue("A dull warmth swells in your heart, only to fade as quickly as it arrived."))
 			playsound(target, 'sound/magic/PSY.ogg', 100, FALSE, -1)
 			user.playsound_local(user, 'sound/magic/PSY.ogg', 100, FALSE, -1)
-			return FALSE
+			return TRUE
 		if(HAS_TRAIT(target, TRAIT_UNFORGIVABLE)) //Vhelsynites aren't affected
 			target.visible_message(span_info("[target] stirs for a moment, the miracle dissipates."), span_blue("A dull warmth passes through your hollow husk of a body, only to fade as quickly as it arrived."))
 			playsound(target, 'sound/magic/PSY.ogg', 100, FALSE, -1)
 			user.playsound_local(user, 'sound/magic/PSY.ogg', 100, FALSE, -1)
-			return FALSE
+			return TRUE
 		// Keep in mind this is 7.5 per tick with fortify!
 		// Double the power of miracle
 		var/healing = 5
@@ -806,7 +818,7 @@
 	. = ..()
 	if(isliving(targets[1]))
 		var/mob/living/target = targets[1]
-		target.visible_message(span_info("An ethereal, mushroom infested arm carresses [target]!"), span_notice("I feel a caring touch!"))
+		target.visible_message(span_info("An ethereal, mushroom infested arm caresses [target]!"), span_notice("I feel a caring touch!"))
 		target.apply_status_effect(/datum/status_effect/buff/divine_rebirth_healing)
 		SEND_SIGNAL(user, COMSIG_DIVINE_REBIRTH_CAST, target)
 		return TRUE

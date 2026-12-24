@@ -2,7 +2,7 @@
 	id = REALM_AAVNR
 	name = "Aavnr"
 	roll_weight = TRADE_REALM_WEIGHT_NEIGHBOR
-	demanded_categories = list(NAVIGATOR_BUCKET_WEAPONS, NAVIGATOR_BUCKET_ARMOR_LIGHT, NAVIGATOR_BUCKET_SEAFOOD, NAVIGATOR_BUCKET_POTTERY, NAVIGATOR_BUCKET_VALUABLES_LOOTED, NAVIGATOR_BUCKET_TOOLS, NAVIGATOR_BUCKET_MISCELLANEOUS)
+	demanded_categories = list(NAVIGATOR_BUCKET_WEAPONS, NAVIGATOR_BUCKET_ARMOR_FABRIC, NAVIGATOR_BUCKET_SEAFOOD, NAVIGATOR_BUCKET_POTTERY, NAVIGATOR_BUCKET_VALUABLES_LOOTED, NAVIGATOR_BUCKET_TOOLS, NAVIGATOR_BUCKET_MISCELLANEOUS)
 	ship_name_words = list(
 		"Yarlsnik", "Koprivka", "Diethelm", "Tomorzh", "Khairin",
 		"Wardenpact", "Hetman", "Saiga", "Bloodaxe", "Ironmask",
@@ -46,6 +46,7 @@
 		list("good" = TRADE_GOOD_SILK, "qty_min" = BULK_QTY_MEDIUM_MIN, "qty_max" = BULK_QTY_MEDIUM_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_GEMERALD, "qty_min" = BULK_QTY_TINY_MIN, "qty_max" = BULK_QTY_TINY_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_WOOD, "qty_min" = BULK_QTY_LARGE_MIN, "qty_max" = BULK_QTY_LARGE_MAX, "price_mod" = BULK_PRICE_PREMIUM, "always" = TRUE),
+		list("good" = TRADE_GOOD_PLANK, "qty_min" = BULK_QTY_SMALL_MIN, "qty_max" = BULK_QTY_SMALL_MAX, "price_mod" = BULK_PRICE_PREMIUM),
 		list("good" = TRADE_GOOD_CURED_LEATHER, "qty_min" = BULK_QTY_LARGE_MIN, "qty_max" = BULK_QTY_LARGE_MAX, "price_mod" = BULK_PRICE_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_LEMON, "qty_min" = BULK_QTY_SMALL_MIN, "qty_max" = BULK_QTY_SMALL_MAX, "price_mod" = BULK_PRICE_DESPERATE),
 		list("good" = TRADE_GOOD_TANGERINE, "qty_min" = BULK_QTY_SMALL_MIN, "qty_max" = BULK_QTY_SMALL_MAX, "price_mod" = BULK_PRICE_DESPERATE),
@@ -90,13 +91,33 @@
 		/datum/supply_pack/rogue/aavnr/freifechter_kit,
 		/datum/supply_pack/rogue/aavnr/saiga_sausage,
 		/datum/supply_pack/rogue/aavnr/coppiette,
-		/datum/supply_pack/rogue/alcohol/avarmead,
-		/datum/supply_pack/rogue/alcohol/avarrice,
+		/datum/supply_pack/rogue/aavnr/fogbeast_mare,
+		/datum/supply_pack/rogue/aavnr/fogbeast_stallion,
+		/datum/supply_pack/rogue/alcohol/aavnrmead,
+		/datum/supply_pack/rogue/alcohol/aavnrrice,
 		/datum/supply_pack/rogue/alcohol/saigamilk,
 	)
 	hail_lines = list(
 		"Finest hides and fur from Aavnr! Saiga sausages and cheese!",
-		"I need an acolyte at the dock as soon as we anchor. I took on a Freifechter who kept preaching about Psydon to my crew and my half-orc passengers, until a fight broke out between them. He held off eight of my crewmen and the orcs, stabbing all of them in the feet and hands, until one of my men shot him in the guts with a crossbow. Now I have four fewer barrels of whiskey to sell, and four bodies in them. Please, make haste.",
-		"You ought to build more lighthouses along the Bleakisles. I nearly ran my ship aground on the isles, and I saw at least two ships wrecked last night. Necra's fog, they say.",
-		"I come seeking the finest Azurian silk, the most precious gemeralds, and the freshest lemons. I have even brought a few barrels of fermented saiga milk - Arkhi, as we call it. I am told a lot of your men at arms are from my homeland, and they have a taste for it."
+
+		"Send an acolyte when we anchor! \
+		I took on a Freifechter who kept preaching about Psydon to my passengers and crew \
+		until a fight broke out between them. He held off eight of them with blows to the hands-and-feet until a bolt ran through his guts. \
+		Now I've got four whiskey barrels with bodies in them. MAKE HASTE!",
+
+		"You ought to build more lighthouses along the Bleakisles! I saw two ships aground on the way here, mine almost joined them! Necra's fog, \
+		they say.",
+
+		"I come seeking the finest Azurian silk, the most precious gemeralds, and the freshest lemons. I have even brought a \
+		few barrels of fermented saiga milk - Arkhi, as we call it. I am told a lot of your men at arms are from my homeland, \
+		and they have a taste for it.",
+
+		"FACTOR! Summon the armsmen! I hear many of them are from my homeland! Give them a taste of our Arakhi! It's been a while since any \
+		of them had any fermented saiga milk, eh?",
+
+		"Bring us SILKS, GEMERALDS, and your LEMONS! Tangerines, too! Half the crew are bleeding from the gums!",
+
+		"Saltwirk's factor sends her greetings!",
+
+		"Have any zarum for our menne at home?",
 	)

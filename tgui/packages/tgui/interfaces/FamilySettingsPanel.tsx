@@ -18,6 +18,7 @@ type Option<T extends string | number> = {
   value: T;
   label: string;
   icon?: string;
+  tooltip?: string;
 };
 
 type FamilySettingsData = {
@@ -31,6 +32,8 @@ type FamilySettingsData = {
   polygamyMode?: PolygamyMode;
   desiredRelativeRole?: RelativeRole;
   allowLowStatusMarriage?: number;
+  allowCrossEstateMarriage?: number;
+  crossEstateMarriageLocked?: number;
   allowRelativesInFamily?: number;
   knowYourFate?: number;
   fatherName?: string;
@@ -94,10 +97,30 @@ const ANATOMY_OPTIONS: Option<AnatomyPref>[] = [
 ];
 
 const POLYGAMY_OPTIONS: Option<PolygamyMode>[] = [
-  { value: 0, label: 'Моногамия' },
-  { value: 1, label: 'Несколько супругов' },
-  { value: 2, label: 'Быть вторым супругом' },
-  { value: 3, label: 'Обе опции' },
+  {
+    value: 0,
+    label: 'Моногамия',
+    tooltip:
+      'Один супруг, если лор не разрешает больше. Вы не соглашаетесь на других супругов у партнера.',
+  },
+  {
+    value: 1,
+    label: 'Несколько супругов',
+    tooltip:
+      'Вы можете иметь несколько супругов, но только с их согласия. Партнер не может иметь других супругов.',
+  },
+  {
+    value: 2,
+    label: 'Дополнительный супруг',
+    tooltip:
+      'Вы согласны на других супругов у партнера, даже если вы его первый супруг. Сами можете иметь нескольких только при лорном разрешении.',
+  },
+  {
+    value: 3,
+    label: 'Обе опции',
+    tooltip:
+      'Вы можете иметь нескольких супругов с их согласия и разрешаете партнеру иметь других супругов.',
+  },
 ];
 
 const RELATIVE_ROLE_OPTIONS: Option<RelativeRole>[] = [
@@ -157,6 +180,7 @@ function SelectField<T extends string | number>(props: SelectFieldProps<T>) {
           className="FamilySettingsPanel__select-control"
           role="button"
           tabIndex={disabled ? -1 : 0}
+          title={options.find((opt) => opt.value === value)?.tooltip}
           onClick={() => !disabled && setOpen((v) => !v)}>
           <span className="FamilySettingsPanel__field-icon">
             <Icon name={icon} />
@@ -179,6 +203,7 @@ function SelectField<T extends string | number>(props: SelectFieldProps<T>) {
                 <div
                   key={String(opt.value)}
                   className={optCls}
+                  title={opt.tooltip}
                   onClick={() => {
                     onChange(opt.value);
                     setOpen(false);
@@ -487,6 +512,8 @@ export const FamilySettingsPanel = () => {
   const [allowLowStatusMarriage, setAllowLowStatusMarriage] = useState<number>(
     () => settings?.allowLowStatusMarriage ?? 0,
   );
+  const [allowCrossEstateMarriage, setAllowCrossEstateMarriage] =
+    useState<number>(() => settings?.allowCrossEstateMarriage ?? 0);
   const [allowRelativesInFamily, setAllowRelativesInFamily] = useState<number>(
     () => settings?.allowRelativesInFamily ?? 1,
   );
@@ -577,6 +604,7 @@ export const FamilySettingsPanel = () => {
     setPolygamyMode(settings.polygamyMode ?? 0);
     setDesiredRelativeRole(settings.desiredRelativeRole ?? 0);
     setAllowLowStatusMarriage(settings.allowLowStatusMarriage ?? 0);
+    setAllowCrossEstateMarriage(settings.allowCrossEstateMarriage ?? 0);
     setAllowRelativesInFamily(settings.allowRelativesInFamily ?? 1);
     setKnowYourFate(settings.knowYourFate ?? 0);
     setFatherName(settings.fatherName ?? '');
@@ -633,6 +661,7 @@ export const FamilySettingsPanel = () => {
     setPolygamyMode(0);
     setDesiredRelativeRole(0);
     setAllowLowStatusMarriage(0);
+    setAllowCrossEstateMarriage(0);
     setAllowRelativesInFamily(1);
     setKnowYourFate(0);
     setFatherName('');
@@ -658,6 +687,7 @@ export const FamilySettingsPanel = () => {
     setPolygamyMode(settings.polygamyMode ?? 0);
     setDesiredRelativeRole(settings.desiredRelativeRole ?? 0);
     setAllowLowStatusMarriage(settings.allowLowStatusMarriage ?? 0);
+    setAllowCrossEstateMarriage(settings.allowCrossEstateMarriage ?? 0);
     setAllowRelativesInFamily(settings.allowRelativesInFamily ?? 1);
     setKnowYourFate(settings.knowYourFate ?? 0);
     setFatherName(settings.fatherName ?? '');
@@ -683,6 +713,7 @@ export const FamilySettingsPanel = () => {
       polygamyMode,
       desiredRelativeRole: savedDesiredRelativeRole,
       allowLowStatusMarriage,
+      allowCrossEstateMarriage,
       allowRelativesInFamily,
       knowYourFate,
       fatherName,
@@ -959,6 +990,19 @@ export const FamilySettingsPanel = () => {
                           )
                         }
                       />
+                      {!settings?.crossEstateMarriageLocked && (
+                        <CheckboxRow
+                          icon="people-roof"
+                          label="Разрешить семью вне дворянского сословия"
+                          tooltip="Для дворян вне дворцовых ролей: разрешить подбор супругов, детей, родителей и остальных родственников из простолюдинов. Для дворцовых дворян и членов правящего дома настройка не действует."
+                          checked={allowCrossEstateMarriage === 1}
+                          onToggle={() =>
+                            setAllowCrossEstateMarriage(
+                              allowCrossEstateMarriage === 1 ? 0 : 1,
+                            )
+                          }
+                        />
+                      )}
                       <CheckboxRow
                         icon="people-roof"
                         label="Разрешить родственников в семье"

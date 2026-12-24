@@ -184,9 +184,6 @@
 				if(M.mind)	//No clickcd if we're grabbing a mindless mob, just frag the stupid AI
 					L.changeNext_move(clickcd)
 				M.changeNext_move(CLICK_CD_HEAVY)
-	if(istype(AM, /mob/living/simple_animal))
-		var/mob/living/simple_animal/simple_animal = AM
-		simple_animal.toggle_ai(AI_ON)
 	return TRUE
 
 /atom/movable/proc/stop_pulling(forced = TRUE)
@@ -220,7 +217,13 @@
 	if(A == loc && pulling.density)
 		return FALSE
 	var/move_dir = get_dir(pulling.loc, A)
-	pulling.Move(get_step(pulling.loc, move_dir), move_dir, glide_size)
+	var/atom/movable/pullee = pulling // TA EDIT START
+	var/mob/living/previous_water_dragged_by = pullee.water_dragged_by
+	if(isliving(src) && isliving(pullee))
+		pullee.water_dragged_by = src
+	pullee.Move(get_step(pullee.loc, move_dir), move_dir, glide_size)
+	if(!QDELETED(pullee))
+		pullee.water_dragged_by = previous_water_dragged_by // TA EDIT END
 	return TRUE
 
 /mob/living/Move_Pulled(atom/A)
@@ -264,6 +267,9 @@
 	if(!newloc || newloc == loc)
 		return
 
+	// A mid-movement... movement... occured, resolve that first.
+	RESOLVE_ACTIVE_MOVEMENT
+
 	if(!direct)
 		direct = get_dir(src, newloc)
 	if(!nodirchange && !throwing)
@@ -282,6 +288,8 @@
 	var/atom/oldloc = loc
 	var/area/oldarea = get_area(oldloc)
 	var/area/newarea = get_area(newloc)
+
+	SET_ACTIVE_MOVEMENT(oldloc, direct, FALSE, null)
 	loc = newloc
 	. = TRUE
 	if(oldloc)
@@ -300,11 +308,14 @@
 	if(oldarea != newarea)
 		newarea.Entered(src, oldloc)
 
-	for(var/i in loc)
-		if(i == src) // Multi tile objects
-			continue
-		var/atom/movable/thing = i
-		thing.Crossed(src)
+	if(loc == newloc)
+		for(var/i in loc)
+			if(i == src) // Multi tile objects
+				continue
+			var/atom/movable/thing = i
+			thing.Crossed(src)
+
+	RESOLVE_ACTIVE_MOVEMENT
 
 ////////////////////////////////////////
 
@@ -395,7 +406,8 @@
 		return
 
 	if(.)
-		Moved(oldloc, direct)
+		if(has_buckled_mobs() && !handle_buckled_mob_movement(loc, direct, glide_size_override)) //movement failed due to buckled mob(s)
+			return FALSE
 	if(. && pulled && pulledby == pulled && pulled.cmode && pulled.grab_state < GRAB_AGGRESSIVE) //NICHE case of being in a first tier grab state.
 		if(!pulledby || QDELETED(pulledby))
 			return
@@ -428,6 +440,8 @@
 					pullee.Move(T, get_dir(pullee, T), glide_size)
 				else
 					pullee.forceMove(T)
+					if(!QDELETED(pullee) && isliving(pullee) && grab_state >= GRAB_AGGRESSIVE)
+						pullee.set_glide_size(glide_size)
 				if(pullee && !QDELETED(pullee))
 					pullee.moving_from_pull = null
 			check_pulling()
@@ -441,8 +455,6 @@
 	last_move = direct
 	if(!nodirchange && !throwing)
 		setDir(direction_to_move)
-	if(. && has_buckled_mobs() && !handle_buckled_mob_movement(loc,direct, glide_size_override)) //movement failed due to buckled mob(s)
-		return FALSE
 
 //Called after a successful Move(). By this point, we've already moved
 /atom/movable/proc/Moved(atom/OldLoc, Dir, Forced = FALSE)
@@ -458,7 +470,8 @@
 			|| GET_SPATIAL_INDEX(old_turf.y) != GET_SPATIAL_INDEX(new_turf.y)))
 
 			SSspatial_grid.exit_cell(src, old_turf)
-			SSspatial_grid.enter_cell(src, new_turf)
+			if(!QDELING(src))
+				SSspatial_grid.enter_cell(src, new_turf)
 
 		else if(old_turf && !new_turf)
 			SSspatial_grid.exit_cell(src, old_turf)
@@ -576,7 +589,6 @@
 					continue
 				AM.Crossed(src, oldloc)
 
-		Moved(oldloc, NONE, TRUE)
 		. = TRUE
 
 	//If no destination, move the atom into nullspace (don't do this unless you know what you're doing)
@@ -587,7 +599,6 @@
 			oldloc.Exited(src, null)
 			if(old_area)
 				old_area.Exited(src, null)
-			Moved(oldloc, NONE, TRUE)
 		loc = null
 	RESOLVE_ACTIVE_MOVEMENT
 
@@ -700,16 +711,15 @@
 		if(TT.target_turf.z > curloc.z)
 			var/turf/above = get_step_multiz(curloc, UP)
 			if(istype(above, /turf/open/transparent/openspace))
+				if(isitem(src) && thrower)
+					TT.zcross_rise(above, spin)
+					return
 				forceMove(above)
-	spin = FALSE
-	if(spin)
-		SpinAnimation(5, 1)
-
-	SEND_SIGNAL(src, COMSIG_MOVABLE_POST_THROW, TT, spin)
-	SSthrowing.processing[src] = TT
-	if (SSthrowing.state == SS_PAUSED && length(SSthrowing.currentrun))
-		SSthrowing.currentrun[src] = TT
-	TT.tick()
+		else if(TT.target_turf.z < curloc.z && isitem(src) && thrower)
+			var/turf/hole = locate(TT.target_turf.x, TT.target_turf.y, curloc.z)
+			if(istype(hole, /turf/open/transparent/openspace))
+				TT.target_turf = hole
+	TT.launch(spin)
 
 /atom/movable/proc/handle_buckled_mob_movement(newloc, direct, glide_size_override)
 	if(!has_buckled_mobs())
@@ -1004,6 +1014,15 @@ GLOBAL_VAR_INIT(pixel_diff_time, 1)
 	if(wiggle)
 		wiggle(A)
 
+/atom/movable/proc/do_attack_animation_at(atom/A, visual_effect_icon, wiggle = TRUE, datum/intent/used_intent)
+	var/newdir = get_dir(src, A)
+	var/obj/effect/temp_visual/dir_setting/attack_effect/atk = new(get_turf(A), newdir)
+	atk.icon_state = visual_effect_icon
+	atk.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	atk.layer = ABOVE_MOB_LAYER
+	if(wiggle)
+		wiggle(A)
+
 ///Bit of a shoddy copy paste specifically for more static swingdelays
 /atom/movable/proc/draw_swingdelay(atom/A, visual_effect_icon, delay)
 	var/newdir = get_dir(src, A)
@@ -1186,6 +1205,8 @@ GLOBAL_VAR_INIT(pixel_diff_time, 1)
 
 /obj/item/proc/do_pickup_animation(atom/target)
 	set waitfor = FALSE
+	if(item_flags & INHANDS_INVISIBLE)
+		return
 	if(!istype(loc, /turf))
 		return
 	var/image/I = image(icon = src, loc = loc, layer = layer + 0.1)

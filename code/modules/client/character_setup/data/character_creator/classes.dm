@@ -59,7 +59,7 @@
 		data["unavailable_details"] = "\[IN [(available_in_days)] DAYS\]"
 		return data
 	#ifdef USES_PQ
-	if(!isnull(job.min_pq) && (get_playerquality(user.ckey) < job.min_pq))
+	if(job.below_min_pq(user.ckey))
 		data["unavailable"] = JOB_UNAVAILABLE_PQ
 		data["unavailable_details"] = "(Min PQ: [job.min_pq])"
 		return data
@@ -68,51 +68,15 @@
 		data["unavailable"] = JOB_UNAVAILABLE_PQ
 		data["unavailable_details"] = "(Max PQ: [job.max_pq])"
 		return data
-	if(length(job.virtue_restrictions) && length(job.vice_restrictions))
-		var/list/restricted_list = list()
-		if(character_prefs.virtue.type in job.virtue_restrictions)
-			restricted_list.Add(character_prefs.virtue.name)
-		if(character_prefs.virtuetwo?.type in job.virtue_restrictions)
-			restricted_list.Add(character_prefs.virtuetwo.name)
-		for(var/cf_type in character_prefs.charflaws)
-			if(cf_type in job.vice_restrictions)
-				var/datum/charflaw/cf = GLOB.character_flaws_singletons[cf_type]
-				restricted_list.Add(cf.name)
-		if(length(restricted_list))
-			var/restrict_text = english_list(restricted_list)
-			data["unavailable"] = JOB_UNAVAILABLE_VIRTUESVICE
-			data["unavailable_details"] = "(Disallowed by Virtues / Vice: [restrict_text])"
-			return data
-	if(length(job.virtue_restrictions))
-		var/list/restricted_list = list()
-		if(character_prefs.virtue.type in job.virtue_restrictions)
-			restricted_list.Add(character_prefs.virtue.name)
-		if(character_prefs.virtuetwo?.type in job.virtue_restrictions)
-			restricted_list.Add(character_prefs.virtuetwo.name)
-		if(length(restricted_list))
-			var/restrict_text = english_list(restricted_list)
-			data["unavailable"] = JOB_UNAVAILABLE_VIRTUESVICE
-			data["unavailable_details"] = "(Disallowed by Virtue: [restrict_text])"
-			return data
-	if(length(job.vice_restrictions))
-		var/list/restricted_list = list()
-		for(var/cf_type in character_prefs.charflaws)
-			if(cf_type in job.vice_restrictions)
-				var/datum/charflaw/cf = GLOB.character_flaws_singletons[cf_type]
-				restricted_list.Add(cf.name)
-		if(length(restricted_list))
-			var/restrict_text = english_list(restricted_list)
-			data["unavailable"] = JOB_UNAVAILABLE_VIRTUESVICE
-			data["unavailable_details"] = "(Disallowed by Vice: [restrict_text])"
-			return data
-	if(!job.validate_prefs_for_job(character_prefs))
+	var/virtue_vice_details = job.get_unavailable_details(JOB_UNAVAILABLE_VIRTUESVICE, character_prefs) // TA EDIT
+	if(virtue_vice_details)
+		data["unavailable"] = JOB_UNAVAILABLE_VIRTUESVICE
+		data["unavailable_details"] = virtue_vice_details
+		return data
+	if(!job.validate_prefs_for_job(character_prefs)) // TA EDIT START
 		data["unavailable"] = JOB_UNAVAILABLE_GENERIC
 		data["unavailable_details"] = "(Selected character is ineligible)"
-		return data
-	if(job.prefs_all_subclasses_restricted(user.client))
-		data["unavailable"] = JOB_UNAVAILABLE_VIRTUESVICE
-		data["unavailable_details"] = "(Disallowed by Subclass Virtues/Vice)"
-		return data
+		return data // TA EDIT END
 	var/job_unavailable = JOB_AVAILABLE
 	if(isnewplayer(parent?.mob))
 		var/mob/dead/new_player/new_player = parent.mob
@@ -123,6 +87,7 @@
 	)
 	if(!(job_unavailable in acceptable_unavailables))
 		data["unavailable"] = job_unavailable
+		data["unavailable_details"] = job.get_unavailable_details(job_unavailable, character_prefs) || ""
 		return data
 
 	return data

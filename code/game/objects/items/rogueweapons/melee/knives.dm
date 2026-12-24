@@ -125,7 +125,7 @@
 
 /obj/item/rogueweapon/huntingknife
 	force = 12
-	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust, /datum/intent/dagger/chop)
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust, /datum/intent/dagger/chop, /datum/intent/butcher)
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_MOUTH
 	name = "hunting knife"
 	desc = "A hunter's prized possession. Keep it sharp, and it might last you through the wild."
@@ -288,7 +288,7 @@
 	force = 15
 	name = "cleaver"
 	desc = "Chop, chop, chop!"
-	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/cleaver)
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/cleaver, /datum/intent/butcher)
 	icon_state = "cleaver"
 	icon = 'icons/roguetown/weapons/daggers32.dmi'
 	parrysound = list('sound/combat/parry/bladed/bladedmedium (1).ogg','sound/combat/parry/bladed/bladedmedium (2).ogg','sound/combat/parry/bladed/bladedmedium (3).ogg')
@@ -306,7 +306,7 @@
 	force = 15
 	name = "chef's knife"
 	desc = "Keep it in the kitchen!"
-	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/cleaver, /datum/intent/dagger/thrust)
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/cleaver, /datum/intent/dagger/thrust, /datum/intent/butcher)
 	icon_state = "chefsknife"
 	icon = 'icons/roguetown/weapons/daggers32.dmi'
 	parrysound = list('sound/combat/parry/bladed/bladedmedium (1).ogg','sound/combat/parry/bladed/bladedmedium (2).ogg','sound/combat/parry/bladed/bladedmedium (3).ogg')
@@ -321,7 +321,7 @@
 /obj/item/rogueweapon/huntingknife/chefknife/cleaver
 	name = "cleaver"
 	desc = "Chop, chop, chop!"
-	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/cleaver)
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/cleaver, /datum/intent/butcher)
 	icon_state = "cleaver"
 	parrysound = list('sound/combat/parry/bladed/bladedmedium (1).ogg','sound/combat/parry/bladed/bladedmedium (2).ogg','sound/combat/parry/bladed/bladedmedium (3).ogg')
 	swingsound = list('sound/combat/wooshes/bladed/wooshmed (1).ogg','sound/combat/wooshes/bladed/wooshmed (2).ogg','sound/combat/wooshes/bladed/wooshmed (3).ogg')
@@ -342,7 +342,7 @@
 /obj/item/rogueweapon/huntingknife/combat //>Combat knife //>Literally never seen it used in combat
 	force = 22 //Hunting knife's bigger, meaner older brother. No pick intent, so it deserves a slight damage bump.
 	name = "seax"
-	desc = "An intimidatingly large dagger, fit for both hand-to-hand combat and dae-to-dae laboring. The ancenstry of this centuries-old design runs red with Gronnic and Grenzelhoftian blood, alike."
+	desc = "An intimidatingly large dagger, fit for both hand-to-hand combat and dae-to-dae laboring. The ancestry of this centuries-old design runs red with Gronnic and Grenzelhoftian blood, alike."
 	possible_item_intents = list(/datum/intent/dagger/cut/heavy, /datum/intent/dagger/chop/cleaver, /datum/intent/dagger/sucker_punch, /datum/intent/dagger/thrust/combat)
 	icon_state = "combatknife"
 	sheathe_icon = "combatknife"
@@ -368,7 +368,7 @@
 
 /obj/item/rogueweapon/huntingknife/combat/iron
 	name = "bauernwehr"
-	desc = "The hunting knife's older brother: massive, girthsome, and legally implaceable between 'daggers' and 'shortswords'. With it, there is no tasking too laborious to overcome - and no wildebeaste too thick to hack apart."
+	desc = "The hunting knife's older brother: massive, girthsome, and legally indeterminate between 'daggers' and 'shortswords'. With it, there is no tasking too laborious to overcome - and no wildebeaste too thick to hack apart."
 	icon_state = "icombatknife"
 	sheathe_icon = "idagger"
 	wdefense = 3
@@ -377,7 +377,7 @@
 
 /obj/item/rogueweapon/huntingknife/combat/bronze
 	name = "sydearmme"
-	desc = "Wedged bronze and whittled rockwood, handfitted into the dagger's most ancient-of-ancestors. It bears marks of flintknapping along its middlewidth; a customary tradition that's purported to atune its edge to the forces of nature."
+	desc = "Wedged bronze and whittled rockwood, handfitted into the dagger's most ancient-of-ancestors. It bears marks of flintknapping along its middlewidth; a customary tradition that's purported to attune its edge to the forces of nature."
 	icon_state = "bronzedagger"
 	sheathe_icon = "bronzedagger"
 	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/bronze, /datum/intent/dagger/sucker_punch, /datum/intent/dagger/thrust/bronze)
@@ -490,7 +490,7 @@
 	throwforce = 12
 	max_integrity = 100
 	name = "parrying dagger"
-	desc = "A dagger with an enlongated crossguard, curved upwards on both ends to catch oncoming strikes."
+	desc = "A dagger with an elongated crossguard, curved upwards on both ends to catch oncoming strikes."
 	icon_state = "ddagger"
 	sheathe_icon = "idagger"
 	smeltresult = /obj/item/ingot/iron
@@ -507,12 +507,12 @@
 	color = "#bb9696"
 	smeltresult = /obj/item/ingot/aaslag
 	anvilrepair = null
-	randomize_blade_int_on_init = TRUE
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/padagger
 	name = "ancient dagger"
 	desc = "A short blade, forged from polished gilbranze. It is violence that shepherds progress, and it is progress that will free this world from mortality's chains. Zizo, Zizo, Zizo - I call upon thee; bring forth the undying, so that your works may yet be done!"
 	icon_state = "adagger"
+	sheathe_icon = "adagger"
 	smeltresult = /obj/item/ingot/aaslag
 
 /obj/item/rogueweapon/huntingknife/idagger/steel
@@ -546,7 +546,7 @@
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/stalker
 	name = "stalker dagger"
-	desc = "A wave-bladed dagger, forged in reverence to the visage of an anthraxi spider's fang. Offer a keen-eyed glance to its obsidian edge, and you might just notice the hundreds of capillary-like channels lining its surface. Sadly, heavy corrosion and dried grime have completely clogged these cruel grooves, rendering the blade incapable of holding any fresh poison."
+	desc = "A wave-bladed dagger, forged in reverence to the visage of an anthraxi spider's fang. Offer a keen-eyed glance to its obsidian edge, and you might just notice the hundreds of capillary-like channels lining its surface."
 	icon_state = "spiderdaggeralt"
 	sheathe_icon = "spiderdaggeralt"
 	smeltresult = /obj/item/ingot/drow
@@ -554,17 +554,17 @@
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/corroded
 	name = "corroded dagger"
-	desc = "A wicked deliverer of poison, serrated and notched. Curved steel cradles the knuckles, ensuring that the wielder doesn't inflict the fatal dose on themselves. </br>I can coat this dagger in most poisons, ensuring that my next strike leaves a festering surprise."
+	desc = "A wicked deliverer of poison, serrated and notched. Curved steel cradles the knuckles, ensuring that the wielder doesn't inflict the fatal dose on themselves."
 	icon_state = "pdagger"
 	sheathe_icon = "spdagger"
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/corroded/Initialize(mapload)
 	. = ..()
-	AddElement(/datum/element/tipped_item)	//Lets you tip your weapon in poison
+	AddElement(/datum/element/envenomed_blade)
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk
 	name = "stalker dirk"
-	desc = "A wave-bladed dagger, forged in reverance to the visage of an anthraxi spider's fang. Offer a keen-eyed glance to its obsidian edge, and you might just notice the hundreds of capillary-like channels lining its surface; a cruel finishing touch, soon to be understood by the sundrunk. </br>I can coat this dagger in most poisons, ensuring that my next strike leaves a festering surprise."
+	desc = "A wave-bladed dagger, forged in reverence to the visage of an anthraxi spider's fang. Offer a keen-eyed glance to its obsidian edge, and you might just notice the hundreds of capillary-like channels lining its surface; a cruel finishing touch, soon to be understood by the sundrunk."
 	icon_state = "spiderdagger"
 	sheathe_icon = "spiderdagger"
 	smeltresult = /obj/item/ingot/drow
@@ -583,13 +583,14 @@
 	max_blade_int = 300
 	embedding = list("embedded_pain_multiplier" = 1.2, "embed_chance" = 20, "embedded_fall_chance" = 0)
 	smeltresult = /obj/item/ingot/component/zizo
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/zizo/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "DAGGER")
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/rogueweapon/huntingknife/combat/graggar
 	name = "vicious seax"
@@ -601,13 +602,14 @@
 	max_blade_int = 300
 	embedding = list("embedded_pain_multiplier" = 1.2, "embed_chance" = 20, "embedded_fall_chance" = 0)
 	smeltresult = /obj/item/ingot/component/graggar
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/rogueweapon/huntingknife/combat/graggar/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_HORDE, "DAGGER")
 
 /obj/item/rogueweapon/huntingknife/combat/graggar/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_WEAPON))
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/matthios
 	name = "gilded knife"
@@ -619,13 +621,14 @@
 	max_blade_int = 300
 	embedding = list("embedded_pain_multiplier" = 1.2, "embed_chance" = 20, "embedded_fall_chance" = 0)
 	smeltresult = /obj/item/ingot/component/matthios
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/matthios/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_FREEMAN, "DAGGER")
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_WEAPON))
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/baotha
 	name = "saccharine misericorde"
@@ -637,13 +640,14 @@
 	max_blade_int = 300
 	embedding = list("embedded_pain_multiplier" = 1.2, "embed_chance" = 20, "embedded_fall_chance" = 0)
 	smeltresult = /obj/item/ingot/component/baotha
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/baotha/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_DEPRAVED, "DAGGER")
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/baotha/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_WEAPON))
 
 //
 
@@ -660,7 +664,7 @@
 	smeltresult = /obj/item/ingot/avantyne
 
 /obj/item/rogueweapon/huntingknife/idagger/avantyne/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/holysee
 	name = "eclipsum dagger"
@@ -693,7 +697,7 @@
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle/Initialize(mapload)
 	. = ..()
-	AddElement(/datum/element/tipped_item)	//Lets you tip your weapon in poison
+	AddElement(/datum/element/envenomed_blade)
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle/keeper
 	name = "plaguebringer kris"
@@ -701,7 +705,7 @@
 
 /obj/item/rogueweapon/huntingknife/idagger/dtace
 	name = "\"De Tace\""
-	desc = "The right hand of the right hand, this narrow length of steel serves as a quick solution to petty greviences."
+	desc = "The right hand of the right hand, this narrow length of steel serves as a quick solution to petty grievances."
 	icon = 'icons/roguetown/weapons/special/hand32.dmi'
 	icon_state = "sdaggerhand"
 	sheathe_icon = "sdaggerhand"
@@ -849,7 +853,7 @@
 /obj/item/rogueweapon/huntingknife/idagger/cleric
 	name = "anointed dagger"
 	desc = "A crusader's dagger, adorned with a blade of cold iron and blessed to smite evil. Though this blessed alloy lacks the strength to \
-	sunder those who bear greater curses, it nevertheless channels enough power to dispell the lesser curses of mindless fiends-and-foes."
+	sunder those who bear greater curses, it nevertheless channels enough power to dispel the lesser curses of mindless fiends-and-foes."
 	icon_state = "crusaderdagger"
 	sheathe_icon = "crusaderdagger"
 	wdefense = 5
@@ -1039,7 +1043,7 @@
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish/poopknife
 	name = "thine majesty's nitesoil-cleaver"
-	desc = "A heraldric accompaniment to the chamberpot, and the most closely-guarded secret in all of Azuria. It is said that this once belonged to the Duke's eldest ancestor, who - in a fit of constipatory labor - had unwittingly realized another use for their wave-bladed trophy. Clinging to its silvered edge is a thin layer of otherworldly ash, refusing to yield to neither soap-nor-rag."
+	desc = "A heraldic accompaniment to the chamberpot, and the most closely-guarded secret in all of Azuria. It is said that this once belonged to the Duke's eldest ancestor, who - in a fit of constipatory labor - had unwittingly realized another use for their wave-bladed trophy. Clinging to its silvered edge is a thin layer of otherworldly ash, refusing to yield to neither soap-nor-rag."
 	force = 15 //On the FIRST ROUND this was added, someone managed to kill the Vampire Lord with the Poop Knife. Reducing the force
 	max_integrity = 50 //Should render to ~100, at most. More fragile than alloyed knives. You know why.
 	max_blade_int = 333 //Exceedingly sharp. Ditto.
@@ -1048,7 +1052,7 @@
 /obj/item/rogueweapon/huntingknife/idagger/navaja
 	possible_item_intents = list(/datum/intent/dagger/thrust,/datum/intent/dagger/cut,	/datum/intent/dagger/thrust/pick)
 	name = "navaja"
-	desc = "A folding Etruscan knife valued by merchants, mercenaries and peasants for its convenience. It possesses a long hilt, allowing for a sizeable blade with good reach."
+	desc = "A folding Etruscan knife valued by merchants, mercenaries and peasants for its convenience. It possesses a long hilt, allowing for a sizable blade with good reach."
 	force = 5
 	icon_state = "navaja_c"
 	item_state = "elfdag"
@@ -1168,7 +1172,6 @@
 	color = "#bb9696"
 	force = 7
 	throwforce = 16
-	randomize_blade_int_on_init = TRUE
 
 /obj/item/rogueweapon/huntingknife/throwingknife/steel
 	name = "steel tossblade"
@@ -1269,6 +1272,19 @@
 	releasedrain = 0
 	blade_class = BCLASS_PUNCH
 
+/datum/intent/butcher
+	name = "butcher"
+	desc = "Slaughter and butcher livestock on the spot. If there's a meathook nearby, it will hook them there automatically. It will do it one animal at a time from a herd. You need Journeyman or above in Butchering to use this intent properly. Higher skill make it faster."
+	icon_state = "incarve"
+	chargetime = 0
+	noaa = TRUE
+	candodge = FALSE
+	canparry = FALSE
+	misscost = 0
+	no_attack = TRUE
+	releasedrain = 0
+	blade_class = BCLASS_CUT
+
 /obj/item/rogueweapon/huntingknife/scissors/attack(mob/living/M, mob/living/user)
 	// Check if using snip intent and targeting a human's head or skull
 	if(user.used_intent.type == /datum/intent/snip && ishuman(M))
@@ -1276,7 +1292,7 @@
 		// Check if targeting the head or skull zone
 		if(user.zone_selected == BODY_ZONE_HEAD || user.zone_selected == BODY_ZONE_PRECISE_SKULL)
 			var/list/options = list("hairstyle", "facial hairstyle")
-			var/chosen = input(user, "What would you like to style?", "Hair Styling") as null|anything in options
+			var/chosen = tgui_input_list(user, "What would you like to style?", "Hair Styling", null|options)
 			if(!chosen)
 				return
 
@@ -1288,7 +1304,7 @@
 						var/datum/sprite_accessory/hair/head/hair = new hair_type()
 						valid_hairstyles[hair.name] = hair_type
 
-					var/new_style = input(user, "Choose their hairstyle", "Hair Styling") as null|anything in valid_hairstyles
+					var/new_style = tgui_input_list(user, "Choose their hairstyle", "Hair Styling", null|valid_hairstyles)
 					if(new_style)
 						user.visible_message(span_notice("[user] begins styling [H]'s hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] hair..."))
 						if(!do_after(user, 30 SECONDS, target = H))
@@ -1321,7 +1337,7 @@
 
 								head.remove_bodypart_feature(current_hair)
 								head.add_bodypart_feature(new_hair)
-								H.update_hair()
+								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
 								user.visible_message(span_notice("[user] finishes styling [H]'s hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] hair."))
 
@@ -1335,7 +1351,7 @@
 						var/datum/sprite_accessory/hair/facial/facial = new facial_type()
 						valid_facial_hairstyles[facial.name] = facial_type
 
-					var/new_style = input(user, "Choose their facial hairstyle", "Hair Styling") as null|anything in valid_facial_hairstyles
+					var/new_style = tgui_input_list(user, "Choose their facial hairstyle", "Hair Styling", null|valid_facial_hairstyles)
 					if(new_style)
 						user.visible_message(span_notice("[user] begins styling [H]'s facial hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] facial hair..."))
 						if(!do_after(user, 60 SECONDS, target = H))
@@ -1360,7 +1376,7 @@
 
 								head.remove_bodypart_feature(current_facial)
 								head.add_bodypart_feature(new_facial)
-								H.update_hair()
+								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
 								user.visible_message(span_notice("[user] finishes styling [H]'s facial hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] facial hair."))
 			return TRUE
@@ -1369,7 +1385,7 @@
 		if(ishuman(M))
 			var/mob/living/carbon/human/H = M
 			var/list/options = list("hairstyle", "facial hairstyle")
-			var/chosen = input(user, "What would you like to style?", "Hair Styling") as null|anything in options
+			var/chosen = tgui_input_list(user, "What would you like to style?", "Hair Styling", null|options)
 			if(!chosen)
 				return
 
@@ -1381,7 +1397,7 @@
 						var/datum/sprite_accessory/hair/head/hair = new hair_type()
 						valid_hairstyles[hair.name] = hair_type
 
-					var/new_style = input(user, "Choose their hairstyle", "Hair Styling") as null|anything in valid_hairstyles
+					var/new_style = tgui_input_list(user, "Choose their hairstyle", "Hair Styling", null|valid_hairstyles)
 					if(new_style)
 						user.visible_message(span_notice("[user] begins styling [H]'s hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] hair..."))
 						if(!do_after(user, 60 SECONDS, target = H))
@@ -1414,7 +1430,7 @@
 
 								head.remove_bodypart_feature(current_hair)
 								head.add_bodypart_feature(new_hair)
-								H.update_hair()
+								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
 								user.visible_message(span_notice("[user] finishes styling [H]'s hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] hair."))
 
@@ -1428,7 +1444,7 @@
 						var/datum/sprite_accessory/hair/facial/facial = new facial_type()
 						valid_facial_hairstyles[facial.name] = facial_type
 
-					var/new_style = input(user, "Choose their facial hairstyle", "Hair Styling") as null|anything in valid_facial_hairstyles
+					var/new_style = tgui_input_list(user, "Choose their facial hairstyle", "Hair Styling", null|valid_facial_hairstyles)
 					if(new_style)
 						user.visible_message(span_notice("[user] begins styling [H]'s facial hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] facial hair..."))
 						if(!do_after(user, 60 SECONDS, target = H))
@@ -1453,7 +1469,7 @@
 
 								head.remove_bodypart_feature(current_facial)
 								head.add_bodypart_feature(new_facial)
-								H.update_hair()
+								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
 								user.visible_message(span_notice("[user] finishes styling [H]'s facial hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] facial hair."))
 			return
@@ -1469,7 +1485,8 @@
 				return
 
 			if(item.fiber_salvage) //We're getting fiber as base if fiber is present on the item
-				new /obj/item/natural/fibers(get_turf(item))
+				var/obj/item/natural/fibers/F = new(get_turf(item))
+				F.add_seals(item.get_seals())
 			if(istype(item, /obj/item/storage))
 				var/obj/item/storage/bag = item
 				bag.emptyStorage()
@@ -1484,6 +1501,7 @@
 			for(var/i = 1; i <= item.salvage_amount; i++) // We are spawning salvage result for the salvage amount minus the torn sleves!
 				var/obj/item/Sr = new item.salvage_result(get_turf(item))
 				Sr.color = item.color
+				Sr.add_seals(item.get_seals())
 			user.visible_message(span_notice("[user] salvages [item] into usable materials."))
 			playsound(item, 'sound/items/flint.ogg', 100, TRUE)
 			qdel(item)

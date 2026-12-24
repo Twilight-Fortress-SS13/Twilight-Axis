@@ -281,6 +281,14 @@
 	verbage_simple = "roll"
 	verbage = "rolls"
 
+/datum/crafting_recipe/roguetown/cooking/sigdry/blunt
+	name = "blunt - westleach"
+	result = /obj/item/clothing/mask/cigarette/rollie/blunt
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry = 2,
+		/obj/item/paper = 1,
+		)
+
 /datum/crafting_recipe/roguetown/cooking/rocknutdry
 	name = "zig - rocknut"
 	display_category = ITEM_CAT_FOODSTUFF_PRESERVED
@@ -439,7 +447,7 @@
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/grown/fruit/lemon = 1,
 		/obj/item/reagent_containers/food/snacks/sugar = 1,
-		/obj/item/ash = 1)
+		/obj/item/natural/ash = 1)
 	result = /obj/item/reagent_containers/food/snacks/rogue/lemoncoppiette
 	structurecraft = /obj/machinery/tanningrack
 	craftdiff = 1

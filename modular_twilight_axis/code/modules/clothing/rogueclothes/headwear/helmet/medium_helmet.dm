@@ -79,11 +79,12 @@
 			pic.color = get_detail_color()
 		add_overlay(pic)
 
-/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/bloodraider
-	name = "raider's helmet"
-	desc = "A darksteel helmet that doesn't obstruct the wearer's vision. Fitted with a sharp horn for the most desperate situations."
-	icon = 'modular_twilight_axis/icons/clothing/bloodraider.dmi'
-	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/bloodraider.dmi'
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/darksteel
+	name = "darksteel bascinet"
+	desc = "A darksteel bascinet that leaves the wearer's sight unobstructed, a single sharp horn swept forward from the brow. \
+	Fine strands of the dark metal are said to seek out living flesh, feeding the Queen's hunger through those who wear it."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
 	icon_state = "bloodhelmet"
 	item_state = "bloodhelmet"
 	armor_class = ARMOR_CLASS_LIGHT
@@ -91,8 +92,13 @@
 	flags_inv = HIDEEARS|HIDEFACE|HIDESNOUT|HIDEFACIALHAIR
 	unenchantable = FALSE
 	var/active_item = FALSE
+	smeltresult = /obj/item/ingot/darksteel
 
-/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/bloodraider/equipped(mob/living/user, slot)
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/darksteel/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/darksteel_rejection)
+
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/darksteel/equipped(mob/living/user, slot)
 	. = ..()
 	if(slot == SLOT_HEAD)
 		active_item = TRUE
@@ -100,10 +106,27 @@
 		to_chat(user, span_red("Unholy strands of darksteel worm into your flesh as the visor chitters. Her symbiotic malice tightens your jaw with predatory intent.."))
 	return
 
-/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/bloodraider/dropped(mob/living/user)
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/darksteel/dropped(mob/living/user)
 	..()
 	if(!active_item)
 		return
 	active_item = FALSE
 	REMOVE_TRAIT(user, TRAIT_BITERHELM, TRAIT_GENERIC)
 	to_chat(user, span_red("..and like that, the darksteel strands recede back into the helmet. Her oppressive grip releases your jaw, leaving a cold, hollow ache."))
+
+/obj/item/clothing/head/roguetown/helmet/sallet/hussarhelm
+	name = "hussar's steel szyszak"
+	desc = "A brand new kind of helmet based on Ranesheni çiçeks, fitted with a sliding nasal protector, cheekpieces, and a neck guard. This ornate szyszak was made from high-quality Vyšvou steel, clearly intended for the Potentate's own cavalrymen."
+	body_parts_covered = HEAD|EARS|HAIR|NECK|NOSE //Notice how it doesn't protect eyes!!!
+	max_integrity = ARMOR_INT_HELMET_STEEL
+	icon_state = "hussarhelm"
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/head.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/head.dmi'
+
+/obj/item/clothing/head/roguetown/helmet/kettle/republican
+	name = "republican kettle hat"
+	desc = "A kettle helmet covered with a traditional hat straight from Heartfelt"
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/head.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/head.dmi'
+	icon_state = "republicanhat"
+	item_state = "republicanhat"

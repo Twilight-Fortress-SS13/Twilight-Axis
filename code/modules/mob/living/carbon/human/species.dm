@@ -69,6 +69,10 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	var/limbs_id		//this is used if you want to use a different species limb sprites. Mainly used for angels as they look like humans.
 	var/clothes_id //id for clothes
 	var/name	// this is the fluff name. these will be left generic (such as 'Lizardperson' for the lizard race) so servers can change them to whatever
+	/// Cosmetic race titles available in character creation.
+	var/list/race_titles
+	/// Selected cosmetic title for this particular body.
+	var/race_title
 	var/desc
 	var/desc_title
 	var/list/mechanics_explanations // if this species has unique mechanics, explain each of them here. try to keep separate mechanics separated as individual list items
@@ -413,7 +417,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 //Called when cloning, copies some vars that should be kept
 /datum/species/proc/copy_properties_from(datum/species/old_species)
-	return
+	race_title = sanitize_inlist_no_pick(old_species.race_title, race_titles, null)
 
 //Please override this locally if you want to define when what species qualifies for what rank if human authority is enforced.
 /datum/species/proc/qualifies_for_rank(rank, list/features)
@@ -522,6 +526,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			var/datum/organ_dna/new_dna = neworgan.create_organ_dna()
 			C.dna.organ_dna[slot] = new_dna
 
+	C.update_body()
+
 /datum/species/proc/random_character(mob/living/carbon/human/H)
 	H.real_name = random_name(H.gender,1)
 //	H.age = pick(possible_ages)
@@ -539,12 +545,11 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		H.dna.real_name = H.real_name
 		H.dna.features = get_random_features()
 		H.dna.body_markings = get_random_body_markings(H.dna.features)
-	H.update_body()
-	H.update_hair()
-	H.update_body_parts()
+	H.update_body(TRUE)
 
 
 /datum/species/proc/on_species_gain(mob/living/carbon/C, datum/species/old_species, datum/preferences/pref_load)
+	SHOULD_CALL_PARENT(TRUE)
 	// Drop the items the new species can't wear
 	if((AGENDER in species_traits))
 		C.gender = PLURAL
@@ -667,7 +672,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 /datum/species/proc/handle_body(mob/living/carbon/human/H)
 	H.remove_overlay(BODY_LAYER)
-	H.remove_overlay(ABOVE_BODY_FRONT_LAYER)
+	H.remove_overlay(BODY_FRONT_FRONT_LAYER)
 
 	var/list/standing = list()
 
@@ -693,7 +698,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		H.overlays_standing[BODY_LAYER] = standing
 
 	H.apply_overlay(BODY_LAYER)
-	H.apply_overlay(ABOVE_BODY_FRONT_LAYER)
+	H.apply_overlay(BODY_FRONT_FRONT_LAYER)
 
 //This exists so sprite accessories can still be per-layer without having to include that layer's
 //number in their sprite name, which causes issues when those numbers change.
@@ -815,7 +820,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				if(istype(H.wear_shirt, I.type))
 					return FALSE
 				if(I.blocksound)
-					if(I.blocksound == H.wear_shirt.blocksound && !(istype(incoming_armor) && is_type_in_list(H.wear_shirt, incoming_armor.underlayers)))
+					if(I.blocksound == H.wear_shirt.blocksound && !((I.blocking_behavior & SAMEWEAR) || (H.wear_shirt.blocking_behavior & SAMEWEAR)) && !(istype(incoming_armor) && is_type_in_list(H.wear_shirt, incoming_armor.underlayers))) //TA EDIT
 						return FALSE
 			if( !(I.slot_flags & ITEM_SLOT_ARMOR) )
 				return FALSE
@@ -838,7 +843,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			if( !(I.slot_flags & ITEM_SLOT_SHOES) )
 				return FALSE
 			var/obj/item/clothing/shoes = I
-			if(is_taur && (!istype(shoes) || !(shoes.clothing_flags & TAUR_COMPATIBLE)))
+			if(is_taur && (!istype(shoes) || (!(shoes.clothing_flags & TAUR_COMPATIBLE) && !shoes.get_taur_worn_state(H))))
 				return FALSE
 			if(num_legs < 1)
 				return FALSE
@@ -911,7 +916,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 					if(!(I.blocking_behavior & SAMEWEAR))
 						return FALSE
 				if(I.blocksound)
-					if(I.blocksound == H.wear_armor.blocksound && !is_type_in_list(I, H.wear_armor.underlayers))
+					if(I.blocksound == H.wear_armor.blocksound && !((I.blocking_behavior & SAMEWEAR) || (H.wear_armor.blocking_behavior & SAMEWEAR)) && !is_type_in_list(I, H.wear_armor.underlayers)) //TA EDIT
 						return FALSE
 			if( !(I.slot_flags & ITEM_SLOT_SHIRT) )
 				return FALSE
@@ -1085,11 +1090,15 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 	if(H.nutrition > 0 && H.stat != DEAD && !HAS_TRAIT(H, TRAIT_NOHUNGER))
 		var/hunger_rate = HUNGER_FACTOR
+		if(H.bodytemperature < BODYTEMP_NORMAL_MIN && !H.ta_climate_undead_temperature_immune()) // TA EDIT
+			hunger_rate *= 1.5 // TA EDIT
 		H.adjust_nutrition(-hunger_rate)
 
 	if(H.hydration > 0 && H.stat != DEAD && !HAS_TRAIT(H, TRAIT_NOHUNGER))
 
 		var/hydration_rate = HUNGER_FACTOR
+		if(H.bodytemperature > BODYTEMP_NORMAL_MAX && !H.ta_climate_undead_temperature_immune()) // TA EDIT
+			hydration_rate *= 1.5 // TA EDIT
 		H.adjust_hydration(-hydration_rate)
 
 	if(H.nutrition > NUTRITION_LEVEL_FULL)
@@ -1230,7 +1239,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	if(H.gender == FEMALE)
 		H.facial_hairstyle = "Nothing"
 	H.hairstyle = "Bald"
-	H.update_hair()
+	H.rebuild_obscured_flags()
 
 //////////////////
 // ATTACK PROCS //
@@ -1350,9 +1359,6 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			user.bad_guard(span_suicide("I tried to strike while focused on defense whole! It drains me!"), cheesy = TRUE)
 			return
 
-		var/mob/living/carbon/human/H = target
-		H.process_golgatha_rebuke(user)
-
 		if(user.mob_biotypes & MOB_UNDEAD)
 			if(target.has_status_effect(/datum/status_effect/buff/necras_vow))
 				if(isnull(user.mind))
@@ -1390,7 +1396,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		if(!target.lying_attack_check(user))
 			return 0
 
-		user.break_invisibility_from_combat()
+		user.break_invisibility_from_combat() // TA EDIT
 		var/obj/item/clothing/gloves/roguetown/worn_gloves = user.get_item_by_slot(SLOT_GLOVES)
 		var/glove_intdamfactor_mult = 1
 		if(istype(worn_gloves))
@@ -1401,7 +1407,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		var/base_intdamfactor = user.used_intent?.intent_intdamage_factor
 		if(isnum(base_intdamfactor))
 			base_intdamfactor *= glove_intdamfactor_mult
-		var/armor_block = target.run_armor_check(selzone, "blunt", armor_penetration = PEN_NONE, blade_dulling = user.used_intent.blade_class, damage = damage, intdamfactor = base_intdamfactor)
+		var/armor_block = target.run_armor_check(selzone, user.used_intent.item_d_type, armor_penetration = PEN_NONE, blade_dulling = user.used_intent.blade_class, damage = damage, intdamfactor = base_intdamfactor)
 
 		target.lastattacker = user.real_name
 		if(target.mind)
@@ -1409,7 +1415,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		target.lastattackerckey = user.ckey
 		target.lastattacker_weakref = WEAKREF(user)
 		user.dna.species.spec_unarmedattacked(user, target)
-		user.break_invisibility_from_combat()
+		user.break_invisibility_from_combat() // TA EDIT
 
 		target.next_attack_msg.Cut()
 
@@ -1538,7 +1544,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			else
 				target.Move(target_shove_turf, shove_dir)
 				if(get_turf(target) == target_oldturf)
-					target_table = locate(/obj/structure/table) in target_shove_turf.contents
+					target_table = get_table_surface(target_shove_turf.contents)
 	//				target_disposal_bin = locate(/obj/machinery/disposal/bin) in target_shove_turf.contents
 					if(target_table)
 						shove_blocked = TRUE
@@ -1677,7 +1683,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 //shameless copypaste
 /datum/species/proc/kicked(mob/living/carbon/human/user, mob/living/carbon/human/target)
-	SEND_SIGNAL(user, COMSIG_MOB_KICK_ATTACK, target) //Ta edit
+	SEND_SIGNAL(user, COMSIG_MOB_KICK_ATTACK, target) // TA EDIT
 	if(HAS_TRAIT(user, TRAIT_PACIFISM))
 		to_chat(user, span_warning("I don't want to harm [target]!"))
 		return FALSE
@@ -1701,7 +1707,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		stander = FALSE
 	if(!get_dist(user, target))
 		if(!stander)
-			user.break_invisibility_from_combat()
+			user.break_invisibility_from_combat() // TA EDIT
 			target.lastattacker = user.real_name
 			target.lastattackerckey = user.ckey
 			target.lastattacker_weakref = WEAKREF(user)
@@ -1739,7 +1745,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	else
 		if(!target.kick_attack_check(user))
 			kickchest = TRUE
-		user.break_invisibility_from_combat()
+		user.break_invisibility_from_combat() // TA EDIT
 		user.do_attack_animation_simple(target, ATTACK_EFFECT_KICK, TRUE)
 		playsound(target, 'sound/combat/hits/kick/kick.ogg', 100, TRUE, -1)
 
@@ -1759,11 +1765,13 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			if(stander)
 				shove_blocked = TRUE
 
+		ADD_TRAIT(target, TRAIT_KICKED, "kick")
 		target.Move(target_shove_turf, shove_dir)
+		REMOVE_TRAIT(target, TRAIT_KICKED, "kick")
 
 		if(get_turf(target) == target_oldturf)
 			if(stander)
-				target_table = locate(/obj/structure/table) in target_shove_turf.contents
+				target_table = get_table_surface(target_shove_turf.contents)
 				shove_blocked = TRUE
 		else
 			if(HAS_TRAIT(user, TRAIT_STRONGKICK))
@@ -1968,7 +1976,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			aim_text = prob(10) ? "<i>I can't tell...</i>" : null
 		user.resolve_combataware(H, "[bodyzone2readablezone(selzone)]...", aim_text)
 
-	if(H.client?.prefs.combat_toggles & HITZONE_TEXT)
+	if((H.client?.prefs.combat_toggles & HITZONE_TEXT) && HAS_TRAIT(user, TRAIT_COMBAT_AWARE)) // TA EDIT - ORIGINAL: if(H.client?.prefs.combat_toggles & HITZONE_TEXT)
 		H.balloon_alert(H, "[bodyzone2readablezone(selzone)]...")
 
 	var/pen_info_check = get_pen_info(H, user, H.get_best_worn_armor(def_zone, int.item_d_type), def_zone, int.item_d_type, int.penfactor, I)
@@ -2086,13 +2094,10 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				if(bloody)	//Apply blood
 					if(H.wear_mask)
 						H.wear_mask.add_mob_blood(H)
-						H.update_inv_wear_mask()
 					if(H.head)
 						H.head.add_mob_blood(H)
-						H.update_inv_head()
 					if(H.glasses && prob(33))
 						H.glasses.add_mob_blood(H)
-						H.update_inv_glasses()
 
 			if(BODY_ZONE_CHEST)
 //				if(H.stat == CONSCIOUS && !I.get_sharpness() && armor_block < 50)
@@ -2103,13 +2108,10 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				if(bloody)
 					if(H.wear_armor)
 						H.wear_armor.add_mob_blood(H)
-						H.update_inv_armor()
 					if(H.wear_shirt)
 						H.wear_shirt.add_mob_blood(H)
-						H.update_inv_shirt()
 					if(H.wear_pants)
 						H.wear_pants.add_mob_blood(H)
-						H.update_inv_pants()
 
 		if(Iforce > 10 || Iforce >= 5 && prob(Iforce))
 			H.forcesay(GLOB.hit_appends)	//forcesay checks stat already.
@@ -2129,7 +2131,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			H.stop_pulling(TRUE)
 
 	if(user != H && user.mind && H.mind)	// Maso / Sadism check. No self-hits, it's already very easy to fulfill like this.
-		var/painpercent = H.get_complex_pain() / H.pain_threshold
+		var/painpercent = (H.get_complex_pain() / H.pain_threshold) * 100
 		if(painpercent >= 100)
 			if(H.get_flaw(/datum/charflaw/addiction/masochist))
 				H.sate_addiction(/datum/charflaw/addiction/masochist)
@@ -2179,7 +2181,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 					shake_camera(H, 2, 2)
 					H.stuttering += 5
 				if(damage_amount > 10 && !HAS_TRAIT(H, TRAIT_NOPAINSTUN) && !HAS_TRAIT(H, TRAIT_IRONMAN) && !HAS_TRAIT(H, TRAIT_IGNOREDAMAGESLOWDOWN))
-					H.Slowdown(clamp(damage_amount/10, 1, 5))
+					H.apply_slowdown(clamp(damage_amount / 5, 3, 9) SECONDS)
 					shake_camera(H, 1, 1)
 				if(H.show_redflash())
 					if(damage_amount < 10)
@@ -2256,76 +2258,6 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 /datum/species/proc/breathe(mob/living/carbon/human/H)
 	if(HAS_TRAIT(H, TRAIT_NOBREATH))
 		return TRUE
-
-
-/datum/species/proc/handle_environment(mob/living/carbon/human/H)
-
-	//ATMO/TURF/TEMPERATURE
-	var/turf/cur_turf = get_turf(H)
-	var/loc_temp = cur_turf.temperature
-
-	//Body temperature is adjusted in two parts: first there my body tries to naturally preserve homeostasis (shivering/sweating), then it reacts to the surrounding environment
-	//Thermal protection (insulation) has mixed benefits in two situations (hot in hot places, cold in hot places)
-	if(!H.on_fire) //If you're on fire, you do not heat up or cool down based on surrounding gases
-		var/natural = 0
-		if(H.stat != DEAD)
-			natural = H.natural_bodytemperature_stabilization()
-		var/thermal_protection = 1
-		if(loc_temp < H.bodytemperature) //Place is colder than we are
-			thermal_protection -= H.get_cold_protection(loc_temp) //This returns a 0 - 1 value, which corresponds to the percentage of protection based on what you're wearing and what you're exposed to.
-			if(H.bodytemperature < BODYTEMP_NORMAL) //we're cold, insulation helps us retain body heat and will reduce the heat we lose to the environment
-				H.adjust_bodytemperature((thermal_protection+1)*natural + max(thermal_protection * (loc_temp - H.bodytemperature) / BODYTEMP_COLD_DIVISOR, BODYTEMP_COOLING_MAX))
-			else //we're sweating, insulation hinders our ability to reduce heat - and it will reduce the amount of cooling you get from the environment
-				H.adjust_bodytemperature(natural*(1/(thermal_protection+1)) + max((thermal_protection * (loc_temp - H.bodytemperature) + BODYTEMP_NORMAL - H.bodytemperature) / BODYTEMP_COLD_DIVISOR , BODYTEMP_COOLING_MAX)) //Extra calculation for hardsuits to bleed off heat
-	if (loc_temp > H.bodytemperature) //Place is hotter than we are
-		var/natural = 0
-		if(H.stat != DEAD)
-			natural = H.natural_bodytemperature_stabilization()
-		var/thermal_protection = 1
-		thermal_protection -= H.get_heat_protection(loc_temp) //This returns a 0 - 1 value, which corresponds to the percentage of protection based on what you're wearing and what you're exposed to.
-		if(H.bodytemperature < BODYTEMP_NORMAL) //and we're cold, insulation enhances our ability to retain body heat but reduces the heat we get from the environment
-			H.adjust_bodytemperature((thermal_protection+1)*natural + min(thermal_protection * (loc_temp - H.bodytemperature) / BODYTEMP_HEAT_DIVISOR, BODYTEMP_HEATING_MAX))
-		else //we're sweating, insulation hinders out ability to reduce heat - but will reduce the amount of heat you get from the environment
-			H.adjust_bodytemperature(natural*(1/(thermal_protection+1)) + min(thermal_protection * (loc_temp - H.bodytemperature) / BODYTEMP_HEAT_DIVISOR, BODYTEMP_HEATING_MAX))
-
-	// +/- 50 degrees from 310K is the 'safe' zone, where no damage is dealt.
-	if(H.bodytemperature > BODYTEMP_HEAT_DAMAGE_LIMIT && !HAS_TRAIT(H, TRAIT_RESISTHEAT))
-		//Body temperature is too hot.
-
-		H.remove_movespeed_modifier(MOVESPEED_ID_COLD)
-		var/burn_damage = round(max(log(2, (H.bodytemperature - BODYTEMP_NORMAL)) - 5, 0))
-		if(HAS_TRAIT(H, TRAIT_FIRE_RESIST))
-			burn_damage *= 0.5
-		if (burn_damage)
-			switch(burn_damage)
-				if(0 to 2)
-					H.throw_alert("temp", /atom/movable/screen/alert/hot, 1)
-				if(2 to 4)
-					H.throw_alert("temp", /atom/movable/screen/alert/hot, 2)
-				else
-					H.throw_alert("temp", /atom/movable/screen/alert/hot, 3)
-		burn_damage = burn_damage * heatmod * H.physiology.heat_mod
-		if (H.stat < UNCONSCIOUS && (prob(burn_damage) * 10) / 4) //40% for level 3 damage on humans
-			H.emote("pain")
-		H.apply_damage(burn_damage, BURN, spread_damage = TRUE)
-
-	else if(H.bodytemperature < BODYTEMP_COLD_DAMAGE_LIMIT && !HAS_TRAIT(H, TRAIT_RESISTCOLD))
-		//Sorry for the nasty oneline but I don't want to assign a variable on something run pretty frequently
-		H.add_movespeed_modifier(MOVESPEED_ID_COLD, override = TRUE, multiplicative_slowdown = ((BODYTEMP_COLD_DAMAGE_LIMIT - H.bodytemperature) / COLD_SLOWDOWN_FACTOR), blacklisted_movetypes = FLOATING)
-		switch(H.bodytemperature)
-			if(200 to BODYTEMP_COLD_DAMAGE_LIMIT)
-				H.throw_alert("temp", /atom/movable/screen/alert/cold, 1)
-				H.apply_damage(COLD_DAMAGE_LEVEL_1*coldmod*H.physiology.cold_mod, BURN)
-			if(120 to 200)
-				H.throw_alert("temp", /atom/movable/screen/alert/cold, 2)
-				H.apply_damage(COLD_DAMAGE_LEVEL_2*coldmod*H.physiology.cold_mod, BURN)
-			else
-				H.throw_alert("temp", /atom/movable/screen/alert/cold, 3)
-				H.apply_damage(COLD_DAMAGE_LEVEL_3*coldmod*H.physiology.cold_mod, BURN)
-
-	else
-		H.clear_alert("temp")
-		H.remove_movespeed_modifier(MOVESPEED_ID_COLD)
 
 // A general-purpose proc used to centralise checks to skip turf, movement, step, etc.
 // For if a mob is floating, flying, intangible, etc.
@@ -2494,7 +2426,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	if(H.buckled)
 		buckled_obj = H.buckled
 
-	to_chat(H, span_notice("My wings spazz out and launch you!"))
+	to_chat(H, span_notice("My wings spasm wildly and launch me!"))
 
 	playsound(H.loc, 'sound/blank.ogg', 100, TRUE, -3)
 

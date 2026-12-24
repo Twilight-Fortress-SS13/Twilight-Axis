@@ -171,7 +171,7 @@ GLOBAL_VAR_INIT(last_crown_announcement_time, -1000)
 					playsound(src, 'sound/misc/machineno.ogg', 100, FALSE, -1)
 					return
 				if (world.time < GLOB.last_crown_announcement_time + 2 MINUTES)
-					say(("Tis not yet time for another announcement my liege."))
+					say(("'Tis not yet time for another announcement my liege."))
 					return
 				if(!SScommunications.can_announce(H))
 					say("I must gather my strength!")
@@ -372,7 +372,7 @@ GLOBAL_VAR_INIT(last_crown_announcement_time, -1000)
 /obj/structure/roguemachine/titan/proc/make_decree(mob/living/user, raw_message)
 	GLOB.lord_decrees += raw_message
 	record_round_statistic(STATS_LAWS_AND_DECREES_MADE)
-	GLOB.lord_decrees += html_decode(user.treat_message(raw_message))
+	GLOB.lord_decrees += STRIP_HTML_SIMPLE(html_decode(user.treat_message(raw_message)), MAX_MESSAGE_LEN)
 	SScommunications.make_announcement(user, TRUE, raw_message)
 
 /obj/structure/roguemachine/titan/proc/declare_outlaw(mob/living/user, raw_message)

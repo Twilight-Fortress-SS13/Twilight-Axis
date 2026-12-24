@@ -2,9 +2,7 @@
 	desc = ""
 	canSmoothWith = null
 	smooth = SMOOTH_FALSE
-	// roguesmooth() only ever reads cardinal adjacency bits, so this skips calculate_adjacencies()
-	// computing 4 unused diagonal ones - inherited by the whole grass/dirt/snow/cobble family.
-	smooth_diag = FALSE
+	// TA EDIT - Corner smoothing needs diagonals; cardinal-only floor types opt out below.
 	var/smooth_icon = null
 	var/prettifyturf = FALSE
 	icon = 'icons/turf/roguefloor.dmi'
@@ -74,6 +72,9 @@
 //	smooth = SMOOTH_MORE
 //	canSmoothWith = list(/turf/closed/mineral/rogue, /turf/closed/mineral, /turf/closed/wall/mineral/rogue/stonebrick, /turf/closed/wall/mineral/rogue/wood, /turf/closed/wall/mineral/rogue/wooddark, /turf/closed/wall/mineral/rogue/decowood, /turf/closed/wall/mineral/rogue/decostone, /turf/closed/wall/mineral/rogue/stone, /turf/closed/wall/mineral/rogue/stone/moss, /turf/open/floor/rogue/cobble, /turf/open/floor/rogue/dirt, /turf/open/floor/rogue/grass)
 	neighborlay = "dirtedge"
+	burn_power = 30
+	spread_chance = 2
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/ruinedwood/Initialize(mapload)
 	dir = pick(GLOB.cardinals)
@@ -112,6 +113,9 @@
 	tiled_dirt = FALSE
 	landsound = 'sound/foley/jumpland/grassland.wav'
 	slowdown = 0
+	burn_power = 16
+	spread_chance = 10
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/twig
 	name = "twig flooring"
@@ -123,6 +127,9 @@
 	tiled_dirt = FALSE
 	landsound = 'sound/foley/jumpland/grassland.wav'
 	slowdown = 0
+	burn_power = 16
+	spread_chance = 6
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/twig/Initialize(mapload)
 	dir = pick(GLOB.cardinals)
@@ -151,6 +158,9 @@
 	smooth = SMOOTH_MORE
 	landsound = 'sound/foley/jumpland/woodland.wav'
 	canSmoothWith = list(/turf/open/floor/rogue/wood,/turf/open/floor/carpet)
+	burn_power = 30
+	spread_chance = 2
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/wood/nosmooth //these are here so we can put wood floors next to each other but not have them smooth
 	name = "wooden floorboards"
@@ -168,6 +178,9 @@
 	barefootstep = FOOTSTEP_HARD_BAREFOOT
 	clawfootstep = FOOTSTEP_WOOD_CLAW
 	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	burn_power = 30
+	spread_chance = 2
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/woodturned/nosmooth
 	name = "wooden floorboards"
@@ -185,6 +198,9 @@
 	clawfootstep = FOOTSTEP_WOOD_CLAW
 	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
 	tiled_dirt = FALSE
+	burn_power = 30
+	spread_chance = 2
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/rooftop/north
 	dir = 1
@@ -249,6 +265,7 @@
 
 
 /turf/open/floor/rogue/AzureSand
+	smooth_diag = FALSE
 	name = "sand"
 	desc = "Warm sand that, sadly, has been mixed with dirt."
 	icon_state = "grimshart"
@@ -271,6 +288,7 @@
 	roguesmooth(adjacencies)
 
 /turf/open/floor/rogue/snow
+	smooth_diag = FALSE
 	name = "snow"
 	desc = "A gentle blanket of snow."
 	icon_state = "snow"
@@ -285,7 +303,6 @@
 	canSmoothWith = list(/turf/open/floor/rogue/snow,
 						/turf/open/floor/rogue/frozen_water,)
 	neighborlay = "snowedge"
-	spread_chance = 0
 	snowy = TRUE
 
 /turf/open/floor/rogue/snow/Initialize(mapload)
@@ -306,6 +323,10 @@
 
 	. = ..()
 
+/turf/open/floor/rogue/snow/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
+	return scoop_away_snow(user)
+
 /turf/open/floor/rogue/snow/Crossed(atom/movable/O)
 	..()
 	if(!ishuman(O))
@@ -318,6 +339,7 @@
 		START_PROCESSING(SSwaterlevel, src)
 
 /turf/open/floor/rogue/snowrough
+	smooth_diag = FALSE
 	name = "rough snow"
 	desc = "A rugged blanket of snow."
 	icon_state = "snowrough"
@@ -332,7 +354,6 @@
 	canSmoothWith = list(/turf/open/floor/rogue/snowrough,
 						/turf/open/floor/rogue/frozen_water,)
 	neighborlay = "snowroughedge"
-	spread_chance = 0
 
 /turf/open/floor/rogue/snowrough/Initialize(mapload)
 	dir = pick(GLOB.cardinals)
@@ -341,7 +362,12 @@
 /turf/open/floor/rogue/snowrough/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
+/turf/open/floor/rogue/snowrough/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
+	return scoop_away_snow(user)
+
 /turf/open/floor/rogue/snowpatchy
+	smooth_diag = FALSE
 	name = "patchy snow"
 	desc = "Half-melted snow revealing the hardy grass underneath."
 	icon_state = "snowpatchy_grass"
@@ -361,7 +387,12 @@
 /turf/open/floor/rogue/snowpatchy/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
+/turf/open/floor/rogue/snowpatchy/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
+	return scoop_away_snow(user)
+
 /turf/open/floor/rogue/grasscold
+	smooth_diag = FALSE
 	name = "tundra grass"
 	desc = "Grass, frigid and touched by winter."
 	icon_state = "grass_cold"
@@ -388,6 +419,10 @@
 /turf/open/floor/rogue/grasscold/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
+/turf/open/floor/rogue/grasscold/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	to_chat(user, span_warning("There is grass in the way."))
+	return TRUE
+
 /// Mapper-placed flavor grass (grassred/grassyel/grasscold) skips SSseason's normal color-cycling
 /// (keeps its own identity year-round) but still gets this Winter-only ChangeTurf() pair, so it
 /// doesn't sit pristine in the middle of a snowed-over map - reverts to its own color come thaw.
@@ -399,6 +434,7 @@
 	snowy = TRUE
 
 /turf/open/floor/rogue/grassred
+	smooth_diag = FALSE
 	name = "red grass"
 	desc = "Grass, ripe with Dendor's blood."
 	icon_state = "grass_red"
@@ -426,6 +462,10 @@
 /turf/open/floor/rogue/grassred/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
+/turf/open/floor/rogue/grassred/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	to_chat(user, span_warning("There is grass in the way."))
+	return TRUE
+
 /// See /turf/open/floor/rogue/grasscold/winter for why this exists.
 /turf/open/floor/rogue/grassred/winter
 	icon_state = "snow"
@@ -435,6 +475,7 @@
 	snowy = TRUE
 
 /turf/open/floor/rogue/grassyel
+	smooth_diag = FALSE
 	name = "yellow grass"
 	desc = "Grass, blessed by Astrata's light."
 	icon_state = "grass_yel"
@@ -461,6 +502,10 @@
 /turf/open/floor/rogue/grassyel/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
+/turf/open/floor/rogue/grassyel/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	to_chat(user, span_warning("There is grass in the way."))
+	return TRUE
+
 /// See /turf/open/floor/rogue/grasscold/winter for why this exists.
 /turf/open/floor/rogue/grassyel/winter
 	icon_state = "snow"
@@ -470,6 +515,7 @@
 	snowy = TRUE
 
 /turf/open/floor/rogue/grass
+	smooth_diag = FALSE
 	name = "grass"
 	desc = "Grass, sodden with mud and bogwater."
 	icon_state = "grass"
@@ -491,9 +537,8 @@
 						/turf/open/floor/rogue/snowrough,
 						/turf/open/floor/rogue/frozen_water) // one-sided, see dirt/winter
 	neighborlay = "grassedge"
-
-	spread_chance = 15
 	burn_power = 6
+	spread_chance = 5
 
 /turf/open/floor/rogue/grass/Initialize(mapload)
 	dir = pick(GLOB.cardinals)
@@ -507,6 +552,10 @@
 
 /turf/open/floor/rogue/grass/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
+
+/turf/open/floor/rogue/grass/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	to_chat(user, span_warning("There is grass in the way."))
+	return TRUE
 
 /turf/open/floor/rogue/dirt/ambush
 	name = "dirt"
@@ -536,6 +585,7 @@
 	spread_chance = 8
 
 /turf/open/floor/rogue/dirt
+	smooth_diag = FALSE
 	name = "dirt"
 	desc = "The dirt is pocked with the scars of countless wars."
 	icon_state = "dirt"
@@ -567,20 +617,15 @@
 
 /turf/open/floor/rogue/dirt/get_slowdown(mob/user)
 	. = ..()
-	var/negate_slowdown = FALSE
-
-	for(var/obj/item/stick in user.held_items)  // TA EDIT START
-		if(stick.walking_stick && !stick.wielded && !user.cmode) // 
-			negate_slowdown = TRUE //
-			break // TA EDIT FIN
-
-	if((isliving(user))&&(user?.movement_type == FLYING))
-		negate_slowdown = TRUE
-	if(HAS_TRAIT(user, TRAIT_LONGSTRIDER))
-		negate_slowdown = TRUE
-
-	if(negate_slowdown)
-		. -= 1 // TA EDIT 2 —> 1 (since slowdown numbers were changed)
+	var/negate_slowdown = FALSE // TA EDIT
+	for(var/obj/item/stick in user.held_items) // TA EDIT
+		if(stick.walking_stick && !stick.wielded && !user.cmode) // TA EDIT
+			negate_slowdown = TRUE // TA EDIT
+			break // TA EDIT
+	if((user.movement_type & FLYING) || HAS_TRAIT(user, TRAIT_LONGSTRIDER)) // TA EDIT
+		negate_slowdown = TRUE // TA EDIT
+	if(negate_slowdown) // TA EDIT
+		. -= 1 // TA EDIT
 	return max(., 0)
 
 
@@ -601,6 +646,142 @@
 		else
 			qdel(I)
 	.=..()
+
+/turf/open/floor/rogue/dirt/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	if(SSseason.thaw_path_turf(src))
+		return scoop_away_snow(user)
+	switch(scoop.mode)
+		if(SCOOP_MODE_HOLE)
+			scoop_dirt(user, scoop)
+		if(SCOOP_MODE_SOLIDS)
+			sift_solids(user)
+		if(SCOOP_MODE_BAIT)
+			sift_bait(user)
+	return TRUE
+
+/turf/open/floor/rogue/dirt/proc/scoop_dirt(mob/living/user, datum/component/spade/scoop)
+	var/turf/T = src
+	if(!scoop.heldclod && istype(user.rmb_intent, /datum/rmb_intent/strong) && HAS_TRAIT(user, TRAIT_GRAVEROBBER))
+		if(holie && holie.stage >= 3)
+			return
+
+		to_chat(user, span_notice("I tear into the earth, carving out a pit!"))
+
+		if(do_after(user, 2 SECONDS, target = T))
+			var/obj/structure/closet/dirthole/H = null
+
+			if(istype(T, /turf/open/floor/rogue/dirt))
+				var/turf/open/floor/rogue/dirt/curD = T
+				H = curD.holie
+
+			if(!H)
+				if(istype(T, /turf/open/floor/rogue/dirt/road))
+					H = new /obj/structure/closet/dirthole(T)
+				else
+					T.ChangeTurf(/turf/open/floor/rogue/dirt/road, flags = CHANGETURF_INHERIT_AIR)
+					var/turf/open/floor/rogue/dirt/newD = T
+					H = newD.holie
+
+			if(H)
+				H.stage = 3
+				H.faildirt = 0
+				H.climb_offset = 0
+				H.locked = FALSE
+				H.opened = TRUE
+				H.update_icon()
+
+				scoop.hold_clod()
+
+				var/list/spawn_turfs = list(
+					user,
+					get_step(user, NORTH),
+					get_step(user, SOUTH),
+					get_step(user, EAST),
+					get_step(user, WEST)
+				)
+
+				var/spawned = 0
+				for(var/turf/spawnT in spawn_turfs)
+					if(!spawnT) continue
+					new /obj/item/natural/dirtclod(spawnT)
+					spawned++
+					if(spawned >= 3)
+						break
+
+				playsound(T,'sound/items/dig_shovel.ogg', 100, TRUE)
+		return
+
+	if(scoop.heldclod)
+		if(holie && holie.stage < 4)
+			holie.scoop_hole(user, scoop)
+			return
+		// Prevent deleting graves by changing the turf it's on if there is a grave on the turf
+		if(holie)
+			to_chat(user, span_warning("I cannot put the clod here, there's a grave in the way"))
+			return
+		if(istype(T, /turf/open/floor/rogue/dirt/road))
+			scoop.delete_clod()
+			T.ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
+		else
+			scoop.drop_clod(T)
+		playsound(T,'sound/items/empty_shovel.ogg', 100, TRUE)
+		return
+
+	if(holie)
+		holie.scoop_hole(user, scoop)
+		return
+	if(istype(T, /turf/open/floor/rogue/dirt/road))
+		new /obj/structure/closet/dirthole(T)
+	else
+		T.ChangeTurf(/turf/open/floor/rogue/dirt/road, flags = CHANGETURF_INHERIT_AIR)
+	scoop.hold_clod()
+	playsound(T,'sound/items/dig_shovel.ogg', 100, TRUE)
+
+/turf/open/floor/rogue/dirt/proc/sift_solids(mob/living/user)
+	var/min_loot = 1
+	var/skill_influence = min(user.get_skill_level(/datum/skill/craft/ceramics) + user.get_skill_level(/datum/skill/labor/mining), 6)
+	playsound(src,'sound/items/dig_shovel.ogg', 100, TRUE)
+	to_chat(user, span_notice("I start digging up solids..."))
+	if(!do_after(user, max((4 - (skill_influence / 2)), 1) SECONDS))	// 4 seconds, down to 1 if our skills are high enough.
+		return
+	min_loot += skill_influence
+	min_loot += (user.STALUC - 10)
+	min_loot += rand(0, 2)
+	for(var/i in 1 to min_loot)
+		if(muddy)
+			if(prob(80))
+				new /obj/item/natural/clay(src)
+			else
+				new /obj/item/natural/stone(src)
+		else
+			if(prob(80))
+				new /obj/item/natural/stone(src)
+			else
+				new /obj/item/natural/clay(src)
+	playsound(src,'sound/items/empty_shovel.ogg', 100, TRUE)
+
+/turf/open/floor/rogue/dirt/proc/sift_bait(mob/living/user)
+	var/min_loot = 1
+	var/skill_influence = min(user.get_skill_level(/datum/skill/labor/fishing) + user.get_skill_level(/datum/skill/misc/medicine), 6)
+	playsound(src,'sound/items/dig_shovel.ogg', 100, TRUE)
+	to_chat(user, span_notice("I start digging up bait..."))
+	if(!do_after(user, max((4 - (skill_influence / 2)), 1) SECONDS))	// 4 seconds, down to 1 if our skills are high enough.
+		return
+	min_loot += skill_influence
+	min_loot += (user.STALUC - 10)
+	min_loot += rand(0, 2)
+	for(var/i in 1 to min_loot)
+		if(muddy)
+			if(prob(5))
+				new /obj/item/natural/worms/grubs(src)
+			else if(prob(20))
+				new /obj/item/natural/worms/leech(src)
+			else
+				new /obj/item/natural/worms(src)
+		else
+			if(prob(50))
+				new /obj/item/natural/worms(src)
+	playsound(src,'sound/items/empty_shovel.ogg', 100, TRUE)
 
 /turf/open/floor/rogue/dirt/Destroy()
 	if(holie)
@@ -1010,6 +1191,7 @@
 	icon_state = "glyph6"
 
 /turf/open/floor/rogue/hexstone
+	smooth_diag = FALSE
 	icon_state = "hexstone"
 	footstep = FOOTSTEP_STONE
 	barefootstep = FOOTSTEP_HARD_BAREFOOT
@@ -1045,6 +1227,7 @@
 //Church floors
 
 /turf/open/floor/rogue/churchmarble
+	smooth_diag = FALSE
 	icon_state = "church_marble"
 	name = "marble flooring"
 	desc = "Polished marble tiling clacks softly with every footstep. A prized material for vaunted halls."
@@ -1080,6 +1263,7 @@
 	dir = pick(GLOB.cardinals)
 
 /turf/open/floor/rogue/church
+	smooth_diag = FALSE
 	icon_state = "church"
 	name = "polished tile floor"
 	desc = "Glazed tiling that has withstood the decades with barely a scratch despite the steady accumulation of dirt and grime."
@@ -1115,6 +1299,7 @@
 	dir = pick(GLOB.cardinals)
 
 /turf/open/floor/rogue/churchbrick
+	smooth_diag = FALSE
 	icon_state = "church_brick"
 	footstep = FOOTSTEP_STONE
 	barefootstep = FOOTSTEP_HARD_BAREFOOT
@@ -1148,6 +1333,7 @@
 	dir = pick(GLOB.cardinals)
 
 /turf/open/floor/rogue/churchrough
+	smooth_diag = FALSE
 	icon_state = "church_rough"
 	footstep = FOOTSTEP_STONE
 	barefootstep = FOOTSTEP_HARD_BAREFOOT
@@ -1181,6 +1367,7 @@
 	dir = pick(GLOB.cardinals)
 //
 /turf/open/floor/rogue/herringbone
+	smooth_diag = FALSE
 	icon_state = "herringbone"
 	name = "stone herringbone flooring"
 	desc = "These stone bricks have been carefully arranged in a rather pleasing pattern."
@@ -1265,6 +1452,7 @@
 	icon_state = "herringbonewood2"
 
 /turf/open/floor/rogue/cobble
+	smooth_diag = FALSE
 	icon_state = "cobblestone1"
 	name = "cobblestone"
 	desc = "Stone bricks carefully inlaid upon the ground for a more refined and resilient path."
@@ -1391,6 +1579,7 @@
 	bake_to_loc = TRUE
 
 /turf/open/floor/rogue/cobblerock
+	smooth_diag = FALSE
 	icon_state = "cobblerock"
 	name = "cobbled rock path"
 	desc = "A crude path of lumpy rocks that allows feet and cart wheels alike to escape the treacherous mud."
@@ -1731,6 +1920,7 @@
 	dir = pick(GLOB.cardinals)
 
 /turf/open/floor/rogue/naturalstone
+	smooth_diag = FALSE
 	name = "rough stone ground"
 	desc = "Rough stone that's been exposed to the air either through erosion or the swing of a pickaxe. A few patchy lichens eke out a living between the cracks."
 	icon_state = "digstone"
@@ -1748,6 +1938,7 @@
 	roguesmooth(adjacencies)
 
 /turf/open/floor/rogue/dark_ice
+	smooth_diag = FALSE
 	name = "black ice"
 	desc = "A deep black rock glazed over with unnaturally cold ice."
 	icon_state = "blackice"
@@ -1808,6 +1999,7 @@
 // bogice), water_level 3 freezes thin (darkice / dark brownice). Darker and more saturated
 // means more water underneath, means it can give way.
 /turf/open/floor/rogue/frozen_water
+	smooth_diag = FALSE
 	name = "ice"
 	desc = "The shallows have frozen over, milky and clouded with trapped air."
 	icon_state = "ice"
@@ -1865,8 +2057,8 @@
 
 // Chopping or picking a hole in the ice puts the water back for the rest of the round -
 // SSseason only re-freezes on a season change, so a hole you cut stays a hole. This is what
-// keeps the fisher employed in winter: getfishingloot()'s freshwater list wants a real
-// /turf/open/water underfoot, and the thaw-through leaves exactly the subtype that was there.
+// keeps the fisher employed in winter: a fishing spot needs a real /turf/open/water
+// underfoot, and the thaw-through leaves exactly the subtype that was there.
 //
 // (axe/chop, sword/chop, dagger/chop/cleaver, etc), not just axes.
 /turf/open/floor/rogue/frozen_water/attackby(obj/item/C, mob/user, params)
@@ -1917,7 +2109,7 @@
 			possible_turfs += T
 		if(!length(possible_turfs))
 			return
-		H.forceMove(pick(possible_turfs))
+		step_towards(H, pick(possible_turfs))
 		to_chat(H, span_warning("I slip on [src]!"))
 
 /turf/open/floor/rogue/frozen_water/deep
@@ -1941,3 +2133,15 @@
 	icon_state = "brownice"
 	neighborlay = "brownice"
 	thin_ice = TRUE
+
+/turf/open/floor/rogue/tile/masonic/moondark
+	icon_state = "moontile_dark"
+	smooth = SMOOTH_FALSE
+
+/turf/open/floor/rogue/tile/masonic/moonbw
+	icon_state = "moontile_bw"
+	smooth = SMOOTH_FALSE
+
+/turf/open/floor/rogue/tile/masonic/sun
+	icon_state = "suntile"
+	smooth = SMOOTH_FALSE

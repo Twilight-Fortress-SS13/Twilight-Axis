@@ -8,14 +8,6 @@ export const SubtabIdentityCardGameplayDownstream = () => {
     <>
       <Button
         fluid
-        icon="house"
-        mt={1}
-        onClick={() => act('open_manor_preferences')}
-      >
-        Manor Preferences
-      </Button>
-      <Button
-        fluid
         icon="gamepad"
         mt={1}
         onClick={() => act('open_ccg_preferences')}
@@ -29,6 +21,14 @@ export const SubtabIdentityCardGameplayDownstream = () => {
         onClick={() => act('open_family_preferences')}
       >
         Family Preferences
+      </Button>
+      <Button
+        fluid
+        icon="hammer"
+        mt={1}
+        onClick={() => act('open_tat_build')}
+      >
+        TAT Build
       </Button>
     </>
   );

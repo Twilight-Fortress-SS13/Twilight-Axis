@@ -171,9 +171,10 @@
 
 /obj/item/flashlight/flare/torch/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Ovens, hearths, braziers, scones, candles, bushes, grasspatches, and other certain structures can be set alight by left-clicking them while on the 'USE' intent.")
+	. += span_info("Ovens, hearths, braziers, scones, candles, bushes, grass patches, and other certain structures can be set alight by left-clicking them while on the 'USE' intent.")
 	. += span_info("Standing in front of an unignited light source while sharpening a blade - or striking two stones together - can eventually reignite it.")
 	. += span_info("Click on a person while targeting their mouth zone to light their smoke.")
+	. += IGNITER_HINT
 
 /obj/item/flashlight/flare/torch/Initialize(mapload)
 	GLOB.weather_act_upon_list += src
@@ -261,17 +262,34 @@
 	. = ..()
 	if (!proximity)
 		return
+	if(user.cmode && !ismob(A) && (isturf(A) || isturf(A.loc)))
+		for(var/obj/structure/flora/roguetree/canopy in get_turf(A))
+			if(canopy.plane == CANOPY_PLANE && (canopy.resistance_flags & FLAMMABLE))
+				A = canopy
+				break
+	var/obj/O = A
+	if(!user.cmode && (isturf(A) || (isobj(A) && (O.resistance_flags & FLAMMABLE))))
+		return
 	if (on && (prob(50) || (user.used_intent.type == /datum/intent/use)))
 		if (ismob(A))
 			A.spark_act()
 		else
 			A.fire_act(3,3)
+			user.log_arson(A, src)
 
 		if (should_self_destruct)	// check if self-destruct
 			times_used += 1
 			if (times_used >= 8) //amount used before burning out
 				user.visible_message("<span class='warning'>[src] has burnt out and falls apart!</span>")
 				qdel(src)
+
+/obj/item/flashlight/flare/torch/attackby(obj/item/I, mob/user, params)
+	if(on && HAS_TRAIT(user, TRAIT_BOMBER_EXPERT)) // only works if ur a badas!
+		if(istype(I, /obj/item/explosive/fused))
+			I.fire_act()
+			user.log_arson(I, src)
+			return
+	return ..()
 
 /obj/item/flashlight/flare/torch/spark_act()
 	fire_act()
@@ -323,16 +341,6 @@
 	extinguishable = FALSE
 	weather_resistant = TRUE
 	experimental_onhip = FALSE //Looks a little wonky due to how belts overlay with hip items. Reenable if you wish, but be mindful of that fact.
-
-/obj/item/flashlight/flare/torch/lantern/afterattack(atom/movable/A, mob/user, proximity)
-	. = ..()
-	if(!proximity)
-		return
-	if(on && (prob(50) || (user.used_intent.type == /datum/intent/use)))
-		if(ismob(A))
-			A.spark_act()
-		else
-			A.fire_act(3,3)
 
 /obj/item/flashlight/flare/torch/lantern/process()
 	open_flame(heat)
@@ -497,7 +505,7 @@
 	light_color = "#ceff72ff"
 
 /obj/item/flashlight/flare/torch/lantern/pumpkin/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, "GREAT GOOGLY MOOGLY, THAT PUMPKIN IS PRAISING SHE OF Z!")
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, "РАДИ ВСЕГО СВЯТОГО, ЭТА ТЫКВА ПРОСЛАВЛЯЕТ ЗИЗО!")) // TA EDIT
 
 /obj/item/flashlight/flare/torch/lantern/pumpkin/grin
 	name = "smiling pumpkin lamptern"

@@ -144,6 +144,13 @@
 		categories.Insert(1, "All")
 	return categories
 
+/proc/recipe_icon_html(path, mob/user)
+	if(!ispath(path, /atom))
+		return ""
+	var/atom/sample = new path()
+	. = icon2html(sample, user)
+	qdel(sample)
+
 /proc/generate_recipe_detail_html(path, mob/user)
 	if(istext(path) && SScooking?.auto_single_lookup[path])
 		var/datum/food_recipe/single_cook/auto = SScooking.auto_single_lookup[path]
@@ -290,6 +297,8 @@
 	var/s_cost = "[s_primary_cost] stamina"
 	if(s_primary_type == SPELL_COST_DEVOTION)
 		s_cost = "[s_primary_cost] devotion"
+	else if(s_primary_type == SPELL_COST_BLOOD)
+		s_cost = "[s_primary_cost] blood"
 	else if(s_primary_type == SPELL_COST_NONE)
 		s_cost = "None"
 

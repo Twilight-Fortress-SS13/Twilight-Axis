@@ -2,7 +2,7 @@
 	name = "smartium"
 	structurecraft = null
 	result = list(/obj/item/reagent_containers/powder/smartium)
-	reqs = list(/obj/item/ash = 2, /datum/reagent/berrypoison = 2, /obj/item/reagent_containers/food/snacks/grown/manabloom = 1, /obj/item/reagent_containers/food/snacks/grown/rogue/swampweeddry = 1)
+	reqs = list(/obj/item/natural/ash = 2, /datum/reagent/berrypoison = 2, /obj/item/reagent_containers/food/snacks/grown/manabloom = 1, /obj/item/reagent_containers/food/snacks/grown/rogue/swampweeddry = 1)
 	craftdiff = 2
 
 /datum/crafting_recipe/roguetown/alchemy/smartium_3x
@@ -11,14 +11,14 @@
 	result = list(/obj/item/reagent_containers/powder/smartium,
 					/obj/item/reagent_containers/powder/smartium,
 					/obj/item/reagent_containers/powder/smartium)
-	reqs = list(/obj/item/ash = 3, /datum/reagent/berrypoison = 3, /obj/item/reagent_containers/food/snacks/grown/manabloom = 3, /obj/item/reagent_containers/food/snacks/grown/rogue/swampweeddry = 1)
+	reqs = list(/obj/item/natural/ash = 3, /datum/reagent/berrypoison = 3, /obj/item/reagent_containers/food/snacks/grown/manabloom = 3, /obj/item/reagent_containers/food/snacks/grown/rogue/swampweeddry = 1)
 	craftdiff = 3
 
 /datum/crafting_recipe/roguetown/alchemy/corps_dust
 	name = "corps dust"
 	structurecraft = null
 	result = list(/obj/item/reagent_containers/powder/corps_dust)
-	reqs = list(/obj/item/ash = 1, /datum/reagent/berrypoison = 2, /obj/item/alch/viscera = 2, /obj/item/alch/bone = 2)
+	reqs = list(/obj/item/natural/ash = 1, /datum/reagent/berrypoison = 2, /obj/item/alch/viscera = 2, /obj/item/alch/bone = 2)
 	craftdiff = 2
 
 /datum/crafting_recipe/roguetown/alchemy/corps_dust_3x
@@ -27,7 +27,7 @@
 	result = list(/obj/item/reagent_containers/powder/corps_dust,
 					/obj/item/reagent_containers/powder/corps_dust,
 					/obj/item/reagent_containers/powder/corps_dust)
-	reqs = list(/obj/item/ash = 2, /datum/reagent/berrypoison = 3, /obj/item/alch/viscera = 3, /obj/item/alch/bone = 3)
+	reqs = list(/obj/item/natural/ash = 2, /datum/reagent/berrypoison = 3, /obj/item/alch/viscera = 3, /obj/item/alch/bone = 3)
 	craftdiff = 3
 
 /datum/crafting_recipe/roguetown/alchemy/grave_powder
@@ -66,8 +66,62 @@
 	name = "moondust purest"
 	category = "Table"
 	result = list(/obj/item/reagent_containers/powder/moondust_purest)
-	reqs = list(/obj/item/ash = 1, /obj/item/reagent_containers/powder/ozium = 1, /obj/item/reagent_containers/powder/moondust = 1, /obj/item/reagent_containers/powder/smartium)
+	reqs = list(/obj/item/natural/ash = 1, /obj/item/reagent_containers/powder/ozium = 1, /obj/item/reagent_containers/powder/moondust = 1, /obj/item/reagent_containers/powder/smartium)
 	craftdiff = 4
+
+/datum/crafting_recipe/roguetown/alchemy/ointment_brute
+	name = "calendula ointment (x3)"
+	structurecraft = null
+	result = list(/obj/item/ointment/brute,
+				/obj/item/ointment/brute,
+				/obj/item/ointment/brute)
+	reqs = list(/obj/item/natural/ash = 2, /obj/item/alch/calendula = 2, /obj/item/alch/viscera = 2, /obj/item/reagent_containers/glass/bowl = 3)
+	craftdiff = 2
+
+/datum/crafting_recipe/roguetown/alchemy/ointment_brute_two
+	name = "caleleaf ointment (x3)"
+	structurecraft = null
+	result = list(/obj/item/ointment/brute/t2,
+				/obj/item/ointment/brute/t2,
+				/obj/item/ointment/brute/t2)
+	reqs = list(/obj/item/alch/puresalt = 1, /obj/item/ointment/brute = 3,  /obj/item/alch/swampdust = 3)
+	craftdiff = 3
+
+/datum/crafting_recipe/roguetown/alchemy/ointment_burn
+	name = "taraxium ointment (x3)"
+	structurecraft = null
+	result = list(/obj/item/ointment/burn,
+				/obj/item/ointment/burn,
+				/obj/item/ointment/burn)
+	reqs = list(/obj/item/natural/ash = 2, /obj/item/alch/taraxacum = 2, /obj/item/alch/viscera = 2, /obj/item/reagent_containers/glass/bowl = 3)
+	craftdiff = 2
+
+/datum/crafting_recipe/roguetown/alchemy/ointment_burn_two
+	name = "taraxaleaf ointment (x3)"
+	structurecraft = null
+	result = list(/obj/item/ointment/burn/t2,
+				/obj/item/ointment/burn/t2,
+				/obj/item/ointment/burn/t2)
+	reqs = list(/obj/item/alch/puresalt = 1, /obj/item/ointment/burn = 3,  /obj/item/alch/tobaccodust = 3)
+	craftdiff = 3
+
+/datum/crafting_recipe/roguetown/alchemy/ointment_wound
+	name = "leech ointment (x3)"
+	structurecraft = null
+	result = list(/obj/item/ointment/wound,
+				/obj/item/ointment/wound,
+				/obj/item/ointment/wound)
+	reqs = list(/obj/item/ointment/brute = 3, /obj/item/natural/worms/leech = 2, /datum/reagent/water = 24)
+	craftdiff = 2
+
+/datum/crafting_recipe/roguetown/alchemy/ointment_wound_two
+	name = "caleechtar ointment (x3)"
+	structurecraft = null
+	result = list(/obj/item/ointment/wound/t2,
+				/obj/item/ointment/wound/t2,
+				/obj/item/ointment/wound/t2)
+	reqs = list(/obj/item/natural/ash = 2, /obj/item/ointment/burn = 3, /obj/item/ointment/wound = 3)
+	craftdiff = 2
 
 /datum/crafting_recipe/roguetown/alchemy/quicksilver/blessed
 	name = "quicksilver (blessed silver)"

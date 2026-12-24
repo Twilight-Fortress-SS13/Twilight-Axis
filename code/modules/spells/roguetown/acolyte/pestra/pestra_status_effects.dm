@@ -163,10 +163,16 @@
 
 /datum/status_effect/debuff/pestilent_plague/on_apply()
 	. = ..()
+	// TA EDIT - ORIGINAL:
+	/*
+	owner.adjustBruteLoss(10)
+	*/
+	// ORIGINAL END
 	if(owner.mind)
 		owner.adjustBruteLoss(10)
 	else
-		owner.adjustBruteLoss(40)
+		owner.adjustBruteLoss(20)
+	// TA EDIT END
 	to_chat(owner, span_danger("My body is wracked by malaise!"))
 	var/filter = owner.get_filter(PLAGUE_GLOW_FILTER)
 	if (!filter)
@@ -178,10 +184,16 @@
 
 /datum/status_effect/debuff/pestilent_plague/tick()
 	var/mob/living/target = owner
+	// TA EDIT - ORIGINAL:
+	/*
+	target.adjustBruteLoss(1)
+	*/
+	// ORIGINAL END
 	if(owner.mind)
 		target.adjustBruteLoss(1)
 	else
-		target.adjustBruteLoss(5)
+		target.adjustBruteLoss(4)
+	// TA EDIT END
 
 	if(prob(10))
 		var/message = pick(

@@ -20,6 +20,7 @@ GLOBAL_PROTECT(admin_verbs_default)
 	/datum/admins/proc/admin_heal,
 	/datum/admins/proc/admin_show_heal_panel,
 	/datum/admins/proc/admin_show_inventory,
+	/datum/admins/proc/admin_show_character_panel,
 	/datum/admins/proc/admin_revive,
 	/datum/admins/proc/admin_sleep,
 	/client/proc/jumptoarea,
@@ -51,6 +52,7 @@ GLOBAL_LIST_INIT(admin_verbs_admin, world.AVerbsAdmin())
 GLOBAL_PROTECT(admin_verbs_admin)
 /world/proc/AVerbsAdmin()
 	return list(
+	/client/proc/cmd_admin_add_divine_favor,
 	/client/proc/adjusttriumph,
 	/client/proc/end_party,
 	/client/proc/cmd_admin_say,			/*admin-only ooc chat*/
@@ -126,6 +128,7 @@ GLOBAL_PROTECT(admin_verbs_admin)
 	/datum/admins/proc/wake_view,
 	/datum/admins/proc/extend_round,
 	/client/proc/cmd_admin_set_ic_date, /* Set custom IC date for events */
+	/client/proc/cmd_view_letter_log,		/*view all HERMES letter and package records this round*/
 	)
 GLOBAL_LIST_INIT(admin_verbs_ban, list(
 	/client/proc/unban_panel,
@@ -164,7 +167,6 @@ GLOBAL_LIST_INIT(admin_verbs_fun, list(
 	/client/proc/forceEvent,
 	/client/proc/forceGamemode,
 	/client/proc/view_storyteller_vote_log,
-	/client/proc/reset_storyteller_vote_multipliers,
 //	/client/proc/admin_change_sec_level,
 //	/client/proc/run_weather,
 	/client/proc/run_particle_weather,
@@ -198,10 +200,12 @@ GLOBAL_PROTECT(admin_verbs_server)
 	/client/proc/toggle_random_events,
 	/client/proc/adminchangemap,
 	/client/proc/panicbunker,
+	/client/proc/toggle_testing_bypass,
 //	/datum/admins/proc/BC_WhitelistKeyVerb,
 //	/datum/admins/proc/BC_RemoveKeyVerb,
 //	/datum/admins/proc/admin_add_donator_verb,
 //	/datum/admins/proc/admin_remove_donator_verb,
+//	/datum/admins/proc/manage_donators, // TA EDIT
 	/client/proc/toggle_hub,
 	/client/proc/download_player_save
 	)
@@ -326,6 +330,7 @@ GLOBAL_LIST_INIT(admin_verbs_hideable, list(
 	/proc/release,
 //	/client/proc/reload_whitelist,
 	/client/proc/panicbunker,
+	/client/proc/toggle_testing_bypass,
 //	/client/proc/admin_change_sec_level,
 	/client/proc/cmd_display_del_log,
 	/client/proc/toggle_combo_hud,
@@ -457,6 +462,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	if (!holder)
 		return
 	aghost_toggle = !aghost_toggle
+	log_admin("[key_name(usr)] toggled aghost invisibility [aghost_toggle ? "on" : "off"].")
 	to_chat(src, aghost_toggle ? "Aghosting will now turn your mob invisible." : "Aghost will no longer turn your mob invisible.")
 
 /client/proc/set_admin_ghost_image()
@@ -549,9 +555,11 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	if(holder && mob)
 		if(mob.invisibility == INVISIBILITY_OBSERVER)
 			mob.invisibility = initial(mob.invisibility)
+			log_admin("[key_name(usr)] toggled invisimin off.")
 			to_chat(mob, span_boldannounce("Invisimin off. Invisibility reset."))
 		else
 			mob.invisibility = INVISIBILITY_OBSERVER
+			log_admin("[key_name(usr)] toggled invisimin on.")
 			to_chat(mob, span_adminnotice("<b>Invisimin on. You are now as invisible as a ghost.</b>"))
 
 /client/proc/check_antagonists()
@@ -638,6 +646,14 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 		return
 	holder.unban_panel()
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Unbanning Panel") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
+
+/client/proc/cmd_view_letter_log()
+	set name = "View HERMES Letter Log"
+	set category = "Admin.Admin"
+	if(!check_rights(0))
+		return
+	log_admin("[key_name(usr)] opened the letter archive.")
+	holder.show_letter_log()
 
 /client/proc/game_panel()
 	set name = "Game Panel"
@@ -732,8 +748,8 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 		if("Maxcap")
 			explosion(epicenter, GLOB.MAX_EX_DEVESTATION_RANGE, GLOB.MAX_EX_HEAVY_RANGE, GLOB.MAX_EX_LIGHT_RANGE, GLOB.MAX_EX_FLASH_RANGE)
 		if("Custom Bomb")
-			var/devastation_range = input(usr, "Devastation range (in tiles):") as null|num
-			if(devastation_range == null)
+			var/extreme_impact_range = input(usr, "Extreme impact range (in tiles):") as null|num
+			if(extreme_impact_range == null)
 				return
 			var/heavy_impact_range = input(usr, "Heavy impact range (in tiles):") as null|num
 			if(heavy_impact_range == null)
@@ -744,11 +760,11 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 			var/flash_range = input(usr, "Flash range (in tiles):") as null|num
 			if(flash_range == null)
 				return
-			if(devastation_range > GLOB.MAX_EX_DEVESTATION_RANGE || heavy_impact_range > GLOB.MAX_EX_HEAVY_RANGE || light_impact_range > GLOB.MAX_EX_LIGHT_RANGE || flash_range > GLOB.MAX_EX_FLASH_RANGE)
+			if(extreme_impact_range > GLOB.MAX_EX_DEVESTATION_RANGE || heavy_impact_range > GLOB.MAX_EX_HEAVY_RANGE || light_impact_range > GLOB.MAX_EX_LIGHT_RANGE || flash_range > GLOB.MAX_EX_FLASH_RANGE)
 				if(alert(usr, "Bomb is bigger than the maxcap. Continue?",,"Yes","No") != "Yes")
 					return
 			epicenter = mob.loc //We need to reupdate as they may have moved again
-			explosion(epicenter, devastation_range, heavy_impact_range, light_impact_range, flash_range, TRUE, TRUE)
+			explosion(epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flash_range, TRUE, TRUE)
 	message_admins("[ADMIN_LOOKUPFLW(usr)] creating an admin explosion at [epicenter.loc].")
 	log_admin("[key_name(usr)] created an admin explosion at [epicenter.loc].")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Drop Bomb") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
@@ -960,6 +976,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	if(player_book)
 		SSlibrarian.del_player_book(player_book)
 		message_admins("[src] has deleted the player book: [player_book]")
+		log_admin("[key_name(usr)] deleted the player book: [player_book]")
 	else
 		to_chat(src, span_notice("Either the book file doesn't exist or you have failed to type it in properly (you can look up the file name by the verb 'database book file names'"))
 
@@ -988,6 +1005,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	var/amend_text = input(src, "What do you want to amend it to? (you don't have to make it in the file name format, use normal spaces)")
 	if(SSlibrarian.amend_player_book(book_title, amend_type, amend_text))
 		message_admins("[src] has amended [book_title]'s [amend_type] to [amend_text]")
+		log_admin("[key_name(usr)] amended [book_title]'s [amend_type] to [amend_text]")
 	else
 		to_chat(src, span_notice("Either the book file doesn't exist or you have failed to type something in properly (you can look up the file name by the verb 'database book file names'"))
 
@@ -1016,6 +1034,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 			GLOB.head_bounties -= removing_bounty
 			scom_announce("An unknown force has erased the bounty on [target_name]. The gods are displeased.")
 			message_admins("[ADMIN_LOOKUPFLW(src)] has removed the bounty on [ADMIN_LOOKUPFLW(target_name)]")
+			log_admin("[key_name(usr)] removed the bounty on [target_name]")
 			return
 	to_chat(src, "Error. Bounty no longer active.")
 
@@ -1075,4 +1094,3 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 			to_chat(target_client, "\n<font color='purple'>[amt2change] TRIUMPH(S) awarded.</font>")
 		else
 			to_chat(target_client, "\n<font color='purple'>[amt2change * -1] TRIUMPH(S) lost.</font>")
-

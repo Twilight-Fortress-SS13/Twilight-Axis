@@ -45,7 +45,7 @@ GLOBAL_VAR(last_connection)
 					addclientmessage(ckey,span_adminnotice("I have been allowed to bypass the whitelist"))
 			else
 				log_access("Failed Login: [key] - Not on whitelist")
-				return list("reason"="whitelist", "desc" = "\nBecome whitelisted! discord.gg/NCFXUAgCPT")
+				return list("reason"="whitelist", "desc" = "\nBecome whitelisted! discord.gg/6Sga5Uvdn6")
 /*
 #ifdef MATURESERVER
 	if(!check_whitelist(ckey))
@@ -65,7 +65,7 @@ GLOBAL_VAR(last_connection)
 
 	//Guest Checking
 	if(!real_bans_only && !C && IsGuestKey(key))
-		if (CONFIG_GET(flag/guest_ban))
+		if (CONFIG_GET(flag/guest_ban) && !(testing_bypass_enabled() && is_localhost_address(address)))
 			log_access("Failed Login: [key] - Guests not allowed")
 			return list("reason"="guest", "desc"="\nReason: Guests not allowed. Please sign in with a byond account.")
 		if (CONFIG_GET(flag/panic_bunker) && SSdbcore.Connect())
@@ -238,7 +238,7 @@ GLOBAL_VAR(last_connection)
 			return null
 
 		if (C) //user is already connected!.
-			to_chat(C, span_redtext("I are about to get disconnected for matching a sticky ban after you connected. If this turns out to be the ban evasion detection system going haywire, we will automatically detect this and revert the matches. if you feel that this is the case, please wait EXACTLY 6 seconds then reconnect using file -> reconnect to see if the match was automatically reversed."))
+			to_chat(C, span_redtext("I am about to get disconnected for matching a sticky ban after I connected. If this turns out to be the ban evasion detection system going haywire, we will automatically detect this and revert the matches. if you feel that this is the case, please wait EXACTLY 6 seconds then reconnect using file -> reconnect to see if the match was automatically reversed."))
 
 		var/desc = ""
 		. = list("reason" = "Stickyban", "desc" = desc)

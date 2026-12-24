@@ -5,6 +5,7 @@
 	custom_text = "Provides an ability that allows you to select a type of mount to call to your side, and additionally name. Noble characters are able to choose horses. Gains two abilities to send the mount away and call it back as needed (outdoors only). If the chosen mount dies, -10 to mood for 60 minutes."
 	added_skills = list(list(/datum/skill/misc/riding, 1, SKILL_LEVEL_EXPERT))
 	added_traits = list(TRAIT_EQUESTRIAN)
+	added_stashed_items = list("Leash" = /obj/item/leash) // TA EDIT
 
 /datum/virtue/utility/riding/apply_to_human(mob/living/carbon/human/recipient)
 	// neatly handles everything, when we want it, when we need it.
@@ -68,6 +69,8 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 	overlay_state = "book1"
 	chargedrain = 0
 	chargetime = 0
+	var/vaquero = FALSE // To limit or otherwise alter the vaquero's version of the spell. Currently only prevents sending the mount away.
+	var/choosing = FALSE // TA EDIT
 
 /mob/living/carbon/human/proc/get_saddleborn_mount_choices(show_special_messages = FALSE) // TA EDIT
 	var/list/choices = list()
@@ -77,7 +80,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 		if(show_special_messages)
 			to_chat(src, span_info("As an anointed noble, your steed can also come from pedigree stock."))
 		mount_choices += GLOB.virtue_mount_choices_noble
-	if(HAS_TRAIT(src, TRAIT_ANTHRAXI))
+	if(HAS_TRAIT(src, TRAIT_ANTHRAXI) || HAS_TRAIT(src, TRAIT_BLOODRAIDER)) // TA EDIT
 		if(show_special_messages)
 			to_chat(src, span_info("As a Drow, you are skilled in handling giant spiders of the Underdark."))
 		mount_choices += GLOB.virtue_mount_choices_anthrax
@@ -99,7 +102,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 
 	var/mob/living/simple_animal/the_real_honse
 	if(ispath(mount_type, /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast))
-		var/fogbeast_color_choice = input(src, "What color is your trusty steed?") as null|anything in GLOB.valid_fogbeast_colors
+		var/fogbeast_color_choice = tgui_input_list(src, "What color is your trusty steed?", "Saddleborn", GLOB.valid_fogbeast_colors)
 		the_real_honse = new mount_type(loc, fogbeast_color_choice)
 	else
 		the_real_honse = new mount_type(loc)
@@ -108,7 +111,9 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 
 	the_real_honse.AddComponent(/datum/component/precious_creature, src)
 	saddleborn_mount = WEAKREF(the_real_honse)
-	the_real_honse.assign_livestock_owner(src)
+	the_real_honse.assign_livestock_owner(src) // TA EDIT START
+	the_real_honse.brand_starting_mount(src)
+	mind?.steed = WEAKREF(the_real_honse) // TA EDIT END
 
 	var/has_name = alert(src, "Have you named your noble steed?", "Saddleborn", "Yes", "No")
 	if(!has_name)
@@ -121,7 +126,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 
 	if(istype(the_real_honse, /mob/living/simple_animal/hostile/retaliate/rogue/saiga))
 		var/saiga_barding = list("None","Padded Barding","Chainmail Barding")
-		var/saiga_barding_choice = input(src, "What protection have you acquired for your steed?", "Saddleborn") as anything in saiga_barding
+		var/saiga_barding_choice = tgui_input_list(src, "What protection have you acquired for your steed?", "Saddleborn", saiga_barding)
 		switch(saiga_barding_choice)
 			if("Padded Barding")
 				the_real_honse.bbarding = new /obj/item/clothing/barding()
@@ -131,7 +136,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 				the_real_honse.update_icon()
 	else if(istype(the_real_honse, /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast))
 		var/fogbeast_barding = list("None","Padded Barding","Chainmail Barding")
-		var/fogbeast_barding_choice = input(src, "What protection have you acquired for your steed?", "Saddleborn") as anything in fogbeast_barding
+		var/fogbeast_barding_choice = tgui_input_list(src, "What protection have you acquired for your steed?", "Saddleborn", fogbeast_barding)
 		switch(fogbeast_barding_choice)
 			if("Padded Barding")
 				the_real_honse.bbarding = new /obj/item/clothing/barding/fogbeast()
@@ -299,25 +304,36 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 
 /obj/effect/proc_holder/spell/self/choose_riding_virtue_mount/cast(list/targets, mob/living/carbon/human/user = usr)
 	. = ..()
+	if(choosing) // TA EDIT
+		to_chat(user, span_warning("I am already calling my steed."))
+		return
+	choosing = TRUE // TA EDIT
 	var/area/place = get_area(user.loc)
 	if(!place || !place.outdoors)
+		choosing = FALSE // TA EDIT
 		to_chat(user, span_warning("You need to be outside! How do you expect your trusty steed to hear you?"))
 		return
 
 	var/list/choices = user.get_saddleborn_mount_choices(TRUE)
-	var/choice = input(user, "What form does your treasured steed take?") as null|anything in choices
+	var/choice = tgui_input_list(user, "What form does your treasured steed take?", "Saddleborn", choices)
 	var/mount_type = choices[choice]
 	if(!mount_type)
+		choosing = FALSE // TA EDIT
 		return
 
 	var/mob/living/simple_animal/the_real_honse = user.create_saddleborn_mount(mount_type)
+	choosing = FALSE // TA EDIT
 	if(!the_real_honse)
 		return
 
-	user.AddSpell(new /obj/effect/proc_holder/spell/self/saddleborn/sendaway)
-	user.AddSpell(new /obj/effect/proc_holder/spell/self/saddleborn/whistle)
-	add_verb(user, /mob/living/carbon/human/proc/change_saddleborn_mount)
+	if(!vaquero) // TA EDIT
+		user.AddSpell(new /obj/effect/proc_holder/spell/self/saddleborn/sendaway)
+		user.AddSpell(new /obj/effect/proc_holder/spell/self/saddleborn/whistle)
+		add_verb(user, /mob/living/carbon/human/proc/change_saddleborn_mount) // TA EDIT
+	else
+		user.AddSpell(new /obj/effect/proc_holder/spell/self/saddleborn/whistle/vaquero)
 	QDEL_IN(src, 0) // TA EDIT
+
 
 // dirty subtype for saddleborn spells that handles checking if we can actually do fucking anything at all
 /obj/effect/proc_holder/spell/self/saddleborn/proc/check_mount(mob/living/carbon/human/user)
@@ -354,6 +370,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 		return TRUE
 
 /datum/status_effect/buff/healing/saddleborn
+	id = "saddleborn_healing" // TA EDIT
 	healing_on_tick = 0.25
 	duration = 5 MINUTES
 	examine_text = "SUBJECTPRONOUN looks well-rested!"
@@ -404,7 +421,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 		user.visible_message(span_notice("Patting [honse] on the haunches, [user] sends them trotting away."), span_notice("With a brief pat on the haunches, I send [honse] away to fend for themselves."))
 		if (should_heal)
 			honse.apply_status_effect(/datum/status_effect/buff/healing/saddleborn)
-			to_chat(user, span_info("In these surroundings, they should be able to rest and recouperate a little."))
+			to_chat(user, span_info("In these surroundings, they should be able to rest and recuperate a little."))
 		return TRUE
 	else
 		honse.SetImmobilized(0)
@@ -443,7 +460,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 		to_chat(user, span_warning("Mount Decapitation is a dangerous place for a mount to navigate alone..."))
 	if (place.warden_area)
 		callback_time += 5 SECONDS
-		to_chat(user, span_warning("The murderwoods are a dangerous place for a mount to navigate alone..."))
+		to_chat(user, span_warning("The woods are a dangerous place for a mount to navigate alone..."))
 		dangerous_summon = TRUE
 	if (place.drow_area)
 		callback_time += 30 SECONDS
@@ -476,7 +493,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 
 	if (do_after(user, callback_time))
 		if (!back_from_the_void && honse_place && !honse_place.outdoors)
-			to_chat(user, span_warning("...but nothing comes. They musn't have heard your whistling."))
+			to_chat(user, span_warning("...but nothing comes. They mustn't have heard your whistling."))
 			return TRUE
 
 		honse.forceMove(user.loc)

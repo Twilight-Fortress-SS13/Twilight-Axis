@@ -20,12 +20,13 @@
 				else
 					follower.sate_addiction(/datum/charflaw/addiction/godfearing)
 	/* admin stuff - tells you the followers name, key, and what patron they follow */
-	var/follower_ident = "[follower.key]/([follower.real_name]) (follower of [patron])"
-	GLOB.ta_prayer_journal.record(follower, prayer, patron.name, "PRAYER")
+	var/datum/patron/display_patron = follower.get_display_patron()
+	var/follower_ident = "[follower.key]/([follower.real_name]) (follower of [display_patron])"
+	GLOB.ta_prayer_journal.record(follower, prayer, display_patron.name, "PRAYER")
 	var/prayer_notice = "<span class='prayer'><b>PRAYER:</b> [follower_ident] [ADMIN_SM(follower)] [ADMIN_FLW(follower)] prays: [span_info(prayer)]</span>"
 	for(var/client/admin_client in GLOB.admins)
 		to_chat(admin_client, prayer_notice, type = MESSAGE_TYPE_PRAYER)
-	user.log_message("(follower of [patron]) prays: [prayer]", LOG_GAME)
+	user.log_message("(follower of [display_patron]) prays: [prayer]", LOG_GAME)
 	record_round_statistic(STATS_PRAYERS_MADE)
 
 	follower.whisper(prayer)

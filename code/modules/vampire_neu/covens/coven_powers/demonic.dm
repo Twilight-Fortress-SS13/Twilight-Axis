@@ -26,7 +26,7 @@
 	owner.color = "#884200"
 	owner.add_stress(/datum/stressevent/vampiric_nostalgia)
 	playsound(get_turf(owner), 'sound/misc/carriage4.ogg', 40, TRUE)
-	owner.visible_message(span_suicide("Blood departs from [owner]'s body, only to form a armored carapace around them!"))
+	owner.visible_message(span_suicide("Blood departs from [owner]'s body, only to form an armored carapace around them!"))
 
 
 /datum/coven_power/demonic/deny_the_mother/deactivate()
@@ -151,7 +151,7 @@
 		for(var/turf/T in turfs)
 			if(!isopenturf(T) || (T in burnt_turfs))
 				continue
-			new /obj/effect/hotspot/vampiric(T, 125, 100+T0C, owner.clan)
+			new /obj/effect/hotspot/vampiric(T, owner.clan)
 			for(var/mob/living/L in T.contents)
 				if(L.clan == owner.clan)
 					continue

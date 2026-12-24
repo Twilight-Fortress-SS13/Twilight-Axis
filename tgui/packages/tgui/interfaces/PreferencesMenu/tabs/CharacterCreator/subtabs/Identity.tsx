@@ -88,8 +88,10 @@ export const SubtabIdentityCardInfo = () => {
     clothes_pref,
     highlight_color,
     nickname,
+    pen_name,
     pronouns,
     race_bonus,
+    race_title,
     real_name,
     species_base_name,
     species_check,
@@ -119,6 +121,17 @@ export const SubtabIdentityCardInfo = () => {
             {species_check ? null : '(!)'}
           </Button>
         </LabeledGridList.Item>
+        {race_title !== null ? (
+          <LabeledGridList.Item
+            label="Race Title"
+            tooltip="A cosmetic title shown when someone examines you. Your race and its mechanics remain unchanged."
+            tooltipPosition="bottom-start"
+          >
+            <Button fluid onClick={() => act('race_title')}>
+              {race_title}
+            </Button>
+          </LabeledGridList.Item>
+        ) : null}
         {race_bonus !== null ? (
           <LabeledGridList.Item label="Race Bonus">
             <Button fluid onClick={() => act('race_bonus_select')}>
@@ -168,6 +181,28 @@ export const SubtabIdentityCardInfo = () => {
                 backgroundColor={highlight_color}
                 tooltip={`Highlight Color: ${ensureColorHash(highlight_color)}`}
                 onClick={() => act('highlight_color')}
+              />
+            </Stack.Item>
+          </Stack>
+        </LabeledGridList.Item>
+        <LabeledGridList.Item label="Pen Name">
+          <Stack>
+            <Stack.Item grow>
+              <Button
+                fluid
+                style={{
+                  wordBreak: 'break-word',
+                  whiteSpace: 'wrap',
+                }}
+                onClick={() => act('pen_name')}
+              >
+                {pen_name || 'None'}
+              </Button>
+            </Stack.Item>
+            <Stack.Item>
+              <Button
+                icon="question-circle"
+                tooltip="You can select this name for sending letters"
               />
             </Stack.Item>
           </Stack>
@@ -235,8 +270,11 @@ export const SubtabIdentityCardGameplay = () => {
   const { act, data } = useBackendStrict<IdentityData>();
   const {
     age,
+    birthday, // TA EDIT
     combat_music,
     defiant,
+    enslavement_preference, // TA EDIT
+    show_enslavement_preference, // TA EDIT
     domhand,
     free_language,
     char_accent,
@@ -293,6 +331,18 @@ export const SubtabIdentityCardGameplay = () => {
                 {age}
               </Button>
             </LabeledGridList.Item>
+            <LabeledGridList.Item label="Birthday">
+              {/* TA EDIT START */}
+              <Button
+                fluid
+                icon="cake-candles"
+                tooltip="Shown to people who know you, on the calendar and in the people you know list."
+                onClick={() => act('birthday')}
+              >
+                {birthday}
+              </Button>
+            </LabeledGridList.Item>
+            {/* TA EDIT END */}
             <LabeledGridList.Item label="Dominance">
               <Button fluid onClick={() => act('domhand')}>
                 {domhand === 2 ? 'Right-handed' : 'Left-handed'}
@@ -313,6 +363,19 @@ export const SubtabIdentityCardGameplay = () => {
                 {defiant ? 'Yes' : 'No'}
               </Button>
             </LabeledGridList.Item>
+            {/* TA EDIT START */}
+            {!!show_enslavement_preference && (
+              <LabeledGridList.Item label="Enslavement Preference">
+                <Button
+                  fluid
+                  tooltip="Настройка предназначена в первую очередь для роли Slavemaster. Be Slave - допускает захват вашего персонажа и обращение в рабство без особых ролевых оснований. None - захват с целью обращения в рабство допускается только при наличии достаточных ролевых оснований, например при нарушении законов или деятельности в качестве антагониста. Выбор None не дает иммунитета к рабству."
+                  onClick={() => act('enslavement_preference')}
+                >
+                  {enslavement_preference ? 'Be Slave' : 'None'}
+                </Button>
+              </LabeledGridList.Item>
+            )}
+            {/* TA EDIT END */}
             <SubtabIdentityCardGameplayCardCulinary />
           </LabeledGridList>
         </Stack.Item>
@@ -598,6 +661,7 @@ export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
           mt={1}
           tooltip={
             choice.tooltip ? (
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
               <Box dangerouslySetInnerHTML={{ __html: choice.tooltip }} />
             ) : null
           }

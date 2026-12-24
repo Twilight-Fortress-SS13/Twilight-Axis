@@ -21,6 +21,8 @@
 		/datum/npc_warband/duo_treasure_hunter = 3,
 		/datum/npc_warband/medium_skeleton_party = 14,
 		/datum/npc_warband/heavy_skeleton_party = 7,
+		/datum/npc_warband/doppelganger = 2,
+		/datum/npc_warband/doppelgangers = 1,
 	)
 	droning_sound = 'sound/music/area/decap.ogg'
 	droning_sound_dusk = null
@@ -65,6 +67,7 @@
 		/datum/npc_warband/duo_treasure_hunter = 2,
 		/datum/npc_warband/medium_skeleton_party = 48,
 		/datum/npc_warband/heavy_skeleton_party = 24,
+		/datum/npc_warband/doppelganger = 1,
 	)
 	droning_sound = 'sound/music/area/decap_deeper.ogg'
 	droning_sound_dusk = null
@@ -112,6 +115,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	deathsight_message = "a twisted tangle of soaring peaks"
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	detail_text = DETAIL_TEXT_DECAP_DRAGONDEN
@@ -129,6 +133,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	deathsight_message = "a twisted tangle of soaring peaks"
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	detail_text = DETAIL_TEXT_DECAP_GOBLIN_FORTRESS
@@ -143,6 +148,7 @@
 	droning_sound_dusk = 'sound/music/area/underworlddrone.ogg'
 	droning_sound_night = 'sound/music/area/underworlddrone.ogg'
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	deathsight_message = "a twisted tangle of soaring peaks"
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	detail_text = DETAIL_TEXT_DECAP_NECRAN_LABYRINTH
@@ -196,11 +202,13 @@
 /area/rogue/under/cave/minotaurcave
 	name = "Minotaur Cave"
 	loot_budget = LOOT_BUDGET_MINOTAUR_CAVE
+	ceiling_protected = TRUE
 	icon_state = "under"
 	first_time_text = "MINOTAUR CAVE"
 	droning_sound = 'sound/music/area/decap.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
+	dungeon_area = TRUE
 	deathsight_message = "a twisted tangle of soaring peaks"
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	detail_text = DETAIL_TEXT_DECAP
@@ -209,11 +217,13 @@
 /area/rogue/under/cave/taricheamanor
 	name = "Manor of Tarichea"
 	loot_budget = LOOT_BUDGET_TARICHEA_MANOR
+	ceiling_protected = TRUE
 	icon_state = "under"
 	first_time_text = "MANOR OF TARICHEA"
 	droning_sound = 'sound/music/area/decap.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
+	dungeon_area = TRUE
 	deathsight_message = "a twisted tangle of soaring peaks"
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	detail_text = DETAIL_TEXT_DECAP_TARICHEA
@@ -300,6 +310,7 @@
 	first_time_text = "ANCIENT DWARVEN WORKSHOP"
 /area/rogue/under/cave/grimspyre/depths
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	detail_text = DETAIL_TEXT_DECAP_DWARFSHOP
 

@@ -1,3 +1,6 @@
+/datum/emote
+	var/name
+
 /datum/emote/living/flap
 	key_third_person = "хлопает"
 	message = "хлопает крыльями."
@@ -9,11 +12,16 @@
 /datum/emote/living/meow
 	key_third_person = "мяукает!"
 	message = "мяукает!"
-	message_muffled = "издает приглушенный звук"
+	message_muffled = "издаёт приглушённый звук!"
+
+/datum/emote/living/mreow
+	key_third_person = "протяжно мяукает!"
+	message = "протяжно мяукает!"
+	message_muffled = "приглушённо и протяжно мяукает!"
 
 /datum/emote/living/mrrp
-	key_third_person = "недовольно мурчит!"
-	message = "недовольно мурчит!"
+	key_third_person = "мурлычет!"
+	message = "мурлычет!"
 	message_muffled = "издает приглушенный звук!"
 
 /datum/emote/living/caw
@@ -47,8 +55,8 @@
 	message_muffled = "издает приглушенный звук!"
 
 /datum/emote/living/roar
-	key_third_person = "рычит!"
-	message = "рычит!"
+	key_third_person = "ревёт!"
+	message = "ревёт!"
 	message_muffled = "издает приглушенный звук!"
 
 /datum/emote/living/howl
@@ -57,8 +65,8 @@
 	message_muffled = "издает приглушенный звук!"
 
 /datum/emote/living/cackle
-	key_third_person = "насмехается!"
-	message = "насмехается!"
+	key_third_person = "хохочет!"
+	message = "хохочет!"
 	message_muffled = "издает приглушенный звук!"
 
 /datum/emote/living/whine
@@ -67,8 +75,8 @@
 	message_muffled = "издает приглушенный звук!"
 
 /datum/emote/living/fwhine
-	key_third_person = "скулит по венардински"
-	message = "скулит по венардински."
+	key_third_person = "скулит по-венардински"
+	message = "скулит по-венардински."
 	message_muffled = "издает приглушенный звук!"
 
 /datum/emote/living/psnort
@@ -82,13 +90,13 @@
 	message_muffled = "издает приглушенный звук!"
 
 /datum/emote/living/trill
-	key_third_person = "трещит!"
-	message = "трещит!"
+	key_third_person = "издаёт трель!"
+	message = "издаёт трель!"
 	message_muffled = "издает приглушенный звук!"
 
 /datum/emote/living/purr
-	key_third_person = "мурчит!"
-	message = "мурчит!"
+	key_third_person = "мурлычет!"
+	message = "мурлычет!"
 	message_muffled = "издает приглушенный звук!"
 
 /datum/emote/living/moo
@@ -107,8 +115,8 @@
 	message_muffled = "издает приглушенный звук!"
 
 /datum/emote/living/prbt
-	key_third_person = "ухает!"
-	message = "ухает!"
+	key_third_person = "фыркает!"
+	message = "фыркает!"
 	message_muffled = "издает приглушенный звук!"
 
 /datum/emote/living/bleat
@@ -125,15 +133,14 @@
 	message = "трепещет!"
 
 /datum/emote/living/yip
-	key = "yip"
-	key_third_person = "ипает!"
-	message = "ипает!"
-	message_muffled = "издает приглушенное ип!"
+	key_third_person = "тявкает!"
+	message = "тявкает!"
+	message_muffled = "приглушённо тявкает!"
 
 /datum/emote/living/lizard_bellow
-	key_third_person = "ревет"
-	message = "ревет!"
-	message_muffled = "издает приглушенный рев!"
+	key_third_person = "ревёт"
+	message = "ревёт!"
+	message_muffled = "издаёт приглушённый рёв!"
 
 /datum/emote/living/lizard_hiss
 	key_third_person = "шипит"
@@ -141,10 +148,35 @@
 	message_muffled = "приглушенно шипит!"
 
 /datum/emote/living/lizard_squeal
-	key_third_person = "пищит!"
-	message = "пищит!"
-	message_muffled = "приглушенно пищит!"
+	key_third_person = "визжит!"
+	message = "визжит!"
+	message_muffled = "приглушённо визжит!"
 
 /datum/emote/living/emote_lizard_thump
 	key_third_person = "топает!"
 	message = "топает!"
+
+/datum/emote/living/emote_construct_tick
+	key_third_person = "тикает"
+	message = "издаёт механическое тиканье."
+
+/datum/emote/living/emote_construct_creak
+	key_third_person = "скрипит"
+	message = "скрипит."
+
+/datum/emote/living/emote_construct_spark
+	key_third_person = "искрит"
+	message = "вздрагивает и испускает маленькую искру арканы."
+
+/datum/emote/living/cackle/venardine
+	name = "Хохотать по-лисьи"
+	key = "venard_cackle"
+
+/mob/living/carbon/human/proc/emote_cackle_venard()
+	set name = /datum/emote/living/cackle/venardine::name
+	set category = "Emotes.Wildtongue"
+
+	if(!istype(usr.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/wild_tongue/venardine))
+		return
+
+	emote(/datum/emote/living/cackle/venardine::key, intentional = TRUE, animal = TRUE)

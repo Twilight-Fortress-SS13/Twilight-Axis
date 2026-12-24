@@ -2,7 +2,7 @@
 	id = REALM_RANESHEN
 	name = "Raneshen"
 	roll_weight = TRADE_REALM_WEIGHT_DEFAULT
-	demanded_categories = list(NAVIGATOR_BUCKET_WEAPONS, NAVIGATOR_BUCKET_GARMENT_FINELUX, NAVIGATOR_BUCKET_VALUABLES_CRAFTED, NAVIGATOR_BUCKET_ARMOR_LIGHT, NAVIGATOR_BUCKET_ENCHANTMENTS, NAVIGATOR_BUCKET_INSTRUMENTS, NAVIGATOR_BUCKET_SEAFOOD, NAVIGATOR_BUCKET_MISCELLANEOUS)
+	demanded_categories = list(NAVIGATOR_BUCKET_WEAPONS, NAVIGATOR_BUCKET_GARMENT_FINELUX, NAVIGATOR_BUCKET_VALUABLES_CRAFTED, NAVIGATOR_BUCKET_ARMOR_FABRIC, NAVIGATOR_BUCKET_ENCHANTMENTS, NAVIGATOR_BUCKET_INSTRUMENTS, NAVIGATOR_BUCKET_SEAFOOD, NAVIGATOR_BUCKET_MISCELLANEOUS)
 	single_word_base = TRUE
 	ship_name_words = list(
 		"Thalassa", "Abyssoros", "Khimaira", "Eos", "Aetos",
@@ -43,6 +43,7 @@
 	)
 	bulk_demand_pool_base = list(
 		list("good" = TRADE_GOOD_WOOD, "qty_min" = BULK_QTY_HUGE_MIN, "qty_max" = BULK_QTY_HUGE_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM, "always" = TRUE),
+		list("good" = TRADE_GOOD_PLANK, "qty_min" = BULK_QTY_SMALL_MIN, "qty_max" = BULK_QTY_SMALL_MAX, "price_mod" = BULK_PRICE_PREMIUM),
 		list("good" = TRADE_GOOD_FUR, "qty_min" = BULK_QTY_LARGE_MIN, "qty_max" = BULK_QTY_LARGE_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_IRON_INGOT, "qty_min" = BULK_QTY_LARGE_MIN, "qty_max" = BULK_QTY_LARGE_MAX, "price_mod" = BULK_PRICE_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_STEEL_INGOT, "qty_min" = BULK_QTY_MEDIUM_MIN, "qty_max" = BULK_QTY_MEDIUM_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM),
@@ -66,6 +67,7 @@
 		list("typepath" = /obj/item/reagent_containers/food/snacks/rogue/raisinbread, "qty_min" = VICTUALLING_QTY_MEDIUM_MIN, "qty_max" = VICTUALLING_QTY_MEDIUM_MAX, "price" = VICTUALLING_PRICE_FISH),
 		list("typepath" = /obj/item/reagent_containers/food/snacks/rogue/bun_jamtallow, "qty_min" = VICTUALLING_QTY_MEDIUM_MIN, "qty_max" = VICTUALLING_QTY_MEDIUM_MAX, "price" = VICTUALLING_PRICE_SIMPLE),
 	)
+	livestock_demand_pool = list(SAIGA_SHIP_DEMAND)
 	victualling_drinks_pool = list(
 		list("recipe" = /datum/brewing_recipe/winespiced),
 		list("recipe" = /datum/brewing_recipe/mead),
@@ -94,7 +96,6 @@
 		/datum/supply_pack/rogue/raneshen/javelins,
 		/datum/supply_pack/rogue/raneshen/headscarf,
 		/datum/supply_pack/rogue/raneshen/shalal_hood,
-		/datum/supply_pack/rogue/raneshen/shalal_scarf,
 		/datum/supply_pack/rogue/raneshen/copper_gorget,
 		/datum/supply_pack/rogue/raneshen/copper_facemask,
 		/datum/supply_pack/rogue/raneshen/copper_bracers,
@@ -141,9 +142,27 @@
 		/datum/supply_pack/rogue/alcohol/wineraneshen,
 	)
 	hail_lines = list(
-		"Silk from Chorodiaki, sugar and saffira from Mücevkabher, wine from Nshkormh! And ladies from Raneshen.",
-		"I have a few Desert Riders for hire if you do not mind their pasts, or present.",
-		"I need a quiet word with you, Factor. I have a few things to discuss in private.",
+		"Silk from Chorodiaki, sugar and saffira from Mücevkabher, wine from Nshkormh!",
+
+		"...need some muddy work done? We've some desert riders on our ship, should you require martial aid.",
+
+		"I need a quiet word with you, Factor. We have a few things to discuss in private.",
+
 		"The last Factor was flustered when I asked them to have dinner with me before we talk over business. I wonder why.",
-		"Have you quality fur and iron? There's plenty of demand for them back home."
+
+		"Have you quality fur and iron? There's plenty of demand for them back home.",
+
+		"Live and drink, Factor!", // hehe
+
+		"Are the warriors of the Peak familiar with bronze weaponry? We've qintars of it! Trade us some of your steel in return, hmm?",
+		// raneshen is also very ??? but its one of the furthest places FROM AP so prolly some distance based lines would be good
+		"We've been sailing for months! Tell us you have something to send back home!",
+
+		"We passed through Etrusca on the way here! Their port nearly rivals yours!",
+
+		"In some parts of the Empire, our catte-people have no hair. The same for the dogs... very curious, is it not?",
+
+		"AH! THREE YILS since I last visited Azure Peak! Is that 'Bintu' cat still in the inn?",
+
+		"VE YINE! GOOD TO SEE YOU, FACTOR!" // shoutout  she past away.
 	)

@@ -18,7 +18,6 @@
 	advclass_cat_rolls = list(CTAG_SHEIKH = 2)
 
 	give_bank_account = 40
-	noble_income = 20
 	min_pq = 5
 	max_pq = null
 	round_contrib_points = 2
@@ -44,27 +43,6 @@
 			honorary = "Sheikha"
 		H.real_name = "[honorary] [prev_real_name]"
 		H.name = "[honorary] [prev_name]"
-
-	if(ishuman(L))
-		var/mob/living/carbon/human/H = L
-		var/client/player = H.client
-		if(!player && M)
-			player = M.client
-		if(player?.prefs)
-			if(SSmapping.config.map_name == "Desert Town")
-				if(!istype(player.prefs.virtue_origin, /datum/virtue/origin/raneshen) && !istype(player.prefs.virtue_origin, /datum/virtue/origin/naledi) && !istype(player.prefs.virtue_origin, /datum/virtue/origin/zybantian))
-					var/list/new_origins = list("Raneshen" = /datum/virtue/origin/raneshen,
-					"Naledi" = /datum/virtue/origin/naledi,
-					"Zybantu" = /datum/virtue/origin/zybantian)
-					var/new_origin
-					var/choice = input(player, "Your origins are not compatible with the Sultanate. Where do you hail from?", "ANCESTRY") as anything in new_origins
-					if(choice)
-						new_origin = new_origins[choice]
-					else
-						to_chat(player, span_notice("No choice detected. Picking a random compatible origin."))
-						new_origin = pick(/datum/virtue/origin/raneshen, /datum/virtue/origin/naledi, /datum/virtue/origin/zybantian)
-					var/datum/virtue/origin/applied_origin = new new_origin()
-					player.prefs.virtue_origin = applied_origin
 
 /datum/advclass/sheikh
 	name = "Sheikh"
@@ -107,4 +85,4 @@
 	belt = /obj/item/storage/belt/rogue/leather/plaquesilver
 	beltl = /obj/item/storage/keyring/steward // If this turns out to be overbearing re:stewardry bump down to the clerk keyring instead.
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel
-	backpack_contents = list(/obj/item/rogueweapon/huntingknife/idagger/steel = 1)
+	backpack_contents = list(/obj/item/rogueweapon/huntingknife/idagger/steel = 1, /obj/item/scomstone/bad = 1)

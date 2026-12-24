@@ -10,7 +10,7 @@
 	*afterattack. The return value does not matter.
 	*/
 /obj/item/proc/melee_attack_chain(mob/user, atom/target, params)
-	if(user.check_arm_grabbed(user.active_hand_index))
+	if(user.check_arm_grabbed(user.active_hand_index) || (wielded && user.check_arm_grabbed(user.get_inactive_hand_index())))
 		to_chat(user, span_notice("I can't move my arm!"))
 		return
 	if(!user.has_hand_for_held_index(user.active_hand_index, TRUE)) //we obviously have a hadn, but we need to check for fingers/prosthetics
@@ -19,6 +19,8 @@
 	if(!istype(src, /obj/item/grabbing) && !istype(src, /obj/item/rogueweapon/werewolf_claw) && !istype(src, /obj/item/bodypart)) //Limbs/Claws are fine
 		if(HAS_TRAIT(user, TRAIT_CHUNKYFINGERS))
 			to_chat(user, span_warning("...What?"))
+			if(HAS_TRAIT(user, TRAIT_DEADITE))
+				user.drop_all_held_items() //zombies vs WWs drop stuff
 			return
 		// FAR less aggressive version of chunkyfingers, designed to be used with nudist. Shrimply lets the user still use neat stuff like orison without letting them weaponize.
 		if(HAS_TRAIT(user, TRAIT_GNARLYDIGITS))
@@ -26,24 +28,16 @@
 				to_chat(user, span_warning("My fingers are too misshapen to use this puny implement."))
 				return
 		// even less aggressive; allows use of tools but not weapons
-		if(HAS_TRAIT(user, TRAIT_TINYPAWS))
-			var/obj/item/rogueweapon/weapon = src
-			if(istype(weapon) && (!weapon.is_tool || ismob(target)))
-				var/exception = FALSE
-				if(weapon.is_tool && istype(user, /mob/living/carbon/human/species/familiar/elemental))
-					var/datum/action/cooldown/spell/arcyne_forge/elementalt2/spell = user.mind?.get_spell(/datum/action/cooldown/spell/arcyne_forge/elementalt2, TRUE)
-					if(spell && (spell.conjured_item == src))
-						exception = TRUE // elemental familiars can swing, but ONLY their conjured shittyiron weapons.
-				if(!exception)
-					to_chat(user, span_warning("I am too small to properly wield a weapon."))
-					return
-		// Uniquely reskinned variant, for those who don't happen to be familiars.Add a comment on	line R34Add diff commentMarkdown input:	edit mode selected.WritePreviewAdd a suggestionHeadingBoldItalicQuoteCodeLinkUnordered listNumbered listTask listMentionReferenceMore Formatting tools items 0Saved repliesAdd FilesPaste, drop, or click to add filesCancelCommentStart a review
 		if(HAS_TRAIT(user, TRAIT_WEAPONLESS))
 			var/obj/item/rogueweapon/weapon = src
 			if(istype(weapon) && (!weapon.is_tool || ismob(target)))
 				to_chat(user, span_warning("I cannot properly wield this weapon."))
 				return
-	if(tool_behaviour && target.tool_act(user, src, tool_behaviour))
+	var/tool_type = tool_behaviour
+	var/datum/intent/swing = user.used_intent
+	if(swing?.tool_behaviour && swing.masteritem == src)
+		tool_type = swing.tool_behaviour
+	if(tool_type && target.tool_act(user, src, tool_type))
 		return
 	if(pre_attack(target, user, params))
 		return
@@ -94,15 +88,6 @@
 	if(istype(user.rmb_intent, /datum/rmb_intent/swift))
 		adf = max(round(adf * CLICK_CD_MOD_SWIFT), CLICK_CD_INTENTCAP)
 	user.changeNext_move(adf)
-	for(var/obj/item/clothing/worn_thing in get_equipped_items(include_pockets = TRUE))//checks clothing worn by src.
-	// Things that are supposed to be worn, being held = cannot block
-		if(isclothing(worn_thing))
-			if(worn_thing in held_items)
-				continue
-		// Things that are supposed to be held, being worn = cannot block
-		else if(!(worn_thing in held_items))
-			continue
-		worn_thing.hit_response(src, user) //checks if clothing has hit response. Refer to Items.dm
 	return I.attack(src, user)
 
 
@@ -179,6 +164,12 @@
 	if(user.is_swinging() && !user.swing_state)
 		return
 
+	if(user.is_swinging() && user.has_status_effect(/datum/status_effect/buff/clash))
+		if(!ishuman(user))
+			return
+		var/mob/living/carbon/human/H = user
+		H.bad_guard(span_suicide("I tried to strike while focused on defense whole! It drains me!"), cheesy = TRUE)
+
 	user.swing_state = FALSE
 
 	if(user.a_intent != cached_intent)
@@ -198,9 +189,9 @@
 					user.do_attack_animation(M, user.used_intent.animname, used_item = src, used_intent = user.used_intent, simplified = TRUE)
 			return
 	var/dualwield_armed = FALSE
-	if(HAS_TRAIT(user, TRAIT_DUALWIELDER))
+	if(HAS_TRAIT(user, TRAIT_DUALWIELDER) && !user.dualwield_processing && user != M && user.cmode)
 		var/datum/intent/dualwield_cached_intent = user.used_intent
-		dualwield_armed = user.process_dualwield(src)
+		dualwield_armed = user.process_dualwield(src) // if we return TRUE, we're primed
 		user.used_intent = dualwield_cached_intent
 
 	M.on_attacked_as_pacifist(user)
@@ -214,9 +205,6 @@
 	// Release drain on attacks besides unarmed attacks/grabs is 1, so it'll just be whatever the penalty is + 1.
 	// Unarmed attacks are the only ones right now that have differing releasedrain, see unarmed attacks for their calc.
 	user.stamina_add(user.used_intent.releasedrain + rmb_stam_penalty)
-	if(ishuman(M))
-		var/mob/living/carbon/human/H = M
-		H.process_golgatha_rebuke(user)
 	if(user.mob_biotypes & MOB_UNDEAD)
 		if(M.has_status_effect(/datum/status_effect/buff/necras_vow))
 			if(isnull(user.mind))
@@ -521,6 +509,9 @@
 /obj/attacked_by(obj/item/I, mob/living/user)
 	user.changeNext_move(CLICK_CD_INTENTCAP)
 
+	if(SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_OBJ_PRE, I, user) & COMPONENT_CANCEL_ATTACK_CHAIN)
+		return TRUE
+
 	if(I.damtype == BURN && (obj_flags & CLAMP_BREAK))
 		var/do_melt = FALSE
 		var/need_scrap = FALSE
@@ -541,6 +532,8 @@
 				obj_destruction(need_scrap ? BRUTE : BURN)
 				playsound(user, 'sound/surgery/cautery2.ogg', 100)
 				user.mind.add_sleep_experience(/datum/skill/craft/smelting, (user.STAINT*0.2))
+				to_chat(user,span_alert("I can feel my armor getting weaker and frailer without that crucial element!")) //TA Addition
+				SEND_SIGNAL(user,COMSIG_CURSED_ITEM_BURNED)
 				return
 
 	var/newforce = get_complex_damage(I, user, blade_dulling)
@@ -706,7 +699,7 @@
 	if(HAS_TRAIT(src, "ethereal")) //TA EDIT
 		user.visible_message(span_warning("The [I] passes harmlessly through [src]'s misty form!"))
 		return FALSE
-	
+
 	I.funny_attack_effects(src, user)
 	if(I.force_dynamic)
 		var/newforce = get_complex_damage(I, user)
@@ -760,6 +753,8 @@
 /obj/item/proc/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	SEND_SIGNAL(src, COMSIG_ITEM_AFTERATTACK, target, user, proximity_flag, click_parameters)
 	SEND_SIGNAL(user, COMSIG_MOB_ITEM_AFTERATTACK, target, src, proximity_flag, click_parameters)
+	if(user.used_intent?.masteritem == src)
+		user.used_intent.on_afterattack(target, user, proximity_flag, click_parameters)
 	if(force_dynamic && !user.used_intent.tranged && !user.used_intent.tshield)
 		if(proximity_flag && isopenturf(target) && !user.used_intent?.noaa)
 			var/adf = user.used_intent.clickcd

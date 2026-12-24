@@ -228,7 +228,7 @@
 			D.p_y = 16
 			D.fire()
 
-		explosion(T, devastation_range = 0, heavy_impact_range = 3, light_impact_range = 6, flame_range = 0, smoke = TRUE, soundin = pick('sound/misc/explode/bottlebomb (1).ogg','sound/misc/explode/bottlebomb (2).ogg'))
+		explosion(T, extreme_impact_range = 0, heavy_impact_range = 3, light_impact_range = 6, flame_range = 0, smoke = TRUE, soundin = pick('sound/misc/explode/bottlebomb (1).ogg','sound/misc/explode/bottlebomb (2).ogg'))
 
 		qdel(src)
 		return BULLET_ACT_HIT
@@ -261,6 +261,7 @@
 	density = TRUE
 	anchored = FALSE
 	max_integrity = 2000
+	drag_slowdown = 1.5
 
 	pixel_x = -16
 	pixel_y = -16
@@ -472,6 +473,7 @@
 			shake_camera(M, 4, 2)
 
 	playsound(src, 'modular_twilight_axis/awful_artillery/sound/launch.ogg', 100, 0, 20, 1, null, null, FALSE, TRUE)
+	mount_notify_loud_noise(src, 15, 35, 7 SECONDS)
 
 	for(var/turf/AT in get_adjacent_turfs(src.loc))
 		new /obj/effect/particle_effect/smoke/arquebus(AT)
@@ -539,3 +541,18 @@
 		explosion(get_turf(src), 1, 2, 4, 0, TRUE, FALSE, 2)
 		qdel(src)
 #undef CANNON_POWDER_COST
+
+/obj/structure/cannon/basilika
+	name = "\"Basilika\""
+	desc = "Огромная пушка вылитая из чистой бронзы, несущая в себе сокрушительную мощь всего Султаната. Способна выдержать множество выстрелов при должном уходе."
+	max_integrity = 3500
+	barrel_integrity = 30
+	cooldown = 10 SECONDS
+	color = "#978A62"
+	drag_slowdown = 2
+
+/obj/structure/cannon/basilika/Initialize(mapload)
+	. = ..()
+	var/matrix/M = matrix()
+	M.Scale(1.5, 1.5)
+	transform = M

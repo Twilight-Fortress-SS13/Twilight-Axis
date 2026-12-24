@@ -107,7 +107,7 @@
 	text += "<br><b>Hands:</b> [grip.is_two_handed(src) ? "Two-handed" : "One-handed"]"
 	var/trait_text = grip.get_trait_text()
 	text += "<br><b>Required Trait:</b> [trait_text ? trait_text : "None"]"
-	text += "<br><b>Intents:</b> [format_altgrip_intents(grip.get_grip_intents(src))]"
+	text += "<br><b>Intents:</b> [format_altgrip_intents(ta_get_grip_intents(grip))]" // TA EDIT
 	text += "<br><b>Weapon Stat Changes:</b> [format_altgrip_stats(grip, overrides)]"
 	return text.Join("")
 
@@ -125,6 +125,7 @@
 	var/penfactor = PEN_NONE
 	var/reach = 1
 	var/item_d_type = "blunt"
+	var/damage_type
 	if(ispath(intent_entry, /datum/intent))
 		var/datum/intent/intent_path = intent_entry
 		intent_name = initial(intent_path.name)
@@ -132,6 +133,8 @@
 		penfactor = initial(intent_path.penfactor)
 		reach = initial(intent_path.reach)
 		item_d_type = initial(intent_path.item_d_type)
+		if(!initial(intent_path.no_attack) && !initial(intent_path.tranged))
+			damage_type = item_d_type
 	else if(istype(intent_entry, /datum/intent))
 		var/datum/intent/intent_datum = intent_entry
 		intent_name = intent_datum.name
@@ -139,13 +142,16 @@
 		penfactor = intent_datum.penfactor
 		reach = intent_datum.reach
 		item_d_type = intent_datum.item_d_type
+		damage_type = intent_datum.get_damage_type()
 	var/list/details = list("[intent_name]")
+	if(damage_type)
+		details += capitalize(damage_type)
 	if(damfactor != 1)
 		details += "Damage x[damfactor]"
 	if(penfactor > PEN_NONE)
-		details += "AP [colorgrade_rating(uppertext(item_d_type), penfactor)]"
+		details += "AP [colorgrade_rating(capitalize(item_d_type), penfactor)]"
 	else
-		details += "AP <font color='#808080'>NONE</font>"
+		details += "AP <font color='#808080'>None</font>"
 	if(reach != 1)
 		details += "Reach [reach]"
 	return jointext(details, " | ")
@@ -211,12 +217,7 @@
 	return "Normal"
 
 /obj/item/proc/get_altgrip_intents()
-	if(!current_alt_grip)
-		return possible_item_intents
-	var/list/intents = current_alt_grip.get_grip_intents(src)
-	if(length(intents))
-		return intents
-	return possible_item_intents
+	return ta_get_grip_intents(current_alt_grip) // TA EDIT
 
 
 /obj/item/proc/get_altgrip_message(mob/user)
@@ -290,6 +291,7 @@
 		clear_grip_state()
 	else
 		clear_altgrip_state()
+	SEND_SIGNAL(src, COMSIG_ITEM_TA_GRIP_CHANGED) // TA EDIT
 	current_alt_grip = state
 	current_alt_grip_index = index
 	state.apply_to(src)
@@ -793,3 +795,19 @@
 	var_overrides = list(
 		"wlength" = WLENGTH_NORMAL
 	)
+
+/datum/alt_grip/gnoll_dig
+	name = "digging grip"
+	grip_intents = list(/datum/intent/shovelscoop)
+
+/datum/alt_grip/gnoll_dig/remove_from(obj/item/source)
+	var/datum/component/spade/scoop = source.GetComponent(/datum/component/spade)
+	scoop?.drop_clod(source.drop_location())
+	return ..()
+
+/datum/alt_grip/halfsword/greatsword/ta // TA EDIT START
+	grip_intents = list(
+		/datum/intent/sword/thrust/long/halfsword/jab,
+		/datum/intent/sword/thrust/long/deep/halfsword,
+		/datum/intent/sword/thrust/long/halfsword
+	) // TA EDIT END

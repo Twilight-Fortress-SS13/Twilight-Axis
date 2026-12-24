@@ -35,8 +35,8 @@ SUBSYSTEM_DEF(ta_rockhill_masquerade)
 
 	if(SSmapping.config.map_name != "Rockhill")
 		return
-	if(SSgamemode.storyteller_is(/datum/storyteller/gamemode/extended, TRUE))
-		log_storyteller("Rockhill Masquerade fallback skipped: Extended is active.")
+	if(SSgamemode.storyteller_is(/datum/storyteller/gamemode/no_antag/small_wretch, TRUE)) // TA EDIT
+		log_storyteller("Rockhill Masquerade fallback skipped: Low Intensity is active.")
 		return
 	if(SSgamemode.halted_storyteller || SSgamemode.current_storyteller?.disable_distribution)
 		log_storyteller("Rockhill Masquerade fallback skipped: storyteller distribution is halted.")
@@ -334,7 +334,8 @@ SUBSYSTEM_DEF(ta_rockhill_masquerade)
 		var/datum/job/candidate_job = ta_get_assigned_job_datum(candidate)
 		if(!istype(candidate_job, /datum/job/roguetown/inquisitor) \
 			&& !istype(candidate_job, /datum/job/roguetown/orthodoxist) \
-			&& !istype(candidate_job, /datum/job/roguetown/absolver))
+			&& !istype(candidate_job, /datum/job/roguetown/absolver) \
+			&& !istype(candidate_job, /datum/job/roguetown/ordinator))
 			continue
 		targets += candidate
 		if(istype(candidate_job, /datum/job/roguetown/inquisitor))
@@ -416,6 +417,8 @@ SUBSYSTEM_DEF(ta_rockhill_masquerade)
 		return "Ортодокс"
 	if(istype(role, /datum/job/roguetown/absolver))
 		return "Абсолвер"
+	if(istype(role, /datum/job/roguetown/ordinator))
+		return "Ординатор"
 	if(istype(role, /datum/job/roguetown/lord))
 		return "Король или королева"
 	if(istype(role, /datum/job/roguetown/lady))

@@ -27,7 +27,7 @@
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/stealing = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/stealing = SKILL_LEVEL_APPRENTICE, // TA EDIT
 		/datum/skill/craft/traps = SKILL_LEVEL_EXPERT,
 		//these people live in the forest so let's give them some peasant skills
 		/datum/skill/craft/crafting = SKILL_LEVEL_NOVICE,
@@ -39,6 +39,9 @@
 	subclass_stashed_items = list(
 		"Sewing Kit" =	/obj/item/repair_kit,
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
+	)
+	subclass_choices = list(
+		/datum/class_choice/poacher_weapon,
 	)
 
 /datum/outfit/job/roguetown/wretch/poacher/pre_equip(mob/living/carbon/human/H)
@@ -65,21 +68,14 @@
 		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot = 1,	//Small health vial
 		)
 	if(H.mind)
-		var/weapons = list("Dagger","Axe", "Cudgel", "My Bow Is Enough")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Dagger")
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/scabbard/sheath
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
-			if("Axe")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/stoneaxe/woodcut
-			if ("Cudgel")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/mace/cudgel
-			if ("My Bow Is Enough")
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_LEGENDARY, TRUE)
-				head = /obj/item/clothing/head/roguetown/helmet/kettle
-	bountychoice_poacher(H)				//TA - EDIT
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/poacher(H) // TA EDIT
+
+/datum/class_choice/poacher_weapon
+	name = "Weapon"
+	options = list(
+		"Dagger" = list("skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "beltr" = /obj/item/rogueweapon/scabbard/sheath, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel),
+		"Axe" = list("skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT), "beltr" = /obj/item/rogueweapon/stoneaxe/woodcut),
+		"Cudgel" = list("skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT), "beltr" = /obj/item/rogueweapon/mace/cudgel),
+		"My Bow Is Enough" = list("skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_LEGENDARY), "head" = /obj/item/clothing/head/roguetown/helmet/kettle),
+	)

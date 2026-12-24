@@ -1,6 +1,7 @@
 /datum/workstation
 	var/workstation_name = "Угодье"
 	var/list/produce = list()
+	var/list/shipment_items = list() // Item type paths keyed by selection weight.
 	var/workstation_size = 5
 	var/workers_employed = 0
 	var/type_of_produce = "Goods"
@@ -107,6 +108,21 @@
 	production_increase_per_job = 0
 	type_of_produce = "Defense"
 
+/datum/workstation/hospital
+	workstation_name = "Лазарет"
+	workstation_theme = "hospital"
+	produce = list()
+	shipment_items = list(
+		/obj/item/natural/bundle/cloth/bandage/full = 4,
+		/obj/item/natural/cloth/bandage/lyfeblood = 2,
+		/obj/item/reagent_containers/glass/bottle/rogue/healthpot/manor = 2,
+		/obj/item/reagent_containers/glass/bottle/rogue/healthpot/zarum/manor = 1,
+		/obj/item/reagent_containers/glass/bottle/rogue/antidote/manor = 2,
+	)
+	workstation_size = 5
+	production_increase_per_job = 0.02
+	type_of_produce = "Boost"
+
 /datum/workstation/trade
 	workstation_name = "Торговые ряды"
 	workstation_theme = "trade"
@@ -118,6 +134,15 @@
 		/datum/roguestock/stockpile/coffee,
 		/datum/roguestock/stockpile/rocknut,
 		/datum/roguestock/stockpile/silk,
+	)
+	shipment_items = list(
+		/obj/item/reagent_containers/food/snacks/grown/rogue/tealeaves_dry = 3,
+		/obj/item/reagent_containers/food/snacks/grown/coffeebeans = 3,
+		/obj/item/reagent_containers/food/snacks/sugar = 2,
+		/obj/item/reagent_containers/food/snacks/grown/fruit/tangerine = 2,
+		/obj/item/reagent_containers/food/snacks/grown/fruit/plum = 2,
+		/obj/item/reagent_containers/glass/bottle/rogue/beer/voddena = 1,
+		/obj/item/reagent_containers/glass/bottle/rogue/wine = 1,
 	)
 	type_of_produce = "Profit"
 

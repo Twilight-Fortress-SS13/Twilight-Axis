@@ -13,7 +13,7 @@
 	if(!cmode)	//We just toggled it off.
 		addtimer(CALLBACK(src, PROC_REF(purge_bait)), 30 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 		addtimer(CALLBACK(src, PROC_REF(clear_tempo_all)), 30 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
-		addtimer(CALLBACK(src, PROC_REF(reset_dodgetime), 20 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE))
+		addtimer(CALLBACK(src, PROC_REF(reset_dodgetime)), 20 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 	if(!HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 		filtered_balloon_alert(TRAIT_COMBAT_AWARE, (cmode ? ("<i><font color = '#831414'>Tense</font></i>") : ("<i><font color = '#c7c6c6'>Relaxed</font></i>")), y_offset = 32)
 
@@ -89,6 +89,7 @@
 	HT.interrupt_spell_channel()
 
 	HT.apply_status_effect(/datum/status_effect/debuff/baited)
+	SEND_SIGNAL(HT, COMSIG_LIVING_BAITED, HU)
 	HT.apply_status_effect(/datum/status_effect/debuff/exposed)
 	HT.apply_status_effect(/datum/status_effect/debuff/clickcd, 5 SECONDS)
 	if(HT.d_intent == INTENT_DODGE)
@@ -106,7 +107,7 @@
 	if(HT.bait_stacks <= 1)
 		HT.Immobilize(0.5 SECONDS)
 		HT.stamina_add(HT.max_stamina / fatiguemod)
-		HT.Slowdown(3)
+		HT.apply_slowdown(5 SECONDS)
 		HT.emote("huh")
 		HU.changeNext_move(0.1 SECONDS, override = TRUE)
 		to_chat(HU, span_notice("[HT.p_they(TRUE)] fell for my bait <b>perfectly</b>! One more!"))
@@ -157,7 +158,7 @@
 
 /datum/rmb_intent/feint
 	name = "feint"
-	desc = "(RMB WHILE IN COMBAT MODE) A deceptive half-attack with no follow-through, meant to force your opponent to open their guard. Will fail on targets that are relaxed and less alert."
+	desc = "(RMB WHILE IN COMBAT MODE) A deceptive half-attack with no follow-through, meant to force your opponent to open their guard. Will fail on targets that are relaxed and less alert. Feinting will cancel any yellow / red (Channelled) attacks while it is being charged from a caster and make them VULNERABLE, leaving you room to counterattack them."
 	icon_state = "rmbfeint"
 	var/feintdur = 7.5 SECONDS
 
@@ -194,26 +195,30 @@
 
 	var/special_msg
 	var/newcd = (FEINT_RCLICK_CD - user.get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS))
+	var/channel_broken = L.channeling_spell?.is_committed_channel()
 
-	if(L.has_status_effect(/datum/status_effect/debuff/exposed) || L.has_status_effect(/datum/status_effect/debuff/vulnerable))
-		perc = 0
+	if(channel_broken)
+		perc = 100
+	else
+		if(L.has_status_effect(/datum/status_effect/debuff/exposed) || L.has_status_effect(/datum/status_effect/debuff/vulnerable))
+			perc = 0
 
-	if(L.has_status_effect(/datum/status_effect/buff/weapon_binded))
-		perc = 0
-		special_msg = span_warning("They had my tricks figured out and are too aware!")
-		newcd = 10 SECONDS
+		if(L.has_status_effect(/datum/status_effect/buff/weapon_binded))
+			perc = 0
+			special_msg = span_warning("They had my tricks figured out and are too aware!")
+			newcd = 10 SECONDS
 
-	if(L.has_status_effect(/datum/status_effect/debuff/feinted))
-		perc = 0
-		special_msg = span_warning("Too soon! They were expecting it!")
+		if(L.has_status_effect(/datum/status_effect/debuff/feinted))
+			perc = 0
+			special_msg = span_warning("Too soon! They were expecting it!")
 
-	if(!L.can_see_cone(user) && L.mind && L.get_tempo_bonus(TEMPO_TAG_FEINTBAIT_FOV))
-		perc = 0
-		newcd = 5 SECONDS
-		special_msg = span_warning("They need to see me for me to feint them!")
+		if(!L.can_see_cone(user) && L.mind && L.get_tempo_bonus(TEMPO_TAG_FEINTBAIT_FOV))
+			perc = 0
+			newcd = 5 SECONDS
+			special_msg = span_warning("They need to see me for me to feint them!")
 
-	if(perc)
-		perc = CLAMP(perc, 10, 90)
+		if(perc)
+			perc = CLAMP(perc, 10, 90)
 
 	if(L.has_status_effect(/datum/status_effect/buff/clash))
 		L.remove_status_effect(/datum/status_effect/buff/clash)
@@ -235,14 +240,16 @@
 
 	L.interrupt_spell_channel()
 
-
 	var/effect_to_apply = (L.mind ? /datum/status_effect/debuff/vulnerable : /datum/status_effect/debuff/exposed)
+	var/is_mount = FALSE
+	if(istype(L, /mob/living/simple_animal) && L.GetComponent(/datum/component/riding))
+		is_mount = TRUE
 
 	L.apply_status_effect(effect_to_apply, feintdur)
 	L.apply_status_effect(/datum/status_effect/debuff/clickcd, max(1.5 SECONDS + skill_factor, 2.5 SECONDS))
-	L.Immobilize(0.5 SECONDS)
+	L.Immobilize(is_mount ? 2 SECONDS : 0.5 SECONDS)
 	L.stamina_add(L.stamina * 0.1)
-	L.Slowdown(2)
+	L.apply_slowdown(is_mount ? 4 SECONDS : 3 SECONDS, is_mount ? SLOWDOWN_SEVERITY_HEAVY : SLOWDOWN_SEVERITY_MODERATE) // TA EDIT
 	if(L.d_intent == INTENT_DODGE)
 		L.changeNext_def(clamp(L.dodgetime + 3, 0, CLICK_CD_DODGE))
 		L.changeMaxDodge(-3)
@@ -278,14 +285,13 @@
 
 /datum/rmb_intent/weak
 	name = "weak"
-	desc = "Your attacks deal 20% damage and will never critically-hit. Useful for longer punishments, play-fighting, and bloodletting.\nRight click will attempt to steal from the target."
+	desc = "Your attacks deal 20% damage and will never critically-hit. Useful for longer punishments, play-fighting, and bloodletting.\nRight click will attempt to steal from the target." // TA EDIT
 	icon_state = "rmbweak"
 
-/datum/rmb_intent/weak/special_attack(mob/living/carbon/human/user, mob/living/carbon/human/target)
-	if(!istype(target) || !istype(user) || !target.Adjacent(user))
-		return
-	if(user.incapacitated())
-		return
-
-	user.attempt_steal(user, target)
-	return ..()
+/datum/rmb_intent/weak/special_attack(mob/living/carbon/human/user, mob/living/carbon/human/target) // TA EDIT
+	if(!istype(target) || !istype(user) || !target.Adjacent(user)) // TA EDIT
+		return // TA EDIT
+	if(user.incapacitated()) // TA EDIT
+		return // TA EDIT
+	user.attempt_steal(user, target) // TA EDIT
+	return ..() // TA EDIT

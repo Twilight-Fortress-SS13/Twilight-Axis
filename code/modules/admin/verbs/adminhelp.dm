@@ -155,7 +155,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	for(var/datum/admin_help/ticket in active_tickets)
 		var/list/ticket_data = list()
 		ticket_data["id"] = ticket.id
-		ticket_data["name"] = html_decode(ticket.name)
+		ticket_data["name"] = UNLINT(html_decode(ticket.name)) // TA EDIT
 		ticket_data["state"] = "ACTIVE"
 		ticket_data["initiator_ckey"] = ticket.initiator_ckey
 		ticket_data["initiator_name"] = ticket.initiator_key_name
@@ -168,7 +168,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	for(var/datum/admin_help/ticket in closed_tickets)
 		var/list/ticket_data = list()
 		ticket_data["id"] = ticket.id
-		ticket_data["name"] = html_decode(ticket.name)
+		ticket_data["name"] = UNLINT(html_decode(ticket.name)) // TA EDIT
 		ticket_data["state"] = "CLOSED"
 		ticket_data["initiator_ckey"] = ticket.initiator_ckey
 		ticket_data["initiator_name"] = ticket.initiator_key_name
@@ -181,7 +181,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	for(var/datum/admin_help/ticket in resolved_tickets)
 		var/list/ticket_data = list()
 		ticket_data["id"] = ticket.id
-		ticket_data["name"] = html_decode(ticket.name)
+		ticket_data["name"] = UNLINT(html_decode(ticket.name)) // TA EDIT
 		ticket_data["state"] = "RESOLVED"
 		ticket_data["initiator_ckey"] = ticket.initiator_ckey
 		ticket_data["initiator_name"] = ticket.initiator_key_name
@@ -562,7 +562,6 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	var/ticket_ping = FALSE
 	/// Who is handling this admin help?
 	var/handler
-	COOLDOWN_DECLARE(player_message_cooldown) // TA EDIT
 
 //call this on its own to create a ticket, don't manually assign current_ticket
 //msg is the title of the ticket: usually the ahelp text
@@ -606,7 +605,6 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		AddInteraction("<font color='green'>Ticket opened. Your message has been sent to the admin team.</font>")
 
 		MessageNoRecipient(msg, newticket = TRUE)
-		COOLDOWN_START(src, player_message_cooldown, 1 MINUTES) // TA EDIT
 
 	GLOB.ahelp_tickets.active_tickets += src
 	SStgui.update_uis(GLOB.ahelp_tickets) // TA EDIT
@@ -707,11 +705,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		send2discordwh(data)
 
 /datum/admin_help/proc/SendPlayerMessage(msg) // TA EDIT START
-	if(!COOLDOWN_FINISHED(src, player_message_cooldown))
-		to_chat(initiator, span_warning("You can only send one adminhelp message per minute."))
-		return FALSE
 	MessageNoRecipient(msg)
-	COOLDOWN_START(src, player_message_cooldown, 1 MINUTES)
 	return TRUE
 // TA EDIT END
 
@@ -995,7 +989,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	var/list/data = list()
 
 	data["ticket_id"] = id
-	data["ticket_name"] = html_decode(name)
+	data["ticket_name"] = UNLINT(html_decode(name)) // TA EDIT
 	data["ticket_state"] = state == AHELP_ACTIVE ? "ACTIVE" : (state == AHELP_CLOSED ? "CLOSED" : "RESOLVED")
 	data["can_send"] = (state == AHELP_ACTIVE)
 	data["initiator_ckey"] = initiator_ckey
@@ -1054,7 +1048,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 			clean_text = copytext(clean_text, 1, tag_start) + copytext(clean_text, tag_end + 1)
 
 		// Decode HTML entities so special characters like ', <, > display correctly
-		clean_text = html_decode(clean_text)
+		clean_text = UNLINT(html_decode(clean_text)) // TA EDIT
 
 		// Detect message type and parse accordingly
 		if(findtext(rest, "<font color='red'>"))

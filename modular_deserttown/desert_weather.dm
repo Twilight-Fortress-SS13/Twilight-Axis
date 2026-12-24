@@ -9,20 +9,9 @@
 					path_to_check = V
 					break
 		
-		if(ispath(path_to_check))
-			var/is_allowed = FALSE
-			
-			// Allow fog, blood rain and dust storm
-			if(ispath(path_to_check, /datum/particle_weather/fog) || \
-			   ispath(path_to_check, /datum/particle_weather/blood_rain_gentle) || \
-			   ispath(path_to_check, /datum/particle_weather/blood_rain_storm) || \
-			   ispath(path_to_check, /datum/particle_weather/dust_storm))
-				is_allowed = TRUE
-				
-			// If not allowed, we just return and cancel the weather
-			if(!is_allowed)
-				return
-				
+		if(ispath(path_to_check) && !SSta_climate_weather.ta_climate_desert_weather_allowed(path_to_check))
+			return
+
 	return ..()
 
 // ----------------------------------------------------
@@ -81,7 +70,9 @@
 
 	var/old_plane
 
-/datum/particle_weather/dust_storm/start()
+/datum/particle_weather/dust_storm/start(color)
+	if(SSParticleWeather?.runningWeather != src)
+		return
 	. = ..()
 	for(var/area/area as anything in GLOB.areas)
 		if(area.outdoors)
@@ -94,6 +85,9 @@
 			area.invisibility = INVISIBILITY_LIGHTING
 
 /datum/particle_weather/dust_storm/end()
+	if(SSParticleWeather?.runningWeather != src)
+		return
+	ta_climate_stop_all_weather_sounds()
 	. = ..()
 	for(var/area/area as anything in GLOB.areas)
 		if(area.outdoors)

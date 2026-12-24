@@ -9,6 +9,7 @@
 	typing_indicator_enabled = TRUE
 
 	var/resize = 1 //Badminnery resize
+	var/npc_tactics = NPC_TACTICS_TRAINED
 	var/lastattacker = null
 	var/lastattackerckey = null
 	var/datum/weakref/lastattacker_weakref = null
@@ -121,8 +122,6 @@
 
 	var/list/implants = null
 
-	var/datum/riding/riding_datum
-
 	var/datum/language/selected_default_language
 
 	var/last_words	//used for database logging
@@ -150,6 +149,7 @@
 	var/ambushable = 0
 	var/threat_point = 0 // Threat Point cost for the ambush budget system. Set on NPC subtypes.
 	var/ambush_faction = "" // Faction tag for ambush same/wrong-faction purchasing. Separate from mob faction list.
+	var/boss_class
 	var/gm_name // Display label in the game master panel. Unset derives one from the type path.
 	var/gm_category // Filter category in the game master panel. Unset uses the primary faction.
 	var/gm_hidden = FALSE // Keep this type out of the game master panel entirely.
@@ -191,10 +191,10 @@
 
 	var/obj/item/grabbing/r_grab = null
 	var/obj/item/grabbing/l_grab = null
+	/// Keeps the current grab valid while a stair or ladder moves both endpoints.
+	var/atom/movable/z_travel_pull_target
 
 	var/datum/sex_controller/sexcon
-
-	var/slowdown
 
 	var/last_integ_sound
 
@@ -260,7 +260,6 @@
 	var/dualwield_finisher = FALSE
 	var/dualwield_resets_in = 0
 	var/dualwield_buff_cd = 0
-	var/dualwield_twoswing = FALSE
 
 	/// "In Combat" timer that is used to prevent stealth and a few other mechanics while active.
 	var/in_combat_until
@@ -268,3 +267,8 @@
 	/// Bypasses positioning and exposure checks entirely
 	var/freeuse = FALSE
 
+	/// ass list [id] = /datum/status_effect.
+	var/alist/status_effects_by_id // Now hopefully /living will lead to this again.
+
+	/// i hate this, AKA, grace window against wake/sleep spam
+	var/sleep_wake_timer

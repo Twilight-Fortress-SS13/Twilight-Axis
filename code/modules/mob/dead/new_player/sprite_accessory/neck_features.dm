@@ -10,10 +10,15 @@
 	color_key_name = "Fluff"
 	icon = 'icons/mob/sprite_accessory/neck_features/moth_fluff.dmi'
 	default_colors = list("#FFFFFF")
+	relevant_layers = list(BODY_FRONT_FRONT_LAYER)
 
 /datum/sprite_accessory/neck_feature/moth_fluff/plain
 	name = "Plain"
 	icon_state = "plain"
+
+/datum/sprite_accessory/neck_feature/moth_fluff/none //TA EDIT
+	name = "None"
+	icon_state = null
 
 /datum/sprite_accessory/neck_feature/moth_fluff/monarch
 	name = "Monarch"

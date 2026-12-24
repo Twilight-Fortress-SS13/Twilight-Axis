@@ -12,15 +12,14 @@ GLOBAL_LIST_EMPTY(origins) // alist: origin name = origin desc. so we don't have
 /datum/virtue/origin/azuria
 	name = "Azurian"
 	origin_name = "Azuria"
-	desc = "I originate from the settled lands of Azuria, an independent kingdom sandwiched between Otava and Grenzelhoft. Famed for its delicious waffles and ancient ruins, the Duchy is uniquely situated at the forefront of many worldly affairs - both past and present.<br>"
+	desc = "I originate from the Grand Duchy of Azuria, a realm located in the middle of the Orvindal continent, where Comet SYON impacted. Famed for its delicious waffles and ancient ruins, the Duchy is uniquely situated at the forefront of many worldly affairs - both past and present.<br>"
 	restricted = FALSE
 	added_languages = list(/datum/language/oldazurian)
-	origin_desc = "Originally unsettled, Azuria's forested plateaus bore witness to the greatest miracle in history; the Comet Syon, which saved the world from complete \
-	destruction. The missile's resting place - just off Azuria's coast - established the locale as a holy site for worshippers of both Psydon and the Pantheon, which \
-	eventually led to a Celestian-funded displacement of its ancestral elven inhabitants. The recent surge of villainous monsters and misfortune is said to be attributed \
-	to such injustices; a belated curse from Dendor's scornful hand. </br> Azuria houses a uniquely diverse culture, born from generations-upon-generations of pilgrims \
-	from all over Psydonia. Likewise, the lesser kingdom's proximity to the Comet Syon has spawned a deluge of anomalous quirks in both the land and its people; a facet \
-	that has drawn the attention of both opportunistic villains and desperate heroes."
+	origin_desc = "Modern dae Azuria is a composite realm consisting of four peoples dwelling in central Orvindal. The Azurians of the eastern coast, the Rossans of the forest, Arwinii of Heartfelt and the oft neglected Earii, descended from elves who have taken up residence in the mounts. Its easternmost part, now named the Bleakisles, might have been home to a prosperous people or perhaps evyl cultists a millennium and a half ago. That all ended with the emergence of Vheslyn and her legion, followed by Comet SYON, which is said to have annihilated the eastern coast and whoever dwelled there alongside the devils.<br><br>\
+	The missile's resting place - just off Azuria's coast - established the locale as a holy site for worshippers of both Psydon and the Pantheon, which \
+	eventually led to the snow elves settling the land and establishing the old Exarchate of Tarichea. With the ascension of Zizo and the destruction of the snow elves, the land fell into chaos in which the Azurians prevailed over the greatly outnumbered Rossans in their war to claim the Taricheans' legacy. Soon, the Azurians found themselves at war with their closest kin - the Arwinii, and prevailed after a hundred yils of fratricide, thus establishing the Grand Duchy to its current extent.<br><br>\
+	With the ascension, the leylines in the former core land of Kingshold were ruptured, and a surge of villainous monsters and devout cultists is said to be attracted, or even manifested from these ruptured leylines. And thus the land attracts opportunistic villains and desperate heroes alike. Many make their fortune in this land, and many more find themselves left unburied, waylaid on the side of a road.<br><br>\
+	Azuria houses a uniquely diverse culture with four peoples and even more phenotypes, having received waves upon waves of pilgrims and immigrants from all over the world, many of whom have adopted the local culture in a generation or less. And its people have a unique, eons-old tradition of fosterage which they treat as dear as ties of blood. Thus it is one land in which one could see all species proclaiming to be Azurian and have them all be right."
 
 /datum/virtue/origin/grenzelhoft
 	name = "Grenzelhoftian"
@@ -197,9 +196,9 @@ GLOBAL_LIST_EMPTY(origins) // alist: origin name = origin desc. so we don't have
 
 /datum/virtue/origin/avar
 	name = "Aavnic"
-	origin_name = "Avar"
+	origin_name = "Aavnr"
 	added_languages = list(/datum/language/aavnic)
-	desc = "I originate from the open plains of Avar, a diverse people residing the Aavnic semi-nomadic steppes, sparely settled coasts, or Orcish heartlands. A land of brutality, freedom, and rife with contradictions.<br>"
+	desc = "I originate from the open plains of Aavnr, a diverse people residing the Aavnic semi-nomadic steppes, sparely settled coasts, or Orcish heartlands. A land of brutality, freedom, and rife with contradictions.<br>"
 	origin_desc = "The wind blows freely through the Aavnic steppes, its grass flowing with the breeze and guiding the Saiga that freely roam. \
 	Aavnr is both a free land and a savage land, mighty yet disorganized; barely even holding onto any concept of nobility or governance. \
 	Once populated by various Orcish tribes and bands, the land was destroyed by centuries of conflict. Internal strife, foreign invasion, \
@@ -246,7 +245,7 @@ GLOBAL_LIST_EMPTY(origins) // alist: origin name = origin desc. so we don't have
 	\
 	Despite vast differences amongst these races, they all have things in common. Their forms over the generations have garnered darker or \
 	paler complexions, their bodies slightly shorter than their surface dwelling compatriots, dark elves being amongst the tallest species in \
-	the Underdark, despite on average being shorted than an average Hammerholdian humen. Despite this in most cases noticable lack of height, these \
+	the Underdark, despite on average being shorted than an average Hammerholdian humen. Despite this in most cases noticeable lack of height, these \
 	races have also grown sturdier, more resilient and more cautious and keen, out of pure necessity. Survival in these depths demands one's all.	\
 	A fact those of the surface that delve deep into these cavers, tend to forget, resulting in their untimely demise. Or worse.\n<br><br>\
 	\
@@ -266,6 +265,20 @@ GLOBAL_LIST_EMPTY(origins) // alist: origin name = origin desc. so we don't have
 	to surface cultures and	communities, often perceived as strange at best, and downright evil at worst. A stigma developed by those who live upon \
 	the surface about their home and culture, believing all things evil crawl out of the very depths they reside in. A stigma that has lessened in \
 	recent yils, but still vastly present nonetheless."
+
+/datum/virtue/origin/racial/underdark/apply_to_human(mob/living/carbon/human/H)
+	..()
+	var/list/choices = list("Normal (Default)", "Strict (Sunlight Sensitivity + Advanced Darksight)")
+	var/complex = tgui_input_list(H, "How adapted are you to the Underdark?", "Underdweller Upbringing", choices)
+	if(!complex)
+		complex = "Normal (Default)"
+	switch(complex)
+		if("Strict (Sunlight Sensitivity + Advanced Darksight)")
+			ADD_TRAIT(H, TRAIT_SUNLIGHT_SENSITIVE, TRAIT_GENERIC)
+			ADD_TRAIT(H, TRAIT_NITEVISION, TRAIT_GENERIC)
+			to_chat(H, span_notice("The sun is irritatingly bright for you, but your eyes cut the darkness better!"))
+		else
+			to_chat(H, span_notice("You're quick to adapt."))
 
 /datum/virtue/origin/apply_to_human(mob/living/carbon/human/recipient)
 	recipient.dna.species.origin = origin_name
@@ -294,16 +307,16 @@ GLOBAL_LIST_EMPTY(origins) // alist: origin name = origin desc. so we don't have
 // Inherent to Lich/Skeletons, they aren't of this era. Ancient kynds.
 
 /datum/virtue/origin/unselectable/skeleton
-	name = "Ancient Times"
+	name = "Ancients"
 	origin_name = "The Forgotten Empires"
 	origin_desc = "Throughout the history of Psydonia there were are many, many great empires that once stood the test of aeon's grip; most notably there was the Holy Celestrial Empyre, \
-	which stood for yills upon yills as the largest and most notable during Psydonia's Golden eras of the Ten, whom sheparded by the Ten displaying their divinity \
+	which stood for yils upon yils as the largest and most notable during Psydonia's Golden eras of the Ten, whom sheparded by the Ten displaying their divinity \
 	and true power against the Psydonic worshippers of past, brought upon a new era of worship and the rise of Celestia as the world's \
-	largest empire to stand the test of aeon. Notably one of the most tolerant empires of the many yills in the history of Psydonia which accepted the worship of Psydon \
+	largest empire to stand the test of aeon. Notably one of the most tolerant empires of the many yils in the history of Psydonia which accepted the worship of Psydon \
 	and the Ten's faithful alyke, yet when Zizo rose and ascended to divinity, everything crumbled apart.\n<br><br>\
 	\
 	Now all that remains is but hollow shells, rubble and ruins of the greatest empyre that stood the test of time; hundreds and thousands of the fallen; \
-	legionnaries, soldiers, warriors, toilers, heros, champions and forgotten souls were given lyfe anew, \
+	legionnaires, soldiers, warriors, toilers, heros, champions and forgotten souls were given lyfe anew, \
 	yet from such hubris came nothing but legions upon legions of myndless, gibbering deadites in what was a second chance in lyfe, quickly turned into a war of rage \
 	against the lyving; as their lyfelux withered and with it, their mynds and purpose turned from steps towards Progress into endless war without reason.\n<br><br>\
 	\

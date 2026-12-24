@@ -46,7 +46,7 @@
 			apply_status_effect(/datum/status_effect/debuff/bleedingworst)
 
 /mob/living/proc/handle_blood()
-	if((bodytemperature <= TCRYO) || HAS_TRAIT(src, TRAIT_HUSK)) //cryosleep or husked people do not pump the blood.
+	if(HAS_TRAIT(src, TRAIT_HUSK)) // TA EDIT
 		return
 
 	blood_volume = min(blood_volume, BLOOD_VOLUME_MAXIMUM)
@@ -100,7 +100,7 @@
 
 // Takes care blood loss and regeneration
 /mob/living/carbon/handle_blood()
-	if((bodytemperature <= TCRYO) || HAS_TRAIT(src, TRAIT_HUSK)) //cryosleep or husked people do not pump the blood.
+	if(HAS_TRAIT(src, TRAIT_HUSK)) // TA EDIT
 		return
 
 	blood_volume = min(blood_volume, BLOOD_VOLUME_MAXIMUM)
@@ -188,8 +188,8 @@
 						remove_status_effect(/datum/status_effect/debuff/bleedingworse)
 
 			if(blood_volume <= BLOOD_VOLUME_BAD)
-				if(mind && !has_status_effect(/datum/status_effect/debuff/critwounded)) //check if we have a mind and lack the status effect before we do our four trait condition check. - So every NPC isn't running this.
-					if(!HAS_TRAIT(src, TRAIT_BREADY) || !HAS_TRAIT(src, TRAIT_INFINITE_ENERGY) || !HAS_TRAIT(src, TRAIT_INFINITE_STAMINA) || !HAS_TRAIT(src, TRAIT_BLOODLOSS_IMMUNE)) //uniquely rituos users/vampires don't care for bloodloss, they do on arteries though.
+				if(mind && !has_status_effect(/datum/status_effect/debuff/critwounded)) //check if we have a mind and lack the status effect before we do our trait condition check. - So every NPC isn't running this.
+					if(!HAS_TRAIT(src, TRAIT_BLOODLOSS_IMMUNE)) //uniquely undeath rituos users/vampires don't care for bloodloss, they do on arteries though.
 						apply_status_effect(/datum/status_effect/debuff/critwounded) //apply critically wounded - more energy in cmode cost. Until fixed.
 				var/oxy_amt = blood_volume <= BLOOD_VOLUME_SURVIVE ? 3 : 1
 				if(!mind)
@@ -286,13 +286,15 @@
 	else if(HAS_TRAIT(src, TRAIT_BLOOD_RESISTANCE))
 		. *= BLOOD_RESISTANCE_EFFECTIVE_BLEEDRATE
 
-	if(STACON < CONSTITUTION_BLEEDRATE_CAP && STACON != 10)
+	if(STACON <= CONSTITUTION_BLEEDRATE_CAP && STACON != 10)
 		if(HAS_TRAIT(src, TRAIT_CRITICAL_WEAKNESS))
 			. *= 2
 		var/conbonus = STACON - 10
 		. -= . * (conbonus * CONSTITUTION_BLEEDRATE_MOD)
 	if(surrendering)
 		. /= 4
+	if(istype(has_status_effect(/datum/status_effect/buff/adrenaline_rush), /datum/status_effect/buff/adrenaline_rush/psydon))
+		. /= 2
 
 /mob/living/proc/restore_blood()
 	blood_volume = initial(blood_volume)
@@ -439,7 +441,7 @@
 	var/current_blood_color = get_blood_color() || BLOOD_COLOR_RED
 	new /obj/effect/decal/cleanable/blood/splatter(T, current_blood_color)
 	for(var/obj/effect/decal/cleanable/blood/B in T)
-		if(istype(B, /obj/effect/decal/cleanable/blood/footprints))
+		if(istype(B, /obj/effect/decal/cleanable/blood/footprints) || B.blood_color == current_blood_color)
 			continue
 		B.set_blood_color(current_blood_color)
 	T?.pollute_turf(/datum/pollutant/metallic_scent, 30)
@@ -520,7 +522,6 @@
 	add_mob_blood(source)
 	for(var/obj/item/I as anything in get_equipped_items())
 		I.add_mob_blood(source)
-		I.update_slot_icon()
 
 /mob/living/proc/add_drip_floor(turf/T, amt)
 	if(!iscarbon(src))

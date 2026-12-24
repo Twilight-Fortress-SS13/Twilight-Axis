@@ -14,7 +14,8 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "NewPlayerPanel", "Lobby Menu")
-		ui.open()
+		if(!ui.open() && !QDELETED(ui)) // TA EDIT
+			qdel(ui) // TA EDIT
 
 /mob/dead/new_player/ui_close(mob/user)
 	. = ..()
@@ -48,6 +49,10 @@
 	return ..()
 
 /mob/dead/new_player/proc/get_grouped_lobby_player_display()
+	var/static/list/ready_jobs_cache // TA EDIT START
+	var/static/ready_jobs_cache_until = 0
+	if(ready_jobs_cache && world.time < ready_jobs_cache_until)
+		return ready_jobs_cache // TA EDIT END
 	var/list/ready_players_by_job = list()
 	var/list/wanderer_jobs = list(
 		"Adventurer",
@@ -151,7 +156,9 @@
 			"jobs" = jobs_under_department,
 		))
 
-	return result
+	ready_jobs_cache = result // TA EDIT START
+	ready_jobs_cache_until = world.time + 1 SECONDS
+	return result // TA EDIT END
 
 /mob/dead/new_player/ui_data(mob/user)
 	var/list/data = ..()

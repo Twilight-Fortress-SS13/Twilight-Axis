@@ -25,6 +25,10 @@
 /obj/item/reagent_containers/glass/bucket/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_notice("Freshwater can be collected by leaving out buckets, pots, washbins, and any other uncovered containers on an uncovered tile while it's raining.")
+	. += span_info("Use salt on it to turn up to [MILK_SALTED_PER_SALT] milk into salted milk. It needs at least [MILK_SALTING_MINIMUM] milk.")
+	. += span_info("Use a spoon on it to churn [MILK_PER_BUTTER] salted milk into stick of butters.")
+	. += span_info("Use a cloth on it to strain [MILK_PER_FRESH_CHEESE] salted milk into fresh cheese.")
+	. += span_info("Churning and straining repeat until the salted milk runs out.")
 
 /obj/item/reagent_containers/glass/bucket/pot/get_mechanics_examine(mob/user)
 	. = ..()
@@ -74,7 +78,7 @@
 
 /obj/item/reagent_containers/glass/bucket/pot/aalloy
 	name = "decrepit pot"
-	desc = "A kettle of rotted metal. One could only imagine what the stews of millenia prior must've tasted like; do you suppose they knew of seasonings-and-spices, too?"
+	desc = "A kettle of rotted metal. One could only imagine what the stews of millennia prior must've tasted like; do you suppose they knew of seasonings-and-spices, too?"
 	icon_state = "apote"
 	volume = 120
 	color = "#bb9696"
@@ -217,7 +221,7 @@
 /obj/item/reagent_containers/glass/bucket/pot/kettle/tankard
 	name = "tankard"
 	desc = "A heftsome, iron-bottomed mug. It can be set upon a hearth to brew traditional drinks, or - for the more \
-	alcoholically-inclined - used as a pitcher of liqour."
+	alcoholically-inclined - used as a pitcher of liquor."
 	icon = 'modular/Neu_Food/icons/cookware/unused.dmi'
 	icon_state = "stein"
 	volume = 60

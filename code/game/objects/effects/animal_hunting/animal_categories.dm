@@ -247,10 +247,10 @@
 	skill_weights = list(1, 1, 1, 1, 1, 1, 2) // Stumbling into this aimlessly is nigh-impossible
 	bonus_animal_amount = 0 // Hahahhaa No.
 	animals = list(
-		/mob/living/carbon/human/species/wildshape/white_stag = 1
+		/mob/living/simple_animal/hostile/retaliate/rogue/white_stag = 1
 	)
 	preferred_tracks = list(
-		/mob/living/carbon/human/species/wildshape/white_stag = "cervine"
+		/mob/living/simple_animal/hostile/retaliate/rogue/white_stag = "cervine"
 	)
 	preferred_areas = list()
 
@@ -279,6 +279,24 @@
 		/mob/living/simple_animal/hostile/retaliate/rogue/goat = "cervine",
 		/mob/living/simple_animal/hostile/retaliate/rogue/goatmale = "cervine",
 		/mob/living/simple_animal/hostile/retaliate/rogue/goat/game = "cervine",
+	)
+	preferred_areas = list()
+
+/datum/hunting_category/small_map
+	name = "Small Game"
+	skill_weights = list(0, 0, 0, 0, 0, 0, 0)
+	bonus_animal_amount = 2
+	animals = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/bigrat = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/badger = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/bobcat = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit = 30,
+		/mob/living/simple_animal/hostile/retaliate/rogue/fox = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/raccoon = 3
+	)
+	preferred_tracks = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/fox = "canine",
+		/mob/living/simple_animal/hostile/retaliate/rogue/bobcat = "small"
 	)
 	preferred_areas = list()
 

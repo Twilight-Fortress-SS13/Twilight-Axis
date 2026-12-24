@@ -21,7 +21,7 @@
 	display_category = ITEM_CAT_ENG_MACHINERY
 	result = /obj/structure/table/cooling
 	reqs = list(
-		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/wood/plank = 2,
 		/obj/item/ingot/iron = 1,
 		/obj/item/roguegear = 1,
 	)
@@ -36,7 +36,7 @@
 	display_category = ITEM_CAT_ENG_MACHINERY
 	result = /obj/structure/roguemachine/potionseller/crafted
 	reqs = list(
-		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/wood/plank = 2,
 		/obj/item/ingot/iron = 1,
 		/obj/item/natural/glass = 1,
 		/obj/item/roguegear = 1,
@@ -52,7 +52,7 @@
 	category = "Machines"
 	result = /obj/structure/roguemachine/vendor/mobile
 	reqs = list(
-		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/wood/plank = 2,
 		/obj/item/ingot/iron = 1,
 		/obj/item/natural/glass = 1,
 		/obj/item/roguegear = 2,
@@ -76,7 +76,7 @@
 	display_category = ITEM_CAT_ENG_CONSTRUCTION
 	result = /obj/structure/floordoor
 	reqs = list(
-		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/wood/plank = 1,
 		/obj/item/roguegear = 1,
 	)
 	verbage_simple = "engineer"
@@ -392,7 +392,7 @@
 		/obj/item/ingot/steel = 1,
 		/obj/item/natural/fibers = 1,
 		/obj/item/natural/wood/plank = 1,
-		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/wood/plank = 1,
 	)
 	structurecraft = /obj/structure/artificer_table
 	skillcraft = /datum/skill/craft/engineering
@@ -406,7 +406,7 @@
 		/obj/item/ingot/silver = 1,
 		/obj/item/natural/fibers = 1,
 		/obj/item/natural/wood/plank = 1,
-		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/wood/plank = 1,
 	)
 	structurecraft = /obj/structure/artificer_table
 	skillcraft = /datum/skill/craft/engineering
@@ -753,7 +753,7 @@
 		/obj/item/rotation_contraption/shaft,
 		/obj/item/rotation_contraption/shaft,
 	)
-	reqs = list(/obj/item/grown/log/tree/small = 1)
+	reqs = list(/obj/item/natural/wood/plank = 2)
 	verbage_simple = "engineer"
 	verbage = "engineers"
 	skillcraft = /datum/skill/craft/engineering
@@ -765,7 +765,7 @@
 	category = "Rotational"
 	display_category = ITEM_CAT_ENG_MACHINERY
 	result = list(/obj/item/rotation_contraption/shaft)
-	reqs = list(/obj/item/grown/log/tree/stick = 2)
+	reqs = list(/obj/item/grown/log/tree/stick/dowel = 2)
 	verbage_simple = "engineer"
 	verbage = "engineers"
 	skillcraft = /datum/skill/craft/engineering
@@ -785,9 +785,9 @@
 		/obj/item/rotation_contraption/cog,
 	)
 	reqs = list(
-		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/wood/plank = 1,
 		/obj/item/roguegear = 2,
-		/obj/item/grown/log/tree/stick = 2,
+		/obj/item/grown/log/tree/stick/dowel = 2,
 	)
 	verbage_simple = "engineer"
 	verbage = "engineers"
@@ -806,7 +806,7 @@
 	)
 	reqs = list(
 		/obj/item/natural/wood/plank = 3,
-		/obj/item/grown/log/tree/stick = 2,
+		/obj/item/grown/log/tree/stick/dowel = 2,
 	)
 	verbage_simple = "engineer"
 	verbage = "engineers"
@@ -822,7 +822,7 @@
 	reqs = list(
 		/obj/item/natural/wood/plank = 4,
 		/obj/item/natural/cloth = 2,
-		/obj/item/grown/log/tree/stick = 2,
+		/obj/item/grown/log/tree/stick/dowel = 2,
 	)
 	verbage_simple = "engineer"
 	verbage = "engineers"
@@ -840,9 +840,9 @@
 		/obj/item/rotation_contraption/large_cog,
 	)
 	reqs = list(
-		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/wood/plank = 1,
 		/obj/item/ingot/bronze = 1,
-		/obj/item/grown/log/tree/stick = 1,
+		/obj/item/grown/log/tree/stick/dowel = 1,
 	)
 	verbage_simple = "engineer"
 	verbage = "engineers"
@@ -861,7 +861,7 @@
 	reqs = list(
 		/obj/item/roguegear = 2,
 		/obj/item/natural/stoneblock = 2,
-		/obj/item/grown/log/tree/stick = 2,
+		/obj/item/grown/log/tree/stick/dowel = 2,
 	)
 	verbage_simple = "engineer"
 	verbage = "engineers"
@@ -879,7 +879,7 @@
 	reqs = list(
 		/obj/item/roguegear = 2,
 		/obj/item/natural/stoneblock = 2,
-		/obj/item/grown/log/tree/stick = 2,
+		/obj/item/grown/log/tree/stick/dowel = 2,
 	)
 	verbage_simple = "engineer"
 	verbage = "engineers"
@@ -956,9 +956,9 @@
 	display_category = ITEM_CAT_ENG_CONSTRUCTION
 	result = /obj/structure/closet/crate/miningcar
 	reqs = list(
-		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/wood/plank = 1,
 		/obj/item/ingot/iron = 1,
-		/obj/item/grown/log/tree/stick = 4,
+		/obj/item/grown/log/tree/stick/dowel = 4,
 		/obj/item/roguegear = 2,
 	)
 	verbage_simple = "engineer"
@@ -978,7 +978,7 @@
 	)
 	reqs = list(
 		/obj/item/natural/hide/cured = 2,
-		/obj/item/grown/log/tree/stick = 4,
+		/obj/item/grown/log/tree/stick/dowel = 4,
 		/obj/item/roguegear = 2,
 	)
 	verbage_simple = "engineer"
@@ -1017,6 +1017,21 @@
 	skillcraft = /datum/skill/craft/engineering
 	craftdiff = 4
 
+/datum/crafting_recipe/roguetown/engineering/sawmill
+	name = "mechanical sawmill"
+	category = "Machines"
+	display_category = ITEM_CAT_ENG_MACHINERY
+	result = /obj/structure/sawmill
+	reqs = list(
+		/obj/item/roguegear = 3,
+		/obj/item/ingot/iron = 2,
+		/obj/item/natural/wood/plank = 6,
+	)
+	verbage_simple = "engineer"
+	verbage = "engineers"
+	skillcraft = /datum/skill/craft/engineering
+	craftdiff = 4
+
 /datum/crafting_recipe/roguetown/engineering/infernalengine
 	name = "infernal engine"
 	req_table = FALSE
@@ -1033,7 +1048,7 @@
 	name = "blastpowder stick"
 	category = "Explosives"
 	display_category = ITEM_CAT_ENG_COMBAT
-	result = /obj/item/tntstick
+	result = /obj/item/explosive/fused/powder/stick
 	reqs = list(
 		/obj/item/paper = 2,
 		/obj/item/alch/coaldust = 1,
@@ -1048,10 +1063,10 @@
 	name = "blastpowder satchel"
 	category = "Explosives"
 	display_category = ITEM_CAT_ENG_COMBAT
-	result = /obj/item/satchel_bomb
+	result = /obj/item/explosive/fused/powder/satchel
 	reqs = list(
 		/obj/item/storage/backpack/rogue/satchel = 1,
-		/obj/item/tntstick = 3,
+		/obj/item/explosive/fused/powder/stick = 3,
 		/obj/item/alch/firedust = 1,
 		/obj/item/natural/fibers = 1,
 	)
@@ -1065,9 +1080,9 @@
 	category = "Explosives"
 	display_category = ITEM_CAT_ENG_COMBAT
 	result = list(
-		/obj/item/impact_grenade/explosion,
-		/obj/item/impact_grenade/explosion,
-		/obj/item/impact_grenade/explosion,
+		/obj/item/explosive/impact/shrapnel,
+		/obj/item/explosive/impact/shrapnel,
+		/obj/item/explosive/impact/shrapnel,
 	)
 	reqs = list(
 		/obj/item/natural/clay = 1,
@@ -1075,130 +1090,6 @@
 		/obj/item/alch/coaldust = 1,
 		/obj/item/alch/firedust = 1,
 		/obj/item/reagent_containers/food/snacks/grown/rogue/fyritius = 1,
-	)
-	structurecraft = /obj/structure/artificer_table
-	skillcraft = /datum/skill/craft/engineering
-	craftdiff = 4
-
-/datum/crafting_recipe/roguetown/engineering/impactsmoke
-	name = "smoke grenades (x3)"
-	category = "Explosives"
-	display_category = ITEM_CAT_ENG_COMBAT
-	result = list(
-		/obj/item/impact_grenade/smoke,
-		/obj/item/impact_grenade/smoke,
-		/obj/item/impact_grenade/smoke,
-	)
-	reqs = list(
-		/obj/item/smokeshell = 3,
-		/obj/item/alch/coaldust = 1,
-		/obj/item/ash = 1,
-		/datum/reagent/water = 48,
-	)
-	structurecraft = /obj/structure/artificer_table
-	skillcraft = /datum/skill/craft/engineering
-	craftdiff = 4
-
-/datum/crafting_recipe/roguetown/engineering/impactpoisonsmoke
-	name = "smoke grenades, poisonous (x3)"
-	category = "Explosives"
-	display_category = ITEM_CAT_ENG_COMBAT
-	result = list(
-		/obj/item/impact_grenade/smoke/poison_gas,
-		/obj/item/impact_grenade/smoke/poison_gas,
-		/obj/item/impact_grenade/smoke/poison_gas,
-	)
-	reqs = list(
-		/obj/item/smokeshell = 3,
-		/obj/item/alch/coaldust = 1,
-		/obj/item/ash = 1,
-		/datum/reagent/berrypoison = 5,
-		/obj/item/alch/airdust = 1,
-		/datum/reagent/water = 48,
-	)
-	structurecraft = /obj/structure/artificer_table
-	skillcraft = /datum/skill/craft/engineering
-	craftdiff = 4
-
-/datum/crafting_recipe/roguetown/engineering/impactfiresmoke
-	name = "smoke grenades, incendiary (x3)"
-	category = "Explosives"
-	display_category = ITEM_CAT_ENG_COMBAT
-	result = list(
-		/obj/item/impact_grenade/smoke/fire_gas,
-		/obj/item/impact_grenade/smoke/fire_gas,
-		/obj/item/impact_grenade/smoke/fire_gas,
-	)
-	reqs = list(
-		/obj/item/smokeshell = 3,
-		/obj/item/alch/coaldust = 2,
-		/obj/item/ash = 1,
-		/obj/item/alch/firedust = 1,
-		/obj/item/alch/solardust = 1,
-		/datum/reagent/water = 48,
-	)
-	structurecraft = /obj/structure/artificer_table
-	skillcraft = /datum/skill/craft/engineering
-	craftdiff = 4
-
-/datum/crafting_recipe/roguetown/engineering/impactblindingsmoke
-	name = "smoke grenades, blinding (x3)"
-	category = "Explosives"
-	display_category = ITEM_CAT_ENG_COMBAT
-	result = list(
-		/obj/item/impact_grenade/smoke/blind_gas,
-		/obj/item/impact_grenade/smoke/blind_gas,
-		/obj/item/impact_grenade/smoke/blind_gas,
-	)
-	reqs = list(
-		/obj/item/smokeshell = 3,
-		/obj/item/alch/coaldust = 1,
-		/obj/item/ash = 1,
-		/obj/item/reagent_containers/food/snacks/rogue/veg/onion_sliced = 1,
-		/obj/item/natural/dirtclod = 1,
-		/datum/reagent/water = 48,
-	)
-	structurecraft = /obj/structure/artificer_table
-	skillcraft = /datum/skill/craft/engineering
-	craftdiff = 4
-
-/datum/crafting_recipe/roguetown/engineering/impactmutesmoke
-	name = "smoke grenades, muting (x3)"
-	category = "Explosives"
-	display_category = ITEM_CAT_ENG_COMBAT
-	result = list(
-		/obj/item/impact_grenade/smoke/mute_gas,
-		/obj/item/impact_grenade/smoke/mute_gas,
-		/obj/item/impact_grenade/smoke/mute_gas,
-	)
-	reqs = list(
-		/obj/item/smokeshell = 3,
-		/obj/item/alch/coaldust = 1,
-		/obj/item/ash = 1,
-		/obj/item/alch/irondust = 1,
-		/obj/item/rogueore/cinnabar = 1,
-		/datum/reagent/water = 48,
-	)
-	structurecraft = /obj/structure/artificer_table
-	skillcraft = /datum/skill/craft/engineering
-	craftdiff = 4
-
-/datum/crafting_recipe/roguetown/engineering/impacthealingsmoke
-	name = "smoke grenades, healing (x3)"
-	category = "Explosives"
-	display_category = ITEM_CAT_ENG_COMBAT
-	result = list(
-		/obj/item/impact_grenade/smoke/healing_gas,
-		/obj/item/impact_grenade/smoke/healing_gas,
-		/obj/item/impact_grenade/smoke/healing_gas,
-	)
-	reqs = list(
-		/obj/item/smokeshell = 3,
-		/obj/item/alch/coaldust = 1,
-		/obj/item/ash = 1,
-		/obj/item/alch/viscera = 2,
-		/obj/item/alch/bonemeal = 2,
-		/datum/reagent/water = 48,
 	)
 	structurecraft = /obj/structure/artificer_table
 	skillcraft = /datum/skill/craft/engineering
@@ -1272,7 +1163,7 @@
 		/obj/item/roguegear = 1,
 		/obj/item/natural/clay = 1,
 		/obj/item/roguegem/amethyst = 1,
-		/obj/item/impact_grenade/explosion = 1,
+		/obj/item/explosive/impact/shrapnel = 1,
 	)
 	skillcraft = /datum/skill/craft/engineering
 	craftdiff = 6
@@ -1282,8 +1173,8 @@
 	category = "Explosives"
 	required_trait = TRAIT_BOMBER_EXPERT
 	display_category = ITEM_CAT_ENG_COMBAT
-	result = list(/obj/item/bomb)
-	reqs = list(/obj/item/natural/dirtclod = 3, /obj/item/ash = 2, /obj/item/natural/fibers = 2)
+	result = list(/obj/item/explosive/fused/bottle)
+	reqs = list(/obj/item/natural/dirtclod = 3, /obj/item/natural/ash = 2, /obj/item/natural/fibers = 2)
 	skillcraft = /datum/skill/craft/engineering
 	craftdiff = 4
 
@@ -1292,8 +1183,8 @@
 	category = "Explosives"
 	required_trait = TRAIT_BOMBER_EXPERT
 	display_category = ITEM_CAT_ENG_COMBAT
-	result = list(/obj/item/bomb)
-	reqs = list(/obj/item/natural/glass_shard = 1, /obj/item/ash = 2, /obj/item/natural/fibers = 2)
+	result = list(/obj/item/explosive/fused/bottle)
+	reqs = list(/obj/item/natural/glass_shard = 1, /obj/item/natural/ash = 2, /obj/item/natural/fibers = 2)
 	skillcraft = /datum/skill/craft/engineering
 	craftdiff = 4
 
@@ -1302,8 +1193,8 @@
 	category = "Explosives"
 	required_trait = TRAIT_BOMBER_EXPERT
 	display_category = ITEM_CAT_ENG_COMBAT
-	result = list(/obj/item/bomb)
-	reqs = list(/obj/item/natural/glass_shard/shrapnel = 1, /obj/item/ash = 2, /obj/item/natural/fibers = 2)
+	result = list(/obj/item/explosive/fused/bottle)
+	reqs = list(/obj/item/natural/glass_shard/shrapnel = 1, /obj/item/natural/ash = 2, /obj/item/natural/fibers = 2)
 	skillcraft = /datum/skill/craft/engineering
 	craftdiff = 4
 
@@ -1312,7 +1203,7 @@
 	category = "Explosives"
 	required_trait = TRAIT_BOMBER_EXPERT
 	display_category = ITEM_CAT_ENG_COMBAT
-	result = list(/obj/item/impact_grenade/explosion)
+	result = list(/obj/item/explosive/impact/shrapnel)
 	reqs = list(/obj/item/scrap = 1, /obj/item/reagent_containers/food/snacks/grown/rogue/fyritius = 1, /obj/item/natural/fibers = 3)
 	skillcraft = /datum/skill/craft/engineering
 	craftdiff = 4
@@ -1322,7 +1213,7 @@
 	category = "Explosives"
 	required_trait = TRAIT_BOMBER_EXPERT
 	display_category = ITEM_CAT_ENG_COMBAT
-	result = list(/obj/item/impact_grenade/explosion)
+	result = list(/obj/item/explosive/impact/shrapnel)
 	reqs = list(/obj/item/scrap = 1, /obj/item/magic/infernal/ash = 1, /obj/item/natural/fibers = 3)
 	skillcraft = /datum/skill/craft/engineering
 	craftdiff = 4
@@ -1332,7 +1223,7 @@
 	category = "Explosives"
 	required_trait = TRAIT_BOMBER_EXPERT
 	display_category = ITEM_CAT_ENG_COMBAT
-	result = list(/obj/item/impact_grenade/explosion)
+	result = list(/obj/item/explosive/impact/shrapnel)
 	reqs = list(/obj/item/scrap = 1, /obj/item/alch/coaldust = 1, /obj/item/natural/fibers = 3)
 	skillcraft = /datum/skill/craft/engineering
 	craftdiff = 4

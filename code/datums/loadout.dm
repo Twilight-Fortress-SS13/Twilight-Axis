@@ -109,6 +109,35 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = "Разное"
 	path = /obj/item/deck/tarot
 
+/datum/loadout_item/hankerchief
+	name = "Hankerchief"
+	category = "Разное"
+	path = /obj/item/tablecloth/hankerchief
+
+/datum/loadout_item/hankerchieffancy
+	name = "Hankerchief, Fancy"
+	category = list("Разное", "Триумфы")
+	path = /obj/item/tablecloth/hankerchief/fancy
+	triumph_cost = 2
+
+/datum/loadout_item/hankerchiefpsy
+	name = "Hankerchief, Psydonic"
+	category = list("Разное", "Триумфы")
+	path = /obj/item/tablecloth/hankerchief/psy
+	triumph_cost = 2
+
+/datum/loadout_item/hankerchiefrosa
+	name = "Hankerchief, Rosa"
+	category = list("Разное", "Триумфы")
+	path = /obj/item/tablecloth/hankerchief/rosa
+	triumph_cost = 2
+
+/datum/loadout_item/hankerchiefazurosa
+	name = "Hankerchief, Azurosa"
+	category = list("Разное", "Триумфы")
+	path = /obj/item/tablecloth/hankerchief/azurosa
+	triumph_cost = 2
+
 /datum/loadout_item/bibble
 	name = "The Verses and Acts of the Ten"
 	category = "Разное"
@@ -568,7 +597,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 /datum/loadout_item/surcoatheavy
 	name = "Surcoat, Overvestments"
 	category = list("Плащи", "Триумфы")
-	path = /obj/item/clothing/cloak/tabard/stabard/crusader/heavy
+	path = /obj/item/clothing/cloak/tabard/stabard/overvestments
 	triumph_cost = 3
 
 /datum/loadout_item/surcoatgoldenorder
@@ -629,15 +658,22 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = "Плащи"
 	path = /obj/item/clothing/cloak/sleevedtabard
 
-/datum/loadout_item/toga
-	name = "Toga, Robed"
-	category = "Плащи"
-	path = /obj/item/clothing/cloak/tabard/toga
-
 /datum/loadout_item/toga_dress
 	name = "Toga, Dress"
 	category = "Плащи"
 	path = /obj/item/clothing/cloak/tabard/toga/dress
+
+/datum/loadout_item/gronncoat
+	name = "Snowcloak"
+	category = list("Плащи", "Триумфы")
+	path = /obj/item/clothing/suit/roguetown/armor/longcoat/snowcoat
+	triumph_cost = 2
+
+/datum/loadout_item/gronndress
+	name = "Snowdress"
+	category = list("Плащи", "Триумфы")
+	path = /obj/item/clothing/suit/roguetown/armor/longcoat/snowdress
+	triumph_cost = 2
 
 //SHOES
 /datum/loadout_item/leatherboots
@@ -802,6 +838,11 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	name = "Desert Hood"
 	category = "Головные уборы"
 	path = /obj/item/clothing/head/roguetown/deserthood
+
+/datum/loadout_item/bandithood
+	name = "Bandit Hood"
+	category = "Головные уборы"
+	path = /obj/item/clothing/head/roguetown/menacing/bandit
 
 /datum/loadout_item/desertskirt
 	name = "Desert Skirt"
@@ -1042,6 +1083,26 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = "Аксессуары"
 	path = /obj/item/clothing/under/roguetown/loincloth
 
+/datum/loadout_item/spectacles_fancy
+	name = "Fancy Spectacles"
+	category = "Аксессуары"
+	path = /obj/item/clothing/mask/rogue/spectacles/fancy
+
+/datum/loadout_item/spectacles_fancy_dark
+	name = "Fancy Tinted Spectacles"
+	category = "Аксессуары"
+	path = /obj/item/clothing/mask/rogue/spectacles/fancy/dark
+
+/datum/loadout_item/spectacles_monocle
+	name = "Silver Monocle"
+	category = "Аксессуары"
+	path = /obj/item/clothing/mask/rogue/spectacles/monocle
+
+/datum/loadout_item/spectacles_onyxa
+	name = "Smokey Onyxa Spectacles"
+	category = "Аксессуары"
+	path = /obj/item/clothing/mask/rogue/spectacles/sglasses
+
 /datum/loadout_item/spectacles
 	name = "Spectacles"
 	category = "Аксессуары"
@@ -1196,7 +1257,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 /datum/loadout_item/knifebelt // comes empty
 	name = "Tossblade Belt"
 	category = list("Аксессуары", "Триумфы")
-	path = /obj/item/storage/belt/rogue/leather/knifebelt/black
+	path = /obj/item/storage/belt/rogue/leather/tossbelt/blade/black
 	triumph_cost = 4
 
 /datum/loadout_item/psicross
@@ -1747,6 +1808,13 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	donatitem = TRUE
 	donat_tier = 3
 
+/datum/loadout_item/donator_armored_shorts
+	name = "Donator Kit - Armored Shorts - Required: Hardened Leather Trousers or Steel Chain Chausses"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/donator_armored_shorts
+	donatitem = TRUE
+	donat_tier = 3
+
 /datum/loadout_item/triumph_armorkit_valoriansteelhelm
 	name = "Donator Kit - Valorian Steel Helmet - Required: Steel Sallet, Steel Visored Sallet, Steel Kettlehelm or Steel Knight's Armet"
 	category = list("Броня", "Донат")
@@ -1858,6 +1926,12 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 /datum/loadout_item/donator_strudel3
 	name = "Donator Kit - Etruscan Design Cloak - Required: Poncho (No Small Races)"
 	category = list("Плащи", "Донат")
+	path = /obj/item/enchantingkit/strudel3_etruscan
+	donatitem = TRUE
+
+/datum/loadout_item/donator_strudel3_fellowshippe
+	name = "Donator Kit - Experimental Azurian Fellowshippe Staff - Required: Mage Staff"
+	category = list("Оружие", "Донат")
 	path = /obj/item/enchantingkit/strudel3
 	donatitem = TRUE
 
@@ -1982,7 +2056,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 
 /datum/loadout_item/donator/koruu_etrusc
 	name = "Donator Kit - Colada - Required: Longsword Or Judgement"
-	path = /obj/item/enchantingkit/weapon/koruu_etrusc
+	path = /obj/item/enchantingkit/weapon/koruu_etrusca
 	category = list("Оружие", "Донат")
 	donatitem = TRUE
 	donat_tier = 2
@@ -2014,7 +2088,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	donatitem = TRUE
 
 /datum/loadout_item/donator_zydrashauberk
-	name = "Donator Kit - Mailled Cuirass - Required: iron plate-and-maille"
+	name = "Donator Kit - Mailled Cuirass - Required: Iron Plate-and-Maille"
 	path = /obj/item/enchantingkit/zydrashauberk
 	category = list("Броня", "Донат")
 	donatitem = TRUE
@@ -3201,21 +3275,17 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	path = /obj/item/clothing/head/roguetown/shawl
 	category = "Головные уборы"
 
-// TA EDIT START
 /* /datum/loadout_item/maidband
 	name = "Maid Headdress"
 	path = /obj/item/clothing/head/roguetown/maidhead
 	category = list("Головные уборы", "Донат")
 	donatitem = TRUE */
-// TA EDIT END
 
-// TA EDIT START
 /* /datum/loadout_item/maidbandfancy
 	name = "Valorian Maid Headband"
 	path = /obj/item/clothing/head/roguetown/maidband
 	category = list("Головные уборы", "Донат")
 	donatitem = TRUE */
-// TA EDIT END
 
 // Обувь
 
@@ -3835,14 +3905,14 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 /datum/loadout_item/cloakgoldenorder
 	name = "Cloak, Golden Order"
 	category = list("Плащи", "Донат")
-	path = /obj/item/clothing/cloak/cape/inquisitorgold
+	path = /obj/item/clothing/cloak/cape/puritan/gold
 	donatitem = TRUE
 	donat_tier = 2
 
 /datum/loadout_item/cloaksilverorder
 	name = "Cloak, Silver Order"
 	category = list("Плащи", "Донат")
-	path = /obj/item/clothing/cloak/cape/inquisitorsilver
+	path = /obj/item/clothing/cloak/cape/puritan/silver
 	donatitem = TRUE
 	donat_tier = 2
 
@@ -3869,6 +3939,48 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = list("Разное", "Донат")
 	path = /obj/item/bouquet/rosa/azure
 	donatitem = TRUE
+
+/datum/loadout_item/donator/universal/tulip
+	name = "Donator Item - Tulip Flower"
+	category = list("Разное", "Донат")
+	path = /obj/item/alch/tulip
+	donatitem = TRUE
+	donat_tier = 1
+
+/datum/loadout_item/donator/universal/tulip_seeds
+	name = "Donator Item - Tulip Flower, Seeds"
+	category = list("Разное", "Донат")
+	path = /obj/item/storage/belt/rogue/pouch/tulip_seeds
+	donatitem = TRUE
+	donat_tier = 1
+
+/datum/loadout_item/donator/universal/tulip_bouquet
+	name = "Donator Item - Tulip Flowers, Bouquet"
+	category = list("Разное", "Донат")
+	path = /obj/item/bouquet/tulip
+	donatitem = TRUE
+	donat_tier = 1
+
+/datum/loadout_item/donator/universal/tulip_black
+	name = "Donator Item - Black Tulip Flower"
+	category = list("Разное", "Донат")
+	path = /obj/item/alch/tulip/black
+	donatitem = TRUE
+	donat_tier = 1
+
+/datum/loadout_item/donator/universal/tulip_black_seeds
+	name = "Donator Item - Black Tulip Flower, Seeds"
+	category = list("Разное", "Донат")
+	path = /obj/item/storage/belt/rogue/pouch/tulip_seeds/black
+	donatitem = TRUE
+	donat_tier = 1
+
+/datum/loadout_item/donator/universal/tulip_black_bouquet
+	name = "Donator Item - Black Tulip Flowers, Bouquet"
+	category = list("Разное", "Донат")
+	path = /obj/item/bouquet/tulip/black
+	donatitem = TRUE
+	donat_tier = 1
 
 /datum/loadout_item/donator/universal/cackledagger
 	name = "Donator Kit - Cackledagger - Required: Steel Dagger or Decorated Dagger"
@@ -4081,6 +4193,13 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	name = "Donator Kit - Belted Plackart of Steel"
 	category = list("Аксессуары", "Донат")
 	path = /obj/item/storage/belt/rogue/leather/donator_steelgirdle
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator/universal/finesash
+	name = "Gift - Fine Sash"
+	category = list("Аксессуары", "Донат")
+	path = /obj/item/storage/belt/rogue/leather/sash
 	donatitem = TRUE
 	donat_tier = 2
 
@@ -4499,6 +4618,18 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	path = /obj/item/clothing/head/roguetown/decoration/orle/donator_dyeable
 	triumph_cost = 7
 
+/datum/loadout_item/triumph_noblecoat
+	name = "Imperial Jacket"
+	category = list("Триумфы")
+	path = /obj/item/clothing/suit/roguetown/armor/leather/jacket/noble
+	triumph_cost = 3
+
+/datum/loadout_item/triumph_foldgrill
+	name = "Folding Grill"
+	category = list("Триумфы")
+	path = /obj/item/folding_grill_stored
+	triumph_cost = 5
+
 /datum/loadout_item/donator/universal/elegant_armory
 	name = "Donator Kit - Elegant Armory - Required: Steel Dagger, War Flail, Steel Warhammer, Steel or Silver Mace, Messer, Executioner's Sword, Decorated Longsword, Decorated Sabre, Decorated Rapier, Knuckles, Steel Handaxe, Steel Quarterstaff, Grenzel Greatsword, Rapier, Shortsword, Longsword, Sabre, Decorated Sword, Steel Flail, Steel Greataxe, Lance, Battle Axe, Boar Spear, Greatsword, Katar, Halberd, Eaglebeak or Arming Sword"
 	category = list("Оружие", "Донат")
@@ -4618,12 +4749,6 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	donatitem = TRUE
 	donat_tier = 2
 
-/datum/loadout_item/donator/stinketh
-	name = "Donator Kit - Silver Shashka - Required: Szöréndnížine Sabre or Aavnic Shashka"
-	category = list("Оружие", "Донат")
-	path = /obj/item/enchantingkit/weapon/stinketh_shashka
-	donatitem = TRUE
-	donat_tier = 2
 
 /datum/loadout_item/donator/kadeguandao
 	name = "Donator Kit - Dawn Cometh - Required: Halberd, Greataxe or Naginata"
@@ -5014,6 +5139,16 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = "Одежда"
 	path = /obj/item/clothing/suit/roguetown/shirt/tunic/winter
 
+/datum/loadout_item/tuniclight
+	name = "Winter Tunic, Light"
+	category = "Одежда"
+	path = /obj/item/clothing/suit/roguetown/shirt/tunic/light
+
+/datum/loadout_item/tunicheavy
+	name = "Winter Tunic, Heavy"
+	category = "Одежда"
+	path = /obj/item/clothing/suit/roguetown/shirt/tunic/heavy
+
 /datum/loadout_item/blouse
 	name = "Blouse"
 	category = "Одежда"
@@ -5394,6 +5529,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	path = /obj/item/clothing/shoes/roguetown/rosa/ten
 	donatitem = TRUE
 	donat_tier = 3
+	donat_ignore = list("teoti")
 
 /datum/loadout_item/ivory_gloves
 	name = "Donator Item - Ivory Gloves"
@@ -5464,6 +5600,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	path = /obj/item/clothing/gloves/roguetown/rosa/ten
 	donatitem = TRUE
 	donat_tier = 3
+	donat_ignore = list("teoti")
 
 /datum/loadout_item/ivory_dress
 	name = "Donator Item - Ivory Dress"
@@ -5534,6 +5671,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	path = /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
 	donatitem = TRUE
 	donat_tier = 3
+	donat_ignore = list("teoti")
 
 /datum/loadout_item/donator/limetease/limesaber
 	name = "Donator Kit - Malignant Blade - Required: Sabre"
@@ -5564,12 +5702,12 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	donat_tier = 2
 
 /datum/loadout_item/taur_plate
-	name = "tauric plate armor morphing elixir"
+	name = "Tauric Plate Armor Morphing Elixir - Required: Any Full Plate Armor"
 	category = "Броня"
 	path = /obj/item/enchantingkit/taur_armor_plate
 
 /datum/loadout_item/taur_gambeson
-	name = "tauric gambeson morphing elixir"
+	name = "Tauric Gambeson Morphing Elixir - Required: Heavy Padded Gambeson"
 	category = "Броня"
 	path = /obj/item/enchantingkit/taur_armor_gambeson
 
@@ -5584,7 +5722,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	path = /obj/item/clothing/cloak/t_tabard/taur/tightened
 
 /datum/loadout_item/taur_hauberk
-	name = "feline taur hauberk morphing elixir"
+	name = "Feline Taur Hauberk Morphing Elixir - Required: Any Hauberk"
 	category = "Броня"
 	path = /obj/item/enchantingkit/taur_armor_hauberk
 
@@ -5891,3 +6029,335 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = "Триумфы"
 	path = /obj/item/storage/backpack/rogue/satchel/short/black
 	triumph_cost = 5
+
+//ЧАСЫ БЛЯДЬ
+
+/datum/loadout_item/clock_g
+	name = "gold handclock"
+	category = list("Триумфы")
+	path = /obj/item/clock_capped
+	triumph_cost = 5
+
+/datum/loadout_item/clock_s
+	name = "silver handclock"
+	category = list("Триумфы")
+	path = /obj/item/clock_capped/silver
+	triumph_cost = 5
+
+/datum/loadout_item/clock_br
+	name = "bronze handclock"
+	category = list("Триумфы")
+	path = /obj/item/clock
+	triumph_cost = 2
+
+/datum/loadout_item/clock_i
+	name = "iron handclock"
+	category = list("Триумфы")
+	path = /obj/item/clock/iron
+	triumph_cost = 2
+
+/datum/loadout_item/clock_compas
+	name = "compas"
+	category = list("Донат")
+	path = /obj/item/clock_capped/compas
+	donatitem = TRUE
+	ckeywhitelist = list("alex23116571")
+
+/datum/loadout_item/saigatabard
+	name = "Saiga Tabard"
+	category = "Плащи"
+	path = /obj/item/clothing/cloak/tabard/saiga
+
+/datum/loadout_item/donator/universal/sabatons
+	name = "Donator Kit - Foot Plates - Required: Steel Plated Boots"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/sabatons
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator/universal/armor_gothic_ornate
+	name = "Donator Kit - Gothic Fluted Armor - Required: Fluted Cuirass, Ornate Fluted Cuirass or Fluted Plate Armor"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/gothicornatecuirass
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator/fregian_mage
+	name = "Donator Item - Violet Silk Gown"
+	category = list("Одежда", "Донат")
+	path = /obj/item/clothing/suit/roguetown/shirt/dress/silkdress/steward/donator_fregian_mage
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator/dasfox/ranger_woadsleeve
+	name = "Donator Kit - Ranger's Woadmaille Bodysleeve - Required: Woad Elven Plate or Hauberk"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/dasfox_ranger_woadsleeve
+	donatitem = TRUE
+	donat_tier = 3
+
+/datum/loadout_item/donator/dasfox/ranger_undersuit
+	name = "Donator Kit - Ranger's Undersuit - Required: Padded Gambeson"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/dasfox_ranger_undersuit
+	donatitem = TRUE
+	donat_tier = 3
+
+/datum/loadout_item/donator/dasfox/ranger_demigaunts
+	name = "Donator Kit - Ranger's Woadwoven Demigaunts - Required: Woad Elven Gloves or Hardened Leather Gloves"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/dasfox_ranger_demigaunts
+	donatitem = TRUE
+	donat_tier = 3
+
+/datum/loadout_item/donator/dasfox/ranger_schynbalds
+	name = "Donator Kit - Ranger's Woadwoven Stirruped Schynbalds - Required: Woad Elven Boots or Hardened Leather Boots"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/dasfox_ranger_schynbalds
+	donatitem = TRUE
+	donat_tier = 3
+
+/datum/loadout_item/donator/dasfox/ranger_mantle
+	name = "Donator Item - Black Oak Ranger's Mantle"
+	category = list("Плащи", "Донат")
+	path = /obj/item/clothing/cloak/dasfox_ranger
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator/boemanerds
+	name = "Donator Kit - Steel Full Plate Corslet - Required: Steel Full Plate Armor"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/triumph_armorkini_steel
+	donatitem = TRUE
+	donat_tier = 3
+
+/datum/loadout_item/donator/boemanerds/iron
+	name = "Donator Kit - Iron Full Plate Corslet - Required: Iron Full Plate Armor"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/triumph_armorkini_iron
+	donatitem = TRUE
+	donat_tier = 3
+
+/datum/loadout_item/donator/limeastratatabard
+	name = "Donator Item - Astratan Tabard"
+	category = list("Плащи", "Донат")
+	path = /obj/item/clothing/cloak/tabard/limeastratatabard
+	donatitem = TRUE
+	donat_tier = 3
+
+/datum/loadout_item/donator/limetabard
+	name = "Donator Item - Leathery Tabard"
+	category = list("Плащи", "Донат")
+	path = /obj/item/clothing/cloak/tabard/limetabard
+	donatitem = TRUE
+	donat_tier = 3
+
+/datum/loadout_item/donator/limeastratahelm
+	name = "Donator Kit - Astratan Helmet - Required: Astratan Helmet"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/limeastratahelm
+	donatitem = TRUE
+	donat_tier = 3
+
+/datum/loadout_item/donator/guidress
+	name = "Donator Item - Gilded Dress"
+	category = list("Одежда", "Донат")
+	path = /obj/item/clothing/cloak/poncho/guidress
+	donatitem = TRUE
+	donat_tier = 3
+
+/datum/loadout_item/donator/ulqbelt
+	name = "Donator Item - Potionkeeper's Belt"
+	category = list("Аксессуары", "Донат")
+	path = /obj/item/storage/belt/rogue/leather/ulqbelt
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator/ulqsusbelt
+	name = "Donator Item - Potionkeeper's Messy Belt"
+	category = list("Аксессуары", "Донат")
+	path = /obj/item/storage/belt/rogue/leather/ulqsusbelt
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator/universal/dominion_sword
+	name = "Elixir - Dominion Sword - Required: Falchion, Falx, Arming Sword or Silver Sword"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/weapon/dominion_sword
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator/universal/dominion_knife
+	name = "Elixir - Dominion Knife - Required: Steel Dagger, Iron Dagger, Iron Combat Knife, Steel Combat Knife, Parrying Dagger or Messer"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/weapon/dominion_knife
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator/universal/dominion_greatsword
+	name = "Elixir - Dominion Greatsword - Required: Greatsword, Iron Greatsword, Zweihander, Grenzlander, Flamberge, Blacksteel Flamberge, Executioner's Sword, Silver Executioner's Sword or Terminus Est"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/weapon/dominion_greatsword
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator/universal/dominion_shotel
+	name = "Elixir - Dominion Shotel - Required: Shotel or Iron Shotel"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/weapon/dominion_shotel
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator/universal/dominion_shield
+	name = "Elixir - Dominion Shield - Required: Metal Tower Shield, Wooden Tower Shield, Heater Shield, Iron Shield, Buckler Shield, Hoplon Shield or Hoplon Greatshield"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/weapon/dominion_shield
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator/universal/dominion_cestus
+	name = "Elixir - Dominion Cestus - Required: Weighted Bandages, Pugilistic Bandages, Leather Gloves, Hardened Leather Gloves, Chain Gauntlets, Plate Gauntlets, Steel Knuckles, Bronze Knuckles, Iron Knuckles, Silver Knuckles or Blacksteel Knuckles"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/dominion_cestus
+	donatitem = TRUE
+	donat_tier = 2
+
+/datum/loadout_item/donator_white_knight_armour
+	name = "Donator Kit - white-armored knight armor - Required: Iron, Steel or Blacksteel Plate/Half-Plate"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/white_knight_armour
+	donatitem = TRUE
+	ckeywhitelist = list("n1ght1ngale")
+
+/datum/loadout_item/donator_white_knight_helmet
+	name = "Donator Kit - white-armored knight helmet - Required: Barbute"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/white_knight_helmet
+	donatitem = TRUE
+	ckeywhitelist = list("n1ght1ngale")
+
+/datum/loadout_item/donator_white_knight_gloves
+	name = "Donator Kit - white-armored knight gauntlets - Required: Plate Gauntlets"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/white_knight_gloves
+	donatitem = TRUE
+	ckeywhitelist = list("n1ght1ngale")
+
+/datum/loadout_item/donator_white_knight_greaves
+	name = "Donator Kit - white-armored knight greaves - Required: Plated Boots"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/white_knight_greaves
+	donatitem = TRUE
+	ckeywhitelist = list("n1ght1ngale")
+
+/datum/loadout_item/donator_white_knight_cape
+	name = "Donator Kit - white-armored knight cape - Required: Cape"
+	category = list("Плащи", "Донат")
+	path = /obj/item/enchantingkit/white_knight_cape
+	donatitem = TRUE
+	ckeywhitelist = list("n1ght1ngale")
+
+/datum/loadout_item/donat/anthraxi_helmet
+	name = "Donator Kit - Anthraxi Helm"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/anthraxi_helmet
+	donatitem = TRUE
+	donat_tier = 2
+	donat_ignore = list("uedhighcommand","imony")
+
+/datum/loadout_item/donat/relevement
+	name = "Donator Kit - Relevement"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/weapon/relevement
+	donatitem = TRUE
+	donat_tier = 2
+	donat_ignore = list("uedhighcommand","imony")
+
+/datum/loadout_item/donator/bloakplate
+	name = "Donator kit - Woad Blessed Cuirass"
+	category = list("Броня", "Донат")
+	path = /obj/item/enchantingkit/bloakplate
+	ckeywhitelist = list("koruu", "gabopwn", "dakken12")
+
+/datum/loadout_item/donator/bloakhelm
+	name = "Donator kit - Woad Blessed Barbute"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/bloakbarbute
+	ckeywhitelist = list("koruu", "gabopwn", "dakken12")
+
+/datum/loadout_item/donator/easternpipe
+	name = "Donator Item - Ornate Eastern Pipe"
+	category = list("Разное", "Донат")
+	path = /obj/item/clothing/mask/cigarette/pipe/donator_eastern
+	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes", "clemtheduck", "ceehaw")
+
+/datum/loadout_item/donator/forgefiendrobe
+	name = "Donator Item - Forgefiend Robes"
+	category = list("Одежда", "Донат")
+	path = /obj/item/clothing/cloak/forgefiend
+	ckeywhitelist = list("tamaya")
+
+/datum/loadout_item/donator/universal/forgefiendhood
+	name = "Donator Item - Forgefiend Hood"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/clothing/head/roguetown/roguehood/forgefiend
+
+/datum/loadout_item/donator/trueterrydactyl_rapier
+	name = "Donator Kit - Fatalis"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/terry_rapier
+	ckeywhitelist = list("trueterrydactyl")
+
+/datum/loadout_item/donator/norgi_leaf_cloak
+	name = "Donator Item - Leafed Cloak"
+	category = list("Плащи", "Донат")
+	path = /obj/item/clothing/cloak/raincloak/leaf
+	ckeywhitelist = list("nooriginality", "zoetheorc", "bungofungo", "koruu") // Originally made with assets from ZoeTheOrc's cloak (with their permission).
+
+/datum/loadout_item/donator/norgi_deccrossbow
+	name = "Donator Kit - Decorated Crossbow"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/donator_norgi_deccrossbow
+	ckeywhitelist = list("nooriginality")
+
+/datum/loadout_item/donator/norgi_burgeonet
+	name = "Donator Kit, Visored Burgeonet"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/donator_norgi_burgeonet
+	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
+
+/datum/loadout_item/donator/norgi_burgeonetdec
+	name = "Donator Kit, Decorated Burgeonet"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/donator_norgi_burgeonetdec
+	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
+
+/datum/loadout_item/donator/cmuzzle
+	name = "Donator Item - Basic Muzzle"
+	category = list("Аксессуары", "Донат")
+	path = /obj/item/clothing/mask/rogue/cmuzzle
+	ckeywhitelist = list("clemtheduck", "ryan180602")
+
+/datum/loadout_item/donator/grasshand_gobstaff
+	name = "Donator Kit, Goblin Warstaff"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/weapon/grasshand_gobstaff
+	ckeywhitelist = list("grasshand")
+
+/datum/loadout_item/donator/litepurple_longsword
+	name = "Donator Kit, Swept-hilt Longsword"
+	category = list("Оружие", "Донат")
+	path = /obj/item/enchantingkit/weapon/litepurple_longsword
+	ckeywhitelist = list("purplepineapple")
+
+/datum/loadout_item/donator/norgi_radiantmask
+	name = "Donator Item - Radiant Naledian Mask"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/clothing/mask/rogue/lordmask/naledi/radiant
+	ckeywhitelist = list("mystoganzi", "nooriginality")
+
+/datum/loadout_item/donator/norgi_radiantmask_kit
+	name = "Donator Kit - Radiant Naledian Mask"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/enchantingkit/donator_norgi_mask
+	ckeywhitelist = list("nooriginality")

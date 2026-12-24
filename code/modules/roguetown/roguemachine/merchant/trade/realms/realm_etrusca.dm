@@ -2,7 +2,7 @@
 	id = REALM_ETRUSCA
 	name = "Etrusca"
 	roll_weight = TRADE_REALM_WEIGHT_NEIGHBOR
-	demanded_categories = list(NAVIGATOR_BUCKET_WEAPONS, NAVIGATOR_BUCKET_ARMOR_HEAVY, NAVIGATOR_BUCKET_GARMENT_FINELUX, NAVIGATOR_BUCKET_VALUABLES_CRAFTED, NAVIGATOR_BUCKET_VALUABLES_LOOTED, NAVIGATOR_BUCKET_CARVED, NAVIGATOR_BUCKET_TROPHIES, NAVIGATOR_BUCKET_INSTRUMENTS, NAVIGATOR_BUCKET_MISCELLANEOUS)
+	demanded_categories = list(NAVIGATOR_BUCKET_WEAPONS, NAVIGATOR_BUCKET_ARMOR_HEAVY_METAL, NAVIGATOR_BUCKET_GARMENT_FINELUX, NAVIGATOR_BUCKET_VALUABLES_CRAFTED, NAVIGATOR_BUCKET_VALUABLES_LOOTED, NAVIGATOR_BUCKET_CARVED, NAVIGATOR_BUCKET_TROPHIES, NAVIGATOR_BUCKET_INSTRUMENTS, NAVIGATOR_BUCKET_MISCELLANEOUS)
 	ship_name_words = list(
 		"Aurelia", "Mirella", "Esperanza", "Fortuna", "Vittoria",
 		"Stella", "Corona", "Leone", "Tormenta", "Onore",
@@ -50,6 +50,7 @@
 		list("good" = TRADE_GOOD_IRON_INGOT, "qty_min" = BULK_QTY_LARGE_MIN, "qty_max" = BULK_QTY_LARGE_MAX, "price_mod" = BULK_PRICE_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_STEEL_INGOT, "qty_min" = BULK_QTY_MEDIUM_MIN, "qty_max" = BULK_QTY_MEDIUM_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_WOOD, "qty_min" = BULK_QTY_HUGE_MIN, "qty_max" = BULK_QTY_HUGE_MAX, "price_mod" = BULK_PRICE_PREMIUM, "always" = TRUE),
+		list("good" = TRADE_GOOD_PLANK, "qty_min" = BULK_QTY_MEDIUM_MIN, "qty_max" = BULK_QTY_MEDIUM_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM),
 		list("good" = TRADE_GOOD_CLOTH, "qty_min" = BULK_QTY_LARGE_MIN, "qty_max" = BULK_QTY_LARGE_MAX, "price_mod" = BULK_PRICE_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_FUR, "qty_min" = BULK_QTY_MEDIUM_MIN, "qty_max" = BULK_QTY_MEDIUM_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM),
 		list("good" = TRADE_GOOD_COAL, "qty_min" = BULK_QTY_LARGE_MIN, "qty_max" = BULK_QTY_LARGE_MAX, "price_mod" = BULK_PRICE_PREMIUM),
@@ -74,6 +75,7 @@
 		list("typepath" = /obj/item/reagent_containers/food/snacks/rogue/cheesebun, "qty_min" = VICTUALLING_QTY_LARGE_MIN, "qty_max" = VICTUALLING_QTY_LARGE_MAX, "price" = VICTUALLING_PRICE_SIMPLE),
 		list("typepath" = /obj/item/reagent_containers/food/snacks/rogue/applebread, "qty_min" = VICTUALLING_QTY_MEDIUM_MIN, "qty_max" = VICTUALLING_QTY_MEDIUM_MAX, "price" = VICTUALLING_PRICE_FISH),
 	)
+	livestock_demand_pool = list(SAIGA_SHIP_DEMAND, FOGBEAST_SHIP_DEMAND)
 	victualling_drinks_pool = list(
 		list("recipe" = /datum/brewing_recipe/beer, "keg_mult" = 2),
 		list("recipe" = /datum/brewing_recipe/brandy/plum),
@@ -100,7 +102,6 @@
 		/datum/supply_pack/rogue/etrusca/coppiette,
 		/datum/supply_pack/rogue/etrusca/salami,
 		/datum/supply_pack/rogue/etrusca/cheese,
-		/datum/supply_pack/rogue/etrusca/vaquero_ring,
 		/datum/supply_pack/rogue/alcohol/limoncello,
 		/datum/supply_pack/rogue/alcohol/winevalorred,
 		/datum/supply_pack/rogue/alcohol/winevalorwhite,
@@ -109,8 +110,14 @@
 	)
 	hail_lines = list(
 
-		"I have the finest bitters and wines from Etrusca. I hope you have fresh seafood to match. I have a particular thing for Azurian oysters.",
-		"My holds have a few Vaqueros seeking better employment. Just don't question their past.",
-		"I am carrying a small company of Condottieri. A little bit rowdy, but they're the finest marksmen in Etrusca. They'll take pay in zenars, good wines and company. I hear Azuria is particularly abundant with the last one.",
-		"I sailed through the biggest storm I have seen in my entire lyfe on the way here. I almost lost two crewmen overboard. Abyssor must be upset with me."
+		"The FINEST bitters and wines from Etrusca! Have any sea-food of your own? My first-mate is craving some Azurian clams...",
+
+		"Need any hire hands? I've got saigas and their vaquero riders on my ship. Fine blades... just don't question their past.",
+
+		"Fancy any marksmen? I've got Condottieri on board! Rowdy, but the most accurate bastards in Etrusca. Pay them in zenar, \
+		good wines, or some company. I hear the Peak has an abundance of the latter!",
+
+		"Buy and sell something swell, factor. Abyssor must be stirring, we lost two deckhands to a water spout half-way here.",
+
+		"Ever had chocolate? We'll trade you for some produce.",
 	)

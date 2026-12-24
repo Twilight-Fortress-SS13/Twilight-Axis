@@ -1,8 +1,15 @@
-import { type CSSProperties, useEffect, useMemo, useState } from 'react';
+import {
+  type CSSProperties,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import { Box, Section, Stack } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import type { ItemStatCardData } from './common/ItemStatCard';
 import {
   INK,
   INK_FAINT,
@@ -95,6 +102,7 @@ export type RecipeBookData = {
   current_recipe: string | null;
   recipe_detail_html: string;
   recipe_entry_data?: RecipeEntryData | null;
+  recipe_stat_card?: ItemStatCardData | null;
   initial_category?: string;
   locked_book?: boolean;
 };
@@ -230,6 +238,12 @@ const BookPage = () => {
     return arr;
   }, [recipes]);
 
+  const onSelectRecipe = useCallback(
+    (path: string) => act('view_recipe', { path }),
+    [act],
+  );
+  const onBack = useCallback(() => act('back_to_library'), [act]);
+
   return (
     <Stack fill>
       <Stack.Item basis="30%">
@@ -239,14 +253,15 @@ const BookPage = () => {
           category={category}
           selectedRecipe={data.current_recipe}
           onCategoryChange={setCategory}
-          onSelectRecipe={(path) => act('view_recipe', { path })}
-          onBack={data.locked_book ? undefined : () => act('back_to_library')}
+          onSelectRecipe={onSelectRecipe}
+          onBack={onBack}
         />
       </Stack.Item>
       <Stack.Item grow basis={0}>
         <RecipeBookEntry
           html={data.recipe_detail_html}
           entryData={data.recipe_entry_data}
+          statCard={data.recipe_stat_card}
         />
       </Stack.Item>
     </Stack>

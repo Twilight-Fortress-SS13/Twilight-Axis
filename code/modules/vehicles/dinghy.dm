@@ -28,6 +28,7 @@
 	icon = 'icons/obj/boat_accessories.dmi'
 	icon_state = "oar"
 	gripped_intents = null
+	special = /datum/special_intent/warhammer_swing
 	force = 15
 	wdefense = 10
 	smeltresult = null
@@ -47,7 +48,7 @@
 	result = /obj/vehicle/ridden/dinghy
 	reqs = list(
 		/obj/item/grown/log/tree = 4,
-		/obj/item/ash = 3,
+		/obj/item/natural/ash = 3,
 		/obj/item/natural/fibers = 5
 		)
 	time = 50

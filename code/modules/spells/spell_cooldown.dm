@@ -54,8 +54,9 @@
 	panel = "Spells"
 	click_to_activate = TRUE
 	unset_after_click = FALSE
+	selectable_on_cooldown = TRUE
 
-	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION
+	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION, SPELL_COST_BLOOD
 	var/primary_resource_type = SPELL_COST_STAMINA
 	/// Primary resource cost to cast.
 	var/primary_resource_cost = 0
@@ -130,6 +131,7 @@
 	var/self_cast_possible = TRUE
 	/// The casting range of our spell.
 	var/cast_range = 7
+	var/impact_radius
 	/// If TRUE, this spell may be cast at a target on a different Z-level. Defaults FALSE; only projectile spells opt in.
 	var/allow_cross_z = FALSE
 	/// Variable dictating if the spell will use turf based aim assist.
@@ -146,6 +148,8 @@
 	var/charge_swingdelay_type = SWINGDELAY_NORMAL
 	/// If nonzero, overrides the charge swingdelay penalty/disrupt duration (deciseconds) instead of charge_time + 20.
 	var/charge_swingdelay_duration = 0
+	/// Click spells only: a middle click on the target starts a do_after channel for charge_time instead of a mouse hold.
+	var/channel_cast = FALSE
 	/// Whether we're currently charging the spell.
 	var/currently_charging = FALSE
 	/// Whether the charge bar has completed and the spell is being held ready. While TRUE, hold_drain bleeds per process tick.
@@ -198,6 +202,8 @@
 	var/blocked_by_antimagic = TRUE
 	/// If TRUE, casting will -not- apply the combat tag (skips stealth reveal and rest interruption).
 	var/ignore_combat_tag = FALSE
+	/// If FALSE, casting does not end the caster's invisibility or sneaking.
+	var/breaks_invisibility = TRUE
 	/// If TRUE, spell charges on button press, then waits for a separate middle-click to cast.
 	/// If FALSE (default), spell uses hold-and-release: hold middle-click to charge, release to cast.
 	var/charge_then_click = FALSE
@@ -208,6 +214,7 @@
 	var/freeze_cast = FALSE
 	/// Sounds played as the wind-up begins. One is picked at random.
 	var/list/telegraph_sound
+	var/is_ranged_attack = FALSE
 	/// If TRUE, faction allies of the caster are skipped by this spell's area effects.
 	var/spare_allies = FALSE
 	/// Extra offsets for mob_charge_effect, on top of the rune's own. For oversized casters.
@@ -242,6 +249,13 @@
 
 	/// A parent variable to store devotion cost. -- Kuan's Note: This is kinda needed if we want to shift Miracles from proc_holder to spell/cooldown
 	var/devotion_cost = null
+
+	/// Modes: from 1 to the length of modes.
+	var/current_mode = 1
+	/// Spell modes: list of lists. Each entry is a list of properties for a mode, the only mandatory ones are 'tag' which controls the maptext overlaid on the spell button, and 'name' which is printed to chat. Plenty of other supported properties, see apply_mode.
+	var/modes
+	/// Default maptext_x for the mode text. Generally, 2 is good for 4-5 character modes and 5 is good for 3-character modes. So you can set it per mode, or if they're all the same, just change this variable.
+	var/default_maptext_x = 2
 
 /datum/action/cooldown/spell/New(Target)
 	. = ..()
@@ -289,7 +303,8 @@
 		if(!can_cast_spell(TRUE))
 			cancel_casting()
 			return PROCESS_KILL
-		if(is_held_ready())
+		/*
+		if(is_held_ready()) // TA EDIT START
 			if(!fully_charged_at)
 				fully_charged_at = world.time
 			var/held_for = world.time - fully_charged_at
@@ -313,6 +328,7 @@
 				cancel_casting(voluntary = is_held_ready())
 				return PROCESS_KILL
 			invoke_resource_cost(primary_resource_type, ramped_drain)
+		*/ // TA EDIT END
 		refresh_charge_intent()
 		return
 
@@ -370,6 +386,7 @@
 	// TODO: COMSIG_MOB_EQUIPPED_ITEM doesn't exist in AP yet — need to port for garb/antimagic updates
 
 	// TODO: devotion/blood cost signal updates for button status
+	apply_mode() // does nothing on spells with no modes, required to initialize those that do have modes
 
 /datum/action/cooldown/spell/Remove(mob/living/remove_from)
 	UnregisterSignal(remove_from, list(
@@ -425,7 +442,7 @@
 			UnregisterSignal(on_who.client, list(COMSIG_CLIENT_MOUSEDOWN, COMSIG_CLIENT_MOUSEUP))
 
 		if(owner.client) // NPC skip this
-			if(charge_required)
+			if(charge_required && !channel_cast)
 				// If pointed we setup signals to override mouse down to call InterceptClickOn()
 				RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(start_casting))
 			else
@@ -443,7 +460,7 @@
 		return
 	// Defensive: ensure clean slate before re-registering
 	UnregisterSignal(owner.client, list(COMSIG_CLIENT_MOUSEDOWN, COMSIG_CLIENT_MOUSEUP))
-	if(charge_required)
+	if(charge_required && !channel_cast)
 		RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(start_casting))
 	else
 		RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(intercept_mousedown))
@@ -543,7 +560,7 @@
 		else
 			clicker.balloon_alert(clicker, "no fellow in range!")
 
-	if(charge_required && !charged)
+	if(charge_required && !charged && !channel_cast)
 		end_charging()
 		return
 
@@ -634,6 +651,9 @@
 	if(istype(living_owner) && (primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && !ispath(living_owner.patron.associated_faith, /datum/faith/old_god) && !ispath(GLOB.dominant_faith_tracker.dominant_faith, /datum/faith/old_god))
 		if(living_owner.patron.associated_faith == GLOB.dominant_faith_tracker.dominant_faith)
 			newcd -= base * DOMINANT_FAITH_ADJUST
+			// This subtype ignores adjusted cooldowns when starting its recharge.
+			if(!istype(src, /datum/action/cooldown/spell/miracle) && GLOB.church_devotion.has_fragmented_upgrade(living_owner.patron, "faith"))
+				newcd -= base * DOMINANT_FAITH_ADJUST
 		else
 			newcd += base * DOMINANT_FAITH_ADJUST
 
@@ -728,6 +748,14 @@
 				owner.balloon_alert(owner, "The arcyne rejects what I am!")
 			return FALSE
 
+	var/mob/living/sanctuary_caster = owner
+	if(istype(sanctuary_caster))
+		if(GLOB.church_devotion?.blocks_inhumen_miracles(sanctuary_caster))
+			if(primary_resource_type == SPELL_COST_DEVOTION || GLOB.church_devotion.is_inhumen_patron_miracle(type))
+				if(feedback)
+					sanctuary_caster.balloon_alert(sanctuary_caster, "Освященная земля! Сила Презренных сюда не проникает!") // TA EDIT
+				return FALSE
+
 	// Vampires may only use T1 and lesser miracles, for self heal and disguise, more powerful miracles are denied - If you metacheck this I'll skrill you.
 	if(owner.mind?.has_antag_datum(/datum/antagonist/vampire))
 		var/vamp_miracle_tier = get_miracle_tier(type)
@@ -797,6 +825,10 @@
 	if(LAZYLEN(required_items))
 		if(!HAS_TRAIT(owner, TRAIT_HALLOWED))
 			var/found = FALSE
+			for(var/item_type in required_items)
+				if(GLOB.church_devotion?.waives_miracle_psycross(owner, type, item_type))
+					found = TRUE
+					break
 			for(var/obj/item/I in owner.contents)
 				if(is_type_in_list(I, required_items))
 					found = TRUE
@@ -806,6 +838,23 @@
 				return FALSE
 
 	return TRUE
+
+/datum/action/cooldown/spell/proc/get_impact_turfs(atom/center)
+	. = list()
+	var/turf/epicenter = get_turf(center)
+	if(!epicenter || isnull(impact_radius))
+		return
+	for(var/turf/affected in ta_oneway_magic_range(impact_radius, epicenter)) // TA EDIT
+		. += affected
+
+/proc/get_visible_area_turfs(turf/center, radius)
+	. = list()
+	if(!center)
+		return
+	var/list/visible = get_hear(radius, center)
+	for(var/turf/T in range(radius, center))
+		if((T in visible) && !ta_oneway_blocks_magic(center, T)) // TA EDIT
+			. += T
 
 /**
  * Check if the target we're casting on is a valid target.
@@ -832,11 +881,21 @@
 // Defer to any of the cast chain procs instead.
 /datum/action/cooldown/spell/Activate(atom/target)
 	SHOULD_NOT_OVERRIDE(TRUE)
+	// TA EDIT START
+	if(ta_oneway_blocks_magic(owner, target))
+		owner.balloon_alert(owner, "blocked by a magical barrier!")
+		if(charge_required)
+			cancel_casting()
+		return FALSE // TA EDIT END
 
 	// Pre-casting of the spell
 	// Pre-cast is the very last chance for a spell to cancel
 	// Stuff like target input can go here.
 	var/precast_result = before_cast(target)
+	// TA EDIT START
+	if(ta_oneway_blocks_magic(owner, target))
+		owner.balloon_alert(owner, "blocked by a magical barrier!")
+		precast_result |= SPELL_CANCEL_CAST // TA EDIT END
 	if(precast_result & SPELL_CANCEL_CAST)
 		if(charge_required)
 			cancel_casting()
@@ -844,7 +903,7 @@
 
 	// Extra safety
 	if(!check_cost())
-		if(charge_required && click_to_activate && owner?.client)
+		if(charge_required && click_to_activate && !channel_cast && owner?.client)
 			UnregisterSignal(owner.client, list(COMSIG_CLIENT_MOUSEDOWN, COMSIG_CLIENT_MOUSEUP))
 			RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(start_casting))
 		return FALSE
@@ -871,14 +930,15 @@
 				to_chat(owner, span_warning("My hands still tingle from holding a weapon - my arcyne conduits are disrupted! This spell is more exhausting than usual."))
 
 	// Break invisibility on spell cast, same as proc_holder spells
-	if(owner.mob_timers[MT_INVISIBILITY] > world.time)
-		owner.mob_timers[MT_INVISIBILITY] = world.time
-		owner.update_sneak_invis(reset = TRUE)
-	if(isliving(owner))
-		var/mob/living/L = owner
-		if(L.rogue_sneaking)
-			L.mob_timers[MT_FOUNDSNEAK] = world.time
-			L.update_sneak_invis(reset = TRUE)
+	if(breaks_invisibility)
+		if(owner.mob_timers[MT_INVISIBILITY] > world.time)
+			owner.mob_timers[MT_INVISIBILITY] = world.time
+			owner.update_sneak_invis(reset = TRUE)
+		if(isliving(owner))
+			var/mob/living/L = owner
+			if(L.rogue_sneaking)
+				L.mob_timers[MT_FOUNDSNEAK] = world.time
+				L.update_sneak_invis(reset = TRUE)
 
 	// Actually cast the spell. Main effects go here
 	var/cast_result = cast(target)
@@ -886,8 +946,8 @@
 	// If cast() returns FALSE, the spell fizzled - skip cooldown, cost, and feedback
 	if(cast_result == FALSE)
 		weapon_penalty_active = FALSE
-		cancel_casting()
-		if(charge_required && click_to_activate && owner?.client)
+		cancel_casting() // TA EDIT
+		if(charge_required && click_to_activate && !channel_cast && owner?.client)
 			UnregisterSignal(owner.client, list(COMSIG_CLIENT_MOUSEDOWN, COMSIG_CLIENT_MOUSEUP))
 			RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(start_casting))
 		build_all_button_icons()
@@ -928,6 +988,9 @@
 
 	return TRUE
 
+/datum/action/cooldown/spell/proc/can_cast_cross_z()
+	return allow_cross_z
+
 /**
  * Actions done before the actual cast is called.
  * This is the last chance to cancel the spell from being cast.
@@ -951,7 +1014,7 @@
 		if(sig_return & SPELL_CANCEL_CAST)
 			return sig_return
 
-		if(!allow_cross_z)
+		if(!can_cast_cross_z())
 			var/turf/caster_t = get_turf(owner)
 			var/turf/target_t = get_turf(cast_on)
 			if(caster_t && target_t && caster_t.z != target_t.z)
@@ -979,20 +1042,31 @@
 			return sig_return | SPELL_CANCEL_CAST
 
 	// An NPC has no mouse to hold, so it charges through a do_after even on click-to-activate spells.
-	if(charge_required && (!click_to_activate || npc_controlled()))
+	if(charge_required && (!click_to_activate || channel_cast || npc_controlled()))
 		// Use a simple do_after for non-click charge spells
 		var/require_no_move = (spell_requirements & SPELL_REQUIRES_NO_MOVE)
 		on_start_charge()
 		charge_started_at = world.time
 		charge_target_time = charge_time
 		apply_charge_intent()
+		var/kick_cancels = npc_controlled()
+		if(kick_cancels)
+			RegisterSignal(owner, COMSIG_MOB_KICKED_SUCCESSFUL, PROC_REF(signal_cancel), TRUE)
 		var/success = TRUE
 		if(!do_after(owner, charge_time, needhand = FALSE, extra_checks = CALLBACK(src, PROC_REF(do_after_checks), owner, cast_on), no_interrupt = !require_no_move, allow_movement = !require_no_move))
 			success = FALSE
 			sig_return |= SPELL_CANCEL_CAST
+		if(kick_cancels && owner)
+			UnregisterSignal(owner, COMSIG_MOB_KICKED_SUCCESSFUL)
 
 		if(currently_charging) // in case charging was interrupted elsewhere
 			on_end_charge(success)
+		if(channel_cast)
+			charged = FALSE
+
+	if(!(sig_return & SPELL_CANCEL_CAST) && npc_controlled() && !npc_cast_safe(cast_on))
+		npc_aborted = TRUE
+		sig_return |= SPELL_CANCEL_CAST
 
 	return sig_return
 
@@ -1000,6 +1074,8 @@
 	if(!currently_charging)
 		return FALSE
 	if(!can_cast_spell(TRUE))
+		return FALSE
+	if(channel_cast && get_dist(owner, cast_on) > cast_range)
 		return FALSE
 	if(!is_valid_target(cast_on))
 		return FALSE
@@ -1147,6 +1223,8 @@
 	SEND_SIGNAL(invoker, COMSIG_MOB_PRE_INVOCATION, src, invocation_list)
 	var/used_invocation_message = invocation_list[INVOCATION_MESSAGE]
 	var/used_invocation_type = invocation_list[INVOCATION_TYPE]
+	if((used_invocation_type == INVOCATION_SHOUT || used_invocation_type == INVOCATION_WHISPER) && (associated_skill == /datum/skill/magic/holy || primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION || devotion_cost > 0 || !isnull(get_miracle_tier(type)))) // TA EDIT
+		used_invocation_message = invoker.regionalize_miracle_invocation(used_invocation_message) // TA EDIT
 
 	switch(used_invocation_type)
 		if(INVOCATION_SHOUT)
@@ -1175,6 +1253,9 @@
 			owner.nodirchange = TRUE
 		owner.channeling_spell = src
 		announce_telegraph(owner)
+		if(is_ranged_attack && isliving(owner))
+			var/mob/living/caster = owner
+			caster.notify_ranged_windup(charge_time)
 		apply_cast_freeze(owner, charge_time)
 	STOP_PROCESSING(SSfastprocess, src)
 	START_PROCESSING(SSmousecharge, src)
@@ -1291,7 +1372,7 @@
 
 	// Always restore the spell to "selected and listening" if it's still the active click intercept.
 	// This prevents dead-spell states where charging ends but no input handler is registered.
-	if(click_to_activate && charge_required && owner?.client)
+	if(click_to_activate && charge_required && !channel_cast && owner?.client)
 		RegisterSignal(owner.client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(start_casting))
 
 /datum/action/cooldown/spell/proc/apply_charge_intent()
@@ -1331,12 +1412,17 @@
 	if(SW && SW.duration != -1)
 		SW.duration = max(SW.duration, world.time + (charge_swingdelay_duration || 20))
 
+/datum/action/cooldown/spell/proc/is_committed_channel()
+	if(charge_swingdelay_type == SWINGDELAY_NORMAL)
+		return FALSE
+	return currently_charging || charged
+
 /// Bypass the straining / mouse hold mechanics for NPC
 /datum/action/cooldown/spell/proc/is_held_ready()
-	return charge_required && click_to_activate && !npc_controlled()
+	return charge_required && click_to_activate && !channel_cast && !npc_controlled()
 
 /datum/action/cooldown/spell/proc/has_hold_cap()
-	return is_held_ready() && !charge_then_click && hold_max_time > hold_grace_time
+	return FALSE // TA EDIT
 
 /datum/action/cooldown/spell/proc/handle_hold_instability(held_for)
 	if(!has_hold_cap())
@@ -1369,11 +1455,7 @@
 	cancel_casting(voluntary = TRUE, cost_mult_override = SPELL_HOLD_TEAR_COST)
 
 /datum/action/cooldown/spell/proc/is_cancel_penalized()
-	if(!cancel_penalty_mult)
-		return FALSE
-	if(!source_aspect || ispath(source_aspect, /datum/magic_aspect/pseudo))
-		return FALSE
-	return TRUE
+	return FALSE // TA EDIT
 
 /// Whether the charge window has elapsed. Credits real held time so tick lag can't eat a full charge.
 /datum/action/cooldown/spell/proc/charge_complete()
@@ -1480,6 +1562,8 @@
 	var/s_cost = "[primary_resource_cost] stamina"
 	if(primary_resource_type == SPELL_COST_DEVOTION)
 		s_cost = "[primary_resource_cost] devotion"
+	else if(primary_resource_type == SPELL_COST_BLOOD)
+		s_cost = "[primary_resource_cost] blood"
 	else if(primary_resource_type == SPELL_COST_NONE)
 		s_cost = "None"
 
@@ -1516,7 +1600,7 @@
 	return TRUE
 
 /// Check if a specific resource type has enough to cover the cost.
-/// INT scaling applies to stamina and energy costs. Devotion passes through raw.
+/// INT scaling applies to stamina and energy costs. Devotion and blood pass through raw.
 /datum/action/cooldown/spell/proc/check_resource_available(resource_type, base_cost, feedback = TRUE)
 	var/mob/living/caster = owner
 	switch(resource_type)
@@ -1551,6 +1635,15 @@
 			if(!istype(H) || !H.devotion || H.devotion.devotion < base_cost)
 				if(feedback)
 					owner.balloon_alert(owner, "Devotion too weak!")
+				return FALSE
+			return TRUE
+
+		if(SPELL_COST_BLOOD)
+			if(base_cost <= 0)
+				return TRUE
+			if(caster.blood_volume - base_cost < BLOOD_VOLUME_BAD)
+				if(feedback)
+					owner.balloon_alert(owner, "Not enough blood!")
 				return FALSE
 			return TRUE
 
@@ -1603,7 +1696,7 @@
 	L.apply_status_effect(/datum/status_effect/buff/residual_focus, pool)
 
 /// Drain a specific resource type by the given base cost.
-/// INT scaling applies to stamina and energy. Devotion uses raw cost.
+/// INT scaling applies to stamina and energy. Devotion and blood use raw cost.
 /datum/action/cooldown/spell/proc/invoke_resource_cost(resource_type, base_cost)
 	if(resource_type == SPELL_COST_NONE)
 		return
@@ -1635,17 +1728,33 @@
 			H.devotion?.update_devotion(-base_cost)
 			return base_cost
 
+		if(SPELL_COST_BLOOD)
+			if(base_cost <= 0)
+				return
+			var/mob/living/caster = owner
+			caster.blood_volume = max(0, caster.blood_volume - base_cost)
+			return base_cost
+
 /// Examine the spell when shift-clicking the action button.
 /datum/action/cooldown/spell/proc/examine(mob/user)
 	var/list/inspec = list("<br><span class='notice'><b>[name]</b></span>")
-	if(desc)
-		inspec += "\n[desc]"
+	var/display_desc = get_display_desc(owner)
+	if(display_desc)
+		inspec += "\n[display_desc]"
 	if(fluff_desc)
 		inspec += "<br><details><summary><small>Learn More</small></summary><br>[span_notice(fluff_desc)]</details>"
 	var/list/stats = get_spell_statistics(user)
 	if(length(stats))
 		inspec += "<br>" + stats.Join("<br>")
 	to_chat(user, "[inspec.Join()]")
+
+/datum/action/cooldown/spell/get_display_desc(mob/user)
+	. = ..()
+	if(!isliving(user))
+		return .
+	var/mob/living/caster = user
+	if(cooldown_time && !istype(src, /datum/action/cooldown/spell/miracle) && (primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "faith"))
+		. += "<br>" + span_honeyyellow("<b>Вера I:</b> Бонус к сокращению перезарядки при господствующей вере удваивается, если это чудо учитывает модификаторы перезарядки.") // TA EDIT
 
 /// Returns a list of spell statistics for examine display.
 /// Mirrors proc_holder's get_spell_statistics.
@@ -1730,6 +1839,8 @@
 			return "Energy cost"
 		if(SPELL_COST_DEVOTION)
 			return "Devotion cost"
+		if(SPELL_COST_BLOOD)
+			return "Blood cost"
 	return "Cost"
 
 /// Builds the cooldown-related examine lines (headline + stat breakdown + remaining).
@@ -1764,7 +1875,10 @@
 	var/stat_label = get_stat_label()
 	if((primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && !ispath(user.patron.associated_faith, /datum/faith/old_god) && !ispath(GLOB.dominant_faith_tracker.dominant_faith, /datum/faith/old_god))
 		if(user.patron.associated_faith == GLOB.dominant_faith_tracker.dominant_faith)
-			breakdown += span_smallgreen("	Dominant faith: -[DisplayTimeText(base * DOMINANT_FAITH_ADJUST)]")
+			var/faith_adjust = DOMINANT_FAITH_ADJUST
+			if(!istype(src, /datum/action/cooldown/spell/miracle) && GLOB.church_devotion.has_fragmented_upgrade(user.patron, "faith"))
+				faith_adjust *= 2
+			breakdown += span_smallgreen("	Dominant faith: -[DisplayTimeText(base * faith_adjust)]")
 		else
 			breakdown += span_smallred("	Suppressed faith: +[DisplayTimeText(base * DOMINANT_FAITH_ADJUST)]")
 	if(stat_value > SPELL_SCALING_THRESHOLD)
@@ -2044,18 +2158,56 @@
 	vis_contents |= wave
 	wave.color = spell_color
 
-/// Override on spells that have an alt mode (e.g. cycling ward types). Called by the Alt Mode keybind (Shift+G).
+/// Called by the Alt Mode keybind (Shift+G). Do NOT add a spell that has both fellowship-snap and multiple modes to cycle through; they use the same key.
 /// Return TRUE if handled.
 /datum/action/cooldown/spell/proc/toggle_alt_mode(mob/user)
-	if(!supports_fellowship_snap)
-		return FALSE
-	fellowship_snap = !fellowship_snap
-	if(fellowship_snap)
-		to_chat(user, span_notice("[name]: Fellowship Mode enabled - an off-target cast snaps to your nearest fellowship member in range."))
-	else
-		to_chat(user, span_notice("[name]: Fellowship Mode disabled."))
-	update_snap_maptext()
-	return TRUE
+	if(supports_fellowship_snap) // fellowship snap spell
+		fellowship_snap = !fellowship_snap
+		if(fellowship_snap)
+			to_chat(user, span_notice("[name]: Fellowship Mode enabled - an off-target cast snaps to your nearest fellowship member in range."))
+		else
+			to_chat(user, span_notice("[name]: Fellowship Mode disabled."))
+		update_snap_maptext()
+		return TRUE
+	if(LAZYLEN(modes)) // spell with alt modes
+		current_mode = (current_mode % LAZYLEN(modes)) + 1
+		to_chat(user, span_notice("[name]: [modes[current_mode]["name"]] mode."))
+		apply_mode()
+		return TRUE
+	return FALSE // if it's neither, the keybind does nothing
+
+/datum/action/cooldown/spell/proc/update_mode_maptext()
+	for(var/datum/hud/hud as anything in viewers)
+		var/atom/movable/screen/movable/action_button/B = viewers[hud]
+		var/atom/movable/screen/arc_maptext_holder/holder
+		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
+			holder = existing
+			break
+		if(!holder)
+			holder = new(B)
+			B.vis_contents.Add(holder)
+		holder.maptext = MAPTEXT(modes[current_mode]["tag"])
+		holder.color = (modes[current_mode]["color"] || spell_color) // sane fallback
+		holder.maptext_x = (modes[current_mode]["maptext_x"] || holder.maptext_x)
+
+/// Called on mode change, and also on grant. Applies various properties from the modes alists; if you need more properties, either add them here (preferred) or override this if you're sure it's a one-time thing.
+/datum/action/cooldown/spell/proc/apply_mode()
+	SHOULD_CALL_PARENT(TRUE)
+	if(!LAZYLEN(modes))
+		return
+	var/list/mode = modes[current_mode]
+	if(mode["invocation"])
+		invocations = (islist(mode["invocation"]) ? mode["invocation"] : list(mode["invocation"]))
+	invocation_type = (mode["invocation_type"] || invocation_type)
+	button_icon_state = (mode["icon"] || button_icon_state)
+	primary_resource_cost = (mode["cost"] || primary_resource_cost)
+	cooldown_time = (mode["cooldown"] || cooldown_time)
+	charge_time = (mode["charge"] || charge_time)
+	charge_slowdown = (mode["slowdown"] || charge_slowdown)
+	sound = (mode["sound"] || sound)
+	build_all_button_icons()
+	update_mode_maptext()
+	return
 
 /datum/action/cooldown/spell/proc/get_snap_target(mob/living/clicker)
 	if(!clicker.current_fellowship)
@@ -2071,6 +2223,8 @@
 			continue
 		if(!shares_fellowship(clicker, candidate))
 			continue
+		if(ta_oneway_blocks_magic(clicker, candidate)) // TA EDIT
+			continue // TA EDIT
 		var/dist = get_dist(clicker, candidate)
 		if(dist < nearest_dist)
 			nearest_dist = dist

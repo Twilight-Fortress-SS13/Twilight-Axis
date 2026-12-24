@@ -1,7 +1,7 @@
 /datum/decree/indenture_of_war
 	id = DECREE_INDENTURE_OF_WAR
 	name = "Контракт защитников Азурии"
-	category = DECREE_CATEGORY_ANCIENT
+	category = DECREE_CATEGORY_NEW
 	mechanical_text = "Устанавливает минимальную суточную плату для солдат: маршал — 60 м, рыцарь/сержант — 40 м, воин/смотритель — 20 м, оруженосец — 10 м."
 	/// Per-rank mandated daily wage. Steward cannot set below these amounts while the Indenture
 	/// stands, and any existing below-floor wage is bumped up at activation. Military ranks only -
@@ -36,7 +36,7 @@
 	restore_text = "Правитель сиих земель возобновил Контракт защитников Азурии. Солдату обещано жалованье, и его клятва остается в силе — одно обязывает другое."
 
 /datum/decree/indenture_of_war/roll_initial_year()
-	return CALENDAR_EPOCH_YEAR - rand(40, 120)
+	return 1494
 
 /datum/decree/indenture_of_war/apply_wage_floor(job_title, current_floor)
 	var/mandated = wage_floors[job_title] || 0

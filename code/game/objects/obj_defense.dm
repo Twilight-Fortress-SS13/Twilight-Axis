@@ -76,11 +76,11 @@
 	..()
 	take_damage(AM.throwforce*0.1, BRUTE, damage_flag, 1, get_dir(src, AM))
 
-/obj/ex_act(severity, target, epicenter, devastation_range, heavy_impact_range, light_impact_range, flame_range)
+/obj/ex_act(severity, target, epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flame_range)
 	if(resistance_flags & INDESTRUCTIBLE)
 		return
 	..() //contents explosion
-	var/ddist = devastation_range
+	var/ddist = extreme_impact_range
 	var/hdist = heavy_impact_range
 	var/ldist = light_impact_range
 	var/fdist = flame_range
@@ -124,10 +124,12 @@
 		var/play_soundeffect = 1
 		if(M.environment_smash)
 			play_soundeffect = 0
+		var/datum/intent/attack_intent = M.a_intent
+		var/damage_flag = istype(attack_intent) ? attack_intent.item_d_type : "slash"
 		if(M.obj_damage)
-			. = attack_generic(M, M.obj_damage, M.melee_damage_type, M.d_type, play_soundeffect, M.armor_penetration)
+			. = attack_generic(M, M.obj_damage, M.melee_damage_type, damage_flag, play_soundeffect)
 		else
-			. = attack_generic(M, rand(M.melee_damage_lower,M.melee_damage_upper), M.melee_damage_type, M.d_type, play_soundeffect, M.armor_penetration)
+			. = attack_generic(M, rand(M.melee_damage_lower,M.melee_damage_upper), M.melee_damage_type, damage_flag, play_soundeffect)
 		if(. && !play_soundeffect)
 			playsound(src, 'sound/blank.ogg', 100, TRUE)
 

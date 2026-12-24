@@ -376,7 +376,7 @@
 	icon_state = "warlockhood"
 
 /obj/item/clothing/head/roguetown/roguehood/unholy/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_MISC) //So Lich/Necro aren't immedately fragged, but the robes are blatently not normal
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_MISC)) //So Lich/Necro aren't immedately fragged, but the robes are blatently not normal
 
 /obj/item/clothing/head/roguetown/roguehood/unholy/lich
 	name = "ominous hood"
@@ -518,7 +518,7 @@
 
 /obj/item/clothing/head/roguetown/roguehood/studded
 	name = "studded hood"
-	desc = "A padded hood splinted across creating a cocooon for whoever wears it - won't protect your face however."
+	desc = "A padded hood splinted across creating a cocoon for whoever wears it - won't protect your face however."
 	icon_state = "studhood"
 	item_state = "studhood"
 	body_parts_covered = NECK | HEAD | HAIR
@@ -538,8 +538,7 @@
 	color = CLOTHING_BROWN
 
 /obj/item/clothing/head/roguetown/roguehood/studded/retinue //For skirmisher
-	name = "guard studded hood"
-	desc = "A padded hood splinted across creating a cocooon for whoever wears it - won't protect your face however. This one bears the heraldry of the local lord."
+	desc = "A padded hood splinted across creating a cocoon for whoever wears it - won't protect your face however. This one bears the heraldry of the local lord."
 	detail_tag = "_detail"
 	color = CLOTHING_AZURE
 	detail_color = CLOTHING_WHITE
@@ -553,7 +552,7 @@
 /obj/item/clothing/head/roguetown/roguehood/studded/retinue/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[get_detail_state(icon_state)][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -571,7 +570,7 @@
 	update_icon()
 	if(ismob(loc))
 		var/mob/L = loc
-		L.update_inv_armor()
+		L.update_inv_head()
 
 /obj/item/clothing/head/roguetown/roguehood/studded/retinue/Destroy()
 	GLOB.lordcolor -= src

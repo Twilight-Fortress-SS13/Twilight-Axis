@@ -10,4 +10,10 @@
 		/mob/living/carbon/human/species/human/northern/searaider/ambush = 70,
 		/mob/living/carbon/human/species/human/northern/searaider/archer/ambush = 30, // ~30%
 		/mob/living/carbon/human/species/human/northern/searaider/huscarl/ambush = 12,
+		/mob/living/carbon/human/species/human/northern/searaider/shaman = 12,
 	)
+	boss_mob_types = list(
+		/mob/living/carbon/human/species/human/northern/searaider/berserker = 100,
+	)
+	boss_name_file = "strings/rt/names/human/vikingm.txt"
+	boss_female_name_file = "strings/rt/names/human/vikingf.txt"

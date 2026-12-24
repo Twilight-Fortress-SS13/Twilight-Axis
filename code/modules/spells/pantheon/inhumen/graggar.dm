@@ -1,7 +1,7 @@
 /datum/action/cooldown/spell/graggar
 	background_icon = 'icons/mob/actions/graggarmiracles.dmi'
 	button_icon = 'icons/mob/actions/graggarmiracles.dmi'
-	spell_color = GLOW_COLOR_GRAGGAR
+	spell_color = PATRON_COLOR_GRAGGAR
 
 	ignore_armor_penalty = TRUE
 
@@ -64,6 +64,14 @@
 	if(skill >= 5)
 		user.apply_status_effect(/datum/status_effect/buff/unholy_rage)
 	return TRUE
+
+/datum/action/cooldown/spell/graggar/rush/gnoll
+	desc = "Undergo an adrenaline rush to restore stamina and become tougher to kill."
+	primary_resource_type = SPELL_COST_NONE
+	primary_resource_cost = 0
+	secondary_resource_type = SPELL_COST_NONE
+	secondary_resource_cost = 0
+	required_items = null
 
 /datum/status_effect/buff/unholy_rage
 	id = "unholy_rage"
@@ -210,7 +218,7 @@
 	button_icon = 'icons/mob/actions/graggarmiracles.dmi'
 	sound = 'sound/magic/blood_net.ogg'
 	button_icon_state = "graggarnet"
-	spell_color = GLOW_COLOR_GRAGGAR
+	spell_color = PATRON_COLOR_GRAGGAR
 	glow_intensity = GLOW_INTENSITY_LOW
 
 	projectile_type = /obj/projectile/magic/unholy_grasp
@@ -229,7 +237,7 @@
 	charge_time = CHARGETIME_POKE
 	charge_slowdown = CHARGING_SLOWDOWN_NONE
 	charge_sound = 'sound/magic/chargingold.ogg'
-	cooldown_time = 1 MINUTES
+	cooldown_time = 45 SECONDS
 
 	associated_stat = null
 	associated_skill = /datum/skill/magic/holy
@@ -268,13 +276,11 @@
 		return
 	if(out_of_effective_range())
 		return
-	if(blocked >= 100)
-		return
 	if(target)
 		ensnare(target)
 
 /obj/projectile/magic/unholy_grasp/proc/ensnare(mob/living/carbon/carbon)
-	carbon.visible_message(span_warning("[src] ensnares [carbon] around their legs in a horrid cacophany of blood and guts!"), span_warning("I AM ENCAPTURED BY BLOOD AND GUTS! THERES A NET ON MY LEGS!"))
+	carbon.visible_message(span_warning("[src] ensnares [carbon] around their legs in a horrid cacophany of blood and guts!"), span_warning("I AM ENTRAPPED BY BLOOD AND GUTS! THERE'S A NET ON MY LEGS!"))
 	carbon.apply_status_effect(/datum/status_effect/debuff/netted/vile)
 	playsound(src, 'sound/combat/caught.ogg', 20, TRUE)
 
@@ -472,7 +478,7 @@
 /datum/status_effect/buff/bloodrage
 	id = "bloodrage"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/graggar_bloodrage
-	var/outline_color = GLOW_COLOR_GRAGGAR
+	var/outline_color = PATRON_COLOR_GRAGGAR //"blood" rage (its blue)
 	duration = 1 MINUTES
 	effectedstats = list(STATKEY_STR = 3)
 
@@ -495,6 +501,6 @@
 	owner.OffBalance(3 SECONDS)
 	owner.remove_filter(BLOODRAGE_FILTER)
 	owner.emote("breathgasp", forced = TRUE)
-	owner.Slowdown(3)
+	owner.apply_slowdown(3 SECONDS)
 
 #undef BLOODRAGE_FILTER

@@ -14,6 +14,10 @@
 		// No hunting, as it's a specialty skill.
 	)
 	category_tags = list(CTAG_PILGRIM, CTAG_TOWNER)
+	subclass_spells = list(
+		/obj/effect/proc_holder/spell/invoked/diagnose/secular,
+		/obj/effect/proc_holder/spell/invoked/takeapprentice,
+	)
 	adaptive_name = TRUE
 	subclass_stats = list(
 		STATKEY_INT = 3,	//This guy's here to grind = baby.
@@ -32,7 +36,7 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/stealing = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/stealing = SKILL_LEVEL_APPRENTICE, // TA EDIT
 		/datum/skill/misc/music = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
@@ -59,7 +63,7 @@
 
 		/datum/skill/labor/lumberjacking = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/labor/fishing = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/labor/butchering = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/labor/mining = SKILL_LEVEL_NOVICE
 	)
 	maximum_possible_slots = 20 // Should not fill, just a hack to make it shows what types of towners are in round
@@ -160,13 +164,12 @@
 		H.mind.special_items["Barber's Innocuous Bag"] = /obj/item/storage/belt/rogue/surgery_bag/full
 		H.mind.special_items["Trusty Pick"] = /obj/item/rogueweapon/pick/bronze
 		H.mind.special_items["Tuneful Instrument"] = pick(subtypesof(/obj/item/rogue/instrument))
-		H.mind.special_items["Fishing Rod"] = /obj/item/fishingrod/crafted
+		H.mind.special_items["Fishing Rod"] = /obj/item/fishingrod
 		H.mind.special_items["Pan for Frying"] = /obj/item/cooking/pan
+		H.mind.special_items["Leash"] = /obj/item/leash // TA EDIT
 
 		H.adaptive_name_title = "Homesteader"
 		add_verb(H, /datum/advclass/homesteader/proc/choose_homesteader_title)
-
-		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diagnose/secular)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_CLASS, H)
 
@@ -197,7 +200,7 @@
 	else if(H.adaptive_name_title != name)
 		default_mode = "Single Skill Title"
 
-	var/title_mode = input(H, "How should I be known?", "Homesteader Title", default_mode) as null|anything in title_modes
+	var/title_mode = tgui_input_list(H, "How should I be known?", "Homesteader Title", null|title_modes, default_mode)
 	if(!title_mode)
 		return FALSE
 	switch(title_mode)
@@ -210,7 +213,7 @@
 				to_chat(H, span_warning("I do not have any titles to choose from."))
 				return FALSE
 			var/default_title = (H.adaptive_name_title && H.adaptive_name_title != name) ? H.adaptive_name_title : title_options[1]
-			var/title_choice = input(H, "Which title should I use?", "Homesteader Title", default_title) as null|anything in title_options
+			var/title_choice = tgui_input_list(H, "Which title should I use?", "Homesteader Title", null|title_options, default_title)
 			if(!title_choice)
 				return FALSE
 			H.adaptive_name_title = title_choice

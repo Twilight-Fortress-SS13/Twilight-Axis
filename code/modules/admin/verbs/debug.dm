@@ -218,6 +218,8 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 
 	var/mob/living/carbon/human/H
 	if(isobserver(M))
+		message_admins(span_danger("[key_name_admin(usr)] turned the observer [key_name_admin(M)] into a new human via the Loadout Manager."))
+		log_admin("[key_name(usr)] turned the observer [key_name(M)] into a new human via the Loadout Manager.")
 		H = M.change_mob_type(/mob/living/carbon/human, null, null, TRUE)
 		// Ensure the new human inherits the ckey from the observer
 		if(!H.ckey && M.ckey)
@@ -290,6 +292,46 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 GLOBAL_LIST_EMPTY(loadout_selected_jobs)
 GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 
+/mob/living/carbon/human/proc/sheet()
+	. = list()
+	for(var/stat in MOBSTATS)
+		.[stat] = get_stat(stat)
+	for(var/datum/skill/S as anything in skills?.known_skills)
+		.[S.name] = skills.known_skills[S]
+	for(var/trait in status_traits)
+		.["[trait]"] = "trait"
+	for(var/S in mind?.spell_list)
+		var/datum/action/A = S
+		var/obj/O = S
+		.[istype(A) ? A.name : O.name] = "spell"
+	for(var/obj/item/I in get_equipped_items(TRUE) | held_items)
+		.[I.name] = "item"
+
+/mob/living/carbon/human/proc/sheet_diff(list/old)
+	var/list/now = sheet()
+	var/list/out = list()
+	for(var/key in old | now)
+		var/was = old[key]
+		var/cur = now[key]
+		if(istext(was) || istext(cur))
+			if(!was || !cur)
+				out += "[cur ? "+" : "-"][cur || was] [key]"
+		else if((was || 0) != (cur || 0))
+			out += "[key] [was || 0] -> [cur || 0]"
+	return length(out) ? jointext(out, ", ") : "no changes"
+
+/client/proc/loadout_label(mob/living/carbon/human/H)
+	var/path = GLOB.loadout_selected_jobs[REF(H)]
+	var/datum/advclass/AC = GLOB.loadout_selected_advclasses[REF(H)]
+	var/label = "no job"
+	if(ispath(path, /datum/migrant_role))
+		var/datum/migrant_role/MR = path
+		label = "[initial(MR.name)] (migrant)"
+	else if(path)
+		var/datum/job/J = path
+		label = initial(J.title)
+	return AC ? "[label] / [initial(AC.name)]" : label
+
 /// Builds an associative list of all available jobs and migrant roles for the loadout panel
 /client/proc/build_loadout_job_list()
 	var/list/job_list = list()
@@ -318,7 +360,9 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	to_chat(usr, span_notice("Job selected: [selected_title]"))
 	if(!H.mind)
 		H.mind_initialize()
+	var/old_role = H.mind.assigned_role
 	H.mind.assigned_role = selected_title
+	H.log_message("had their assigned role changed from [old_role || "none"] to [selected_title] by [key_name(usr)] via the loadout manager", LOG_ADMIN)
 
 	// Auto-select advclass if job has only one, or open selection if multiple
 	if(ispath(job_type_path, /datum/migrant_role))
@@ -570,10 +614,12 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 				return TRUE
 			// Ask to delete current equipment
 			if(alert(usr, "Delete all current equipment?", "Confirm", "Yes", "No") == "Yes")
+				var/list/old = H.sheet()
 				for(var/obj/item/I in H.get_equipped_items(TRUE))
 					qdel(I)
 				for(var/obj/item/I in H.held_items)
 					qdel(I)
+				H.log_message("had all equipment deleted by [key_name(usr)] via the loadout manager: [H.sheet_diff(old)]", LOG_ADMIN)
 			apply_full_job_loadout(H, job_path)
 			show_loadout_panel(H)
 
@@ -588,7 +634,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 
 /client/proc/robust_dress_shop()
 
-	var/list/baseoutfits = list("Naked","Custom", "As Roguetown Job...", "Search Jobs...")
+	var/list/baseoutfits = list("Naked","Custom")
 	var/list/outfits = list()
 	var/list/paths = subtypesof(/datum/outfit) - typesof(/datum/outfit/job)	- typesof(/datum/outfit/job/roguetown)
 
@@ -613,51 +659,13 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 		if(isnull(dresscode))
 			return
 
-	if (dresscode == "Search Jobs...")
-		var/search_term = input(usr, "Search for a job (enter keywords):", "Job Search") as text|null
-		if(!search_term)
-			return
-
-		var/list/roguejob_paths = subtypesof(/datum/outfit/job/roguetown)
-		var/list/matching_jobs = list()
-
-		for(var/path in roguejob_paths)
-			var/datum/outfit/O = path
-			var/path_string = "[path]"
-			if(findtext(LOWER_TEXT(path_string), LOWER_TEXT(search_term)))
-				if(initial(O.can_be_admin_equipped))
-					matching_jobs["[path]"] = path
-
-		if(!matching_jobs.len)
-			to_chat(usr, span_warning("No jobs found matching '[search_term]'."))
-			return
-
-		dresscode = input(usr, "Select job (found [matching_jobs.len] matches)", "Job Search Results") as null|anything in sortList(matching_jobs)
-		dresscode = matching_jobs[dresscode]
-		if(isnull(dresscode))
-			return
-
-	if (dresscode == "As Roguetown Job...")
-		var/list/roguejob_paths = subtypesof(/datum/outfit/job/roguetown)
-		var/list/roguejob_outfits = list()
-		for(var/path in roguejob_paths)
-			var/datum/outfit/O = path
-			//roguetown coders are morons and didn't give ANY outfits proper fucking names
-			if(initial(O.can_be_admin_equipped))
-				roguejob_outfits["[path]"] = path
-
-		dresscode = input(usr, "Select job equipment", "Robust quick dress shop") as null|anything in sortList(roguejob_outfits)
-		dresscode = roguejob_outfits[dresscode]
-		if(isnull(dresscode))
-			return
-
-
 	return dresscode
 
 // Apply full job loadout including stats, skills, traits, and spells
 /client/proc/apply_full_job_loadout(mob/living/carbon/human/H, job_type_path)
 	if(!ishuman(H))
 		return
+	var/list/old = H.sheet()
 
 	// Determine if this is a migrant role or regular job
 	var/is_migrant = FALSE
@@ -667,6 +675,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	var/datum/outfit/outfit_path = null
 	var/datum/outfit/actual_outfit = null
 	var/advclass_path = GLOB.loadout_selected_advclasses[REF(H)]
+	var/datum/advclass/outfit_advclass = null
 
 	if(is_migrant)
 		// Get outfit from migrant role - check if it uses advclass_cat_rolls or direct outfit
@@ -681,6 +690,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			var/datum/advclass/advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
+				outfit_advclass = advclass_datum
 		else if(MR.advclass_cat_rolls)
 			to_chat(usr, span_warning("No advclass selected for this migrant role. Use the Advclass button to select one."))
 		qdel(MR)
@@ -697,10 +707,13 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
+				outfit_advclass = advclass_datum
 
 	// Equip the outfit if available - equipOutfit handles pre_equip and post_equip internally
 	if(actual_outfit)
-		H.equipOutfit(actual_outfit)
+		var/datum/outfit/outfit_instance = new actual_outfit()
+		outfit_instance.advclass = outfit_advclass
+		H.equipOutfit(outfit_instance)
 	else
 		to_chat(usr, span_warning("No outfit available for this [is_migrant ? "migrant role" : "job"]."))
 
@@ -822,12 +835,13 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 
 	to_chat(H, span_notice("Full job loadout applied! Stats, skills, and traits have been configured."))
 	message_admins("[key_name_admin(usr)] applied full job loadout [actual_outfit] to [ADMIN_LOOKUPFLW(H)].")
-	log_admin("[key_name(usr)] applied full job loadout [actual_outfit] to [key_name(H)].")
+	H.log_message("had the full [loadout_label(H)] loadout ([actual_outfit]) applied by [key_name(usr)] via the loadout manager: [H.sheet_diff(old)]", LOG_ADMIN)
 
 // Individual application functions
 /client/proc/apply_job_equipment_and_spells(mob/living/carbon/human/H, job_type_path, delete_existing = FALSE)
 	if(!ishuman(H))
 		return
+	var/list/old = H.sheet()
 
 	if(!H.mind)
 		H.mind_initialize()
@@ -841,6 +855,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	var/datum/outfit/outfit_path = null
 	var/datum/outfit/actual_outfit = null
 	var/advclass_path = GLOB.loadout_selected_advclasses[REF(H)]
+	var/datum/advclass/outfit_advclass = null
 
 	if(is_migrant)
 		// Get outfit from migrant role - check if it uses advclass_cat_rolls or direct outfit
@@ -855,6 +870,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			var/datum/advclass/advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
+				outfit_advclass = advclass_datum
 		else if(MR.advclass_cat_rolls)
 			to_chat(usr, span_warning("No advclass selected for this migrant role. Use the Advclass button to select one."))
 		qdel(MR)
@@ -870,6 +886,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			var/datum/advclass/advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
+				outfit_advclass = advclass_datum
 
 	// Clear existing equipment and spells if requested
 	if(delete_existing)
@@ -888,7 +905,9 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	// Equip the outfit if available - equipOutfit handles pre_equip and post_equip internally
 	// Note: pre_equip hooks may grant spells as part of the equipment process
 	if(actual_outfit)
-		H.equipOutfit(actual_outfit)
+		var/datum/outfit/outfit_instance = new actual_outfit()
+		outfit_instance.advclass = outfit_advclass
+		H.equipOutfit(outfit_instance)
 		H.regenerate_icons()
 
 	// For migrant roles, spells are already applied via the outfit
@@ -916,13 +935,14 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	if(actual_outfit)
 		to_chat(H, span_notice("Equipment and spells applied[is_migrant ? " from migrant role" : ""]!"))
 		message_admins("[key_name_admin(usr)] applied equipment and spells from [actual_outfit] to [ADMIN_LOOKUPFLW(H)].")
-		log_admin("[key_name(usr)] applied equipment and spells from [actual_outfit] to [key_name(H)].")
+		H.log_message("had [loadout_label(H)] equipment and spells ([actual_outfit]) applied[delete_existing ? " after wiping gear and spells" : ""] by [key_name(usr)] via the loadout manager: [H.sheet_diff(old)]", LOG_ADMIN)
 	else
 		to_chat(usr, span_warning("No outfit available for this [is_migrant ? "migrant role" : "job"]."))
 
 /client/proc/apply_job_stats(mob/living/carbon/human/H, job_type_path, delete_existing = FALSE)
 	if(!ishuman(H))
 		return
+	var/list/old = H.sheet()
 
 	// Get outfit from job type for job finding
 	var/datum/job/JobType = job_type_path
@@ -956,11 +976,12 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 
 	to_chat(H, span_notice("Stats applied from job[advclass_path ? " and advclass" : ""]!"))
 	message_admins("[key_name_admin(usr)] applied stats from [outfit_path] to [ADMIN_LOOKUPFLW(H)].")
-	log_admin("[key_name(usr)] applied stats from [outfit_path] to [key_name(H)].")
+	H.log_message("had [loadout_label(H)] stats applied[delete_existing ? " after a reroll" : ""] by [key_name(usr)] via the loadout manager: [H.sheet_diff(old)]", LOG_ADMIN)
 
 /client/proc/apply_job_skills(mob/living/carbon/human/H, job_type_path, delete_existing = FALSE)
 	if(!ishuman(H))
 		return
+	var/list/old = H.sheet()
 
 	// Get outfit from job type for job finding
 	var/datum/job/JobType = job_type_path
@@ -991,11 +1012,12 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 
 	to_chat(H, span_notice("Skills applied[advclass_path ? " from advclass" : ""]!"))
 	message_admins("[key_name_admin(usr)] applied skills from [outfit_path] to [ADMIN_LOOKUPFLW(H)].")
-	log_admin("[key_name(usr)] applied skills from [outfit_path] to [key_name(H)].")
+	H.log_message("had [loadout_label(H)] skills applied[delete_existing ? " after wiping skills" : ""] by [key_name(usr)] via the loadout manager: [H.sheet_diff(old)]", LOG_ADMIN)
 
 /client/proc/apply_job_traits(mob/living/carbon/human/H, job_type_path, delete_existing = FALSE)
 	if(!ishuman(H))
 		return
+	var/list/old = H.sheet()
 
 	// Get outfit from job type for job finding
 	var/datum/job/JobType = job_type_path
@@ -1035,7 +1057,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 
 	to_chat(H, span_notice("Traits applied from job[advclass_path ? " and advclass" : ""]!"))
 	message_admins("[key_name_admin(usr)] applied traits from [outfit_path] to [ADMIN_LOOKUPFLW(H)].")
-	log_admin("[key_name(usr)] applied traits from [outfit_path] to [key_name(H)].")
+	H.log_message("had [loadout_label(H)] traits applied[delete_existing ? " after wiping job traits" : ""] by [key_name(usr)] via the loadout manager: [H.sheet_diff(old)]", LOG_ADMIN)
 
 /client/proc/apply_job_examine_title(mob/living/carbon/human/H, job_type_path)
 	if(!ishuman(H))
@@ -1060,7 +1082,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 		H.advjob = null
 		to_chat(H, span_notice("Examine title set to: [title]"))
 		message_admins("[key_name_admin(usr)] set examine title for [ADMIN_LOOKUPFLW(H)] to [title].")
-		log_admin("[key_name(usr)] set examine title for [key_name(H)] to [title].")
+		H.log_message("had their examine title set to [title] by [key_name(usr)] via the loadout manager", LOG_ADMIN)
 		qdel(migrant_datum)
 	else
 		// Get the job datum directly from the path
@@ -1086,7 +1108,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			H.advjob = advclass_datum.name
 			to_chat(H, span_notice("Examine title set to: [advclass_datum.name]"))
 			message_admins("[key_name_admin(usr)] set examine title for [ADMIN_LOOKUPFLW(H)] to [advclass_datum.name].")
-			log_admin("[key_name(usr)] set examine title for [key_name(H)] to [advclass_datum.name].")
+			H.log_message("had their examine title set to [advclass_datum.name] by [key_name(usr)] via the loadout manager", LOG_ADMIN)
 		else
 			// For jobs with advjob_examine = TRUE, set H.advjob to the appropriate title
 			if(job_datum.advjob_examine)
@@ -1095,11 +1117,12 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			var/display_title = job_datum.display_title || title
 			to_chat(H, span_notice("Examine title set to: [display_title]"))
 			message_admins("[key_name_admin(usr)] set examine title for [ADMIN_LOOKUPFLW(H)] to [display_title].")
-			log_admin("[key_name(usr)] set examine title for [key_name(H)] to [display_title].")
+			H.log_message("had their examine title set to [display_title] by [key_name(usr)] via the loadout manager", LOG_ADMIN)
 
 /client/proc/clean_slate_mob(mob/living/carbon/human/H)
 	if(!ishuman(H))
 		return
+	var/list/old = H.sheet()
 
 	// Delete all equipment including items in hands
 	for(var/obj/item/I in H.get_equipped_items(TRUE))
@@ -1150,7 +1173,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 
 	to_chat(H, span_warning("You have been reset to a blank slate!"))
 	message_admins("[key_name_admin(usr)] reset [ADMIN_LOOKUPFLW(H)] to a clean slate.")
-	log_admin("[key_name(usr)] reset [key_name(H)] to a clean slate.")
+	H.log_message("was reset to a clean slate by [key_name(usr)] via the loadout manager: [H.sheet_diff(old)]", LOG_ADMIN)
 
 // Copy loadout from one mob to another
 /client/proc/copy_loadout_from_mob(mob/living/carbon/human/target)
@@ -1188,8 +1211,11 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	if(!copy_choice)
 		return
 
+	var/list/old = target.sheet()
+	var/wiped = FALSE
 	// Clear target's equipment first
 	if(alert(src, "Clear target's current equipment?", "Confirm", "Yes", "No") == "Yes")
+		wiped = TRUE
 		for(var/obj/item/I in target.get_equipped_items(TRUE))
 			qdel(I)
 
@@ -1211,7 +1237,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	target.regenerate_icons()
 	to_chat(usr, span_notice("Loadout copied from [source.name] to [target.name]!"))
 	message_admins("[key_name_admin(usr)] copied loadout from [ADMIN_LOOKUPFLW(source)] to [ADMIN_LOOKUPFLW(target)] ([copy_choice]).")
-	log_admin("[key_name(usr)] copied loadout from [key_name(source)] to [key_name(target)] ([copy_choice]).")
+	target.log_message("had [copy_choice] copied from [key_name(source)][wiped ? " after wiping gear" : ""] by [key_name(usr)] via the loadout manager: [target.sheet_diff(old)]", LOG_ADMIN)
 
 /client/proc/copy_equipment(mob/living/carbon/human/source, mob/living/carbon/human/target)
 	// Copy all worn/held items by creating duplicates
@@ -1522,6 +1548,18 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	src << link("?debug=profile&type=sendmaps&window=test")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Show SendMaps Profiling")
 	log_admin("[key_name(src)] opened sendmaps profiling.")
+
+/client/proc/show_byond_profiling()
+	set category = "Debug.Profile"
+	set name = "Show BYOND Profiling"
+	set desc = "Opens BYOND's native proc profiler."
+
+	if(!check_rights(R_DEBUG))
+		return
+
+	src << link("?debug=profile&window=test")
+	SSblackbox.record_feedback("tally", "admin_verb", 1, "Show BYOND Profiling")
+	log_admin("[key_name(src)] opened the BYOND profiler.")
 
 /client/proc/reload_configuration()
 	set category = "Debug"

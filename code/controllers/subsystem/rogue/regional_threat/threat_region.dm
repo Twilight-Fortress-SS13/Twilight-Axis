@@ -9,6 +9,7 @@
 	var/last_natural_ambush_time = -AMBUSH_REGION_COOLDOWN // Pre-expired so start-of-round doesn't block ambushes
 	var/last_induced_ambush_time = 0 // Time between now and the previous ambush triggered by horn
 	var/list/faction_weights = list()
+	var/list/notorious_faction_weights = list()
 	var/tp_budget_multiplier = 1.0
 	var/delivery_reward_multiplier = 1.0
 	var/payout_multiplier = 1.0
@@ -19,6 +20,7 @@
 	var/list/allowed_quest_types
 	var/kill_target_floor = 2
 	var/evergreen_target = 0
+	var/notorious_target = 0
 	// Mammons the region have stolen, for recovery
 	var/banditry_hoard = 0
 	var/datum/weakref/active_hoard_recovery_ref
@@ -39,7 +41,9 @@
 	_evergreen_target = null,
 	_delivery_reward_multiplier = null,
 	_payout_multiplier = null,
-	_blockade_travel_fee = null
+	_blockade_travel_fee = null,
+	_notorious_target = null,
+	_notorious_faction_weights = null
 )
 	. = ..()
 
@@ -88,6 +92,10 @@
 		kill_target_floor = _kill_target_floor
 	if(!isnull(_evergreen_target))
 		evergreen_target = _evergreen_target
+	if(!isnull(_notorious_target))
+		notorious_target = _notorious_target
+	if(!isnull(_notorious_faction_weights))
+		notorious_faction_weights = _notorious_faction_weights
 
 /datum/threat_region/proc/has_active_blockade()
 	for(var/datum/blockade/B as anything in GLOB.active_blockades)
@@ -95,13 +103,19 @@
 			return TRUE
 	return FALSE
 
-/datum/threat_region/proc/get_kill_target(pop)
+/datum/threat_region/proc/get_kill_target(pop, target_mult = 1)
 	var/scaled = round(pop * QUEST_KILL_FRACTION)
-	return clamp(scaled, kill_target_floor, kill_target_floor + QUEST_KILL_CEILING_OFFSET)
+	return round(clamp(scaled, kill_target_floor, kill_target_floor + QUEST_KILL_CEILING_OFFSET) * target_mult)
+
+/datum/threat_region/proc/get_evergreen_target(target_mult = 1)
+	return round(evergreen_target * target_mult)
 
 /datum/threat_region/proc/allows_quest_type(quest_type)
 	var/datum/quest/proto = GLOB.quest_prototypes[quest_type]
-	return proto && (region_name in proto.eligible_regions) && proto.fits_region(src)
+	if(!proto || !proto.fits_region(src))
+		return FALSE
+	var/required_type = proto.region_quest_type || quest_type
+	return required_type in allowed_quest_types
 
 /datum/threat_region/proc/get_threat_weight()
 	if(!max_ambush || latent_ambush <= 0)

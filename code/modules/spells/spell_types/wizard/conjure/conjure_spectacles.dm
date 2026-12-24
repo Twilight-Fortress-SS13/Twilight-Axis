@@ -47,7 +47,7 @@
 
 /datum/action/cooldown/spell/conjure_spectacles/cast(list/targets, mob/living/user = usr)
 	. = ..()
-	var/spectacles_choice = input(user, "Choose a spectacles", "Conjure Spectacles") as anything in spectacles
+	var/spectacles_choice = tgui_input_list(user, "Choose a spectacles", "Conjure Spectacles", spectacles)
 	if(!spectacles_choice)
 		return
 	if(src.conjured_spectacles)
@@ -62,9 +62,6 @@
 	src.conjured_spectacles = R
 	R.sellprice = 0
 	return TRUE
-
-/datum/action/cooldown/spell/conjure_spectacles/miracle
-	associated_skill = /datum/skill/magic/holy
 
 //Sorry, it has to be done. No engineering/night vision for no spellcost. You could probably add crafted varients and axe this codenote though if such is done. Considering mages can make worse things than Nocshades.
 

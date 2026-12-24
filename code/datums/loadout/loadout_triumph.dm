@@ -11,7 +11,7 @@
 
 // While most reskins should be -3 TRI, it's reasonable to make them -1 TRI if the cosmetic change is relatively minor (like swapping out the crossguard on a sword, or simply changing a helmet's palette.)
 
-// Remember that these costs are done on a 'per-round' basis, that all items can still be permenantly lost when withdrawn, and that they should - above all else - encourage people to roll with TRI-rewarding mechanics.
+// Remember that these costs are done on a 'per-round' basis, that all items can still be permanently lost when withdrawn, and that they should - above all else - encourage people to roll with TRI-rewarding mechanics.
 // When pricing, try to keep the costs to a formula of 1 / 3 / 5 / 7 / 9. Formulas of 2 / 4 / 6 / 8 / 10 can work too, but should be rarer.
 // Above all else? Have fun! If you have any questions, let me know.
 
@@ -135,6 +135,12 @@
 /datum/loadout_item/triumph_ornatesilkdress
 	name = "Ornate Silk Dress"
 	path = /obj/item/clothing/suit/roguetown/shirt/dress/silkdress/steward
+	triumph_cost = 3
+	sort_category = "Triumphs"
+
+/datum/loadout_item/triumph_noblecoat
+	name = "Imperial Jacket"
+	path = /obj/item/clothing/suit/roguetown/armor/leather/jacket/noble
 	triumph_cost = 3
 	sort_category = "Triumphs"
 
@@ -344,12 +350,6 @@
 	sort_category = "Triumphs"
 
 // -7 TRI
-/datum/loadout_item/triumph_buttpack
-	name = "Belted Satchel"
-	path = /obj/item/storage/backpack/rogue/satchel/beltpack
-	triumph_cost = 7
-	sort_category = "Triumphs"
-
 /datum/loadout_item/triumph_lunchpouch
 	name = "Pouch of Luncheons"
 	path = /obj/item/storage/belt/rogue/pouch/triumphlunch
@@ -390,6 +390,18 @@
 	name = "Belt of Plaque, Golden, Fancy"
 	path = /obj/item/storage/belt/rogue/leather/plaquegold/noble
 	triumph_cost = 7
+	sort_category = "Triumphs"
+
+/datum/loadout_item/flamboyant
+	name = "Flamboyant Hat"
+	path = /obj/item/clothing/head/roguetown/flamboyant
+	triumph_cost = 7
+	sort_category = "Triumphs"
+
+/datum/loadout_item/triumph_foldgrill
+	name = "Folding Grill"
+	path = /obj/item/folding_grill_stored
+	triumph_cost = 5
 	sort_category = "Triumphs"
 
 //////////////////
@@ -661,6 +673,12 @@
 	triumph_cost = 3
 	sort_category = "Triumphs"
 
+/datum/loadout_item/triumph_tomekit_enduring
+	name = "Triumph Kit - The Enduring Codex"
+	path = /obj/item/enchantingkit/triumph_tomekit_enduring
+	triumph_cost = 3
+	sort_category = "Triumphs"
+
 
 //////////////////
 //	PERFUMES !	//
@@ -772,6 +790,12 @@
 /datum/loadout_item/orlestandalone
 	name = "Standalone Decoration, Orle"
 	path = /obj/item/clothing/head/roguetown/decoration/orle/donator_dyeable
+	triumph_cost = 3
+	sort_category = "Triumphs"
+
+/datum/loadout_item/finesash
+	name = "Fine Sash"
+	path = /obj/item/storage/belt/rogue/leather/sash
 	triumph_cost = 3
 	sort_category = "Triumphs"
 */

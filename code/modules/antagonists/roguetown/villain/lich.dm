@@ -1,4 +1,5 @@
 /datum/antagonist/lich
+	overrides_forlorne_vice = TRUE
 	name = "Lich"
 	roundend_category = "Lich"
 	antagpanel_category = "Lich"
@@ -54,11 +55,19 @@
 		TRAIT_SILVER_WEAK,
 		TRAIT_UNCONVERTIBLE,
 		TRAIT_NOWW,
-		TRAIT_BADTRAINER
+		TRAIT_BADTRAINER,
+		TRAIT_NONAMESTEAL
 		)
 
 /datum/antagonist/lich/get_antag_cap_weight()
 	return 3
+
+/datum/antagonist/lich/is_banned(mob/M)
+	if(ishuman(M))
+		var/mob/living/carbon/human/H = M
+		if(tat_is_pliant_roundstart_character(H))
+			return TRUE
+	return ..()
 
 /datum/antagonist/lich/on_gain()
 	owner.unknow_all_people() //ancient lich, nobody knows them
@@ -67,6 +76,7 @@
 	SSmapping.retainer.liches |= owner
 	. = ..()
 	owner.special_role = name
+	leave_class_selection()
 	skele_look()
 	equip_lich()
 	save_stats()
@@ -79,6 +89,23 @@
 	owner.announce_objectives()
 	owner.current.playsound_local(get_turf(owner.current), 'sound/villain/lichintro.ogg', 80, FALSE, pressure_affected = FALSE)
 	..()
+
+/datum/antagonist/lich/proc/leave_class_selection()
+	var/mob/living/carbon/human/L = owner.current
+	QDEL_NULL(L.devotion)
+	owner.RemoveAllSpells()
+	if(!L.client)
+		return
+	var/datum/class_select_handler/stale = SSrole_class_handler.class_select_handlers[L.client.ckey]
+	if(!stale)
+		return
+	SSrole_class_handler.class_select_handlers.Remove(L.client.ckey)
+	qdel(stale)
+	SSjob.AssignRole(L, "Migrant")
+	L.job = "Migrant"
+	SSrole_class_handler.setup_class_handler(L, list(CTAG_NO_OUTFIT = 20))
+	L.set_advsetup(FALSE)
+	L.hud_used?.set_advclass()
 
 /datum/antagonist/lich/proc/save_stats()
 	STASTR = owner.current.STASTR
@@ -102,9 +129,25 @@
 	var/mob/living/carbon/human/L = owner.current
 	L.hairstyle = "Bald"
 	L.facial_hairstyle = "Shaved"
-	L.update_body()
-	L.update_hair()
-	L.update_body_parts(redraw = TRUE)
+	L.update_body(TRUE)
+	// Revenant's on_species_loss and on_head_destroyed both call death() — and the
+	// dullahan head's drop_limb assumes the owner is still dullahan, so it runtimes
+	// after a species swap. Replace the head with a vanilla one first under GODMODE,
+	// then swap species.
+
+	// Why do we do this? Lich isn't meant to accidentally be a construct/reverant.
+	// Ironman traits break us completely. As for Reverant we're unkillable b/c decapitation immunity + spellcast check bugs + only die to blessed silver + we're immune to decapitation kills.
+	var/had_godmode = (L.status_flags & GODMODE)
+	L.status_flags |= GODMODE
+	if(isdullahan(L))
+		var/obj/item/bodypart/head/old_head = L.get_bodypart(BODY_ZONE_HEAD)
+		if(old_head)
+			var/obj/item/bodypart/head/new_head = new /obj/item/bodypart/head()
+			new_head.replace_limb(L, TRUE)
+			qdel(old_head)
+	L.set_species(/datum/species/human/northern)
+	if(!had_godmode)
+		L.status_flags &= ~GODMODE
 
 /datum/antagonist/lich/proc/equip_lich()
 	owner.unknow_all_people()
@@ -121,6 +164,8 @@
 
 	L.mob_biotypes |= MOB_UNDEAD
 	replace_eyes(L)
+	L.base_intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, /datum/intent/unarmed/claw)
+	L.update_a_intents()
 
 	for (var/obj/item/bodypart/B in L.bodyparts)
 		B.skeletonize(FALSE)
@@ -187,6 +232,7 @@
 	H.grant_language(/datum/language/undead)
 	// Grant a chalk so the lich can do rituals
 	H.equip_to_slot_or_del(new /obj/item/ritechalk,SLOT_IN_BACKPACK, TRUE)
+	change_origin(H, /datum/virtue/origin/unknown, "Origin") //Prevents Grenzelhoft origin
 
 	if(H.mind)
 		// Our outburst version, its unique and a means to avoid softlocks
@@ -203,8 +249,6 @@
 		H.mind.AddSpell(new /datum/action/cooldown/spell/summon_terrorhog)
 	H.ambushable = FALSE
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/other/lich]
-
-	addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, choose_name_popup), "LICH"), 5 SECONDS)
 
 /datum/antagonist/lich/proc/replace_eyes(mob/living/carbon/human/L)
 	var/obj/item/organ/eyes/eyes = L.getorganslot(ORGAN_SLOT_EYES)
@@ -233,7 +277,7 @@
 	lichman.phylacteries += new_phylactery
 	new_phylactery.possessor = lichman
 	H.equip_to_slot_or_del(new_phylactery,SLOT_IN_BACKPACK, TRUE)
-	H.select_skeleton_features()
+	INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/carbon/human, select_skeleton_features), FALSE, list(), "LICH")
 
 /datum/antagonist/lich/proc/consume_phylactery(timer = 10 SECONDS)
 	if(phylacteries.len)
@@ -321,6 +365,8 @@
 	set_stats()
 	skele_look()
 	equip_and_traits()
+	new_body.base_intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, /datum/intent/unarmed/claw)
+	new_body.update_a_intents()
 	// Grant a chalk post-equip so the lich can do rituals again
 	new_body.equip_to_slot_or_del(new /obj/item/ritechalk,SLOT_IN_BACKPACK, TRUE)
 	// Delete the old body if it still exists
@@ -359,11 +405,11 @@
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		if(H.patron.type == /datum/patron/inhumen/zizo) //DIVINITY. ASCENSION. ZIZO. ZIZO. ZIZO.
-			. += span_rose("A crystalline fragment of divinity, used by Lyches to thwart death's grasp. If a Lych's incarnation is slain, they will be resurrected wherever their nearest phylactrey happens to be, destroying it in the process. Lyches can only be slain, permenantly, once all phylactries linked to their spirit have been destroyed.")
+			. += span_rose("A crystalline fragment of divinity, used by Lyches to thwart death's grasp. If a Lych's incarnation is slain, they will be resurrected wherever their nearest phylactery happens to be, destroying it in the process. Lyches can only be slain, permanently, once all phylacteries linked to their spirit have been destroyed.")
 		else if(H.patron.type == /datum/patron/divine/necra || H.patron.type == /datum/patron/divine/astrata || H.patron.type == /datum/patron/divine/undivided) //Tennites think Necra's getting your soul (hah) and in their eyes your divinity is false, because they're baised towards their masters.
-			. += span_rose("A crystalline fragment of false divinity, used by Lyches to thwart Necra's grasp. If a Lych's incarnation is slain, they will be resurrected wherever their nearest phylactrey happens to be, destroying it in the process. Lyches can only be slain, permenantly, once all phylactries linked to their spirit have been destroyed.")
+			. += span_rose("A crystalline fragment of false divinity, used by Lyches to thwart Necra's grasp. If a Lych's incarnation is slain, they will be resurrected wherever their nearest phylactery happens to be, destroying it in the process. Lyches can only be slain, permanently, once all phylacteries linked to their spirit have been destroyed.")
 		else if(H.patron.type == /datum/patron/old_god) //Psydonites are moderately neutral, as they are wildcards, your divinity is self-made. Interpretation is up to you.
-			. += span_rose("A crystalline fragment of self-made divinity, used by Lyches to thwart death's grasp. If a Lych's incarnation is slain, they will be resurrected wherever their nearest phylactrey happens to be, destroying it in the process. Lyches can only be slain, permenantly, once all phylactries linked to their spirit have been destroyed.")
+			. += span_rose("A crystalline fragment of self-made divinity, used by Lyches to thwart death's grasp. If a Lych's incarnation is slain, they will be resurrected wherever their nearest phylactery happens to be, destroying it in the process. Lyches can only be slain, permanently, once all phylacteries linked to their spirit have been destroyed.")
 
 /obj/item/phylactery/proc/be_consumed(timer)
 	var/offset = prob(50) ? -2 : 2
@@ -390,22 +436,22 @@
 	recharge_time = 20 SECONDS
 
 /obj/effect/proc_holder/spell/self/lich_announce/cast(list/targets, mob/user)
-	if(user.stat)
+	if(user.stat || !user.mind) // TA EDIT
 		return FALSE
 
+	var/datum/mind/commander = user.mind // TA EDIT
 	var/calltext = sanitize(input(user, "Send Your Will To Your Undead", "UNDEAD ANNOUNCE") as text|null)
-	if(!calltext)
+	if(!calltext || QDELETED(src) || QDELETED(user) || user.stat || user.mind != commander || commander.current != user) // TA EDIT
 		return FALSE
 
-	for(var/datum/antagonist/A in GLOB.antagonists)
-		if(!A.owner)
+	log_game("LICH COMMAND: [user.real_name] ([user.ckey]) commanded their minions: \"[calltext]\"") // TA EDIT START
+	for(var/mob/living/recipient in GLOB.player_list)
+		if(QDELETED(recipient) || !recipient.client || recipient.stat == DEAD || recipient.mind?.current != recipient)
 			continue
-		if(!istype(A, /datum/antagonist/skeleton) && !istype(A, /datum/antagonist/lich))
+		if(recipient != user && (!(recipient.mob_biotypes & MOB_UNDEAD) || recipient.mind.lich_command_master?.resolve() != commander))
 			continue
-		var/datum/mind/skele = A.owner
-		log_game("LICH COMMAND: [user.real_name] ([user.ckey]) commanded their minions: \"[calltext]\"")
-		to_chat(skele.current, span_narsie("[span_purple(user.real_name)] shrieks out their commandment: <b>\"[calltext]\"</b>"))
-		skele.current.playsound_local(get_turf(A.owner), 'sound/misc/deadbell.ogg', 50, FALSE)
+		to_chat(recipient, span_narsie("[span_purple(user.real_name)] shrieks out their commandment: <b>\"[calltext]\"</b>"))
+		recipient.playsound_local(get_turf(recipient), 'sound/misc/deadbell.ogg', 50, FALSE, pressure_affected = FALSE) // TA EDIT END
 
 	..()
 
@@ -490,7 +536,7 @@
 	. = ..()
 	assigned_beast_name = incoming_name
 	linked_rune = source_rune
-	var/mob/living/path_cast = /mob/living/carbon/human/species/wildshape/terrorhog
+	var/mob/living/path_cast = /mob/living/simple_animal/hostile/retaliate/rogue/terrorhog
 	src.icon = initial(path_cast.icon)
 	src.icon_state = initial(path_cast.icon_state)
 	src.pixel_x = initial(path_cast.pixel_x)
@@ -503,19 +549,13 @@
 /obj/effect/temp_visual/hunting_phantom/terrorhog_bound/proc/finalize_spawn_terrorhog()
 	var/turf/spawn_tile = get_turf(src)
 	if(spawn_tile)
-		var/mob/living/carbon/human/species/wildshape/terrorhog/H = new(spawn_tile)
-		if(istype(H))
-			if(assigned_beast_name != "")
-				addtimer(CALLBACK(src, PROC_REF(apply_name_async), H, assigned_beast_name), 11)
-			H.faction |= FACTION_UNDEAD
+		var/mob/living/simple_animal/hostile/retaliate/rogue/terrorhog/H = new(spawn_tile)
+		if(assigned_beast_name != "")
+			H.real_name = assigned_beast_name
+			H.name = assigned_beast_name
+		H.faction |= FACTION_UNDEAD
 		spawn_tile.visible_message(span_boldwarning("With a horrid squeal, the [H.name] lunges out from the shadows!"))
 		playsound(spawn_tile, 'sound/items/seedextract.ogg', 100, TRUE)
 	if(linked_rune)
 		qdel(linked_rune)
-
-/obj/effect/temp_visual/hunting_phantom/terrorhog_bound/proc/apply_name_async(mob/living/carbon/human/species/wildshape/terrorhog/H, name_to_set)
-	if(QDELETED(H))
-		return
-	H.real_name = name_to_set
-	H.name = name_to_set
 	qdel(src)

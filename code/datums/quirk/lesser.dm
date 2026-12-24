@@ -23,7 +23,7 @@
 	added_traits = list(TRAIT_BEAUTIFUL_UNCANNY)
 	allowed_species = list(/datum/species/aasimar, /datum/species/dullahan, /datum/species/construct/metal, /datum/species/ooze)
 	allowed_virtues = list(/datum/virtue/combat/second_chance, /datum/virtue/utility/feytouched) // hacky, but w/e
-	allowed_quirks = list(/datum/quirk/feytouched)
+	// TA REMOVAL: allowed_quirks = list(/datum/quirk/feytouched)
 	ui_fa_icon = "person-rays"
 
 /datum/quirk/ugly
@@ -32,14 +32,6 @@
 	mechdesc = "This will grant no mechanical stress."
 	added_traits = list(TRAIT_UNSEEMLY)
 	ui_fa_icon = "eye-slash"
-
-/datum/quirk/tainted
-	name = "Tainted"
-	desc = "My lux bears some manner of curse; it cannot be safely transplanted."
-	mechdesc = "You will be unable to donate lux to revive others."
-	added_traits = list(TRAIT_TAINTEDLUX)
-	restricted_species = list(/datum/species/tieberian, /datum/species/construct/metal)
-	ui_fa_icon = "circle-half-stroke"
 
 /datum/quirk/outdoorsman
 	name = "Outdoorsy"
@@ -70,24 +62,23 @@
 	added_traits = list(TRAIT_NIGHT_OWL_LESSER)
 	ui_fa_icon = "moon"
 
-/datum/quirk/nistean
-	name = "Nistean"
-	desc = "For religious or digestive reasons, I've sworn off meat. Abyssor's gifts, however, are fair game."
-	added_traits = list(TRAIT_NISTEAN)
-	ui_fa_icon = "fish-fins"
-
-/datum/quirk/vegan
-	name = "Végétal" // it's otavan. why? was a suggestion, and it fits best with genesism as a religious thing (loving all creation or w/e as opposed to "dendor wants us to eat each other")
-	desc = "For religious or digestive reasons, I've sworn off meat, dairy, and everything else that comes from animals."
-	added_traits = list(TRAIT_VEGAN) // this is really, _really_ restrictive - it's genuinely kind of impressive to stick to this?
-	ui_fa_icon = "seedling"
-
 /datum/quirk/nihilist
 	name = "Nihilist"
 	desc = "My past was not a gentle one—through service, desperation, or repeated exposure, I have become desensitized to death and dismemberment. The soul recoils in disgust as the body stands on business unmoved."
 	added_traits = list(TRAIT_NIHILIST)
 	ui_fa_icon = "skull"
 
+/datum/quirk/familiar_bond
+	name = "Familiar Bond"
+	desc = "Though I may be without arcyne power, I have gained the bond of a magickal familiar. I will gain the spell of \"Summon Familiar\", which allows me to summon a singular familiar without the need for a binding array or arcyne prowess. I do not have access to planar pacts or any other part of binding through my quirk alone."
+	ui_fa_icon = "paw"
+
+/datum/quirk/familiar_bond/apply_to_human(mob/living/carbon/human/recipient)
+	. = ..()
+	recipient.mind?.AddSpell(new /datum/action/cooldown/spell/summon_familiar)
+
+// TA REMOVAL START
+/*
 /datum/quirk/feytouched
 	name = "Feytouched"
 	desc = "While I may not be as changed as some, I'm bound by pact or nature to the hag's cause."
@@ -109,13 +100,15 @@
 			to_chat(hag_mind.current, span_boldnotice("A familiar rhythm pulses in the roots... [recipient.real_name], a feytouched, is walking the lands this week."))
 	to_chat(recipient, span_boldnotice("The Mossmother's gaze lingers upon you. You are recognized by her daughters."))
 
+*/
+// TA REMOVAL END
+
 /datum/quirk/wellknown
 	name = "Well-known"
 	desc = "I may not be a resident of Azure Peak myself, but I spend enough time in and around the city that my face and name are known."
 	mechdesc = "You will be treated as a resident for purposes of knowing, and being known by, those in town. Be warned: this will allow others to message, scry, and otherwise know about you from afar."
 	ui_fa_icon = "user-group"
 	restricted_virtues = list(/datum/virtue/utility/notable) // can't already be a resident
-	added_traits = list(TRAIT_WELLKNOWN)
 	var/static/list/blacklisted_antag_datums = list( // should be self-explanatory. no town-known gnolls, lich skeletons, etc
 		/datum/antagonist/assassin,
 		/datum/antagonist/bandit,
@@ -140,6 +133,7 @@
 			if(recipient.mind.has_antag_datum(antag, TRUE))
 				to_chat(recipient, span_warning("My nature is not conducive to being welcomed in town. I am not well-known amongst them.")) // tell them why it's not applied
 				return
+		ADD_TRAIT(recipient, TRAIT_WELLKNOWN, TRAIT_QUIRK)
 		for(var/X in all_resident_positions)
 			for(var/datum/mind/MF in get_minds(X))
 				recipient.mind.person_knows_me(MF)

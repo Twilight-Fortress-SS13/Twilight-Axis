@@ -274,14 +274,16 @@
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/gronn.dmi'
 	icon_state = "gronnplategloves"
 	item_state = "gronnplategloves"
+	max_integrity = ARMOR_INT_SIDE_STEEL //TA EDIT
 
 /obj/item/clothing/under/roguetown/platelegs/iron/gronn
 	name = "gronn norsii iron chausses"
-	desc = "Iron chausses with an added layer of leather for comfort and padding. The knees are adorned with a skull-like shape, reminscent of the moon."
+	desc = "Iron chausses with an added layer of leather for comfort and padding. The knees are adorned with a skull-like shape, reminiscent of the moon."
 	icon = 'icons/roguetown/clothing/special/gronn.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/gronn.dmi'
 	icon_state = "gronnplatepants"
 	item_state = "gronnplatepants"
+	max_integrity = ARMOR_INT_LEG_STEEL_PLATE //TA EDIT
 
 /obj/item/clothing/shoes/roguetown/boots/armor/iron/gronn
 	name = "gronn norsii iron boots"
@@ -292,3 +294,14 @@
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/gronn.dmi'
 	icon_state = "gronnplateboots"
 	item_state = "gronnplateboots"
+	max_integrity = ARMOR_INT_SIDE_STEEL //TA EDIT
+
+//TA EDIT START
+/obj/item/clothing/neck/roguetown/bevor/iron/gronn
+	name = "gronn norsii iron bevor"
+	max_integrity = ARMOR_INT_SIDE_STEEL
+
+/obj/item/clothing/wrists/roguetown/bracers/iron/gronn
+	name = "gronn norsii iron bracers"
+	max_integrity = ARMOR_INT_SIDE_STEEL
+//TA EDIT END
