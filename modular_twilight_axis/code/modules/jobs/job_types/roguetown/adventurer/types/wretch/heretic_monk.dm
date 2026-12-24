@@ -254,9 +254,9 @@
 			outfit.l_hand = /obj/item/rogueweapon/sword/sabre/mulyeog
 		if("Faith")
 			if(istype(H.patron, /datum/patron/divine))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 			if(istype(H.patron, /datum/patron/inhumen))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
 			if(istype(H.patron, /datum/patron/old_god))
 				H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //THROW ZE ROCKS!
 
@@ -278,9 +278,9 @@
 			outfit.l_hand = /obj/item/rogueweapon/sword/short/messer
 		if("Faith")
 			if(istype(H.patron, /datum/patron/divine))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 			if(istype(H.patron, /datum/patron/inhumen))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
 			if(istype(H.patron, /datum/patron/old_god))
 				H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //THROW ZE ROCKS!
 
@@ -302,9 +302,9 @@
 			outfit.l_hand = /obj/item/rogueweapon/sword/long/oldpsysword
 		if("Faith")
 			if(istype(H.patron, /datum/patron/divine))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 			if(istype(H.patron, /datum/patron/inhumen))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
 			if(istype(H.patron, /datum/patron/old_god))
 				H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //THROW ZE ROCKS!
 
@@ -326,8 +326,8 @@
 			outfit.l_hand = /obj/item/rogueweapon/sword/short/messer
 		if("Faith")
 			if(istype(H.patron, /datum/patron/divine))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 			if(istype(H.patron, /datum/patron/inhumen))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
 			if(istype(H.patron, /datum/patron/old_god))
 				H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //THROW ZE ROCKS!

@@ -1039,9 +1039,7 @@
 
 /obj/item/rogueweapon/sword/long/broadsword/silver/psy/forgotten/unforgotten
 	name = "unforgotten blade"
-	desc = "'Let His name be naught but forgot'n.' </br>High Inquisitor Archibald once recorded an expedition of seven brave Adjudicators into Gronnian snow-felled wastes to \
-	root out evil. Its leader, Holy Ordinator Guillemin, was said to have held on for seven daes and seven nights against darksteel-clad heretics before Psydon acknowledged his \
-	endurance. Nothing but his blade remained - his psycross wrapped around its hilt in rememberance."
+	desc = "It is said that this weapon once belonged to one Magister Laruelle, an Ordinator who led an expedition into the Underdark, intending to root out the Archenemy's evil. It is said that he held on for seven daes and seven nights against darksteel-clad heretics before Psydon acknowledged his endurance. Nothing but his blade remained - his psycross wrapped around its hilt in rememberance." //TA EDIT
 	icon_state = "forgottenblade"
 	smeltresult = /obj/item/ingot/silverblessed
 

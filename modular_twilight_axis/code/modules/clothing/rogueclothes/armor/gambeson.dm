@@ -173,12 +173,12 @@
 	icon_state = "bloodgambeson"
 	color = null
 	max_integrity = ARMOR_INT_CHEST_LIGHT_ANTAG
-	smeltresult = /obj/item/ingot/component/zizo
+	smeltresult = /obj/item/ingot/darksteel
 	shiftable = FALSE
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/darksteel/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
+	AddComponent(/datum/component/darksteel_rejection)
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/darksteel/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))

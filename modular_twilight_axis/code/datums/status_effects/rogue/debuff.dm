@@ -326,3 +326,14 @@
 	qdel(src)
 
 #undef BLOODMARK_VITAE_REWARD
+
+/atom/movable/screen/alert/status_effect/debuff/darksteel_rejection
+	name = "Unwelcome Darksteel"
+	desc = "This steel was not forged for me. It weighs on my limbs and gnaws at my resolve."
+	icon = 'modular_twilight_axis/icons/mob/screen_alert.dmi'
+	icon_state = "darksteel"
+
+/datum/status_effect/debuff/darksteel_rejection
+	id = "darksteel_rejection"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/darksteel_rejection
+	effectedstats = list(STATKEY_WIL = -3, STATKEY_LCK = -3)

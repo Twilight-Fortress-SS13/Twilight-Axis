@@ -22,18 +22,19 @@
 				var/mob/living/carbon/human/O = target
 				if(iself(O) || ishalfelf(O) || isdarkelf(O))
 					if(!O.cmode)
-						to_chat(target, span_love("It tickles..."))
+						to_chat(target, span_love("Это щекотно..."))
 					SEND_SIGNAL(O, COMSIG_SEX_RECEIVE_ACTION, 1, 0, FALSE, SEX_FORCE_LOW, SEX_SPEED_LOW, null)
 
 			else if(J.zone_selected == BODY_ZONE_PRECISE_GROIN)
 				message_param = "лижет %t между ног."
-				to_chat(target, span_love("That feels nice..."))
+				to_chat(target, span_love("Это очень приятно..."))
 				SEND_SIGNAL(target, COMSIG_SEX_RECEIVE_ACTION, 2, 0, FALSE, SEX_FORCE_LOW, SEX_SPEED_LOW, null)
 
 			else if(J.zone_selected == BODY_ZONE_HEAD)
-				message_param = "лижет щечку %t"
+				message_param = "лижет щечку %t."
 			else
-				message_param = "облизывает %t [parse_zone(J.zone_selected)]."
+				var/ru_zone_selected = GLOB.zone_translations[J.zone_selected]
+				message_param = "лижет [ru_zone_selected] %t."
 
 	if(user != target)
 		var/mob/living/U = user

@@ -229,6 +229,11 @@
 	worn_y_dimension = 64
 	icon_state = "bloodarmet"
 	item_state = "bloodarmet"
+	smeltresult = /obj/item/ingot/darksteel
+
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/darksteel/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/darksteel_rejection)
 
 /obj/item/clothing/head/roguetown/helmet/heavy/shadowvisage
 	name = "scourge visage"

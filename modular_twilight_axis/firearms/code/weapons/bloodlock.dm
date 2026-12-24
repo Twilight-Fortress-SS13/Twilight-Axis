@@ -15,7 +15,7 @@
 	load_sound = 'modular_twilight_axis/firearms/sound/musketload.ogg'
 	obj_flags = CAN_BE_HIT | CLAMP_BREAK
 	anvilrepair = null
-	smeltresult = /obj/item/ingot/component/zizo
+	smeltresult = /obj/item/ingot/darksteel
 	damfactor = 1.1
 	reload_stamina_cost = 0
 	var/list/weighted_fire_sound = list(

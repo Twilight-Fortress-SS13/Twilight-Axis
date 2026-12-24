@@ -39,11 +39,11 @@
 
 /datum/emote/living/carbon/human/wag
 	key_third_person = "виляет"
-	message = "виляет своим хвостом."
+	message = "виляет хвостом."
 
 /datum/emote/living/carbon/human/wing
 	key_third_person = "машет крыльями"
-	message = "хлопает своими крыльями."
+	message = "хлопает крыльями."
 
 /datum/emote/living/carbon/human/mumble
 	message = "бормочет."

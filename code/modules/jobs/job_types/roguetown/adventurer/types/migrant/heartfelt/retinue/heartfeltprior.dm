@@ -59,6 +59,6 @@
 	if(H.age == AGE_OLD)
 		H.adjust_skillrank(/datum/skill/magic/holy, 1, TRUE)
 	if(H.mind)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast) // TA EDIT - ORIGINAL: H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)	//Starts off maxed out.
