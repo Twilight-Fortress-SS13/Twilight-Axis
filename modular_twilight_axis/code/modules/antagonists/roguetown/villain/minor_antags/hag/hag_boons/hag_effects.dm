@@ -249,11 +249,14 @@
 	if(H.age == AGE_MIDDLEAGED)
 		H.change_stat(STATKEY_SPD, 1)
 		to_chat(H, span_warning("You can feel your body becoming as fast and dextrous as it was in your youth!"))
+		H.age == AGE_ADULT
 	else if(H.age == AGE_OLD)
 		H.change_stat(STATKEY_STR, 1)
 		H.change_stat(STATKEY_SPD, 2)
 		H.change_stat(STATKEY_PER, 1)
 		H.change_stat(STATKEY_CON, 2)
+		to_chat(H, span_warning("You can feel your body becoming as fast and dextrous as it was in your youth!"))
+		H.age == AGE_ADULT
 	var/list/regenerable_zones = list(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG, BODY_ZONE_TAUR)
 	for(var/obj/item/bodypart/BP in H.bodyparts)
 		if(BP.is_prosthetic_limb())
