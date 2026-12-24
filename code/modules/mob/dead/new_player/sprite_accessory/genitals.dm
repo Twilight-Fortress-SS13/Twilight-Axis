@@ -22,7 +22,7 @@
 				else
 					return "slit_2"
 	if(pp.erect_state == ERECT_STATE_HARD)
-		return "[icon_state]_[pp.penis_size]_erect" // TA edit - NEW ERP SYSTEM
+		return "[icon_state]_2_[pp.penis_size]"
 	else
 		return "[icon_state]_1_[pp.penis_size]"
 
