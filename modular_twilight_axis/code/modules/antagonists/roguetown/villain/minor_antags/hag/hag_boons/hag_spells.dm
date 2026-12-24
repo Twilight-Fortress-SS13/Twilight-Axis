@@ -58,6 +58,10 @@
 	if(!HCT)
 		revert_cast()
 		return FALSE
+	if(HAS_TRAIT(C, TRAIT_POSSESSED))
+		to_chat(C, span_warning("You cannot move vessel!"))
+		revert_cast()
+		return FALSE
 	var/list/possible = list()
 	for(var/mob/living/carbon/human/H as anything in GLOB.human_list)
 		if(!H || !H.mind)
@@ -140,16 +144,10 @@
 /obj/effect/proc_holder/spell/invoked/resurrect/hag
 	ignore_cockblock = TRUE
 
-/obj/effect/proc_holder/spell/invoked/grant_boon
-	ignore_cockblock = TRUE
-
-/obj/effect/proc_holder/spell/invoked/transmutation_rite
-	ignore_cockblock = TRUE
-
-/obj/effect/proc_holder/spell/invoked/spiritual_siphon
-	ignore_cockblock = TRUE
-
 /obj/effect/proc_holder/spell/invoked/mindlink/hag
+	ignore_cockblock = TRUE
+
+/obj/effect/proc_holder/spell/invoked/feytouch
 	ignore_cockblock = TRUE
 
 // Hag forms
