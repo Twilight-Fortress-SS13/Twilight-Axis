@@ -1222,6 +1222,17 @@
 	max_ammo = 1
 	start_empty = TRUE
 
+/obj/item/gun/ballistic/twilight_firearm/arquebus_pistol/crowpistol/attackby(obj/item/A, mob/user, params)
+	var/obj/item/ammo_casing/caseless/rogue/crow_lead/C = A
+	if(!istype(C) || !magazine)
+		return ..()
+	var/obj/item/ammo_box/magazine/M = magazine
+	var/old_caliber = M.caliber
+	M.caliber = C.caliber
+	. = ..()
+	if(!QDELETED(M))
+		M.caliber = old_caliber
+
 /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol/crowpistol/getonmobprop(tag)
 	. = ..()
 	if(tag)

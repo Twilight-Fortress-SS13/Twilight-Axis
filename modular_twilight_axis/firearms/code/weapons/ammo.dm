@@ -471,7 +471,7 @@
 	name = "crow lead sphere"
 	desc = "Небольшая свинцовая сфера, созданная из пары медяков."
 	projectile_type = /obj/projectile/bullet/crow_lead
-	caliber = "lead_sphere"
+	caliber = "crow_sphere"
 	icon = 'modular_twilight_axis/firearms/icons/ammo.dmi'
 	icon_state = "musketball"
 	dropshrink = 0.5
