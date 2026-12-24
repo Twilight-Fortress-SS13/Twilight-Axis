@@ -91,7 +91,7 @@
 	requires = list("Archetype" = "Jäger Deserter")
 	options = list(
 		"Arquebus Rifle" = list("backr" = /obj/item/gun/ballistic/twilight_firearm/arquebus/dragon, "beltl" = /obj/item/quiver/twilight_bullet/lead),
-		"Culverin" = list("backr" = /obj/item/gun/ballistic/twilight_firearm/handgonne),
+		"Culverin" = list("backr" = /obj/item/gun/ballistic/twilight_firearm/dragonhunter),
 	)
 
 /datum/class_choice/ta_afreet_ammunition
