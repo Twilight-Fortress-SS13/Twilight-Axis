@@ -34,7 +34,7 @@ SUBSYSTEM_DEF(discord)
 	// var/list/notify_members = list() // People to save to notify file // TA EDIT START
 	// var/list/notify_members_cache = list() // Copy of previous list, so the SS doesnt have to fire if no new members have been added
 	// var/list/people_to_notify = list() // People to notify on roundstart // TA EDIT END
-	var/list/account_link_cache = list() // List that holds accounts to link, used in conjunction with TGS
+	var/list/account_link_cache = list() // Pending in-game challenges by ckey
 	// var/notify_file = file("data/notify.json") // TA EDIT
 	var/enabled = 0 // Is TGS enabled (If not we wont fire because otherwise this is useless)
 
@@ -104,14 +104,18 @@ SUBSYSTEM_DEF(discord)
 	qdel(query_get_discord_ckey)
 
 // Finalises link
-/datum/controller/subsystem/discord/proc/link_account(ckey)
+/datum/controller/subsystem/discord/proc/link_account(ckey, discord_id)
 	var/datum/DBQuery/link_account = SSdbcore.NewQuery(
-		"UPDATE [format_table_name("player")] SET discord_id = :discord_id WHERE ckey = :ckey",
-		list("discord_id" = account_link_cache[ckey], "ckey" = ckey)
+		{"
+			UPDATE [format_table_name("player")] AS target
+			LEFT JOIN [format_table_name("player")] AS other ON other.discord_id = :discord_id AND other.ckey <> :ckey
+			SET target.discord_id = :discord_id
+			WHERE target.ckey = :ckey AND other.ckey IS NULL
+		"},
+		list("discord_id" = discord_id, "ckey" = ckey)
 	)
-	link_account.Execute()
+	. = link_account.Execute() && link_account.affected == 1
 	qdel(link_account)
-	account_link_cache -= ckey
 
 // Unlink account (Admin verb used)
 /datum/controller/subsystem/discord/proc/unlink_account(ckey)

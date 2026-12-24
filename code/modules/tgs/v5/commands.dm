@@ -33,7 +33,7 @@
 
 	var/datum/tgs_chat_command/sc = custom_commands[command]
 	if(sc)
-		var/datum/tgs_message_content/response = sc.Run(u, params)
+		var/datum/tgs_message_content/response = sc.RunChecked(u, params)
 		response = UpgradeDeprecatedCommandResponse(response, command)
 
 		var/list/topic_response = TopicResponse()

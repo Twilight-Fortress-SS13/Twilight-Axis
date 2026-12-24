@@ -488,6 +488,13 @@ MINUTE_CLICK_LIMIT 400
 ## Send BYOND joins and leaves to an admin-only TGS channel with this tag.
 #CHAT_CONNECTION_LOG game-connections
 
+## Private game commands: exactly two distinct Discord user IDs, one line each.
+## In TGS use Admin Channel with the exclusive DMAPI tag nd-admin.
+#NEWDAWN_TGS_OPERATOR <first_discord_user_id>
+#NEWDAWN_TGS_OPERATOR <second_discord_user_id>
+## Local verification relay shared key. Configure only in your private instance.
+#NEWDAWN_VERIFY_KEY <64_hex_characters>
+
 ## Chat that in-game asay is relayed to, admins can reply there with the asay command
 #CHAT_ASAY asay
 

@@ -74,7 +74,7 @@ def render_status(status, title):
 def discord_request(token, method, path, body):
     request = Request(
         "https://discord.com/api/v10" + path,
-        data=json.dumps(body).encode("utf-8"),
+        data=json.dumps(body).encode("utf-8") if body is not None else None,
         headers={
             "Authorization": f"Bot {token}",
             "Content-Type": "application/json",

@@ -1,44 +1,53 @@
-// Verb to link discord accounts to BYOND accounts
+// The verification relay can only complete an in-game request for its Discord author.
+/datum/config_entry/string/newdawn_verify_key
+	protection = CONFIG_ENTRY_LOCKED | CONFIG_ENTRY_HIDDEN
+
 /client/verb/linkdiscord()
 	set name = "Link Discord Account"
 	set desc = ""
-	set hidden = TRUE // Set FALSE to return option
-	// Safety checks
-	if(!CONFIG_GET(flag/sql_enabled))
-		to_chat(src, span_warning("This feature requires the SQL backend to be running."))
+	set category = "OOC"
+
+	if(!CONFIG_GET(flag/sql_enabled) || !SSdiscord || !SSdbcore.Connect() || length(CONFIG_GET(string/newdawn_verify_key)) < 32)
+		to_chat(src, span_warning("Привязка Discord сейчас недоступна."))
 		return
-
-	if(!SSdiscord) // SS is still starting
-		to_chat(src, span_notice("The server is still starting up. Please wait before attempting to link your account!"))
+	var/stored_id = SSdiscord.lookup_id(ckey)
+	if(stored_id && alert(src, "Заменить привязку Discord [stored_id]?", "Discord", "Да", "Нет") != "Да")
 		return
-
-	if(!SSdiscord.enabled)
-		to_chat(src, span_warning("This feature requires the server is running on the TGS toolkit."))
+	var/entered_id = input(src, "В Discord включи режим разработчика и скопируй ID своего профиля.", "Discord ID") as text|null
+	if(!entered_id)
 		return
+	entered_id = trim(entered_id)
+	if(nd_discord_id(entered_id) != entered_id)
+		to_chat(src, span_warning("Нужен числовой Discord ID."))
+		return
+	var/code = LOWER_TEXT(random_string(16, GLOB.hex_characters))
+	SSdiscord.account_link_cache[ckey] = list("discord" = entered_id, "code" = code, "until" = world.time + 5 MINUTES)
+	alert(src, "В течение 5 минут отправь в канал #привязка со своего аккаунта Discord:\n!verify [code]", "Привязка Discord")
 
-	var/stored_id = SSdiscord.lookup_id(usr.ckey)
-	if(!stored_id) // Account is not linked
-		var/know_how = alert(usr, "Do you know how to get a Discord user ID? This ID is NOT your Discord username and numbers! (Pressing NO will open a guide.)","Question","Yes","No","Cancel Linking")
-		if(know_how == "No") // Opens discord support on how to collect IDs
-			src << link("https://support.discordapp.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID")
-		if(know_how == "Cancel Linking")
-			return
-		var/entered_id = input(usr, "Please enter your Discord ID (18-ish digits)", "Enter Discord ID", null) as text|null
-		SSdiscord.account_link_cache[replacetext(LOWER_TEXT(usr.ckey), " ", "")] = "[entered_id]" // Prepares for TGS-side verification, also fuck spaces
-		alert(usr, "Account link started. Please ping the bot of the server you\'re currently on, followed by \"verify [usr.ckey]\" in Discord to successfully verify your account (Example: @Mr_Terry verify [usr.ckey])")
+/datum/world_topic/nd_verify
+	keyword = "nd_verify"
+	log = FALSE
 
-	else // Account is already linked
-		var/choice = alert(usr, "You already have the Discord Account [stored_id] linked to [usr.ckey]. Would you like to link a different account?","Already Linked","Yes","No")
-		if(choice == "Yes")
-			var/know_how = alert(usr, "Do you know how to get a Discord user ID? This ID is NOT your Discord username and numbers! (Pressing NO will open a guide.)","Question","Yes","No", "Cancel Linking")
-			if(know_how == "No") // Opens discord support on how to collect IDs
-				src << link("https://support.discordapp.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID")
+/datum/world_topic/nd_verify/Run(list/input)
+	var/secret = CONFIG_GET(string/newdawn_verify_key)
+	if(length(secret) < 32 || !istext(input["secret"]) || input["secret"] != secret || !SSdiscord)
+		return "denied"
+	var/target = SSdiscord.find_challenge(input["author"], input[keyword])
+	if(!target)
+		return "invalid"
+	// Consume before any yielding DB operation. A retransmission cannot reuse this ticket.
+	SSdiscord.account_link_cache -= target
+	if(!SSdiscord.link_account(target, input["author"]))
+		return "error"
+	var/client/player = GLOB.directory[target]
+	if(player)
+		to_chat(player, span_notice("Discord успешно привязан к вашему аккаунту."))
+	return "linked"
 
-			if(know_how == "Cancel Linking")
-				return
-
-			var/entered_id = input(usr, "Please enter your Discord ID (18-ish digits)", "Enter Discord ID", null) as text|null
-			SSdiscord.account_link_cache[replacetext(LOWER_TEXT(usr.ckey), " ", "")] = "[entered_id]" // Prepares for TGS-side verification, also fuck spaces
-			alert(usr, "Account link started. Please ping the bot of the server you\'re currently on, followed by \"verify [usr.ckey]\" in Discord to successfully verify your account (Example: @Mr_Terry verify [usr.ckey])")
-			// This is so people cant fill the notify list with a fuckload of ckeys
-			// SSdiscord.notify_members -= "[stored_id]" // The list uses strings because BYOND cannot handle a 17 digit integer // TA EDIT
+/datum/controller/subsystem/discord/proc/find_challenge(author, code)
+	if(!istext(author) || !istext(code) || length(code) != 16)
+		return
+	for(var/player_key in account_link_cache)
+		var/list/request = account_link_cache[player_key]
+		if(request["until"] > world.time && request["discord"] == author && request["code"] == code)
+			return player_key

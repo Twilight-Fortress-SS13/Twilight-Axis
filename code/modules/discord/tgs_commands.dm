@@ -1,30 +1,39 @@
-// Notify
-/* /datum/tgs_chat_command/notify // TA EDIT START
-	name = "notify"
-	help_text = "Pings the invoker when the round ends"
+// TGS numeric IDs can lose precision in DM. Match the entire Discord mention as text.
+/datum/config_entry/keyed_list/newdawn_tgs_operator
+	key_mode = KEY_MODE_TEXT
+	value_mode = VALUE_MODE_FLAG
+	protection = CONFIG_ENTRY_LOCKED | CONFIG_ENTRY_HIDDEN
 
-/datum/tgs_chat_command/notify/Run(datum/tgs_chat_user/sender, params)
-	for(var/member in SSdiscord.notify_members) // If they are in the list, take them out
-		if(member == "[sender.mention]")
-			SSdiscord.notify_members -= "[SSdiscord.id_clean(sender.mention)]" // The list uses strings because BYOND cannot handle a 17 digit integer
-			return "You will no longer be notified when the server restarts"
+// Discord snowflakes must stay textual, including IDs pasted for whitelist commands.
+/proc/nd_discord_id(raw_id)
+	if(!istext(raw_id))
+		return null
+	var/static/regex/valid_id = regex(@"^[1-9][0-9]{16,19}$")
+	if(valid_id.Find(raw_id) && valid_id.match == raw_id)
+		return raw_id
+	var/static/regex/mention = regex(@"^<@!?([1-9][0-9]{16,19})>$")
+	if(mention.Find(raw_id) && mention.match == raw_id)
+		return mention.group[1]
 
-	// If we got here, they arent in the list. Chuck 'em in!
-	SSdiscord.notify_members += "[SSdiscord.id_clean(sender.mention)]" // The list uses strings because BYOND cannot handle a 17 digit integer
-	return "You will now be notified when the server restarts" */ // TA EDIT END
+/proc/nd_tgs_operator(datum/tgs_chat_user/sender, list/operators)
+	var/datum/tgs_chat_channel/channel = sender?.channel
+	if(!channel || !channel.is_admin_channel || channel.is_private_channel || channel.custom_tag != "nd-admin")
+		return null
+	if(!istext(sender.mention) || length(operators) != 2)
+		return null
+	if(copytext(sender.mention, 1, 3) != "<@")
+		return null
+	for(var/entry in operators)
+		if(!istext(entry) || nd_discord_id(entry) != entry)
+			return null
+	var/discord_id = nd_discord_id(sender.mention)
+	if(discord_id && operators[discord_id])
+		return discord_id
 
-// Verify
-/datum/tgs_chat_command/verify
-	name = "verify"
-	help_text = "Verifies your discord account and your BYOND account linkage"
-
-/datum/tgs_chat_command/verify/Run(datum/tgs_chat_user/sender, params)
-	var/lowerparams = replacetext(LOWER_TEXT(params), " ", "") // Fuck spaces
-	if(SSdiscord.account_link_cache[lowerparams]) // First if they are in the list, then if the ckey matches
-		if(SSdiscord.account_link_cache[lowerparams] == "[SSdiscord.id_clean(sender.mention)]") // If the associated ID is the correct one
-			SSdiscord.link_account(lowerparams)
-			return "Successfully linked accounts"
-		else
-			return "That ckey is not associated to this discord account. If someone has used your ID, please inform an administrator"
-	else
-		return "Account not setup for linkage"
+// All game commands, including legacy commands, pass through this guard.
+/datum/tgs_chat_command/proc/RunChecked(datum/tgs_chat_user/sender, params)
+	var/operator = nd_tgs_operator(sender, CONFIG_GET(keyed_list/newdawn_tgs_operator))
+	if(!operator)
+		return new /datum/tgs_message_content("Access denied.")
+	log_admin_private("TGS Discord [operator] invoked [name]")
+	return Run(sender, params)

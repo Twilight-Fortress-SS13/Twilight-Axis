@@ -75,6 +75,7 @@
 #include "renegade.dm"
 #include "spawn_humans.dm"
 #include "species_whitelists.dm"
+#include "tgs_moderation.dm"
 #include "tile_panel.dm"
 #include "timer_sanity.dm"
 #include "unit_test.dm"

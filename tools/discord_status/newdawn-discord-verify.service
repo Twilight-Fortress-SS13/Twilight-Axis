@@ -1,0 +1,20 @@
+[Unit]
+Description=New Dawn Discord account verification
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+EnvironmentFile=/etc/newdawn-discord-status/config
+LoadCredential=discord-token:/etc/newdawn-discord-status/token
+LoadCredential=verify-key:/etc/newdawn-discord-status/verify-key
+ExecStart=/usr/bin/python3 /opt/newdawn-discord-status/verify.py
+Restart=on-failure
+RestartSec=30s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

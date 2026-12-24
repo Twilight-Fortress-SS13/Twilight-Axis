@@ -196,6 +196,9 @@ GLOBAL_VAR(restart_counter)
 			handler = topic_handlers[I]
 			break
 
+	if(handler == /datum/world_topic/nd_verify && addr != "127.0.0.1")
+		return
+
 	if((!handler || initial(handler.log)) && config && CONFIG_GET(flag/log_world_topic))
 		log_topic("\"[T]\", from:[addr], master:[master], key:[key]")
 

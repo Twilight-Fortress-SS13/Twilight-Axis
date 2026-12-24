@@ -52,7 +52,7 @@
 		sender = "<@[sender]>"
 
 	user.mention = sender
-	var/datum/tgs_message_content/result = stc.Run(user, params)
+	var/datum/tgs_message_content/result = stc.RunChecked(user, params)
 	result = UpgradeDeprecatedCommandResponse(result, command)
 
 	return result ? result.text : TRUE

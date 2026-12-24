@@ -211,9 +211,9 @@ GLOBAL_VAR_INIT(whitelist_remove_limits_loaded, FALSE)
 
 			var/raw_key = all_params[2]
 			var/key = ckey(raw_key)
-			var/discord_id = all_params[3]
+			var/discord_id = nd_discord_id(all_params[3])
 
-			if(!key || !length(discord_id) || length(discord_id) > 32)
+			if(!key || !discord_id)
 				. += "Invalid ckey or Discord ID"
 				return
 
@@ -357,9 +357,9 @@ GLOBAL_VAR_INIT(whitelist_remove_limits_loaded, FALSE)
 
 	var/raw_key = all_params[1]
 	var/key = ckey(raw_key)
-	var/discord_id = all_params[2]
+	var/discord_id = nd_discord_id(all_params[2])
 
-	if(!key || !length(discord_id) || length(discord_id) > 32)
+	if(!key || !discord_id)
 		. += "Invalid ckey or Discord ID"
 		return
 
