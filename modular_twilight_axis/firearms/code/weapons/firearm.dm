@@ -1275,13 +1275,15 @@
 			L.Knockdown(20)
 
 /obj/item/gun/ballistic/twilight_firearm/arquebus/dragon
-	name = "dragon rifle"
-	desc = "Пороховое оружие второго поколения, доработанное анонимным мастером. Удлиненный ствол с прикрученными линзами, позволяет оружию не терять свою мощь на расстоянии."
-	icon = 'modular_twilight_axis/firearms/icons/arquebus/arquebus.dmi' // САЙК СПРАЙТЫ ПОМЕНЯЙ
+	name = "\"Dragon Rifle\""
+	desc = "Пороховое оружие второго поколения, доработанное анонимным мастером. Удлиненный ствол с прикрученными линзами, позволяет оружию не терять свою мощь на расстоянии. Под прицелом виднееются инициалы D.N."
+	icon = 'modular_twilight_axis/firearms/icons/dragonrifle/arquebus.dmi'
 	icon_state = "arquebus"
 	item_state = "arquebus"
 	advanced_icon = 'modular_twilight_axis/firearms/icons/arquebus/arquebus.dmi'
+	advanced_icon_r = 'modular_twilight_axis/firearms/icons/arquebus/arquebus.dmi'
 	advanced_icon_norod = 'modular_twilight_axis/firearms/icons/arquebus/arquebus_norod.dmi'
+	advanced_icon_r_norod = 'modular_twilight_axis/firearms/icons/arquebus/arquebus_norod.dmi'
 	effective_range = 12
 
 /obj/item/gun/ballistic/twilight_firearm/arquebus/dragon

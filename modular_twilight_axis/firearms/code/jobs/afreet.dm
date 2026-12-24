@@ -74,7 +74,7 @@
 			"mask" = /obj/item/clothing/mask/rogue/ragmask/red,
 			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat,
 			"shirt" = /obj/item/clothing/suit/roguetown/shirt/freifechter,
-			"beltr" = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol,
+			"beltr" = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol/crowpistol,
 			"beltl" = /obj/item/quiver/twilight_bullet/lead,
 			"backl" = /obj/item/storage/backpack/rogue/satchel,
 			"wrists" = /obj/item/rogueweapon/katar/punchdagger,
@@ -90,7 +90,7 @@
 	name = "Firearm"
 	requires = list("Archetype" = "Jäger Deserter")
 	options = list(
-		"Arquebus Rifle" = list("backr" = /obj/item/gun/ballistic/twilight_firearm/arquebus, "beltl" = /obj/item/quiver/twilight_bullet/lead),
+		"Arquebus Rifle" = list("backr" = /obj/item/gun/ballistic/twilight_firearm/arquebus/dragon, "beltl" = /obj/item/quiver/twilight_bullet/lead),
 		"Culverin" = list("backr" = /obj/item/gun/ballistic/twilight_firearm/handgonne),
 	)
 

@@ -440,8 +440,8 @@
 	desc = "Плотно упакованный в бумагу набор небольших металлических шариков. Хорошо сочетается с порохом."
 	projectile_type = /obj/projectile/bullet/twilight_grapeshot
 	caliber = "cannonball"
-	icon = 'modular_twilight_axis/firearms/icons/ammo.dmi' // САЙК ПОСТАВЬ СПРАЙТ
-	icon_state = "grapeshot"
+	icon = 'modular_twilight_axis/firearms/icons/ammo.dmi'
+	icon_state = "grapeshotdouble"
 	dropshrink = 0.5
 	max_integrity = 0.4
 	pellets = 20
@@ -469,10 +469,10 @@
 
 /obj/item/ammo_casing/caseless/rogue/crow_lead
 	name = "crow lead sphere"
-	desc = "Небольшая свинцовая сфера. Хорошо сочетается с порохом."
+	desc = "Небольшая свинцовая сфера, созданная из пары медяков."
 	projectile_type = /obj/projectile/bullet/crow_lead
 	caliber = "lead_sphere"
-	icon = 'modular_twilight_axis/firearms/icons/ammo.dmi' // САЙК ПОСТАВЬ СПРАЙТ
+	icon = 'modular_twilight_axis/firearms/icons/ammo.dmi'
 	icon_state = "musketball"
 	dropshrink = 0.5
 	max_integrity = 0.1
@@ -486,26 +486,26 @@
 	armor_penetration = PEN_NONE
 	silver = TRUE
 	critfactor = 0.8
-	intdamfactor = 1.5 // САЙК ПОСТАВЬ СПРАЙТ
+	intdamfactor = 1.5
 
 /obj/item/ammo_casing/caseless/rogue/crow_lead/silver
 	name = "silver coin sphere"
 	desc = "Небольшая серебряная сфера. Скованная из пары серебрянников."
 	projectile_type = /obj/projectile/bullet/crow_lead/silver
-	icon_state = "musketball_silver" // САЙК ПОСТАВЬ СПРАЙТ
+	icon_state = "musketball_silver"
 
 /obj/projectile/bullet/crow_lead/gold
 	name = "golden coin sphere"
 	desc = "Небольшая золотая сфера. Скованная из пары золотых монет, ощущается иначе чем другие пули"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/crow_lead/gold
-	icon_state = "musketball_proj" // САЙК ПОСТАВЬ СПРАЙТ
+	icon_state = "musketball_proj"
 	damage = 120
 
 /obj/item/ammo_casing/caseless/rogue/crow_lead/gold
 	name = "golden coin sphere"
 	desc = "Небольшая золотая сфера. Скованная из пары золотых монет, ощущается иначе чем другие пули"
 	projectile_type = /obj/projectile/bullet/crow_lead/gold
-	icon_state = "musketball" // САЙК ПОСТАВЬ СПРАЙТ
+	icon_state = "musketball_gold"
 
 /obj/projectile/bullet/crow_lead/gold/on_hit(atom/target, blocked = FALSE)
 	. = ..()

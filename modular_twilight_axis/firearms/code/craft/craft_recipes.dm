@@ -270,3 +270,4 @@
 	verbage = "makes"
 	craftdiff = 0
 	tools = list(/obj/item/rogueweapon/hammer = 1)
+	always_availible = FALSE
