@@ -85,6 +85,7 @@
 	H.set_blindness(-3)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)
+	REMOVE_TRAIT(H, TRAIT_BLOOD_RESISTANCE, SPECIES_TRAIT)
 
 /datum/advclass/gnoll/shaman
 	reset_stats = FALSE
