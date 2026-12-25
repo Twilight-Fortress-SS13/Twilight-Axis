@@ -21,6 +21,9 @@
 
 /mob/living/carbon/human/examine(mob/user)
 	. = list()
+	var/top_examine = user.client?.prefs?.top_examine
+	if(!top_examine)
+		. += span_info("ø ------------ ø")
 	var/observer_privilege = isobserver(user)
 	var/t_He = p_they(TRUE)
 	var/t_his = p_their()
@@ -67,9 +70,10 @@
 	if(observer_privilege)
 		obscure_name = FALSE
 
-	. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
+	if(top_examine)
+		. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
 
-	if(has_status_effect(/datum/status_effect/debuff/emberwine) && !HAS_TRAIT(src, TRAIT_NOMOOD))	// TA EDIT
+	if(!HAS_TRAIT(src, TRAIT_DETACHED) && has_status_effect(/datum/status_effect/debuff/emberwine))	// TA EDIT
 		. += "<span style='color: #ff80b5;'>[m1] looking horny.</span>"	// TA EDIT
 
 	if(user != src && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS) && HAS_TRAIT(user, TRAIT_ANTHRAXI))	// TA EDIT START
@@ -426,10 +430,15 @@
 	else
 		displayed_headshot = src.headshot_link
 
+	var/headshot_text
+	var/examine_links_text
 	var/can_show_masked_identity = !obscure_name || client?.prefs?.masked_examine || observer_privilege
 
 	if(can_show_masked_identity && (valid_headshot_link(src, displayed_headshot, TRUE)) && (user.client?.prefs.chatheadshot))
-		. += span_info("[chat_headshot(displayed_headshot)]")
+		headshot_text = span_info("[chat_headshot(displayed_headshot)]")
+
+	if(headshot_text && top_examine)
+		. += headshot_text
 
 	var/medical_text = ""
 	if(Adjacent(user))
@@ -470,7 +479,10 @@
 		if(length(get_examine_secrets_for(user))) // TA EDIT
 			examine_links += "<a href='?src=[REF(src)];task=view_secrets;'>Recall Secrets</a>" // TA EDIT
 		if(length(examine_links))
-			. += jointext(examine_links, " | ")
+			examine_links_text = jointext(examine_links, " | ")
+
+	if(examine_links_text && top_examine)
+		. += examine_links_text
 
 	/// Rumours & Gossip
 //	if(length(rumour) || length(noble_gossip)) TA EDIT START
@@ -871,6 +883,12 @@
 	if(!isnull(trait_exam))
 		. += trait_exam
 
+	if(!top_examine)
+		if(headshot_text)
+			. += headshot_text
+		. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
+		if(examine_links_text)
+			. += examine_links_text
 
 	if(pose_text)
 		. += fieldset_block("Pose", pose_text, "pose_block")
@@ -1085,13 +1103,6 @@
 					if((viewer.job in GLOB.garrison_positions) || (viewer.job in GLOB.retinue_positions) || (viewer.job in GLOB.courtier_positions) || (viewer.job in GLOB.noble_positions))
 						. += span_userdanger("DEFAULT DEBTOR OF THE CROWN!")
 
-//		if(name in GLOB.excommunicated_players)
-//			. += span_userdanger("HERETIC! SHAME!")
-
-		if(HAS_TRAIT(src, TRAIT_EXCOMMUNICATED))
-			. += span_userdanger("EXCOMMUNICATED! SHAME!")
-		if(name in GLOB.outlawed_players)
-			. += span_userdanger("OUTLAW!")
 		if(wear_neck && istype(wear_neck, /obj/item/clothing/neck/roguetown/collar/prisoner)) // TA EDIT START
 			var/obj/item/clothing/neck/roguetown/collar/prisoner/castifico_collar = wear_neck
 			var/collar_faction = "unknown"
@@ -1365,7 +1376,7 @@
 		else if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
 			heretic_text += "<span style='color:#E91E63'>A Devotee of Delight.</span>" // TA EDIT
 	// TA EDIT start
-	else if(HAS_TRAIT(src, TRAIT_XYLIX))
+	else if(xylix_disguise_enabled && HAS_TRAIT(src, TRAIT_XYLIX))
 		if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
 			if(seer)
 				heretic_text += "Matthiosian."

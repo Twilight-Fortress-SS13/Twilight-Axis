@@ -561,10 +561,12 @@
 			var/obj/item/clothing/mask/cigarette/user_cig = H.get_item_by_slot(SLOT_MOUTH)
 			var/obj/item/clothing/mask/cigarette/target_cig = target.get_item_by_slot(SLOT_MOUTH)
 			if(istype(user_cig) && istype(target_cig))
+				// TA EDIT START
 				if(user_cig.lit && !target_cig.lit)
-					target_cig.light(span_notice("[H] smoothly lights [target]'s [target_cig.name] with [H.p_their()] own during the kiss."))
+					target_cig.light(span_notice("[H] плавно прикуривает [target_cig.name] [target], используя свою [user_cig.name], прямо во время поцелуя."))
 				else if(!user_cig.lit && target_cig.lit)
-					user_cig.light(span_notice("[H] smoothly lights [H.p_their()] [user_cig.name] from [target]'s own during the kiss."))
+					user_cig.light(span_notice("[H] плавно прикуривает свою [user_cig.name] от [target_cig.name] [target] прямо во время поцелуя."))
+				// TA EDIT END
 		var/do_change
 		if(target.loc == user.loc)
 			do_change = TRUE
@@ -573,14 +575,7 @@
 				do_change = TRUE
 		if(do_change)
 			if(H.zone_selected == BODY_ZONE_PRECISE_MOUTH)
-				message_param = "страстно целует %t." // TA EDIT START
-				var/obj/item/clothing/mask/cigarette/user_cig = H.get_item_by_slot(SLOT_MOUTH)
-				var/obj/item/clothing/mask/cigarette/target_cig = target.get_item_by_slot(SLOT_MOUTH)
-				if(istype(user_cig) && istype(target_cig))
-					if(user_cig.lit && !target_cig.lit)
-						target_cig.light(span_notice("[H] плавно прикуривает [target_cig.name] [target], используя свою [user_cig.name] прямо во время поцелуя."))
-					else if(!user_cig.lit && target_cig.lit)
-						user_cig.light(span_notice("[H] плавно прикуривает свою [user_cig.name] от [target_cig.name] [target] прямо во время поцелуя.")) // TA EDIT END
+				message_param = "страстно целует %t." // TA EDIT
 			else if(H.zone_selected == BODY_ZONE_PRECISE_EARS)
 				message_param = "целует %t в ухо."
 				if(!HAS_TRAIT(target, TRAIT_DECEIVING_MEEKNESS) && !HAS_TRAIT(target, TRAIT_NOMOOD))
@@ -1740,7 +1735,7 @@
 	show_runechat = FALSE
 
 /mob/living/carbon/human/verb/emote_wwhistle()
-	set name = "Wolf Whistle"
+	set name = TA_EMOTE_NAME_EMOTE_WWHISTLE // TA EDIT
 	set category = "Emotes.Noises"
 
 	emote("wwhistle", intentional =	TRUE)
@@ -1754,7 +1749,7 @@
 	show_runechat = FALSE
 
 /mob/living/carbon/human/verb/emote_iwhistle()
-	set name = "Impressed Whistle"
+	set name = TA_EMOTE_NAME_EMOTE_IWHISTLE // TA EDIT
 	set category = "Emotes.Noises"
 
 	emote("iwhistle", intentional =	TRUE)

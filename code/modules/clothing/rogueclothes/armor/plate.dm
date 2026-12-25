@@ -481,7 +481,7 @@
 	name = "ordinator's blessed plate"
 	desc = "Blessed silver flutings trace across steel plate-and-maille, while the undercarriage lies heavily padded. Few \
 	could hope to pierce this mantle; fewer could truly be seen as worthy enough to don it. <br> These relics are oft-purported \
-	to have survived the Grenzelhoft-Otavan wars of yore - now, refurbished and repurposed to be worn against the Archenemy in His name."
+	to have survived the Bastonian-Otavan wars of yore - now, refurbished and repurposed to be worn against the Archenemy in His name." //TA EDIT
 	icon_state = "ordinatorplate"
 	is_silver = TRUE
 	is_lesser_silver = TRUE

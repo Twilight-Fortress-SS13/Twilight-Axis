@@ -958,7 +958,8 @@
 	wdefense = 5
 	force = 30
 	possible_item_intents = list(/datum/intent/claw/cut/iron, /datum/intent/claw/lunge/iron, /datum/intent/claw/rend)
-	wbalance = WBALANCE_NORMAL
+	special = /datum/special_intent/claw_rake // TA EDIT
+	wbalance = WBALANCE_SWIFT // TA EDIT
 	max_blade_int = 300
 	max_integrity = 200
 	gripsprite = FALSE
@@ -1001,7 +1002,7 @@
 	wdefense = 3
 	force = 25
 	possible_item_intents = list(/datum/intent/claw/cut/gronn, /datum/intent/claw/lunge/gronn, /datum/intent/claw/rend)
-	wbalance = WBALANCE_SWIFT
+	wbalance = WBALANCE_NORMAL // TA EDIT
 	max_blade_int = 200
 	max_integrity = 200
 
