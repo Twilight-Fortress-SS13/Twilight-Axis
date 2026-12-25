@@ -55,6 +55,11 @@
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 	)
 
+/datum/outfit/job/roguetown/gnoll/champion/pre_equip(mob/living/carbon/human/H, visualsOnly)
+	. = ..()
+	H.set_blindness(-3)
+	REMOVE_TRAIT(H, TRAIT_BLOOD_RESISTANCE, SPECIES_TRAIT)
+
 /datum/advclass/gnoll/champion
 	reset_stats = FALSE
 	maximum_possible_slots = -1
@@ -85,7 +90,6 @@
 	H.set_blindness(-3)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)
-	REMOVE_TRAIT(H, TRAIT_BLOOD_RESISTANCE, SPECIES_TRAIT)
 
 /datum/advclass/gnoll/shaman
 	reset_stats = FALSE
