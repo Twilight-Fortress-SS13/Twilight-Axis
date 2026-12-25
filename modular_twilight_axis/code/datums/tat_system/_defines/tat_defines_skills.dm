@@ -143,6 +143,7 @@
 #define TAT_VIRTUE_SKILL_CAP_BONUS_RULES list( \
 	/datum/virtue/combat/magical_potential = list(/datum/skill/magic/arcane = 1), \
 	/datum/virtue/combat/devotee = list(/datum/skill/magic/holy = 1), \
+	/datum/virtue/utility/riding = list(/datum/skill/misc/riding = SKILL_LEVEL_MASTER), \
 	/datum/virtue/utility/performer = list(/datum/skill/misc/music = 6) \
 )
 
