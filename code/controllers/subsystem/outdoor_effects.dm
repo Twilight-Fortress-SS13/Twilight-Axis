@@ -58,6 +58,7 @@ SUBSYSTEM_DEF(outdoor_effects)
 														new /datum/time_of_day/sunset(),
 														new /datum/time_of_day/dusk(),
 														new /datum/time_of_day/midnight())
+	var/list/atom/movable/screen/plane_master/weather_effect/weather_planes_need_vis = list()
 	var/alist/turf_weather_affectable_z_levels = alist()
 	var/next_day = FALSE // Resets when station_time is less than the next start time.
 
@@ -147,6 +148,21 @@ SUBSYSTEM_DEF(outdoor_effects)
 	if(!init_tick_checks)
 		MC_SPLIT_TICK
 	var/i = 0
+
+	//Add the fog and weather visuals to any new weather screens
+	if(SSweather.initialized)
+		if(length(weather_planes_need_vis))
+			for (i in 1 to weather_planes_need_vis.len)
+				var/atom/movable/screen/plane_master/weather_effect/W = weather_planes_need_vis[i]
+				if(W)
+					W.vis_contents = list(SSweather.get_fog_visual(), SSweather.get_weather_visual())
+				if(init_tick_checks)
+					CHECK_TICK
+				else if (MC_TICK_CHECK)
+					break
+			if (i)
+				weather_planes_need_vis.Cut(1, i+1)
+				i = 0
 
 	for (i in 1 to GLOB.SUNLIGHT_QUEUE_WORK.len)
 		var/turf/T = GLOB.SUNLIGHT_QUEUE_WORK[i]

@@ -1,3 +1,116 @@
+/atom/movable/weather_visual
+	name = ""
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	plane = WEATHER_EFFECT_PLANE
+	vis_flags = VIS_INHERIT_PLANE
+	alpha = 0
+	var/active = FALSE
+	var/icon_large
+	var/icon_small
+	var/datum/weather_motion/motion
+	var/list/atom/movable/weather_sprite/sprites
+	var/tier
+
+/atom/movable/weather_visual/Initialize(mapload)
+	. = ..()
+	var/list/view_size = getviewsize(world.view)
+	pixel_x = -((view_size[1] - 1) / 2) * world.icon_size
+	pixel_y = -((view_size[2] - 1) / 2) * world.icon_size
+
+/atom/movable/weather_visual/proc/show_blocks(new_icon_large, new_icon_small, new_tier, new_color)
+	icon_large = new_icon_large
+	icon_small = new_icon_small
+	tier = null
+	set_tier(new_tier)
+	fade_in(new_color)
+
+/atom/movable/weather_visual/proc/show_sprites(motion_type, new_tier, new_color)
+	motion = new motion_type
+	tier = new_tier
+	var/list/view_size = getviewsize(world.view)
+	var/shown = motion.sprite_count(tier, view_size)
+	sprites = list()
+	for(var/i in 1 to motion.sprite_count(length(motion.densities), view_size))
+		var/atom/movable/weather_sprite/sprite = new
+		sprite.alpha = i <= shown ? 255 : 0
+		sprite.start_motion(motion, view_size[1] * world.icon_size, view_size[2] * world.icon_size)
+		sprites += sprite
+	vis_contents = sprites.Copy(1, shown + 1)
+	fade_in(new_color)
+
+/atom/movable/weather_visual/proc/fade_in(new_color)
+	color = new_color
+	active = TRUE
+	animate(src, alpha = 255, time = WEATHER_TILE_FADE_IN_TIME)
+
+/atom/movable/weather_visual/proc/set_tier(new_tier)
+	if(tier == new_tier)
+		return
+	tier = new_tier
+	if(motion)
+		set_sprite_count(motion.sprite_count(tier, getviewsize(world.view)))
+		return
+	var/list/blocks = list()
+	add_blocks(blocks, icon_large, WEATHER_TILE_LATTICE_LARGE)
+	add_blocks(blocks, icon_small, WEATHER_TILE_LATTICE_SMALL)
+	overlays = blocks
+
+/atom/movable/weather_visual/proc/add_blocks(list/blocks, block_icon, lattice)
+	if(!block_icon)
+		return
+	var/list/view_size = getviewsize(world.view)
+	var/block_size = lattice * world.icon_size
+	for(var/offset_x = 0; offset_x < view_size[1] * world.icon_size; offset_x += block_size)
+		for(var/offset_y = 0; offset_y < view_size[2] * world.icon_size; offset_y += block_size)
+			var/mutable_appearance/block = mutable_appearance(block_icon, "[tier]")
+			block.pixel_x = offset_x
+			block.pixel_y = offset_y
+			blocks += block
+
+/atom/movable/weather_visual/proc/set_sprite_count(count)
+	for(var/i in 1 to length(sprites))
+		var/atom/movable/weather_sprite/sprite = sprites[i]
+		if(i > count)
+			sprite.fade_to(0)
+			continue
+		if(!(sprite in vis_contents))
+			vis_contents += sprite
+		sprite.fade_to(255)
+	addtimer(CALLBACK(src, PROC_REF(drop_hidden_sprites)), WEATHER_SPRITE_FADE_TIME)
+
+/atom/movable/weather_visual/proc/drop_hidden_sprites()
+	for(var/atom/movable/weather_sprite/sprite as anything in sprites)
+		if(!sprite.alpha)
+			vis_contents -= sprite
+
+/atom/movable/weather_visual/proc/fade_out()
+	animate(src, alpha = 0, time = WEATHER_TILE_FADE_OUT_TIME)
+
+/atom/movable/weather_visual/proc/clear()
+	active = FALSE
+	animate(src)
+	alpha = 0
+	overlays.Cut()
+	vis_contents.Cut()
+	QDEL_LIST(sprites)
+	sprites = null
+	QDEL_NULL(motion)
+	icon_large = null
+	icon_small = null
+	color = null
+	tier = null
+
+/**
+ * Shitty weather by Gomble
+ * Causes weather to occur on a z level in certain area types
+ *
+ * The effects of weather occur across an entire z-level. For instance, lavaland has periodic ash storms that scorch most unprotected creatures.
+ * Weather always occurs on different z levels at different times, regardless of weather type.
+ * Can have custom durations, targets, and can automatically protect indoor areas.
+ *
+ */
+
+
 /datum/weather
 
 	// ==== Modify these ====
@@ -17,23 +130,10 @@
 	//Scale volume with severity - good for if you only have 1 sound
 	var/scale_vol_with_severity = FALSE
 
-	var/weather_icon = 'icons/effects/weather_screen.dmi' // TA EDIT START
-	var/weather_icon_state = "rain"
-	var/weather_visual_color = "#ccffff"
-	var/weather_scroll_x = 0
-	var/weather_scroll_y = -256
-	var/weather_scroll_time = 10
-	var/weather_alpha_min = 90
-	var/weather_alpha_max = 230
-	var/weather_tile_size = 512
-	var/weather_tile_count = 3
-	var/weather_scroll_pingpong = FALSE
-	var/weather_severity_transition_time = 5
-	var/weather_fade_time = 10
-	var/parallax_weather = FALSE
-	var/weather_parallax_speed = 32
-	var/weather_offset_x = 0
-	var/weather_offset_y = 0 // TA EDIT END
+	var/tile_icon_large
+	var/tile_icon_small
+	var/tile_color
+	var/sprite_motion
 
 
 	/// See above - this is the lowest possible duration
@@ -65,7 +165,7 @@
 
 	var/running = FALSE
 
-	//Current severity - used for scaling effects, particle appearance, etc.
+	//Current severity - used for scaling effects, tile density, etc.
 	var/severity = 0
 
 	/// Whether a barometer can predict when the weather will happen
@@ -89,15 +189,20 @@
 
 	var/last_message = ""
 
-	var/blend_type // TA EDIT START
-	var/filter_type
-	var/secondary_filter_type // TA EDIT END
 /datum/weather/proc/severityMod()
 	if(severity <= 0) // TA EDIT
 		return 0 // TA EDIT
 	return max(0.3, severity / maxSeverity)
+
+/datum/weather/proc/tile_tier()
+	var/severity_mod = severityMod()
+	if(severity_mod >= WEATHER_TILE_HEAVY_SEVERITY_MOD)
+		return 3
+	if(severity_mod >= WEATHER_TILE_MEDIUM_SEVERITY_MOD)
+		return 2
+	return 1
 /*
-* arbitrary effects to run every time the particle_weather SS ticks
+* arbitrary effects to run every time the weather SS ticks
 * for storms this might be a random chance for lightning, etc.
 */
 /datum/weather/proc/tick()
@@ -125,16 +230,19 @@
 	running = TRUE
 	addtimer(CALLBACK(src, PROC_REF(wind_down)), weather_duration)
 
-	var/effect_color = color ? color : weather_visual_color // TA EDIT START
-	if(weather_icon_state)
-		SSweather.SetweatherEffect(weather_icon, weather_icon_state, effect_color, blend_type, filter_type, secondary_filter_type, weather_scroll_x, weather_scroll_y, weather_scroll_time, weather_tile_size, weather_tile_count, weather_scroll_pingpong) // TA EDIT END
+	if(tile_icon_large)
+		SSweather.show_weather_blocks(tile_icon_large, tile_icon_small, tile_tier(), color || tile_color)
+	else if(sprite_motion)
+		SSweather.show_weather_sprites(sprite_motion, tile_tier(), color || tile_color)
+	else if(weather_icon_state) // TA EDIT
+		SSweather.ta_show_climate_visual(src, color || weather_visual_color) // TA EDIT
 
 	//Always step severity to start
 	ChangeSeverity()
 
 
 /datum/weather/proc/ChangeSeverity()
-	if(!running)
+	if(!running || ta_climate_winding_down || SSweather.runningWeather != src) // TA EDIT
 		return
 	severityStepsTaken++
 
@@ -146,7 +254,10 @@
 		severity = newSeverity
 
 
-	SSweather.setWeatherSeverity(severityMod(), weather_severity_transition_time) // TA EDIT
+	if(tile_icon_large || sprite_motion)
+		SSweather.set_weather_visual_tier(tile_tier())
+	else if(weather_icon_state) // TA EDIT
+		SSweather.ta_set_climate_visual_severity(src) // TA EDIT
 
 	//Send new severity message if the message has changed
 	if(last_message != scale_range_pick(minSeverity, maxSeverity, severity, weather_messages))
@@ -165,9 +276,15 @@
  *
  */
 /datum/weather/proc/wind_down()
+	if(!running || SSweather.runningWeather != src || severity <= 0) // TA EDIT START
+		return
+	ta_climate_winding_down = TRUE
 	severity = 0
-	var/fade_time = max(1, weather_fade_time) // TA EDIT START
-	SSweather.setWeatherSeverity(0, fade_time)
+	var/fade_time = max(1, weather_fade_time)
+	if(tile_icon_large || sprite_motion)
+		SSweather.fade_weather_visual()
+	else if(weather_icon_state)
+		SSweather.ta_fade_climate_visual(fade_time)
 	addtimer(CALLBACK(src, PROC_REF(end)), fade_time) // TA EDIT END
 
 
@@ -175,7 +292,7 @@
 /**
  * Fully ends the weather
  *
- * Effects no longer occur and particles are wound down
+ * Effects no longer occur and visuals are cleared
  * Removes weather from processing completely
  *
  */

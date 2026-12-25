@@ -45,7 +45,6 @@
 	weather_scroll_time = 200
 	weather_alpha_min = 155
 	weather_alpha_max = 245
-	weather_tile_count = 4
 
 	scale_vol_with_severity = TRUE
 	weather_sounds = list(/datum/looping_sound/dust_storm)
@@ -63,40 +62,14 @@
 	probability = 30
 	target_trait = WEATHER_RAIN // Acts like rain to wash away blood and dirt from objects and turfs
 
-	#ifndef SPACEMAN_DMM
-	filter_type = filter(type="alpha", render_source = O_LIGHTING_VISUAL_RENDER_TARGET, flags = MASK_INVERSE)
-	secondary_filter_type = filter(type="alpha", render_source = FOG_RENDER_TARGET, flags = MASK_INVERSE)
-	#endif
-
-	var/old_plane
-
-/datum/weather/dust_storm/start(color)
-	if(SSweather?.runningWeather != src)
-		return
-	. = ..()
-	for(var/area/area as anything in GLOB.areas)
-		if(area.outdoors)
-			if(!old_plane)
-				old_plane = area.plane
-			area.icon = 'icons/effects/weather_overlay.dmi'
-			area.icon_state = "weather_overlay"
-			area.plane = WEATHER_OVERLAY_PLANE
-			area.blend_mode = BLEND_OVERLAY
-			area.invisibility = INVISIBILITY_LIGHTING
+	ta_climate_fog_masks = TRUE
+	weather_fade_time = 10
 
 /datum/weather/dust_storm/end()
 	if(SSweather?.runningWeather != src)
 		return
 	ta_climate_stop_all_weather_sounds()
-	. = ..()
-	for(var/area/area as anything in GLOB.areas)
-		if(area.outdoors)
-			area.icon = initial(area.icon)
-			area.icon_state = ""
-			area.plane = old_plane
-			area.blend_mode = initial(area.blend_mode)
-			area.invisibility = initial(area.invisibility)
-	old_plane = null
+	return ..()
 
 // Washes away blood and dirt from the mob itself.
 /datum/weather/dust_storm/weather_act(mob/living/L)

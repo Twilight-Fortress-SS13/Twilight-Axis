@@ -4724,6 +4724,7 @@
 #include "modular_twilight_axis\code\modules\weather\weather.dm"
 #include "modular_twilight_axis\code\modules\weather\weather_forecasts.dm"
 #include "modular_twilight_axis\code\modules\weather\weather_hazards.dm"
+#include "modular_twilight_axis\code\modules\weather\weather_visual.dm"
 #include "modular_twilight_axis\code\onclick\click.dm"
 #include "modular_twilight_axis\ducal_court\code\ducal_court.dm"
 #include "modular_twilight_axis\ducal_court\code\ducal_court_actions.dm"

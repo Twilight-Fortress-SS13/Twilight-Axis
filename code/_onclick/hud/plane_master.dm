@@ -308,21 +308,32 @@
 	plane = WEATHER_EFFECT_PLANE
 	blend_mode = BLEND_OVERLAY
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT // TA EDIT
-	screen_loc = "CENTER-2:-16, CENTER" // TA EDIT
 	//render_relay_plane = RENDER_PLANE_GAME
-	var/obj/weather_effect/weather_visual // TA EDIT
 
 /atom/movable/screen/plane_master/weather_effect/Initialize(mapload)
 	. = ..()
-	filters += filter(type="alpha", render_source=WEATHER_RENDER_TARGET) // TA EDIT START
-	weather_visual = new /obj/weather_effect()
-	vis_contents = list(weather_visual)
-	SSweather.registerWeatherEffect(weather_visual) // TA EDIT END
+	//filters += filter(type="alpha", render_source=WEATHER_RENDER_TARGET)
+	SSoutdoor_effects.weather_planes_need_vis |= src
+	SSweather.weather_planes += src
+	update_masks()
 
 /atom/movable/screen/plane_master/weather_effect/Destroy()
-	SSweather.unregisterWeatherEffect(weather_visual) // TA EDIT START
-	QDEL_NULL(weather_visual)
+	SSoutdoor_effects.weather_planes_need_vis -= src // TA EDIT START
+	SSweather.weather_planes -= src
 	return ..() // TA EDIT END
+
+/atom/movable/screen/plane_master/weather_effect/proc/update_masks()
+	if(SSweather.fog_visual?.active || (SSweather.weather_visual?.active && SSweather.runningWeather?.ta_climate_fog_masks)) // TA EDIT
+		filters = list(
+			filter(type = "alpha", render_source = WEATHER_RENDER_TARGET),
+			filter(type = "alpha", render_source = O_LIGHTING_VISUAL_RENDER_TARGET, flags = MASK_INVERSE),
+			filter(type = "alpha", render_source = FOG_RENDER_TARGET, flags = MASK_INVERSE),
+		)
+	else if(SSweather.weather_visual?.active)
+		filters = list(filter(type = "alpha", render_source = WEATHER_RENDER_TARGET))
+	else
+		filters = list()
+
 /* Our sunlight planemaster mashes all of our sunlight overlays together into one				*/
 /* The fullscreen then grabs the plane_master with a layer filter, and colours it				*/
 /* We do this so the sunlight fullscreen acts as a big lighting object, in our lighting plane */

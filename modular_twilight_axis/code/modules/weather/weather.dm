@@ -90,9 +90,6 @@
 	weather_sounds = list(/datum/looping_sound/ta_climate_sandstorm)
 	indoor_weather_sounds = list(/datum/looping_sound/ta_climate_sandstorm/indoors)
 	weather_messages = list(span_notice("Ветер приносит сухую пыль."), span_warning("Песчинки неприятно колют открытое лицо."))
-	parallax_weather = TRUE
-	weather_parallax_speed = 16
-	weather_tile_count = 5
 /datum/weather/sandstorm
 	ta_climate_weather = TRUE
 	weather_duration_lower = 3 MINUTES
@@ -162,9 +159,6 @@
 	weather_messages = list(span_warning("С неба сыплется горячий пепел."), span_danger("Пепел обжигает незащищённую кожу!"))
 	minSeverity = 30
 	maxSeverity = 75
-	parallax_weather = TRUE
-	weather_parallax_speed = 20
-	weather_tile_count = 5
 /datum/looping_sound/ta_climate_hotwind
 	mid_sounds = list('modular_twilight_axis/sound/weather/wind.ogg')
 	mid_length = 15 SECONDS
@@ -339,7 +333,6 @@
 	maxSeverity = 5
 	weather_duration_lower = 4 MINUTES
 	weather_duration_upper = 8 MINUTES
-	weather_tile_count = 5
 /datum/weather/fireflies/weather_act(mob/living/L)
 	if(ishuman(L))
 		L.add_stress(/datum/stressevent/ta_climate_fireflies)
@@ -358,7 +351,6 @@
 	weather_scroll_time = 10
 	weather_alpha_min = 135
 	weather_alpha_max = 240
-	weather_tile_count = 4
 	weather_duration_lower = 5 MINUTES
 	weather_duration_upper = 10 MINUTES
 	weather_sounds = list(/datum/looping_sound/ta_climate_hurricane)
@@ -686,6 +678,7 @@
 	if(!running || ta_climate_winding_down || SSweather?.runningWeather != src)
 		return
 	ta_climate_winding_down = TRUE
+	SSweather.fade_fog()
 	return ..()
 
 /datum/weather/leaves_gentle
@@ -853,9 +846,10 @@
 	return ..()
 
 /datum/weather/fog/start(color)
-	if(SSweather?.runningWeather != src)
+	if(running || SSweather?.runningWeather != src)
 		return
-	return ..()
+	. = ..()
+	SSweather.show_fog(color || color_low, color || color_high, fog_alpha)
 
 /datum/weather/fog/end()
 	if(SSweather?.runningWeather != src)
@@ -963,18 +957,6 @@
 		return FALSE
 	return ..()
 
-
-/obj/weather_effect/fog_parallax/proc/ta_climate_start_parallax_scroll(datum/weather/W)
-	if(!W || !W.ta_climate_weather || !W.parallax_weather)
-		return
-	if(detail_layer)
-		vis_contents -= detail_layer
-	if(!W.weather_scroll_x && !W.weather_scroll_y)
-		return
-	var/matrix/end_transform = matrix()
-	end_transform.Translate(W.weather_scroll_x, W.weather_scroll_y)
-	animate(src, transform = end_transform, time = max(1, W.weather_scroll_time), loop = -1, tag = "ta_climate_weather_drift")
-	animate(transform = null, time = 0)
 
 /datum/weather/heatwave/start(color)
 	if(SSweather?.runningWeather != src)

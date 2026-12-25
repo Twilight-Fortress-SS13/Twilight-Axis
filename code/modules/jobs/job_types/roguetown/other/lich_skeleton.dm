@@ -21,18 +21,16 @@ LICH SKELETONS
 
 	change_origin(H, /datum/virtue/origin/unselectable/skeleton, "Legion")
 
-// TA EDIT START
-/datum/advclass/greater_skeleton/lich/equipme(mob/living/carbon/human/H)
-	. = ..()
-	if(maximum_possible_slots != -1)
+/datum/advclass/greater_skeleton/lich/equipme(mob/living/carbon/human/H, dummy = FALSE, list/given_answers = null, apply_prefs = TRUE) // TA EDIT START
+	. = ..(H, dummy, given_answers, apply_prefs)
+	if(H && !dummy && maximum_possible_slots != -1)
 		RegisterSignal(H, COMSIG_LIVING_DEATH, PROC_REF(on_limited_lich_skeleton_death))
 
 /datum/advclass/greater_skeleton/lich/proc/on_limited_lich_skeleton_death(mob/living/carbon/human/H)
 	SIGNAL_HANDLER
 	UnregisterSignal(H, COMSIG_LIVING_DEATH)
 	if(total_slots_occupied > 0)
-		SSrole_class_handler.adjust_class_amount(src, -1)
-// TA EDIT END
+		SSrole_class_handler.adjust_class_amount(src, -1) // TA EDIT END
 
 // Melee goon w/ sidearm picks like javs/sling/knife/single use net. All-rounder.
 /datum/advclass/greater_skeleton/lich/legionnaire

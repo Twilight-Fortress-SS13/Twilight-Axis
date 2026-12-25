@@ -1,13 +1,9 @@
 /datum/weather/hail
 	name = "Hail"
 	desc = "Hailstorm"
-	weather_icon_state = "hail" // TA EDIT START
-	weather_visual_color = "#ccffff"
-	weather_scroll_y = -512
-	weather_scroll_time = 16
-	weather_alpha_min = 125
-	weather_alpha_max = 245
-	weather_tile_count = 4 // TA EDIT END
+	tile_icon_large = WEATHER_TILE_HAIL_LARGE
+	tile_icon_small = WEATHER_TILE_HAIL_SMALL
+	tile_color = "#ccffff"
 
 	scale_vol_with_severity = TRUE
 	weather_sounds = list(/datum/looping_sound/hail)
@@ -24,7 +20,6 @@
 /datum/weather/hail/weather_act(mob/living/L)
 	if(issimple(L))
 		return
-
 	if(L.bodytemperature > BODYTEMP_COLD_LEVEL_ONE_MAX + 2) // TA EDIT
 		L.ta_climate_weather_temperature(-rand(2, 3)) // TA EDIT
 	var/armor_block = L.run_armor_check(BODY_ZONE_HEAD, "blunt", blade_dulling=BCLASS_BLUNT)

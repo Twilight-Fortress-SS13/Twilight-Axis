@@ -1,14 +1,8 @@
 /datum/weather/snow_gentle
 	name = "Snowfall" // TA EDIT
 	desc = "Тихий снегопад. Снежинки медленно опускаются на землю." // TA EDIT
-	weather_icon_state = "snow"
-	weather_visual_color = "#ffffff"
-	weather_scroll_x = -512
-	weather_scroll_y = -512
-	weather_scroll_time = 64
-	weather_alpha_min = 105
-	weather_alpha_max = 225
-	weather_tile_count = 4
+	sprite_motion = /datum/weather_motion/snow
+	tile_color = "#ffffff"
 
 	scale_vol_with_severity = TRUE
 	weather_sounds = list(/datum/looping_sound/snow)
@@ -32,14 +26,8 @@
 /datum/weather/snow_storm
 	name = "Snowstorm" // TA EDIT
 	desc = "Сильный снегопад и порывистый ветер ухудшают видимость." // TA EDIT
-	weather_icon_state = "snow_storm"
-	weather_visual_color = "#ffffff"
-	weather_scroll_x = -512
-	weather_scroll_y = -512
-	weather_scroll_time = 36
-	weather_alpha_min = 130
-	weather_alpha_max = 245
-	weather_tile_count = 4
+	sprite_motion = /datum/weather_motion/snow
+	tile_color = "#ffffff"
 
 	scale_vol_with_severity = TRUE
 	weather_sounds = list(/datum/looping_sound/snow)

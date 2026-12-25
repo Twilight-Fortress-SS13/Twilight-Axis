@@ -39,22 +39,76 @@
 	new_transform.Translate(-offset, -offset)
 	transform = new_transform
 
+/atom/movable/fog_visual
+	name = ""
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	plane = WEATHER_EFFECT_PLANE
+	vis_flags = VIS_INHERIT_PLANE
+	alpha = 0
+	var/active = FALSE
+	var/list/atom/movable/fog_layer/layers
+
+/atom/movable/fog_visual/Initialize(mapload)
+	. = ..()
+	var/list/view_size = getviewsize(world.view)
+	pixel_x = -((view_size[1] - 1) / 2) * world.icon_size
+	pixel_y = -((view_size[2] - 1) / 2) * world.icon_size
+	layers = list(
+		new /atom/movable/fog_layer(null, "fog1", FOG_SCROLL_TIME_NEAR),
+		new /atom/movable/fog_layer(null, "fog2", FOG_SCROLL_TIME_FAR),
+	)
+
+/atom/movable/fog_visual/proc/show(color_low, color_high, max_alpha)
+	var/list/low = rgb2num(color_low)
+	var/list/high = rgb2num(color_high)
+	color = list(
+		(high[1] - low[1]) / 255, (high[2] - low[2]) / 255, (high[3] - low[3]) / 255, 0,
+		low[1] / 255, low[2] / 255, low[3] / 255, 0,
+		0, 0, 0, 0,
+		0, 0, 0, max_alpha / 255,
+		0, 0, 0, 0
+	)
+	active = TRUE
+	vis_contents = layers
+	for(var/atom/movable/fog_layer/fog_layer as anything in layers)
+		fog_layer.start_scroll()
+	animate(src, alpha = 255, time = FOG_FADE_IN_TIME)
+
+/atom/movable/fog_visual/proc/fade_out()
+	animate(src, alpha = 0, time = FOG_FADE_OUT_TIME)
+
+/atom/movable/fog_visual/proc/clear()
+	active = FALSE
+	animate(src)
+	alpha = 0
+	vis_contents.Cut()
+
+/atom/movable/fog_layer
+	name = ""
+	icon = 'icons/effects/weather_fog.dmi'
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	plane = WEATHER_EFFECT_PLANE
+	vis_flags = VIS_INHERIT_PLANE
+	var/scroll_time
+
+/atom/movable/fog_layer/Initialize(mapload, state, scroll_time)
+	. = ..()
+	icon_state = state
+	src.scroll_time = scroll_time
+	var/mutable_appearance/wrap = mutable_appearance(icon, icon_state)
+	wrap.pixel_x = FOG_TEXTURE_SIZE
+	add_overlay(wrap)
+
+/atom/movable/fog_layer/proc/start_scroll()
+	transform = null
+	var/matrix/shifted = matrix()
+	shifted.Translate(-FOG_TEXTURE_SIZE, 0)
+	animate(src, transform = shifted, time = scroll_time, loop = -1)
+	animate(transform = null, time = 0)
+
 /datum/weather/fog
 	name = "Fog"
 	desc = "Gentle fog, la la description."
-	weather_icon = 'icons/effects/weather_fog.dmi' // TA EDIT START
-	weather_icon_state = "fog"
-	weather_visual_color = "#ffffff"
-	weather_scroll_x = 512
-	weather_scroll_y = 0
-	weather_scroll_time = 480
-	weather_alpha_min = 132
-	weather_alpha_max = 205
-	weather_tile_size = 512
-	weather_tile_count = 3
-	weather_scroll_pingpong = FALSE
-	parallax_weather = TRUE
-	weather_parallax_speed = 32 // TA EDIT END
 
 	scale_vol_with_severity = TRUE
 	//weather_sounds = list(/datum/looping_sound/rain)
@@ -69,39 +123,47 @@
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	probability = 30
 	target_trait = WEATHER_RAIN
-	#ifndef	SPACEMAN_DMM // TA EDIT START
-	filter_type = filter(type="alpha", render_source = O_LIGHTING_VISUAL_RENDER_TARGET, flags = MASK_INVERSE)
-	secondary_filter_type = filter(type="alpha", render_source = FOG_RENDER_TARGET, flags = MASK_INVERSE)
-	#endif // TA EDIT END
 
-/datum/weather/fog/swamp // TA EDIT START
-	name = "Swamp Fog"
-	weather_visual_color = "#7cc572"
-	probability = 10 // TA EDIT END
-
-/datum/weather/fog/darkness // TA EDIT START
-	name = "Omen of Darkness Fog"
-	weather_visual_color = "#55505f"
-	weather_alpha_min = 155
-	weather_alpha_max = 220
-	probability = 1 // TA EDIT END
-
-/datum/weather/fog/blood // TA EDIT START
-	name = "Omen of Blood Feat Fog"
-	weather_visual_color = "#c91622"
-	weather_alpha_min = 150
-	weather_alpha_max = 225
-	probability = 1 // TA EDIT END
-
+	var/color_low = "#a1a1a1"
+	var/color_high = "#e2dcd8"
+	var/fog_alpha = 227
+	weather_fade_time = FOG_FADE_OUT_TIME // TA EDIT
 
 /datum/weather/fog/necra
 	name = "Necra Fog"
 	weather_duration_upper = 5 HOURS
-	weather_visual_color = "#bed7d8" // TA EDIT
+	color_low = "#7c9b98"
+	color_high = "#5ea9b6"
+	fog_alpha = 255
+
+/datum/weather/fog/necra/end()
+	. = ..()
+	if(SSevent_scheduler.fog_active)
+		SSevent_scheduler.fog_ended()
+
+/datum/weather/fog/swamp
+	name = "Swamp Fog"
+	color_low = "#3f5e0f"
+	color_high = "#158832"
+	probability = 10
+
+/datum/weather/fog/darkness
+	name = "Omen of Darkness Fog"
+	color_high = "#a1a1a1"
+	probability = 1
+
+/datum/weather/fog/blood
+	name = "Omen of Blood Feat Fog"
+	color_low = "#5e0101"
+	color_high = "#230000"
+	fog_alpha = 255
+	probability = 1
 
 /datum/weather/fog/zizo
 	name = "Omen of Zizo Defilment Fog"
-	weather_visual_color = "#7ead93" // TA EDIT
+	color_low = "#7c9b88"
+	color_high = "#7ead93"
+	fog_alpha = 255
 	probability = 0 // TA EDIT
 	weather_duration_upper = 15 MINUTES //long as Zizo's defilement lasts
 
@@ -113,7 +175,9 @@
 
 /datum/weather/fog/zizo_short
 	name = "Omen of Zizo Fog"
-	weather_visual_color = "#7ead93" // TA EDIT
+	color_low = "#7c9b88"
+	color_high = "#7ead93"
+	fog_alpha = 255
 	probability = 0 // TA EDIT
 	//shorter duration, used for pet cemetary
 
@@ -122,8 +186,3 @@
 		return
 	if(HAS_TRAIT(L, TRAIT_CABAL)) //zizites see this as slightly good omen
 		L.add_stress(/datum/stressevent/zizo_fog)
-
-/datum/weather/fog/necra/end() // TA EDIT START
-	. = ..()
-	if(SSevent_scheduler.fog_active)
-		SSevent_scheduler.fog_ended() // TA EDIT END
