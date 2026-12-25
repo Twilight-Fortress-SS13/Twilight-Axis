@@ -55,7 +55,7 @@
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 	)
 
-/datum/outfit/job/roguetown/gnoll/champion/pre_equip(mob/living/carbon/human/H, visualsOnly)
+/datum/outfit/job/roguetown/gnoll/generic/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	. = ..()
 	H.set_blindness(-3)
 	REMOVE_TRAIT(H, TRAIT_BLOOD_RESISTANCE, SPECIES_TRAIT)
