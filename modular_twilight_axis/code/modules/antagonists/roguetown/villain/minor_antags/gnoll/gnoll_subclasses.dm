@@ -121,10 +121,8 @@
 		/datum/action/cooldown/spell/gnoll/consume,
 		/datum/action/cooldown/spell/gnoll/abduct/shaman,
 		/datum/action/cooldown/spell/gnoll/track,
-		/obj/effect/proc_holder/spell/invoked/resurrect/graggar/gnoll,
 		/datum/action/cooldown/spell/gnoll/death_sense,
 		/datum/action/cooldown/spell/gnoll/blood_cocoon,
-		/datum/action/cooldown/spell/gnoll/seal_wounds,
 		/datum/action/cooldown/spell/convert_heretic,
 	)
 
