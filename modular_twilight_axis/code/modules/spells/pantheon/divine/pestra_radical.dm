@@ -329,7 +329,7 @@
 		/datum/skill/magic/holy = SKILL_LEVEL_MASTER,
 	)
 	adv_stat_ceiling = list(STAT_STRENGTH = 5)
-
+	subclass_languages = list(/datum/language/undead)
 /datum/outfit/job/roguetown/wretch/keeper/pre_equip(mob/living/carbon/human/H)
 	..()
 	neck = /obj/item/clothing/neck/roguetown/psicross/pestra
