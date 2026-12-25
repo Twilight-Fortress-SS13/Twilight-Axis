@@ -550,6 +550,7 @@
 #define TRAIT_OATHBREAKER "Oathbreaker"
 #define TRAIT_MAGIC_SHIELD "Projectile Reflection"
 #define TRAIT_BLOODRAIDER "Blood Raider"
+#define TRAIT_FAKE_ZOMBIE "Fake Deadite"
 // If you want description to show up you gotta have the trait name defined BEFORE this lol
 
 GLOBAL_LIST_INIT(roguetraits, list(
@@ -908,6 +909,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_OATHBREAKER = span_bloody("I chose to abandon my servitude to the False Ten and sided with Matthios, Father of Freedom. Tennites across the land know of my 'heresy', but I fear not their wrath, for Matthios grands me arms to slay every tyrant I can reach."),
 	TRAIT_MAGIC_SHIELD = span_info("My magic protect me from range weapon."),
 	TRAIT_BLOODRAIDER = span_cult("Her blessing thirsts in my veins. Every drop I spill upon the surface is a prayer, and every drop I drink is a debt repaid to the Spider Queen."),
+	TRAIT_FAKE_ZOMBIE = span_bloody("Моими силами или нет, но почему-то умертвия считают меня одним из них...")
 ))
 
 // trait accessor defines

@@ -60,7 +60,7 @@
 	devotion_cost = 50
 	cast_range = 8
 	charge_time = 2 SECONDS
-	cooldown_time = 60 SECONDS
+	cooldown_time = 1 MINUTES
 
 /datum/action/cooldown/spell/miracle/reversed_absolve/cast(atom/cast_on)
 	. = ..()
@@ -74,7 +74,7 @@
 		return FALSE
 	if(spell_guard_check(C, TRUE))
 		return FALSE
-	if(C.anti_magic_check(TRUE, TRUE))
+	if(C.anti_magic_check())
 		return FALSE
 	var/brute_amount = H.getBruteLoss()
 	var/burn_amount = H.getFireLoss()
@@ -156,7 +156,7 @@
 		return FALSE
 	if(spell_guard_check(C, TRUE))
 		return FALSE
-	if(C.anti_magic_check(TRUE, TRUE))
+	if(C.anti_magic_check())
 		return FALSE
 	C.apply_status_effect(/datum/status_effect/debuff/corruption)
 	return TRUE
@@ -198,10 +198,12 @@
 
 /datum/action/cooldown/spell/miracle/create_rot/cast(atom/cast_on)
 	. = ..()
+	cooldown_time = 5 MINUTES
 	if(istype(cast_on, /obj/item/reagent_containers/food/snacks/rogue))
 		var/obj/item/reagent_containers/food/snacks/rogue/food = cast_on
 		food.become_rotten()
-		return FALSE
+		cooldown_time = 5 SECONDS
+		return TRUE
 	else if(ishuman(cast_on))
 		var/mob/living/carbon/human/C = cast_on
 		if(C == owner)
@@ -212,8 +214,10 @@
 			return FALSE
 		if(spell_guard_check(C, TRUE))
 			return FALSE
-		if(C.anti_magic_check(TRUE, TRUE))
+		if(C.anti_magic_check())
 			return FALSE
+		if(C.stat == DEAD)
+			cooldown_time = 30 SECONDS // ZOMBE ARMY
 		C.apply_status_effect(/datum/status_effect/debuff/infected)
 		return TRUE
 	return FALSE
