@@ -127,7 +127,7 @@
 		/datum/action/cooldown/spell/gnoll/abduct/shaman,
 		/datum/action/cooldown/spell/gnoll/track,
 		/datum/action/cooldown/spell/gnoll/death_sense,
-		/datum/action/cooldown/spell/gnoll/blood_cocoon,
+		/datum/action/cooldown/spell/gnoll/pack_tactics,
 		/datum/action/cooldown/spell/convert_heretic,
 	)
 
