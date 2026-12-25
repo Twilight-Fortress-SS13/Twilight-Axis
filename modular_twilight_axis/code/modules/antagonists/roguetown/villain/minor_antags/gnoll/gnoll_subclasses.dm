@@ -173,13 +173,14 @@
 	miss_text = "slashes the air!"
 	miss_sound = "bluntwooshlarge"
 	attack_verb = list("cuts", "slashes")
+	damfactor = 1.2
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/generic/dagger
 	name = "Gnoll Piercing Claw"
 	desc = "A short, wicked claw built for rapid thrusts. Lightweight and well-balanced for shucking grapplers like oysters."
 	possible_item_intents = list(/datum/intent/dagger/thrust/gnoll_claw, /datum/intent/dagger/thrust/pick, /datum/intent/dagger/cut/gnoll_claw, /datum/intent/dagger/sucker_punch)
 	wbalance = WBALANCE_SWIFT
-	wdefense = 5
+	wdefense = 3
 	force = 25
 	associated_skill = /datum/skill/combat/unarmed
 	special = /datum/special_intent/dagger_dash
