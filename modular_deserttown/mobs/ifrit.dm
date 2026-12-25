@@ -80,10 +80,41 @@
 	var/list/hit_list = list(owner)
 	for(var/turf/target_turf in burn_turfs)
 		if(target_turf.is_blocked_turf(exclude_mobs = TRUE))
-			explosion(target_turf, -1, 0, 4, 0, 0, flame_range = 1, soundin = explode_sound)
+			fire_blast(target_turf)
 			return
 		burn_turf(target_turf, hit_list, owner)
 		sleep(fire_delay)
+
+/datum/action/cooldown/mob_cooldown/fire_breath/proc/fire_blast(turf/epicenter)
+	if(!epicenter)
+		return
+	var/blast_range = 4
+	var/sound_to_play = islist(explode_sound) ? pick(explode_sound) : explode_sound
+	playsound(epicenter, sound_to_play, 100, TRUE)
+
+	var/datum/effect_system/explosion/E = new
+	E.set_up(epicenter)
+	E.start()
+
+	if(!istransparentturf(epicenter))
+		new /obj/effect/curtain_fire(epicenter, 10 SECONDS, owner, BODY_ZONE_CHEST)
+
+	for(var/mob/M in viewers(blast_range, epicenter))
+		if(M.client)
+			var/dist = get_dist(M, epicenter)
+			var/shake = sqrt(max(blast_range - dist, 0) * 0.1)
+			if(shake > 0)
+				shake_camera(M, 25, CLAMP(shake, 0, 10))
+
+	for(var/mob/living/L in viewers(blast_range, epicenter))
+		if(L == owner)
+			continue
+		var/brute = rand(15, 60) / 5
+		var/burn = rand(25, 90) / 5
+		for(var/i in 1 to 5)
+			var/zone = pick(BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
+			arcyne_strike(L, L, null, brute, zone, BCLASS_BLUNT, PEN_NONE, "concussive impact", TRUE, TRUE, FALSE, BRUTE, 1, TRUE)
+			arcyne_strike(L, L, null, burn, zone, BCLASS_BURN, PEN_NONE, "concussive blast", TRUE, TRUE, FALSE, BURN, null, TRUE)
 
 /datum/action/cooldown/mob_cooldown/fire_breath/proc/burn_turf(turf/fire_turf, list/hit_list, mob/living/source)
 	var/obj/effect/hotspot/fire_hotspot = new /obj/effect/hotspot(fire_turf)
