@@ -49,13 +49,15 @@
 		spin = FALSE, \
 		force = H.move_force) // Do not call handle_knockback like in knockback cuz that means it will hardstun.
 
-/datum/intent/mace/smash/prewarning()
+/datum/intent/mace/smash/prewarning() // TA EDIT
 	if(!mastermob || mastermob.next_move > world.time)
 		return
 	if(last_prewarning_sound > world.time)
 		return
 	last_prewarning_sound = world.time + clickcd
-	playsound(mastermob, pick('sound/combat/wooshes/blunt/wooshhuge (2).ogg'), 100, FALSE)
+	stop_smash_sound() // TA EDIT
+	smash_sound_channel = SSsounds.random_available_channel() // TA EDIT
+	smash_sound_listeners = playsound(mastermob, pick('sound/combat/wooshes/blunt/wooshhuge (2).ogg'), 100, FALSE, channel = smash_sound_channel) // TA EDIT
 
 /datum/intent/mace/smash/lesser
 	name = "one-handed smash" //Exclusive to Warhammers, and other mace-styled bludgeons that can only be wielded in one hand.
@@ -536,6 +538,8 @@
 
 // Whip-specific intents.
 /datum/intent/whip/lash
+	effective_range_type = EFF_RANGE_ABOVE // TA EDIT
+	effective_range = 1 // TA EDIT
 	name = "lash"
 	desc = "Lash the whip against a target from afar. </br>Uniquely deals lashing wounds, which inflicts tremendous blood loss and pain onto the target."
 	blade_class = BCLASS_LASHING
@@ -555,6 +559,8 @@
 	attack_verb = list("deftly lashes", "sharply cracks")
 
 /datum/intent/whip/crack
+	effective_range_type = EFF_RANGE_ABOVE // TA EDIT
+	effective_range = 1 // TA EDIT
 	name = "crack"
 	desc = "Crack the whip's tip against a target, leaving terrible cuts in its wake. </br>Cracking can uniquely dismember limbs and cause disembowelments."
 	blade_class = BCLASS_CUT				//Lets you dismember
@@ -592,3 +598,19 @@
 	reach = 1								//No range, cus not meant to be a flat-out combat intent.
 	icon_state = "inpunish"
 	item_d_type = "slash"
+
+/datum/intent/mace/smash/proc/stop_smash_sound() // TA EDIT
+	if(smash_sound_channel)
+		for(var/mob/listener as anything in smash_sound_listeners)
+			if(!QDELETED(listener))
+				listener.stop_sound_channel(smash_sound_channel)
+	smash_sound_listeners = null
+	smash_sound_channel = null
+
+/datum/intent/mace/smash/on_mouse_up() // TA EDIT
+	stop_smash_sound()
+	return ..()
+
+/datum/intent/mace/smash/Destroy() // TA EDIT
+	stop_smash_sound()
+	return ..()

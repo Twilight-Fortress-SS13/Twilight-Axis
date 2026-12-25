@@ -1,9 +1,15 @@
 /datum/weather/rain_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_icon_large = WEATHER_TILE_RAIN_LARGE
-	tile_icon_small = WEATHER_TILE_RAIN_SMALL
-	tile_color = "#ccffff"
+	weather_icon_state = "rain" // TA EDIT START
+	weather_visual_color = "#ccffff"
+	weather_scroll_y = -512
+	weather_scroll_time = 20
+	weather_alpha_min = 75
+	weather_alpha_max = 165
+	weather_tile_count = 4
+	weather_duration_lower = 5 MINUTES
+	weather_duration_upper = 10 MINUTES // TA EDIT END
 
 	scale_vol_with_severity = TRUE
 	weather_sounds = list(/datum/looping_sound/rain)
@@ -27,6 +33,8 @@
 	if(HAS_TRAIT(L, TRAIT_ABYSSOR_SWIM))
 		L.add_stress(/datum/stressevent/abyssor_rain)
 
+	if(L.bodytemperature > BODYTEMP_COLD_LEVEL_ONE_MAX + 3) // TA EDIT
+		L.ta_climate_weather_temperature(-rand(1, 3)) // TA EDIT
 	L.adjust_fire_stacks(-100)
 	L.SoakMob(FULL_BODY)
 	wash_atom(L, CLEAN_WEAK)
@@ -34,9 +42,15 @@
 /datum/weather/rain_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_icon_large = WEATHER_TILE_RAIN_LARGE
-	tile_icon_small = WEATHER_TILE_RAIN_SMALL
-	tile_color = "#ccffff"
+	weather_icon_state = "rain_storm" // TA EDIT START
+	weather_visual_color = "#ccffff"
+	weather_scroll_y = -512
+	weather_scroll_time = 12
+	weather_alpha_min = 95
+	weather_alpha_max = 190
+	weather_tile_count = 4
+	weather_duration_lower = 5 MINUTES
+	weather_duration_upper = 10 MINUTES // TA EDIT END
 
 	scale_vol_with_severity = TRUE
 	weather_sounds = list(/datum/looping_sound/storm)
@@ -55,6 +69,9 @@
 	// Abyssorites like storms even more than they like rain!
 	if(HAS_TRAIT(L, TRAIT_ABYSSOR_SWIM))
 		L.add_stress(/datum/stressevent/abyssor_storm)
+
+	if(L.bodytemperature > BODYTEMP_COLD_LEVEL_ONE_MAX + 5) // TA EDIT
+		L.ta_climate_weather_temperature(-rand(3, 5)) // TA EDIT
 	L.adjust_fire_stacks(-100)
 	L.SoakMob(FULL_BODY)
 	wash_atom(L,CLEAN_STRONG)

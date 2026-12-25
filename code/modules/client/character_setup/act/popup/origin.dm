@@ -11,6 +11,8 @@
 			var/datum/virtue/origin/V = GLOB.virtues[picked]
 			if(!V.name)
 				return CHARACTER_ACT_DATA_UPDATE
+			if(istype(V, /datum/virtue/origin/unselectable)) // TA EDIT
+				return CHARACTER_ACT_DATA_UPDATE // TA EDIT
 			if(V.restricted == TRUE && (pref_species.type in V.races))
 				return
 			if(istype(V, /datum/virtue/origin/racial) && !(pref_species.type in V.races))
@@ -19,4 +21,5 @@
 			V = new V.type()
 			verbose_pref_log_change(user, "notice", "Origin", virtue_origin.name, V.name)
 			virtue_origin = V
+			validate_regional_patron(user) // TA EDIT
 			return CHARACTER_ACT_DATA_UPDATE

@@ -1,9 +1,13 @@
 /datum/weather/blood_rain_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_icon_large = WEATHER_TILE_RAIN_LARGE
-	tile_icon_small = WEATHER_TILE_RAIN_SMALL
-	tile_color = "#ff0000"
+	weather_icon_state = "rain" // TA EDIT START
+	weather_visual_color = "#ff0000"
+	weather_scroll_y = -512
+	weather_scroll_time = 20
+	weather_alpha_min = 100
+	weather_alpha_max = 195
+	weather_tile_count = 4 // TA EDIT END
 
 	scale_vol_with_severity = TRUE
 	weather_sounds = list(/datum/looping_sound/rain)
@@ -28,9 +32,13 @@
 /datum/weather/blood_rain_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_icon_large = WEATHER_TILE_RAIN_LARGE
-	tile_icon_small = WEATHER_TILE_RAIN_SMALL
-	tile_color = "#ff0000"
+	weather_icon_state = "rain_storm" // TA EDIT START
+	weather_visual_color = "#ff0000"
+	weather_scroll_y = -512
+	weather_scroll_time = 12
+	weather_alpha_min = 120
+	weather_alpha_max = 220
+	weather_tile_count = 4 // TA EDIT END
 
 	scale_vol_with_severity = TRUE
 	weather_sounds = list(/datum/looping_sound/storm)

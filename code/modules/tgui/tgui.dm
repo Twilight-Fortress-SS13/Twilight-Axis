@@ -88,49 +88,80 @@
  * return bool - TRUE if a new pooled window is opened, FALSE in all other situations including if a new pooled window didn't open because one already exists.
  */
 /datum/tgui/proc/open()
-	if(!user.client)
+	if(QDELETED(src) || closing || QDELETED(src_object) || QDELETED(user) || !user.client || QDELETED(user.client)) // TA EDIT
 		return FALSE
 	if(window)
 		return FALSE
 	process_status()
 	if(status < UI_UPDATE)
 		return FALSE
+	if(QDELETED(src) || closing || QDELETED(src_object) || QDELETED(user) || !user.client || QDELETED(user.client)) // TA EDIT
+		return FALSE // TA EDIT
 	window = SStgui.request_pooled_window(user)
 	if(!window)
 		return FALSE
 	opened_at = world.time
 	window.acquire_lock(src)
 	if(!window.is_ready())
+		var/datum/asset/core_asset = get_asset_datum(/datum/asset/simple/tgui) // TA EDIT START
+		if(!can_continue_open())
+			return FALSE
 		window.initialize(
 			strict_mode = TRUE,
-			assets = list(
-				get_asset_datum(/datum/asset/simple/tgui),
-			))
+			assets = list(core_asset)) // TA EDIT END
 	else
 		window.send_message("ping")
+	if(!can_continue_open()) // TA EDIT START
+		return FALSE
 	send_assets()
-	window.send_message("update", get_payload(
+	if(!can_continue_open())
+		return FALSE
+	var/list/initial_payload = get_payload(
 		with_data = TRUE,
-		with_static_data = TRUE))
+		with_static_data = TRUE)
+	if(!can_continue_open())
+		return FALSE
+	window.send_message("update", initial_payload) // TA EDIT END
 	if(mouse_hooked)
 		window.set_mouse_macro()
+	if(!can_continue_open()) // TA EDIT
+		return FALSE // TA EDIT
+	opened_at = world.time // TA EDIT
 	SStgui.on_open(src)
 
 	return TRUE
 
+/datum/tgui/proc/can_continue_open() // TA EDIT START
+	if(QDELETED(src) || closing)
+		return FALSE
+	if(QDELETED(window) || QDELETED(src_object) || QDELETED(user) || !user.client || QDELETED(user.client) || window.client != user.client || window.locked_by != src)
+		close(can_be_suspended = FALSE)
+		return FALSE
+	return TRUE // TA EDIT END
+
 /datum/tgui/proc/send_assets()
-	var/flush_queue = window.send_asset(get_asset_datum(
-		/datum/asset/simple/namespaced/fontawesome))
-	flush_queue |= window.send_asset(get_asset_datum(
-		/datum/asset/simple/namespaced/tgfont))
-	flush_queue |= window.send_asset(get_asset_datum(
-		/datum/asset/simple/roguefonts))
-	flush_queue |= window.send_asset(get_asset_datum(
-		/datum/asset/json/icon_ref_map))
-	for(var/datum/asset/asset in src_object.ui_assets(user))
+	var/static/list/core_asset_types = list( // TA EDIT START
+		/datum/asset/simple/namespaced/fontawesome,
+		/datum/asset/simple/namespaced/tgfont,
+		/datum/asset/simple/roguefonts,
+		/datum/asset/json/icon_ref_map)
+	var/flush_queue = FALSE
+	for(var/asset_type in core_asset_types)
+		var/datum/asset/asset = get_asset_datum(asset_type)
+		if(!can_continue_open())
+			return
 		flush_queue |= window.send_asset(asset)
-	if (flush_queue)
-		user.client.browse_queue_flush()
+		if(!can_continue_open())
+			return
+	var/list/ui_assets = src_object.ui_assets(user)
+	if(!can_continue_open())
+		return
+	for(var/datum/asset/asset in ui_assets)
+		flush_queue |= window.send_asset(asset)
+		if(!can_continue_open())
+			return
+	if(flush_queue)
+		user.client.browse_queue_flush() // TA EDIT END
 
 /**
  * public
@@ -145,17 +176,18 @@
 	closing = TRUE
 	// If we don't have window_id, open proc did not have the opportunity
 	// to finish, therefore it's safe to skip this whole block.
-	if(window)
+	if(window || opened_at) // TA EDIT
 		// Windows you want to keep are usually blue screens of death
 		// and we want to keep them around, to allow user to read
 		// the error message properly.
-		window.release_lock()
-		window.close(can_be_suspended)
-		src_object.ui_close(user)
-		SStgui.on_close(src)
-
-		if(user.client)
-			terminate_byondui_elements()
+		if(!QDELETED(window) && window.locked_by == src) // TA EDIT START
+			window.release_lock()
+			window.close(can_be_suspended)
+		if(!QDELETED(src_object))
+			src_object.ui_close(user)
+	SStgui.on_close(src)
+	if(user?.client && !QDELETED(user.client))
+		terminate_byondui_elements() // TA EDIT END
 
 	state = null
 	qdel(src)
@@ -264,7 +296,7 @@
  * return list
  */
 /datum/tgui/proc/get_payload(custom_data, with_data, with_static_data)
-	if(!user?.client)
+	if(QDELETED(src) || closing || QDELETED(src_object) || !user?.client) // TA EDIT
 		return list()
 	var/list/json_data = list()
 	json_data["config"] = list(
@@ -296,9 +328,13 @@
 	var/data = custom_data || with_data && src_object.ui_data(user)
 	if(data)
 		json_data["data"] = data
+	if(QDELETED(src) || closing || QDELETED(src_object) || !user?.client) // TA EDIT
+		return json_data // TA EDIT
 	var/static_data = with_static_data && src_object.ui_static_data(user)
 	if(static_data)
 		json_data["static_data"] = static_data
+	if(QDELETED(src) || closing || QDELETED(src_object) || !user?.client) // TA EDIT
+		return json_data // TA EDIT
 	if(src_object.tgui_shared_states)
 		json_data["shared"] = src_object.tgui_shared_states
 	return json_data
@@ -318,8 +354,9 @@
 		close(can_be_suspended = FALSE)
 		return
 	// Validate ping
-	if(!initialized && world.time - opened_at > TGUI_PING_TIMEOUT)
-		log_tgui(user, "Error: Zombie window detected, closing.",
+	var/ping_timeout = isnewplayer(user) ? 30 SECONDS : TGUI_PING_TIMEOUT // TA EDIT START
+	if(!initialized && world.time - opened_at > ping_timeout)
+		log_tgui(user, "Error: Zombie window detected, closing. (interface=[interface], elapsed=[(world.time - opened_at) / 10]s, timeout=[ping_timeout / 10]s)", // TA EDIT END
 			window = window,
 			src_object = src_object)
 		close(can_be_suspended = FALSE)

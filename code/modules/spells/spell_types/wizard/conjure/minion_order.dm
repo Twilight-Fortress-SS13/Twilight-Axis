@@ -128,7 +128,7 @@
 	if(!center)
 		return FALSE
 	var/list/landing_turfs = list()
-	for(var/turf/T in range(2, center))
+	for(var/turf/T in ta_oneway_magic_range(2, center)) // TA EDIT
 		if(!isopenturf(T) || istype(T, /turf/open/transparent/openspace))
 			continue
 		if(T.is_transition_turf() || T.is_blocked_turf(exclude_mobs = TRUE))

@@ -1,5 +1,5 @@
-//////////////////
-//	TRIUMPHS !	//
+/*//////////////////
+//  TRIUMPHS !  //
 //////////////////
 
 // Dongwaiver / Ollanius, here.
@@ -798,3 +798,4 @@
 	path = /obj/item/storage/belt/rogue/leather/sash
 	triumph_cost = 3
 	sort_category = "Triumphs"
+*/

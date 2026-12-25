@@ -52,7 +52,7 @@
 		to_chat(H, span_warning("I can't cast where I can't see!"))
 		return FALSE
 
-	for(var/turf/T in range(blast_radius, center))
+	for(var/turf/T in ta_oneway_magic_range(blast_radius, center)) // TA EDIT
 		new /obj/effect/temp_visual/telegraph/wall/fire(T)
 	center.visible_message(span_boldwarning("The air above ignites - something is coming down!"))
 	addtimer(CALLBACK(src, PROC_REF(drop_fireball), center), impact_delay)
@@ -62,7 +62,7 @@
 	var/turf/epicenter = get_turf(center)
 	if(!epicenter)
 		return list()
-	return RANGE_TURFS(blast_radius, epicenter)
+	return ta_oneway_magic_range(blast_radius, epicenter) // TA EDIT
 
 /datum/action/cooldown/spell/fire_strike/proc/drop_fireball(turf/center)
 	if(QDELETED(src) || QDELETED(owner))
@@ -77,7 +77,7 @@
 	new /obj/effect/temp_visual/spell_impact(center, spell_color, spell_impact_intensity)
 	var/aim_zone = owner.zone_selected || BODY_ZONE_CHEST
 
-	for(var/turf/T in range(blast_radius, center))
+	for(var/turf/T in ta_oneway_magic_range(blast_radius, center)) // TA EDIT
 		for(var/obj/structure/S in T.contents)
 			S.take_damage(structural_damage, BRUTE, "blunt", object_damage_multiplier = 2)
 		T.take_damage(structural_damage, BRUTE, "blunt", object_damage_multiplier = 2)
@@ -94,7 +94,7 @@
 			apply_scorch_stack(L, 2, aim_zone)
 			L.Knockdown(3)
 
-	for(var/turf/T in range(blast_radius, center))
+	for(var/turf/T in ta_oneway_magic_range(blast_radius, center)) // TA EDIT
 		new /obj/effect/curtain_fire(T, curtain_life, owner, null, 1)
 
 	var/datum/effect_system/smoke_spread/smoke = new

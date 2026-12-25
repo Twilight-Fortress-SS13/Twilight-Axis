@@ -5,7 +5,7 @@
 	forbidden_races = list(RACES_DESPISED)
 	outfit = /datum/outfit/job/roguetown/adventurer/levy
 	traits_applied = list(TRAIT_LEVY, TRAIT_HOMESTEAD_EXPERT)
-	cmode_music = 'sound/music/cmode/towner/combat_towner2.ogg'
+	cmode_music = sound("sound/music/cmode/towner/combat_towner2.ogg")
 	category_tags = list(CTAG_TOWNER)
 	townie_contract_gate_exempt = TRUE
 	maximum_possible_slots = 5 // They're still Towners who contribute to the econ, even when not fighting or bog-larping.
@@ -130,12 +130,12 @@
 			"desc" = "Comes with a militia greataxe.",
 		),
 		"THE MINER'S PICKAXE (Pickaxe)" = list(
-			"skills" = list(/datum/skill/labor/mining = SKILL_LEVEL_JOURNEYMAN),
+			"skills" = list(/obj/item/rogueweapon/pick/militia::associated_skill = SKILL_LEVEL_JOURNEYMAN), // TA EDIT
 			"r_hand" = /obj/item/rogueweapon/pick/militia,
 			"desc" = "Comes with a militia pickaxe.",
 		),
 		"MINE SCYTHE (Scythe)" = list(
-			"skills" = list(/datum/skill/labor/farming = SKILL_LEVEL_JOURNEYMAN),
+			"skills" = list(/obj/item/rogueweapon/scythe/militia::associated_skill = SKILL_LEVEL_JOURNEYMAN), // TA EDIT
 			"r_hand" = /obj/item/rogueweapon/scythe/militia,
 			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
 			"desc" = "Comes with a militia scythe.",

@@ -13,7 +13,7 @@
 		/datum/class_choice/hornwulf_weapon,
 	)
 	class_select_category = CLASS_CAT_RACIAL
-	cmode_music = 'sound/music/combat_dwarf.ogg'
+	cmode_music = sound("sound/music/combat_dwarf.ogg")
 	extra_context = "The Hornwulfs worship only the deities sanctioned by the Celestial Empire by the time of \
 	its fall."
 
@@ -31,6 +31,7 @@
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/tracking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/labor/butchering = SKILL_LEVEL_JOURNEYMAN, // Butcher trolls
@@ -56,8 +57,11 @@
 		backpack_contents = list(
 			/obj/item/rogueweapon/huntingknife = 1,
 			/obj/item/roguekey/mercenary = 1,
-			/obj/item/rope/chain = 1
+			/obj/item/rope/chain = 1, // TA EDIT START
+			/obj/item/natural/head/troll = 1,
+			/obj/item/book/rogue/trophy_rules = 1 // TA EDIT END
 		)
+		H.AddComponent(/datum/component/trophy_hunter) //TA edit - added trophy_hunter component
 
 /datum/outfit/job/roguetown/mercenary/hornwulf/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
@@ -94,7 +98,7 @@
 	body_parts_covered = COVERAGE_FULL | COVERAGE_HEAD | NECK //This does not cover eyes/nose/mouth.
 	body_parts_inherent = COVERAGE_FULL | COVERAGE_HEAD | NECK
 	blade_dulling = DULLING_BASHCHOP
-	max_integrity = ARMOR_INT_CHEST_LIGHT_STEEL
+	max_integrity = ARMOR_INT_CHEST_LIGHT_STEEL + 80
 
 	repairmsg_end = "Your skin looks just as shiny as ever, like it might stop the blow of a fully grown troll once more."
 	repairmsg_continue = "The thick skin cover starts to bulge and repair tears"
@@ -204,6 +208,12 @@
 	user.apply_status_effect(/datum/status_effect/buff/axedance)
 	return TRUE
 
+/datum/action/cooldown/spell/axedance/get_adjusted_cooldown() // TA EDIT START
+	. = ..()
+	if(ishuman(owner))
+		var/mob/living/carbon/human/H = owner
+		. = round(. * H.get_trophy_rage_cooldown_mult()) // TA EDIT END
+
 /datum/action/cooldown/spell/axedance/npc_cast_target(atom/target)
 	return owner
 
@@ -231,8 +241,13 @@
 
 /datum/status_effect/buff/axedance/on_apply()
 	. = ..()
+	duration = initial(duration)
+	if(ishuman(owner))
+		var/mob/living/carbon/human/H = owner
+		duration += H.get_trophy_rage_duration_bonus()
+
 	var/filter = owner.get_filter(AXEDANCE_FILTER)
-	if (!filter)
+	if(!filter)
 		owner.add_filter(AXEDANCE_FILTER, 2, list("type" = "outline", "color" = outline_colour, "alpha" = 50, "size" = 1))
 	to_chat(owner, span_warning("I AM AN AVATAR OF DIVINE MIGHT!"))
 	ADD_TRAIT(owner, TRAIT_HARDDISMEMBER, STATUS_EFFECT_TRAIT)
@@ -240,6 +255,8 @@
 	ADD_TRAIT(owner, TRAIT_BLOODLOSS_IMMUNE, STATUS_EFFECT_TRAIT)
 	ADD_TRAIT(owner, TRAIT_STRENGTH_UNCAPPED, STATUS_EFFECT_TRAIT)
 	ADD_TRAIT(owner, TRAIT_NODEF, STATUS_EFFECT_TRAIT)
+
+#define STAMINA_AFTER_RAGE_SPENT_PERCENT 0.8 //TA add - slayer balance
 
 /datum/status_effect/buff/axedance/on_remove()
 	. = ..()
@@ -251,8 +268,9 @@
 	REMOVE_TRAIT(owner, TRAIT_STRENGTH_UNCAPPED, STATUS_EFFECT_TRAIT)
 	REMOVE_TRAIT(owner, TRAIT_NODEF, STATUS_EFFECT_TRAIT)
 	owner.apply_status_effect(/datum/status_effect/debuff/axe_exhaustion)
-	owner.stamina = 400
+	owner.stamina = owner.max_stamina * STAMINA_AFTER_RAGE_SPENT_PERCENT //TA add - slayer balance
 
+#undef STAMINA_AFTER_RAGE_SPENT_PERCENT //TA add - slayer balance
 #undef AXEDANCE_FILTER
 
 /atom/movable/screen/alert/status_effect/debuff/axe_exhaustion
@@ -264,7 +282,7 @@
 	var/outline_colour = "#EB4445"
 	id = "axe_axhaustion"
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/axe_exhaustion
-	duration = 8 SECONDS // actually let people get away from him after the rage.
+	duration = 15 SECONDS // actually let people get away from him after the rage.  //TA edit - buindle fix
 	effectedstats = list("speed" = -5)
 
 /obj/item/storage/belt/rogue/leather/hornwulf

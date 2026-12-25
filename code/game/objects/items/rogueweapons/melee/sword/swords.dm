@@ -1708,7 +1708,7 @@
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/rogueweapon/sword/zizo/get_examine_highlight_status()
-	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)) // TA EDIT
 
 /obj/item/rogueweapon/sword/long/blacksteel
 	name = "blacksteel longsword"
@@ -1857,9 +1857,7 @@
 
 /obj/item/rogueweapon/sword/long/broadsword/silver/psy/forgotten/unforgotten
 	name = "unforgotten blade"
-	desc = "'Let His name be naught but forgot'n.' </br>High Inquisitor Archibald once recorded an expedition of seven brave Adjudicators into Gronnian snow-felled wastes to \
-	root out evil. Its leader, Holy Ordinator Guillemin, was said to have held on for seven daes and seven nights against darksteel-clad heretics before Psydon acknowledged his \
-	endurance. Nothing but his blade remained - his psycross wrapped around its hilt in rememberance."
+	desc = "It is said that this weapon once belonged to one Magister Laruelle, an Ordinator who led an expedition into the Underdark, intending to root out the Archenemy's evil. It is said that he held on for seven daes and seven nights against darksteel-clad heretics before Psydon acknowledged his endurance. Nothing but his blade remained - his psycross wrapped around its hilt in rememberance." //TA EDIT
 	icon_state = "forgottenblade"
 	smeltresult = /obj/item/ingot/silverblessed
 
@@ -1871,6 +1869,7 @@
 	)
 
 /obj/item/rogueweapon/sword/long/broadsword/silver/psy/forgotten/relic
+	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/chop/heavy, /datum/intent/sword/thrust/long/deep, /datum/intent/sword/thrust/estoc) // TA EDIT
 	name = "\"Creed\""
 	desc = "Psydonian prayers and Tennite smiths, working as one to craft a weapon to slay the Four. A heavy and large blade, favored by Saint Ravox, to lay \
 	waste to those who threaten His flock. The crossguard's psycross reflects even the faintest of Noc's light. You're the light - show them the way."
@@ -2096,6 +2095,7 @@
 // Executioner and Berserker Swords.
 	// Completely specialized into chopping, for reasons you can probably guess.
 /obj/item/rogueweapon/sword/long/exe
+	special = /datum/special_intent/ta_melee/greatsword/execution // TA EDIT
 	name = "executioners sword" //Slightly more expensive than a longsword by 1 iron, so gets to be slightly better.
 	desc = "A heavy broadsword with a terrifyingly sharp edge, purpose-made to part heads from shoulders. Owing to its nature as a weapon of \
 	justice, it lacks the piercing tips that befit most battle-ready broadswords. If you're strong enough to wield such a weapon, however, \
@@ -2206,6 +2206,7 @@
 	max_blade_int = 400
 
 /obj/item/rogueweapon/sword/long/exe/berserk/dragonslayer
+	special = /datum/special_intent/ta_melee/greatsword/last_judgment // TA EDIT
 	name = "\"Daemonslayer\""
 	desc = "The ultimate triumph. </br>His despair, channeled through His children's hands into hope-made-manifest. </br>Her bane, silvered \
 	with the very same power that empowered Her ascension. </br>Your world's fate; not to be decided by neither Man nor God - only you."
@@ -2292,8 +2293,10 @@
 		. += span_notice("You can feel the unholy blade's enchantment resonate with your cursed nature, anyone that does not bear your curse will be unable to touch it.")
 
 /obj/item/rogueweapon/sword/long/judgement/vlord/Initialize(mapload)
-	..()
-	add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = GLOW_COLOR_VAMPIRIC, "alpha" = 120, "size" = 2)) //Its a cursed blade, it gets to glow ominously now.
+	. = ..()
+	SEND_GLOBAL_SIGNAL(COMSIG_NEW_ICHOR_FANG_SPAWNED, src)
+	RegisterSignal(SSdcs, COMSIG_NEW_ICHOR_FANG_SPAWNED, PROC_REF(on_recall))
+	add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = GLOW_COLOR_VAMPIRIC, "alpha" = 120, "size" = 2)) // TA EDIT
 
 /obj/item/rogueweapon/sword/long/judgement/ascendant //meant to be insanely OP; solo antag wep
 	name = "\"The Redentor\""
@@ -2342,3 +2345,6 @@
 
 // Unique Swords.
 	// For when you can't find a scabbard to sheathe your special sword into, look no further.
+
+/obj/item/rogueweapon/sword/long/avantyne/get_examine_highlight_status() // TA EDIT
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))

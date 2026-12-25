@@ -8,9 +8,8 @@ SUBSYSTEM_DEF(weather)
 	var/datum/weather/runningWeather
 	// var/list/next_hit = list() //Used by barometers to know when the next storm is coming
 
-	var/atom/movable/fog_visual/fog_visual
-	var/list/atom/movable/screen/plane_master/weather_effect/weather_planes = list()
-	var/atom/movable/weather_visual/weather_visual
+	var/list/obj/weather_effect/weatherEffects = list() // TA EDIT
+	var/current_effect_color // TA EDIT
 
 	var/list/turfs_to_process = list()
 	var/list/weathered_turfs = list()
@@ -28,6 +27,14 @@ SUBSYSTEM_DEF(weather)
 
 	if(!resumed)
 		runningWeather.tick()
+		if(!runningWeather?.running) // TA EDIT START
+			return
+		if(runningWeather.parallax_weather)
+			for(var/client/C as anything in GLOB.clients)
+				C.ensure_particle_weather_parallax()
+		else
+			for(var/client/C as anything in GLOB.clients)
+				C.ensure_particle_weather_world_effect() // TA EDIT END
 		currentrun_mobs = GLOB.player_list.Copy()
 		// Every registered obj's weather_act_on() gates on WEATHER_RAIN, and target_trait is
 		// what we pass it - so only rain-trait weather (incl. fog) can affect objs. Skip the whole
@@ -51,7 +58,8 @@ SUBSYSTEM_DEF(weather)
 	while(curr_objs?.len)
 		var/obj/act_on = curr_objs[curr_objs.len]
 		curr_objs.len--
-		runningWeather.weather_obj_act(act_on)
+		if(!QDELETED(act_on)) // TA EDIT
+			runningWeather.weather_obj_act(act_on) // TA EDIT
 		if(MC_TICK_CHECK)
 			return
 
@@ -97,59 +105,80 @@ SUBSYSTEM_DEF(weather)
 	elligble_weather = possible_weather
 //	next_hit = null
 
-/datum/controller/subsystem/weather/proc/get_fog_visual()
-	if(!fog_visual)
-		fog_visual = new
-	return fog_visual
-
-/datum/controller/subsystem/weather/proc/show_fog(color_low, color_high, max_alpha)
-	var/atom/movable/fog_visual/visual = get_fog_visual()
-	visual.show(color_low, color_high, max_alpha)
-	update_weather_masks()
-
-/datum/controller/subsystem/weather/proc/fade_fog()
-	fog_visual?.fade_out()
-
-/datum/controller/subsystem/weather/proc/clear_fog()
-	if(!fog_visual?.active)
+/datum/controller/subsystem/weather/proc/registerWeatherEffect(obj/weather_effect/effect) // TA EDIT START
+	if(!effect)
 		return
-	fog_visual.clear()
-	update_weather_masks()
+	weatherEffects |= effect
+	syncWeatherEffect(effect) // TA EDIT END
 
-/datum/controller/subsystem/weather/proc/get_weather_visual()
-	if(!weather_visual)
-		weather_visual = new
-	return weather_visual
+/datum/controller/subsystem/weather/proc/unregisterWeatherEffect(obj/weather_effect/effect) // TA EDIT
+	weatherEffects -= effect // TA EDIT
 
-/datum/controller/subsystem/weather/proc/show_weather_blocks(icon_large, icon_small, tier, tile_color)
-	var/atom/movable/weather_visual/visual = get_weather_visual()
-	visual.show_blocks(icon_large, icon_small, tier, tile_color)
-	update_weather_masks()
-
-/datum/controller/subsystem/weather/proc/show_weather_sprites(motion_type, tier, tile_color)
-	var/atom/movable/weather_visual/visual = get_weather_visual()
-	visual.show_sprites(motion_type, tier, tile_color)
-	update_weather_masks()
-
-/datum/controller/subsystem/weather/proc/set_weather_visual_tier(tier)
-	weather_visual?.set_tier(tier)
-
-/datum/controller/subsystem/weather/proc/fade_weather_visual()
-	weather_visual?.fade_out()
-
-/datum/controller/subsystem/weather/proc/clear_weather_visual()
-	if(!weather_visual?.active)
+/datum/controller/subsystem/weather/proc/configureWeatherEffect(obj/weather_effect/effect, icon_file, icon_state, effect_color, blend_type, filter_type, secondary_filter_type, scroll_x, scroll_y, scroll_time, tile_size, tile_count, scroll_pingpong, offset_x = 0, offset_y = 0) // TA EDIT START
+	if(!effect)
 		return
-	weather_visual.clear()
-	update_weather_masks()
+	effect.configure(icon_file, icon_state, scroll_x, scroll_y, scroll_time, tile_size, tile_count, scroll_pingpong, offset_x, offset_y)
+	effect.color = effect_color
+	effect.blend_mode = blend_type ? blend_type : BLEND_DEFAULT
+	effect.filters = list()
+	if(filter_type)
+		effect.filters += filter_type
+	if(secondary_filter_type)
+		effect.filters += secondary_filter_type // TA EDIT END
 
-/datum/controller/subsystem/weather/proc/update_weather_masks()
-	for(var/atom/movable/screen/plane_master/weather_effect/weather_plane as anything in weather_planes)
-		weather_plane.update_masks()
+/datum/controller/subsystem/weather/proc/syncWeatherEffect(obj/weather_effect/effect) // TA EDIT START
+	if(!runningWeather || !runningWeather.running || !runningWeather.weather_icon_state)
+		effect.clear_visual() // TA EDIT END
+		return
+	if(runningWeather.parallax_weather) // TA EDIT START
+		effect.clear_visual()
+		return
+	var/effect_color = current_effect_color ? current_effect_color : runningWeather.weather_visual_color
+	configureWeatherEffect(effect, runningWeather.weather_icon, runningWeather.weather_icon_state, effect_color, runningWeather.blend_type, runningWeather.filter_type, runningWeather.secondary_filter_type, runningWeather.weather_scroll_x, runningWeather.weather_scroll_y, runningWeather.weather_scroll_time, runningWeather.weather_tile_size, runningWeather.weather_tile_count, runningWeather.weather_scroll_pingpong, runningWeather.weather_offset_x, runningWeather.weather_offset_y)
+	var/severity_mod = runningWeather.severityMod()
+	if(severity_mod <= 0)
+		effect.alpha = 0
+	else
+		var/clamped_severity = min(1, max(0, severity_mod))
+		effect.alpha = round(runningWeather.weather_alpha_min + ((runningWeather.weather_alpha_max - runningWeather.weather_alpha_min) * clamped_severity)) // TA EDIT END
+
+/datum/controller/subsystem/weather/proc/SetweatherEffect(icon_file, icon_state, effect_color, blend_type, filter_type, secondary_filter_type, scroll_x, scroll_y, scroll_time, tile_size, tile_count, scroll_pingpong) // TA EDIT START
+	current_effect_color = effect_color
+	for(var/obj/weather_effect/effect as anything in weatherEffects)
+		syncWeatherEffect(effect)
+		if(effect)
+			effect.alpha = 0
+	for(var/client/C as anything in GLOB.clients)
+		C.update_particle_weather_parallax(TRUE)
+		C.update_particle_weather_world_effect(TRUE) // TA EDIT END
+
+/datum/controller/subsystem/weather/proc/setWeatherSeverity(severity_mod, transition_time = 0) // TA EDIT
+	if(!runningWeather) // TA EDIT
+		return
+	var/new_alpha = 0 // TA EDIT START
+	if(severity_mod > 0)
+		var/clamped_severity = min(1, max(0, severity_mod))
+		new_alpha = round(runningWeather.weather_alpha_min + ((runningWeather.weather_alpha_max - runningWeather.weather_alpha_min) * clamped_severity))
+	for(var/obj/weather_effect/effect as anything in weatherEffects)
+		if(!effect?.icon_state)
+			continue
+		if(transition_time > 0)
+			animate(effect, alpha = new_alpha, time = transition_time, tag = "weather_alpha")
+		else
+			animate(effect, tag = "weather_alpha")
+			effect.alpha = new_alpha
+	for(var/client/C as anything in GLOB.clients)
+		C.set_particle_weather_parallax_alpha(severity_mod, transition_time > 0 ? transition_time : 5) // TA EDIT END
 
 /datum/controller/subsystem/weather/proc/stopWeather()
+	for(var/client/C as anything in GLOB.clients) // TA EDIT START
+		C.clear_particle_weather_parallax()
+		C.clear_particle_weather_world_effect() // TA EDIT END
 	for(var/obj/act_on as anything in GLOB.weather_act_upon_list)
-		act_on.weather = FALSE
-	clear_fog()
-	clear_weather_visual()
+		if(!QDELETED(act_on)) // TA EDIT START
+			act_on.weather = FALSE
+	for(var/obj/weather_effect/effect as anything in weatherEffects)
+		if(effect)
+			effect.clear_visual()
+	current_effect_color = null // TA EDIT END
 	QDEL_NULL(runningWeather)

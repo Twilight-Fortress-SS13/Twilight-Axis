@@ -386,7 +386,7 @@
 	var/turf/current = origin
 	for(var/i in 1 to beam_range)
 		var/turf/next = get_step(current, beam_dir)
-		if(!next || next.density)
+		if(!next || next.density || ta_oneway_blocks_magic(current, next)) // TA EDIT
 			break
 		line += next
 		current = next
@@ -470,8 +470,8 @@
 			if(istype(caster) && !QDELETED(caster) && ishuman(L))
 				if(arcyne_strike(caster, L, null, damage, caster.zone_selected, \
 					BCLASS_PIERCE, spell_name = spell_name, \
-					damage_type = BRUTE, \
-					skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					damage_type = BURN, \
+					skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED) // TA EDIT
 					continue
 			else
 				L.adjustBruteLoss(SPELL_DMG_VS(L, damage))

@@ -3,6 +3,7 @@
 // Shields.
 	// This particular block handles all the raw mechanics. Try not to touch it too much.
 /obj/item/rogueweapon/shield
+	var/bullet_damage_mult = 1 //TA EDIT
 	name = ""
 	desc = ""
 	icon_state = ""
@@ -67,6 +68,26 @@
 		var/obj/projectile/P = hitby
 		if(P?.firer)
 			attacker = P.firer
+		if(istype(P, /obj/projectile/bullet) && P.flag == "bullet") //TA EDIT START
+			var/obj/projectile/bullet/B = P
+			if(attacker && istype(attacker))
+				if (!owner.can_see_cone(attacker))
+					return FALSE
+				if(obj_broken)
+					return FALSE
+				if((owner.client?.chargedprog == 100 && owner.used_intent?.tranged) || prob(coverage))
+					if(bullet_damage_mult == 0)
+						owner.visible_message(span_danger("[owner] expertly blocks [hitby] with [src]!"))
+						src.take_damage(floor(damage / 4))
+						return TRUE
+					else
+						src.take_damage(floor(damage / 6))
+						B.damage = floor(B.damage * bullet_damage_mult)
+						if(B.secondary_damage)
+							B.secondary_damage = floor(B.secondary_damage * bullet_damage_mult)
+						owner.visible_message(span_danger("[src] is pierced by [hitby]!"))
+						return FALSE
+			return FALSE //TA EDIT END
 	if(attacker && istype(attacker))
 		if (!owner.can_see_cone(attacker))
 			return FALSE
@@ -275,6 +296,7 @@
 // Wooden Shields.
 	// Anything made from wood, leather, or other non-alloyed compounds.
 /obj/item/rogueweapon/shield/wood
+	bullet_damage_mult = 0.7 // TA EDIT
 	name = "wooden shield"
 	desc = "A sturdy wooden shield. Will block anything you can imagine."
 	icon_state = "woodsh"
@@ -302,6 +324,7 @@
 	max_integrity = 200
 
 /obj/item/rogueweapon/shield/heater
+	bullet_damage_mult = 0.7 // TA EDIT
 	name = "heater shield"
 	desc = "A sturdy wood and leather shield. Made to not be too encumbering while still providing good protection."
 	icon_state = "heatersh"
@@ -326,6 +349,7 @@
 // Bucklers.
 	// Smaller Shields that have a unique method of defense-scaling, and can fit on the hip.
 /obj/item/rogueweapon/shield/buckler
+	bullet_damage_mult = 0.6 //TA EDIT
 	name = "buckler shield"
 	desc = "A sturdy buckler shield. Will block anything you can imagine."
 	icon_state = "bucklersh"
@@ -409,6 +433,7 @@
 // Iron Shields.
 	// Exactly what it says on the tin.
 /obj/item/rogueweapon/shield/iron
+	bullet_damage_mult = 0.5 // TA EDIT
 	name = "iron shield"
 	desc = "A heavy iron shield. It's cheaper than steel, but more encumbering."
 	icon_state = "ironsh"
@@ -465,6 +490,7 @@
 // Bronze Shields.
 	// Ditto. Handles Ancient- and Decrepit-alloyed variants as well.
 /obj/item/rogueweapon/shield/bronze
+	bullet_damage_mult = 0.55 // TA EDIT
 	name = "hoplon shield"
 	desc = "The finest companion to a javelin, gladius, and warclub; a thick-yet-sturdy shield of bronze."
 	icon_state = "bronzeshield"
@@ -566,6 +592,7 @@
 // Tower Shields.
 	// Larger Shields that provide more coverage.
 /obj/item/rogueweapon/shield/tower
+	bullet_damage_mult = 0 //TA EDIT
 	name = "tower shield"
 	desc = "A gigantic, iron reinforced shield that covers the entire body, a design-copy of the Aasimar shields of an era gone by."
 	icon_state = "shield_tower"
@@ -614,6 +641,7 @@
 // Kite Shields.
 	// Dedicated, alloyed variants of the Shield.
 /obj/item/rogueweapon/shield/tower/metal
+	bullet_damage_mult = 0 // TA EDIT
 	name = "kite shield"
 	desc = "A kite-shaped steel shield. Reliable and sturdy."
 	icon_state = "kitesh"
@@ -803,6 +831,7 @@
 // Unique Shields.
 	// Now we're talking!
 /obj/item/rogueweapon/shield/steam
+	bullet_damage_mult = 0.7 //TA EDIT
 	name = "steam shield"
 	desc = "A sturdy wood shield thats been highly modified by an artificer. It seems to have several pipes and gears built into it."
 	icon_state = "artificershield"

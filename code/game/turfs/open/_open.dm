@@ -21,6 +21,8 @@
 	. = slowdown
 	if(platform_atom_count > 0)
 		return
+	if(ta_snow_slowdown && !user?.ta_ignores_snow()) // TA EDIT
+		. += ta_snow_slowdown // TA EDIT
 	if(active_hotspot)
 		. += 15
 
@@ -140,6 +142,8 @@
 	if(!scoop)
 		return FALSE
 	user.changeNext_move(user.used_intent.clickcd)
+	if(SSta_snowdrifts.try_shovel_snow(src, user, I)) // TA EDIT
+		return TRUE // TA EDIT
 	return scoop_turf(user, scoop)
 
 /turf/open/proc/scoop_turf(mob/living/user, datum/component/spade/scoop)

@@ -38,6 +38,13 @@ export type BlockadeRow = {
   legs: BlockadeLeg[];
 };
 
+//TA EDIT START
+export type EstatePatrolReport = {
+  reduction: number;
+  estates: string[];
+};
+//TA EDIT END
+
 export type AtcLoanState = {
   available: BooleanLike;
   can_view: BooleanLike;
@@ -59,6 +66,9 @@ export type Data = {
   sequestration: SequestrationState;
   banditry_projection: BanditryProjection;
   blockades: BlockadeRow[];
+  //TA EDIT START
+  estate_patrol_report: EstatePatrolReport;
+  //TA EDIT END
   events: EconomicEvent[];
   atc_loan: AtcLoanState;
 };

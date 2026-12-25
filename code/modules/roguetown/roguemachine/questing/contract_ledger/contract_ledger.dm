@@ -179,6 +179,11 @@
 		data["crown_purse_balance"] = SStreasury?.discretionary_fund?.balance || 0
 		add_defense_types(data)
 		data["blockade_region_labels"] = build_blockade_region_labels()
+		//TA EDIT START
+		var/list/patrol_data = get_blockaded_estate_patrol_data()
+		data["blockade_patrol_reduction"] = patrol_data["reduction"]
+		data["blockade_patrol_estates"] = patrol_data["estates"]
+		//TA EDIT END
 		data["writ_base_pay"] = build_writ_base_pay()
 		data["defense_log"] = SStreasury.defense_log
 		data["active_writ_regions"] = build_active_writ_regions()
@@ -254,22 +259,29 @@ GLOBAL_LIST_INIT(crown_authority_roles, list(
 	"Marshal",
 	"Councillor",
 	"Prince",
+	"Sultan", // Desert Town
+	"Vizier", // Desert Town
+	"Sheikh", // Desert Town
 ))
 
 GLOBAL_LIST_INIT(commission_full_roles, list(
 	"Steward",
 	"Grand Duke",
+	"Sultan", //TA EDIT
+	"Vizier", //TA EDIT
 ))
 
 GLOBAL_LIST_INIT(contract_proxy_officials, list(
 	"Steward",
 	"Clerk",
+	"Vizier", //TA EDIT
 ))
 
 GLOBAL_LIST_INIT(contract_issuer_roles, list(
 	"Steward",
 	"Clerk",
 	"Innkeeper",
+	"Vizier", //TA EDIT
 ))
 
 /obj/structure/roguemachine/contractledger/proc/commission_access(mob/user)
@@ -295,11 +307,27 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 	roles += "towner"
 	return roles
 
-/obj/structure/roguemachine/contractledger/proc/build_region_listing()
-	var/list/known = list()
+/obj/structure/roguemachine/contractledger/proc/build_region_listing() // TA EDIT START
+	var/list/known = get_active_map_threat_regions()
+	if(length(known))
+		return known
+
 	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
-		known += TR.region_name
+		known |= TR.region_name
+
 	return known
+
+/proc/get_active_map_threat_regions()
+	var/list/known = list()
+
+	var/datum/map_adjustment/template/map = SSmapping.map_adjustment
+	if(map?.threat_regions)
+		for(var/region_name in map.threat_regions)
+			if(!(region_name in GLOB.threat_region_templates))
+				continue
+			known |= region_name
+
+	return known // TA EDIT END
 
 /obj/structure/roguemachine/contractledger/proc/build_hoard_recovery_region_listing()
 	var/list/listing = list()

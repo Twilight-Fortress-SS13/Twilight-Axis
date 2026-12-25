@@ -40,12 +40,12 @@
 	to_chat(src, span_warning("I feed on succulent flesh. I feel reinvigorated."))
 	return src.reagents.add_reagent(/datum/reagent/medicine/healthpot, healing_amount)
 
-/datum/intent/simple/werewolf/gnoll
-
 /obj/item/rogueweapon/werewolf_claw/gnoll
 	name = "Gnoll Claw"
 	wlength = WLENGTH_SHORT
 	wbalance = WBALANCE_NORMAL
+	wdefense = 5 // TA EDIT
+	force = 30 // TA EDIT
 	possible_item_intents = list(/datum/intent/simple/gnoll_cut, /datum/intent/simple/werewolf/gnoll, /datum/intent/mace/smash/werewolf/gnoll, /datum/intent/mace/strike/gnoll)
 	alt_grips = list(/datum/alt_grip/gnoll_dig)
 
@@ -77,6 +77,17 @@
 /obj/item/rogueweapon/werewolf_claw/gnoll/generic/left
 	icon_state = "claw_l"
 
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/light // TA EDIT START
+	force = 30
+	wdefense = 5
+	wbalance = WBALANCE_SWIFT
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/light/right
+	icon_state = "claw_r"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/light/left
+	icon_state = "claw_l" // TA EDIT END
+
 /obj/item/rogueweapon/werewolf_claw/gnoll/champion
 	abstract_type = /obj/item/rogueweapon/werewolf_claw/gnoll/champion
 	force = GNOLL_CLAW_FORCE_CHAMPION
@@ -97,16 +108,20 @@
 	animname = "chop"
 	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
 	hitsound = "genslash"
-	penfactor = PEN_MEDIUM
+	penfactor = PEN_LIGHT // TA EDIT - ORIGINAL: PEN_MEDIUM
 	candodge = TRUE
 	canparry = TRUE
 	miss_text = "slashes the air!"
 	miss_sound = "bluntwooshlarge"
 	item_d_type = "slash"
-	damfactor = 1.4
+	damfactor = 1.2 // TA EDIT - ORIGINAL: 1.4
+	// TA REMOVAL START
+	/*
 	swingdelay = 0.8 SECONDS
 	swingdelay_type = SWINGDELAY_PENALTY
 	clickcd = CLICK_CD_CHARGED
+	*/
+	// TA REMOVAL END
 
 /datum/intent/mace/smash/werewolf/gnoll
 	name = "thrash"
@@ -119,7 +134,7 @@
 /datum/intent/simple/gnoll_cut
 	name = "cutting claw"
 	hitsound = "genslash"
-	penfactor = PEN_LIGHT
+	penfactor = PEN_MEDIUM // TA EDIT - ORIGINAL: PEN_LIGHT
 	candodge = TRUE
 	canparry = TRUE
 	miss_text = "slashes the air!"

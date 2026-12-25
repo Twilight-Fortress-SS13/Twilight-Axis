@@ -364,7 +364,7 @@
 			strmod += strcappedmod
 		else
 			strmod = ((used_str - 10) * STRENGTH_MULT)
-		if(!isnull(dullness_ratio) && I.sharpness != IS_BLUNT)
+		if(!isnull(dullness_ratio)) // TA EDIT: A fully dulled blade still loses its strength bonus.
 			if(dullness_ratio <= SHARPNESS_TIER1_FLOOR)
 				strmod = 0
 			else if(dullness_ratio < SHARPNESS_TIER1_THRESHOLD)
@@ -490,7 +490,7 @@
 		newforce *= 0.5
 	newforce = round(newforce,1)
 	newforce = max(newforce, 1)
-	if(!isnull(dullness_ratio) && I.sharpness != IS_BLUNT)
+	if(!isnull(dullness_ratio)) // TA EDIT: Apply the base damage penalty even at 0% sharpness.
 		if(dullness_ratio < SHARPNESS_TIER2_THRESHOLD)
 			var/lerpratio = LERP(0, SHARPNESS_TIER2_THRESHOLD, (dullness_ratio / SHARPNESS_TIER2_THRESHOLD))	//Yes, it's meant to LERP between 0 and 0.x using ratio / tier2. The damage falls off a cliff. Intended!
 			if(prob(33))
@@ -533,6 +533,8 @@
 				obj_destruction(need_scrap ? BRUTE : BURN)
 				playsound(user, 'sound/surgery/cautery2.ogg', 100)
 				user.mind.add_sleep_experience(/datum/skill/craft/smelting, (user.STAINT*0.2))
+				to_chat(user,span_alert("I can feel my armor getting weaker and frailer without that crucial element!")) //TA Addition
+				SEND_SIGNAL(user,COMSIG_CURSED_ITEM_BURNED)
 				return
 
 	var/newforce = get_complex_damage(I, user, blade_dulling)
@@ -694,6 +696,10 @@
 
 /mob/living/attacked_by(obj/item/I, mob/living/user)
 	var/hitlim = simple_limb_hit(user.zone_selected)
+
+	if(HAS_TRAIT(src, "ethereal")) //TA EDIT
+		user.visible_message(span_warning("The [I] passes harmlessly through [src]'s misty form!"))
+		return FALSE
 
 	I.funny_attack_effects(src, user)
 	if(I.force_dynamic)

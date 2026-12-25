@@ -101,7 +101,7 @@
 	set desc = "Lists all admins currently online."
 
 	var/msg = "<b>Current Admins:</b>\n"
-	if(holder)
+	if(holder && check_rights_for(src, R_ADMIN)) // TA EDIT
 		for(var/client/C in GLOB.admins)
 			msg += "\t[C] is a [C.holder.rank]"
 
@@ -119,11 +119,18 @@
 				msg += " (AFK)"
 			msg += "\n"
 	else
+		// TA EDIT START
+		var/list/visible_admins = list()
 		for(var/client/C in GLOB.admins)
-			if(C.is_afk())
-				continue //Don't show afk admins to adminwho
-			if(!C.holder.fakekey)
-				msg += "\t[C] is a [C.holder.rank]\n"
-		msg += span_info("Adminhelps are also sent to IRC. If no admins are available in game adminhelp anyways and an admin on IRC will see it and respond.")
+			if(!C.holder || C.holder.fakekey)
+				continue
+			visible_admins += "\t[C] is a [C.holder.rank][C.is_afk() ? " (AFK)" : ""]"
+		if(length(visible_admins))
+			for(var/entry in sortList(visible_admins))
+				msg += "[entry]\n"
+		else
+			msg += "No visible admins online.\n"
+		msg += span_info("You can send an adminhelp even if no admins are listed.")
+		// TA EDIT END
 	to_chat(src, msg)
 
