@@ -173,7 +173,7 @@
 	miss_text = "slashes the air!"
 	miss_sound = "bluntwooshlarge"
 	attack_verb = list("cuts", "slashes")
-	damfactor = 1.2
+	damfactor = 1.1
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/generic/dagger
 	name = "Gnoll Piercing Claw"
