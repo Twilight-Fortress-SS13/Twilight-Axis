@@ -399,6 +399,7 @@
 	item_state = "kazengunheavy"
 	detail_tag = "_detail"
 	boobed_detail = FALSE
+	armor = ARMOR_PLATE //TA EDIT, нет, не бригантина.
 	color = null
 	detail_color = CLOTHING_WHITE
 	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
