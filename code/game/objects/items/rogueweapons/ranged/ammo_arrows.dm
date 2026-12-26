@@ -169,7 +169,8 @@
 	name = "bronze flight arrow"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/bronze
 	icon_state = "bronzearrow_proj"
-	damage = 50
+	// damage = 50
+	damage = 35 // TA EDIT - Forgot to nerf Bronze Flight arrow damage.
 	armor_penetration = PEN_NONE
 	embedchance = 70
 	speed = 0.15 // Faster!
