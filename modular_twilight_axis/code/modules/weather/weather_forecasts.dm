@@ -1,60 +1,60 @@
-/datum/particle_weather
+/datum/weather
 	var/warning_message
 	var/late_warning_message
 	var/forecast_tag
 
-/datum/particle_weather/rain_gentle
+/datum/weather/rain_gentle
 	forecast_tag = "rain"
 
-/datum/particle_weather/rain_storm
+/datum/weather/rain_storm
 	forecast_tag = "rain"
 
-/datum/particle_weather/hurricane
+/datum/weather/hurricane
 	forecast_tag = "rain"
 
-/datum/particle_weather/dry_thunderstorm
+/datum/weather/dry_thunderstorm
 	forecast_tag = "rain"
 
-/datum/particle_weather/snow_gentle
+/datum/weather/snow_gentle
 	forecast_tag = "snow"
 
-/datum/particle_weather/snow_storm
+/datum/weather/snow_storm
 	forecast_tag = "snow"
 
-/datum/particle_weather/fog
+/datum/weather/fog
 	forecast_tag = "fog"
 
-/datum/particle_weather/fireflies
+/datum/weather/fireflies
 	forecast_tag = "fireflies"
 
-/datum/particle_weather/leaves_gentle
-	forecast_tag = PARTICLEWEATHER_LEAVES
+/datum/weather/leaves_gentle
+	forecast_tag = WEATHER_LEAVES
 
-/datum/particle_weather/sakura_gentle
-	forecast_tag = PARTICLEWEATHER_SAKURA
+/datum/weather/sakura_gentle
+	forecast_tag = WEATHER_SAKURA
 
-/datum/particle_weather/blood_rain_storm
-	forecast_tag = PARTICLEWEATHER_BLOODRAIN
+/datum/weather/blood_rain_storm
+	forecast_tag = WEATHER_BLOODRAIN
 
-/datum/particle_weather/blood_rain_gentle
-	forecast_tag = PARTICLEWEATHER_BLOODRAIN
+/datum/weather/blood_rain_gentle
+	forecast_tag = WEATHER_BLOODRAIN
 
-/datum/particle_weather/heatwave
+/datum/weather/heatwave
 	forecast_tag = "heatwave"
 
-/datum/particle_weather/sand_gentle
+/datum/weather/sand_gentle
 	forecast_tag = "sand"
 
-/datum/particle_weather/sandstorm
+/datum/weather/sandstorm
 	forecast_tag = "sandstorm"
 
-/datum/particle_weather/ashstorm
+/datum/weather/ashstorm
 	forecast_tag = "ash"
 
-/datum/particle_weather/dust_storm
+/datum/weather/dust_storm
 	forecast_tag = "dust"
 
-/datum/particle_weather/hail
+/datum/weather/hail
 	forecast_tag = "hail"
 
 SUBSYSTEM_DEF(ta_climate_weather)
@@ -83,18 +83,18 @@ SUBSYSTEM_DEF(ta_climate_weather)
 	return null
 
 /datum/controller/subsystem/ta_climate_weather/proc/ta_climate_desert_weather_allowed(weather_type)
-	if(!ispath(weather_type, /datum/particle_weather))
+	if(!ispath(weather_type, /datum/weather))
 		return FALSE
-	return ispath(weather_type, /datum/particle_weather/fog) || \
-		ispath(weather_type, /datum/particle_weather/blood_rain_gentle) || \
-		ispath(weather_type, /datum/particle_weather/blood_rain_storm) || \
-		ispath(weather_type, /datum/particle_weather/dust_storm) || \
-		ispath(weather_type, /datum/particle_weather/sand_gentle) || \
-		ispath(weather_type, /datum/particle_weather/sandstorm) || \
-		ispath(weather_type, /datum/particle_weather/dry_thunderstorm) || \
-		ispath(weather_type, /datum/particle_weather/heatwave) || \
-		ispath(weather_type, /datum/particle_weather/ashstorm) || \
-		ispath(weather_type, /datum/particle_weather/fireflies)
+	return ispath(weather_type, /datum/weather/fog) || \
+		ispath(weather_type, /datum/weather/blood_rain_gentle) || \
+		ispath(weather_type, /datum/weather/blood_rain_storm) || \
+		ispath(weather_type, /datum/weather/dust_storm) || \
+		ispath(weather_type, /datum/weather/sand_gentle) || \
+		ispath(weather_type, /datum/weather/sandstorm) || \
+		ispath(weather_type, /datum/weather/dry_thunderstorm) || \
+		ispath(weather_type, /datum/weather/heatwave) || \
+		ispath(weather_type, /datum/weather/ashstorm) || \
+		ispath(weather_type, /datum/weather/fireflies)
 
 /datum/controller/subsystem/ta_climate_weather/proc/get_weather_pool(map_name, daypart)
 	var/datum/ta_climate_forecast/forecast
@@ -111,33 +111,33 @@ SUBSYSTEM_DEF(ta_climate_weather)
 	qdel(forecast)
 	var/season = SSseason?.current_season
 	if(map_name == "Desert Town")
-		pool[/datum/particle_weather/dust_storm] = 15
+		pool[/datum/weather/dust_storm] = 15
 		if(season == SEASON_SUMMER)
-			pool[/datum/particle_weather/heatwave] = 32
-			pool[/datum/particle_weather/sandstorm] = 30
+			pool[/datum/weather/heatwave] = 32
+			pool[/datum/weather/sandstorm] = 30
 		else if(season == SEASON_WINTER)
-			pool[/datum/particle_weather/heatwave] = 2
-			pool[/datum/particle_weather/sandstorm] = 8
+			pool[/datum/weather/heatwave] = 2
+			pool[/datum/weather/sandstorm] = 8
 		if(daypart == "night")
-			pool[/datum/particle_weather/heatwave] = 0
+			pool[/datum/weather/heatwave] = 0
 		for(var/weather_type in pool.Copy())
 			if(!ta_climate_desert_weather_allowed(weather_type))
 				pool -= weather_type
 		return pool
-	pool[/datum/particle_weather/hurricane] = 3
+	pool[/datum/weather/hurricane] = 3
 	if(season != SEASON_WINTER)
-		pool[/datum/particle_weather/snow_gentle] = 0
-		pool[/datum/particle_weather/snow_storm] = 0
+		pool[/datum/weather/snow_gentle] = 0
+		pool[/datum/weather/snow_storm] = 0
 	if(season == SEASON_WINTER)
-		pool[/datum/particle_weather/snow_gentle] = 35
-		pool[/datum/particle_weather/snow_storm] = 18
-		pool[/datum/particle_weather/heatwave] = 0
+		pool[/datum/weather/snow_gentle] = 35
+		pool[/datum/weather/snow_storm] = 18
+		pool[/datum/weather/heatwave] = 0
 	else if(season == SEASON_SUMMER)
-		pool[/datum/particle_weather/heatwave] = 24
+		pool[/datum/weather/heatwave] = 24
 	else if(season == SEASON_SPRING)
-		pool[/datum/particle_weather/rain_gentle] = 32
+		pool[/datum/weather/rain_gentle] = 32
 	else if(season == SEASON_AUTUMN)
-		pool[/datum/particle_weather/leaves_gentle] = 28
+		pool[/datum/weather/leaves_gentle] = 28
 	return pool
 
 /datum/ta_climate_weather_round_modifier
@@ -149,31 +149,31 @@ SUBSYSTEM_DEF(ta_climate_weather)
 	name = "Clear Skies"
 	desc = "No interesting weather."
 	weather_weights = list(
-		/datum/particle_weather/rain_storm = 0,
-		/datum/particle_weather/snow_storm = 0,
-		/datum/particle_weather/dry_thunderstorm = 0,
-		/datum/particle_weather/hurricane = 0,
-		/datum/particle_weather/hail = 0,
-		/datum/particle_weather/sandstorm = 0,
-		/datum/particle_weather/dust_storm = 0,
-		/datum/particle_weather/blood_rain_storm = 0,
-		/datum/particle_weather/fog = 0,
-		/datum/particle_weather/snow_gentle = 0,
-		/datum/particle_weather/heatwave = 0
+		/datum/weather/rain_storm = 0,
+		/datum/weather/snow_storm = 0,
+		/datum/weather/dry_thunderstorm = 0,
+		/datum/weather/hurricane = 0,
+		/datum/weather/hail = 0,
+		/datum/weather/sandstorm = 0,
+		/datum/weather/dust_storm = 0,
+		/datum/weather/blood_rain_storm = 0,
+		/datum/weather/fog = 0,
+		/datum/weather/snow_gentle = 0,
+		/datum/weather/heatwave = 0
 	)
 
 /datum/ta_climate_weather_round_modifier/fog
 	name = "Fog"
 	desc = "It's gonna fog."
-	weather_weights = list(/datum/particle_weather/fog = 4)
+	weather_weights = list(/datum/weather/fog = 4)
 
 /datum/ta_climate_weather_round_modifier/stormy
 	name = "Stormy"
 	desc = "It's gonna storm."
 	weather_weights = list(
-		/datum/particle_weather/rain_storm = 4,
-		/datum/particle_weather/snow_storm = 3,
-		/datum/particle_weather/dry_thunderstorm = 3
+		/datum/weather/rain_storm = 4,
+		/datum/weather/snow_storm = 3,
+		/datum/weather/dry_thunderstorm = 3
 	)
 
 /datum/controller/subsystem/ta_climate_weather
@@ -216,10 +216,10 @@ SUBSYSTEM_DEF(ta_climate_weather)
 	for(var/weather_type in weather_weights)
 		var/target_type = weather_type
 		switch("[weather_type]")
-			if("/datum/particle_weather/dry_thunderstorm")
-				target_type = /datum/particle_weather/dry_thunderstorm
-			if("/datum/particle_weather/heat_wave")
-				target_type = /datum/particle_weather/heatwave
+			if("/datum/weather/dry_thunderstorm")
+				target_type = /datum/weather/dry_thunderstorm
+			if("/datum/weather/heat_wave")
+				target_type = /datum/weather/heatwave
 		if(!(target_type in pool))
 			continue
 		var/multiplier = weather_weights[weather_type]
@@ -246,14 +246,14 @@ SUBSYSTEM_DEF(ta_climate_weather)
 	if(!islist(pool))
 		return list()
 	for(var/weather_type in pool.Copy())
-		if(weather_type == /datum/particle_weather/ashstorm || !ispath(weather_type, /datum/particle_weather) || !isnum(pool[weather_type]) || pool[weather_type] <= 0)
+		if(weather_type == /datum/weather/ashstorm || !ispath(weather_type, /datum/weather) || !isnum(pool[weather_type]) || pool[weather_type] <= 0)
 			pool -= weather_type
 	return pool
 
 /datum/controller/subsystem/ta_climate_weather/proc/ta_climate_send_forecast_notice(weather_type, late = FALSE)
-	if(!ispath(weather_type, /datum/particle_weather))
+	if(!ispath(weather_type, /datum/weather))
 		return
-	var/datum/particle_weather/weather_definition = weather_type
+	var/datum/weather/weather_definition = weather_type
 	var/weather_name = initial(weather_definition.name)
 	var/notice_message = late ? initial(weather_definition.late_warning_message) : initial(weather_definition.warning_message)
 	if(!notice_message)
@@ -279,7 +279,7 @@ SUBSYSTEM_DEF(ta_climate_weather)
 /datum/controller/subsystem/ta_climate_weather/proc/ta_climate_late_forecast(expected_serial)
 	if(!weather_queued || queue_serial != expected_serial)
 		return
-	if(GLOB.todoverride || !ta_climate_has_active_players() || SSParticleWeather?.runningWeather || GLOB.forecast != queued_forecast_tag || world.time > queued_weather_expiration)
+	if(GLOB.todoverride || !ta_climate_has_active_players() || SSweather?.runningWeather || GLOB.forecast != queued_forecast_tag || world.time > queued_weather_expiration)
 		ta_climate_cancel_forecast()
 		return
 	ta_climate_send_forecast_notice(queued_weather_type, TRUE)
@@ -287,17 +287,17 @@ SUBSYSTEM_DEF(ta_climate_weather)
 /datum/controller/subsystem/ta_climate_weather/proc/start_forecast(expected_serial)
 	if(!weather_queued || queue_serial != expected_serial)
 		return
-	if(GLOB.todoverride || !ta_climate_has_active_players() || !SSParticleWeather || SSParticleWeather.runningWeather || GLOB.forecast != queued_forecast_tag || world.time > queued_weather_expiration)
+	if(GLOB.todoverride || !ta_climate_has_active_players() || !SSweather || SSweather.runningWeather || GLOB.forecast != queued_forecast_tag || world.time > queued_weather_expiration)
 		ta_climate_cancel_forecast()
 		return
 	var/weather_type = queued_weather_type
-	SSParticleWeather.run_weather(weather_type, TRUE)
+	SSweather.run_weather(weather_type, TRUE)
 	ta_climate_cancel_forecast()
 
 /datum/controller/subsystem/ta_climate_weather/proc/ta_climate_queue_forecast(weather_type)
-	if(!ispath(weather_type, /datum/particle_weather) || weather_queued || !SSParticleWeather || SSParticleWeather.runningWeather || GLOB.todoverride || GLOB.forecast || !ta_climate_has_active_players())
+	if(!ispath(weather_type, /datum/weather) || weather_queued || !SSweather || SSweather.runningWeather || GLOB.todoverride || GLOB.forecast || !ta_climate_has_active_players())
 		return
-	var/datum/particle_weather/weather_definition = weather_type
+	var/datum/weather/weather_definition = weather_type
 	var/forecast_delay = rand(2 MINUTES, 5 MINUTES)
 	queued_weather_type = weather_type
 	queued_forecast_tag = initial(weather_definition.forecast_tag)
@@ -318,13 +318,13 @@ SUBSYSTEM_DEF(ta_climate_weather)
 	addtimer(CALLBACK(src, PROC_REF(start_forecast), expected_serial), forecast_delay)
 
 /datum/controller/subsystem/ta_climate_weather/proc/check_forecast(period)
-	if(!SSmapping?.config || !SSParticleWeather || !SSgamemode || !SSseason || GLOB.todoverride)
+	if(!SSmapping?.config || !SSweather || !SSgamemode || !SSseason || GLOB.todoverride)
 		return
 	if(period != "dawn" && period != "day" && period != "dusk" && period != "night")
 		return
 	if(period == last_forecast_period || !ta_climate_has_active_players())
 		return
-	if(weather_queued || SSParticleWeather.runningWeather || GLOB.forecast)
+	if(weather_queued || SSweather.runningWeather || GLOB.forecast)
 		return
 	last_forecast_period = period
 	var/map_name = SSmapping.config.map_name
@@ -351,7 +351,7 @@ SUBSYSTEM_DEF(ta_climate_weather)
 	ta_climate_queue_forecast(weather_type)
 
 /datum/controller/subsystem/ta_climate_weather/fire(resumed = FALSE)
-	if(weather_queued && (SSParticleWeather?.runningWeather || GLOB.forecast != queued_forecast_tag || !ta_climate_has_active_players()))
+	if(weather_queued && (SSweather?.runningWeather || GLOB.forecast != queued_forecast_tag || !ta_climate_has_active_players()))
 		ta_climate_cancel_forecast()
 	if(GLOB.todoverride)
 		if(weather_queued)

@@ -92,6 +92,11 @@
 	flags_inv = HIDEEARS|HIDEFACE|HIDESNOUT|HIDEFACIALHAIR
 	unenchantable = FALSE
 	var/active_item = FALSE
+	smeltresult = /obj/item/ingot/darksteel
+
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/darksteel/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/darksteel_rejection)
 
 /obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/darksteel/equipped(mob/living/user, slot)
 	. = ..()

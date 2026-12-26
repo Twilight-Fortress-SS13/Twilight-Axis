@@ -1,5 +1,5 @@
 /mob/proc/lord_suitor_choice()
-	
+
 	var/datum/job/suitor_job = SSjob.GetJob("Suitor")
 
 	if (suitor_job.total_positions > 0) //Safety for if the duke far travels and another duke replaces them.
@@ -15,7 +15,7 @@
 			suitor_job.total_positions = 2
 			suitor_job.spawn_positions = 2
 /mob/proc/lord_marriage_choice()
-	
+
 	var/datum/job/consort_job = SSjob.GetJob("Consort")
 
 	if (consort_job.total_positions > 0) //same safety i suppose

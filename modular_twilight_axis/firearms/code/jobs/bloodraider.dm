@@ -38,6 +38,7 @@
 
 /datum/outfit/job/roguetown/wretch/twilight_bloodraider/pre_equip(mob/living/carbon/human/H)
 	..()
+	ADD_TRAIT(H, TRAIT_BLOODRAIDER, JOB_TRAIT)
 	H.adjust_blindness(-3)
 	backl = /obj/item/storage/backpack/rogue/satchel/black
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/darksteel
@@ -120,6 +121,7 @@
 
 /datum/outfit/job/roguetown/wretch/twilight_bloodraider_paladin/pre_equip(mob/living/carbon/human/H)
 	..()
+	ADD_TRAIT(H, TRAIT_BLOODRAIDER, JOB_TRAIT)
 	H.adjust_blindness(-3)
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/zizo/darksteel
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/zizo/darksteel

@@ -3,7 +3,7 @@
 
 /obj/effect/temp_visual/paw_swipe
 	name = "sand slam"
-	icon = 'icons/effects/effects.dmi'
+	icon = 'icons/obj/meteor.dmi'
 	icon_state = "dust"
 	duration = 0.5 SECONDS
 

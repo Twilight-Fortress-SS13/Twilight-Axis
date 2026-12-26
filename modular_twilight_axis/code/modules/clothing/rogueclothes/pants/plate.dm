@@ -7,6 +7,11 @@
 	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
 	icon_state = "bloodplatelegs"
 	item_state = "bloodplatelegs"
+	smeltresult = /obj/item/ingot/darksteel
+
+/obj/item/clothing/under/roguetown/platelegs/zizo/darksteel/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/darksteel_rejection)
 
 /obj/item/clothing/under/roguetown/platelegs/zizo/darksteel/light
 	name = "darksteel splinted leggings"

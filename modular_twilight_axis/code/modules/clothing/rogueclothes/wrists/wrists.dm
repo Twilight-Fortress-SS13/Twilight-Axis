@@ -28,6 +28,11 @@
 	allowed_race = NON_DWARVEN_RACE_TYPES
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
+	smeltresult = /obj/item/ingot/darksteel
+
+/obj/item/clothing/wrists/roguetown/bracers/zizo/darksteel/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/darksteel_rejection)
 
 // --- Lunacy Embracer ---
 /obj/item/clothing/wrists/roguetown/bracers/lunacy
