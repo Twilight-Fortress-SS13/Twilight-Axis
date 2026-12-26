@@ -43,6 +43,7 @@
 
 /datum/outfit/job/roguetown/bandit/twilight_afreet/pre_equip(mob/living/carbon/human/H) //Basically an evil jager
 	..()
+	H.mind.teach_crafting_recipe(/datum/crafting_recipe/roguetown/survival/goldbullet, /datum/crafting_recipe/roguetown/survival/silverbullet, /datum/crafting_recipe/roguetown/survival/copperbullet, /obj/item/ammo_casing/caseless/rogue/twilight_grapeshotdouble)
 	if (!istype(H.patron, /datum/patron/inhumen/matthios))
 		to_chat(H, span_warning("My former deity has abandoned me.. Matthios is my new master."))
 		H.set_patron(/datum/patron/inhumen/matthios)	//We allow other heretics into the cool-kids club, but if you are a tennite/psydonian it sets you to matthiosan.
@@ -73,7 +74,7 @@
 			"mask" = /obj/item/clothing/mask/rogue/ragmask/red,
 			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat,
 			"shirt" = /obj/item/clothing/suit/roguetown/shirt/freifechter,
-			"beltr" = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol,
+			"beltr" = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol/crowpistol,
 			"beltl" = /obj/item/quiver/twilight_bullet/lead,
 			"backl" = /obj/item/storage/backpack/rogue/satchel,
 			"wrists" = /obj/item/rogueweapon/katar/punchdagger,
@@ -89,8 +90,8 @@
 	name = "Firearm"
 	requires = list("Archetype" = "Jäger Deserter")
 	options = list(
-		"Arquebus Rifle" = list("backr" = /obj/item/gun/ballistic/twilight_firearm/arquebus, "beltl" = /obj/item/quiver/twilight_bullet/lead),
-		"Culverin" = list("backr" = /obj/item/gun/ballistic/twilight_firearm/handgonne),
+		"Arquebus Rifle" = list("backr" = /obj/item/gun/ballistic/twilight_firearm/arquebus/dragon, "beltl" = /obj/item/quiver/twilight_bullet/lead),
+		"Culverin" = list("backr" = /obj/item/gun/ballistic/twilight_firearm/dragonhunter),
 	)
 
 /datum/class_choice/ta_afreet_ammunition
