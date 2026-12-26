@@ -275,7 +275,7 @@ GLOBAL_LIST_EMPTY(inqsupplies)
 
 /datum/inqports/supplies/quicksilver
 	name = "The Archbishop's Poultice"
-	item_type = /obj/item/quicksilver
+	item_type = /obj/item/quicksilver/TA //TA EDIT
 	content_desc = "A quicksilver poultice to cure fiends"
 	maximum = 1
 	marquescost = 12
@@ -374,7 +374,7 @@ GLOBAL_LIST_EMPTY(inqsupplies)
 /datum/inqports/supplies/tntsatchel
 	name = "1 Blastpowder Satchel"
 	item_type = /obj/item/explosive/fused/powder/satchel
-	marquescost = 8 
+	marquescost = 8
 	maximum = 3
 
 // ✤ ARTICLES ✤ RIGHT HERE! THAT'S RIGHT!
