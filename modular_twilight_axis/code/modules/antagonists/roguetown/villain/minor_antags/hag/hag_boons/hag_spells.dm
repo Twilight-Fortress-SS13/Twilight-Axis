@@ -21,6 +21,50 @@
 	)
 	disallowed_equipment_type = list(/obj/item/rogueweapon)
 
+/datum/hag_boon/spell/chicken_form
+	name = "Boon of chicken form"
+	desc = "Allows bearer to transform into a small, fast chicken..."
+	spell_type = /obj/effect/proc_holder/spell/self/wildshape/hag_hen_form
+	points = 30
+
+/obj/effect/proc_holder/spell/self/wildshape/hag_hen_form
+	name = "Hen Form"
+	desc = "Turns yourself into a small hen!"
+	invocation_type = "none"
+	recharge_time = 3 MINUTES
+	miracle = FALSE
+	devotion_cost = 0
+	clothes_req = FALSE
+	human_req = FALSE
+	ignore_cockblock = TRUE
+
+	possible_shapes = list(
+		/mob/living/carbon/human/species/wildshape/chicken
+	)
+	disallowed_equipment_type = list(/obj/item/rogueweapon)
+
+/datum/hag_boon/spell/cow_form
+	name = "Boon of cow form"
+	desc = "Allows bearer to transform into a big, fast cow..."
+	spell_type = /obj/effect/proc_holder/spell/self/wildshape/hag_cow_form
+	points = 50
+
+/obj/effect/proc_holder/spell/self/wildshape/hag_cow_form
+	name = "Cow Form"
+	desc = "Turns yourself into a strong and fast cow!"
+	invocation_type = "none"
+	recharge_time = 10 SECONDS
+	miracle = FALSE
+	devotion_cost = 0
+	clothes_req = FALSE
+	human_req = FALSE
+	ignore_cockblock = TRUE
+
+	possible_shapes = list(
+		/mob/living/carbon/human/species/wildshape/cow
+	)
+	disallowed_equipment_type = list(/obj/item/rogueweapon)
+
 /datum/hag_boon/spell/troll_form
 	name = "Boon of troll form"
 	desc = "Allows bearer to transform into a big, slow troll..."
@@ -58,17 +102,28 @@
 	if(!HCT)
 		revert_cast()
 		return FALSE
+	if(HAS_TRAIT(C, TRAIT_POSSESSED))
+		to_chat(C, span_warning("You cannot move vessel!"))
+		revert_cast()
+		return FALSE
 	var/list/possible = list()
 	for(var/mob/living/carbon/human/H as anything in GLOB.human_list)
+		if(!H || !H.mind)
+			continue
 		if(HAS_TRAIT(H, TRAIT_FEYBOUND))
 			possible += H
 		if(HAS_TRAIT(H, TRAIT_ANCIENT_HAG) && H != C)
 			possible += H
 	for(var/t_name in HCT.boon_registry)
 		var/mob/living/carbon/target = HCT.find_target(t_name)
+		if(!target || !target.mind)
+			continue
 		possible += target
-	for(var/mob/living/carbon/human/H as anything in GLOB.bogged_players)
-		possible += H
+	for(var/t_name as anything in GLOB.bogged_players)
+		var/mob/living/carbon/target = HCT.find_target(t_name)
+		if(!target || !target.mind)
+			continue
+		possible += target
 	if(!possible.len)
 		to_chat(C, span_warning("I have no known fey or booned living."))
 		revert_cast()
@@ -133,16 +188,10 @@
 /obj/effect/proc_holder/spell/invoked/resurrect/hag
 	ignore_cockblock = TRUE
 
-/obj/effect/proc_holder/spell/invoked/grant_boon
-	ignore_cockblock = TRUE
-
-/obj/effect/proc_holder/spell/invoked/transmutation_rite
-	ignore_cockblock = TRUE
-
-/obj/effect/proc_holder/spell/invoked/spiritual_siphon
-	ignore_cockblock = TRUE
-
 /obj/effect/proc_holder/spell/invoked/mindlink/hag
+	ignore_cockblock = TRUE
+
+/obj/effect/proc_holder/spell/invoked/feytouch
 	ignore_cockblock = TRUE
 
 // Hag forms
@@ -159,6 +208,7 @@
 
 	possible_shapes = list(
 		/mob/living/carbon/human/species/wildshape/rat,
+		/mob/living/carbon/human/species/wildshape/chicken,
 	)
 	disallowed_equipment_type = list(/obj/item/rogueweapon)
 
