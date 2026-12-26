@@ -35,11 +35,15 @@
 		/datum/action/cooldown/spell/dreamwakers_bow::name			=/datum/action/cooldown/spell/dreamwakers_bow,
 		// Malum
 		/datum/action/cooldown/spell/malum/hammerfall::name			=/datum/action/cooldown/spell/malum/hammerfall,
+		/obj/effect/proc_holder/spell/self/TArepair::name			=/obj/effect/proc_holder/spell/self/TArepair,
+		/obj/effect/proc_holder/spell/invoked/TAheatmetal::name		=/obj/effect/proc_holder/spell/invoked/TAheatmetal,
 		/datum/action/cooldown/spell/arcyne_forge/miracle::name		=/datum/action/cooldown/spell/arcyne_forge/miracle,
 		// Dendor
 		/obj/effect/proc_holder/spell/targeted/beasttame::name		=/obj/effect/proc_holder/spell/targeted/beasttame,
 		/obj/effect/proc_holder/spell/targeted/blesscrop::name		=/obj/effect/proc_holder/spell/targeted/blesscrop,
 		/datum/action/cooldown/spell/wood_emergence::name	=/datum/action/cooldown/spell/wood_emergence,
+		/obj/effect/proc_holder/spell/targeted/conjure_vines::name	=/obj/effect/proc_holder/spell/targeted/conjure_vines,
+		/datum/action/cooldown/spell/conjure_arcyne_ward/druid::name =/datum/action/cooldown/spell/conjure_arcyne_ward/druid,
 		// Pestra
 		/obj/effect/proc_holder/spell/invoked/attach_bodypart::name	=/obj/effect/proc_holder/spell/invoked/attach_bodypart,
 		/obj/effect/proc_holder/spell/invoked/pestilent_blade::name	=/obj/effect/proc_holder/spell/invoked/pestilent_blade,
@@ -49,7 +53,9 @@
 		/obj/effect/proc_holder/spell/self/TAbalance_immune::name	=/obj/effect/proc_holder/spell/self/TAbalance_immune,
 		/obj/effect/proc_holder/spell/self/TAprovocation::name		=/obj/effect/proc_holder/spell/self/TAprovocation,
 		/obj/effect/proc_holder/spell/self/TAbalance_immune::name	=/obj/effect/proc_holder/spell/self/TAbalance_immune,
-		/obj/effect/proc_holder/spell/self/TAdivine_strike::name		=/obj/effect/proc_holder/spell/self/TAdivine_strike,
+		/obj/effect/proc_holder/spell/self/TAdivine_strike::name	=/obj/effect/proc_holder/spell/self/TAdivine_strike,
+		/obj/effect/proc_holder/spell/invoked/TAchallenge::name		=/obj/effect/proc_holder/spell/invoked/TAchallenge,
+		/obj/effect/proc_holder/spell/self/TAcall_to_arms::name		=/obj/effect/proc_holder/spell/self/TAcall_to_arms,
 		// Necra
 		/obj/effect/proc_holder/spell/self/locate_dead::name			=/obj/effect/proc_holder/spell/self/locate_dead,
 		/obj/effect/proc_holder/spell/invoked/avert::name				=/obj/effect/proc_holder/spell/invoked/avert,
@@ -65,6 +71,8 @@
 		// Astrata
 		/datum/action/cooldown/spell/projectile/sacred_flame::name	=/datum/action/cooldown/spell/projectile/sacred_flame,
 		/obj/effect/proc_holder/spell/self/TAastrata_fireresist::name	= /obj/effect/proc_holder/spell/self/TAastrata_fireresist,
+		/obj/effect/proc_holder/spell/invoked/TAastrataspark::name	=/obj/effect/proc_holder/spell/invoked/TAastrataspark,
+		/datum/action/cooldown/spell/astrata/miracle_pyre::name		=/datum/action/cooldown/spell/astrata/miracle_pyre,
 	)
 
 /datum/action/cooldown/spell/undivided/TAundivided_spellpack/cast(atom/cast_on)
