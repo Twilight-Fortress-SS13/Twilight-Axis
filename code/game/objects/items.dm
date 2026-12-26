@@ -263,7 +263,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	///played when an item that is equipped blocks a hit
 	var/list/blocksound
 
-	var/thrown_damage_flag = "blunt"
+	var/thrown_damage_flag
 
 	var/holster_sound // played when item is placed on hip_r or hip_l, the belt side slots
 
@@ -595,7 +595,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		to_chat(usr, output)
 
 	if(href_list["explainbalance"])
-		var/output = span_red("A <b>heavy</b> weapon is easier to dodge, and inflicts <b>[STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL]</b> stamina damage per level of STR difference on a parrying defender.\n")
+		var/output = span_red("A <b>heavy</b> weapon: when an enemy parries your blow, each of your STR points above 10 damages their weapon's integrity by <b>0.30%</b> (up to <b>1.5%</b> at STR 15) and its sharpness by 70% of that.\n") //TA EDIT
 
 		output += span_nicegreen("A <b>swift</b> balance weapon reduces the enemy's parry chance depending on SPD difference. \n\
 		Targeting harder to hit zones such as hands, feet, stomach or face zones has a defense reduction cap at [SWIFTCAP_PRECISE]%</b>. \n\
@@ -605,8 +605,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		Defender's difference in INT and PER (if higher) may reduce the parry penalty in some circumstances. \n\
 		Having a swift weapon in your dominant hand and nothing in your off-hand increases your parry chance.")
 
-		output += span_notice("A <b>normal</b> balance weapon helps against both balances by lowering swift's parry reduction by <b>10</b>, \n\
-		and blocking <b>[abs(STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL)]</b> stamina damage done by heavy balance")
+		output += span_notice("A <b>normal</b> balance weapon reduces the cooldown of your RMB abilities - bait, feint, defend and special - by <b>30%</b>, and lowers the extra stamina swift and strong attacks cost from <b>10</b> to <b>7</b>.") //TA EDIT
 
 		if(!usr.client.prefs.no_examine_blocks)
 			output = examine_block(output)
@@ -785,7 +784,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			if(rog_ammo.BB) //javelins are in the same path but have no projectile variables, causing a runtime when you exmaine them, lets check if there are actual projectile attributes first
 				if(rog_ammo.BB.damage)
 					inspec += "\n<b>PROJECTILE DAMAGE:</b> [rog_ammo.BB.damage]"
-				inspec += "\n<b>Armor Penetration:</b> [rog_ammo.BB.armor_penetration > PEN_NONE ? colorgrade_rating(uppertext(rog_ammo.BB.flag), rog_ammo.BB.armor_penetration) : "<font color='#808080'>NONE</font>"]"
+				if(rog_ammo.BB.flag)
+					inspec += "\n<b>Damage Type:</b> [capitalize(rog_ammo.BB.flag)]"
+				inspec += "\n<b>Armor Penetration:</b> [rog_ammo.BB.armor_penetration > PEN_NONE ? colorgrade_rating(capitalize(rog_ammo.BB.flag), rog_ammo.BB.armor_penetration) : "<font color='#808080'>None</font>"]"
 				if(rog_ammo.BB.min_range)
 					inspec += "\n<b>MINIMUM EFFECTIVE RANGE:</b> [rog_ammo.BB.min_range] tile(s)"
 				if(rog_ammo.BB.max_range)
@@ -1024,6 +1025,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 /obj/item/proc/afterdrop(mob/user)
 
+/obj/item/proc/on_drop_key(mob/living/user)
+	return FALSE
+
 // called when "found" in pockets and storage items. Returns 1 if the search should end.
 /obj/item/proc/on_found(mob/finder)
 	return
@@ -1090,6 +1094,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.
 //Set disable_warning to TRUE if you wish it to not give you outputs.
 /obj/item/proc/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
+	if(SEND_SIGNAL(src, COMSIG_ITEM_MOB_CAN_EQUIP, M, slot, disable_warning) & COMPONENT_ITEM_BLOCK_EQUIP)
+		return FALSE
 	if((is_silver || (is_even_lesser_silver && is_npc(M)) || smeltresult == /obj/item/ingot/silver) && !is_lesser_silver && (HAS_TRAIT(M, TRAIT_SILVER_WEAK) &&	!M.has_status_effect(STATUS_EFFECT_ANTIMAGIC)))
 		var/datum/antagonist/vampire/V_lord = M.mind?.has_antag_datum(/datum/antagonist/vampire/)
 		if(V_lord?.generation >= GENERATION_METHUSELAH)
@@ -1219,7 +1225,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		var/itempush = 0
 		if(w_class < 4)
 			itempush = 0 //too light to push anything
-		return hit_atom.hitby(src, 0, itempush, throwingdatum=throwingdatum, damage_flag = thrown_damage_flag)
+		return hit_atom.hitby(src, 0, itempush, throwingdatum=throwingdatum, damage_flag = thrown_damage_flag || bclass_to_armor_rating(thrown_bclass))
 
 /obj/item/throw_at(atom/target, range, speed, mob/thrower, spin=1, diagonals_first = 0, datum/callback/callback, force)
 	thrownby = thrower
@@ -1768,15 +1774,15 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			if(!def_armor.blunt && !def_armor.slash && !def_armor.stab && !def_armor.piercing && !def_armor.fire && !def_armor.bullet)
 				str += "<b>NO ARMOR!</b>"
 			else
-				var/defense = "[SPAN_TOOLTIP(stat_hint_absorb(), "<u><b>ABSORB:</b></u>")] [colorgrade_rating("BLUNT", def_armor.blunt, elaborate = TRUE, max_tier = 5)]" // TA EDIT
+				var/defense = "[SPAN_TOOLTIP(stat_hint_absorb(), "<u><b>ABSORB:</b></u>")] [colorgrade_rating("Blunt", def_armor.blunt, elaborate = TRUE, max_tier = 5)]"
 				defense += "<br>"
-				defense += "[SPAN_TOOLTIP(stat_hint_reduce(), "<u><b>REDUCE:</b></u>")] [colorgrade_rating("BURN", def_armor.fire, elaborate = TRUE, max_tier = 5)]" // TA EDIT
-				defense += " | [colorgrade_rating("BULLET", def_armor.bullet, elaborate = TRUE, max_tier = 5)]"
+				defense += "[SPAN_TOOLTIP(stat_hint_reduce(), "<u><b>REDUCE:</b></u>")] [colorgrade_rating("Burn", def_armor.fire, elaborate = TRUE, max_tier = 5)]"
+				defense += " | [colorgrade_rating("Bullet", def_armor.bullet, elaborate = TRUE, max_tier = 5)]" // TA EDIT
 				defense += "<br>"
-				defense += "[SPAN_TOOLTIP(stat_hint_block(), "<u><b>BLOCK:</b></u>")] " // TA EDIT
-				defense += "[colorgrade_rating("SLASH", def_armor.slash, elaborate = TRUE)] | "
-				defense += "[colorgrade_rating("STAB", def_armor.stab, elaborate = TRUE)] | "
-				defense += "[colorgrade_rating("PIERCING", def_armor.piercing, elaborate = TRUE)]"
+				defense += "[SPAN_TOOLTIP(stat_hint_block(), "<u><b>BLOCK:</b></u>")] "
+				defense += "[colorgrade_rating("Slash", def_armor.slash, elaborate = TRUE)] | "
+				defense += "[colorgrade_rating("Stab", def_armor.stab, elaborate = TRUE)] | "
+				defense += "[colorgrade_rating("Piercing", def_armor.piercing, elaborate = TRUE)]"
 				str += "[defense]<br>"
 		else
 			str += "<b>NO ARMOR!</b>"
@@ -1876,7 +1882,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			size_word = "huge"
 		if(WEIGHT_CLASS_GIGANTIC)
 			size_word = "gigantic"
-	return "Size: [size_word] ([grid_width]x[grid_height])."
+	return "Size: [size_word] ([grid_width / world.icon_size]x[grid_height / world.icon_size])."
 
 /obj/item/proc/apply_quality(mob/crafter, skill_path, forced_tier = null)
 	if(matthios_contraband) // TA EDIT
@@ -1892,8 +1898,6 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	item_quality = tier
 	var/prefix
 	switch(tier)
-		if(ITEM_QUALITY_LOOTED)
-			prefix = ITEM_QUALITY_PREFIX_LOOTED
 		if(ITEM_QUALITY_RUINED)
 			prefix = ITEM_QUALITY_PREFIX_RUINED
 		if(ITEM_QUALITY_AWFUL)
@@ -1922,13 +1926,14 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return 1
 	return ITEM_QUALITY_MULT(item_quality)
 
+/obj/item/proc/get_stockpile_units()
+	return max(1, FLOOR(get_stockpile_quality_mult(), 1))
+
 /obj/item/proc/mark_as_looted()
 	if(looted)
 		return
 	looted = TRUE
 	item_quality = ITEM_QUALITY_LOOTED
-	if(!no_looted_prefix) //anti metagame check
-		name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
 
 /obj/item/proc/unmark_as_looted()
 	if(matthios_contraband) // TA EDIT
@@ -1937,8 +1942,6 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return
 	looted = FALSE
 	item_quality = ITEM_QUALITY_STANDARD
-	if(!no_looted_prefix) //in case of fuckery
-		name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
 
 // Do not rename the item
 /obj/item/proc/mark_as_worn()

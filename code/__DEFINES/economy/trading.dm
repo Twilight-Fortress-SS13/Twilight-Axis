@@ -194,6 +194,7 @@
 	"Consumable",\
 	"Armor (Light)",\
 	"Armor (Iron)",\
+	"Armor (Bronze)",\
 	"Weapons (Ranged)",\
 	"Weapons (Iron and Shields)",\
 	"Weapons (Bronze)",\

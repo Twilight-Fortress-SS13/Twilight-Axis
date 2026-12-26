@@ -178,12 +178,6 @@
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER //TA EDIT - 160 -> 240
 	armor = ARMOR_PADDED
 
-/obj/item/clothing/suit/roguetown/shirt/shadowshirt/elflock/drowraider
-	desc = "custom-fit silk shirt"
-	desc = "A sleeveless shirt woven from glossy material. Custom-fit for its (now deceased) wearer."
-	allowed_race = list(/datum/species/elf/dark/raider)
-	sellprice = 10
-
 /obj/item/clothing/suit/roguetown/shirt/shadowshirt/elflock/loadout
 	name = "aesthetic custom-fit silk shirt"
 
@@ -1070,6 +1064,16 @@
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 	salvage_result = /obj/item/natural/silk
 	salvage_amount = 2
+
+/obj/item/clothing/suit/roguetown/shirt/noble
+	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
+	name = "imperial shirt"
+	desc = "A silken shirt oft worn by the upper classes."
+	icon = 'icons/roguetown/clothing/shirts.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
+	icon_state = "fancyshirt"
+	item_state = "fancyshirt"
 
 /obj/item/clothing/suit/roguetown/shirt/tunic/thinwinterdress/triumph
 	detail_color = CLOTHING_BLACK

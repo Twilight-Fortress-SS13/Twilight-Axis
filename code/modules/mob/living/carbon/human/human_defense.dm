@@ -51,10 +51,10 @@
 			else
 				if(armor_penetration == protection)
 					consume_debuff = FALSE
-					intdamage = damage * PEN_PASSTHROUGH_PROJ_EQUAL
+					intdamage = damage * (1 - PEN_PASSTHROUGH_PROJ_EQUAL) // TA EDIT
 				if(armor_penetration > protection)
 					consume_debuff = FALSE
-					intdamage = damage * PEN_PASSTHROUGH_PROJ_MORE
+					intdamage = damage * (1 - PEN_PASSTHROUGH_PROJ_MORE) // TA EDIT
 
 			if(intdamfactor != 1)
 				intdamage *= intdamfactor
@@ -289,7 +289,7 @@
 	//Thrown item deflection -- this RETURNS if successful!
 	var/obj/item/W = get_active_held_item()
 	if(!blocked && I && cmode && mind)
-		if(W && get_dir(src, AM) == turn(get_dir(AM, src), 180))	//We are directly facing the thrown item.
+		if(W && !is_blind(src) && can_see_cone(I.thrownby))
 			var/diceroll = (get_wskill(W)) * 10
 			if(projectile_parry_timer > world.time)
 				diceroll *= 2

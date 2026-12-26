@@ -33,9 +33,9 @@
 	if(!islist(pool))
 		return list()
 	if(time_of_day == "night")
-		pool[/datum/particle_weather/blood_rain_storm] = 1
+		pool[/datum/weather/blood_rain_storm] = 1
 	if(time_of_day == "dawn" || time_of_day == "day")
-		pool[/datum/particle_weather/sakura_gentle] = 2
+		pool[/datum/weather/sakura_gentle] = 2
 	return pool
 
 /datum/ta_climate_forecast/proc/get_period_probability(time_of_day)
@@ -55,113 +55,113 @@
 	night_prob = 20
 	dusk_prob = 20
 	day_weather = list(
-		/datum/particle_weather/rain_gentle = 25,
-		/datum/particle_weather/leaves_gentle = 20,
-		/datum/particle_weather/snow_gentle = 10,
-		/datum/particle_weather/heatwave = 10,
-		/datum/particle_weather/fog = 5,
-		/datum/particle_weather/rain_storm = 5,
-		/datum/particle_weather/dry_thunderstorm = 3,
+		/datum/weather/rain_gentle = 25,
+		/datum/weather/leaves_gentle = 20,
+		/datum/weather/snow_gentle = 10,
+		/datum/weather/heatwave = 10,
+		/datum/weather/fog = 5,
+		/datum/weather/rain_storm = 5,
+		/datum/weather/dry_thunderstorm = 3,
 	)
 	dawn_weather = list(
-		/datum/particle_weather/rain_gentle = 20,
-		/datum/particle_weather/fireflies = 20,
-		/datum/particle_weather/leaves_gentle = 15,
-		/datum/particle_weather/fog = 10,
-		/datum/particle_weather/snow_gentle = 10,
-		/datum/particle_weather/heatwave = 5,
-		/datum/particle_weather/rain_storm = 3,
-		/datum/particle_weather/dry_thunderstorm = 2,
-		/datum/particle_weather/snow_storm = 2,
+		/datum/weather/rain_gentle = 20,
+		/datum/weather/fireflies = 20,
+		/datum/weather/leaves_gentle = 15,
+		/datum/weather/fog = 10,
+		/datum/weather/snow_gentle = 10,
+		/datum/weather/heatwave = 5,
+		/datum/weather/rain_storm = 3,
+		/datum/weather/dry_thunderstorm = 2,
+		/datum/weather/snow_storm = 2,
 	)
 	dusk_weather = list(
-		/datum/particle_weather/rain_gentle = 20,
-		/datum/particle_weather/fireflies = 20,
-		/datum/particle_weather/leaves_gentle = 15,
-		/datum/particle_weather/fog = 10,
-		/datum/particle_weather/snow_gentle = 10,
-		/datum/particle_weather/rain_storm = 5,
-		/datum/particle_weather/heatwave = 5,
-		/datum/particle_weather/dry_thunderstorm = 2,
-		/datum/particle_weather/snow_storm = 2,
+		/datum/weather/rain_gentle = 20,
+		/datum/weather/fireflies = 20,
+		/datum/weather/leaves_gentle = 15,
+		/datum/weather/fog = 10,
+		/datum/weather/snow_gentle = 10,
+		/datum/weather/rain_storm = 5,
+		/datum/weather/heatwave = 5,
+		/datum/weather/dry_thunderstorm = 2,
+		/datum/weather/snow_storm = 2,
 	)
 	night_weather =  list(
-		/datum/particle_weather/rain_gentle = 25,
-		/datum/particle_weather/fireflies = 25,
-		/datum/particle_weather/fog = 15,
-		/datum/particle_weather/snow_gentle = 10,
-		/datum/particle_weather/leaves_gentle = 10,
-		/datum/particle_weather/rain_storm = 5,
-		/datum/particle_weather/snow_storm = 2,
-		/datum/particle_weather/heatwave = 2,
-		/datum/particle_weather/dry_thunderstorm = 2,
+		/datum/weather/rain_gentle = 25,
+		/datum/weather/fireflies = 25,
+		/datum/weather/fog = 15,
+		/datum/weather/snow_gentle = 10,
+		/datum/weather/leaves_gentle = 10,
+		/datum/weather/rain_storm = 5,
+		/datum/weather/snow_storm = 2,
+		/datum/weather/heatwave = 2,
+		/datum/weather/dry_thunderstorm = 2,
 	)
 
 //The island is supposed to be hot and wet, with ash storms from the volcano
 /datum/ta_climate_forecast/byos
 	day_weather = list(
-		/datum/particle_weather/rain_gentle = 20,
-		/datum/particle_weather/rain_storm = 30,
-		/datum/particle_weather/leaves_gentle = 10,
-		/datum/particle_weather/heatwave = 20,
+		/datum/weather/rain_gentle = 20,
+		/datum/weather/rain_storm = 30,
+		/datum/weather/leaves_gentle = 10,
+		/datum/weather/heatwave = 20,
 
-		/datum/particle_weather/fireflies = 5,
+		/datum/weather/fireflies = 5,
 	)
 	dawn_weather = list(
-		/datum/particle_weather/rain_gentle = 20,
-		/datum/particle_weather/rain_storm = 30,
-		/datum/particle_weather/heatwave = 20,
+		/datum/weather/rain_gentle = 20,
+		/datum/weather/rain_storm = 30,
+		/datum/weather/heatwave = 20,
 
-		/datum/particle_weather/fireflies = 15,
-		/datum/particle_weather/fog = 5,
+		/datum/weather/fireflies = 15,
+		/datum/weather/fog = 5,
 	)
 	dusk_weather = list(
-		/datum/particle_weather/rain_gentle = 20,
-		/datum/particle_weather/rain_storm = 30,
-		/datum/particle_weather/heatwave = 20,
+		/datum/weather/rain_gentle = 20,
+		/datum/weather/rain_storm = 30,
+		/datum/weather/heatwave = 20,
 
-		/datum/particle_weather/fireflies = 15,
+		/datum/weather/fireflies = 15,
 	)
 	night_weather =  list(
-		/datum/particle_weather/rain_gentle = 20,
-		/datum/particle_weather/rain_storm = 30,
-		/datum/particle_weather/heatwave = 20,
+		/datum/weather/rain_gentle = 20,
+		/datum/weather/rain_storm = 30,
+		/datum/weather/heatwave = 20,
 
-		/datum/particle_weather/fog = 5,
+		/datum/weather/fog = 5,
 	)
 
 //Al Ashur is meant to be Sandy, dry thunderstorm sort of weather. Cold at night and fireflies.
 /datum/ta_climate_forecast/alashur
 	day_weather = list(
-		/datum/particle_weather/sand_gentle = 25,
-		/datum/particle_weather/sandstorm = 20,
-		/datum/particle_weather/dry_thunderstorm = 5,
-		/datum/particle_weather/heatwave = 20,
+		/datum/weather/sand_gentle = 25,
+		/datum/weather/sandstorm = 20,
+		/datum/weather/dry_thunderstorm = 5,
+		/datum/weather/heatwave = 20,
 
-		/datum/particle_weather/fireflies = 5,
+		/datum/weather/fireflies = 5,
 	)
 	dawn_weather = list(
-		/datum/particle_weather/sand_gentle = 25,
-		/datum/particle_weather/sandstorm = 20,
-		/datum/particle_weather/dry_thunderstorm = 5,
-		/datum/particle_weather/heatwave = 15,
+		/datum/weather/sand_gentle = 25,
+		/datum/weather/sandstorm = 20,
+		/datum/weather/dry_thunderstorm = 5,
+		/datum/weather/heatwave = 15,
 
-		/datum/particle_weather/fireflies = 15,
+		/datum/weather/fireflies = 15,
 	)
 	dusk_weather = list(
-		/datum/particle_weather/sand_gentle = 25,
-		/datum/particle_weather/sandstorm = 20,
-		/datum/particle_weather/dry_thunderstorm = 5,
-		/datum/particle_weather/heatwave = 15,
+		/datum/weather/sand_gentle = 25,
+		/datum/weather/sandstorm = 20,
+		/datum/weather/dry_thunderstorm = 5,
+		/datum/weather/heatwave = 15,
 
-		/datum/particle_weather/fireflies = 15,
+		/datum/weather/fireflies = 15,
 	)
 	night_weather =  list(
-		/datum/particle_weather/sand_gentle = 25,
-		/datum/particle_weather/sandstorm = 20,
-		/datum/particle_weather/dry_thunderstorm = 5,
+		/datum/weather/sand_gentle = 25,
+		/datum/weather/sandstorm = 20,
+		/datum/weather/dry_thunderstorm = 5,
 
-		/datum/particle_weather/fireflies = 15,
+		/datum/weather/fireflies = 15,
 	)
 
 //Dunworld is meant to be wet, leafy, snowy sort of weather. On occasion, ash storms from mountdecap and fireflies.
@@ -171,44 +171,44 @@
 	night_prob = 20
 	dusk_prob = 20
 	day_weather = list(
-		/datum/particle_weather/snow_gentle = 25,
-		/datum/particle_weather/rain_gentle = 20,
-		/datum/particle_weather/leaves_gentle = 20,
-		/datum/particle_weather/snow_storm = 5,
-		/datum/particle_weather/rain_storm = 4,
-		/datum/particle_weather/hail = 3,
+		/datum/weather/snow_gentle = 25,
+		/datum/weather/rain_gentle = 20,
+		/datum/weather/leaves_gentle = 20,
+		/datum/weather/snow_storm = 5,
+		/datum/weather/rain_storm = 4,
+		/datum/weather/hail = 3,
 
-		/datum/particle_weather/fog = 3,
+		/datum/weather/fog = 3,
 	)
 	dawn_weather = list(
-		/datum/particle_weather/snow_gentle = 25,
-		/datum/particle_weather/rain_gentle = 20,
-		/datum/particle_weather/fireflies = 20,
-		/datum/particle_weather/leaves_gentle = 15,
-		/datum/particle_weather/fog = 5,
-		/datum/particle_weather/snow_storm = 4,
-		/datum/particle_weather/rain_storm = 3,
-		/datum/particle_weather/hail = 3,
+		/datum/weather/snow_gentle = 25,
+		/datum/weather/rain_gentle = 20,
+		/datum/weather/fireflies = 20,
+		/datum/weather/leaves_gentle = 15,
+		/datum/weather/fog = 5,
+		/datum/weather/snow_storm = 4,
+		/datum/weather/rain_storm = 3,
+		/datum/weather/hail = 3,
 
 	)
 	dusk_weather = list(
-		/datum/particle_weather/snow_gentle = 25,
-		/datum/particle_weather/rain_gentle = 20,
-		/datum/particle_weather/fireflies = 20,
-		/datum/particle_weather/leaves_gentle = 15,
-		/datum/particle_weather/fog = 5,
-		/datum/particle_weather/snow_storm = 4,
-		/datum/particle_weather/rain_storm = 3,
-		/datum/particle_weather/hail = 3,
+		/datum/weather/snow_gentle = 25,
+		/datum/weather/rain_gentle = 20,
+		/datum/weather/fireflies = 20,
+		/datum/weather/leaves_gentle = 15,
+		/datum/weather/fog = 5,
+		/datum/weather/snow_storm = 4,
+		/datum/weather/rain_storm = 3,
+		/datum/weather/hail = 3,
 
 	)
 	night_weather =  list(
-		/datum/particle_weather/snow_gentle = 25,
-		/datum/particle_weather/rain_gentle = 20,
-		/datum/particle_weather/leaves_gentle = 15,
-		/datum/particle_weather/fog = 3,
-		/datum/particle_weather/snow_storm = 5,
-		/datum/particle_weather/rain_storm = 4,
-		/datum/particle_weather/hail = 3,
+		/datum/weather/snow_gentle = 25,
+		/datum/weather/rain_gentle = 20,
+		/datum/weather/leaves_gentle = 15,
+		/datum/weather/fog = 3,
+		/datum/weather/snow_storm = 5,
+		/datum/weather/rain_storm = 4,
+		/datum/weather/hail = 3,
 
 	)

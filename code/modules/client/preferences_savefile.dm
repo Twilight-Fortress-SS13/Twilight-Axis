@@ -434,7 +434,6 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["attack_blip_frequency"] , attack_blip_frequency)
 	WRITE_FILE(S["compliance_notifs"], compliance_notifs)
 	WRITE_FILE(S["roll_tokens"], roll_tokens)
-	WRITE_FILE(S["defiant"], defiant)
 	WRITE_FILE(S["no_runechat_animation"], no_runechat_animation) //TA EDIT
 	// TA Addition start - new ERP SYSTEM
 	WRITE_FILE(S["erp_custom_actions"], erp_custom_actions)
@@ -730,6 +729,39 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		if(!(item_name in GLOB.loadout_items_by_name))
 			gear_list -= item_name
 
+/datum/preferences/proc/load_loadout_library()
+	var/list/library = new /list(LOADOUT_LIBRARY_SIZE)
+	if(!path || !fexists(path))
+		return library
+	var/savefile/S = new /savefile(path)
+	if(!S)
+		return library
+	S.cd = "/"
+	var/list/saved
+	S["loadout_library"] >> saved
+	if(!islist(saved))
+		return library
+	for(var/i in 1 to min(length(saved), LOADOUT_LIBRARY_SIZE))
+		var/list/entry = saved[i]
+		if(!islist(entry) || !istext(entry["name"]) || !islist(entry["items"]))
+			continue
+		var/list/items = entry["items"]
+		for(var/item_name in items)
+			if(!(item_name in GLOB.loadout_items_by_name))
+				items -= item_name
+		library[i] = entry
+	return library
+
+/datum/preferences/proc/save_loadout_library(list/library)
+	if(!path || savefile_write_locked)
+		return FALSE
+	var/savefile/S = new /savefile(path)
+	if(!S)
+		return FALSE
+	S.cd = "/"
+	WRITE_FILE(S["loadout_library"], library)
+	return TRUE
+
 /datum/preferences/proc/_load_combat_music(S)
 	var/combat_music_type
 	S["combat_music"] >> combat_music_type
@@ -812,6 +844,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		default_slot = slot
 		WRITE_FILE(S["default_slot"] , slot)
 
+	var/legacy_defiant = initial(defiant) // TA EDIT
+	S["defiant"] >> legacy_defiant // TA EDIT
+	defiant = legacy_defiant // TA EDIT
 	S.cd = "/character[slot]"
 	var/needs_update = savefile_needs_update(S)
 	if(needs_update == -2)		//fatal, can't load any data
@@ -871,6 +906,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	lactating = isnull(saved_lactating) ? initial(lactating) : !!saved_lactating
 	enslavement_preference = initial(enslavement_preference) // TA EDIT
 	S["enslavement_preference"] >> enslavement_preference // TA EDIT
+	var/slot_defiant // TA EDIT
+	S["defiant"] >> slot_defiant // TA EDIT
+	defiant = isnull(slot_defiant) ? legacy_defiant : slot_defiant // TA EDIT
 	//Jobs
 	S["joblessrole"] >> joblessrole
 	//Load prefs
@@ -1064,6 +1102,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	ooze_color_shifting = sanitize_bool(ooze_color_shifting, initial(ooze_color_shifting))
 	lactating = sanitize_bool(lactating, initial(lactating))
 	enslavement_preference = sanitize_bool(enslavement_preference, initial(enslavement_preference)) // TA EDIT
+	defiant = sanitize_bool(defiant, initial(defiant)) // TA EDIT
 
 	body_markings = SANITIZE_LIST(body_markings)
 	validate_body_markings()
@@ -1319,6 +1358,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["char_accent"]		, char_accent)
 	WRITE_FILE(S["lactating"]			, lactating)
 	WRITE_FILE(S["enslavement_preference"], enslavement_preference) // TA EDIT
+	WRITE_FILE(S["defiant"], defiant) // TA EDIT
 	WRITE_FILE(S["highlight_color"]		, highlight_color)
 	WRITE_FILE(S["taur_type"]			, taur_type)
 	WRITE_FILE(S["taur_color"]			, taur_color)

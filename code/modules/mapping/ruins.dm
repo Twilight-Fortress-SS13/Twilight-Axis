@@ -92,35 +92,33 @@
 				break
 		else //Otherwise just pick random one
 			current_pick = pickweight(ruins_availible)
-
+		
 		var/placement_tries = forced_turf ? 1 : PLACEMENT_TRIES //Only try once if we target specific turf
 		var/failed_to_place = TRUE
 		var/target_z = 0
 		var/turf/placed_turf //Where the ruin ended up if we succeeded
-		while(placement_tries > 0) // TA EDIT START
-			placement_tries--
-			target_z = pick(z_levels)
-			if(forced_z)
-				target_z = forced_z
-			var/missing_lower_z = FALSE
-			if(current_pick.always_spawn_with) //If the ruin has part below, make sure that z exists.
-				for(var/v in current_pick.always_spawn_with)
-					if(current_pick.always_spawn_with[v] == PLACE_BELOW)
-						var/turf/T = locate(1,1,target_z)
-						if(!SSmapping.get_turf_below(T))
-							missing_lower_z = TRUE
-							break
-			if(missing_lower_z)
+		outer:
+			while(placement_tries > 0)
+				placement_tries--
+				target_z = pick(z_levels)
 				if(forced_z)
-					continue
-				break
+					target_z = forced_z
+				if(current_pick.always_spawn_with) //If the ruin has part below, make sure that z exists.
+					for(var/v in current_pick.always_spawn_with)
+						if(current_pick.always_spawn_with[v] == PLACE_BELOW)
+							var/turf/T = locate(1,1,target_z)
+							if(!SSmapping.get_turf_below(T))
+								if(forced_z)
+									continue outer
+								else
+									break outer
 
-			placed_turf = current_pick.try_to_place(target_z,whitelist,forced_turf)
-			if(!placed_turf)
-				continue
-			else
-				failed_to_place = FALSE
-				break // TA EDIT END
+				placed_turf = current_pick.try_to_place(target_z,whitelist,forced_turf)
+				if(!placed_turf)
+					continue
+				else
+					failed_to_place = FALSE
+					break
 
 		//That's done remove from priority even if it failed
 		if(forced)
@@ -167,5 +165,5 @@
 		for(var/datum/map_template/ruin/R in ruins_availible)
 			if(R.cost > budget)
 				ruins_availible -= R
-
+	
 	log_world("Ruin loader finished with [budget] left to spend.")
