@@ -1426,7 +1426,7 @@ Inquisitorial armory down here
 	var/active = FALSE
 	var/broken = FALSE
 	var/mob/living/carbon/human/target
-	var/mob/living/fixator // TA EDIT
+	// var/mob/living/fixator // TA EDIT
 	var/atom/movable/screen/alert/blackmirror/effect
 	var/datum/looping_sound/blackmirror/soundloop
 
@@ -1452,11 +1452,11 @@ Inquisitorial armory down here
 	whofedme = null
 	opened = TRUE // TA EDIT START
 	if(target && !QDELETED(target))
-		target.clear_alert(fixator, "blackmirror", TRUE)
+		target.clear_alert("blackmirror", TRUE) //TA EDIT
 		target.playsound_local(src, 'sound/items/blackeye.ogg', 40, FALSE)
 	effect = null
 	target = null
-	fixator = null // TA EDIT END
+	// fixator = null // TA EDIT END
 	usesleft--
 	soundloop.stop()
 	visible_message(span_info("[src] clouds itself with a chilling fog."))
@@ -1511,9 +1511,10 @@ Inquisitorial armory down here
 					return
 				target = HL
 				active = TRUE
-				fixator = user // TA EDIT
-				effect = target.throw_alert(user, "blackmirror", /atom/movable/screen/alert/blackmirror, override = TRUE) // TA EDIT
-				effect.source = src
+				// fixator = user // TA EDIT
+				effect = target.throw_alert("blackmirror", /atom/movable/screen/alert/blackmirror, override = TRUE) // TA EDIT
+				if(effect) 				//TA EDIT
+					effect.source = src	//TA EDIT
 				target.playsound_local(src, 'sound/items/blackeye_warn.ogg', 100, FALSE)
 				playsound(src, 'sound/items/blackmirror_active.ogg', 100, FALSE)
 				openstate = "active"
@@ -1631,7 +1632,7 @@ Inquisitorial armory down here
 	if(opened)
 		if(effect)
 			if(target && !QDELETED(target))
-				target.clear_alert(fixator ? fixator : user, "blackmirror", TRUE)
+				target.clear_alert("blackmirror", TRUE)
 				target.playsound_local(src, 'sound/items/blackeye.ogg', 40, FALSE)
 			effect = null
 		playsound(src, 'sound/items/blackmirror_shut.ogg', 100, FALSE)
@@ -1643,7 +1644,7 @@ Inquisitorial armory down here
 	playsound(src, 'sound/items/blackmirror_open.ogg', 100, FALSE)
 	if(target && !QDELETED(target))
 		target.playsound_local(src, 'sound/items/blackeye_warn.ogg', 100, FALSE)
-		effect = target.throw_alert(fixator ? fixator : user, "blackmirror", /atom/movable/screen/alert/blackmirror, override = TRUE)
+		effect = target.throw_alert("blackmirror", /atom/movable/screen/alert/blackmirror, override = TRUE) //TA EDIT
 		if(effect)
 			effect.source = src
 	if(active)
