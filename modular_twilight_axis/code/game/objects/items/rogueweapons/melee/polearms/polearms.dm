@@ -15,7 +15,7 @@
 	gripped_intents = list(SPEAR_THRUST, /datum/intent/spear/cut, PARTIZAN_REND, /datum/intent/spear/cut/glaive/sweep)
 	special = /datum/special_intent/balance_switch
 	icon_state = "swordstaff"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	parrysound = list(
 	'sound/combat/parry/bladed/bladedmedium (1).ogg',
 	'sound/combat/parry/bladed/bladedmedium (2).ogg',

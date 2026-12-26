@@ -36,7 +36,9 @@
 	kill_target_floor = 4
 	evergreen_target = 2
 	notorious_target = 6
-	notorious_faction_weights = list(QUEST_FACTION_DOPPELGANGER = 20)
+	notorious_faction_weights = list(QUEST_FACTION_DOPPELGANGER = 20, QUEST_FACTION_GNOLL = 10)
+	infamous_target = 5
+	infamous_faction_weights = list(QUEST_FACTION_GNOLL = 5)
 	delivery_reward_multiplier = 1.5
 
 /datum/threat_region/terrorbog
@@ -59,7 +61,8 @@
 	kill_target_floor = 3
 	evergreen_target = 2
 	notorious_target = 1
-	notorious_faction_weights = list(QUEST_FACTION_DOPPELGANGER = 20)
+	notorious_faction_weights = list(QUEST_FACTION_DOPPELGANGER = 20, QUEST_FACTION_GNOLL = 0)
+	infamous_target = 3
 	delivery_reward_multiplier = 1.5
 	payout_multiplier = 1.1
 
@@ -82,7 +85,9 @@
 	allowed_quest_types = list(QUEST_CLEAR_OUT, QUEST_RAID, QUEST_BOUNTY, QUEST_RECOVERY)
 	kill_target_floor = 2
 	notorious_target = 2
-	notorious_faction_weights = list(QUEST_FACTION_DOPPELGANGER = 20)
+	notorious_faction_weights = list(QUEST_FACTION_DOPPELGANGER = 20, QUEST_FACTION_GNOLL = 15)
+	infamous_target = 5
+	infamous_faction_weights = list(QUEST_FACTION_GNOLL = 7)
 	delivery_reward_multiplier = 1.8
 	payout_multiplier = 1.3
 	blockade_travel_fee = BLOCKADE_TRAVEL_FEE_COAST
@@ -108,7 +113,9 @@
 	allowed_quest_types = list(QUEST_CLEAR_OUT, QUEST_RAID, QUEST_BOUNTY, QUEST_RECOVERY)
 	kill_target_floor = 2
 	notorious_target = 1
-	notorious_faction_weights = list(QUEST_FACTION_DOPPELGANGER = 20)
+	notorious_faction_weights = list(QUEST_FACTION_DOPPELGANGER = 20, QUEST_FACTION_GNOLL = 10)
+	infamous_target = 3
+	infamous_faction_weights = list(QUEST_FACTION_GNOLL = 3)
 	delivery_reward_multiplier = 2
 	payout_multiplier = 1.35
 	blockade_travel_fee = BLOCKADE_TRAVEL_FEE_MOUNTAIN
@@ -132,6 +139,7 @@
 	allowed_quest_types = list(QUEST_CLEAR_OUT, QUEST_RAID, QUEST_BOUNTY, QUEST_RECOVERY)
 	kill_target_floor = 2
 	notorious_target = 1
+	infamous_target = 3
 	delivery_reward_multiplier = 2
 	payout_multiplier = 1.2
 	blockade_travel_fee = BLOCKADE_TRAVEL_FEE_MOUNTAIN

@@ -1,4 +1,5 @@
 /obj/item/clothing/head/roguetown/onhelm
+	abstract_type = /obj/item/clothing/head/roguetown/onhelm
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_HIP|ITEM_SLOT_MASK
 	flags_inv = HIDEEARS
 

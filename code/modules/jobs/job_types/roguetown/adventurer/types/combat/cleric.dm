@@ -621,7 +621,7 @@
 		"Broadsword" = list("r_hand" = /obj/item/rogueweapon/scabbard/sword, "beltr" = /obj/item/rogueweapon/sword/long/broadsword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN)),
 		"Mace" = list("skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN), "desc" = "Weapon depends on Psydonic Grit."),
 		"Flail" = list("beltr" = /obj/item/rogueweapon/flail, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)),
-		"Flail, Studded" = list("beltr" = /obj/item/rogueweapon/flail/alt, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)),
+		"Flail, Studded" = list("beltr" = /obj/item/rogueweapon/flail/studded, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)), // TA EDIT
 		"Whip" = list("beltr" = /obj/item/rogueweapon/whip, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)),
 		"Spear" = list("skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN), "desc" = "Weapon depends on Psydonic Grit."),
 		"Axe" = list("r_hand" = /obj/item/rogueweapon/stoneaxe/woodcut, "skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN)),

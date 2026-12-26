@@ -1,10 +1,10 @@
-/datum/controller/subsystem/ParticleWeather/run_weather(datum/particle_weather/weather_datum_type, force = 0, color)
+/datum/controller/subsystem/weather/run_weather(datum/weather/weather_datum_type, force = 0, color)
 	if(!force && SSmapping && SSmapping.config && SSmapping.config.map_name == "Desert Town")
 		var/path_to_check = weather_datum_type
 		
 		if(istext(weather_datum_type))
-			for(var/V in subtypesof(/datum/particle_weather))
-				var/datum/particle_weather/W = V
+			for(var/V in subtypesof(/datum/weather))
+				var/datum/weather/W = V
 				if(initial(W.name) == weather_datum_type)
 					path_to_check = V
 					break
@@ -35,7 +35,7 @@
 // DUST STORM WEATHER DATUM
 // ----------------------------------------------------
 
-/datum/particle_weather/dust_storm
+/datum/weather/dust_storm
 	name = "Dust Storm"
 	desc = "A fierce dust storm sweeps across the desert."
 	weather_icon_state = "fog"
@@ -45,7 +45,6 @@
 	weather_scroll_time = 200
 	weather_alpha_min = 155
 	weather_alpha_max = 245
-	weather_tile_count = 4
 
 	scale_vol_with_severity = TRUE
 	weather_sounds = list(/datum/looping_sound/dust_storm)
@@ -61,45 +60,19 @@
 	severitySteps = 5
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	probability = 30
-	target_trait = PARTICLEWEATHER_RAIN // Acts like rain to wash away blood and dirt from objects and turfs
+	target_trait = WEATHER_RAIN // Acts like rain to wash away blood and dirt from objects and turfs
 
-	#ifndef SPACEMAN_DMM
-	filter_type = filter(type="alpha", render_source = O_LIGHTING_VISUAL_RENDER_TARGET, flags = MASK_INVERSE)
-	secondary_filter_type = filter(type="alpha", render_source = FOG_RENDER_TARGET, flags = MASK_INVERSE)
-	#endif
+	ta_climate_fog_masks = TRUE
+	weather_fade_time = 10
 
-	var/old_plane
-
-/datum/particle_weather/dust_storm/start(color)
-	if(SSParticleWeather?.runningWeather != src)
-		return
-	. = ..()
-	for(var/area/area as anything in GLOB.areas)
-		if(area.outdoors)
-			if(!old_plane)
-				old_plane = area.plane
-			area.icon = 'icons/effects/weather_overlay.dmi'
-			area.icon_state = "weather_overlay"
-			area.plane = WEATHER_OVERLAY_PLANE
-			area.blend_mode = BLEND_OVERLAY
-			area.invisibility = INVISIBILITY_LIGHTING
-
-/datum/particle_weather/dust_storm/end()
-	if(SSParticleWeather?.runningWeather != src)
+/datum/weather/dust_storm/end()
+	if(SSweather?.runningWeather != src)
 		return
 	ta_climate_stop_all_weather_sounds()
-	. = ..()
-	for(var/area/area as anything in GLOB.areas)
-		if(area.outdoors)
-			area.icon = initial(area.icon)
-			area.icon_state = ""
-			area.plane = old_plane
-			area.blend_mode = initial(area.blend_mode)
-			area.invisibility = initial(area.invisibility)
-	old_plane = null
+	return ..()
 
 // Washes away blood and dirt from the mob itself.
-/datum/particle_weather/dust_storm/weather_act(mob/living/L)
+/datum/weather/dust_storm/weather_act(mob/living/L)
 	if(HAS_TRAIT(L, TRAIT_WEATHER_PROTECTED))
 		return
 	wash_atom(L, CLEAN_WEAK)
