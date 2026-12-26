@@ -431,6 +431,28 @@
 		/datum/npc_loadout/kit/skeleton_tabard,
 	)
 
+/datum/npc_archetype/skeleton/caster/forgottenking //TA EDIT START
+	name = "Forgotten King"
+	threat_point = THREAT_ELITE
+	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
+	statpack = /datum/npc_statpack/skeleton/forgottenking
+	melee = SKILL_LEVEL_EXPERT
+	brawl = SKILL_LEVEL_EXPERT
+	magic = SKILL_LEVEL_EXPERT
+	armor_training = ARMOR_CLASS_HEAVY
+	athletics = SKILL_LEVEL_EXPERT
+	crafting = SKILL_LEVEL_NOVICE
+	skills = list(
+		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
+	)
+	loadouts = list(
+		/datum/npc_loadout/kit/skeleton_amulet,
+		/datum/npc_loadout/kit/caster_forgottenking,
+		/datum/npc_loadout/kit/skeleton_tabard,
+	) //TA EDIT END
 //** STATS **//
 
 
@@ -460,6 +482,13 @@
 	constitution = 15
 	willpower = 13
 	intelligence = 1
+
+/datum/npc_statpack/skeleton/forgottenking //TA EDIT START
+	strength = 16
+	speed = 10
+	constitution = 15
+	willpower = 14
+	intelligence = 10 //TA EDIT END
 
 //** FLAVOR **//
 
@@ -853,3 +882,19 @@
 		/datum/magic_aspect/pyromancy,
 	)
 	r_hand = /obj/item/rogueweapon/woodstaff/implement/amethyst
+
+/datum/npc_loadout/kit/caster_forgottenking //TA EDIT START
+	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/blacksteel/modern
+	pants = /obj/item/clothing/under/roguetown/platelegs/blacksteel/modern
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/blacksteel/modern
+	gloves = /obj/item/clothing/gloves/roguetown/plate/blacksteel/modern
+	head = /obj/item/clothing/head/roguetown/helmet/blacksteel/modern
+	neck = /obj/item/clothing/neck/roguetown/bevor/blacksteel/modern
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/blacksteel/modern
+	belt = /obj/item/storage/belt/rogue/leather
+	magic_aspects = list(
+		/datum/magic_aspect/ferramancy,
+		/datum/magic_aspect/aegiscraft,
+		/datum/magic_aspect/fulgurmancy,
+	) //TA EDIT END
