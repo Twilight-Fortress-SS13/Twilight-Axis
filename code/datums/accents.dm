@@ -19,7 +19,8 @@ GLOBAL_LIST_INIT(character_accents, list("No accent",
 	"Drakian accent",
 //	"Inzectoid accent",
 //	"Feline accent",
-	"Abyssal accent"
+	"Abyssal accent",
+	"Gyedzenese Accent",
 //	"Slopes accent",
 //	"Gronn accent",
 //	"Axian accent"
