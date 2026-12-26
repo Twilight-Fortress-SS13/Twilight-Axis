@@ -194,6 +194,7 @@
 	demolition_mod = 1.6
 
 /obj/item/rogueweapon/troll_arm
+	abstract_type = /obj/item/rogueweapon/troll_arm
 	name = "troll arm"
 	desc = ""
 	item_state = null
