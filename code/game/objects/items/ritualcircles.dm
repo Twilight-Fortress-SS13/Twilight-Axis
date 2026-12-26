@@ -2308,10 +2308,15 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 
 /datum/runeritual/silver_blessing
 	name = "Rite of Anointment"
-	required_atoms = list(/obj/item/rogueweapon = 1)
+	required_atoms = list( //TA EDIT START
+		list(
+			/obj/item/clothing/gloves/roguetown/knuckles,
+			/obj/item/rogueweapon
+		) = 1
+	) //TA EDIT END
 
 /datum/runeritual/silver_blessing/on_finished_recipe(mob/living/user, list/selected_atoms, turf/loc)
-	var/obj/item/rogueweapon/weapon = selected_atoms[1]
+	var/obj/item/weapon = selected_atoms[1] //TA EDIT
 	var/datum/component/silverbless/comp = weapon.GetComponent(/datum/component/silverbless) // comp = component
 
 	if(!comp || comp.is_blessed)
