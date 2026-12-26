@@ -209,7 +209,6 @@
 	possible_shapes = list(
 		/mob/living/carbon/human/species/wildshape/rat,
 		/mob/living/carbon/human/species/wildshape/chicken,
-		/mob/living/carbon/human/species/wildshape/cow,
 	)
 	disallowed_equipment_type = list(/obj/item/rogueweapon)
 
