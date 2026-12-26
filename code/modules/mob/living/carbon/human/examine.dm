@@ -21,13 +21,16 @@
 
 /mob/living/carbon/human/examine(mob/user)
 	. = list()
+	var/top_examine = user.client?.prefs?.top_examine
+	if(!top_examine)
+		. += span_info("ø ------------ ø")
 	var/observer_privilege = isobserver(user)
 	var/t_He = p_they(TRUE)
 	var/t_his = p_their()
 	var/t_has = p_have()
 	var/t_is = p_are()
 	var/obscure_name = FALSE
-	var/race_name = "<a href='?src=[REF(src)];species_lore=1'><u>[dna.species.name]</u></A> "
+	var/race_name = "<a href='?src=[REF(src)];species_lore=1'><u>[dna.species.race_title || dna.species.name]</u></A> "
 	var/origin_name = "<a href='?src=[REF(src)];origin_lore=1'><u>[dna.species.origin]</u></A>"
 	var/datum/antagonist/maniac/maniac = user.mind?.has_antag_datum(/datum/antagonist/maniac) // TA EDIT START
 	var/datum/antagonist/zombie/zombie = user.mind?.has_antag_datum(/datum/antagonist/zombie)
@@ -67,7 +70,20 @@
 	if(observer_privilege)
 		obscure_name = FALSE
 
-	. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
+	if(top_examine)
+		. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
+
+	if(!HAS_TRAIT(src, TRAIT_DETACHED) && has_status_effect(/datum/status_effect/debuff/emberwine))	// TA EDIT
+		. += "<span style='color: #ff80b5;'>[m1] looking horny.</span>"	// TA EDIT
+
+	if(user != src && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS) && HAS_TRAIT(user, TRAIT_ANTHRAXI))	// TA EDIT START
+		if(HAS_TRAIT(src, TRAIT_VAMPBITE) && HAS_TRAIT(src, TRAIT_BLOODRAIDER))
+			if(isdarkelf(src))
+				. += span_alert("A blood-drinker. Our craft, bent into a thing that thirsts. I do not care for it.")
+				user.add_stress(/datum/stressevent/anthraxi_bloodraider)
+			else
+				. += span_redtext("A surface-dweller, drinking blood and carrying a weapon forged in our depths. Defiler.")
+				user.add_stress(/datum/stressevent/anthraxi_bloodraider_outsider) // TA EDIT END
 
 	if(user != src && HAS_TRAIT(user, TRAIT_MATTHIOS_EYES) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 		var/atom/item = get_most_expensive()
@@ -414,10 +430,15 @@
 	else
 		displayed_headshot = src.headshot_link
 
+	var/headshot_text
+	var/examine_links_text
 	var/can_show_masked_identity = !obscure_name || client?.prefs?.masked_examine || observer_privilege
 
 	if(can_show_masked_identity && (valid_headshot_link(src, displayed_headshot, TRUE)) && (user.client?.prefs.chatheadshot))
-		. += span_info("[chat_headshot(displayed_headshot)]")
+		headshot_text = span_info("[chat_headshot(displayed_headshot)]")
+
+	if(headshot_text && top_examine)
+		. += headshot_text
 
 	var/medical_text = ""
 	if(Adjacent(user))
@@ -458,7 +479,10 @@
 		if(length(get_examine_secrets_for(user))) // TA EDIT
 			examine_links += "<a href='?src=[REF(src)];task=view_secrets;'>Recall Secrets</a>" // TA EDIT
 		if(length(examine_links))
-			. += jointext(examine_links, " | ")
+			examine_links_text = jointext(examine_links, " | ")
+
+	if(examine_links_text && top_examine)
+		. += examine_links_text
 
 	/// Rumours & Gossip
 //	if(length(rumour) || length(noble_gossip)) TA EDIT START
@@ -859,6 +883,12 @@
 	if(!isnull(trait_exam))
 		. += trait_exam
 
+	if(!top_examine)
+		if(headshot_text)
+			. += headshot_text
+		. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
+		if(examine_links_text)
+			. += examine_links_text
 
 	if(pose_text)
 		. += fieldset_block("Pose", pose_text, "pose_block")
@@ -883,24 +913,29 @@
 
 /mob/living/carbon/human/proc/generate_main_examine_body(mob/user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, list/unknown_names)
 	. = list()
+	var/ssd_examine_text = get_ssd_examine_text(m3)
 	var/datum/component/hag_name/HN = GetComponent(/datum/component/hag_name)
 	if((name in unknown_names) && !HN) // the identity datum can set your name to 'unknown' but we do still want full examine unless they're masked
 		. += span_info("ø ------------ ø\nThis is <EM>[name]</EM>.")
 		. += deadite_examine()
-		. += get_ssd_examine_text(m3)
+		if(ssd_examine_text)
+			. += ssd_examine_text
 	else if(obscure_name) // TA EDIT
 		. += span_info("ø ------------ ø\nThis is an unknown <EM>[name]</EM>.")
 		. += deadite_examine()
-		. += get_ssd_examine_text(m3)
+		if(ssd_examine_text)
+			. += ssd_examine_text
 	else
 		on_examine_face(user)
 		var/can_identify_face = !obscure_name || observer_privilege
 		var/used_name = name
 		var/used_title = get_role_title()
-		if(HAS_TRAIT(src, TRAIT_RESIDENT) && used_title == "Licker" && licker_subclass)
+		if(HAS_TRAIT(src, TRAIT_WELLKNOWN) && used_title == "Licker" && licker_subclass)
 			used_title = licker_subclass.name
 		if(tat_pliant_title) // TA EDIT - TAT system
 			used_title = tat_pliant_title // TA EDIT - TAT system
+		if(GLOB.church_election.is_vicar(src))
+			used_title = used_title ? "[used_title] Vicar" : "Vicar"
 		if(SSticker.rulermob != src)
 			if(SSticker.regentmob == src)
 				if(src.mind?.has_antag_datum(/datum/antagonist/vampire/lord))
@@ -920,7 +955,7 @@
 				display_as_wanderer = TRUE
 		else if(job)
 			var/datum/job/J = SSjob.GetJob(job)
-			if(!J || (J.wanderer_examine && !(HAS_TRAIT(src, TRAIT_RESIDENT))))
+			if(!J || (J.wanderer_examine && !(HAS_TRAIT(src, TRAIT_WELLKNOWN))))
 				display_as_wanderer = TRUE
 		if(src.mind?.has_antag_datum(/datum/antagonist/lich))
 			display_as_wanderer = FALSE
@@ -934,7 +969,7 @@
 			var/datum/asset/badge = get_asset_datum(/datum/asset/simple/pq_sapling)
 			badge.send(user.client)
 			var/sapling_asset = SSassets.transport.get_asset_url("pq-sapling.png")
-			pq_sapling_html = {" <img src="[sapling_asset]" width="12" height="12" style="vertical-align:middle" title="They're new to these lands." alt="They're new to these lands.">"} // TA EDIT END
+			pq_sapling_html = {" <img src="[html_encode(sapling_asset)]" width="12" height="12" style="vertical-align:middle" title="They're new to these lands." alt="They're new to these lands.">"} // TA EDIT END
 		if(display_as_wanderer)
 			. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the wandering [race_name].[pq_sapling_html]"))
 		else if(used_title)
@@ -973,6 +1008,7 @@
 					astratan_symbol = icon2html('icons/misc/language.dmi', world, "celestial")
 					astratan_tooltip = SPAN_TOOLTIP("One of Astrata's [issunelf(src) ? "chosen" : "followers"]", astratan_symbol)
 		var/origin_suffix = ""
+		/*
 		if(SSmapping.config.map_name == "Desert Town")
 			var/species_origin = dna?.species?.origin
 			var/mob/living/carbon/human/H_user = ishuman(user) ? user : null
@@ -981,6 +1017,7 @@
 				origin_suffix = " <span class='warning' style='font-size: inherit !important; font-weight: inherit !important;'>Имперский кафир!</span>"
 			else if(H_user && user_origin == "Grenzelhoft" && (species_origin == "Raneshan" || species_origin == "Naledi" || species_origin == "Zybantu"))
 				origin_suffix = " <span class='warning' style='font-size: inherit !important; font-weight: inherit !important;'>Зибантийский швайнехунд!</span>"
+		*/
 		. += span_info("[pronoun] [wording] [origin].[origin_suffix] [astratan_tooltip]")	//"He hails from [X / Nowhere]" || "His [word] originates from [X]" || "His [word] is implacable..."
 
 		if(HAS_TRAIT(src, TRAIT_WITCH))
@@ -996,6 +1033,9 @@
 
 		if((HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) ||	istype(user, /mob/living/carbon/human/species/familiar/fae)) && HAS_TRAIT(src, TRAIT_ANCIENT_HAG))
 			. += span_nicegreen("A true force of the fey, the mossmother speaks to this one closely.")
+
+		if(GLOB.church_election.is_vicar(src))
+			. += span_notice("<b>Временно возглавляет Церковь.</b>") // TA EDIT
 
 		var/is_ruler = SSticker.rulermob == src
 		var/list/standing = list()
@@ -1066,13 +1106,6 @@
 					if((viewer.job in GLOB.garrison_positions) || (viewer.job in GLOB.retinue_positions) || (viewer.job in GLOB.courtier_positions) || (viewer.job in GLOB.noble_positions))
 						. += span_userdanger("DEFAULT DEBTOR OF THE CROWN!")
 
-//		if(name in GLOB.excommunicated_players)
-//			. += span_userdanger("HERETIC! SHAME!")
-
-		if(HAS_TRAIT(src, TRAIT_EXCOMMUNICATED))
-			. += span_userdanger("EXCOMMUNICATED! SHAME!")
-		if(name in GLOB.outlawed_players)
-			. += span_userdanger("OUTLAW!")
 		if(wear_neck && istype(wear_neck, /obj/item/clothing/neck/roguetown/collar/prisoner)) // TA EDIT START
 			var/obj/item/clothing/neck/roguetown/collar/prisoner/castifico_collar = wear_neck
 			var/collar_faction = "unknown"
@@ -1086,7 +1119,8 @@
 			. += span_greentext("[m1] wearing a castifico collar with markings belonging to [collar_faction]!") // TA EDIT END
 
 		. += deadite_examine()
-		. += get_ssd_examine_text(m3)
+		if(ssd_examine_text)
+			. += ssd_examine_text
 
 		var/datum/antagonist/vampire/vamp_inspect_vlord = src.mind?.has_antag_datum(/datum/antagonist/vampire/lord)
 		if(vamp_inspect_vlord && (!SEND_SIGNAL(src, COMSIG_DISGUISE_STATUS)))
@@ -1123,7 +1157,7 @@
 
 		if(ishuman(user))
 			var/mob/living/carbon/human/H = user
-			if(H.marriedto == name)
+			if(H.marriedto == name) // TA EDIT
 				. += span_love("It's my spouse.")
 
 		if((name in GLOB.excommunicated_players) || HAS_TRAIT(src, TRAIT_OATHBREAKER)) //TA EDIT
@@ -1309,7 +1343,7 @@
 		var/mob/living/living_examiner = isliving(examiner) ? examiner : null // TA EDIT
 		if(HAS_TRAIT(examiner, TRAIT_DUSTRUNNER))
 			heretic_text += "Fellow runner. The dust moves."
-		else if(living_examiner?.patron?.type == /datum/patron/inhumen/matthios)
+		else if(isliving(examiner) && living_examiner.patron?.type == /datum/patron/inhumen/matthios)
 			heretic_text += "A Guild runner, by the look of them."
 		else if(living_examiner?.job in GLOB.bathhouse_positions) // TA EDIT
 			heretic_text += "One of the Guild's runners. I know the signs."
@@ -1321,22 +1355,57 @@
 				heretic_text += " To share with. To take with. For all, and us."
 		else if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
 			heretic_text += "Fellow Free Man!"
-	else if((HAS_TRAIT(src, TRAIT_CABAL)))
+
+	else if(HAS_TRAIT(src, TRAIT_CABAL))
 		if(seer)
 			heretic_text += "A member of Zizo's cabal."
 			if(HAS_TRAIT(examiner, TRAIT_CABAL))
 				heretic_text += " May their ambitions not interfere with mine."
-	else if((HAS_TRAIT(src, TRAIT_HORDE)))
+		else if(HAS_TRAIT(examiner, TRAIT_CABAL))
+			heretic_text += "<span style='color:#AB2F2F'>A Rival for the Faithful.</span>" // TA EDIT
+
+	else if(HAS_TRAIT(src, TRAIT_HORDE))
 		if(seer)
 			heretic_text += "Hardened by Graggar's Rituals."
 			if(HAS_TRAIT(examiner, TRAIT_HORDE))
 				heretic_text += " Mine were a glorious memory."
-	else if((HAS_TRAIT(src, TRAIT_DEPRAVED)))
+		else if(HAS_TRAIT(examiner, TRAIT_HORDE))
+			heretic_text += "<span style='color:#B30303'>A Rival for Dominion.</span>" // TA EDIT
+
+	else if(HAS_TRAIT(src, TRAIT_DEPRAVED))
 		if(seer)
 			heretic_text += "Baotha's Touched."
 			if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
 				heretic_text += " She leads us to the greatest ends."
-
+		else if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
+			heretic_text += "<span style='color:#E91E63'>A Devotee of Delight.</span>" // TA EDIT
+	// TA EDIT start
+	else if(xylix_disguise_enabled && HAS_TRAIT(src, TRAIT_XYLIX))
+		if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
+			if(seer)
+				heretic_text += "Matthiosian."
+				heretic_text += " To share with. To take with. For all, and us."
+			else
+				heretic_text += "Fellow Free Man!"
+		else if(HAS_TRAIT(examiner, TRAIT_CABAL))
+			if(seer)
+				heretic_text += "A member of Zizo's cabal."
+				heretic_text += " May their ambitions not interfere with mine."
+			else
+				heretic_text += "<span style='color:#AB2F2F'>A Rival for the Faithful.</span>"
+		else if(HAS_TRAIT(examiner, TRAIT_HORDE))
+			if(seer)
+				heretic_text += "Hardened by Graggar's Rituals."
+				heretic_text += " Mine were a glorious memory."
+			else
+				heretic_text += "<span style='color:#B30303'>A Rival for Dominion.</span>"
+		else if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
+			if(seer)
+				heretic_text += "Baotha's Touched."
+				heretic_text += " She leads us to the greatest ends."
+			else
+				heretic_text += "<span style='color:#E91E63'>A Devotee of Delight.</span>"
+	// TA EDIT END
 	return heretic_text
 
 /// Same as get_heretic_text, but returns a simple symbol depending on the type of heretic!
@@ -1344,14 +1413,13 @@
 	var/heretic_text
 	if(HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 		return
-	if(HAS_TRAIT(src, TRAIT_FREEMAN) && HAS_TRAIT(examiner, TRAIT_FREEMAN))
+	if((HAS_TRAIT(src, TRAIT_FREEMAN) || HAS_TRAIT(src, TRAIT_XYLIX)) && HAS_TRAIT(examiner, TRAIT_FREEMAN)) //TA EDIT
 		heretic_text += "⚖️" //♠ is the original
-	//Defunct as of *fsalute changes, leaving here as a symbol reference.
-	else if(HAS_TRAIT(src, TRAIT_CABAL) && HAS_TRAIT(examiner, TRAIT_CABAL))
+	else if((HAS_TRAIT(src, TRAIT_CABAL) || HAS_TRAIT(src, TRAIT_XYLIX)) && HAS_TRAIT(examiner, TRAIT_CABAL)) //TA EDIT
 		heretic_text += "♦"
-	else if(HAS_TRAIT(src, TRAIT_HORDE) && HAS_TRAIT(examiner, TRAIT_HORDE))
+	else if((HAS_TRAIT(src, TRAIT_HORDE) || HAS_TRAIT(src, TRAIT_XYLIX)) && HAS_TRAIT(examiner, TRAIT_HORDE)) //TA EDIT
 		heretic_text += "♠"
-	else if(HAS_TRAIT(src, TRAIT_DEPRAVED) && HAS_TRAIT(examiner, TRAIT_DEPRAVED))
+	else if((HAS_TRAIT(src, TRAIT_DEPRAVED) || HAS_TRAIT(src, TRAIT_XYLIX)) && HAS_TRAIT(examiner, TRAIT_DEPRAVED)) //TA EDIT
 		heretic_text += "♥"
 	if((HAS_TRAIT(src, TRAIT_FEYTOUCHED) || HAS_TRAIT(src, TRAIT_FEYBOUND)) && (HAS_TRAIT(examiner, TRAIT_ANCIENT_HAG) || HAS_TRAIT(examiner, TRAIT_FEYTOUCHED) || HAS_TRAIT(examiner, TRAIT_FEYBOUND)))
 		heretic_text += "🌿"
@@ -1385,13 +1453,13 @@
 	if(!HAS_TRAIT(examiner, TRAIT_CLERGY))
 		return null
 	if(HAS_TRAIT(src, TRAIT_CLERGY) && HAS_TRAIT(examiner, TRAIT_CLERGY))
-		clergy_text = "A fellow member of the Azurian Church of the Ten."
+		clergy_text = "Передо мной другой служитель Церкви Десяти." // TA EDIT
 	if(HAS_TRAIT(src, TRAIT_CHOSEN) && HAS_TRAIT(examiner, TRAIT_CLERGY))
-		clergy_text = "The Bishop, the leader of my Church and Chosen of the Ten."
+		clergy_text = "Епископ, глава моей Церкви и избранник Десяти." // TA EDIT
 	if(HAS_TRAIT(src, TRAIT_CLERGY) && HAS_TRAIT(examiner, TRAIT_CHOSEN))
-		clergy_text = "A member of the clergy under my leadership, as willed by the Ten."
+		clergy_text = "Служитель Церкви, вверенный моему попечению волей Десяти." // TA EDIT
 	if(HAS_TRAIT(src, TRAIT_CHOSEN) && HAS_TRAIT(examiner, TRAIT_CHOSEN))
-		clergy_text = "Myself. I am the Bishop of Azuria, voice of the Ten in these lands."
+		clergy_text = "Это я, Епископ и глас Десяти в этих землях." // TA EDIT
 
 	return clergy_text
 

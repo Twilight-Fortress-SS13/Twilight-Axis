@@ -445,6 +445,9 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 		var/met_requirement = FALSE
 		for(var/I in req_items)
 			met_requirement = FALSE
+			if(GLOB.church_devotion?.waives_miracle_psycross(user, type, I))
+				met_requirement = TRUE
+				continue
 			for(var/obj/item/IN in user.contents)
 				if(istype(IN, I))
 					met_requirement = TRUE
@@ -503,6 +506,8 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 		return
 
 	var/chosen_invocation = pick(invocations)
+	if((invocation_type == INVOCATION_SHOUT || invocation_type == INVOCATION_WHISPER) && (miracle || associated_skill == /datum/skill/magic/holy || !isnull(get_miracle_tier(type)) || istype(src, /obj/effect/proc_holder/spell/invoked/summon_rift))) // TA EDIT
+		chosen_invocation = user.regionalize_miracle_invocation(chosen_invocation) // TA EDIT
 	switch(invocation_type)
 		if("shout")
 			if(prob(50))//Auto-mute? Fuck that noise
@@ -880,6 +885,14 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 /obj/effect/proc_holder/spell/proc/can_cast(mob/user = usr, feedback = TRUE)
 	if(((!user.mind) || !(src in user.mind.spell_list)) && !(src in user.mob_spell_list))
 		return FALSE
+
+	if(isliving(user))
+		var/mob/living/living_user = user
+		if(GLOB.church_devotion?.blocks_inhumen_miracles(living_user))
+			if(miracle || GLOB.church_devotion.is_inhumen_patron_miracle(type))
+				if(feedback)
+					living_user.balloon_alert(living_user, "Освященная земля! Сила Презренных сюда не проникает!") // TA EDIT
+				return FALSE
 
 	// deny horsespellers
 	if(user.client && user.buckled && isliving(user.buckled))

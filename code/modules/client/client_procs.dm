@@ -150,11 +150,7 @@ GLOBAL_LIST_EMPTY(respawncounts)
 		return
 
 	if(href_list["viewstats"])
-		show_round_stats(href_list["featured_stat"])
-		return
-
-	if(href_list["viewinfluences"])
-		show_influences()
+		open_chronicle()
 		return
 
 	// Schizohelp
@@ -227,16 +223,6 @@ GLOBAL_LIST_EMPTY(respawncounts)
 				to_chat(src, span_warning("You already voted on the [schizo.voice_names[voice.client.ckey]] answer!"))
 		return
 
-	if(href_list["viewchronicle"])
-		var/tab = href_list["chronicletab"] || "The Realm"
-		show_chronicle(tab)
-		return
-
-	if(href_list["vieweconomics"])
-		var/datum/economic_chronicle/chronicle = get_economic_chronicle()
-		chronicle.ui_interact(mob)
-		return
-
 	if(href_list["open_encyclopedia"])
 		var/datum/recipe_wiki/wiki = get_recipe_wiki()
 		wiki.show_library(mob)
@@ -277,15 +263,38 @@ GLOBAL_LIST_EMPTY(respawncounts)
 
 	..()	//redirect to hsrc.Topic()
 
-/client/proc/is_localhost()
+/proc/is_localhost_address(address)
 	var/static/list/localhost_addresses = list("127.0.0.1", "::1")
 	return isnull(address) || (address in localhost_addresses)
+
+/client/proc/is_localhost()
+	return is_localhost_address(address)
+
+/client/proc/testing_bypass(skipped)
+	if(!testing_bypass_enabled() || !is_localhost())
+		return FALSE
+	if(skipped && !(skipped in testing_bypass_notified))
+		LAZYADD(testing_bypass_notified, skipped)
+		to_chat(src, span_notice("Testing bypass is on. Skipped: [skipped]. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
+	return TRUE
+
+/client/proc/announce_testing_bypass()
+	if(!is_localhost())
+		return
+	if(testing_bypass_enabled())
+		to_chat(src, span_notice("Testing bypass is on. Local clients will skip guest ban, PQ requirements, triumph costs and same job respawn delays. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
+	else
+		to_chat(src, span_notice("Testing bypass is off. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
+
+/client/proc/open_chronicle()
+	var/datum/chronicle/chronicle = get_chronicle()
+	chronicle.ui_interact(mob)
 
 /client/proc/view_stats()
 	set name = "View Chronicle"
 	set category = "OOC"
 
-	show_round_stats(pick_assoc(GLOB.featured_stats))
+	open_chronicle()
 
 /client/proc/cmd_admin_view_chronicle()
 	set category = "Debug"
@@ -294,21 +303,9 @@ GLOBAL_LIST_EMPTY(respawncounts)
 
 	if(!check_rights(R_ADMIN|R_DEBUG))
 		return
-	show_round_stats(pick_assoc(GLOB.featured_stats))
+	open_chronicle()
 	log_admin("[key_name(src)] opened the Chronicle preview.")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "View Chronicle")
-
-/client/proc/cmd_admin_view_economics()
-	set category = "Debug"
-	set name = "View Economics"
-	set desc = "Open the Realm Economics panel without waiting for round end."
-
-	if(!check_rights(R_ADMIN|R_DEBUG))
-		return
-	var/datum/economic_chronicle/chronicle = get_economic_chronicle()
-	chronicle.ui_interact(mob)
-	log_admin("[key_name(src)] opened the Realm Economics preview.")
-	SSblackbox.record_feedback("tally", "admin_verb", 1, "View Economics")
 
 /*
  * Call back proc that should be checked in all paths where a client can send messages
@@ -425,6 +422,7 @@ GLOBAL_VAR(build_rsc_url) // TA EDIT
 			var/datum/admin_rank/localhost_rank = new("!localhost!", R_EVERYTHING, R_DBRANKS, R_EVERYTHING) //+EVERYTHING -DBRANKS *EVERYTHING
 			new /datum/admins(localhost_rank, ckey, 1, 1)
 	check_localhost_command_bar()
+	announce_testing_bypass()
 
 	//preferences datum - also holds some persistent data for the client (because we may as well keep these datums to a minimum)
 	prefs = GLOB.preferences_datums[ckey]
@@ -516,8 +514,11 @@ GLOBAL_VAR(build_rsc_url) // TA EDIT
 		update_movement_keys()
 
 	if(alert_mob_dupe_login)
-		spawn()
-			alert(mob, "You have logged in already with another key this round, please log out of this one NOW or risk being banned!")
+		if(is_localhost())
+			to_chat(src, span_warning("You have logged in with the same key / IP that is already in round, but because you're in localhost there'll be no popup warning"))
+		else
+			spawn()
+				alert(mob, "You have logged in already with another key this round, please log out of this one NOW or risk being banned!")
 
 	tgui_panel.initialize()
 	/* //TA EDIT BEGIN
@@ -649,7 +650,7 @@ GLOBAL_VAR(build_rsc_url) // TA EDIT
 		convert_notes_sql(ckey)
 
 	add_patreon_verbs()
-	is_donator = is_donator(ckey)
+	is_donator = is_donator(ckey) // TA EDIT
 	to_chat(src, get_message_output("message", ckey))
 
 	if(!winexists(src, "asset_cache_browser")) // The client is using a custom skin, tell them.
@@ -1256,10 +1257,47 @@ GLOBAL_VAR(build_rsc_url) // TA EDIT
 		//Precache the client with all other assets slowly, so as to not block other browse() calls
 		if (CONFIG_GET(flag/asset_simple_preload))
 			addtimer(CALLBACK(SSassets.transport, TYPE_PROC_REF(/datum/asset_transport, send_assets_slow), src, SSassets.transport.preload), 5 SECONDS)
+		else if(CONFIG_GET(flag/asset_tgui_preload)) // TA EDIT
+			addtimer(CALLBACK(src, PROC_REF(ta_preload_tgui_assets)), rand(45, 75) * 1 SECONDS) // TA EDIT
 
 		addtimer(CALLBACK(src, PROC_REF(ccg_migrate_saved_card_deck)), 3 SECONDS)
 
 		// NOTE: Preload_vox was removed because we do not have vox
+
+/client/proc/ta_preload_tgui_assets() // TA EDIT START
+	var/static/list/asset_types = list(
+		/datum/asset/simple/tgui,
+		/datum/asset/simple/namespaced/fontawesome,
+		/datum/asset/simple/namespaced/tgfont,
+		/datum/asset/json/icon_ref_map,
+		/datum/asset/json/preferences,
+		/datum/asset/simple/webworkers,
+		/datum/asset/simple/headshot_imgs,
+	)
+	var/list/files = list()
+	for(var/asset_type in asset_types)
+		var/datum/asset/asset = GLOB.asset_datums[asset_type]
+		if(istype(asset, /datum/asset/simple))
+			var/datum/asset/simple/simple_asset = asset
+			for(var/asset_name in simple_asset.assets)
+				files[asset_name] = simple_asset.assets[asset_name]
+		else if(istype(asset, /datum/asset/json))
+			var/datum/asset/json/json_asset = asset
+			var/asset_name = "[json_asset.name].json"
+			if(SSassets.cache[asset_name])
+				files[asset_name] = SSassets.cache[asset_name]
+
+	for(var/asset_name in files)
+		if(QDELETED(src) || !CONFIG_GET(flag/asset_tgui_preload) || CONFIG_GET(flag/asset_simple_preload) || SSassets.transport.type != /datum/asset_transport)
+			return
+		for(var/window_id in tgui_windows)
+			var/datum/tgui_window/window = tgui_windows[window_id]
+			if(window?.pooled && window.locked && (!window.is_ready() || !window.locked_by?.initialized))
+				return
+		var/list/single_asset = list()
+		single_asset[asset_name] = files[asset_name]
+		if(SSassets.transport.send_assets(src, single_asset))
+			sleep(2 SECONDS) // TA EDIT END
 
 //Hook, override it to run code when dir changes
 //Like for /atoms, but clients are their own snowflake FUCK
@@ -1370,30 +1408,30 @@ GLOBAL_VAR(build_rsc_url) // TA EDIT
 		return FALSE
 	return TRUE
 
-/client/proc/commendsomeone(forced = FALSE)
+/client/proc/commendsomeone(forced = FALSE) // TA EDIT START
 	if(!can_commend(forced))
 		return
-	if(alert(src,"Was there a character during this round that you would like to anonymously commend?", "Commendation", "YES", "NO") != "YES")
+	if(!mob)
 		return
-	var/list/selections = GLOB.character_ckey_list.Copy()
-	if(!selections.len)
+	if(tgui_alert(mob, "Was there a character during this round that you would like to anonymously commend?", "Commendation", list("YES", "NO")) != "YES")
 		return
-	var/selection = input(src,"Which Character?") as null|anything in sortList(selections)
+	var/list/selections = list()
+	for(var/name in GLOB.character_ckey_list)
+		if(GLOB.character_ckey_list[name] != ckey)
+			selections += name
+	var/selection = tgui_input_list(mob, "Which Character?", "Commendation", sortList(selections))
 	if(!selection)
 		return
-	var/theykey = selections[selection]
-	if(theykey == ckey)
-		to_chat(src,"You can't commend yourself.")
+	var/theykey = GLOB.character_ckey_list[selection]
+	if(!theykey || theykey == ckey)
 		return
-	if(!can_commend(forced))
+	if(!can_commend(TRUE))
 		return
-	if(theykey)
-		prefs.commendedsomeone = TRUE
-		add_commend(theykey, ckey)
-		to_chat(src,"[selection] commended.")
-		log_game("COMMEND: [ckey] commends [theykey].")
-		log_admin("COMMEND: [ckey] commends [theykey].")
-	return
+	prefs.commendedsomeone = TRUE
+	add_commend(theykey, ckey)
+	to_chat(src, "[html_encode(selection)] commended.")
+	log_game("COMMEND: [ckey] commends [theykey].")
+	log_admin("COMMEND: [ckey] commends [theykey].") // TA EDIT END
 
 /**
  * Ensures the OOC verb is only present for lobby (new_player) mobs or admins.

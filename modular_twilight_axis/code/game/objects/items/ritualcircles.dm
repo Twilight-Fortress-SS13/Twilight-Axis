@@ -144,7 +144,7 @@
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
 			ADD_TRAIT(target, TRAIT_NOPAIN, TRAIT_RITUAL)
 			ADD_TRAIT(target, TRAIT_DODGEEXPERT, TRAIT_RITUAL)
-			var/is_heretic = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic || /datum/advclass/wretch/heretic/spy || /datum/advclass/gnoll/shaman)
+			var/is_heretic = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic || /datum/advclass/wretch/heretic/spy || /datum/advclass/gnoll/shaman || /datum/advclass/wretch/heretic/monk)// TA EDIT - ORIGINAL: ,.../datum/advclass/wretch/heretic || /datum/advclass/wretch/heretic/spy || /datum/advclass/gnoll/shaman)
 			if(is_heretic)
 				user.apply_status_effect(/datum/status_effect/debuff/armamentrites)
 			baothaarmamentsta(target)
@@ -163,7 +163,7 @@
 			user.say("Grant me the bliss, grant me the rush!")
 			if(!do_after(user, 3 SECONDS))
 				return FALSE
-			user.say("Baotha, fill my cup with endless mirth!")
+			user.say(user.regionalize_miracle_invocation("Baotha, fill my cup with endless mirth!"))
 			playsound(loc, 'sound/misc/evilevent.ogg', 100, FALSE, -1)
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
 			user.apply_status_effect(/datum/status_effect/joybringer)
@@ -182,7 +182,7 @@
 			user.say("Grant me the bliss, grant me the rush!")
 			if(!do_after(user, 3 SECONDS))
 				return FALSE
-			user.say("Baotha, fill my cup with endless mirth!")
+			user.say(user.regionalize_miracle_invocation("Baotha, fill my cup with endless mirth!"))
 			playsound(loc, 'sound/misc/evilevent.ogg', 100, FALSE, -1)
 			var/ritual_type = list("Ozium x3", "Moon Dust x3", "Purified Moondust x2", "Star shugar x2", "Spice x2", "Herozium x2", "Smartium x3", "Grave Powder x3", "Corps Dust x3", "Inferrum x3", "Grenzelhoft Sour x3", "Otavan Red x3", "Otavan White x3", "Elven Red x3", "Valmora Blue x2", "Aged Spiced Wine x2", "Delectable Spiced Wine x2")
 			var/chooselection = input(user, "Rituals of Gedonism", src) as null|anything in ritual_type
@@ -251,7 +251,7 @@
 			user.say("Grant me the bliss, grant me the rush!")
 			if(!do_after(user, 3 SECONDS))
 				return FALSE
-			user.say("Baotha, fill my cup with endless mirth!")
+			user.say(user.regionalize_miracle_invocation("Baotha, fill my cup with endless mirth!"))
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
 			playsound(loc, 'sound/misc/evilevent.ogg', 100, FALSE, -1)
 			new /obj/item/clothing/ring/baotha (get_turf(src))
@@ -364,10 +364,10 @@
 	switch(patron_type)
 		if(/datum/patron/inhumen/zizo)
 			weapon_options = list(
-				"Avantyne Longsword" = image(icon = 'icons/roguetown/weapons/swords64.dmi', icon_state = "zizosword"),
+				"Avantyne Longsword" = image(icon = 'icons/roguetown/weapons/melee/swords64.dmi', icon_state = "zizosword"),
 				"Cursed Greatsword" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi', icon_state = "zgtsword"),
-				"Avantyne Sword and Shield" = image(icon = 'icons/roguetown/weapons/swords32.dmi', icon_state = "zizoarming"),
-				"Avantyne Rapier" = image(icon = 'icons/roguetown/weapons/swords64.dmi', icon_state = "zizorapier"),
+				"Avantyne Sword and Shield" = image(icon = 'icons/roguetown/weapons/melee/swords32.dmi', icon_state = "zizoarming"),
+				"Avantyne Rapier" = image(icon = 'icons/roguetown/weapons/melee/swords64.dmi', icon_state = "zizorapier"),
 				"Cursed Axe and Shield" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone.dmi', icon_state = "Zaxe"),
 				"Cursed Greataxe" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi', icon_state = "Ztaxe"),
 				"Cursed Spear" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi', icon_state = "Zspear"),
@@ -376,8 +376,8 @@
 			)
 		if(/datum/patron/inhumen/graggar)
 			weapon_options = list(
-				"Vicious Greataxe" = image(icon = 'icons/roguetown/weapons/axes64.dmi', icon_state = "graggargaxe"),
-				"Vicious Axe and Shield" = image(icon = 'icons/roguetown/weapons/axes32.dmi', icon_state = "graggartomahawk"),
+				"Vicious Greataxe" = image(icon = 'icons/roguetown/weapons/melee/axes64.dmi', icon_state = "graggargaxe"),
+				"Vicious Axe and Shield" = image(icon = 'icons/roguetown/weapons/melee/axes32.dmi', icon_state = "graggartomahawk"),
 			)
 	if(!length(weapon_options))
 		return null

@@ -43,6 +43,7 @@
 
 /datum/special_trait/deadened/on_apply(mob/living/carbon/human/character, silent)
 	ADD_TRAIT(character, TRAIT_NOMOOD, "[type]")
+	ADD_TRAIT(character, TRAIT_DETACHED, "[type]")
 	ADD_TRAIT(character, TRAIT_CRITICAL_RESISTANCE, "[type]")
 
 /datum/special_trait/latentmagic
@@ -207,8 +208,9 @@
 		character.put_in_hands(bottle, forced = TRUE)
 
 	character.adjust_skillrank_up_to(/datum/skill/misc/riding, 4, TRUE)
-	var/mob/living/simple_animal/saiga_mount = new /mob/living/simple_animal/hostile/retaliate/rogue/saiga/tame/saddled(get_turf(character)) // TA EDIT
-	saiga_mount.assign_livestock_owner(character) // TA EDIT
+	var/mob/living/simple_animal/hostile/retaliate/rogue/saiga/tame/saddled/steed = new(get_turf(character))
+	steed.assign_livestock_owner(character) // TA EDIT
+	steed.brand_starting_mount(character)
 
 /datum/special_trait/spring_in_my_step
 	name = "Spring in my Step"

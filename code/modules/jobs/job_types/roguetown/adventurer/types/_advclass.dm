@@ -60,6 +60,9 @@
 	/// List of items to put in an item stash
 	var/list/subclass_stashed_items = list()
 
+	/// /datum/class_choice types asked in one modal after the outfit's pre_equip.
+	var/list/subclass_choices
+
 	/// Extra fluff added to the role explanation in class selection.
 	var/extra_context
 
@@ -83,6 +86,9 @@
 	if(ispath(age_mod) && !istype(age_mod))
 		var/datum/class_age_mod/newmod = new age_mod()
 		age_mod = newmod
+	for(var/i in 1 to length(subclass_choices))
+		var/choice_type = subclass_choices[i]
+		subclass_choices[i] = new choice_type()
 	. = ..()
 
 /mob/living/carbon/human/proc/get_advclass_datum()
@@ -92,7 +98,84 @@
 	if(advjob)
 		return SSrole_class_handler.get_advclass_by_name(advjob)
 
-/datum/advclass/proc/equipme(mob/living/carbon/human/H, dummy = FALSE)
+/datum/advclass/proc/get_preview_data()
+	var/list/stats = list()
+	for(var/stat in subclass_stats)
+		stats += list(list("name" = capitalize(stat), "value" = subclass_stats[stat]))
+	var/list/ceilings = list()
+	for(var/stat in adv_stat_ceiling)
+		ceilings += list(list("name" = capitalize(stat), "value" = adv_stat_ceiling[stat]))
+	var/list/traits = list()
+	for(var/trait in traits_applied)
+		traits += list(list("name" = trait, "desc" = GLOB.roguetraits[trait]))
+	var/list/skills = list()
+	for(var/datum/skill/skill as anything in subclass_skills)
+		skills += list(list(
+			"name" = initial(skill.name),
+			"rank" = subclass_skills[skill],
+			"level" = SSskills.level_names_plain[subclass_skills[skill]],
+			"combat" = ispath(skill, /datum/skill/combat),
+		))
+	var/list/languages = list()
+	for(var/datum/language/language as anything in get_subclass_languages()) // TA EDIT
+		languages += initial(language.name)
+	var/list/spells = list()
+	for(var/datum/action/spell as anything in subclass_spells)
+		spells += list(list("name" = initial(spell.name), "desc" = initial(spell.desc)))
+	var/list/virtues = list()
+	for(var/datum/virtue/virtue as anything in subclass_virtues)
+		virtues += initial(virtue.name)
+	var/list/stashed_items = list()
+	for(var/item_name in subclass_stashed_items)
+		stashed_items += item_name
+	var/list/choices = list()
+	for(var/datum/class_choice/choice as anything in subclass_choices)
+		choices += list(choice.get_preview_data())
+
+	var/list/aspects
+	if(length(subclass_mage_aspects))
+		var/list/innate = list()
+		for(var/datum/magic_aspect/aspect as anything in subclass_mage_aspects["locked_aspects"])
+			innate += initial(aspect.name)
+		var/list/unlocked = list()
+		for(var/datum/magic_aspect/aspect as anything in subclass_mage_aspects["unlocked_aspects"])
+			unlocked += initial(aspect.name)
+		var/list/traditions = list()
+		var/list/variants = subclass_mage_aspects["variants"]
+		if(islist(variants))
+			for(var/datum/magic_aspect/aspect as anything in variants)
+				traditions += "[capitalize(variants[aspect])] [initial(aspect.name)]"
+		aspects = list(
+			"mastery" = !!subclass_mage_aspects["mastery"],
+			"major" = subclass_mage_aspects["major"],
+			"minor" = subclass_mage_aspects["minor"],
+			"utilities" = subclass_mage_aspects["utilities"],
+			"innate" = innate,
+			"unlocked" = unlocked,
+			"traditions" = traditions,
+		)
+
+	return list(
+		"name" = name,
+		"category" = class_select_category,
+		"tutorial" = tutorial,
+		"slots" = maximum_possible_slots,
+		"slots_taken" = total_slots_occupied,
+		"stats" = stats,
+		"stat_ceilings" = ceilings,
+		"traits" = traits,
+		"skills" = skills,
+		"languages" = languages,
+		"spells" = spells,
+		"virtues" = virtues,
+		"stashed_items" = stashed_items,
+		"aspects" = aspects,
+		"age_mod" = istype(age_mod) ? age_mod.get_preview_data() : null,
+		"choices" = choices,
+		"extra_context" = extra_context,
+	)
+
+/datum/advclass/proc/equipme(mob/living/carbon/human/H, dummy = FALSE, list/given_answers = null, apply_prefs = TRUE)
 	// input sleeps....
 	set waitfor = FALSE
 	if(!H)
@@ -100,7 +183,11 @@
 
 	var/list/snapshot = dummy ? null : H.snapshot_build()
 	if(outfit)
-		H.equipOutfit(outfit, dummy)
+		var/datum/outfit/class_outfit = new outfit()
+		class_outfit.advclass = src
+		if(given_answers)
+			class_outfit.given_class_answers = given_answers
+		H.equipOutfit(class_outfit, dummy)
 
 		if(dummy)	//This means we're doing a Char Sheet preview. We don't need to equip the dummy with anything else, the outfits are likely to runtime on their own.
 			return
@@ -120,13 +207,15 @@
 	if(adaptive_name)
 		H.adaptive_name = TRUE
 
-	if(length(subclass_languages))
-		for(var/lang in subclass_languages)
-			H.grant_language(lang)
+	for(var/lang in get_subclass_languages()) // TA EDIT
+		H.grant_language(lang) // TA EDIT
 
-	if(length(subclass_spells) && H.mind)
-		for(var/spell in subclass_spells)
+	for(var/spell in subclass_spells)
+		if(H.mind)
 			H.mind.AddSpell(new spell)
+		else if(ispath(spell, /datum/action/cooldown/spell) && !(locate(spell) in H.actions))
+			var/datum/action/cooldown/spell/granted = new spell(H)
+			granted.Grant(H)
 
 	if(reset_stats)
 		H.record_build_changes(BUILD_SOURCE_JOB, snapshot)
@@ -165,8 +254,11 @@
 
 	// After the end of adv class equipping, apply a SPECIAL trait if able
 
-	if(applies_post_equipment)
+	if(applies_post_equipment && apply_prefs)
 		apply_character_post_equipment(H)
+	if(H.mind)
+		var/datum/job/assigned_job = SSjob.GetJob(H.mind.assigned_role)
+		assigned_job?.refresh_readyup_repair_kit(H)
 	if(horse)
 		var/turf/TU = get_turf(H)
 		if(TU)
@@ -174,6 +266,7 @@
 			if(istype(horse_mob, /mob/living/simple_animal/hostile/retaliate/rogue))
 				var/mob/living/simple_animal/hostile/retaliate/rogue/rogue_animal = horse_mob
 				rogue_animal.assign_livestock_owner(H) // TA EDIT
+				rogue_animal.brand_starting_mount(H)
 	H.set_advsetup(FALSE)
 	H.mind?.refresh_spell_buttons()
 //======== Massive shitcode, that works at least.
@@ -218,17 +311,18 @@
 			var/datum/charflaw/cf = GLOB.character_flaws_singletons[cf_type]
 			. += cf.name
 
-/datum/advclass/proc/get_prefs_restriction_names(client/player)
+/datum/advclass/proc/get_prefs_restriction_names(client/player, datum/preferences/prefs = player?.prefs) // TA EDIT START
 	. = list()
-	if(!player?.prefs)
+	if(!prefs)
 		return
 	if(length(virtue_limits))
 		for(var/virtuetype in virtue_limits)
-			if(istype(player.prefs.virtue, virtuetype))
-				. += player.prefs.virtue.name
-			if(istype(player.prefs.virtuetwo, virtuetype))
-				. += player.prefs.virtuetwo.name
-	. += get_limited_vice_names(player.prefs.charflaws, get_prefs_vice_limits(player))
+			if(istype(prefs.virtue, virtuetype))
+				. += prefs.virtue.name
+			if(istype(prefs.virtuetwo, virtuetype))
+				. += prefs.virtuetwo.name
+	var/list/current_vice_limits = player?.prefs == prefs ? get_prefs_vice_limits(player) : vice_limits
+	. += get_limited_vice_names(prefs.charflaws, current_vice_limits) // TA EDIT END
 //===
 /datum/advclass/proc/post_equip(mob/living/carbon/human/H)
 	if(H.ckey)
@@ -238,7 +332,7 @@
 	if(class_tempo_faction)
 		H.tempo_faction_flag = class_tempo_faction
 
-	if(length(origin_limits) && H.client) //TA EDIT START
+	if(length(origin_limits) && H.client) // TA EDIT START
 		var/correlation = FALSE
 		for(var/origintype in origin_limits)
 			if(istype(H.client.prefs?.virtue_origin, origintype))
@@ -246,7 +340,7 @@
 		if(!correlation)
 			var/datum/virtue/origin/first_origin = origin_limits[1]
 			to_chat(H, span_warning("I've spent so many daes in [first_origin.origin_name] that I've come to call it my home."))
-			change_origin(H, first_origin) // TA EDIT
+			change_origin(H, first_origin) // TA EDIT END
 
 /datum/advclass/proc/change_origin(mob/living/carbon/human/H, new_origin = /datum/virtue/none, wording, apply_immediately = TRUE) // TA EDIT
 	var/client/player = H?.client
@@ -351,7 +445,7 @@
 
 	#ifdef USES_PQ
 	if(min_pq != -100) // If someone sets this we actually do the check.
-		if(!(get_playerquality(H.client.ckey) >= min_pq))
+		if(!(get_playerquality(H.client.ckey) >= min_pq) && !H.client.testing_bypass(TESTING_BYPASS_PQ))
 			return FALSE
 	#endif
 
@@ -391,7 +485,7 @@
 
 	#ifdef USES_PQ
 	if(min_pq != -100 && prefs.parent)
-		if(get_playerquality(prefs.parent.ckey) < min_pq)
+		if(get_playerquality(prefs.parent.ckey) < min_pq && !prefs.parent.testing_bypass(TESTING_BYPASS_PQ))
 			return "reputation"
 	#endif
 

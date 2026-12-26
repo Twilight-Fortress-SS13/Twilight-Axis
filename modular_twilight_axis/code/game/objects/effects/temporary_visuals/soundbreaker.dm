@@ -29,6 +29,7 @@
 	add_atom_colour("#44aaff", TEMPORARY_COLOUR_PRIORITY)
 
 /obj/effect/temp_visual/soundbreaker_fx
+	abstract_type = /obj/effect/temp_visual/soundbreaker_fx
 	name = "soundbreaker fx"
 	icon = 'modular_twilight_axis/icons/roguetown/misc/soundanims.dmi'
 	randomdir = FALSE

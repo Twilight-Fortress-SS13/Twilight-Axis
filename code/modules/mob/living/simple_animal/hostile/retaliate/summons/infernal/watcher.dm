@@ -29,7 +29,6 @@
 	simple_detect_bonus = 20
 	food_type = list()
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 13
 	STASTR = 12
 	STASPD = 8
@@ -47,6 +46,8 @@
 	. = ..()
 	var/datum/action/cooldown/spell/projectile/fireball/mob_ability/watcher/great/eyefire = new(src)
 	eyefire.Grant(src)
+	var/datum/action/cooldown/spell/projectile/spitfire/mob_ability/spit = new(src)
+	spit.Grant(src)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher/death(gibbed)
 	..()

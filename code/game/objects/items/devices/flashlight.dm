@@ -223,7 +223,7 @@
 		turn_off()
 
 /obj/item/flashlight/flare/torch/weather_act_on(weather_trait, severity)
-	if(weather_trait != PARTICLEWEATHER_RAIN)
+	if(weather_trait != WEATHER_RAIN)
 		return
 	if(weather_resistant)
 		return
@@ -262,6 +262,11 @@
 	. = ..()
 	if (!proximity)
 		return
+	if(user.cmode && !ismob(A) && (isturf(A) || isturf(A.loc)))
+		for(var/obj/structure/flora/roguetree/canopy in get_turf(A))
+			if(canopy.plane == CANOPY_PLANE && (canopy.resistance_flags & FLAMMABLE))
+				A = canopy
+				break
 	var/obj/O = A
 	if(!user.cmode && (isturf(A) || (isobj(A) && (O.resistance_flags & FLAMMABLE))))
 		return
@@ -500,7 +505,7 @@
 	light_color = "#ceff72ff"
 
 /obj/item/flashlight/flare/torch/lantern/pumpkin/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, "РАДИ ВСЕГО СВЯТОГО, ЭТА ТЫКВА ПРОСЛАВЛЯЕТ ЗИЗО!") // TA EDIT
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, "РАДИ ВСЕГО СВЯТОГО, ЭТА ТЫКВА ПРОСЛАВЛЯЕТ ЗИЗО!")) // TA EDIT
 
 /obj/item/flashlight/flare/torch/lantern/pumpkin/grin
 	name = "smiling pumpkin lamptern"

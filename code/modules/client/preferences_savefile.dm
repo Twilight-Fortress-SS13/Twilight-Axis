@@ -210,6 +210,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	//Sanitize
 	sanitize_preferences()
+	load_hotbar_keybindings(S) // TA EDIT
 	if(!(action_wheel_modifier in list("ctrl", "shift", "alt", "none"))) // TA EDIT START
 		action_wheel_modifier = "ctrl" // TA EDIT END
 	action_button_positions = sanitize_islist(action_button_positions, list()) // TA EDIT START
@@ -427,12 +428,12 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["ta_climate_temperature_palette"], ta_climate_temperature_palette) // TA EDIT
 	WRITE_FILE(S["menuoptions"], menuoptions)
 	WRITE_FILE(S["key_bindings"], key_bindings)
+	save_hotbar_keybindings(S) // TA EDIT
 	WRITE_FILE(S["action_button_positions"], action_button_positions) // TA EDIT
 	WRITE_FILE(S["action_wheel_modifier"], action_wheel_modifier) // TA EDIT
 	WRITE_FILE(S["attack_blip_frequency"] , attack_blip_frequency)
 	WRITE_FILE(S["compliance_notifs"], compliance_notifs)
 	WRITE_FILE(S["roll_tokens"], roll_tokens)
-	WRITE_FILE(S["defiant"], defiant)
 	WRITE_FILE(S["no_runechat_animation"], no_runechat_animation) //TA EDIT
 	// TA Addition start - new ERP SYSTEM
 	WRITE_FILE(S["erp_custom_actions"], erp_custom_actions)
@@ -728,6 +729,39 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		if(!(item_name in GLOB.loadout_items_by_name))
 			gear_list -= item_name
 
+/datum/preferences/proc/load_loadout_library()
+	var/list/library = new /list(LOADOUT_LIBRARY_SIZE)
+	if(!path || !fexists(path))
+		return library
+	var/savefile/S = new /savefile(path)
+	if(!S)
+		return library
+	S.cd = "/"
+	var/list/saved
+	S["loadout_library"] >> saved
+	if(!islist(saved))
+		return library
+	for(var/i in 1 to min(length(saved), LOADOUT_LIBRARY_SIZE))
+		var/list/entry = saved[i]
+		if(!islist(entry) || !istext(entry["name"]) || !islist(entry["items"]))
+			continue
+		var/list/items = entry["items"]
+		for(var/item_name in items)
+			if(!(item_name in GLOB.loadout_items_by_name))
+				items -= item_name
+		library[i] = entry
+	return library
+
+/datum/preferences/proc/save_loadout_library(list/library)
+	if(!path || savefile_write_locked)
+		return FALSE
+	var/savefile/S = new /savefile(path)
+	if(!S)
+		return FALSE
+	S.cd = "/"
+	WRITE_FILE(S["loadout_library"], library)
+	return TRUE
+
 /datum/preferences/proc/_load_combat_music(S)
 	var/combat_music_type
 	S["combat_music"] >> combat_music_type
@@ -810,6 +844,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		default_slot = slot
 		WRITE_FILE(S["default_slot"] , slot)
 
+	var/legacy_defiant = initial(defiant) // TA EDIT
+	S["defiant"] >> legacy_defiant // TA EDIT
+	defiant = legacy_defiant // TA EDIT
 	S.cd = "/character[slot]"
 	var/needs_update = savefile_needs_update(S)
 	if(needs_update == -2)		//fatal, can't load any data
@@ -819,6 +856,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	//Species
 	_load_species(S)
+	race_title = null
+	S["race_title"] >> race_title
 
 	_load_virtue(S)
 	_load_quirk(S)
@@ -847,12 +886,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	var/patron_typepath
 	S["selected_patron"]	>> patron_typepath
-	if(patron_typepath && GLOB.patronlist[patron_typepath]) // TA EDIT START
-		selected_patron = GLOB.patronlist[patron_typepath]
-	else
-		selected_patron = GLOB.patronlist[default_patron]
-		if(selected_patron)
-			WRITE_FILE(S["selected_patron"], selected_patron.type) // TA EDIT END
+	set_selected_patron(patron_typepath ? (GLOB.preference_patrons[patron_typepath] || GLOB.patronlist[patron_typepath]) : null) // TA EDIT START
+	validate_regional_patron()
+	if(get_display_patron()?.type != patron_typepath && get_display_patron())
+		WRITE_FILE(S["selected_patron"], get_display_patron()?.type) // TA EDIT END
 
 	var/list/tat_character_data
 	S["tat_build"] >> tat_character_data
@@ -869,6 +906,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	lactating = isnull(saved_lactating) ? initial(lactating) : !!saved_lactating
 	enslavement_preference = initial(enslavement_preference) // TA EDIT
 	S["enslavement_preference"] >> enslavement_preference // TA EDIT
+	var/slot_defiant // TA EDIT
+	S["defiant"] >> slot_defiant // TA EDIT
+	defiant = isnull(slot_defiant) ? legacy_defiant : slot_defiant // TA EDIT
 	//Jobs
 	S["joblessrole"] >> joblessrole
 	//Load prefs
@@ -976,6 +1016,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	gender = sanitize_gender(gender)
 
 	// names
+	race_title = sanitize_inlist_no_pick(race_title, pref_species.race_titles, null)
 	real_name = reject_bad_name(real_name)
 	if(!real_name)
 		real_name = random_unique_name(gender)
@@ -1061,6 +1102,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	ooze_color_shifting = sanitize_bool(ooze_color_shifting, initial(ooze_color_shifting))
 	lactating = sanitize_bool(lactating, initial(lactating))
 	enslavement_preference = sanitize_bool(enslavement_preference, initial(enslavement_preference)) // TA EDIT
+	defiant = sanitize_bool(defiant, initial(defiant)) // TA EDIT
 
 	body_markings = SANITIZE_LIST(body_markings)
 	validate_body_markings()
@@ -1238,10 +1280,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	var/patron_typepath
 	S["selected_patron"] >> patron_typepath
-	if(patron_typepath && GLOB.patronlist[patron_typepath])
-		selected_patron = GLOB.patronlist[patron_typepath]
-	else
-		selected_patron = GLOB.patronlist[default_patron]
+	set_selected_patron(patron_typepath ? (GLOB.preference_patrons[patron_typepath] || GLOB.patronlist[patron_typepath]) : null) // TA EDIT
 
 
 	var/saved_virtue_type
@@ -1268,7 +1307,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	virtuetwo = load_clean_virtue(virtuetwo_data[1], virtuetwo_data[2])
 	virtue_origin = load_clean_virtue(origin_data[1], origin_data[2])
 	migrate_forgotten_empires_origin() // TA EDIT
-
+	validate_regional_patron() // TA EDIT
 
 	charflaws = list()
 	var/list/loaded_flaws
@@ -1319,6 +1358,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["char_accent"]		, char_accent)
 	WRITE_FILE(S["lactating"]			, lactating)
 	WRITE_FILE(S["enslavement_preference"], enslavement_preference) // TA EDIT
+	WRITE_FILE(S["defiant"], defiant) // TA EDIT
 	WRITE_FILE(S["highlight_color"]		, highlight_color)
 	WRITE_FILE(S["taur_type"]			, taur_type)
 	WRITE_FILE(S["taur_color"]			, taur_color)
@@ -1337,7 +1377,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["job_subclass_preferences"], job_subclass_preferences) // TA EDIT START
 	WRITE_FILE(S["job_subclass_strict"], job_subclass_strict) // TA EDIT END
 	//Patron
-	WRITE_FILE(S["selected_patron"]		, selected_patron.type)
+	validate_regional_patron() // TA EDIT
+	WRITE_FILE(S["selected_patron"]		, get_display_patron()?.type) // TA EDIT
 
 	// Organs
 	var/list/packed_hair = list()
@@ -1379,6 +1420,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["preset_bounty_severity_v_key"] , preset_bounty_severity_v_key)
 	WRITE_FILE(S["preset_bounty_crime"] , preset_bounty_crime)
 	WRITE_FILE(S["flavortext"] , UNLINT(html_decode(flavortext)))
+	WRITE_FILE(S["race_title"] , race_title)
 	WRITE_FILE(S["pen_name"] , pen_name)
 	WRITE_FILE(S["ooc_notes"] , UNLINT(html_decode(ooc_notes)))
 	WRITE_FILE(S["ooc_extra"] ,	ooc_extra)

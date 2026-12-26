@@ -83,6 +83,38 @@
 		/obj/item/rogueweapon/sword/long)
 	result_item = /obj/item/rogueweapon/sword/long/kriegmesser/donat_astrata
 
+/obj/item/enchantingkit/anthraxi_helmet
+	name = "'Anthraxi Helm' morphing elixir"
+	desc = "Changes the appearance of a heavy helmet. Choose between the Scourge Barbute and the Razormaw Helm."
+	target_items = list(/obj/item/clothing/head/roguetown/helmet/heavy)
+	icon_loadout = /obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow
+
+/obj/item/enchantingkit/anthraxi_helmet/pre_attack(obj/item/I, mob/user, params)
+	if(!user || !can_morph_item(I))
+		return ..()
+
+	var/static/list/helmets = list(
+		"Scourge Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow,
+		"Razormaw Helm" = /obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow/volf,
+	)
+	var/choice = tgui_input_list(user, "Choose a helmet style.", "Anthraxi Helm", helmets)
+	if(!choice || QDELETED(src) || QDELETED(I) || QDELETED(user))
+		return TRUE
+	if(user.incapacitated() || !user.is_holding(src) || !user.CanReach(I))
+		return TRUE
+	return ..(I, user, params, helmets[choice])
+
+/obj/item/enchantingkit/anthraxi_helmet/inherit_item_mechanics(obj/item/source_item, obj/item/result_item)
+	. = ..()
+	copy_item_var(source_item, result_item, "smeltresult")
+	copy_item_var(source_item, result_item, "smelt_bar_num")
+
+/obj/item/enchantingkit/weapon/relevement
+	name = "'Relevement' morphing elixir"
+	desc = "Changes the appearance of a flamberge to that of the Relevement."
+	target_items = list(/obj/item/rogueweapon/greatsword/grenz/flamberge)
+	result_item = /obj/item/rogueweapon/greatsword/grenz/flamberge/relevement
+
 //Zydras donator item - bathmatron padded dress
 /obj/item/enchantingkit/zydras
 	name = "'Gold-Black silky dress morphing elixir"
@@ -226,7 +258,7 @@
 
 /obj/item/rogueweapon/example/wodao
 	name = "wodao"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "A slightly curved blade that has been proliferated everywhere from Naledian allspice caravans to \
 	Kazengunite diplomat-militants. While less durable compared to other arming swords, it's swift balance and unique design \
 	makes it great for unleashing precise strikes."
@@ -235,7 +267,7 @@
 
 /obj/item/rogueweapon/example/dadao
 	name = "dadao"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "A heavier alternative to the 'Wodao' sabre, this well-balanced cleaver is informally known amongst Ranensheni pikemen as \
 	the 'Saigachopper'; termed such for its purported ability to decapitate a calvaryman's steed in but a single blow."
 	icon_state = "dadao"
@@ -243,7 +275,7 @@
 
 /obj/item/rogueweapon/example/gdadao
 	name = "greatdadao"
-	icon = 'icons/roguetown/weapons/64.dmi'
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/legacy_64.dmi'
 	desc = "Larger than the 'Wodao' sabre, sharper than the 'Dadao' cleaver, and nastier than the sum of its parts. A single stroke dares to \
 	part even the thickest-of-foes into gorey halves."
 	icon_state = "gdadao"
@@ -598,3 +630,14 @@
 	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Rapier"
 	target_items = list(/obj/item/rogueweapon/sword/rapier)
 	result_item = /obj/item/rogueweapon/sword/rapier/aisu
+
+/obj/item/enchantingkit/donator_armored_shorts
+	name = "'Armored Shorts' morphing elixir"
+	desc = "A small container of special morphing dust. It can turn Hardened Leather Trousers into Hardened Leather Shorts or Steel Chain Chausses into a steel brayette without changing their protection."
+	target_items = list(
+		/obj/item/clothing/under/roguetown/heavy_leather_pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts,
+		/obj/item/clothing/under/roguetown/chainlegs = /obj/item/clothing/under/roguetown/chainlegs/donator_brayette,
+		/obj/item/clothing/under/roguetown/trou/leather = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts
+	)
+	result_item = null
+	icon_loadout = /obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts

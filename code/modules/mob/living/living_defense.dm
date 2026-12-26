@@ -56,13 +56,13 @@
 						to_chat(src, span_notice("[absorb_text]"))
 		else	// Unfortunate special behaviour for projectiles because they are absent most data pen_info wants (attacker mob ref, weapon sharpness, intent, etc)
 			if(armor_tier > 0)
-				// this was fucked for how long????
+				// TA EDIT: Armor takes the blocked share as integrity damage before modifiers.
 				if(armor_penetration == armor_tier)
-					blocked = block_damage * (1 - PEN_PASSTHROUGH_PROJ_EQUAL) // We block 80% of the damage, letting 20% through to body / into integ.
+					blocked = block_damage * (1 - PEN_PASSTHROUGH_PROJ_EQUAL) // TA EDIT
 					if(penetrated_text)
 						to_chat(src, span_danger("[penetrated_text]"))
 				else if(armor_penetration > armor_tier)
-					blocked = block_damage * (1 - PEN_PASSTHROUGH_PROJ_MORE) // We block 20% of the damage, letting 80% through to body / into integ.
+					blocked = block_damage * (1 - PEN_PASSTHROUGH_PROJ_MORE) // TA EDIT
 					if(penetrated_text)
 						to_chat(src, span_danger("[penetrated_text]"))
 				else
@@ -97,13 +97,18 @@
 /proc/get_pen_info(mob/living/carbon/human/target, mob/living/attacker, obj/item/clothing/used_armor, def_zone, d_type, armor_pen, obj/item/I)
 	if(!target || !def_zone || !d_type || !armor_pen || !ishuman(target))
 		return 1
-	var/pen_total = (armor_pen * 2)
-	var/protection
+	var/protection // TA EDIT
 	if(!used_armor)
 		used_armor = target.get_best_worn_armor(def_zone, d_type)
 	if(used_armor)
 		protection = used_armor.armor.getRating(d_type)
-	pen_total -= (protection * 2)
+	return get_pen_info_for_rating(attacker, protection, armor_pen, I) // TA EDIT START
+
+/proc/get_pen_info_for_rating(mob/living/attacker, protection, armor_pen, obj/item/I)
+	if(!armor_pen)
+		return 1
+	var/pen_total = (armor_pen * 2)
+	pen_total -= (protection * 2) // TA EDIT END
 
 	if(armor_pen == protection)
 		pen_total = 1	// If we match, we still get a little extra.
@@ -115,7 +120,7 @@
 		if(I.sharpness && I.max_blade_int)	// IS_BLUNT is 0, so this will be falsy with blunt weapons.
 			var/dullness_ratio = I.blade_int / I.max_blade_int
 
-			if(attacker.used_intent.damfactor != 1)
+			if(attacker?.used_intent && attacker.used_intent.damfactor != 1) // TA EDIT
 				damfactor_bonus += floor(((attacker?.used_intent?.damfactor) - 1) * 10)
 
 			if(dullness_ratio > SHARPNESS_TIER1_THRESHOLD)	// We are above 80% sharpness, so we go along as planned and get a small bonus.
@@ -474,7 +479,14 @@
 	var/clickcd = CLICK_CD_MELEE
 	if(src != user && !isanimal(src))
 		clickcd = CLICK_CD_WRESTLING
-	user.changeNext_move(clickcd)
+	// TA EDIT START
+	var/skip_clickcd = FALSE
+	if(iscarbon(src) && !HAS_TRAIT(src, TRAIT_NOPAIN))
+		var/mob/living/carbon/pain_src = src
+		skip_clickcd = pain_threshold > 0 && pain_src.get_complex_pain() >= pain_threshold
+	if(!skip_clickcd)
+		user.changeNext_move(clickcd)
+	// TA EDIT END
 	var/skill_diff = 0
 	var/combat_modifier = 1
 	skill_diff += (user.get_skill_level(/datum/skill/combat/wrestling))

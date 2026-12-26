@@ -31,7 +31,7 @@
 	user.visible_message(span_notice("[user] изучает показания [src]."))
 	if(!do_after(user, 5 SECONDS, target = src))
 		return
-	var/datum/particle_weather/W = SSParticleWeather?.runningWeather
+	var/datum/weather/W = SSweather?.runningWeather
 	if(W)
 		if(W.running && W.severity > 0)
 			to_chat(user, span_notice("Прибор показывает текущую погоду: [W.name]."))
@@ -41,7 +41,7 @@
 			to_chat(user, span_notice("Прибор указывает на приближение погоды: [W.name]."))
 		return
 	if(SSta_climate_weather?.weather_queued && SSta_climate_weather.queued_weather_type && !GLOB.todoverride && world.time <= SSta_climate_weather.queued_weather_expiration)
-		var/datum/particle_weather/weather_type = SSta_climate_weather.queued_weather_type
+		var/datum/weather/weather_type = SSta_climate_weather.queued_weather_type
 		var/weather_name = initial(weather_type.name)
 		to_chat(user, span_notice("Прибор предсказывает скорую смену погоды: [weather_name]."))
 		return
@@ -79,5 +79,3 @@
 	taste_description = "вода"
 	buff_type = /datum/status_effect/buff/alch/temperaturepot
 	duration_per_unit = 15 SECONDS
-
-

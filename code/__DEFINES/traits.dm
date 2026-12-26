@@ -1,8 +1,12 @@
 #define SIGNAL_ADDTRAIT(trait_ref) ("addtrait " + trait_ref)
 #define SIGNAL_REMOVETRAIT(trait_ref) ("removetrait " + trait_ref)
 
+/// Items supplied by the church cannot be donated to its altar.
+#define TRAIT_CHURCH_IMPORTED "church_imported"
+
 // ROGUETRAITS (description when rmb skills button)
 #define TRAIT_WEBWALK "Webwalker"
+#define TRAIT_WEBSPINNER "Webspinner"
 #define TRAIT_NOSTINK "Dead Nose"
 #define TRAIT_JESTERPHOBIA "Jesterphobic"
 #define TRAIT_LEAPER "Leaper"
@@ -17,8 +21,7 @@
 #define TRAIT_DRUG_SUPPLY "Drug Supply"
 #define TRAIT_BOMBER_EXPERT "Explosives Specialist"
 #define TRAIT_SKILLBLESSED "Skill Blessed"
-//TA EDIT
-#define TRAIT_PARRYEXPERT "Parry Expert"// TA ADD - new ronin class
+//#define TRAIT_JAILOR "Gnarly Jailor" // TA EDIT
 #define TRAIT_MAGEARMOR "Magic Barrier"
 #define TRAIT_PHILOSOPHER_BOUND "Philosopher bound"
 #define TRAIT_NASTY_EATER "Inhumen Digestion" //can eat rotten/raw/burned food, organs, and drink murky water. Does NOT protect against actual poisons.
@@ -92,6 +95,7 @@
 
 //Combat Buff Conditionals
 #define TRAIT_JOURNEYS_END "Journey's End"
+#define TRAIT_HAROFENGI "Harðfengi" // TA EDIT
 #define TRAIT_RAGE "Rage"
 
 //Health Related
@@ -184,6 +188,7 @@
 
 //AREA BASED STATBOONS/MALUSES
 #define TRAIT_GUARDSMAN "Vigilant Guardsman"
+#define TRAIT_SACRED_GROUNDS "Sacred Grounds"
 #define TRAIT_GUARDSMAN_DISGRACED "Disgraced Guardsman"
 #define TRAIT_WOODSMAN "Talented Woodsman" //warden/poacher
 #define TRAIT_TAVERN_FIGHTER "Tavern Fighter"
@@ -192,12 +197,13 @@
 
 //Levy Callouts
 #define TRAIT_LEVY "Azurean Militia"
-#define TRAIT_SLAVE "Slave" // TA EDIT, shows SLAVE tag on examine
 
 //Hearthstone port (Tracking)
 #define TRAIT_PERFECT_TRACKER "Huntmaster" //Will always find any tracks and analyzes them perfectly.
 #define TRAIT_DEATHSIGHT "Veiled Whispers" // Is notified when a player character dies, but not told exactly where or how.
 //Hearthstone/Azure end.
+#define TRAIT_TRACKLESS "Trackless"
+#define TRAIT_NO_ROT "No Rot"
 
 // ROGUEspecialTRAITS (description when rmb skills button)
 #define TRAIT_CIVILIZEDBARBARIAN "Expert Pugilist"
@@ -329,7 +335,7 @@
 #define TRAIT_MANORKEEPER "Manorkeeper" // Flavortext-related for the Absolver.
 #define TRAIT_MANIAC_AWOKEN "Awoken" //Trey Liam. No, He doesn't exist.
 
-#define TRAIT_AZURENATIVE "Native" //TA_EDIT
+#define TRAIT_AZURENATIVE "Native" // TA EDIT
 
 //Magic Related
 #define TRAIT_ARCYNE "Arcyne Training" //enables full-mage interactions
@@ -418,6 +424,8 @@
 #define TRAIT_BEAUTIFUL "Beautiful"
 #define TRAIT_BEAUTIFUL_UNCANNY "Eerie Beauty"
 #define TRAIT_SIMPLE_WOUNDS "simple_wounds"
+#define TRAIT_DOMESTIC_ANIMAL "domestic_animal"
+#define TRAIT_HALTERED "haltered"
 #define TRAIT_LIMPDICK "Limp Dick"
 #define TRAIT_STEELHEARTED "Steelhearted" //no bad mood from dismembering or seeing this
 #define TRAIT_NIHILIST "Nihilist" //no bad mood from dismembering only
@@ -441,7 +449,6 @@
 #define TRAIT_FACELESS_KNOWN "Faceless but Known" //recognizable despite having no face (skeletonized head - for skeleton) — does NOT bypass TRAIT_DISFIGURED
 #define TRAIT_NOHUNGER	"Foodless"
 #define TRAIT_LIGHT_STEP	"Light Step"
-#define TRAIT_MAGIC_SHIELD "Projectile Reflection" //TA EDIT
 #define TRAIT_STRENGTH_UNCAPPED "Strength Unbound"	//ignores the STR softcap.
 #define TRAIT_NECRAS_VOW "Necra's Vow"
 #define TRAIT_PESTRAS_BLESSING "Pestra's blessing"
@@ -460,6 +467,8 @@
 #define TRAIT_WHITE_STAG "Stag Protection"
 #define TRAIT_EDIT_DESCRIPTORS "Edit Descriptors"
 #define TRAIT_NIGHT_OWL_LESSER "Nocturnal" // inverted sleepcycle but no moodbuff
+#define TRAIT_IRON_WEAK "Iron Weakness" // iron items are uncomfy, and deal increased force to you
+#define TRAIT_LESSER_FAE "Lesser Fae" // for fae familiars. harsher ironweakness
 
 //Ecom Related traits
 #define TRAIT_DEBTOR "Default Debtor"
@@ -489,6 +498,18 @@
 #define TRAIT_SMITHING_EXPERT "Expert Forgehand" // X-Smithing, Smelting, Engineering, Mining, Pottery.
 #define TRAIT_SEWING_EXPERT "Expert Clothier" // Sewing, Skincrafting, Leathercraft and Butchering.
 #define TRAIT_SURVIVAL_EXPERT "Expert Survivalist" // Butchering, Cooking, Fishing & Skincraft, Sewing = Jman.
+
+// Specialist traits for soilson / farmers / herders
+#define TRAIT_HERDSMAN "Herdsman"
+#define TRAIT_SHEPHERD "Shepherd"
+#define TRAIT_SWINEHERD "Swineherd"
+#define TRAIT_COWHERD "Cowherd"
+#define TRAIT_POULTER "Poulter"
+#define TRAIT_SPIDERWARD "Spiderward"
+#define TRAIT_WARRENER "Warrener"
+#define TRAIT_FURRIER "Furrier"
+#define TRAIT_STUDMASTER "Studmaster"
+
 #define TRAIT_HOMESTEAD_EXPERT "Expert Homesteader" // Farming, Mining, Cooking, Fishing, Butchering, Lumberjacking (All Labor), Pottery. Skincraft + Sewing = Jman.
 #define TRAIT_SELF_SUSTENANCE "Self-Sustenance" // Unlocks all gated crafting skills to Jman and grants Squire Repair. Wretches & Antags only.
 #define TRAIT_SELF_RELIANCE "Self-Reliance" // Unlocks all gated crafting skills to Jman, only.
@@ -507,7 +528,7 @@
 #define TRAIT_MASTER_MASON "Master Masonry"
 #define TRAIT_ROYAL_SUBSIDY "Royal Subsidy"
 
-//TA TRAITS
+// TA TRAITS
 #define TRAIT_PSYDONITE_2 "Psydonic Respite"
 #define TRAIT_PSYDONITE_3 "Psydonic Respite (II)"
 #define TRAIT_PSYDONITE_4 "Psydonic Respite (III)"
@@ -518,13 +539,17 @@
 #define TRAIT_VILLAIN "Villain"
 #define TRAIT_ZIZOID_HUNTED "zizoidhunted" // Used to signal character has been marked by death by the Zizoid cult
 #define TRAIT_WOUNDREGEN "Wound Regeneration"
-#define TRAIT_ZIZOEYES "Zizo eyes"
+#define TRAIT_ZIZOEYES "Zizo Eyes"
 #define TRAIT_NOC_LIGHT_BLESSING "Noc Blessing"
 #define TRAIT_OUTLANDER "Outlander"
+#define TRAIT_PARRYEXPERT "Parry Expert"
+#define TRAIT_SLAVE "Slave"
 #define TRAIT_VOLF "Volf"
 #define TRAIT_SHAKY_SPEECH "Shaky Speech"
 #define TRAIT_NO_RUNECHAT_ANIMATION "No Runechat Animation"
 #define TRAIT_OATHBREAKER "Oathbreaker"
+#define TRAIT_MAGIC_SHIELD "Projectile Reflection"
+#define TRAIT_BLOODRAIDER "Blood Raider"
 // If you want description to show up you gotta have the trait name defined BEFORE this lol
 
 GLOBAL_LIST_INIT(roguetraits, list(
@@ -539,9 +564,10 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_UNDIVIDED = span_undivided("I am content in my service to the Divines, being able to commune with them during my meditations."),
 	TRAIT_RALLIED = span_info("I have been encouraged to keep myself together, I will not falter in face of the terrors of Psydonia."),
 	TRAIT_TAVERN_FIGHTER = span_info("I am vigilant in my duties. The Tavern is my home, none shall dare oppose me or skip out on payment."),
-	TRAIT_GUARDSMAN = span_info("I am vigilant in my duties. In the town, my abilities are sharper due to my routine and familiarity."), //TA_EDIT
+	TRAIT_GUARDSMAN = span_info("I am vigilant in my duties. In the town, my abilities are sharper due to my routine and familiarity."), // TA EDIT
+	TRAIT_SACRED_GROUNDS = span_info("The Ten strengthen me within their church's consecrated halls."),
 	TRAIT_GUARDSMAN_DISGRACED = span_warning("I have betrayed my oath. My vigilance falters in the town. I must beg forgiveness to restore my honor, or see my betrayal through to the end."),
-	TRAIT_WOODSMAN = span_info("I am vigilant in my duties. In the grove and coast, my abilities are sharper due to my routine and familiarity."), //TA_EDIT
+	TRAIT_WOODSMAN = span_info("I am vigilant in my duties. In the grove and coast, my abilities are sharper due to my routine and familiarity."), // TA EDIT
 	TRAIT_ANTHRAXI = span_info("I am the deadliest being in the underdark. No beast or foe can ever hope to match me in the caves."),
 	TRAIT_DEATHBARGAIN = span_info("A horrible deal has been prepared in your name. May you never see it fulfilled..."),
 	TRAIT_RITUALIST = span_info("I am skilled in the holy arts. Using a ritual chalk, I can more deftly channel my God's powers via runes."),
@@ -549,10 +575,11 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_MARRIAGE_CAPABLE = span_info("By the favor of Eora or the authority of Astrata, I can perform the Eoran rite of marriage."),
 	TRAIT_INSPIRING_MUSICIAN = span_info("The flow of battle dances to my song!"),
 	TRAIT_INQUISITION = span_info("I serve the Holy Otavan Inquisition. From a passing glance, I can recognize all other adherents within the local sect."),
-	TRAIT_CLERGY = span_info("I serve the Church of the Ten in Azuria. From a passing glance, I can recognize all other clergy of this Church."),
+	TRAIT_CLERGY = span_info("Я служу Церкви Десяти и могу с первого взгляда узнать других ее священнослужителей."), // TA EDIT
 	TRAIT_BATHHOUSE = span_info("I am a member of the bathhouse staff. I am aware of many proprietary secrets."),
 	TRAIT_CHOSEN = "Astrata choose you to represent her glory.",
 	TRAIT_WEBWALK = "I can move freely between webs.",
+	TRAIT_WEBSPINNER = "I can weave bundles of silk I find into sticky webs.",
 	TRAIT_NOSTINK = span_dead("My nose is numb to the smell of decay."),
 	TRAIT_ZJUMP = "Time to reach a new high.",
 	TRAIT_WARLOCK = span_dead("My arcane conduits are re-adjusted, I no longer suffer fatigue drawback from casting with a weapon."),
@@ -594,7 +621,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_FREEBLADE = span_info("I am unparalleled in my craft, a lifelong killer of Kingsmen and thief of renown. Matthios above has blessed me with unmatched skill to take as I need, and liberate as I must. Faith, Time, and Zeal have made me master of the blade, short or long, though I've a distaste for greatswords, and a love for the Longsword."),
 	TRAIT_HONORBOUND = span_info("The Tattoos of this Clan bind me to a lyfestyle of bare-skinned battle and swordsmanship. I refuse to wear armor that do not compliment my traditional garb and tattoos."),
 	TRAIT_NALEDI = span_info("I hail from the lands of Naledi. My blood and knowledge storied in yils of texts and techniques. My birthright is my pride."),
-	//TA EDIT
+	//TRAIT_JAILOR = span_info("I am the ducal torturer and executioneer. Society looks down upon me and I will never be graced by loving touch of the Gods."), // TA EDIT
 	TRAIT_SKILLBLESSED = span_greentext("I've reunited with an old friend of mine. All is well."),
 	TRAIT_LONGSWORDSMAN = span_info("\"I will crush anyone who opposes me. I am of royal blood. I dispense justice, advance the cause of good and destroy evil. To those who learn my crossings I will grant great fame and renown in the art of armed fighting.\" - I fight like a Master when I wield a traditional longsword and I know how to perform master strikes with them."),
 	TRAIT_SABRIST = span_info("I've learned all there is to know about the Southern curve. When using a szöréndnížine sabre, I fight like a Master. My swings are innately more accurate when targetting hands and arms."),
@@ -602,13 +629,13 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_HEAVYARMOR = span_info("I can move freely in heavy armor."),
 	TRAIT_ARMOR_NOSPDCAP = span_info("I am the armour - and the armour is free. I move lyke water, and it moves with me."),
 	TRAIT_DODGEEXPERT = span_info("I am much better at dodging incoming strikes, when dressed in either light armor or nothing at all. Heavier armor, such as maille or plate, is too burdensome for me to quickly maneuver in."),
-	TRAIT_PARRYEXPERT = span_info("I am much better at parrying incoming strikes, having a more high probability of deflecting a blow with my weapon."),// TA ADD - new ronin class
 	TRAIT_MAGEARMOR = span_info("My magics can protect me from a blow every so often."),
 	TRAIT_DECEIVING_MEEKNESS = span_info("People look at me and think I am a weakling. They are mistaken. I've learned how to hide my vices and true beliefs from others."),
 	TRAIT_CRITICAL_RESISTANCE = span_info("My constitution is iron-clad. My lifeblood flows slowly, I can resist the first few critical wounds that would fell others, but repeated punishment will overwhelm my defenses."),
 	TRAIT_TOUGH_COOKIE = span_info("Maneaters struggle to bite through my natural armor."),
 	TRAIT_BLOOD_RESISTANCE = span_info("My body is taut, and my blood runs slower. I bleed far less than others."),
 	TRAIT_JOURNEYS_END = span_info ("As the lyfe ebbs from my veins, my resolve hardens to push through. Do not go quietly into that good nite."),
+	TRAIT_HAROFENGI = span_info ("The more they try to kill me, the more my grit grows."), // TA EDIT
 	TRAIT_RAGE = span_info ("PAIN AND INJURY FUELS MY BATTLERAGE!"),
 	TRAIT_CRITICAL_WEAKNESS = span_danger("I am weak to wounds that others could survive."),
 	TRAIT_SHATTER_KILL = span_danger("My form is vulnerable to chest fractures and paralysis, I will be crippled if my ribs shatter or die if I am paralysed."),
@@ -695,7 +722,6 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_OUTDOORSMAN = span_info("My experience in the wilds allows me to fall asleep on surfaces like tree branches as if they were beds."),
 	TRAIT_WATERSLEEP = span_info("I am most comfortable sleeping beneath the waves. Assuming, of course, I can breathe there."),
 	TRAIT_STUDENT =	span_info("I am overwhelmed by all this knowledge!"),
-	TRAIT_MAGIC_SHIELD = span_info("My magic protect me from range weapon."), //TA EDIT
 	TRAIT_LEGENDARY_ALCHEMIST = span_info("An expert in the art of finding herbs in the wild."),
 	TRAIT_INTELLECTUAL = span_info("I have a keen eye and can assess a person's prowess in wit and blade."),
 	TRAIT_GOODCRAFTER = span_info("My hands are deft; I can craft things quicker than most."),
@@ -784,7 +810,6 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_EXCOMMUNICATED = span_warning("I have been excommunicated."),
 	TRAIT_RECENT_CONVERT = span_info("I have recently converted to a new patron; I shall not forsake them so soon."),
 	TRAIT_UNCONVERTIBLE = span_info("My nature is inextricably tied to my patron. Any attempts at conversion will fail."),
-	TRAIT_SLAVE = span_warning("Я был угнан в рабство! О, боги, помилуйте мою душу - это невыносимая судьба! Со мною обращаются как с вещью!"), // TA EDIT
 	TRAIT_CURSE_ZIZO = span_warning("I am forsaken by the Mistress of Darkness. Her grasp reaches for my heart."), // TA EDIT
 	TRAIT_CURSE_GRAGGAR = span_warning("I am forsaken by the Warlord. Bloodlust is only thing I know for real."),
 	TRAIT_CURSE_MATTHIOS = span_warning("I am forsaken by the Father. Do I not deserve to be free?"), // TA EDIT
@@ -798,6 +823,15 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_SMITHING_EXPERT = span_greentext("I'm experienced with the arts of smithing and engineering. Smithing, Smelting, Engineering, Mining, Masonry and Pottery can progress to Legendary levels."),
 	TRAIT_SEWING_EXPERT = span_greentext("I'm experienced with the arts of sewing and leathercraft. Sewing, Skincrafting and Butchering can progress to Legendary levels."),
 	TRAIT_SURVIVAL_EXPERT = span_greentext("I'm experienced with the arts of survival in the wild. Cooking, Fishing, Butchering and Skincrafting can progress to Legendary levels. Sewing can progress to Journeyman levels."),
+	TRAIT_HERDSMAN = span_greentext("I am good with livestocks. Animals I tend will work faster and animals I hand-feed will stay fattened for longer when unfed."),
+	TRAIT_SHEPHERD = span_greentext("I am a shepherd. Goats I tend to will grow faster and I can shear them quicker and for more wool."),
+	TRAIT_SWINEHERD = span_greentext("I am a swineherd. Swine I tend will grow faster and I can knock more acorns from trees for them to eat."),
+	TRAIT_COWHERD = span_greentext("I am a cowherd. Cattle I tend grow faster and I can milk them quicker and for more milk."),
+	TRAIT_SPIDERWARD = span_greentext("I am a spiderward. Beespiders I tend work faster and make more honey and silk."),
+	TRAIT_STUDMASTER = span_greentext("I am a studmaster. Saigas and fogbeasts I tend grow faster and I am better at taming them."),
+	TRAIT_FURRIER = span_greentext("I am a furrier. Venards I tend grow faster and I can sometimes harvest an extra fur from them."),
+	TRAIT_WARRENER = span_greentext("I am a warrener. Cabbits I tend grow faster and I can harvest more of their valuable fur and meat occasionally."),
+	TRAIT_POULTER = span_greentext("I am a poulter. Chickens I tend grow faster, lay more eggs, and more of their eggs hatch."),
 	TRAIT_HOMESTEAD_EXPERT = span_greentext("I'm experienced with the arts of homesteading. Farming, Mining, Cooking, Fishing, Butchering, Lumberjacking, Masonry and Pottery can progress to Legendary levels. Sewing and Skincrafting can progress to Journeyman levels."),
 	TRAIT_MASTERFUL_HUNTER = span_greentext("To hunt well, is to know the land. I have an advantage in becoming a masterful hunter here, for I know about the various watering holes, the feeding grounds, which thickets are bent by animal flanks."),
 	TRAIT_EXPERT_HUNTER = span_greentext("To hunt well, is to know the land. I have an advantage in becoming an expert hunter here, for I know about the various watering holes, the feeding grounds, which thickets are bent by animal flanks."),
@@ -840,6 +874,8 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_FEYBOUND = span_info("I've been influenced or created by fey, after offering lux to a heartroot, I can use it to travel. I can gain the bog's blessing if I use pure lux instead."),
 	TRAIT_ROOT_WALKER = span_info("After offering lux, I can now travel along heartroot trees."),
 	TRAIT_FEYTOUCHED = span_info("I've been influenced or created by fey, I can recognize others of my kind and the ancients will know who I am."),
+	TRAIT_IRON_WEAK = span_info("Iron is my bane. Weapons forged of it will harm me more, and just holding it is rather uncomfortable."),
+	TRAIT_LESSER_FAE = span_info("I am a particularly weak faerie. Iron's effects on me are cruel and harsh; an iron shackle would be the end of my freedom."),
 	TRAIT_WHITE_STAG = span_info("The power of the white stag lives on inside of me!"),
 	TRAIT_EDIT_DESCRIPTORS = span_info("I can change my appearance at a magic mirror in a thorough manner."),
 	TRAIT_DUSTRUNNER = span_info("I run dust for the Thieves' Guild. Those in the trade know how to spot one of their own."),
@@ -853,7 +889,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_SUNLIGHT_SENSITIVE = span_danger("Put on those shades and wave to yesterday, 'cause the sunlight hurts my eyes!"),
 	TRAIT_CAUSTIC = span_info("Touching me is... less than advisable."),
 
-	TRAIT_CLERGY_TA = span_notice("My oath empowers me when I am within the Temple's walls, or near my spiritual guide, the Bishop."), //TA TRAITS FROM HERE
+	TRAIT_CLERGY_TA = span_notice("My oath empowers me when I am within the Temple's walls, or near my spiritual guide, the Bishop."), // TA TRAITS FROM HERE
 	TRAIT_PSYDONITE_2 = span_info("My body is a temple of iron will; the stronger my willpower, the faster my flesh knits back together."),
 	TRAIT_PSYDONITE_3 = span_info("My body is a temple of iron will; the stronger my willpower, the faster my flesh knits back together."),
 	TRAIT_PSYDONITE_4 = span_info("My body is a temple of iron will; the stronger my willpower, the faster my flesh knits back together."),
@@ -863,12 +899,15 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_VILLAIN = span_warning("I am a devious, conniving villain!"),
 	TRAIT_WOUNDREGEN = span_info("My wounds and bones mend on their own, my bleeding clots quickly.."),
 	TRAIT_VOLF = span_info("I can barely see in the darkness of the world.."),
-
 	TRAIT_ARTILLERY_EXPERT = span_greentext("Я ранее обращался с артиллерией и разбираюсь в тонкостях её наводки."),
 	TRAIT_ZIZOEYES = span_notice("You no longer fear a veil of the darkness, yet your eyes are glimmering lights in it.."),
 	TRAIT_NOC_LIGHT_BLESSING = span_notice("Нок благославила меня на существование под её светом."),
 	TRAIT_OUTLANDER = span_info("The locals see me as not of their land."),
-	TRAIT_OATHBREAKER = span_bloody("I chose to abandon my servitude to the False Ten and sided with Matthios, Father of Freedom. Tennites across the land know of my 'heresy', but I fear not their wrath, for Matthios grands me arms to slay every tyrant I can reach.")
+	TRAIT_PARRYEXPERT = span_info("I am much better at parrying incoming strikes, having a more high probability of deflecting a blow with my weapon."),
+	TRAIT_SLAVE = span_warning("Я был угнан в рабство! О, боги, помилуйте мою душу - это невыносимая судьба! Со мною обращаются как с вещью!"),
+	TRAIT_OATHBREAKER = span_bloody("I chose to abandon my servitude to the False Ten and sided with Matthios, Father of Freedom. Tennites across the land know of my 'heresy', but I fear not their wrath, for Matthios grands me arms to slay every tyrant I can reach."),
+	TRAIT_MAGIC_SHIELD = span_info("My magic protect me from range weapon."),
+	TRAIT_BLOODRAIDER = span_cult("Her blessing thirsts in my veins. Every drop I spill upon the surface is a prayer, and every drop I drink is a debt repaid to the Spider Queen."),
 ))
 
 // trait accessor defines
@@ -998,6 +1037,9 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_DEATHCOMA			"Death Coma" //Causes death-like unconsciousness
 #define TRAIT_FRESHSPAWN "freshspawn"
 #define TRAIT_CONTRACT_HOSTILE "contract_hostile"
+#define TRAIT_CONTRACT_SPAWNED "contract_spawned"
+#define TRAIT_FORCED_ORBITABLE "forced_orbitable"
+#define TRAIT_NPC_STEEL_KIT "npc_steel_kit"
 #define TRAIT_RELAYING_ATTACKER "relaying_attacker"
 #define TRAIT_CHARGE_AIRBORNE "charge_airborne"
 #define TRAIT_FAKEDEATH			"Fake Death" //Makes the owner appear as dead to most forms of medical examination
@@ -1068,8 +1110,10 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 //item traits
 #define TRAIT_NODROP			"nodrop"
+#define TRAIT_NODROP_LITE		"nodroplite" // prevents the item from being removed from your hands while unconscious, i.e. by sleeping/crit
 #define TRAIT_NOEMBED			"noembed"
 #define TRAIT_NO_TELEPORT		"no-teleport" //you just can't
+#define TRAIT_CONTRACT_GEAR		"contract_gear" // spawn gears from a contract mob. If it despawns it will be deleted.
 
 //quirk traits
 #define TRAIT_AGEUSIA			"ageusia"
@@ -1094,12 +1138,14 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_GAZE "gaze"
 #define TRAIT_NECRACON "necracon"
 #define TRAIT_HAG_BOON ""
+#define TRAIT_POSSESSED_ITEM "possessed_item"
 #define TRAIT_ADMIN "admin"
 #define MERCILESS_ROUND "merciless_round"
 #define UNCONSCIOUS_BLIND "unconscious_blind"
 #define EYE_DAMAGE "eye_damage"
 #define GENETIC_MUTATION "genetic"
 #define MAGIC_TRAIT "magic"
+#define CHURCH_MIRACLES_TRAIT "church_miracles"
 #define TRAUMA_TRAIT "trauma"
 #define SPECIES_TRAIT "species"
 #define ORGAN_TRAIT "organ"
@@ -1137,6 +1183,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 //for ai
 #define TRAIT_SUBTREE_REQUIRED_OPERATIONAL_DATUM "element-required"
+#define TRAIT_AI_IGNORED "ai_ignored"
 
 /*/mob/living/proc/on_trait_gain(trait, source)
 	SEND_SIGNAL(src, COMSIG_TRAIT_GAIN, trait, source)

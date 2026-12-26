@@ -364,7 +364,7 @@
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "infestation0"
 	releasedrain = 50
-	chargetime = 1 SECONDS
+	chargetime = 10
 	recharge_time = 20 SECONDS
 	range = 8
 	warnie = "spellwarning"
@@ -414,8 +414,6 @@
 		M.visible_message(span_warning("[M] is surrounded by a cloud of pestilent vermin!"), span_notice("You surround [M] in a cloud of pestilent vermin!"))
 		M.apply_status_effect(/datum/status_effect/buff/infestation/) //apply debuff
 		SEND_SIGNAL(src, COMSIG_INFESTATION_CHARGE_ADD, 10)
-		if(!M.mind)
-			M.visible_message(span_necrosis("The infestation contaminates [M] with a rapidly spreading disease."))
 		return TRUE
 	if(SSchimeric_tech.get_node_status("INFESTATION_ROT_SNACKS") && istype(target, /obj/item/reagent_containers/food/snacks))
 		var/obj/item/reagent_containers/food/snacks/snack = target
@@ -448,7 +446,7 @@
 		if(rotted_count <= 1)
 			snack.visible_message(span_warning("[snack] is swarmed by vermin and rapidly rots!"))
 		else
-			snack.visible_message(span_warning("Some food is swarmed by vermin and rapidly rots!"))
+			snack.visible_message(span_warning("some food is swarmed by vermin and rapidly rots!"))
 		SEND_SIGNAL(src, COMSIG_INFESTATION_CHARGE_ADD, total_charge)
 		return TRUE
 	revert_cast()
@@ -460,9 +458,11 @@
 	duration = 10 SECONDS
 	effectedstats = list(STATKEY_CON = -2)
 	var/static/mutable_appearance/rotten = mutable_appearance('icons/roguetown/mob/rotten.dmi', "rotten")
+	// TA ADDITION START
 	var/extended_duration = FALSE
 	var/next_spread = 0 // see I learned my lesson! :>
 	var/death_burst_done = FALSE
+	// TA ADDITION END
 
 /datum/status_effect/buff/infestation/on_apply()
 	if(owner.stat == DEAD)
@@ -473,21 +473,26 @@
 	target.Jitter(20)
 	target.add_overlay(rotten)
 	target.update_vision_cone()
+	// TA ADDITION START
 	if(!target.mind)
 		target.change_stat(STATKEY_SPD, -5) // rot take them
 	next_spread = world.time + 5 SECONDS
+	// TA ADDITION END
 
 /datum/status_effect/buff/infestation/on_remove()
 	var/mob/living/target = owner
 	target.cut_overlay(rotten)
 	target.update_vision_cone()
+	// TA ADDITION START
 	if(!target.mind)
 		target.change_stat(STATKEY_SPD, 5) // rot take them
+	// TA ADDITION END
 	. = ..()
 
 /datum/status_effect/buff/infestation/tick()
 	var/mob/living/target = owner
-	var/mob/living/carbon/C = target
+	var/mob/living/carbon/M = target
+	// TA ADDITION START
 	if(!extended_duration && !target.mind) // 30 seconds on npc so we don't need to worry too much about upkeep and can focus on healing friends
 		duration += 20 SECONDS
 		extended_duration = TRUE
@@ -509,12 +514,12 @@
 				if(istype(T))
 					T.pollute_turf(/datum/pollutant/rot, 5)
 
-				for(var/mob/living/carbon/M in range(2, target))
-					if(M == target || M.has_status_effect(/datum/status_effect/buff/infestation) || M.mind)
+				for(var/mob/living/carbon/C in range(2, target))
+					if(C == target || C.has_status_effect(/datum/status_effect/buff/infestation) || C.mind)
 						continue
 					if(!HAS_TRAIT(target,TRAIT_NOBREATH) && !target.mind)
-						M.visible_message(span_necrosis("[M] is engulfed by a cloud of pestilence!"), span_danger("The infestation spreads to me!"))
-						M.apply_status_effect(/datum/status_effect/buff/infestation)
+						C.visible_message(span_necrosis("[C] is engulfed by a cloud of pestilence!"), span_danger("The infestation spreads to me!"))
+						C.apply_status_effect(/datum/status_effect/buff/infestation)
 
 		if(target.stat == DEAD && !death_burst_done)
 			death_burst_done = TRUE
@@ -523,16 +528,18 @@
 			if(istype(DT))
 				DT.pollute_turf(/datum/pollutant/rot, 15)
 
-			for(var/mob/living/carbon/M in range(5, target))
-				if(M == target)
+			for(var/mob/living/carbon/C in range(5, target))
+				if(C == target)
 					continue
-				if(M.has_status_effect(/datum/status_effect/buff/infestation))
+				if(C.has_status_effect(/datum/status_effect/buff/infestation))
 					continue
-				if(!HAS_TRAIT(M,TRAIT_NOBREATH) && !M.mind)
-					M.visible_message(span_necrosis("[target] is contaminated by [M]!"), span_danger("The plague-ridden miasma descends upon me!"))
-					M.apply_status_effect(/datum/status_effect/buff/infestation)
+				if(!HAS_TRAIT(C,TRAIT_NOBREATH) && !C.mind)
+					C.visible_message(span_necrosis("[target] is contaminated by [C]!"), span_danger("The plague-ridden miasma descends upon me!"))
+					C.apply_status_effect(/datum/status_effect/buff/infestation)
 	else // i mean at least we got pestilent blade or something idk
 		target.adjustBruteLoss(2)
+	// TA ADDITION END
+	// TA REMOVAL - ORIGINAL: target.adjustBruteLoss(2)
 	var/prompt = pick(1,2,3)
 	var/message = pick(
 		"Ticks on my skin start to engorge with blood!",
@@ -552,8 +559,8 @@
 		"Lice suck my blood!",
 		"Crickets chirp in my ears!",
 		"Earwigs crawl into my ears!")
-	if(prompt == 1 && iscarbon(C))
-		C.add_nausea(pick(10,20))
+	if(prompt == 1 && iscarbon(M))
+		M.add_nausea(pick(10,20))
 		to_chat(target, span_warning(message))
 
 /atom/movable/screen/alert/status_effect/buff/infestation

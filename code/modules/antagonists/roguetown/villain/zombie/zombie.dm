@@ -7,6 +7,7 @@
 	antag_hud_name = "zombie_hud"
 	show_in_roundend = FALSE
 	rogue_enabled = TRUE
+	replace_banned = FALSE
 	/// SET TO FALSE IF WE DON'T TURN INTO ROTMEN WHEN REMOVED
 	var/become_rotman = FALSE
 	var/zombie_start
@@ -25,6 +26,9 @@
 	var/cmode_music
 	var/list/base_intents
 	var/base_species_blood_color
+
+	var/granted_undead_language = FALSE // TA EDIT
+	var/previous_default_language // TA EDIT
 
 	/// Whether or not we have been turned
 	var/has_turned = FALSE
@@ -140,12 +144,12 @@
 			REMOVE_TRAIT(zombie, trait, "[type]")
 		zombie.remove_client_colour(/datum/client_colour/monochrome)
 		var/underdark_drow = istype(zombie.client?.prefs?.virtue_origin, /datum/virtue/origin/racial/underdark_drow)
-		if(!underdark_drow)
+		if(!underdark_drow && granted_undead_language) // TA EDIT
 			zombie.remove_language(/datum/language/undead)
 
 		var/datum/language_holder/language_holder = zombie.get_language_holder()
-		if(!underdark_drow)
-			language_holder.selected_default_language = null
+		if(!underdark_drow && has_turned) // TA EDIT
+			language_holder.selected_default_language = previous_default_language // TA EDIT
 
 		if(has_turned && become_rotman)
 			for(var/trait in traits_rotman)
@@ -189,8 +193,11 @@
 	revived = TRUE //so we can die for real later
 	add_antag_hud(antag_hud_type, antag_hud_name, owner.current) //Easier for zombies to tell, fellow zombies. Nessessary because our screen is black and white.
 
+	var/datum/language_holder/language_holder = zombie.get_language_holder() // TA EDIT (moved above grant)
+	if(!has_turned) // TA EDIT
+		granted_undead_language = !language_holder.has_language(/datum/language/undead) // TA EDIT
+		previous_default_language = language_holder.selected_default_language // TA EDIT
 	zombie.grant_language(/datum/language/undead) //Now we give you the language.
-	var/datum/language_holder/language_holder = zombie.get_language_holder()
 	language_holder.selected_default_language = /datum/language/undead
 
 	for(var/trait_applied in traits_zombie)
@@ -285,8 +292,7 @@
 	zombie.emote("rage") // This is where the fun begins
 	playsound(get_turf(zombie), 'sound/magic/woundheal_crunch.ogg', 80, FALSE, -1) //More horrible noises
 	zombie.set_blurriness(0) //Unblind us so we aren't blurred forever
-	if(!zombie.cmode)	//Turns on combat mode if its not on, so you're immedately ready to do your thing
-		zombie.toggle_cmode()
+	zombie.set_cmode(TRUE)
 	//Now we pop our mechanics introduction message
 	to_chat(owner.current, span_boldwarning("\
 	I have risen from death anew as a feral, mindless zombie, I can no longer use weapons, climb most walls, cast spells, or make use of advanced \

@@ -36,7 +36,7 @@
 		"WIL: \Roman[STAWIL]",
 		"SPD: \Roman[STASPD]",
 		"FOR: \Roman[STALUC]",
-		"PATRON: [patron]",
+		"PATRON: [get_display_patron()?.name]", // TA EDIT
 	)
 
 /mob/living/carbon/human/get_stats_tab_items()
@@ -49,19 +49,19 @@
 /proc/stat_help_text(stat_key)
 	switch(uppertext("[stat_key]"))
 		if("STR")
-			return "STR: improves melee force, grapples, breaking doors/objects, carrying and heavy work. It also helps draw or reload bows, crossbows, and slings faster."
+			return "Strength governs melee weapon damage, your speed when carrying another on your back, the ability to kick down doors, grappling, reloading crossbows, and other feats of might."
 		if("PER")
-			return "PER: improves spells accuracy, bows and slings damage, trap spotting, tracking, hidden target detection, travel/inspection speed, and some spell identification or avoidance rolls."
+			return "Perception determines limb-accuracy in melee combat. It increases the damage dealt with slings and bows, lets you see further ahead, lets you look around quicker, helps with forging, and contributes to identifying those who are scrying or magically messaging you."
 		if("INT")
-			return "INT: improves skill XP, dream points and learning gains from crafting, cooking, mining, swimming, climbing, and similar work. Also helps feinting, reduce spell cost and cooldown, knowledge rolls, and some NPC behavior."
+			return "Intelligence increases XP gains for all skills and increases the dream-points gained per slumber. It also lowers the cooldown of arcyne spells and assists in feinting."
 		if("CON")
-			return "CON: improves bodypart durability, poison resistance, wound and injury tolerance, endurance, trap delay time, and your ability to withstand force."
+			return "Constitution lowers your bleeding rate while increasing the over-all health of your limbs. It also helps resist grappling."
 		if("WIL")
-			return "WIL: helps resist pain, death spirals, grabs, pressure, poison, and alchemy mishaps. It also matters for some divine or magic struggles."
+			return "Willpower assists in resisting pain and reduces mood-loss from bad moods. You will tire less frequently as it goes higher."
 		if("SPD")
-			return "SPD: reduces climbing, movement, and equip or unequip delays. It also helps dodge rolls and improves some quick or agile weapon attacks."
+			return "Speed increases your over-all movement speed. Swift attacks are made with greater penalty to the opponent, and some actions may become faster to perform. Speed is key to dodging."
 		if("FOR")
-			return "FOR: affects luck-based outcomes, crits, dodges, combat swing odds, poison resistance luck, NPC reactions, fishing, boon chances, and random chance smoothing."
+			return "Fortune affects a variety of minute checks, such as increasing the chance of a critical hit, extra ore when mining, and better odds when gambling. Poor fortune will cause critical misses in combat, among other woes."
 	return null
 
 /mob/living/proc/init_faith()
@@ -71,9 +71,21 @@
 	if(!new_patron)
 		return TRUE
 	if(ispath(new_patron))
-		new_patron = GLOB.patronlist[new_patron]
+		new_patron = GLOB.patronlist[new_patron] || GLOB.preference_patrons[new_patron] // TA EDIT
 	if(!istype(new_patron))
 		return TRUE
+	if(new_patron.mechanical_patron) // TA EDIT START
+		var/datum/patron/actual_patron = GLOB.patronlist[new_patron.mechanical_patron]
+		if(!actual_patron)
+			return FALSE
+		regional_patron = new_patron
+		var/datum/faith/faith = GLOB.preference_faiths[new_patron.associated_faith]
+		if(length(faith?.required_origins))
+			if(!(patron_culture in faith.required_origins))
+				patron_culture = faith.required_origins[1]
+		new_patron = actual_patron
+	else if(regional_patron?.mechanical_patron != new_patron.type)
+		regional_patron = get_regional_patron(new_patron.type, patron_culture) // TA EDIT END
 	if(istype(patron))
 		patron.on_loss(src)
 	patron = new_patron

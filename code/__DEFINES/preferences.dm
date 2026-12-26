@@ -23,6 +23,7 @@
 
 #define TOGGLE_FULLSCREEN		(1<<20)
 #define SCHIZO_VOICE			(1<<21)
+// #define DONATOR_BADGE_HIDDEN	(1<<22) // TA EDIT
 
 #define TOGGLES_DEFAULT (SOUND_ADMINHELP|SOUND_MIDI|SOUND_AMBIENCE|SOUND_LOBBY|SOUND_INSTRUMENTS|SOUND_PRAYERS|TOGGLE_FULLSCREEN)
 
@@ -120,8 +121,8 @@
 
 GLOBAL_LIST_INIT(pronouns_list, list(HE_HIM, SHE_HER, THEY_THEM, IT_ITS))
 
-#define TITLES_M	"Lord / Ser"
-#define TITLES_F	"Lady / Dame"
+#define TITLES_M	"Lord / Ser / Brother / Father"
+#define TITLES_F	"Lady / Dame / Sister / Mother"
 
 GLOBAL_LIST_INIT(titles_list, list(TITLES_M, TITLES_F)) // INSTRUCTIONS FOR DOWNSTREAM: Edit this or sanitize_character will eat them
 

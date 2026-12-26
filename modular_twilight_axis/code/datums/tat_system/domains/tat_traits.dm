@@ -543,7 +543,7 @@
 		TRAIT_CRITICAL_RESISTANCE = list(TAT_TRAIT_MAGE_INITIATE, TAT_TRAIT_DIVINE_INITIATE, TRAIT_DODGEEXPERT, TRAIT_PARRYEXPERT),
 		TAT_TRAIT_WARRIOR_EXPERT = list(TAT_TRAIT_SPELLBLADE, TAT_TRAIT_DIVINE_BOON_2, TAT_TRAIT_MAGE_MINOR_SLOT_1, TAT_TRAIT_MAGE_MAJOR_SLOT, TRAIT_HEAVYARMOR),
 		TAT_TRAIT_WITCH_INITIATE = list(TAT_TRAIT_MAGE_MINOR_SLOT_2, TAT_TRAIT_DIVINE_BOON_3, TAT_TRAIT_WANTED, TRAIT_DODGEEXPERT, TRAIT_PARRYEXPERT, TRAIT_CRITICAL_RESISTANCE, TRAIT_MEDIUMARMOR, TRAIT_HEAVYARMOR),
-		TAT_TRAIT_WARRIOR_MASTER = list(TRAIT_DODGEEXPERT, TRAIT_PARRYEXPERT, TRAIT_CRITICAL_RESISTANCE, TRAIT_MEDIUMARMOR, TRAIT_HEAVYARMOR, TAT_TRAIT_RONIN,TRAIT_FENCERDEXTERITY, TAT_TRAIT_SOUNDBREAKER, TAT_TRAIT_MAGE_INITIATE, TAT_TRAIT_DIVINE_INITIATE),
+		TAT_TRAIT_WARRIOR_MASTER = list(TRAIT_DODGEEXPERT, TRAIT_PARRYEXPERT, TRAIT_CRITICAL_RESISTANCE, TRAIT_MEDIUMARMOR, TRAIT_HEAVYARMOR, TAT_TRAIT_RONIN, TAT_TRAIT_SOUNDBREAKER, TAT_TRAIT_MAGE_INITIATE, TAT_TRAIT_DIVINE_INITIATE),
 		TAT_TRAIT_RANGED_SYNERGY_BOWS = list(TAT_TRAIT_RANGED_SYNERGY_CROSSBOWS, TAT_TRAIT_RANGED_SYNERGY_SLINGS, TAT_TRAIT_RANGED_SYNERGY_FIREARMS),
 		TAT_TRAIT_RANGED_SYNERGY_CROSSBOWS = list(TAT_TRAIT_RANGED_SYNERGY_BOWS, TAT_TRAIT_RANGED_SYNERGY_SLINGS, TAT_TRAIT_RANGED_SYNERGY_FIREARMS),
 		TAT_TRAIT_RANGED_SYNERGY_SLINGS = list(TAT_TRAIT_RANGED_SYNERGY_BOWS, TAT_TRAIT_RANGED_SYNERGY_CROSSBOWS, TAT_TRAIT_RANGED_SYNERGY_FIREARMS),
@@ -553,7 +553,6 @@
 		TAT_TRAIT_BODYBUILDER_SKIN = list(TAT_TRAIT_SAVAGE_SKIN, TAT_TRAIT_SAVAGE_RAGE, TAT_TRAIT_BERSERKER_RAGE),
 		TAT_TRAIT_SAVAGE_RAGE = list(TAT_TRAIT_BERSERKER_RAGE, TAT_TRAIT_BODYBUILDER_SKIN),
 		TRAIT_EASYDISMEMBER = list(TRAIT_HARDDISMEMBER),
-		TRAIT_FENCERDEXTERITY = list(TAT_TRAIT_SAVAGE_SKIN, TAT_TRAIT_BODYBUILDER_SKIN, TAT_TRAIT_WARRIOR_MASTER, TAT_TRAIT_MAGE_INITIATE, TAT_TRAIT_WITCH_INITIATE, TRAIT_NOPAINSTUN, TRAIT_CRITICAL_RESISTANCE),
 		TRAIT_NUDIST = list(TRAIT_SHIRTLESS),
 		TRAIT_SHIRTLESS = list(TRAIT_NUDIST),
 		TRAIT_NUDE_SLEEPER = list(TRAIT_NUDIST, TAT_TRAIT_SAVAGE_SKIN, TAT_TRAIT_BODYBUILDER_SKIN, TRAIT_NOSLEEP),
@@ -845,9 +844,9 @@
 		owner_build?.grant_mind_spell_if_missing(H, /datum/action/cooldown/spell/gravemark)
 	if(has_trait(TAT_TRAIT_DIVINE_BLAST))
 		if(istype(H.patron, /datum/patron/divine))
-			owner_build?.grant_mind_spell_if_missing(H, /datum/action/cooldown/spell/projectile/divine_blast)
+			owner_build?.grant_mind_spell_if_missing(H, /datum/action/cooldown/spell/projectile/divine_bolt)
 		else if(istype(H.patron, /datum/patron/inhumen))
-			owner_build?.grant_mind_spell_if_missing(H, /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
+			owner_build?.grant_mind_spell_if_missing(H, /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 
 /datum/tat_traits/proc/apply_mage_package(mob/living/carbon/human/H)
 	if(!H || !has_trait(TAT_TRAIT_MAGE_INITIATE) || !H.mind)
@@ -1006,7 +1005,7 @@
 			H.mind.AddSpell(new /datum/action/cooldown/spell/gate_of_reckoning)
 		if("Macebearer")
 			H.mind.AddSpell(new /datum/action/cooldown/spell/telegraphed_strike/spellblade/shatter)
-			H.mind.AddSpell(new /datum/action/cooldown/spell/telegraphed_strike/spellblade/tremor)
+			H.mind.AddSpell(new /datum/action/cooldown/spell/telegraphed_strike/spellblade/aftershock)
 			H.mind.AddSpell(new /datum/action/cooldown/spell/charge)
 			H.mind.AddSpell(new /datum/action/cooldown/spell/cataclysm)
 	H.mind.setup_mage_aspects(build_mage_aspects(FALSE))
@@ -1403,7 +1402,7 @@
 	if(!H)
 		return FALSE
 	for(var/trait_id in selected)
-		if(is_repeatable_trait(trait_id))
+		if(is_repeatable_trait(trait_id) || trait_id == TRAIT_FIREARMS_MARKSMAN) // TA EDIT
 			continue
 		switch(trait_id)
 			if(TAT_TRAIT_WARRIOR_EXPERT, TAT_TRAIT_WARRIOR_MASTER, TAT_TRAIT_WEAPON_TRAINING, TAT_TRAIT_SOUNDBREAKER, TAT_TRAIT_RONIN, TAT_TRAIT_RESIDENT, TAT_TRAIT_STEEL_SUPPLIER, TAT_TRAIT_SILVER_SUPPLIER, TAT_TRAIT_BRONZE_SUPPLIER, TAT_TRAIT_LEATHER_SUPPLIER, TAT_TRAIT_MAIL_SUPPLIER, TAT_TRAIT_PLATE_SUPPLIER, TAT_TRAIT_RANGED_SUPPLIER, TAT_TRAIT_RANGED_SYNERGY_BOWS, TAT_TRAIT_RANGED_SYNERGY_CROSSBOWS, TAT_TRAIT_RANGED_SYNERGY_SLINGS, TAT_TRAIT_RANGED_SYNERGY_FIREARMS, TAT_TRAIT_HUNTER_BEATER, TAT_TRAIT_HUNTER_SHOOTER, TAT_TRAIT_SPELLBLADE, TAT_TRAIT_SPELLFIST, TAT_TRAIT_EXPERT_ARMAMENT, TAT_TRAIT_BARDIC_INSPIRATION_T1, TAT_TRAIT_BARDIC_INSPIRATION_T2, TAT_TRAIT_PARTY_LEADER, TAT_TRAIT_BONUS_STAT_POOL, TAT_TRAIT_WANTED, TAT_TRAIT_DIVINE_INITIATE, TAT_TRAIT_DIVINE_BLAST, TAT_TRAIT_MAGE_INITIATE, TAT_TRAIT_WITCH_INITIATE, TAT_TRAIT_CONTRACTOR, TAT_TRAIT_MENTOR, TAT_TRAIT_ARTIFACTS_SUPPLIER, TAT_TRAIT_FIREARMS_SUPPLIER, TAT_TRAIT_TROPHY_BOUNTY, TAT_TRAIT_MASTER_OF_WANDERING, TAT_TRAIT_MASTER_OF_CRAFTING, TAT_TRAIT_STRAYING_SOUL, TAT_TRAIT_HANDICRAFT_APPRENTICE, TAT_TRAIT_STRAYING_SOUL_APPRENTICE, TAT_TRAIT_PLIANT_RENAME, TAT_TRAIT_SAVAGE_SKIN, TAT_TRAIT_BODYBUILDER_SKIN, TAT_TRAIT_SAVAGE_RAGE, TAT_TRAIT_HERETIC, TAT_TRAIT_BERSERKER_RAGE, TAT_TRAIT_LOOTRAT, TRAIT_SHIRTLESS, TAT_TRAIT_LOOTRAT_2, TAT_TRAIT_ACCURSED, TAT_TRAIT_POLYGLOT)
@@ -1889,7 +1888,7 @@
 						hair_choice.customize_feature(new_hair, H, null, hair_entry)
 						head.remove_bodypart_feature(current_hair)
 						head.add_bodypart_feature(new_hair)
-						H.update_hair()
+						H.rebuild_obscured_flags()
 						should_update = TRUE
 
 		if("Hair Primary Color")
@@ -1914,7 +1913,7 @@
 						head.add_bodypart_feature(new_hair)
 						H.dna.species.handle_body(H)
 						H.update_body()
-						H.update_hair()
+						H.rebuild_obscured_flags()
 						H.update_body_parts()
 						should_update = TRUE
 
@@ -2085,7 +2084,7 @@
 						facial_choice.customize_feature(new_facial, H, null, facial_entry)
 						head.remove_bodypart_feature(current_facial)
 						head.add_bodypart_feature(new_facial)
-						H.update_hair()
+						H.rebuild_obscured_flags()
 						should_update = TRUE
 
 		if("Accessory")
@@ -2574,7 +2573,7 @@
 				should_update = TRUE
 
 	if(should_update)
-		H.update_hair()
+		H.rebuild_obscured_flags()
 		H.update_body()
 		H.update_body_parts()
 		erp_mark_actor_organs_dirty(H)

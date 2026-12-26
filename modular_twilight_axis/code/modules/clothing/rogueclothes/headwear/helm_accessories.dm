@@ -1,4 +1,5 @@
 /obj/item/clothing/head/roguetown/onhelm
+	abstract_type = /obj/item/clothing/head/roguetown/onhelm
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_HIP|ITEM_SLOT_MASK
 	flags_inv = HIDEEARS
 
@@ -314,3 +315,29 @@
 	verbage_simple = "sew"
 	verbage = "sews"
 	craftdiff = 3
+
+/datum/class_choice/ta_helm_decor
+	name = "Helm Decoration"
+	slot = "mask"
+	options = list(
+		"None",
+		"Horns" = /obj/item/clothing/head/roguetown/onhelm/tw_d_horns,
+		"Howers" = /obj/item/clothing/head/roguetown/onhelm/tw_d_castle_red,
+		"Afreet" = /obj/item/clothing/head/roguetown/onhelm/tw_d_efreet,
+		"Sun" = /obj/item/clothing/head/roguetown/onhelm/tw_d_sun,
+		"Astrata" = /obj/item/clothing/head/roguetown/onhelm/tw_d_peace,
+		"Graggar" = /obj/item/clothing/head/roguetown/onhelm/tw_d_graggar,
+		"Feathers" = /obj/item/clothing/head/roguetown/onhelm/tw_d_feathers,
+		"Lion" = /obj/item/clothing/head/roguetown/onhelm/tw_d_lion,
+		"Dragon" = /obj/item/clothing/head/roguetown/onhelm/tw_d_dragon_red,
+		"Swan" = /obj/item/clothing/head/roguetown/onhelm/tw_d_swan,
+		"Le Fishe" = /obj/item/clothing/head/roguetown/onhelm/tw_d_fish,
+		"Mighty Windmill" = /obj/item/clothing/head/roguetown/onhelm/tw_d_windmill,
+		"Oathkeeper" = /obj/item/clothing/head/roguetown/onhelm/tw_d_oathtaker,
+		"Skull" = /obj/item/clothing/head/roguetown/onhelm/tw_d_skull,
+	)
+
+/datum/class_choice/ta_helm_decor/knight/New()
+	..()
+	options = options.Copy()
+	options -= "Graggar"

@@ -151,8 +151,36 @@
 		var/prefix = split_token["prefix"]
 		var/postfix = split_token["postfix"]
 
+		var/matched_hyphenated_phrase = FALSE
+		var/skip_accent_modifications = FALSE
+		if(accent_list["match_hyphenated_phrases"] && i < total_tokens && length_char(split_token["mainpart"]) && !length_char(postfix))
+			var/phrase = split_token["mainpart"]
+			var/matched_phrase
+			var/matched_phrase_text
+			var/matched_postfix
+			var/matched_words = 0
+			for(var/j = 1; j <= 2 && i + j <= total_tokens; j++)
+				var/list/next_token = split_token_affixes(tokens[i + j])
+				if(!length_char(next_token["mainpart"]) || length_char(next_token["prefix"]))
+					break
+				phrase += "-" + next_token["mainpart"]
+				var/matching_phrase = accent_list["full"][LOWER_TEXT(phrase)]
+				if(matching_phrase)
+					matched_phrase = matching_phrase
+					matched_phrase_text = phrase
+					matched_postfix = next_token["postfix"]
+					matched_words = j
+				if(length_char(next_token["postfix"]))
+					break
+			if(matched_phrase)
+				if(islist(matched_phrase))
+					matched_phrase = pick(matched_phrase)
+				modified_token = prefix + match_case(matched_phrase_text, matched_phrase) + matched_postfix
+				matched_hyphenated_phrase = TRUE
+				i += matched_words
+
 		// multi-words (max 2 words)
-		if(accent_list["multi"])
+		if(!matched_hyphenated_phrase && accent_list["multi"])
 			for(var/j = 1; j <= 2 && (i + j - 1) <= total_tokens; j++)
 				if(j > 1)
 					var/list/next_part = split_token_affixes(tokens[i + j - 1])
@@ -174,7 +202,7 @@
 					break
 
 		// single words
-		if(modified_token == original_word)
+		if(!matched_hyphenated_phrase && modified_token == original_word)
 			var/mainpart = split_token["mainpart"]
 			if(mainpart)
 				var/matching_token = accent_list["full"][LOWER_TEXT(mainpart)] //full word match using dict, lowercase here but ignore case in regex
@@ -185,8 +213,18 @@
 				if(matching_token)
 					var/replacement = match_case(mainpart, matching_token)
 					modified_token = split_token["prefix"] + replacement + split_token["postfix"]
+					if(accent_list["preserve_identity_matches"] && LOWER_TEXT(mainpart) == LOWER_TEXT(matching_token))
+						skip_accent_modifications = TRUE
 
-		modified_token = apply_accent_modifications(modified_token, accent_list)
+		if(!skip_accent_modifications && accent_list["preserve_word_affixes"])
+			var/list/modified_parts = split_token_affixes(modified_token)
+			var/list/word_parts = splittext_char(modified_parts["mainpart"], "-")
+			for(var/part_index = 1; part_index <= length(word_parts); part_index++)
+				if(length_char(word_parts[part_index]))
+					word_parts[part_index] = apply_accent_modifications(word_parts[part_index], accent_list)
+			modified_token = modified_parts["prefix"] + jointext(word_parts, "-") + modified_parts["postfix"]
+		else if(!skip_accent_modifications)
+			modified_token = apply_accent_modifications(modified_token, accent_list)
 		modded_tokens += modified_token
 		i++
 
@@ -222,6 +260,9 @@
 				picked_suffix = pick(accent_suffix)
 			else
 				picked_suffix = accent_suffix
+			if(accent_list["preserve_word_affixes"])
+				var/original_suffix = copytext_char(text, length_char(text) - length_char(suffix) + 1)
+				picked_suffix = match_case(original_suffix, picked_suffix)
 			text = replacetextEx_char(text, regex(suffix + "$", "i"), picked_suffix)
 			break //remove this for potentially more fidelity and marginally less performance
 
@@ -248,6 +289,10 @@
 	var/output = ""
 	var/message_length = length_char(message)
 	var/position = 1
+	var/uppercase_word = FALSE
+	if(message_length > 1 && message == uppertext(message) && message != LOWER_TEXT(message))
+		var/list/token_parts = split_token_affixes(message)
+		uppercase_word = length_char(token_parts["mainpart"]) > 1
 
 	while(position <= message_length)
 		var/match_length = 0
@@ -264,7 +309,7 @@
 
 		if(match_length)
 			var/original_segment = copytext_char(message, position, position + match_length)
-			if(match_length == 1 && original_segment == uppertext(original_segment) && original_segment != LOWER_TEXT(original_segment))
+			if(!uppercase_word && match_length == 1 && original_segment == uppertext(original_segment) && original_segment != LOWER_TEXT(original_segment))
 				output += capitalize(matched_replacement)
 			else
 				output += match_case(original_segment, matched_replacement)

@@ -95,7 +95,7 @@
 				return
 			var/can_anyone_know = FALSE
 			for(var/mob/living/carbon/human/HJ in GLOB.player_list)
-				if(HJ.job == "Steward" || HJ.job == "Grand Duke")
+				if(HJ.job in list("Steward", "Grand Duke", "Sultan", "Vizier")) //TA EDIT
 					can_anyone_know = TRUE
 			if(!can_anyone_know)
 				to_chat(user, span_info("There is no one important for the transaction to flow through."))
@@ -196,6 +196,8 @@
 	throwforce = 10
 	dropshrink = 0.8
 	w_class = WEIGHT_CLASS_NORMAL
+	grid_width = 64		//TA EDIT
+	grid_height = 64	//TA EDIT
 	obj_flags = CAN_BE_HIT
 	var/is_active
 	var/needed_cycles
@@ -255,7 +257,7 @@
 								is_active = FALSE
 								to_chat(H,span_info("<font color ='red'>You feel very drained.</font>"))
 								if(sum)
-									send_ooc_note("A parasite of the Freefolk has siphoned [H.real_name] of [sum] from the Nervemaster's veins.", job = list("Grand Duke", "Steward", "Clerk"))
+									send_ooc_note("A parasite of the Freefolk has siphoned [H.real_name] of [sum] from the Nervemaster's veins.", job = list("Grand Duke", "Steward", "Clerk", "Sultan", "Vizier")) //TA EDIT
 								break
 							sum += coins * 10
 							new /obj/item/roguecoin/gold(T, coins)
@@ -289,7 +291,7 @@
 							if(coins <= 0 || !SStreasury.burn(SStreasury.get_account(H), coins * 10, "Covetous Crown - Freefolk"))
 								is_active = FALSE
 								if(sum)
-									send_ooc_note("A parasite of the Freefolk has siphoned [H.real_name] of [sum] from the Nervemaster's veins.", job = list("Grand Duke", "Steward", "Clerk"))
+									send_ooc_note("A parasite of the Freefolk has siphoned [H.real_name] of [sum] from the Nervemaster's veins.", job = list("Grand Duke", "Steward", "Clerk", "Sultan", "Vizier")) //TA EDIT
 								break
 							sum += coins * 10
 							new /obj/item/roguecoin/gold(T, coins)

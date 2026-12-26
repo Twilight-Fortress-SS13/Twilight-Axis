@@ -25,6 +25,8 @@
 //Deserttown versions
 #define THREAT_REGION_DESERT_NEAR "Al-Ashur Dunes"
 #define THREAT_REGION_DESERT_DEEP "The Deep Dunes"
+#define THREAT_REGION_DESERT_DEEP_WEST "The Deep Western Dunes"
+#define THREAT_REGION_CRIMSON_DUNES "The Crimson Dunes"
 #define THREAT_REGION_AL_ASHUR_OASIS "Al-Ashur Oasis"
 #define THREAT_REGION_AL_ASHUR_CARAVAN_ROAD "Al-Ashur Caravan Road"
 #define THREAT_REGION_AL_ASHUR_SPICE_DUNES "Spice Dunes"
@@ -49,8 +51,8 @@
 #define THREAT_ELITE_PLUS 60	// For mad-touched madman so we can account for their strength w/o nerfing them
 #define THREAT_APEX 70		// Half-drakkyn, ancient dreamfiend
 #define THREAT_LEGENDARY 100 // Drakkyn broodmother
-#define THREAT_CASTER_PREMIUM 10
-#define THREAT_SPELLBLADE_PREMIUM 5
+#define THREAT_CASTER_PREMIUM 15
+#define THREAT_SPELLBLADE_PREMIUM 10
 
 /// Conversion: one "band" in the Noticeboard IC description equals this many threat points.
 #define THREAT_POINTS_PER_BAND 50

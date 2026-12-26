@@ -110,6 +110,8 @@
 	if(charge_slowdown)
 		H.add_movespeed_modifier(MOVESPEED_ID_SPELL_CASTING, TRUE, 100, override = TRUE, multiplicative_slowdown = charge_slowdown)
 	announce_telegraph(H)
+	if(ispath(associated_skill, /datum/skill/magic))
+		H.notify_ranged_windup(windup_time, 0)
 	apply_cast_freeze(H, windup_time)
 	show_cast_effect(H)
 	for(var/i in 1 to iterations)
@@ -269,7 +271,7 @@
 		hit_any = TRUE
 		sweep_hit_count++
 		var/target_zone = H.zone_selected || BODY_ZONE_CHEST
-		if(arcyne_strike(H, L, weapon, dmg, target_zone, blade_class, armor_penetration = strike_armor_pen, spell_name = name, damage_type = strike_damage_type, skip_animation = TRUE, intdamage_mult = strike_intdamage_mult) == ARCYNE_STRIKE_WARDED)
+		if(arcyne_strike(H, L, weapon, dmg, target_zone, blade_class, armor_penetration = get_strike_pen(), spell_name = name, damage_type = strike_damage_type, skip_animation = TRUE, intdamage_mult = strike_intdamage_mult) == ARCYNE_STRIKE_WARDED)
 			continue
 		if(length(hit_sound))
 			playsound(get_turf(L), hit_sound, 100, TRUE)
@@ -323,6 +325,9 @@
 
 /datum/action/cooldown/spell/telegraphed_strike/proc/get_strike_damage()
 	return damage
+
+/datum/action/cooldown/spell/telegraphed_strike/proc/get_strike_pen()
+	return strike_armor_pen
 
 /datum/action/cooldown/spell/telegraphed_strike/proc/on_hit_target(mob/living/H, mob/living/L, facing)
 	return

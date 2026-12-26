@@ -62,12 +62,17 @@
 #define TEST_CREATE_AND_DESTROY 9001
 // BEGIN_INCLUDE
 #include "anchored_mobs.dm"
+#include "arm_rendering.dm"
 #include "bard_music.dm"
 #include "component_tests.dm"
 #include "container_collision.dm"
 #include "craftable_hardset_sellprice.dm"
 #include "create_and_destroy.dm"
 #include "focus_only_tests.dm"
+#include "food_recipe_clashes.dm"
+#include "icon_state.dm"
+#include "icon_state_known_missing.dm"
+#include "icons_missing.dm"
 #include "nodupe_salvageresult.dm"
 #include "nodupe_smeltresult.dm"
 #include "reagent_id_typos.dm"

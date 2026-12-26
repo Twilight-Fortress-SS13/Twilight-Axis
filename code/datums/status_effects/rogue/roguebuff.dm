@@ -25,6 +25,17 @@
 			qdel(loser) // Destroy() handles list cleanup + on_remove
 	return ..()
 
+/datum/status_effect/buff/altar_divine_favor
+	id = "altar_divine_favor"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	duration = 10 MINUTES
+	effectedstats = list(STATKEY_WIL = 1, STATKEY_LCK = 1)
+
+/atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	name = "Божественное благоволение" // TA EDIT
+	desc = "Десять приняли мое подношение. Я благословлен." // TA EDIT
+	icon_state = "stressvg"
+
 
 /datum/status_effect/buff/drunk
 	id = "drunk"
@@ -108,7 +119,7 @@
 /atom/movable/screen/alert/status_effect/buff/snackbuff
 	name = "Good Snack"
 	desc = "Better than plain bread. Tasty."
-	icon_state = "foodbuff"
+	icon_state = "snackbuff"
 
 /datum/status_effect/buff/snackbuff/on_apply() //can't stack two snack buffs, it'll keep the highest one
 	. = ..()
@@ -136,7 +147,7 @@
 /atom/movable/screen/alert/status_effect/buff/greatsnackbuff
 	name = "Great Snack!"
 	desc = "Nothing like a great and nutritious snack to help you on that final stretch. I feel invigorated."
-	icon_state = "foodbuff"
+	icon_state = "snackbuff"
 
 /datum/status_effect/buff/greatsnackbuff/on_apply()
 	. = ..()
@@ -215,7 +226,7 @@
 /atom/movable/screen/alert/status_effect/buff/sweet
 	name = "Sweet Embrace"
 	desc = "Sweets are always a sign of good luck, everything goes well when you eat some of them."
-	icon_state = "foodbuff"
+	icon_state = "sweetbuff"
 
 /datum/status_effect/buff/sweet/on_apply()
 	. = ..()
@@ -237,6 +248,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 			owner.add_stress(/datum/stressevent/high)
 
 /datum/status_effect/buff/druqks/on_remove()
@@ -247,6 +260,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 			owner.remove_stress(/datum/stressevent/high)
 
@@ -357,6 +372,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 
 /datum/status_effect/buff/weed/on_remove()
 	if(owner?.client)
@@ -366,6 +383,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 
 	. = ..()
@@ -1329,8 +1348,7 @@
 	owner.adjustCloneLoss(-healing_on_tick, 0)
 
 /obj/effect/temp_visual/flies
-	name = "Flylord's triage"
-	icon_state = "flies"
+	name = "Flylord's Triage"
 	duration = 15
 	plane = GAME_PLANE_UPPER
 	layer = ABOVE_ALL_MOB_LAYER
@@ -1631,7 +1649,7 @@
 	guard_disrupted_swaphand() // TA EDIT - ORIGINAL: guard_disrupted()
 
 /datum/status_effect/buff/clash/proc/apply_cooldown()
-	var/newcd = BASE_RCLICK_CD - owner.get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS)
+	var/newcd = owner.get_rclick_cd(BASE_RCLICK_CD) //TA EDIT
 	if(deflected_spell || HAS_TRAIT(owner, TRAIT_PACIFISM))
 		newcd *= 0.5
 	owner.apply_status_effect(/datum/status_effect/debuff/clashcd, newcd)
@@ -1744,7 +1762,7 @@
 
 	var/protected_zone
 	var/obj/shield_origin
-	var/start_delay = 0.5 SECONDS
+	var/start_delay = 0.6 SECONDS
 	var/is_active = FALSE
 
 	mob_effect_dur = 9999 SECONDS	//It's a toggle, so we'll try to delete this manually when we can.
@@ -1967,7 +1985,7 @@
 
 /datum/status_effect/buff/clash/limbguard/apply_cooldown()
 	owner.apply_status_effect(/datum/status_effect/debuff/specialcd, 60 SECONDS)
-	owner.apply_status_effect(/datum/status_effect/debuff/clashcd)
+	owner.apply_status_effect(/datum/status_effect/debuff/clashcd, owner.get_rclick_cd(BASE_RCLICK_CD, apply_tempo = FALSE)) //TA EDIT
 
 //We don't have a cost to cancelling limbguard, so most of these are overridden.
 //No green regen at all + the initial cost is steep already.
@@ -2455,6 +2473,60 @@
 	REMOVE_TRAIT(owner, TRAIT_GRABIMMUNE, TRAIT_STATUS_EFFECT)
 	. = ..()
 
+/atom/movable/screen/alert/status_effect/buff/trackless
+	name = "Trackless"
+	desc = "I will leave no tracks."
+	icon = 'icons/mob/actions/gnollmiracles.dmi'
+	icon_state = "stalk"
+
+/datum/status_effect/buff/trackless
+	id = "trackless"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/trackless
+	duration = GNOLL_TRACKLESS_DURATION
+
+/datum/status_effect/buff/trackless/on_apply()
+	ADD_TRAIT(owner, TRAIT_TRACKLESS, TRAIT_STATUS_EFFECT)
+	. = ..()
+
+/datum/status_effect/buff/trackless/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_TRACKLESS, TRAIT_STATUS_EFFECT)
+	to_chat(owner, span_notice("My footsteps can be tracked again."))
+	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/relentless
+	name = "Relentless"
+	desc = "I will not be slowed down by ordinary wounds."
+	icon = 'icons/mob/actions/graggarmiracles.dmi'
+	icon_state = "vicious_roar"
+
+/datum/status_effect/buff/relentless
+	id = "relentless"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/relentless
+	duration = GNOLL_RELENTLESS_DURATION
+
+/datum/status_effect/buff/relentless/on_apply()
+	ADD_TRAIT(owner, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_STATUS_EFFECT)
+	owner.updatehealth()
+	. = ..()
+
+/datum/status_effect/buff/relentless/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_STATUS_EFFECT)
+	owner.updatehealth()
+	to_chat(owner, span_notice("Ordinary wounds slow me again."))
+	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/pack_tactics
+	name = "Pack Tactics"
+	desc = "Together in a pack, we stands stronger."
+	icon = 'icons/mob/actions/graggarmiracles.dmi'
+	icon_state = "vicious_roar"
+
+/datum/status_effect/buff/pack_tactics
+	id = "pack_tactics"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/pack_tactics
+	effectedstats = list(STATKEY_STR = 1)
+	duration = GNOLL_PACK_TACTICS_DURATION
+
 /atom/movable/screen/alert/status_effect/buff/phase
 	name = "Phase"
 	desc = "I'm slipping between the realms!"
@@ -2576,6 +2648,41 @@
 /datum/status_effect/buff/journey_end_final/on_remove()
 	. = ..()
 	to_chat(owner, span_warning("Not yet, not here... your search continues."))
+
+// TA EDIT START - escalating buffs on bleed out tied to TRAIT_HAROFENGI
+/atom/movable/screen/alert/status_effect/buff/harofengi_t1
+	name = "Harðfengi smoulders"
+	desc = "Stay your ground!"
+	icon_state = "buff"
+
+/atom/movable/screen/alert/status_effect/buff/harofengi_t2
+	name = "Harðfengi surges"
+	desc = "Face the storm!"
+	icon_state = "buff"
+
+/atom/movable/screen/alert/status_effect/buff/harofengi_t3
+	name = "Harðfengi ascendant"
+	desc = "BRING THEM DOWN!"
+	icon_state = "buff"
+
+/datum/status_effect/buff/harofengi_t1
+	id = "harofengi_t1"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/harofengi_t1
+	effectedstats = list(STATKEY_CON = 3, STATKEY_WIL = 1)
+	duration = -1
+
+/datum/status_effect/buff/harofengi_t2
+	id = "harofengi_t2"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/harofengi_t2
+	effectedstats = list(STATKEY_STR = 1, STATKEY_SPD = 2, STATKEY_CON = 4)
+	duration = -1
+
+/datum/status_effect/buff/harofengi_t3
+	id = "harofengi_t3"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/harofengi_t3
+	effectedstats = list(STATKEY_STR = 4, STATKEY_SPD = 5, STATKEY_CON = 6)
+	duration = -1
+// TA EDIT END
 
 /datum/status_effect/buff/stagehands_silence
 	id = "Stagehand"

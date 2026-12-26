@@ -152,7 +152,7 @@ GLOBAL_LIST_INIT(stone_personality_descs, list(
 	. += span_info("Sharpening a bladed weapon will permanently remove a very small amount of its maximum sharpness, with each pass. This can be avoided by sharpening it at a blacksmith's grindstone.")
 	. += span_info("Left-clicking a stone with a chisel will turn it into a stone block, which can be used for masonry and construction.")
 	. += span_info("Stones can be 'slapcrafted' into new items by left-clicking them with certain tools and materials. 'Slapcrafted' items don't require a Crafting skill to make.")
-	. += span_info("'Slapcrafts' for stones include tools and pots.")
+	. += span_info("'Slapcrafted' recipes for stones include tools and pots.")
 
 /obj/item/natural/stone/Initialize(mapload)
 	. = ..()
@@ -188,7 +188,7 @@ GLOBAL_LIST_INIT(stone_personality_descs, list(
 	w_class = WEIGHT_CLASS_TINY
 	experimental_inhand = FALSE
 	mill_result = /obj/item/reagent_containers/powder/mineral
-	possible_item_intents = list(/datum/intent/hit, /datum/intent/mace/smash/wood/stone, /datum/intent/dagger/cut)
+	possible_item_intents = list(/datum/intent/hit, /datum/intent/mace/smash/stone, /datum/intent/dagger/cut)
 	sharpening_factor = 21
 	spark_chance = 80
 
@@ -234,8 +234,8 @@ GLOBAL_LIST_INIT(stone_personality_descs, list(
 	var/bonus_force = 0 // Total bonus force the rock will be getting
 	var/list/given_intent_list = list(/datum/intent/hit) // By default you get this at least
 	var/list/extra_intent_list = list() // List of intents that we can possibly give it by the end of this
-	var/list/blunt_intents = list(/datum/intent/mace/strike/wood, /datum/intent/mace/smash/wood/stone)
-	var/list/sharp_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop)
+	var/list/blunt_intents = list(/datum/intent/mace/strike/stone, /datum/intent/mace/smash/stone)
+	var/list/sharp_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop) // TA EDIT
 
 	var/bluntness_rating = rand(0,10)
 	var/sharpness_rating = rand(0,10)
@@ -413,18 +413,19 @@ GLOBAL_LIST_INIT(stone_personality_descs, list(
 
 /obj/item/natural/rock/Crossed(mob/living/L)
 	if(istype(L) && !L.throwing)
-		var/mob/living/simple_animal/mount // TA EDIT START
+		var/mob/living/simple_animal/mount = L.buckled // TA EDIT START
+		if(istype(mount) && mount.get_riding_datum())
+			return ..()
 		if(istype(L, /mob/living/simple_animal))
 			mount = L
-		else if(istype(L.buckled, /mob/living/simple_animal))
-			mount = L.buckled
-		var/running = L.m_intent == MOVE_INTENT_RUN
-		if(!running && mount?.has_buckled_mobs())
-			var/mob/living/driver = mount.buckled_mobs[1]
-			running = driver?.m_intent == MOVE_INTENT_RUN
-		if(mount?.mount_initialized && running)
-			mount.mount_stumble()
-			return ..() // TA EDIT END
+			var/datum/component/riding/riding_datum = mount.get_riding_datum()
+			if(riding_datum && mount.has_buckled_mobs())
+				if(riding_datum.driver?.m_intent == MOVE_INTENT_RUN)
+					mount.mount_stumble()
+				return ..()
+			if(mount.mount_initialized && L.m_intent == MOVE_INTENT_RUN)
+				mount.mount_stumble()
+				return ..() // TA EDIT END
 		if(L.m_intent == MOVE_INTENT_RUN)
 			L.visible_message(span_warning("[L] trips over the boulder!"),span_warning("I trip over the boulder!"))
 			L.Knockdown(10)
@@ -659,6 +660,7 @@ BECAUSE this is a dungeon reward, and you're SUPPOSED to get SOMETHING, they've 
 	icon1step = 3
 	icon2 = "stoneblockbundle3"
 	icon2step = 4
+	resistance_flags = NONE // no flammable
 
 /obj/structure/roguerock/attackby(obj/item/W, mob/living/user, params)
 	. = ..()

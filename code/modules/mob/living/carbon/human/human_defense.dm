@@ -51,10 +51,10 @@
 			else
 				if(armor_penetration == protection)
 					consume_debuff = FALSE
-					intdamage = damage * PEN_PASSTHROUGH_PROJ_EQUAL
+					intdamage = damage * (1 - PEN_PASSTHROUGH_PROJ_EQUAL) // TA EDIT
 				if(armor_penetration > protection)
 					consume_debuff = FALSE
-					intdamage = damage * PEN_PASSTHROUGH_PROJ_MORE
+					intdamage = damage * (1 - PEN_PASSTHROUGH_PROJ_MORE) // TA EDIT
 
 			if(intdamfactor != 1)
 				intdamage *= intdamfactor
@@ -289,7 +289,7 @@
 	//Thrown item deflection -- this RETURNS if successful!
 	var/obj/item/W = get_active_held_item()
 	if(!blocked && I && cmode && mind)
-		if(W && get_dir(src, AM) == turn(get_dir(AM, src), 180))	//We are directly facing the thrown item.
+		if(W && !is_blind(src) && can_see_cone(I.thrownby))
 			var/diceroll = (get_wskill(W)) * 10
 			if(projectile_parry_timer > world.time)
 				diceroll *= 2
@@ -534,7 +534,6 @@
 		if(head_clothes)
 			if(!(head_clothes.resistance_flags & UNACIDABLE))
 				head_clothes.acid_act(acidpwr, acid_volume)
-				update_inv_glasses()
 				update_inv_wear_mask()
 				update_inv_neck()
 				update_inv_head()
@@ -557,7 +556,6 @@
 		if(chest_clothes)
 			if(!(chest_clothes.resistance_flags & UNACIDABLE))
 				chest_clothes.acid_act(acidpwr, acid_volume)
-				update_inv_w_uniform()
 				update_inv_wear_suit()
 			else
 				to_chat(src, span_notice("My [chest_clothes.name] protects my body from the acid!"))
@@ -589,7 +587,6 @@
 			if(!(arm_clothes.resistance_flags & UNACIDABLE))
 				arm_clothes.acid_act(acidpwr, acid_volume)
 				update_inv_gloves()
-				update_inv_w_uniform()
 				update_inv_wear_suit()
 			else
 				to_chat(src, span_notice("My [arm_clothes.name] protects my arms and hands from the acid!"))
@@ -615,7 +612,6 @@
 			if(!(leg_clothes.resistance_flags & UNACIDABLE))
 				leg_clothes.acid_act(acidpwr, acid_volume)
 				update_inv_shoes()
-				update_inv_w_uniform()
 				update_inv_wear_suit()
 			else
 				to_chat(src, span_notice("My [leg_clothes.name] protects my legs and feet from the acid!"))
@@ -638,7 +634,7 @@
 				emote("scream")
 				facial_hairstyle = "Shaved"
 				hairstyle = "Bald"
-				update_hair()
+				rebuild_obscured_flags()
 				ADD_TRAIT(src, TRAIT_DISFIGURED, TRAIT_GENERIC)
 
 		update_damage_overlays()

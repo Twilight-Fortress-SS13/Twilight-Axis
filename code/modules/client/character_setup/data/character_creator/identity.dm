@@ -2,6 +2,7 @@
 	var/list/data = list(
 		"species_base_name" = pref_species.base_name,
 		"species_sub_name" = pref_species.sub_name,
+		"race_title" = length(pref_species.race_titles) ? (race_title || "None") : null,
 		"species_check" = spec_check(user),
 		"race_bonus" = null,
 
@@ -82,10 +83,12 @@
 		selected_patron = GLOB.patronlist[default_patron]
 
 	if(selected_patron)
-		var/datum/faith/selected_faith = GLOB.faithlist[selected_patron.associated_faith]
+		validate_regional_patron()
+		var/datum/patron/display_patron = get_display_patron()
+		var/datum/faith/selected_faith = GLOB.preference_faiths[display_patron.associated_faith] || GLOB.faithlist[display_patron.associated_faith]
 		if(selected_faith)
 			data["selected_faith"] = selected_faith.name
-		data["selected_patron"] = selected_patron.name // TA EDIT END
+		data["selected_patron"] = display_patron.name // TA EDIT END
 
 
 	var/list/toggles_data = list()

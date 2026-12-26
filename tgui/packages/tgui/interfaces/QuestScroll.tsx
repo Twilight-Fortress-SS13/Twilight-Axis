@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { Button } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { BeastWrit } from './QuestScroll/BeastWrit';
@@ -15,6 +17,7 @@ import {
   RetrievalProgressLine,
   WhisperLine,
 } from './QuestScroll/Marginalia';
+import { PurgeWrit } from './QuestScroll/PurgeWrit';
 import { RecoveryWrit } from './QuestScroll/RecoveryWrit';
 import {
   COMMISSION_SEAL,
@@ -38,6 +41,7 @@ import {
   parchment,
   titleHint,
   WRIT_TYPE_CARRIAGE,
+  WRIT_TYPE_PURGE,
   WRIT_TYPE_RECOVERY,
   WRIT_TYPE_TOWNER,
   writBody,
@@ -102,6 +106,7 @@ type MarginaliaSectionProps = {
 const MarginaliaSection = (props: MarginaliaSectionProps) => {
   const { data, showProgress, hasWhisper, hasBlockadeTimer, hasHuntTimer } =
     props;
+  const { act } = useBackend();
   return (
     <Marginalia>
       {hasWhisper && (
@@ -132,6 +137,11 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
           seconds={data.blockade_timer_seconds ?? 0}
         />
       )}
+      {hasBlockadeTimer && !!data.blockade_can_call_wave && (
+        <div style={marginaliaLine}>
+          <Button onClick={() => act('call_wave')}>Provoke the next group of enemies</Button>
+        </div>
+      )}
       {hasHuntTimer && (
         <BlockadeTimer
           label={data.hunt_timer_label || ''}
@@ -140,7 +150,7 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
       )}
       {!!data.blockade_armed && !data.blockade_timer_label && (
         <div style={marginaliaLine}>
-          <i>Travel to the blockade, waves arrives on arrival.</i>
+          <i>Travel to the blockade. The first wave begins when you arrive.</i>
         </div>
       )}
       {(!!data.armed || !!data.blockade_armed) && !data.complete && (
@@ -148,6 +158,13 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
           <i>
             Fellows who are not within two screens of you when the contract starts does not count toward its final scaling.
           </i>
+        </div>
+      )}
+      {!!data.can_refresh_roster && (
+        <div style={marginaliaLine}>
+          <Button onClick={() => act('refresh_roster')}>
+            Count my current fellowship
+          </Button>
         </div>
       )}
       {!!data.is_towner && !data.complete && (
@@ -231,6 +248,15 @@ const WRIT_TYPE_RENDERERS: Record<string, WritRenderer> = {
       deliveryItem={props.data.delivery_item}
       {...rewardPropsOf(props)}
       {...sealPropsOf(props)}
+    />
+  ),
+  [WRIT_TYPE_PURGE]: (props) => (
+    <PurgeWrit
+      realm={props.realm}
+      named={props.data.named_target}
+      patron={props.data.faction_patron}
+      crimes={props.crimes}
+      {...factionGroupPropsOf(props)}
     />
   ),
   [WRIT_TYPE_TOWNER]: (props) => (
@@ -370,6 +396,7 @@ export const QuestScroll = () => {
     hasHuntTimer ||
     !!data.blockade_armed ||
     !!data.armed ||
+    !!data.can_refresh_roster ||
     hasTownerSeal;
   const hasSealBanners = !!(data.shows_commission_seal || data.levy_exempt);
 
@@ -397,9 +424,10 @@ export const QuestScroll = () => {
             />
           )}
 
-          {!!data.veteran && (
+          {!!data.proclaimed && (
             <div style={{ textAlign: 'center', fontStyle: 'italic' }}>
-              Veteran contract: threat increased by {data.veteran_threat_pct}%.
+              Proclaimed contract: threat increased by{' '}
+              {data.proclamation_threat_pct}%.
             </div>
           )}
 
@@ -491,6 +519,20 @@ export const QuestScroll = () => {
               }}
             >
               The matter lies within {data.target_region}.
+            </div>
+          )}
+
+          {!!data.blockade_triumph_note && (
+            <div
+              style={{
+                textAlign: 'center',
+                fontStyle: 'italic',
+                fontSize: '0.88em',
+                color: 'hsl(30, 35%, 40%)',
+                marginTop: '6px',
+              }}
+            >
+              {data.blockade_triumph_note}
             </div>
           )}
         </div>

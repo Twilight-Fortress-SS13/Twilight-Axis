@@ -1,6 +1,7 @@
 //** ARCHETYPES **//
 
 /datum/npc_archetype/searaider
+	tactics = NPC_TACTICS_BASIC
 	name = "Sea Raider"
 	stat_modifiers = list("perception" = -2, "strength" = 1)
 	job = "Sea Raider"
@@ -41,14 +42,6 @@
 	)
 	ai_controller = /datum/ai_controller/human_npc/archer
 
-/datum/npc_archetype/searaider/archer/scarce
-	name = "Sea Raider Archer (Scarce Arrows)"
-	loadouts = list(
-		/datum/npc_loadout/armor/medium/scavenged/archer,
-		/datum/npc_loadout/kit/searaider_flavor/archer,
-		/datum/npc_loadout/weapon/searaider_bow/scarce,
-	)
-
 /datum/npc_archetype/searaider/archer/reaver
 	name = "Sea Raider Archer (Reaver Arrows)"
 	loadouts = list(
@@ -72,6 +65,38 @@
 		/datum/npc_loadout/kit/searaider_flavor/huscarl,
 		/datum/npc_loadout/armor/heavy/iron_chain/scale,
 		/datum/npc_loadout/weapon/searaider_greatsword,
+	)
+
+/datum/npc_archetype/searaider/berserker
+	name = "Sea Raider Berserker"
+	job = "Sea Raider Berserker"
+	tactics = NPC_TACTICS_ELITE
+	threat_point = THREAT_ELITE
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 3, "constitution" = 2, "willpower" = 1, "intelligence" = -2)
+	player_statpack = /datum/statpack/physical/trained
+	armor_training = ARMOR_CLASS_LIGHT
+	magic = null
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	ai_controller = /datum/ai_controller/human_npc/melee/abilities
+	traits = list(
+		TRAIT_BADTRAINER,
+		TRAIT_RAGE,
+		TRAIT_STEELHEARTED,
+		TRAIT_NOPAINSTUN,
+		TRAIT_IGNOREDAMAGESLOWDOWN,
+		TRAIT_BLOOD_RESISTANCE,
+	)
+	skills = list(
+		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
+	)
+	loadouts = list(
+		/datum/npc_loadout/kit/searaider_flavor,
+		/datum/npc_loadout/kit/searaider_berserker,
+		/datum/npc_loadout/weapon/searaider_berserker,
+		/datum/npc_loadout/kit/outlaw_satchel,
 	)
 
 /datum/npc_archetype/searaider/shaman
@@ -131,7 +156,9 @@
 /datum/npc_body/northern_commoner/searaider
 	male_name_file = "strings/rt/names/human/vikingm.txt"
 	female_name_file = "strings/rt/names/human/vikingf.txt"
-	aggro_lines_file = "strings/rt/searaideraggrolines.txt"
+	male_epithet_file = "strings/rt/names/human/vikingepithetm.txt"
+	female_epithet_file = "strings/rt/names/human/vikingepithetf.txt"
+	voice = /datum/npc_voice/sea_raider
 	voicepack_chance = 100
 	voicepacks = list(
 		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
@@ -183,6 +210,16 @@
 	shoes = /obj/item/clothing/shoes/roguetown/boots/maille/iron
 	cloak = /obj/item/clothing/cloak/raincloak/furcloak/brown
 
+/datum/npc_loadout/kit/searaider_berserker
+	spells = list(/datum/action/cooldown/spell/rage)
+	head = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
+	gloves = /obj/item/clothing/gloves/roguetown/leather
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
+	shoes = /obj/item/clothing/shoes/roguetown/boots/furlinedboots
+
 /datum/npc_loadout/kit/searaider_shaman
 	miracle_tier = CLERIC_T2
 	traits = list(TRAIT_CIVILIZEDBARBARIAN, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_NOPAINSTUN)
@@ -205,8 +242,7 @@
 		/obj/item/clothing/head/roguetown/helmet/leather = 40,
 	)
 	weapons = list(
-		list(/obj/item/rogueweapon/handclaw),
-		list(/obj/item/rogueweapon/handclaw/ironclaw),
+		list(/obj/item/rogueweapon/katar/bronze),
 		list(/obj/item/rogueweapon/handclaw/ironclaw/blunt),
 	)
 
@@ -231,11 +267,15 @@
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
 	backl = /obj/item/quiver/npc
 
-/datum/npc_loadout/weapon/searaider_bow/scarce
-	backl = /obj/item/quiver/arrows/scarce
-
 /datum/npc_loadout/weapon/searaider_bow/reaver
 	backl = /obj/item/quiver/randomfill/reaver
 
 /datum/npc_loadout/weapon/searaider_greatsword
 	r_hand = /obj/item/rogueweapon/greatsword/iron
+
+/datum/npc_loadout/weapon/searaider_berserker
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
+	weapons = list(
+		list(/obj/item/rogueweapon/greataxe/steel),
+		list(/obj/item/rogueweapon/greatsword),
+	)

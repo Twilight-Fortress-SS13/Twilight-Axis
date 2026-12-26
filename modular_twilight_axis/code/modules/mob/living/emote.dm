@@ -144,7 +144,7 @@ GLOBAL_LIST_INIT(zone_translations, list(
 
 /datum/emote/living/lick
 	key_third_person = "облизывает"
-	message = "облизывает."
+	message = "облизывается."
 	message_param = "облизывает %t."
 
 /datum/emote/living/spit
@@ -182,31 +182,31 @@ GLOBAL_LIST_INIT(zone_translations, list(
 		else if(H.zone_selected == BODY_ZONE_PRECISE_L_HAND || H.zone_selected == BODY_ZONE_PRECISE_R_HAND)
 			message_param = "шлепает по руке %t."
 		else if(H.zone_selected == BODY_ZONE_CHEST)
-			message_param = "шлепает грудь %t."
+			message_param = "шлепает %t по груди."
 	..()
 
 /datum/emote/living/pinch
-	message_param = "щипает %t."
+	message_param = "щиплет %t."
 
 /datum/emote/living/pinch/run_emote(mob/user, params, type_override, intentional)
 	message_param = initial(message_param)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		if(H.zone_selected == BODY_ZONE_HEAD)
-			message_param = "щипает %t за щеку."
+			message_param = "щиплет %t за щеку."
 		else if(H.zone_selected == BODY_ZONE_PRECISE_L_HAND || H.zone_selected == BODY_ZONE_PRECISE_R_HAND)
-			message_param = "щипает %t за руку."
+			message_param = "щиплет %t за руку."
 		else if(H.zone_selected == BODY_ZONE_CHEST)
-			message_param = "щипает грудь %t."
+			message_param = "щиплет %t за грудь."
 		else
 			var/ru_zone_selected = GLOB.zone_translations[user.zone_selected]
-			message_param = "щипает %t за [ru_zone_selected]."
+			message_param = "щиплет %t за [ru_zone_selected]."
 	..()
 
 /datum/emote/living/laugh
 	key_third_person = "смеется"
 	message = "смеется."
-	message_mime = "бесшумно смеется."
+	message_mime = "беззвучно смеется!"
 	message_muffled = "приглушенно смеется."
 
 /datum/emote/living/look
@@ -265,6 +265,16 @@ GLOBAL_LIST_INIT(zone_translations, list(
 	message = "привлекает внимание свистом!"
 	message_muffled = "издает приглушенный звук."
 
+/datum/emote/living/wwhistle
+	key_third_person = "присвистывает!"
+	message = "одобрительно присвистывает!"
+	message_muffled = "издает приглушенный звук."
+
+/datum/emote/living/iwhistle
+	key_third_person = "присвистывает."
+	message = "изумлённо присвистывает."
+	message_muffled = "издает приглушенный звук."
+
 /datum/emote/living/scowl
 	key_third_person = "смотрит исподлобья"
 	message = "смотрит исподлобья."
@@ -290,7 +300,7 @@ GLOBAL_LIST_INIT(zone_translations, list(
 /datum/emote/living/sigh
 	key_third_person = "вздыхает"
 	message = "вздыхает."
-	message_muffled = "делает приглушенный вздох."
+	message_muffled = "приглушенно вздыхает."
 
 /datum/emote/living/whistle
 	key_third_person = "насвистывает"
@@ -421,7 +431,7 @@ GLOBAL_LIST_INIT(zone_translations, list(
 /datum/emote/living/whimper
 	key_third_person = "хнычет"
 	message = "хнычет."
-	message_mime = "хнычет."
+	message_mime = "страдальчески кривится."
 	message_muffled = "приглушённо хнычет."
 
 /datum/emote/living/wsmile
@@ -515,6 +525,44 @@ GLOBAL_LIST_INIT(zone_translations, list(
 
 	emote("moan", intentional = TRUE)
 
+/datum/emote/living/cpurr
+	key = "cpurr"
+	key_third_person = "мурчит!"
+	message = "мурчит!"
+	emote_type = EMOTE_AUDIBLE | EMOTE_VISIBLE
+	message_muffled = "издает приглушенный звук!"
+	vary = TRUE
+	show_runechat = FALSE
+	is_animal = TRUE
+
+/mob/living/carbon/human/proc/emote_cpurr()
+	set name = TA_EMOTE_NAME_EMOTE_CPURR
+	set category = "Emotes.Wildtongue"
+	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
+	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
+		to_chat(src, span_warning("Your tongue doesn't do that"))
+		return
+	emote("cpurr", intentional = TRUE, animal = TRUE)
+
+/datum/emote/living/lmeow
+	key = "lmeow"
+	key_third_person = "громко мяукает!"
+	message = "громко мяукает!"
+	emote_type = EMOTE_AUDIBLE | EMOTE_VISIBLE
+	message_muffled = "издает приглушенный звук!"
+	vary = TRUE
+	show_runechat = FALSE
+	is_animal = TRUE
+
+/mob/living/carbon/human/proc/emote_lmeow()
+	set name = TA_EMOTE_NAME_EMOTE_LMEOW
+	set category = "Emotes.Wildtongue"
+	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
+	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
+		to_chat(src, span_warning("Your tongue doesn't do that"))
+		return
+	emote("lmeow", intentional = TRUE, animal = TRUE)
+
 /datum/emote/living/pat
 	key = "pat"
 	key_third_person = "гладит по голове"
@@ -537,13 +585,14 @@ GLOBAL_LIST_INIT(zone_translations, list(
 		playsound(target.loc, 'sound/vo/hug.ogg', 100, FALSE, -1)
 
 /datum/emote/living/vomit
-	message = "рвёт!"
+	message = "блюёт!"
 
 /datum/emote/living/cough
 	message_muffled = "приглушённо кашляет."
 
 /datum/emote/living/deathgasp
 	message = "испускает последний вздох."
+	message_simple = "обмякает."
 
 /datum/emote/living/giggle
 	message_mime = "беззвучно хихикает!"

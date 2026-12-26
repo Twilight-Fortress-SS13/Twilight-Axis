@@ -40,6 +40,7 @@
 			burn_power = 0
 			return
 	new /obj/effect/hotspot(src, null, maxlevel)
+	return TRUE
 
 /turf/proc/quench(hold)
 	var/obj/effect/hotspot/H = locate() in src
@@ -202,7 +203,7 @@
 			qdel(src)
 		return
 
-	var/wet = SSParticleWeather.runningWeather?.running && SSParticleWeather.runningWeather.target_trait == PARTICLEWEATHER_RAIN && location.outdoor_effect && !location.outdoor_effect.weatherproof
+	var/wet = SSweather.runningWeather?.running && SSweather.runningWeather.target_trait == WEATHER_RAIN && location.outdoor_effect && !location.outdoor_effect.weatherproof
 	fuel -= (wet ? firelevel * 2 : firelevel) * FIRE_STEP * BURN_RATE
 	if(fuel <= 0)
 		qdel(src)
@@ -216,7 +217,7 @@
 			return
 		var/turf/hole = location.ScrapeAway(flags = CHANGETURF_INHERIT_AIR)
 		if(!istype(hole, /turf/open/transparent/openspace))
-			hole.add_atom_colour(CHAR_TINT, FIXED_COLOUR_PRIORITY)
+			hole?.add_atom_colour(CHAR_TINT, FIXED_COLOUR_PRIORITY)
 			return
 		for(var/atom/movable/AM in hole)
 			hole.zFall(AM)

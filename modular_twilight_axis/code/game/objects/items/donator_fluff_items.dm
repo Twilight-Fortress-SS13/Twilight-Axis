@@ -98,10 +98,15 @@
 	desc = "A ritual-acquired sash of purple cloth, lined with gold. Seemingly protects the gut, too."
 	icon_state = "zydras_iconosash"
 	item_state = "zydras_iconosash"
-	sleevetype = "zydras_iconosash"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi' //No sleeves
+	sleevetype = null
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = null
+
+/obj/item/clothing/suit/roguetown/shirt/apothshirt/donator
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/donor_sleeves_armor.dmi'
 
 //Imony donator item - zybantian acolyte robes
 /obj/item/clothing/suit/roguetown/shirt/robe/noc/stargazer
@@ -1631,3 +1636,53 @@
 	sleevetype = null
 	boobed = FALSE
 
+/obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow
+	name = "scourge barbute"
+	desc = "This helmet is a reluctant concession to the reality of modern warfare. No self-respecting Dark Elf would ever wear this into battle unless absolutely necessary. Naturally, it is usually donned by Drow males."
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	icon_state = "shadowbarbute"
+	item_state = "shadowbarbute"
+	smeltresult = /obj/item/ingot/drow
+	adjustable = CAN_CADJUST
+	material_category = ARMOR_MAT_PLATE
+	toggle_icon_state = TRUE
+	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDESNOUT
+
+/obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/adjustable_clothing, (HEAD|EARS|HAIR), (HIDEEARS|HIDEHAIR), null, 'sound/items/visor.ogg', null, UPD_HEAD)
+
+/obj/item/clothing/head/roguetown/helmet/heavy/twilight_drow/volf
+	name = "razormaw helm"
+	desc = "As if facing a Dark Elf raider was not intimidating enough by itself, this helmet, designed to resemble the head of a giant lizard hailing from the Underdark, is meant to invoke primal terror in men and creechers alike."
+	icon_state = "shadowvolf"
+	item_state = "shadowvolf"
+
+/obj/item/rogueweapon/greatsword/grenz/flamberge/relevement
+	name = "\"Relevement\""
+	desc = "A flame-bladed sword of the Underdark, carried on both sides of its feud wars."
+	icon = 'modular_twilight_axis/icons/obj/items/donor_weapons_64.dmi'
+	icon_state = "drowflamberge"
+	item_state = "drowflamberge"
+
+/obj/item/clothing/under/roguetown/heavy_leather_pants/donator_shorts
+	name = "hardened leather shorts"
+	desc = "A pair of hardened leather trousers enchanted to take the appearance of shorts without sacrificing protection."
+	icon_state = "rogueshorts"
+	item_state = "rogueshorts"
+
+/obj/item/clothing/under/roguetown/chainlegs/donator_brayette
+	name = "steel brayette"
+	desc = "A set of steel chain chausses enchanted to take the appearance of a brayette without sacrificing protection."
+	icon_state = "chain_bootyshorts"
+	item_state = "chain_bootyshorts"
+
+/obj/item/clothing/suit/roguetown/armor/chainmail/donator_kini
+	name = "maillekini"
+	desc = "A curious - and particularly revealing - variant of a common maille-aketon. It's said that the intentionally provocative design \
+	excels at diverting strikes that'd otherwise pierce the wearer's unprotected regions."
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	item_state = "chainkinis"
+	icon_state = "chainkinis"

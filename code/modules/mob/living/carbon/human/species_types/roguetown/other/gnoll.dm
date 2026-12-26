@@ -2,12 +2,6 @@
 	race = /datum/species/gnoll
 	footstep_type = FOOTSTEP_MOB_HEAVY
 
-/mob/living/carbon/human/species/gnoll/updatehealth()
-	..()
-
-	remove_movespeed_modifier(MOVESPEED_ID_DAMAGE_SLOWDOWN)
-	remove_movespeed_modifier(MOVESPEED_ID_DAMAGE_SLOWDOWN_FLYING)
-
 /mob/living/carbon/human/species/gnoll/male
 	gender = MALE
 
@@ -24,7 +18,6 @@
 		TRAIT_LONGSTRIDER,
 		TRAIT_NO_VOICEPACK_OVERRIDE, //They have voicepack lines.
 		TRAIT_IGNORESLOWDOWN,
-		TRAIT_IGNOREDAMAGESLOWDOWN,
 		TRAIT_NOFALLDAMAGE1,
 		TRAIT_STRENGTH_UNCAPPED,
 		TRAIT_HARDDISMEMBER,
@@ -32,7 +25,7 @@
 		TRAIT_NASTY_EATER,
 		TRAIT_ORGAN_EATER,
 		TRAIT_STEELHEARTED,
-		TRAIT_BASHDOORS,
+		// TA REMOVAL: TRAIT_BASHDOORS,
 		TRAIT_STRONGBITE,
 		TRAIT_GNARLYDIGITS,
 		TRAIT_NUDIST,
@@ -41,15 +34,13 @@
 		TRAIT_UNLYCKERABLE, //Just stop
 		TRAIT_NOWW,
 		TRAIT_MASTERFUL_HUNTER,
-		// TA REMOVAL:  TRAIT_TOUGH_COOKIE,
+		TRAIT_TOUGH_COOKIE,
 		TRAIT_HARDSOLE,
-		// TA REMOVAL: TRAIT_BLOOD_RESISTANCE,
-		// TA ADDITION START
-		TRAIT_BREADY,
-		TRAIT_CRITICAL_RESISTANCE,
+		TRAIT_BREADY, // TA EDIT START
 		TRAIT_NOPAIN,
 		TRAIT_BLOOD_RESISTANCE,
-		// TA ADDITION END
+		TRAIT_HALLOWED, // TA EDIT END
+		TRAIT_GRAVEROBBER,
 	)
 	inherent_biotypes = MOB_HUMANOID
 	no_equip = list(SLOT_SHIRT, SLOT_HEAD, SLOT_WEAR_MASK, SLOT_ARMOR, SLOT_GLOVES, SLOT_SHOES, SLOT_PANTS, SLOT_CLOAK, SLOT_BELT, SLOT_BACK_L, SLOT_S_STORE)
@@ -92,6 +83,7 @@
 
 /datum/species/gnoll/on_species_gain(mob/living/carbon/C, datum/species/old_species)
 	. = ..()
+	C.ensure_not_taur()
 	C.icon_state = "firepelt"
 	C.base_pixel_x = -8
 	C.pixel_x = -8

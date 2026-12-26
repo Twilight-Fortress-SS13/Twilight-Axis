@@ -3,12 +3,18 @@
 GLOBAL_LIST_INIT(learnable_songs, list(
 	// Buff Melodies
 	/datum/action/cooldown/spell/song/furtive_fortissimo,
-	/datum/action/cooldown/spell/song/resolute_refrain,
+	// TA REMOVAL: /datum/action/cooldown/spell/song/resolute_refrain,
 	/datum/action/cooldown/spell/song/intellectual_interval,
 	/datum/action/cooldown/spell/song/fervor_song,
 	/datum/action/cooldown/spell/song/recovery_song,
 	/datum/action/cooldown/spell/song/accelakathist,
 	/datum/action/cooldown/spell/song/rejuvenation_song,
+	// TA ADDITION START
+	// Debuff Dirges
+	/datum/action/cooldown/spell/song/discordant_dirge,
+	/datum/action/cooldown/spell/song/enervating_elegy,
+	/datum/action/cooldown/spell/song/rattling_requiem,
+	// TA ADDITION END
 	// Fluff Songs
 	/datum/action/cooldown/spell/song/muses_grace
 ))
@@ -67,6 +73,8 @@ GLOBAL_LIST_INIT(learnable_songs, list(
 				if(known.type == songpath)
 					already_known = TRUE
 					break
+		if(!already_known && initial(S.min_bard_tier) > (owner?.inspiration?.level || BARD_T1))
+			continue
 		song_list += list(list(
 			"name" = initial(S.name),
 			"desc" = initial(S.desc),
@@ -126,6 +134,9 @@ GLOBAL_LIST_INIT(learnable_songs, list(
 			var/song_path = text2path(params["type_path"])
 			if(!song_path || !(song_path in GLOB.learnable_songs))
 				return TRUE
+			var/datum/action/cooldown/spell/song/song_type = song_path
+			if(initial(song_type.min_bard_tier) > owner.inspiration.level)
+				return TRUE
 			for(var/datum/action/cooldown/spell/song/known in owner.mind.spell_list)
 				if(known.type == song_path)
 					return TRUE
@@ -146,6 +157,10 @@ GLOBAL_LIST_INIT(learnable_songs, list(
 			// Cancel active song if playing
 			for(var/datum/status_effect/buff/playing_melody/melody in owner.status_effects)
 				owner.remove_status_effect(melody)
+			// TA ADDITION START
+			for(var/datum/status_effect/buff/playing_dirge/dirge in owner.status_effects)
+				owner.remove_status_effect(dirge)
+			// TA ADDITION END
 			owner.mind.RemoveSpell(song_path)
 			owner.inspiration.songsbought = max(0, owner.inspiration.songsbought - 1)
 			owner.mob_timers["songbook_unlearn"] = world.time

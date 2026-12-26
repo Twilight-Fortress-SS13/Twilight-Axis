@@ -278,7 +278,7 @@ SUBSYSTEM_DEF(familytree)
 	if(!H.familytree_module_signal_bound)
 		ftlog("stop_tracking SKIP: [H.real_name] not bound")
 		return
-	ftlog("SEARCH_STOP: [familytree_search_actor_summary(H)] reason=[reason] spouse_count=[familytree_spouse_count(H)] incoming_spouse=[familytree_incoming_spouse_status(H)]", FTLOG_INFO)
+	ftlog("SEARCH_STOP: [familytree_search_actor_summary(H)] reason=[reason] spouse_count=[familytree_spouse_count(H)] incoming_spouse=[familytree_incoming_spouse_status(H)] royal_spouse_search=[familytree_royal_spouse_search_allowed(H)]", FTLOG_INFO)
 	H.familytree_module_signal_bound = FALSE
 	UnregisterSignal(H, list(COMSIG_MOB_LOGIN, COMSIG_MOB_LOGOUT, COMSIG_MOB_DEATH, COMSIG_LIVING_REVIVE, COMSIG_JOB_RECEIVED))
 
@@ -363,6 +363,7 @@ SUBSYSTEM_DEF(familytree)
 	if(H.family_datum)
 		ftlog("try_queue STOP: [H.real_name] family already assigned ([H.family_datum])")
 		stop_tracking_human(H, "family already assigned")
+		schedule_royal_spouse_search(H)
 		return
 
 	if(H.familytree_confirmation_pending)
@@ -526,6 +527,9 @@ SUBSYSTEM_DEF(familytree)
 	for(var/mob/living/carbon/human/H in GLOB.player_list)
 		if(!H || QDELETED(H))
 			continue
+		if(H.familytree_royal_spouse_timerid)
+			deltimer(H.familytree_royal_spouse_timerid)
+			H.familytree_royal_spouse_timerid = null
 		if(H.familytree_wake_timerid)
 			deltimer(H.familytree_wake_timerid)
 			H.familytree_wake_timerid = null

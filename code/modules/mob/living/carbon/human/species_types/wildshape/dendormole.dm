@@ -6,7 +6,7 @@
 	skin_armor = new /obj/item/clothing/suit/roguetown/armor/skin_armor/moss_skin
 
 /mob/living/carbon/human/species/wildshape/dendormole/death(gibbed, nocutscene = FALSE)
-	wildshape_untransform(TRUE, gibbed)
+	wildshape_untransform(FALSE, gibbed) // TA EDIT
 
 //BUCKLING
 /mob/living/carbon/human/species/wildshape/dendormole/buckle_mob(mob/living/target, force = TRUE, check_loc = TRUE, lying_buckle = FALSE)
@@ -141,7 +141,7 @@
 	item_state = null
 	lefthand_file = null
 	righthand_file = null
-	icon = 'icons/roguetown/weapons/misc32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	max_blade_int = 300
 	max_integrity = 300
 	force = 25

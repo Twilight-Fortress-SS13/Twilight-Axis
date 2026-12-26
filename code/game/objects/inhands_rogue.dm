@@ -47,7 +47,7 @@ GLOBAL_LIST_INIT(has_behind_cache, list()) // cheaty hack to avoid repeated list
 	var/list/sig = list()
 	for(var/mutable_appearance/overlay as anything in overlays)
 		if(overlay.plane in plane_whitelist)
-			sig += "\ref[overlay]"
+			sig += "\ref[overlay.icon]:[overlay.icon_state]:[overlay.color]"
 	return sig.Join(",")
 
 /obj/item/proc/onmob_prop()
@@ -184,7 +184,7 @@ GLOBAL_LIST_INIT(has_behind_cache, list()) // cheaty hack to avoid repeated list
 		if(0.7)
 			return 1
 
-/obj/item/proc/generateonmob(tag, prop, behind, mirrored, icon/source_frame = null)
+/obj/item/proc/generateonmob(tag, prop, behind, mirrored, icon/source_frame = null, center_overlays = FALSE) // TA EDIT
 	var/list/used_prop = prop
 	var/UH = 64
 	var/UW = 64
@@ -228,12 +228,17 @@ GLOBAL_LIST_INIT(has_behind_cache, list()) // cheaty hack to avoid repeated list
 			if(!(overlay.plane in plane_whitelist))
 				continue
 
-			if(!overlay.color)
-				blended.Blend(icon(overlay.icon, overlay.icon_state), ICON_OVERLAY)
-			else
-				var/icon/image_overlay = icon(overlay.icon, overlay.icon_state)
+			// TA EDIT START - A padded source frame can be larger than the item's decals.
+			var/icon/image_overlay = icon(overlay.icon, overlay.icon_state)
+			if(overlay.color)
 				image_overlay.Blend(overlay.color, ICON_MULTIPLY)
+			if(center_overlays)
+				var/offset_x = (blended.Width() - image_overlay.Width()) / 2
+				var/offset_y = (blended.Height() - image_overlay.Height()) / 2
+				blended.Blend(image_overlay, ICON_OVERLAY, 1 + offset_x, 1 + offset_y)
+			else
 				blended.Blend(image_overlay, ICON_OVERLAY)
+			// TA EDIT END
 
 	// --- size switch ---
 	if(blended.Height() == 32)

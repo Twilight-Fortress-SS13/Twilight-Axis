@@ -171,6 +171,7 @@
 
 /obj/projectile/magic/profane
 	name = "profaned bone shard"
+	collision_element = PROJECTILE_ELEMENT_PROFANE
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "chronobolt"
 	damage = 15
@@ -484,6 +485,16 @@
 					src.apply_unlife_path(user, TRUE)
 				else
 					src.apply_unlife_path(user, FALSE)
+			ADD_TRAIT(user, TRAIT_NOSLEEP, "[type]")
+			user.bleeding_tier = 0
+			user.remove_status_effect(/datum/status_effect/debuff/bleeding)
+			user.remove_status_effect(/datum/status_effect/debuff/bleedingworse)
+			user.remove_status_effect(/datum/status_effect/debuff/bleedingworst)
+			user.remove_status_effect(/datum/status_effect/debuff/critwounded)
+			user.remove_status_effect(/datum/status_effect/debuff/sleepytime)
+			user.remove_stress(/datum/stressevent/sleepytime)
+			user.dna?.species?.update_needs(user)
+			user.energy = user.max_energy
 			// TA EDIT END
 	user.mind?.RemoveSpell(src)
 	qdel(src)
@@ -496,7 +507,7 @@
 // Explode your summoned skeletons if you are in combat mode, or absorb them into energy if not.
 /datum/action/cooldown/spell/zizo/bone_cataclysm
 	name = "Bone Cataclysm"
-	desc = "Detonate all of your nearby skeletons in a wave of profane bone shrapnel. You and marked allies will not be harmed by it.<br><br>If used outside Combat Mode, you will disintegrate them and restore your energy."
+	desc = "Detonate all of your nearby skeletons, wounding anyone nearby<br><br>If used outside Combat Mode, you will disintegrate them and restore your energy."
 	fluff_desc = "Zizo taught her faithful that the dead must always serve twice: once in unlife, and once more when their bones are shattered in her name."
 	button_icon_state = "cataclysm"
 	click_to_activate = FALSE
@@ -512,6 +523,12 @@
 	invocation_type = INVOCATION_SHOUT
 	sound = 'sound/magic/swap.ogg'
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
+	var/fuse_time = 3 SECONDS
+	var/exp_extreme = 1
+	var/exp_heavy = 0
+	var/exp_light = 3
+	var/exp_flash = 3
+	var/exp_fire = 0
 
 /datum/action/cooldown/spell/zizo/bone_cataclysm/cast(atom/cast_on)
 	. = ..()
@@ -545,11 +562,13 @@
 			if(QDELETED(S))
 				continue
 
+			S.Immobilize(fuse_time)
+			S.Knockdown(fuse_time)
 			S.Jitter(100)
+			S.emote("scream")
 
-			var/delay = rand(3 SECONDS, 6 SECONDS)
-			var/datum/beam/B = caster.Beam(S, icon_state = "necra_beam", time = delay, max_distance = 20)
-			spawn(delay)
+			var/datum/beam/B = caster.Beam(S, icon_state = "necra_beam", time = fuse_time, max_distance = 20)
+			spawn(fuse_time)
 				explode_skeleton(S, caster, B)
 
 		return TRUE

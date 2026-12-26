@@ -435,14 +435,14 @@
 				this_track.ambiguous_track_type = "humanoid footprints"
 
 		var/bonus_weight = 0
-		if(wear_armor)
+		if(istype(wear_armor, /obj/item/clothing)) // TA EDIT
 			switch(wear_armor.armor_class)
 				if(ARMOR_CLASS_HEAVY)
 					bonus_weight += 1
 				if(ARMOR_CLASS_MEDIUM)
 					bonus_weight = 0.5
 				else
-		if(wear_shirt)
+		if(istype(wear_shirt, /obj/item/clothing)) // TA EDIT
 			switch(wear_shirt.armor_class)
 				if(ARMOR_CLASS_HEAVY)
 					bonus_weight += 1
@@ -464,6 +464,8 @@
 	if(!mind)
 		return
 	if(!(movement_type & GROUND) || (movement_type & (FLOATING|FLYING))) //For some reason some mobs have both ground and flying at once.
+		return
+	if(HAS_TRAIT(src, TRAIT_TRACKLESS))
 		return
 	var/probability = round(track_creation_prob(new_turf), 0.1)
 	if(!probability)
@@ -495,14 +497,14 @@
 	if(!.)
 		return
 	var/bonus_weight = 0
-	if(wear_armor)
+	if(istype(wear_armor, /obj/item/clothing)) // TA EDIT
 		switch(wear_armor.armor_class)
 			if(ARMOR_CLASS_HEAVY)
 				bonus_weight += 0.5
 			if(ARMOR_CLASS_MEDIUM)
 				bonus_weight = 0.25
 			else
-	if(wear_shirt)
+	if(istype(wear_shirt, /obj/item/clothing)) // TA EDIT
 		switch(wear_shirt.armor_class)
 			if(ARMOR_CLASS_HEAVY)
 				bonus_weight += 0.5
