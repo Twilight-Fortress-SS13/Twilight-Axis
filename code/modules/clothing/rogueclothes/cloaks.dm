@@ -28,15 +28,25 @@
 	if(storage)
 		AddComponent(storage)
 
-/obj/item/clothing/cloak/dropped(mob/living/carbon/human/user)
-	..()
-	if(QDELETED(user)) // Wearer is despawning (far travel etc.), contents go with them.
-		return
-	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
-	if(STR)
-		var/list/things = STR.contents()
-		for(var/obj/item/I in things)
-			STR.remove_from_storage(I, get_turf(src))
+// TA EDIT START
+// /obj/item/clothing/cloak/dropped(mob/living/carbon/human/user)
+// 	..()
+// 	if(QDELETED(user)) // Wearer is despawning (far travel etc.), contents go with them.
+// 		return
+// 	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
+// 	if(STR)
+// 		var/list/things = STR.contents()
+// 		for(var/obj/item/I in things)
+// 			STR.remove_from_storage(I, get_turf(src))
+
+/obj/item/clothing/cloak/ShiftRightClick(mob/user, params)
+	if(isturf(loc))
+		var/datum/component/storage/CP = GetComponent(/datum/component/storage)
+		if(CP)
+			CP.rmb_show(user)
+			return TRUE
+	return ..()
+// TA EDIT END
 
 /obj/item/clothing/cloak/MiddleClick(mob/user)
 	overarmor = !overarmor

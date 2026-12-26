@@ -162,21 +162,9 @@
 /obj/item/clothing/head/roguetown/helmet/heavy/crusader/t
 	icon_state = "crusader_helmt2"
 
-/obj/item/clothing/cloak/cape/crusader/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/storage/concrete/roguetown/cloak)
-
 /obj/item/clothing/cloak/cape/crusader/attack_right(mob/user)
 	var/datum/component/storage/CP = GetComponent(/datum/component/storage)
 	if(CP)
 		CP.rmb_show(user)
 		return TRUE
 	..()
-
-/obj/item/clothing/cloak/cape/crusader/dropped(mob/living/carbon/human/user)
-	..()
-	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
-	if(STR)
-		var/list/things = STR.contents()
-		for(var/obj/item/I in things)
-			STR.remove_from_storage(I, get_turf(src))
