@@ -1,3 +1,6 @@
+/datum/crafting_recipe/roguetown/alchemy/hag/synth_base
+	reqs = list(/obj/item/alch/hag_moss/mercy = 1, /obj/item/alch/urtica = 1)
+
 /datum/crafting_recipe/roguetown/alchemy/hag/boned_moss
 	name = "moss boned"
 	result = list(/obj/item/alch/hag_moss/enchanted/boned = 1)
@@ -54,6 +57,12 @@
 		if(2)
 			boon_path = /datum/hag_boon/spell/troll_form
 			name = "Troll Moss"
+		if(3)
+			boon_path = /datum/hag_boon/spell/cow_form
+			name = "Cow Moss"
+		if(4)
+			boon_path = /datum/hag_boon/spell/chicken_form
+			name = "Chicken Moss"
 
 /obj/item/alch/hag_moss/enchanted/forest
 	name = "Forest Moss"

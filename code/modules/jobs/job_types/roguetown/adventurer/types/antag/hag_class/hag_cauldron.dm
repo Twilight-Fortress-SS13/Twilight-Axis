@@ -20,6 +20,13 @@
 		// GILDED ITEMS
 		// TA ADDITION START
 		/obj/item/rogueweapon/sword/rapier/dec = /obj/item/hag_catalyst/synth_base/gilded,
+		/obj/item/gun/ballistic/twilight_firearm/arquebus_pistol = /obj/item/hag_catalyst/synth_base/gilded,
+		/obj/item/gun/ballistic/twilight_firearm/arquebus = /obj/item/hag_catalyst/synth_base/gilded,
+		/obj/item/gun/ballistic/twilight_firearm/arquebus/decorated = /obj/item/hag_catalyst/synth_base/gilded,
+		/obj/item/gun/ballistic/twilight_firearm/barker = /obj/item/hag_catalyst/synth_base/gilded,
+		/obj/item/gun/ballistic/twilight_firearm/arquebus_pistol/mortar = /obj/item/hag_catalyst/synth_base/gilded,
+		/obj/item/gun/ballistic/twilight_firearm/hunt_arquebus = /obj/item/hag_catalyst/synth_base/gilded,
+		/obj/item/gun/ballistic/twilight_firearm/handgonne = /obj/item/hag_catalyst/synth_base/gilded,
 		// TA ADDITION END
 		/obj/item/rogueweapon/sword/decorated = /obj/item/hag_catalyst/synth_base/gilded,
 		/obj/item/rogueweapon/huntingknife/idagger/steel/decorated = /obj/item/hag_catalyst/synth_base/gilded,

@@ -115,6 +115,12 @@
 	desc = "The bearer will become stronger at night."
 	points = 40
 
+/datum/hag_boon/trait/thermal_vision
+	name = "Trait - Thermal Vision"
+	trait_to_apply = TRAIT_THERMAL_VISION
+	desc = "The bearer will gain unique vision, that allows to see livings through walls..."
+	points = 40
+
 /datum/hag_boon/trait/civil_barbarian
 	name = "Trait - Unarmed Amplifier"
 	trait_to_apply = TRAIT_CIVILIZEDBARBARIAN

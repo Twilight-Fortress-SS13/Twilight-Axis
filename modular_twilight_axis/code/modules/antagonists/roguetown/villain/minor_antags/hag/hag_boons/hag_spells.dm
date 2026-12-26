@@ -21,6 +21,50 @@
 	)
 	disallowed_equipment_type = list(/obj/item/rogueweapon)
 
+/datum/hag_boon/spell/chicken_form
+	name = "Boon of chicken form"
+	desc = "Allows bearer to transform into a small, fast chicken..."
+	spell_type = /obj/effect/proc_holder/spell/self/wildshape/hag_hen_form
+	points = 30
+
+/obj/effect/proc_holder/spell/self/wildshape/hag_hen_form
+	name = "Hen Form"
+	desc = "Turns yourself into a small hen!"
+	invocation_type = "none"
+	recharge_time = 3 MINUTES
+	miracle = FALSE
+	devotion_cost = 0
+	clothes_req = FALSE
+	human_req = FALSE
+	ignore_cockblock = TRUE
+
+	possible_shapes = list(
+		/mob/living/carbon/human/species/wildshape/chicken
+	)
+	disallowed_equipment_type = list(/obj/item/rogueweapon)
+
+/datum/hag_boon/spell/cow_form
+	name = "Boon of cow form"
+	desc = "Allows bearer to transform into a big, fast cow..."
+	spell_type = /obj/effect/proc_holder/spell/self/wildshape/hag_cow_form
+	points = 50
+
+/obj/effect/proc_holder/spell/self/wildshape/hag_cow_form
+	name = "Cow Form"
+	desc = "Turns yourself into a strong and fast cow!"
+	invocation_type = "none"
+	recharge_time = 10 SECONDS
+	miracle = FALSE
+	devotion_cost = 0
+	clothes_req = FALSE
+	human_req = FALSE
+	ignore_cockblock = TRUE
+
+	possible_shapes = list(
+		/mob/living/carbon/human/species/wildshape/cow
+	)
+	disallowed_equipment_type = list(/obj/item/rogueweapon)
+
 /datum/hag_boon/spell/troll_form
 	name = "Boon of troll form"
 	desc = "Allows bearer to transform into a big, slow troll..."
@@ -164,6 +208,8 @@
 
 	possible_shapes = list(
 		/mob/living/carbon/human/species/wildshape/rat,
+		/mob/living/carbon/human/species/wildshape/chicken,
+		/mob/living/carbon/human/species/wildshape/cow,
 	)
 	disallowed_equipment_type = list(/obj/item/rogueweapon)
 

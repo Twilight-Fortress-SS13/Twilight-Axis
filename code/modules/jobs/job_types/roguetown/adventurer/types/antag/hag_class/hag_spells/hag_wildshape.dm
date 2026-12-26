@@ -18,7 +18,7 @@
 			// Apply the 2-minute lockout to the original human
 			COOLDOWN_START(original, hag_transform_lockout, 2 MINUTES)
 
-		H.wildshape_untransform()
+		H.wildshape_untransform(FALSE)
 		H.remove_status_effect(/datum/status_effect/debuff/hag_bog_tether/wildshape)
 
 
@@ -93,6 +93,7 @@
 		TRAIT_BOGWALKER,
 		TRAIT_NOWW,
 		TRAIT_UNCONVERTIBLE,
+		TRAIT_INFINITE_ENERGY,
 		// TA ADDITION END
 	)
 	no_equip = list(SLOT_SHIRT, SLOT_HEAD, SLOT_WEAR_MASK, SLOT_ARMOR, SLOT_GLOVES, SLOT_SHOES, SLOT_PANTS, SLOT_CLOAK, SLOT_BELT, SLOT_BACK_R, SLOT_BACK_L, SLOT_S_STORE)
