@@ -555,12 +555,10 @@ GLOBAL_LIST_EMPTY(heretical_players)
 		to_chat(src, span_warning("Ваши полномочия Викария завершены.")) // TA EDIT
 		return FALSE
 
-	// TA ADDITION START
 	if(HAS_TRAIT(H, TRAIT_NORECONCILE))
 		to_chat(src, span_warning("You can't reconcile someone shamed by god!"))
 		return
 
-	// TA ADDITION ENDs
 	var/target_name = H.real_name
 
 	if (target_name in GLOB.excommunicated_players)
@@ -576,7 +574,6 @@ GLOBAL_LIST_EMPTY(heretical_players)
 			if (H.patron)
 				if (istype(H.patron, /datum/patron/divine))
 					H.remove_stress(/datum/stressevent/excommunicated)
-					H.remove_status_effect(/datum/status_effect/debuff/excomm)
 					to_chat(H, span_warning("No longer a rotten husk, you walk again in their light."))
 		return
 
@@ -594,7 +591,6 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	if (H.patron)
 		if (istype(H.patron, /datum/patron/divine))
 			H.add_stress(/datum/stressevent/excommunicated)
-			H.apply_status_effect(/datum/status_effect/debuff/excomm)
 			to_chat(H, span_warning("Your divine light has been severed. Gods turn their backs to you."))
 
 	GLOB.excommunicated_players += target_name
@@ -689,9 +685,8 @@ code\modules\admin\verbs\divinewrath.dm has a variant with all the gods so keep 
 #undef PRIEST_CURSE_COOLDOWN
 #undef PRIEST_SWAP_COOLDOWN
 
-// TA EDIT START
 
-/datum/class_choice/ta_priest_basic_armor
+/datum/class_choice/ta_priest_basic_armor // TA EDIT START
 	name = "Armor"
 	options = list(
 		"Traditional Astratan Outfit" = list("head" = /obj/item/clothing/head/roguetown/priestmask, "armor" = /obj/item/clothing/suit/roguetown/shirt/robe/priest, "shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/priest),
@@ -702,5 +697,4 @@ code\modules\admin\verbs\divinewrath.dm has a variant with all the gods so keep 
 	var/old_armor = outfit.armor
 	..()
 	if(istype(H.patron, /datum/patron/divine/xylix))
-		outfit.armor = old_armor
-// TA EDIT END
+		outfit.armor = old_armor // TA EDIT END

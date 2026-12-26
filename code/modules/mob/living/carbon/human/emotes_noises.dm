@@ -238,6 +238,7 @@
 	vary = TRUE
 	show_runechat = FALSE
 	is_animal = TRUE
+	needs_emotion = TRUE
 
 /datum/emote/living/cackle/run_emote(mob/living/user, params, type_override, intentional)
 	. = ..()
@@ -605,7 +606,7 @@
 
 /mob/living/carbon/human/proc/emote_construct_tick()
 	if(istype(usr.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/construct))
-		set name = "Tick"
+		set name = TA_EMOTE_NAME_EMOTE_CONSTRUCT_TICK // TA EDIT
 		set category = "Emotes.Noises"
 		emote("tick", intentional = TRUE)
 	else
@@ -623,7 +624,7 @@
 
 /mob/living/carbon/human/proc/emote_construct_creak()
 	if(istype(usr.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/construct))
-		set name = "Creak"
+		set name = TA_EMOTE_NAME_EMOTE_CONSTRUCT_CREAK // TA EDIT
 		set category = "Emotes.Noises"
 		emote("creak", intentional = TRUE)
 	else
@@ -642,7 +643,7 @@
 
 /mob/living/carbon/human/proc/emote_construct_spark()
 	if(istype(usr.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/construct))
-		set name = "Spark"
+		set name = TA_EMOTE_NAME_EMOTE_CONSTRUCT_SPARK // TA EDIT
 		set category = "Emotes.Noises"
 		emote("spark", intentional = TRUE)
 	else

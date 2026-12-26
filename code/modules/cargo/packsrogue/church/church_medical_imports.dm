@@ -40,4 +40,4 @@
 	name = "Quicksilver Poultice"
 	category = "medical"
 	cost = 100
-	item_type = /obj/item/quicksilver
+	item_type = /obj/item/quicksilver/TA // TA EDIT

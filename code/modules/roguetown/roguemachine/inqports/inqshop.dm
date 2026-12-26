@@ -275,7 +275,7 @@ GLOBAL_LIST_EMPTY(inqsupplies)
 
 /datum/inqports/supplies/quicksilver
 	name = "The Archbishop's Poultice"
-	item_type = /obj/item/quicksilver
+	item_type = /obj/item/quicksilver/TA //TA EDIT
 	content_desc = "A quicksilver poultice to cure fiends"
 	maximum = 1
 	marquescost = 12
@@ -374,7 +374,7 @@ GLOBAL_LIST_EMPTY(inqsupplies)
 /datum/inqports/supplies/tntsatchel
 	name = "1 Blastpowder Satchel"
 	item_type = /obj/item/explosive/fused/powder/satchel
-	marquescost = 8 
+	marquescost = 8
 	maximum = 3
 
 // ✤ ARTICLES ✤ RIGHT HERE! THAT'S RIGHT!
@@ -451,6 +451,11 @@ GLOBAL_LIST_EMPTY(inqsupplies)
 	name = "1 Set of Climbing Gear"
 	item_type = /obj/item/clothing/climbing_gear
 	marquescost = 6
+
+/datum/inqports/equipment/prybar
+	name = "1 Pry Bar"
+	item_type = /obj/item/prybar
+	marquescost = 2
 
 /datum/inqports/equipment/psybles
 	name = "3 Books of the Psydonic Orthodoxy"

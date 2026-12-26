@@ -153,7 +153,7 @@ GLOBAL_LIST_INIT(tat_trader_lootbox_medium_base_pool, list(
 	/obj/item/quiver/sling/steel = 9,
 	/obj/item/rogueweapon/eaglebeak = 6,
 	/obj/item/rogueweapon/estoc = 3,
-	/obj/item/rogueweapon/flail/alt = 9,
+	/obj/item/rogueweapon/flail/studded = 9,
 	/obj/item/rogueweapon/flail/peasantwarflail = 9,
 	/obj/item/rogueweapon/flail/sflail = 6,
 	/obj/item/rogueweapon/greataxe/steel = 3,

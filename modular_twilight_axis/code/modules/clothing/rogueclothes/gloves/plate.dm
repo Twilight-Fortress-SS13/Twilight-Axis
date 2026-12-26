@@ -16,3 +16,8 @@
 	item_state = "bloodgauntlets"
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
+	smeltresult = /obj/item/ingot/darksteel
+
+/obj/item/clothing/gloves/roguetown/plate/zizo/darksteel/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/darksteel_rejection)

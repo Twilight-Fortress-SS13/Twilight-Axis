@@ -196,6 +196,8 @@
 	throwforce = 10
 	dropshrink = 0.8
 	w_class = WEIGHT_CLASS_NORMAL
+	grid_width = 64		//TA EDIT
+	grid_height = 64	//TA EDIT
 	obj_flags = CAN_BE_HIT
 	var/is_active
 	var/needed_cycles

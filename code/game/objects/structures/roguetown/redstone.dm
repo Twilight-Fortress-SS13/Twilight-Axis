@@ -680,9 +680,7 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 		return
 	var/obj/item/ammo_casing/caseless/rogue/AR = ammo.arrows[1]
 
-	if(istype(AR, /obj/item/ammo_casing/caseless/rogue/bullet) || \
-	   istype(AR, /obj/item/ammo_casing/caseless/rogue/twilight_lead) || \
-	   istype(AR, /obj/item/ammo_casing/caseless/rogue/twilight_cannonball))
+	if(istype(AR, /obj/item/ammo_casing/caseless/rogue/twilight_lead) || istype(AR, /obj/item/ammo_casing/caseless/rogue/twilight_cannonball)) // TA EDIT
 		ammo.arrows -= AR
 		qdel(AR)
 		ammo.update_icon()

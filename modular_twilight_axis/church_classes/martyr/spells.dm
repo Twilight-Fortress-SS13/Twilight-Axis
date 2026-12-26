@@ -32,19 +32,19 @@
 
 	switch(selected_weapon)
 		if(/obj/item/rogueweapon/sword/long/martyr)
-			manifest.icon = 'icons/roguetown/weapons/swords64.dmi'
+			manifest.icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 			manifest.icon_state = "martyrsword"
 
 		if(/obj/item/rogueweapon/greataxe/steel/doublehead/martyr)
-			manifest.icon = 'icons/roguetown/weapons/axes64.dmi'
+			manifest.icon = 'icons/roguetown/weapons/melee/axes64.dmi'
 			manifest.icon_state = "martyraxe"
 
 		if(/obj/item/rogueweapon/mace/goden/martyr)
-			manifest.icon = 'icons/roguetown/weapons/blunt64.dmi'
+			manifest.icon = 'icons/roguetown/weapons/melee/blunt64.dmi'
 			manifest.icon_state = "martyrmace"
 
 		if(/obj/item/rogueweapon/spear/partizan/martyr)
-			manifest.icon = 'icons/roguetown/weapons/polearms64.dmi'
+			manifest.icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 			manifest.icon_state = "martyrtrident"
 
 		if(/obj/item/rogueweapon/halberd/bardiche/scythe/martyr)
@@ -193,7 +193,7 @@
 	var/obj/item/current_relic = SSroguemachine.martyrweapon
 	if(current_relic)
 		var/datum/component/martyrweapon/old_component = current_relic.GetComponent(/datum/component/martyrweapon)
-		if(old_component && old_component.is_active)
+		if(old_component?.is_active || old_component?.is_activating || old_component?.is_dying)
 			to_chat(user, span_warning("Текущая реликвия всё еще активна и не может быть отозвана."))
 			return
 		if(hascall(current_relic, "anti_stall"))
