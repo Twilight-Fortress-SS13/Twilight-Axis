@@ -280,26 +280,26 @@
 /datum/status_effect/buff/moondust_purest/nextmove_modifier()
 	return 0.8
 
-/datum/status_effect/buff/herozium/nextmove_modifier()
-	return 1.2
+// /datum/status_effect/buff/herozium/nextmove_modifier()
+// 	return 1.2
 
-/datum/status_effect/buff/herozium/on_apply()
-	. = ..()
-	owner.add_stress(/datum/stressevent/ozium)
-	ADD_TRAIT(owner, TRAIT_NOPAIN, id)
-	ADD_TRAIT(owner, TRAIT_CRITICAL_RESISTANCE, id)
-	originalcmode = owner.cmode_music
-	owner.cmode_music = sound("sound/music/combat_ozium.ogg")
+// /datum/status_effect/buff/herozium/on_apply()
+// 	. = ..()
+// 	owner.add_stress(/datum/stressevent/ozium)
+// 	ADD_TRAIT(owner, TRAIT_NOPAIN, id)
+// 	ADD_TRAIT(owner, TRAIT_CRITICAL_RESISTANCE, id)
+// 	originalcmode = owner.cmode_music
+// 	owner.cmode_music = sound("sound/music/combat_ozium.ogg")
 
-/datum/status_effect/buff/herozium/on_remove()
-	owner.remove_stress(/datum/stressevent/ozium)
-	REMOVE_TRAIT(owner, TRAIT_NOPAIN, id)
-	REMOVE_TRAIT(owner, TRAIT_CRITICAL_RESISTANCE, id)
-	owner.cmode_music = originalcmode
-	. = ..()
+// /datum/status_effect/buff/herozium/on_remove()
+// 	owner.remove_stress(/datum/stressevent/ozium)
+// 	REMOVE_TRAIT(owner, TRAIT_NOPAIN, id)
+// 	REMOVE_TRAIT(owner, TRAIT_CRITICAL_RESISTANCE, id)
+// 	owner.cmode_music = originalcmode
+// 	. = ..()
 
-/datum/status_effect/buff/starsugar/nextmove_modifier()
-	return 0.7
+// /datum/status_effect/buff/starsugar/nextmove_modifier()
+// 	return 0.7
 //***************************************************//
 
 /obj/effect/proc_holder/spell/self/grenzel_discipline
