@@ -1,4 +1,4 @@
-/datum/action/cooldown/spell/song/recovery_song
+/*datum/action/cooldown/spell/song/recovery_song TA EDIT, баффы в отдельном файле now
 	name = "Resting Rhapsody"
 	desc = "Recuperate your allies' spirits with your song! Refills stamina over time!"
 	button_icon_state = "melody_t2_base"
@@ -26,3 +26,4 @@
 
 /datum/status_effect/buff/song/recovery/tick()
 	owner.stamina_add(stamina_recovery)
+*/

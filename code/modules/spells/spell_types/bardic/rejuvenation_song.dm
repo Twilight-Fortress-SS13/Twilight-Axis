@@ -1,4 +1,4 @@
-/datum/action/cooldown/spell/song/rejuvenation_song
+/*datum/action/cooldown/spell/song/rejuvenation_song TA EDIT, баффы в отдельном файле now
 	name = "Healing Hymn"
 	desc = "Recuperate your allies' bodies with your song! Refills health slowly over time!"
 	button_icon_state = "melody_t3_base"
@@ -23,6 +23,7 @@
 	effectedstats = list(STATKEY_CON = BARD_STAT_FULL)
 
 // TA ADDITION START
+
 /datum/status_effect/buff/healing/rejuvenationsong/on_apply()
 	. = ..()
 	for(var/S in effectedstats)
@@ -68,15 +69,16 @@
 	H.color = "#660759"
 	var/list/wCount = owner.get_wounds()
 	var/bleeding = owner.bleed_rate > 1 ? TRUE : FALSE
-	if(owner.blood_volume < BLOOD_VOLUME_OKAY && !bleeding)
+	if(owner.blood_volume < BLOOD_VOLUME_OKAY && bleeding)
 		owner.blood_volume = min(owner.blood_volume + (healing_on_tick + 1), BLOOD_VOLUME_OKAY)
 	if(wCount.len > 0)
-		owner.heal_wounds(healing_on_tick, list(/datum/wound/slash, /datum/wound/puncture, /datum/wound/bite, /datum/wound/bruise))
+		owner.heal_wounds(healing_on_tick, list(/datum/wound/slash, /datum/wound/puncture, /datum/wound/puncture/small, /datum/wound/dynamic/puncture, /datum/wound/bite, /datum/wound/bruise))
 		owner.update_damage_overlays()
-	if(!bleeding)
+	if(bleeding)
 		owner.adjustOxyLoss(-healing_on_tick, 0)
 	owner.adjustBruteLoss(-healing_on_tick, 0)
 	owner.adjustFireLoss(-healing_on_tick, 0)
 	owner.adjustToxLoss(-healing_on_tick, 0)
 	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -healing_on_tick)
 	owner.adjustCloneLoss(-healing_on_tick, 0)
+*/

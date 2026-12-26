@@ -30,6 +30,7 @@
 #define TRAIT_VEGAN "Végétal" // ditto, but for meat, seafood, dairy, etc
 #define TRAIT_SANGUIVORE "Sanguivore"
 #define TRAIT_INSPIRING_MUSICIAN "Inspiring Musician" // unlocks bardic inspiration stuff
+#define TRAIT_VAQUERO "Professional musician" // TA EDIT
 #define TRAIT_SPELLCOCKBLOCK "Bewitched" //prevents spellcasting
 #define TRAIT_ANTIMAGIC	"Anti-Magic"
 #define TRAIT_PACIFISM	"Pacifism"
@@ -903,6 +904,8 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_ZIZOEYES = span_notice("You no longer fear a veil of the darkness, yet your eyes are glimmering lights in it.."),
 	TRAIT_NOC_LIGHT_BLESSING = span_notice("Нок благославила меня на существование под её светом."),
 	TRAIT_OUTLANDER = span_info("The locals see me as not of their land."),
+	TRAIT_OATHBREAKER = span_bloody("I chose to abandon my servitude to the False Ten and sided with Matthios, Father of Freedom. Tennites across the land know of my 'heresy', but I fear not their wrath, for Matthios grands me arms to slay every tyrant I can reach."),
+	TRAIT_VAQUERO = span_greentext("Im a professional musician! My songs are stronger, than a songs of anbother bards!"),
 	TRAIT_PARRYEXPERT = span_info("I am much better at parrying incoming strikes, having a more high probability of deflecting a blow with my weapon."),
 	TRAIT_SLAVE = span_warning("Я был угнан в рабство! О, боги, помилуйте мою душу - это невыносимая судьба! Со мною обращаются как с вещью!"),
 	TRAIT_OATHBREAKER = span_bloody("I chose to abandon my servitude to the False Ten and sided with Matthios, Father of Freedom. Tennites across the land know of my 'heresy', but I fear not their wrath, for Matthios grands me arms to slay every tyrant I can reach."),
