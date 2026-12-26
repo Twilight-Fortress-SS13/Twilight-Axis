@@ -13,7 +13,7 @@
 	force_wielded = 35
 	possible_item_intents = list(/datum/intent/sword/thrust/long, /datum/intent/sword/cut/long, /datum/intent/sword/strike, /datum/intent/sword/thrust/heavy)
 	gripped_intents = list(SPEAR_THRUST, /datum/intent/spear/cut, PARTIZAN_REND, /datum/intent/spear/cut/glaive/sweep)
-	special = /datum/special_intent/balance_switch
+	special = /datum/special_intent/polearm_backstep/baothan
 	icon_state = "swordstaff"
 	icon = 'icons/roguetown/weapons/polearms64.dmi'
 	parrysound = list(
@@ -49,6 +49,54 @@
 
 /obj/item/rogueweapon/spear/partizan/baotha_ta/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_WEAPON))
+
+/datum/special_intent/polearm_backstep/baothan
+	name = "Beckoning backstep"
+	desc = span_baotha_plain("И взмахнула Баота дланью, отринув всю любовь чужую, и воскликнула она, - \"Да надломятся ваши сердца, да познаете вы счастье в боли!\".")
+
+/datum/special_intent/polearm_backstep/baothan/apply_hit(turf/T)
+	if(get_dist(howner, T) <= min_dist)
+		for(var/mob/living/L in T)
+			if(L != howner)
+
+				L.apply_slowdown(slow_dur)
+				var/throwtarget = get_edge_target_turf(howner, pushdir)
+				apply_generic_weapon_damage(L, dam, "blunt", BODY_ZONE_CHEST, bclass = BCLASS_BLUNT, no_pen = TRUE)
+				L.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
+
+				L.apply_status_effect(/datum/status_effect/debuff/joybringer_druqks/spear) //Actual baothan part
+
+				L.safe_throw_at(throwtarget, push_dist, 1, howner, force = MOVE_FORCE_EXTREMELY_STRONG)
+	. = ..()
+
+/datum/status_effect/debuff/joybringer_druqks/spear
+	id = "joybringer_druqks_spear"
+	effectedstats = list(STATKEY_LCK = -2)
+	duration = 20 SECONDS
+	alert_type = null
+
+/datum/status_effect/debuff/joybringer_druqks/spear/on_apply()
+	. = ..()
+	owner.overlay_fullscreen("joybringer_weeds_spear", /atom/movable/screen/fullscreen/weedsm)
+	owner.overlay_fullscreen("joybringer_druqks_spear", /atom/movable/screen/fullscreen/druqks)
+
+	ADD_TRAIT(owner, TRAIT_DRUQK, REF(src))
+
+	if(owner.client)
+		SSdroning.play_area_sound(get_area(owner), owner.client)
+
+/datum/status_effect/debuff/joybringer_druqks/spear/on_remove()
+	. = ..()
+	owner.clear_fullscreen("joybringer_druqks_spear")
+	owner.clear_fullscreen("joybringer_weeds_spear")
+
+	REMOVE_TRAIT(owner, TRAIT_DRUQK, REF(src))
+
+	if(owner.hallucination > 0)
+		owner.hallucination = max(0, owner.hallucination - 15)
+
+	if(owner.client)
+		SSdroning.play_area_sound(get_area(owner), owner.client)
 
 /datum/special_intent/balance_switch
 	name = "Grip change"
