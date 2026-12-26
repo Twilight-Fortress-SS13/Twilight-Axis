@@ -183,7 +183,8 @@
 	set category = "RoleUnique.Gnoll"
 	set desc = "Examine your gnoll skin armor"
 	var/found = FALSE
-	for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt as anything in get_gnoll_pelts())
+	/obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll
+	for(var/obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll/pelt as anything in get_gnoll_pelts()) // TA EDIT - ORIGINAL: for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt as anything in get_gnoll_pelts())
 		pelt.Topic(null, list("inspect" = "1"), src)
 		found = TRUE
 	if(!found)
@@ -198,6 +199,6 @@
 
 /mob/living/carbon/human/proc/get_gnoll_pelts()
 	var/list/pelts = list()
-	for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt in list(skin_armor, wear_armor, cloak, wear_pants, wear_shirt))
+	for(var/obj/item/clothing/suit/roguetown/armor/regenerating/skin/gnoll/pelt in list(skin_armor, wear_armor, cloak, wear_pants, wear_shirt)) // TA EDIT - ORIGINAL: for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt in list(skin_armor, wear_armor, cloak, wear_pants, wear_shirt))
 		pelts += pelt
 	return pelts

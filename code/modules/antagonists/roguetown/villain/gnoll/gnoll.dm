@@ -69,7 +69,7 @@
 	abstract_type = /obj/item/rogueweapon/werewolf_claw/gnoll/generic
 	force = GNOLL_CLAW_FORCE_GENERIC
 	wdefense = GNOLL_CLAW_WDEFENSE_GENERIC
-	special = /datum/special_intent/dagger_dash
+	special = /datum/special_intent/shin_swipe // TA EDIT - ORIGINAL: special = /datum/special_intent/dagger_dash
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/generic/right
 	icon_state = "claw_r"
