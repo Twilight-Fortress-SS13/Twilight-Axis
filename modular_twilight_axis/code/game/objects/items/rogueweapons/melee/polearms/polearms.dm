@@ -14,6 +14,7 @@
 	possible_item_intents = list(/datum/intent/sword/thrust/long, /datum/intent/sword/cut/long, /datum/intent/sword/strike, /datum/intent/sword/thrust/heavy)
 	gripped_intents = list(SPEAR_THRUST, /datum/intent/spear/cut, PARTIZAN_REND, /datum/intent/spear/cut/glaive/sweep)
 	special = /datum/special_intent/polearm_backstep/baothan
+	wbalance = WBALANCE_SWIFT
 	icon_state = "swordstaff"
 	icon = 'icons/roguetown/weapons/polearms64.dmi'
 	parrysound = list(
@@ -49,6 +50,10 @@
 
 /obj/item/rogueweapon/spear/partizan/baotha_ta/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_WEAPON))
+
+/obj/item/rogueweapon/spear/partizan/baotha_ta/wield(mob/living/carbon/user, show_message)
+	. = ..()
+	wbalance = !wbalance //Since SWIFT = 1 and NORMAL = 0, we can just do that. lol
 
 /datum/special_intent/polearm_backstep/baothan
 	name = "Beckoning backstep"
