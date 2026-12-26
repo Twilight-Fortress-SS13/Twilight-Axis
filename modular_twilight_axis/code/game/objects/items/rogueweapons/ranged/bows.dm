@@ -259,3 +259,10 @@
 	desc = "A recurve bow of zurkhwood, its limbs strung with spidersilk and tipped in darkened steel, the grip wound in a pattern of webs. It draws slowly and speaks only once, for those who would rather their prey never hear the string."
 	icon_state = "spiderbow"
 	damfactor = 1.15
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/azure
+	name = "Black Horn"
+	desc = "A bow crafted from the horn of a black goat that lives on the slopes of Decapitated Mountain."
+	icon_state = "azurebow"
+	damfactor = 1.2
+	accfactor = 1.1
