@@ -85,9 +85,6 @@
 /datum/advclass/mercenary/rumaclan
 	origin_limits = list(/datum/virtue/origin/kazengun)
 
-/datum/advclass/mercenary/rumaclan_sasu
-	origin_limits = list(/datum/virtue/origin/kazengun)
-
 /datum/advclass/mercenary/seonjang
 	origin_limits = list(/datum/virtue/origin/kazengun)
 
