@@ -65,8 +65,8 @@
 		/obj/effect/proc_holder/spell/invoked/mimicry::name			=/obj/effect/proc_holder/spell/invoked/mimicry,
 		/obj/effect/proc_holder/spell/invoked/ventriloquism::name	=/obj/effect/proc_holder/spell/invoked/ventriloquism,
 		/obj/effect/proc_holder/spell/self/xylixslip::name			=/obj/effect/proc_holder/spell/self/xylixslip,
+		/obj/effect/proc_holder/spell/self/mastersillusion::name	=/obj/effect/proc_holder/spell/self/mastersillusion,
 		/obj/effect/proc_holder/spell/invoked/tipscales::name		=/obj/effect/proc_holder/spell/invoked/tipscales,
-		/obj/effect/proc_holder/spell/invoked/mastersillusion::name	=/obj/effect/proc_holder/spell/invoked/mastersillusion,
 		/obj/effect/proc_holder/spell/invoked/vendetta::name		=/obj/effect/proc_holder/spell/invoked/vendetta,
 		// Astrata
 		/datum/action/cooldown/spell/projectile/sacred_flame::name	=/datum/action/cooldown/spell/projectile/sacred_flame,
