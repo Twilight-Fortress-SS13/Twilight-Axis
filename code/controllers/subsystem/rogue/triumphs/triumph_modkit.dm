@@ -1249,11 +1249,17 @@
 
 /obj/item/enchantingkit/triumph_tomekit_enduring
 	name = "'The Enduring Codex' morphing elixir"
-	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a lesser, greater or grand arcyne tome of any design, but not one that already has a special appearance."
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of an arcyne tome with a fitted focus-gem, but not one that already has a special appearance." // TA EDIT
 	target_items = list(
 		/obj/item/rogueweapon/spellbook/grand		= /obj/item/rogueweapon/spellbook/grand/enduring_codex,
 		/obj/item/rogueweapon/spellbook/greater		= /obj/item/rogueweapon/spellbook/greater/enduring_codex,
-		/obj/item/rogueweapon/spellbook				= /obj/item/rogueweapon/spellbook/enduring_codex
+		/obj/item/rogueweapon/spellbook				= /obj/item/rogueweapon/spellbook/enduring_codex, // TA EDIT START
+		/obj/item/rogueweapon/spellbook/empty = /obj/item/rogueweapon/spellbook/enduring_codex,
+		/obj/item/rogueweapon/spellbook/toper = /obj/item/rogueweapon/spellbook/enduring_codex,
+		/obj/item/rogueweapon/spellbook/sapphire = /obj/item/rogueweapon/spellbook/greater/enduring_codex,
+		/obj/item/rogueweapon/spellbook/quartz = /obj/item/rogueweapon/spellbook/greater/enduring_codex,
+		/obj/item/rogueweapon/spellbook/ruby = /obj/item/rogueweapon/spellbook/greater/enduring_codex,
+		/obj/item/rogueweapon/spellbook/riddle = /obj/item/rogueweapon/spellbook/grand/enduring_codex // TA EDIT END
 		)
 	result_item = null
 	exact_type = TRUE
