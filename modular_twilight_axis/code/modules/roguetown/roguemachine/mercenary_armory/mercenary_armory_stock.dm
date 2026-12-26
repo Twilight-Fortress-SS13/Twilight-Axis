@@ -330,29 +330,7 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/clothing/under/roguetown/platelegs/iron/gronn,
 		/obj/item/clothing/neck/roguetown/bevor/iron/gronn,
 		/obj/item/clothing/wrists/roguetown/bracers/iron/gronn,
-		/obj/item/rogueweapon/stoneaxe/oath
-	),
-	/datum/advclass/mercenary/grudgebearer = list(
-		/obj/item/clothing/shoes/roguetown/boots/armor/dwarven,
-		/obj/item/clothing/cloak/forrestercloak/snow,
-		/obj/item/clothing/wrists/roguetown/bracers,
-		/obj/item/clothing/gloves/roguetown/plate/dwarven,
-		/obj/item/clothing/suit/roguetown/armor/plate/full/dwarven/smith,
-		/obj/item/clothing/head/roguetown/helmet/heavy/dwarven/smith,
-		/obj/item/rogueweapon/mace/maul/spiked,
-		/obj/item/rogueweapon/mace/goden/steel
-	),
-	/datum/advclass/mercenary/grudgebearer_soldier = list(
-		/obj/item/clothing/shoes/roguetown/boots/armor/dwarven,
-		/obj/item/clothing/cloak/forrestercloak/snow,
-		/obj/item/clothing/gloves/roguetown/plate/dwarven,
-		/obj/item/clothing/suit/roguetown/armor/plate/full/dwarven,
-		/obj/item/clothing/head/roguetown/helmet/heavy/dwarven,
-		/obj/item/rogueweapon/shield/tower/metal/dwarf,
-		/obj/item/rogueweapon/pick/militia/steel/warpick,
-		/obj/item/rogueweapon/stoneaxe/battle,
-		/obj/item/rogueweapon/mace/maul/steel,
-		/obj/item/rogueweapon/mace/goden/steel
+		/obj/item/rogueweapon/greataxe/steel/doublehead/oath
 	),
 	/datum/advclass/mercenary/hangyaku = list(
 		/obj/item/clothing/head/roguetown/helmet/heavy/kabuto,
@@ -377,6 +355,34 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/clothing/under/roguetown/heavy_leather_pants/kazengun,
 		/obj/item/clothing/mask/rogue/facemask/steel/kazengun/full,
 		/obj/item/clothing/mask/rogue/facemask/steel/kazengun
+	),
+	/datum/advclass/mercenary/hornwulf = list(
+		/obj/item/clothing/under/roguetown/heavy_leather_pants,
+		/obj/item/storage/belt/rogue/leather/hornwulf,
+		/obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf,
+		/obj/item/rogueweapon/stoneaxe/battle/hornwulf
+	),
+	/datum/advclass/mercenary/isenban = list(
+		/obj/item/clothing/shoes/roguetown/boots/armor/dwarven,
+		/obj/item/clothing/cloak/forrestercloak/snow,
+		/obj/item/clothing/wrists/roguetown/bracers,
+		/obj/item/clothing/gloves/roguetown/plate/dwarven,
+		/obj/item/clothing/suit/roguetown/armor/plate/full/dwarven/smith,
+		/obj/item/clothing/head/roguetown/helmet/heavy/dwarven/smith,
+		/obj/item/rogueweapon/mace/maul/spiked,
+		/obj/item/rogueweapon/mace/goden/steel
+	),
+	/datum/advclass/mercenary/isenban_soldier = list(
+		/obj/item/clothing/shoes/roguetown/boots/armor/dwarven,
+		/obj/item/clothing/cloak/forrestercloak/snow,
+		/obj/item/clothing/gloves/roguetown/plate/dwarven,
+		/obj/item/clothing/suit/roguetown/armor/plate/full/dwarven,
+		/obj/item/clothing/head/roguetown/helmet/heavy/dwarven,
+		/obj/item/rogueweapon/shield/tower/metal/dwarf,
+		/obj/item/rogueweapon/pick/militia/steel/warpick,
+		/obj/item/rogueweapon/stoneaxe/battle,
+		/obj/item/rogueweapon/mace/maul/steel,
+		/obj/item/rogueweapon/mace/goden/steel
 	),
 	/datum/advclass/mercenary/lirvanmerc = list(
 		/obj/item/clothing/cloak/ordinatorcape/lirvas,
@@ -468,12 +474,6 @@ GLOBAL_LIST_INIT(merc_armory_stock, list(
 		/obj/item/rogueweapon/whip,
 		/obj/item/clothing/mask/rogue/facemask/steel/steppesman,
 		/obj/item/clothing/mask/rogue/facemask/steel/steppesman/anthro
-	),
-	/datum/advclass/mercenary/trollslayer = list(
-		/obj/item/clothing/under/roguetown/heavy_leather_pants,
-		/obj/item/storage/belt/rogue/leather/slayer,
-		/obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer,
-		/obj/item/rogueweapon/stoneaxe/battle/slayer
 	),
 	/datum/advclass/mercenary/twilight_conquistador = list(
 		/obj/item/rogueweapon/halberd,
@@ -823,9 +823,9 @@ GLOBAL_LIST_INIT(merc_armory_realm_stock, list(
 		/obj/item/clothing/wrists/roguetown/bracers/splint,
 		/obj/item/clothing/under/roguetown/platelegs/iron,
 		/obj/item/clothing/shoes/roguetown/boots/armor/iron,
-		/obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer,
-		/obj/item/rogueweapon/stoneaxe/battle/slayer,
-		/obj/item/storage/belt/rogue/leather/slayer,
+		/obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf,
+		/obj/item/rogueweapon/stoneaxe/battle/hornwulf,
+		/obj/item/storage/belt/rogue/leather/hornwulf,
 		/obj/item/rogueweapon/pick/militia/steel/warpick,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/dwarven/smith,
 		/obj/item/clothing/head/roguetown/helmet/heavy/dwarven/smith,
@@ -1051,15 +1051,15 @@ GLOBAL_LIST_INIT(merc_armory_class_realms, list(
 	/datum/advclass/mercenary/grenzelhoft_mage = list(REALM_GRENZELHOFT),
 	/datum/advclass/mercenary/gronn = list(REALM_GRONN),
 	/datum/advclass/mercenary/gronn_heavy = list(REALM_GRONN),
-	/datum/advclass/mercenary/grudgebearer = list(REALM_HAMMERHOLD),
-	/datum/advclass/mercenary/grudgebearer_soldier = list(REALM_HAMMERHOLD),
 	/datum/advclass/mercenary/hangyaku = list(REALM_KAZENGUN),
+	/datum/advclass/mercenary/hornwulf = list(REALM_HAMMERHOLD),
+	/datum/advclass/mercenary/isenban = list(REALM_HAMMERHOLD),
+	/datum/advclass/mercenary/isenban_soldier = list(REALM_HAMMERHOLD),
 	/datum/advclass/mercenary/lirvanmerc = list(REALM_LIRVAS),
 	/datum/advclass/mercenary/routier = list(REALM_OTAVA),
 	/datum/advclass/mercenary/rumaclan = list(REALM_KAZENGUN),
 	/datum/advclass/mercenary/rumaclan_sasu = list(REALM_KAZENGUN),
 	/datum/advclass/mercenary/steppesman = list(REALM_AAVNR),
-	/datum/advclass/mercenary/trollslayer = list(REALM_HAMMERHOLD),
 	/datum/advclass/mercenary/twilight_conquistador = list(REALM_ETRUSCA),
 	/datum/advclass/mercenary/twilight_desert_rider_cataphract = list(REALM_RANESHEN, REALM_ZYBANTU),
 	/datum/advclass/mercenary/twilight_gunslinger = list(REALM_OTAVA),
@@ -1079,7 +1079,7 @@ GLOBAL_LIST_INIT(merc_armory_round_limits, list(
 	/obj/item/gun/ballistic/twilight_firearm/arquebus_pistol = 1,
 	/obj/item/rogueweapon/greatsword/miaodao = 1,
 	/obj/item/rogueweapon/handclaw/gronn = 1,
-	/obj/item/rogueweapon/stoneaxe/oath = 1
+	/obj/item/rogueweapon/greataxe/steel/doublehead/oath = 1
 ))
 
 GLOBAL_LIST_EMPTY(merc_armory_round_sales)
