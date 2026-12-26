@@ -21,6 +21,8 @@
 #define TRAIT_DRUG_SUPPLY "Drug Supply"
 #define TRAIT_BOMBER_EXPERT "Explosives Specialist"
 #define TRAIT_SKILLBLESSED "Skill Blessed"
+//TA EDIT
+#define TRAIT_DIVINE_HERETIC "Heretic of Ten" //TA ADD - возможность брать святое оружие для еретиков спаев
 //#define TRAIT_JAILOR "Gnarly Jailor" // TA EDIT
 #define TRAIT_MAGEARMOR "Magic Barrier"
 #define TRAIT_PHILOSOPHER_BOUND "Philosopher bound"
