@@ -305,6 +305,7 @@
 //Contains the weather effect itself
 /atom/movable/screen/plane_master/weather_effect
 	name = "weather effect plane master"
+	screen_loc = "WEST,SOUTH" // TA EDIT
 	plane = WEATHER_EFFECT_PLANE
 	blend_mode = BLEND_OVERLAY
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT // TA EDIT

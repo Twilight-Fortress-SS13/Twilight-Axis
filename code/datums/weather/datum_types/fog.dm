@@ -50,9 +50,6 @@
 
 /atom/movable/fog_visual/Initialize(mapload)
 	. = ..()
-	var/list/view_size = getviewsize(world.view)
-	pixel_x = -((view_size[1] - 1) / 2) * world.icon_size
-	pixel_y = -((view_size[2] - 1) / 2) * world.icon_size
 	layers = list(
 		new /atom/movable/fog_layer(null, "fog1", FOG_SCROLL_TIME_NEAR),
 		new /atom/movable/fog_layer(null, "fog2", FOG_SCROLL_TIME_FAR),

@@ -226,14 +226,14 @@
 
 /obj/effect/temp_visual/chain_trail
 	icon = 'icons/effects/effects.dmi'
-	icon_state = "srike"
+	icon_state = "strike"
 	layer = BELOW_MOB_LAYER
 	duration = 0.25 SECONDS
 	alpha = 230
 
 /obj/effect/temp_visual/chain_impact
 	icon = 'icons/effects/effects.dmi'
-	icon_state = "srike"
+	icon_state = "strike"
 	layer = ABOVE_MOB_LAYER
 	duration = 0.4 SECONDS
 	alpha = 255

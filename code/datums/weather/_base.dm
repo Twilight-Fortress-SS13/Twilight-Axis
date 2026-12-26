@@ -11,12 +11,6 @@
 	var/list/atom/movable/weather_sprite/sprites
 	var/tier
 
-/atom/movable/weather_visual/Initialize(mapload)
-	. = ..()
-	var/list/view_size = getviewsize(world.view)
-	pixel_x = -((view_size[1] - 1) / 2) * world.icon_size
-	pixel_y = -((view_size[2] - 1) / 2) * world.icon_size
-
 /atom/movable/weather_visual/proc/show_blocks(new_icon_large, new_icon_small, new_tier, new_color)
 	icon_large = new_icon_large
 	icon_small = new_icon_small

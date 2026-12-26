@@ -1087,9 +1087,6 @@
 /obj/item/clothing/suit/roguetown/shirt/apothshirt/donator
 	name = "doublet"
 	desc = "A snug-fitting tunic, favored by Azurians during the chillier daes of autumn. It has been dyed with a pale, green tone."
-	icon_state = "jadehalfmask"
-	item_state = "jadehalfmask"
-	smeltresult = /obj/item/ingot/aaslag
 
 /obj/item/clothing/cloak/donator_greatcoat
 	name = "greatcoat"
