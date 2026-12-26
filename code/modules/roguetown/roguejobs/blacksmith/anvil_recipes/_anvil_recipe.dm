@@ -7,6 +7,8 @@
 	var/num_of_materials = 1 // Total number of materials used. Quality divided among them.
 	var/skill_quality = 0 // Accumulated per hit based on calculations, will decide final result.
 	var/appro_skill = /datum/skill/craft/blacksmithing
+	var/required_patron
+	var/required_skill_level = 0
 	var/atom/req_bar
 	var/atom/movable/created_item
 	var/createditem_num = 1 // How many units to make.
@@ -39,6 +41,17 @@
 	parent = P
 	. = ..()
 
+/datum/anvil_recipe/proc/can_be_used_by(mob/user)
+	if(required_patron)
+		if(!ishuman(user))
+			return FALSE
+		var/mob/living/carbon/human/human_user = user
+		if(human_user.patron?.type != required_patron)
+			return FALSE
+	if(required_skill_level && user.get_skill_level(appro_skill) < required_skill_level)
+		return FALSE
+	return TRUE
+
 /datum/anvil_recipe/proc/track_input_quality(obj/item/I)
 	if(!istype(I))
 		return
@@ -51,6 +64,9 @@
 /datum/anvil_recipe/proc/advance(mob/user, breakthrough = FALSE, advance_multiplier = 1, obj/machinery/anvil/source)
 	if(!isliving(user))
 		return
+	if(!can_be_used_by(user))
+		to_chat(user, span_warning("You lack the faith or skill required to smith this item."))
+		return FALSE
 	var/mob/living/L = user
 	var/moveup = 1
 	var/proab = 0 // Probability to not spoil the bar
