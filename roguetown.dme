@@ -4573,6 +4573,7 @@
 #include "modular_twilight_axis\code\modules\mob\dead\new_player\body_markings\body_marking_sets.dm"
 #include "modular_twilight_axis\code\modules\jobs\job_types\roguetown\sidefolk\mercenary\atgervi_shaman.dm"
 #include "modular_twilight_axis\code\modules\mob\dead\new_player\living\carbon\human\species_types\furry\aura.dm"
+#include "modular_twilight_axis\code\modules\mob\dead\new_player\living\carbon\human\species_types\ooze.dm"
 #include "modular_twilight_axis\code\modules\mob\dead\new_player\sprite_accessory\hair.dm"
 #include "modular_twilight_axis\code\modules\mob\dead\new_player\sprite_accessory\horns.dm"
 #include "modular_twilight_axis\code\modules\mob\dead\new_player\sprite_accessory\tails.dm"

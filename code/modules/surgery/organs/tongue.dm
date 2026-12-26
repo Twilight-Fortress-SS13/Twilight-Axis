@@ -272,4 +272,6 @@
 		/mob/living/carbon/human/proc/emote_chitter,
 		/mob/living/carbon/human/proc/emote_flutter,
 		/mob/living/proc/emote_squeak,
+		/mob/living/carbon/human/proc/emote_msaddly,
+		/mob/living/carbon/human/proc/emote_mhappy
 	)
