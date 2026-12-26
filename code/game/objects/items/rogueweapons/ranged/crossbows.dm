@@ -55,7 +55,7 @@
 	smeltresult = /obj/item/ingot/steel
 	resistance_flags = FIRE_PROOF
 	obj_flags = UNIQUE_RENAME
-	damfactor = 1.2
+	damfactor = 1 //TA EDIT 1.2 ---> 1
 	accfactor = 1.1
 	steady_aim = TRUE
 
@@ -326,7 +326,7 @@
 	draw_floor = SLURBOW_DRAW_FLOOR
 	draw_per_skill = SLURBOW_DRAW_PER_SKILL
 	arc_draw_floor_extra = SLURBOW_ARC_DRAW_FLOOR_EXTRA
-	damfactor = 0.6
+	damfactor = 0.4 //TA EDIT 0.6 ---> 0.4
 	accfactor = 1.3
 	reloadtime = 20
 	force = 10
