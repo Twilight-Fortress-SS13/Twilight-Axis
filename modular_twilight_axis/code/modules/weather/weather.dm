@@ -313,6 +313,9 @@
 	desc = span_notice("Мерцающие огоньки приносят спокойствие.")
 
 /datum/weather/fireflies
+	parallax_weather = TRUE
+	weather_parallax_speed = 32
+	weather_tile_count = 5
 	ta_climate_weather = TRUE
 	weather_icon = 'modular_twilight_axis/icons/effects/weather.dmi'
 	weather_act_interval = 5 SECONDS
@@ -325,9 +328,8 @@
 	weather_visual_color = "#fff9e3"
 	weather_alpha_min = 205
 	weather_alpha_max = 255
-	weather_scroll_x = 512
+	weather_scroll_x = 0
 	weather_scroll_y = 0
-	weather_scroll_time = 1050
 	weather_messages = list(span_notice("Вдали появляются слабые огоньки."), span_notice("Рядом мерцают крошечные светлячки."))
 	minSeverity = 1
 	maxSeverity = 5
@@ -668,6 +670,41 @@
 	return ..()
 
 /datum/weather/fog
+	parallax_weather = TRUE
+	weather_parallax_speed = 32
+	weather_tile_size = 512
+	weather_tile_count = 3
+	ta_climate_fog_masks = TRUE
+	weather_icon = 'modular_twilight_axis/icons/effects/weather_fog.dmi'
+	weather_icon_state = "fog"
+	weather_visual_color = "#ffffff"
+	weather_alpha_min = 132
+	weather_alpha_max = 205
+	weather_scroll_x = 512
+	weather_scroll_y = 0
+	weather_scroll_time = 480
+
+/datum/weather/fog/swamp
+	weather_visual_color = "#7cc572"
+
+/datum/weather/fog/darkness
+	weather_visual_color = "#55505f"
+	weather_alpha_min = 155
+	weather_alpha_max = 220
+
+/datum/weather/fog/blood
+	weather_visual_color = "#c91622"
+	weather_alpha_min = 150
+	weather_alpha_max = 225
+
+/datum/weather/fog/necra
+	weather_visual_color = "#bed7d8"
+
+/datum/weather/fog/zizo
+	weather_visual_color = "#7ead93"
+
+/datum/weather/fog/zizo_short
+	weather_visual_color = "#7ead93"
 
 /datum/weather/fog/ChangeSeverity()
 	if(!running || ta_climate_winding_down || SSweather?.runningWeather != src)
@@ -678,7 +715,6 @@
 	if(!running || ta_climate_winding_down || SSweather?.runningWeather != src)
 		return
 	ta_climate_winding_down = TRUE
-	SSweather.fade_fog()
 	return ..()
 
 /datum/weather/leaves_gentle
@@ -848,8 +884,7 @@
 /datum/weather/fog/start(color)
 	if(running || SSweather?.runningWeather != src)
 		return
-	. = ..()
-	SSweather.show_fog(color || color_low, color || color_high, fog_alpha)
+	return ..()
 
 /datum/weather/fog/end()
 	if(SSweather?.runningWeather != src)

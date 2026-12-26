@@ -124,7 +124,7 @@
 	var/color_low = "#a1a1a1"
 	var/color_high = "#e2dcd8"
 	var/fog_alpha = 227
-	weather_fade_time = FOG_FADE_OUT_TIME // TA EDIT
+	weather_fade_time = 10 // TA EDIT
 
 /datum/weather/fog/necra
 	name = "Necra Fog"

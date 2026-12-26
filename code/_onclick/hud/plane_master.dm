@@ -324,6 +324,7 @@
 	return ..() // TA EDIT END
 
 /atom/movable/screen/plane_master/weather_effect/proc/update_masks()
+	screen_loc = (SSweather.weather_visual?.active && SSweather.runningWeather?.parallax_weather) ? "CENTER-2:-16, CENTER" : initial(screen_loc) // TA EDIT
 	if(SSweather.fog_visual?.active || (SSweather.weather_visual?.active && SSweather.runningWeather?.ta_climate_fog_masks)) // TA EDIT
 		filters = list(
 			filter(type = "alpha", render_source = WEATHER_RENDER_TARGET),
