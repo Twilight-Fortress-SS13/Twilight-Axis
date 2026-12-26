@@ -38,7 +38,8 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 		"Cerulite Circlet"	= /obj/item/clothing/head/roguetown/circlet/carvedgem/turq,
 		"Onyxa Circlet"	= /obj/item/clothing/head/roguetown/circlet/carvedgem/onyxa,
 		"Heartstone Circlet"	= /obj/item/clothing/head/roguetown/circlet/carvedgem/coral,
-		"Opal Circlet"	= /obj/item/clothing/head/roguetown/circlet/carvedgem/opal
+		"Opal Circlet"	= /obj/item/clothing/head/roguetown/circlet/carvedgem/opal,
+		"Contract of Servitude" = /obj/item/servant_contract
 	)
 
 
