@@ -11,6 +11,10 @@
 	var/list/tribute_units
 	var/sell_tribute = FALSE
 	var/return_at = 0
+	var/list/matthios_racket_operations // TA EDIT START
+	var/list/matthios_trade_subroutes
+	var/ta_econ_request_region
+	var/ta_econ_offer_region // TA EDIT END
 
 /datum/controller/subsystem/economy/proc/caravans_home()
 	return max(0, caravan_fleet - length(caravan_trips) - caravan_rentals)
@@ -77,6 +81,7 @@
 		return FALSE
 	record_treasury_expense(TREASURY_FLOW_ESCORT, treasury_role_of(user), fee)
 	escorted_subroutes[subroute] = ECONOMY_DAY
+	ta_econ_record("blockades", subroute, list("escorts_purchased" = 1, "escort_cost" = fee)) // TA EDIT
 	SStreasury.dirty_market_view()
 	log_game("CARAVAN ESCORT hired for [get_subroute_name(subroute)] by [user ? key_name(user) : "system"] (-[format_mammon(fee)]m)")
 	if(user)
@@ -155,7 +160,8 @@
 					to_chat(user, span_warning("The Treasury can't afford this. It has [format_mammon(SStreasury.discretionary_fund.balance)]m and needs [format_mammon(needed)]m."))
 				return FALSE
 			for(var/good_id in plan)
-				buy_from_market(user, good_id, plan[good_id], FALSE, TREASURY_FLOW_CARAVAN_FILL)
+				var/fill_cost = buy_from_market(user, good_id, plan[good_id], FALSE, TREASURY_FLOW_CARAVAN_FILL) // TA EDIT
+				ta_econ_record("caravan_routes", route, list("fill_cost" = fill_cost)) // TA EDIT
 	var/list/scan
 	if(request)
 		scan = scan_order(request)
@@ -174,9 +180,13 @@
 				to_chat(user, span_warning("The Treasury can't afford this. It has [format_mammon(SStreasury.discretionary_fund.balance)]m and needs [format_mammon(offer_price)]m."))
 			return FALSE
 		record_treasury_expense(TREASURY_FLOW_OFFER, treasury_role_of(user), offer_price)
+		ta_econ_record("caravan_routes", route, list("offer_cost" = offer_price)) // TA EDIT
 	var/datum/caravan_trip/trip = new()
 	trip.route = route
 	trip.sender_name = user?.real_name
+	trip.ta_econ_request_region = request?.region_id // TA EDIT START
+	trip.ta_econ_offer_region = offer?.region_id
+	matthios_racket_trip_prepare(trip, request, offer, tribute_region) // TA EDIT END
 	if(request)
 		trip.request_name = request.name
 		trip.request_payout = scan["payout"]
@@ -191,6 +201,7 @@
 		trip.tribute_units = tribute_region.take_tribute()
 		trip.sell_tribute = sell_tribute
 	caravan_trips += trip
+	ta_econ_record("caravan_routes", route, list("sent" = 1, "request_payout_dispatched" = trip.request_payout, "offer_units" = trip.offer_units)) // TA EDIT
 	caravans_used_home = max(0, caravans_used_home - 1)
 	var/remembered = remembered_caravans_left > 0
 	if(remembered)
@@ -216,9 +227,14 @@
 	SStreasury.dirty_market_view()
 
 /datum/controller/subsystem/economy/proc/resolve_trip(datum/caravan_trip/trip)
+	var/cash_before = SStreasury.purse_inflow_total // TA EDIT START
+	var/request_revenue = 0
+	var/offer_revenue = 0
+	var/tribute_revenue = 0 // TA EDIT END
 	if(trip.request_name)
 		SStreasury.mint(SStreasury.discretionary_fund, trip.request_payout, "Standing Order: [trip.request_name]", null, LEDGER_CROWN_REV_STANDING_ORDERS)
 		record_round_statistic(STATS_STANDING_ORDER_REVENUE, trip.request_payout)
+		request_revenue = trip.request_payout // TA EDIT
 		if(trip.request_finished)
 			record_round_statistic(STATS_STANDING_ORDERS_FULFILLED, 1)
 	if(trip.offer_good_id)
@@ -226,17 +242,28 @@
 		if(trip.sell_offer)
 			var/list/offer_units = list()
 			offer_units[trip.offer_good_id] = trip.offer_units
-			sell_caravan_goods(offer_units)
+			offer_revenue = sell_caravan_goods(offer_units) // TA EDIT
 	if(trip.tribute_region_id)
 		var/datum/economic_region/tribute_region = GLOB.economic_regions[trip.tribute_region_id]
 		if(tribute_region)
 			tribute_region.deliver_tribute(trip.tribute_units)
 			if(trip.sell_tribute)
-				sell_caravan_goods(trip.tribute_units)
+				tribute_revenue = sell_caravan_goods(trip.tribute_units) // TA EDIT START
+	ta_econ_record("caravan_routes", trip.route, list("returned" = 1, "gross_revenue" = request_revenue + offer_revenue + tribute_revenue, "cash_received" = round(SStreasury.purse_inflow_total - cash_before, 0.01), "request_revenue" = request_revenue, "offer_revenue" = offer_revenue, "tribute_revenue" = tribute_revenue))
+	if(trip.ta_econ_request_region)
+		ta_econ_record("caravan_regions", trip.ta_econ_request_region, list("requests_returned" = 1, "request_revenue" = request_revenue))
+	if(trip.ta_econ_offer_region)
+		ta_econ_record("caravan_regions", trip.ta_econ_offer_region, list("offers_returned" = 1, "offer_revenue" = offer_revenue))
+	if(trip.tribute_region_id)
+		ta_econ_record("caravan_regions", trip.tribute_region_id, list("tributes_returned" = 1, "tribute_revenue" = tribute_revenue))
+	ta_econ_caravan_subroutes(trip, request_revenue, offer_revenue, tribute_revenue)
+	matthios_trade_trip_record(trip, request_revenue, offer_revenue, tribute_revenue)
+	matthios_racket_trip_pay(trip, request_revenue, offer_revenue, tribute_revenue) // TA EDIT END
 
 /datum/controller/subsystem/economy/proc/sell_caravan_goods(list/units)
 	if(SStreasury.is_in_receivership())
-		return
+		return 0 // TA EDIT
+	var/total_revenue = 0 // TA EDIT
 	for(var/good_id in units)
 		var/datum/roguestock/D = find_stockpile_by_trade_good(good_id)
 		if(!D || D.market_never_supplies)
@@ -245,7 +272,9 @@
 		if(quantity <= 0)
 			continue
 		var/revenue = release_to_market(D, quantity, "Caravan Sale: [quantity] [D.name]")
+		total_revenue += revenue // TA EDIT
 		log_game("CARAVAN SALE: [quantity] [D.name] (revenue [revenue]m)")
+	return total_revenue // TA EDIT
 
 /datum/controller/subsystem/economy/proc/restock_crown_imports()
 	for(var/datum/crown_import/D as anything in GLOB.crown_imports)

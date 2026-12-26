@@ -13,6 +13,11 @@ GLOBAL_VAR(moneymaster)
 	anchored = TRUE
 
 /obj/structure/roguemachine/money/attackby(obj/item/P, mob/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT START
+		return
+	if(P.matthios_counterfeit)
+		matthios_reject_coin(P, user)
+		return // TA EDIT END
 	if(!user.cmode)
 		if(istype(P, /obj/item/roguecoin))
 			budget += P.get_real_price()
@@ -76,6 +81,8 @@ GLOBAL_VAR(moneymaster)
 	update_icon()
 
 /obj/structure/roguemachine/money/attack_hand(mob/living/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	. = ..()
 	user.changeNext_move(CLICK_CD_INTENTCAP)
 	to_chat(user, span_info("I rub the machine clockwise."))
@@ -86,6 +93,8 @@ GLOBAL_VAR(moneymaster)
 	update_icon()
 
 /obj/structure/roguemachine/money/attack_right(mob/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	. = ..()
 	if(.)
 		return

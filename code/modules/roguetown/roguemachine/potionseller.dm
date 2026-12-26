@@ -152,6 +152,11 @@
 	return TRUE
 
 /obj/structure/roguemachine/potionseller/attackby(obj/item/P, mob/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT START
+		return
+	if(P.matthios_counterfeit)
+		matthios_reject_coin(P, user)
+		return // TA EDIT END
 	if(istype(P, /obj/item/roguecoin/aalloy))
 		return
 	if(istype(P, /obj/item/roguecoin/inqcoin))
@@ -193,6 +198,8 @@
 	..()
 
 /obj/structure/roguemachine/potionseller/attack_right(mob/user, list/modifiers)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	if(locked)
 		to_chat(user, span_warning("The vendor is locked!"))
 		return
@@ -285,6 +292,8 @@
 	return attack_hand(user)
 
 /obj/structure/roguemachine/potionseller/Topic(href, href_list)
+	if(matthios_reject_busy(usr)) // TA EDIT
+		return TRUE // TA EDIT
 	. = ..()
 
 	// BUY: customer mode
@@ -413,6 +422,8 @@
 	return attack_hand(usr)
 
 /obj/structure/roguemachine/potionseller/attack_hand(mob/living/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	. = ..()
 	if(.)
 		return

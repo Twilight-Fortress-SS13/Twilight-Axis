@@ -79,6 +79,11 @@
 	togglelatch(user)
 
 /obj/structure/pillory/attackby(obj/item/P, mob/user, params)
+	if(isliving(user) && user.cmode && P.force > 0 && !istype(P, /obj/item/roguekey) && !istype(P, /obj/item/storage/keyring)) // TA EDIT START
+		if(has_buckled_mobs())
+			to_chat(user, span_warning("Someone is still restrained in the pillory!"))
+			return TRUE
+		return ..() // TA EDIT END
 	if(user in buckled_mobs)
 		to_chat(user, span_warning("I can't reach the lock!"))
 		return

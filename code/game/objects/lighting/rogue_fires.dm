@@ -691,6 +691,7 @@
 				return
 			var/obj/item/mobilestove/new_mobilestove = new /obj/item/mobilestove(get_turf(src))
 			new_mobilestove.color = src.color
+			new_mobilestove.inherit_matthios_contraband(src) // TA EDIT
 			qdel(src)
 			return
 
@@ -706,6 +707,7 @@
 			H.update_damage_overlays()
 		var/obj/item/mobilestove/new_mobilestove = new /obj/item/mobilestove(get_turf(src))
 		new_mobilestove.color = src.color
+		new_mobilestove.inherit_matthios_contraband(src) // TA EDIT
 		burn_out()
 		qdel(src)
 		return
@@ -738,6 +740,7 @@
 	if(do_after(user, 2 SECONDS, TRUE, src))
 		var/obj/machinery/light/rogue/hearth/mobilestove/new_mobilestove = new /obj/machinery/light/rogue/hearth/mobilestove(get_turf(src))
 		new_mobilestove.color = src.color
+		new_mobilestove.inherit_matthios_contraband(src) // TA EDIT
 		qdel(src)
 
 /obj/machinery/light/rogue/campfire

@@ -52,6 +52,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	update_icon_state()
 	START_PROCESSING(SSprocessing, src)
 	GLOB.quest_scrolls += src
+	RegisterSignal(src, COMSIG_OBJ_HANDED_OVER, PROC_REF(matthios_contract_handed_over)) // TA EDIT
 
 /obj/item/quest_writ/Destroy()
 	GLOB.quest_scrolls -= src
@@ -162,6 +163,9 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 		. += span_notice("\nThis contract is complete! Return it to the Contract Ledger to claim your reward.")
 	else
 		. += span_notice("\nThis contract is still in progress.")
+	var/datum/quest/kill/K = assigned_quest // TA EDIT START
+	if(istype(K) && K.matthios_can_intercept() && is_matthios_follower(user))
+		. += span_notice("Этот контракт угрожает делу братства. Перехваченный до начала боя свиток можно сдать Идолу свободы.") // TA EDIT END
 	if(unattended_since && assigned_quest.lapses_unattended() && !is_attended())
 		var/minutes = max(1, round(unattended_time_left() / (1 MINUTES)))
 		. += span_warning("It has been left unattended. It will crumble to dust in [minutes] minute\s unless its holder takes it back.")

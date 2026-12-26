@@ -608,7 +608,8 @@
 		return TRUE
 	eject_hiders()
 	user.visible_message(span_notice("[user] folds [src]."), span_notice("You fold [src]."))
-	new /obj/item/folding_table_stored(drop_location())
+	var/obj/item/folding_table_stored/packed = new(drop_location()) // TA EDIT
+	packed.inherit_matthios_contraband(src) // TA EDIT
 	qdel(src)
 	return TRUE
 

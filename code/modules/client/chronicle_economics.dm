@@ -212,6 +212,10 @@
 		"total_expenses" = total_expenses,
 		"other_income" = round(max(0, total_revenue - itemised_revenue), 0.01),
 		"unattributed_expenses" = round(max(0, total_expenses - attributed_expenses), 0.01),
+		"attributed_expenses" = attributed_expenses, // TA EDIT START
+		"itemised_revenue" = itemised_revenue,
+		"expense_attribution_delta" = round(total_expenses - attributed_expenses, 0.01),
+		"revenue_attribution_delta" = round(total_revenue - itemised_revenue, 0.01), // TA EDIT END
 		"net_treasury" = round(total_revenue - total_expenses, 0.01),
 		"foreign_trade_volume" = (GLOB.azure_round_stats[STATS_TRADE_VALUE_EXPORTED] || 0) + (GLOB.azure_round_stats[STATS_TRADE_VALUE_EXPORTED_BM] || 0) + (GLOB.azure_round_stats[STATS_TRADE_VALUE_IMPORTED] || 0),
 		"effective_tax_rate" = effective_tax_rate,
@@ -248,6 +252,12 @@
 		"copperface" = GLOB.azure_round_stats[STATS_COPPERFACE_VALUE_SPENT] || 0,
 		"purity" = GLOB.azure_round_stats[STATS_PURITY_VALUE_SPENT] || 0,
 		"peddler" = GLOB.azure_round_stats[STATS_PEDDLER_REVENUE] || 0,
+		"matthios_racket_started" = GLOB.azure_round_stats[STATS_MATTHIOS_RACKET_STARTED] || 0, // TA EDIT START
+		"matthios_racket_funded" = GLOB.azure_round_stats[STATS_MATTHIOS_RACKET_FUNDED] || 0,
+		"matthios_racket_cleared" = GLOB.azure_round_stats[STATS_MATTHIOS_RACKET_CLEARED] || 0,
+		"matthios_racket_caravans" = GLOB.azure_round_stats[STATS_MATTHIOS_RACKET_CARAVANS] || 0,
+		"matthios_racket_revenue" = GLOB.azure_round_stats[STATS_MATTHIOS_RACKET_REVENUE] || 0,
+		"matthios_racket_paid" = GLOB.azure_round_stats[STATS_MATTHIOS_RACKET_PAID] || 0, // TA EDIT END
 	)
 
 /datum/chronicle/proc/build_ship_activity_snapshot()

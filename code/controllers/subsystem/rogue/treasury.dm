@@ -145,6 +145,7 @@ SUBSYSTEM_DEF(treasury)
 	return mammon_round(discretionary_fund.balance - amount) >= get_expected_wage_outlay()
 
 /datum/controller/subsystem/treasury/fire(resumed = 0)
+	ta_econ_sample_population() // TA EDIT
 	if(world.time > next_treasury_check)
 		next_treasury_check = world.time + TREASURY_TICK_AMOUNT
 		if(SSticker.current_state == GAME_STATE_PLAYING)

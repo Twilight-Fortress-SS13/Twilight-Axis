@@ -163,7 +163,9 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 	var/turf/fallback_turf = get_turf(src)
 	if(isturf(loc) && istype(get_area(src),/area/rogue/under/town/sewer))
 		if(!istype(src,/obj/item/reagent_containers/food/snacks/smallrat))
-			new /obj/item/reagent_containers/food/snacks/smallrat(loc)
+			var/obj/item/rat = new /obj/item/reagent_containers/food/snacks/smallrat(loc) // TA EDIT START
+			if(matthios_contraband)
+				rat.mark_matthios_contraband() // TA EDIT END
 			qdel(src)
 			return TRUE
 	if(become_rot_type)
@@ -171,6 +173,8 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 			return FALSE
 		else
 			var/obj/item/reagent_containers/NU = new become_rot_type(loc)
+			if(matthios_contraband) // TA EDIT
+				NU.mark_matthios_contraband() // TA EDIT
 			var/atom/movable/location = loc
 			if(NU.reagents)
 				NU.reagents.clear_reagents()
@@ -688,6 +692,8 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 	slice.dish_type |= dish_type // slices of meat pie are still meat, etc.
 	slice.name = slice_name ? slice_name : slice.name
 	slice.update_snack_overlays(src)
+	if(matthios_contraband) // TA EDIT
+		slice.mark_matthios_contraband() // TA EDIT
 //	if(name != initial(name))
 //		slice.name = "slice of [name]"
 //	if(desc != initial(desc))
@@ -705,12 +711,17 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 /obj/item/reagent_containers/food/snacks/proc/generate_trash(atom/location)
 	if(trash)
 		if(ispath(trash, /obj/item))
-			. = new trash(location)
+			var/obj/item/trash_item = new trash(location) // TA EDIT START
+			if(matthios_contraband)
+				trash_item.mark_matthios_contraband()
+			. = trash_item // TA EDIT END
 			trash = null
 			return
 		else if(isitem(trash))
 			var/obj/item/trash_item = trash
 			trash_item.forceMove(location)
+			if(matthios_contraband) // TA EDIT
+				trash_item.mark_matthios_contraband() // TA EDIT
 			. = trash
 			trash = null
 			return
@@ -735,6 +746,8 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 				S.reagents.add_reagent(r_id, amount)
 	S.filling_color = filling_color
 	S.update_snack_overlays(src)
+	if(matthios_contraband) // TA EDIT
+		S.mark_matthios_contraband() // TA EDIT
 
 /obj/item/reagent_containers/food/snacks/Destroy()
 	STOP_PROCESSING(SSobj, src)
