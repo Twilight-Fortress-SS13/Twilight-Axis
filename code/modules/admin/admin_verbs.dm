@@ -229,7 +229,6 @@ GLOBAL_PROTECT(admin_verbs_debug)
 	/client/proc/test_movable_UI,
 	/client/proc/test_snap_UI,
 	/client/proc/check_bomb_impacts,
-	/client/proc/debug_influences,
 	/client/proc/get_dynex_power,		//*debug verbs for dynex explosions.
 	/client/proc/get_dynex_range,		//*debug verbs for dynex explosions.
 	/client/proc/set_dynex_scale,
@@ -257,8 +256,7 @@ GLOBAL_PROTECT(admin_verbs_debug)
 	/client/proc/cmd_admin_quest_debug_panel,
 	/client/proc/cmd_admin_ledger_report,
 	/client/proc/cmd_admin_view_chronicle,
-	/client/proc/cmd_admin_view_economics,
-	/client/proc/link_ckey2discord
+	/client/proc/link_ckey2discord // TA EDIT
 	)
 GLOBAL_LIST_INIT(admin_verbs_possess, list(/proc/possess, GLOBAL_PROC_REF(release)))
 GLOBAL_PROTECT(admin_verbs_possess)

@@ -344,7 +344,7 @@
 /proc/dump_round_economy_stats() // TA EDIT START
 	var/path = "[GLOB.log_directory]/economy_stats.json"
 	try
-		var/datum/economic_chronicle/chronicle = get_economic_chronicle()
+		var/datum/chronicle/chronicle = get_chronicle()
 		var/list/test_merges = list()
 		if(GLOB.revdata)
 			for(var/datum/tgs_revision_information/test_merge/tm in GLOB.revdata.testmerge)
@@ -392,7 +392,7 @@
 				"tradesmen_alive" = GLOB.azure_round_stats[STATS_ALIVE_TRADESMEN] || 0,
 				"nobles_alive" = GLOB.azure_round_stats[STATS_ALIVE_NOBLES] || 0,
 			),
-			"chronicle" = chronicle.ui_static_data(null),
+			"chronicle" = chronicle.get_section("economics"),
 			"fiscal" = SStreasury.compute_fiscal_snapshot(),
 			"merchant_favor" = SSmerchant_trade?.merchant_favor,
 			"counters" = counters,

@@ -18,9 +18,6 @@
 //	if(!cmode) // not currently used, see cmode check above
 //		prob2defend = max(prob2defend-15,0)
 
-	if(m_intent == MOVE_INTENT_RUN)
-		prob2defend = max(prob2defend-15,0)
-
 	if(HAS_TRAIT(src, TRAIT_CHUNKYFINGERS))
 		return FALSE
 	if(pulledby || pulling)
@@ -233,10 +230,10 @@
 		if(HAS_TRAIT(attacker, TRAIT_FENCERDEXTERITY))
 			prob2defend -= 5
 
-	// TA addition start - new ronin class
-	if(HAS_TRAIT(src, TRAIT_PARRYEXPERT))
-		prob2defend += 30
-	// TA addition end - new ronin class
+	if(m_intent == MOVE_INTENT_RUN)
+		prob2defend -= 15
+	if(HAS_TRAIT(src, TRAIT_PARRYEXPERT)) // TA EDIT
+		prob2defend += 30 // TA EDIT
 
 	prob2defend = clamp(prob2defend, 5, 90)
 	if(HAS_TRAIT(user, TRAIT_HARDSHELL) && defender.client)	//Dwarf-merc specific limitation w/ their armor on in pvp
