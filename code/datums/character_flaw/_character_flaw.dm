@@ -1060,6 +1060,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 /datum/charflaw/vegan
 	name = "Végétal"
 	desc = "For religious or digestive reasons, I've sworn off meat, dairy, and everything else that comes from animals."
+	restricted_species = list(/datum/species/floran)
 	ui_fa_icon = "seedling"
 	needs_extra_vice = TRUE
 
