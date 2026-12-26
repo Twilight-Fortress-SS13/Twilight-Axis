@@ -205,6 +205,8 @@
 			if(HAS_TRAIT(attacker_human, TRAIT_FENCERDEXTERITY))
 				prob2defend -= 10
 				ignore_DE_bonus = TRUE
+			if(HAS_TRAIT(attacker_human, TRAIT_FREEBLADEDEXTERITY))
+				ignore_DE_bonus = TRUE
 
 		if(!is_in_cone)
 			ignore_DE_bonus = TRUE
