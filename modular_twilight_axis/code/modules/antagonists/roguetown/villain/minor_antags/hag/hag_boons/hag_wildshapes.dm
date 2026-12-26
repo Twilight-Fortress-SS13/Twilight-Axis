@@ -257,6 +257,7 @@
 
 /obj/item/rogueweapon/saiga_hoof/cow
 	name = "Cow Hoof"
+	swingsound = list('sound/vo/mobs/cow/aggro (1).ogg','sound/vo/mobs/cow/aggro (2).ogg','sound/vo/mobs/cow/aggro (3).ogg')
 	force = 30
 
 /obj/item/rogueweapon/saiga_hoof/cow/right
