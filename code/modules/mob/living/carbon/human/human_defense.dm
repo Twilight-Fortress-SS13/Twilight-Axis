@@ -51,10 +51,10 @@
 			else
 				if(armor_penetration == protection)
 					consume_debuff = FALSE
-					intdamage = damage * PEN_PASSTHROUGH_PROJ_EQUAL
+					intdamage = damage * (1 - PEN_PASSTHROUGH_PROJ_EQUAL) // TA EDIT
 				if(armor_penetration > protection)
 					consume_debuff = FALSE
-					intdamage = damage * PEN_PASSTHROUGH_PROJ_MORE
+					intdamage = damage * (1 - PEN_PASSTHROUGH_PROJ_MORE) // TA EDIT
 
 			if(intdamfactor != 1)
 				intdamage *= intdamfactor
