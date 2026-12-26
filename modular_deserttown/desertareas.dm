@@ -540,6 +540,7 @@
 	loot_budget = LOOT_BUDGET_BOGMANFORT
 
 /area/rogue/outdoors/desertzoomerzone
+	parent_type = /area/rogue/outdoors/bog
 	name = "Crimson Dunes"
 	icon_state = "desertdeep"
 	threat_region = THREAT_REGION_CRIMSON_DUNES
@@ -566,46 +567,21 @@
 		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp = 20,
 		/mob/living/carbon/human/species/goblin/npc/ambush/hell = 30,
 		/mob/living/simple_animal/hostile/retaliate/rogue/spider/mutated = 15)
-	converted_type = /area/rogue/indoors/shelter/desertdeepwest
+	loot_budget = LOOT_BUDGET_TERRORBOG_SOUTH
+	converted_type = /area/rogue/indoors/shelter/bog/desertzoomerzone
 	deathsight_message = "a dangerous, crimson forest"
-	var/list/recent_intruders = list()
+	detail_text = null
+	area_sniff_message = null
 
-/area/rogue/outdoors/desertzoomerzone/Entered(atom/movable/AM)
-	..()
-	if(!GLOB.active_hags.len)
-		return
+/area/rogue/indoors/shelter/bog/desertzoomerzone
+	name = "Crimson Dunes Shelter"
+	icon_state = "desertdeep"
+	droning_sound = 'sound/music/area/desert/TheCorruption.ogg'
+	droning_sound_dusk = 'sound/music/area/desert/TheCorruption.ogg'
+	droning_sound_night = 'sound/music/area/desert/TheCorruption.ogg'
+	deathsight_message = "a dangerous, crimson forest"
 
-	var/mob/living/L = AM
-	if(!istype(L) || !L.client || L.stat == DEAD)
-		return
-
-	if(L in GLOB.active_hags)
-		return
-
-	GLOB.bogged_players += L.real_name
-
-	if(recent_intruders[L] && recent_intruders[L] > world.time)
-		return
-
-	recent_intruders[L] = world.time + 1 MINUTES
-	for(var/mob/living/H in GLOB.active_hags)
-		to_chat(H, span_boldwarning("The roots of your sanctum shiver... a soul named [L.name] has stepped within [src.name]."))
-
-/area/rogue/outdoors/desertzoomerzone/Exited(atom/movable/AM)
-	. = ..()
-	if(!GLOB.active_hags.len)
-		return
-
-	var/mob/living/L = AM
-	if(!istype(L) || !L.client || L.stat == DEAD)
-		return
-
-	if(L in GLOB.active_hags)
-		return
-
-	GLOB.bogged_players -= L.real_name
-
-// --- Hag Desertzoomerzone mechanics ---
+// --- Hag Desertzoomerzone natural turfs ---
 
 /datum/status_effect/buff/hag_boon/natural_communion/New()
 	..()
@@ -615,57 +591,8 @@
 	..()
 	natural_turfs |= list(/turf/open/floor/rogue/crimsondunes, /turf/open/floor/rogue/darkpath)
 
-/obj/effect/proc_holder/spell/self/wildshape/hag_true_form/cast(list/targets, mob/living/carbon/human/user = usr)
-	if(!COOLDOWN_FINISHED(user, hag_transform_lockout))
-		to_chat(user, span_warning("My essence is too scattered to reform yet. Wait [DisplayTimeText(COOLDOWN_TIMELEFT(user, hag_transform_lockout))]."))
-		revert_cast(user)
-		return FALSE
-
-	var/area/A = get_area(user)
-	if(!istype(A, /area/rogue/outdoors/bog) && !istype(A, /area/rogue/indoors/shelter/bog) && !istype(A, /area/rogue/indoors/shelter/bog_hag) && !istype(A, /area/rogue/outdoors/bograt) && !istype(A, /area/rogue/under/cavewet) && !istype(A, /area/rogue/outdoors/desertzoomerzone))
-		to_chat(user, span_warning("The air here is too pure. I can only reveal my true self within the Terrorbog or my Hut!"))
-		revert_cast(user)
-		return FALSE
-
-	. = ..()
-	return TRUE
-
-/datum/status_effect/debuff/hag_bog_tether/wildshape/tick()
-	var/mob/living/carbon/human/species/wildshape/hag/H = owner
-	if(!istype(H))
-		return
-
-	var/area/A = get_area(H)
-	if(!istype(A, /area/rogue/outdoors/bog) && !istype(A, /area/rogue/indoors/shelter/bog) && !istype(A, /area/rogue/indoors/shelter/bog_hag) && !istype(A, /area/rogue/outdoors/bograt) && !istype(A, /area/rogue/under/cavewet) && !istype(A, /area/rogue/outdoors/desertzoomerzone))
-		to_chat(H, span_userdanger("The purity of the air shatters my form!"))
-
-		var/mob/living/carbon/human/original = H.stored_mob
-		if(original)
-			COOLDOWN_START(original, hag_transform_lockout, 2 MINUTES)
-
-		H.wildshape_untransform()
-		H.remove_status_effect(/datum/status_effect/debuff/hag_bog_tether/wildshape)
-
-/datum/status_effect/debuff/hag_bog_tether/tick()
-	var/mob/living/L = owner
-	if(!L)
-		return
-
-	var/area/A = get_area(L)
-
-	if(!istype(A, /area/rogue/outdoors/bog) && !istype(A, /area/rogue/indoors/shelter/bog) && !istype(A, /area/rogue/indoors/shelter/bog_hag) && !istype(A, /area/rogue/outdoors/desertzoomerzone))
-		to_chat(L, span_userdanger("The air is too pure! My monstrous form cannot sustain itself away from the Mother's roots!"))
-
-		var/obj/shapeshift_holder/H = locate() in L
-		if(H)
-			var/mob/living/carbon/human/hum = H.stored
-			COOLDOWN_START(hum, hag_transform_lockout, 2 MINUTES)
-			H.restore()
-		return
-
-/mob/living/consider_ambush(always = FALSE, ignore_cooldown = FALSE, min_dist = 1, max_dist = 9, silent = FALSE, budget_multiplier_floor = 0)
-	if(!always && HAS_TRAIT(src, TRAIT_BOGWALKER) && istype(get_area(src), /area/rogue/outdoors/desertzoomerzone))
-		return FALSE
+/datum/component/hag_artifact_repair/New()
+	natural_turfs |= list(/turf/open/floor/rogue/crimsondunes, /turf/open/floor/rogue/darkpath)
 	return ..()
 
 /area/rogue/under/dungeon/alLuqmani
