@@ -117,7 +117,7 @@
 		TEST_ASSERT_EQUAL(P.loc, B, "Nightsoil was not inserted")
 		R.poo_items += WEAKREF(P)
 	TEST_ASSERT_EQUAL(length(B.contents), 6, "Pouch must fit six portions")
-	TEST_ASSERT_EQUAL(length(R.scattered_tiles()), 0, "Stored items must not count as scattered")
+	TEST_ASSERT_EQUAL(length(R.scattered_portions()), 0, "Stored items must not count as scattered")
 
 /datum/unit_test/ta_matthios_revolution_nightsoil_stench/Run()
 	var/obj/item/natural/poo/P = allocate(/obj/item/natural/poo)
