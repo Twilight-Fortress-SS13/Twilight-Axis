@@ -9,6 +9,11 @@
 	maximum_possible_slots = 2
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	traits_applied = list(TRAIT_FIREARMS_MARKSMAN, TRAIT_STEELHEARTED, TRAIT_DODGEEXPERT)
+	classes = list(
+	    "Jäger Deserter" = "Ex-soldier with handgonne, excellent survival skills and axe to chop some wood and heads", 
+		"Veteran" = "Long ago you were a soldier...or pretend to be. Now you are a man from the road with your trusty pistol and dagger",
+		"Zybantine Prisoner" = "Fate is a cruel joke. After the Twilight War, you were taken prisoner by the Empire. You had two choices: join the Empire’s forces or die. Some time later, you managed to escape",
+	)
 	subclass_stats = list(
 		STATKEY_STR = 1,
 		STATKEY_WIL = 2,
@@ -17,7 +22,7 @@
 		STATKEY_CON = 2,
 	)
 	subclass_skills = list(
-		/datum/skill/combat/twilight_firearms = SKILL_LEVEL_MASTER,
+		/datum/skill/combat/twilight_firearms = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN,
@@ -40,7 +45,7 @@
 		/datum/skill/craft/traps = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/sewing = SKILL_LEVEL_APPRENTICE
 	)
-
+	
 /datum/outfit/job/roguetown/bandit/twilight_afreet/pre_equip(mob/living/carbon/human/H) //Basically an evil jager
 	..()
 	if (!istype(H.patron, /datum/patron/inhumen/matthios))
@@ -50,38 +55,65 @@
 	shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft
 	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves
 	id = /obj/item/mattcoin
-
+	
 /datum/class_choice/ta_afreet_style
 	name = "Archetype"
 	options = list(
 		"Jäger Deserter" = list(
-			"mask" = /obj/item/clothing/mask/rogue/facemask/steel,
-			"cloak" = /obj/item/clothing/cloak/half/brown,
-			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants,
-			"armor" = /obj/item/clothing/suit/roguetown/armor/leather,
-			"beltr" = /obj/item/rogueweapon/stoneaxe/woodcut/steel,
-			"backl" = /obj/item/storage/backpack/rogue/backpack,
-			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft,
-			"head" = /obj/item/clothing/head/roguetown/grenzelhofthat,
+			"mask"   = /obj/item/clothing/mask/rogue/facemask/steel,
+			"cloak"  = /obj/item/clothing/cloak/half/brown,
+			"pants"  = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants,
+			"armor"  = /obj/item/clothing/suit/roguetown/armor/leather,
+			"beltr"  = /obj/item/rogueweapon/stoneaxe/woodcut/steel,
+			"backl"  = /obj/item/storage/backpack/rogue/backpack,
+			"shirt"  = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft,
+			"head"   = /obj/item/clothing/head/roguetown/grenzelhofthat,
 			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather,
-			"belt" = /obj/item/storage/belt/rogue/leather,
+			"belt"   = /obj/item/storage/belt/rogue/leather,
 			"backpack_contents" = list( /obj/item/twilight_powderflask = 1, /obj/item/rogueweapon/huntingknife = 1, /obj/item/flint = 1, /obj/item/bedroll = 1, /obj/item/needle/thorn = 1, /obj/item/natural/cloth/bandage = 1, /obj/item/flashlight/flare/torch = 1 ),
-			"skills" = list(/datum/skill/combat/axes = 4),
+			"skills" = list( /datum/skill/combat/axes = SKILL_LEVEL_EXPERT ),
 			"desc" = "Ex-soldier with handgonne, excellent survival skills and axe to chop some wood and heads",
 		),
 		"Veteran" = list(
-			"mask" = /obj/item/clothing/mask/rogue/ragmask/red,
-			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat,
-			"shirt" = /obj/item/clothing/suit/roguetown/shirt/freifechter,
-			"beltr" = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol,
-			"beltl" = /obj/item/quiver/twilight_bullet/lead,
-			"backl" = /obj/item/storage/backpack/rogue/satchel,
+			"mask"   = /obj/item/clothing/mask/rogue/ragmask/red,
+			"armor"  = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat,
+			"shirt"  = /obj/item/clothing/suit/roguetown/shirt/freifechter,
+			"beltr"  = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol,
+			"beltl"  = /obj/item/quiver/twilight_bullet/lead,
+			"backl"  = /obj/item/storage/backpack/rogue/satchel,
 			"wrists" = /obj/item/rogueweapon/katar/punchdagger,
-			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants,
-			"belt" = /obj/item/storage/belt/rogue/leather/twilight_holsterbelt,
+			"pants"  = /obj/item/clothing/under/roguetown/heavy_leather_pants,
+			"belt"   = /obj/item/storage/belt/rogue/leather/twilight_holsterbelt,
 			"backpack_contents" = list( /obj/item/twilight_powderflask = 1, /obj/item/needle/thorn = 1, /obj/item/natural/cloth/bandage = 1, /obj/item/flashlight/flare/torch = 1, /obj/item/rogueweapon/huntingknife/idagger/steel = 1, /obj/item/rogueweapon/scabbard/sheath = 1 ),
-			"skills" = list(/datum/skill/combat/knives = 4, /datum/skill/craft/alchemy = 1),
+			"skills" = list( /datum/skill/combat/knives = SKILL_LEVEL_EXPERT, /datum/skill/craft/alchemy = SKILL_LEVEL_NOVICE ),
 			"desc" = "Long ago you were a soldier...or pretend to be. Now you are a man from the road with your trusty pistol and dagger",
+		),
+		"Zybantine Prisoner" = list(		
+			"head"   = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen,
+			"mask"   = /obj/item/clothing/mask/rogue/ragmask/red,
+			"neck"   = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle,
+			"cloak"  = /obj/item/clothing/cloak/dunestalker,
+			"armor"  = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/raneshen,
+			"shirt"  = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/chargah,
+			"backl"  = /obj/item/storage/backpack/rogue/satchel,
+			"gloves" = /obj/item/clothing/gloves/roguetown/fingerless_leather,
+			"belt"   = /obj/item/storage/belt/rogue/leather/shalal,
+			"beltr"  = /obj/item/rogueweapon/scabbard/sword,
+			"beltl"  = /obj/item/quiver/twilight_bullet/lead,
+			"pants"  = /obj/item/clothing/under/roguetown/trou/leather/pontifex/raneshen,
+			"shoes"  = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced,
+			"backr"  = /obj/item/gun/ballistic/twilight_firearm/arquebus/jezail,
+			"l_hand" = /obj/item/rogueweapon/sword/sabre,
+			"backpack_contents" = list(
+				/obj/item/twilight_powderflask = 1,
+				/obj/item/needle/thorn = 1,
+				/obj/item/natural/cloth/bandage = 1,
+				/obj/item/flashlight/flare/torch = 1,
+				/obj/item/rogueweapon/huntingknife/idagger/steel = 1,
+				/obj/item/rogueweapon/scabbard/sheath = 1
+			),
+			"skills" = list( /datum/skill/combat/swords = SKILL_LEVEL_EXPERT ),
+			"desc" = "Fate is a cruel joke. After the Twilight War, you were taken prisoner by the Empire. You had two choices: join the Empire’s forces or die. Some time later, you managed to escape",
 		),
 	)
 
