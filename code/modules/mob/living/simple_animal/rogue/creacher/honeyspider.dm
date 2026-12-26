@@ -32,10 +32,14 @@
 	melee_damage_lower = 17
 	melee_damage_upper = 21
 	environment_smash = ENVIRONMENT_SMASH_NONE
+	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/spider // TA EDIT
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/meat,
 					//obj/item/bodypart,
 					/obj/item/organ,
 					)
+	tame_food_type = list(/obj/item/reagent_containers/food/snacks/rogue/meat) // TA EDIT
+	tame_chance = 15 // TA EDIT
+	bonus_tame_chance = 10 // TA EDIT
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
 	STACON = 6
 	STASTR = 9
@@ -43,6 +47,7 @@
 	deaggroprob = 0
 	attack_sound = list('sound/vo/mobs/spider/attack (1).ogg','sound/vo/mobs/spider/attack (2).ogg','sound/vo/mobs/spider/attack (3).ogg','sound/vo/mobs/spider/attack (4).ogg')
 	aggressive = 1
+	var/fixed_gender = FALSE // TA EDIT
 
 	//new ai, old ai off
 	ai_controller = /datum/ai_controller/spider
@@ -62,17 +67,65 @@
 					/obj/item/natural/hide = 1)
 	health = HONEYSPIDER_MUTATED_HEALTH
 	maxHealth = HONEYSPIDER_MUTATED_HEALTH
+	animal_species = null // TA EDIT
+	breedchildren = 0 // TA EDIT
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/ai_aggro_system)
-	if(!livestock_profile)
-		gender = MALE
-		if(prob(33))
-			gender = FEMALE
+	if(ai_controller) // TA EDIT START
+		AddComponent(/datum/component/ai_aggro_system)
+	if(!fixed_gender && !livestock_profile)
+		gender = prob(33) ? FEMALE : MALE
+	if(!livestock_profile && gender == FEMALE && !adult_growth && domestic_profile)
+		childtype = list(
+			/mob/living/simple_animal/hostile/retaliate/rogue/spider/spiderling = 67,
+			/mob/living/simple_animal/hostile/retaliate/rogue/spider/spiderling/female = 33,
+		)
+	else if(!livestock_profile || adult_growth || gender != FEMALE)
+		childtype = null
 	update_icon()
-	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_type)
+	if(ai_controller)
+		ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache) // TA EDIT END
 	ADD_TRAIT(src, TRAIT_KNEESTINGER_IMMUNITY, INNATE_TRAIT)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/male // TA EDIT START
+	fixed_gender = TRUE
+	gender = MALE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/female
+	fixed_gender = TRUE
+	gender = FEMALE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/spiderling
+	name = "beespiderling"
+	desc = "A young beespider, still too small to pose much of a threat."
+	fixed_gender = TRUE
+	gender = MALE
+	animal_species = null
+	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/spider/male
+	health = 25
+	maxHealth = 25
+	melee_damage_lower = 1
+	melee_damage_upper = 4
+	STACON = 3
+	STASTR = 2
+	STASPD = 7
+	mob_size = MOB_SIZE_SMALL
+	aggressive = 0
+	ai_controller = null
+	can_receive_livestock_commands = FALSE
+	domestic_profile = null
+	can_buckle = FALSE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/spiderling/Initialize(mapload)
+	. = ..()
+	var/matrix/spiderling_scale = matrix()
+	spiderling_scale.Scale(0.65, 0.65)
+	transform = spiderling_scale
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/spiderling/female
+	gender = FEMALE
+	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/spider/female // TA EDIT END
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/AttackingTarget()
 	. = ..()
@@ -80,6 +133,7 @@
 		var/mob/living/L = target
 		if(L.reagents)
 			L.reagents.add_reagent(/datum/reagent/toxin/venom, 1)
+
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/death(gibbed)
 	..()
@@ -131,22 +185,14 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider
 	var/domestic_profile = /datum/livestock_profile/beespider
-	tame_chance = 25
-	bonus_tame_chance = 15
-	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/spider
 	can_buckle = TRUE
 	buckle_lying = 0
 	ride_move_delay = BEESPIDER_RIDE_DELAY
-	childtype = list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling = 50,
-		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling/male = 50,
-	)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/mutated
 	domestic_profile = null
 	tame_chance = 0
 	bonus_tame_chance = 0
-	animal_species = null
 	childtype = null
 	can_buckle = FALSE
 
@@ -157,18 +203,28 @@
 	)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/tamed(mob/user)
+	ai_controller?.clear_aggro() // TA EDIT
 	. = ..()
 	setup_spider_mount()
-	if(livestock_profile || !domestic_profile || stat == DEAD)
+	if(livestock_profile || !domestic_profile || stat == DEAD || adult_growth || !tame) // TA EDIT
 		return
 	var/mob/living/domestic_type = gender == FEMALE ? /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame : /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male
 	name = initial(domestic_type.name)
 	real_name = name
 	livestock_profile = domestic_profile
+	var/mob/living/simple_animal/domestic_spider = domestic_type // TA EDIT START
+	var/list/domestic_children = initial(domestic_spider.childtype)
+	childtype = gender == FEMALE && domestic_children ? domestic_children.Copy() : null // TA EDIT END
 	diet = BEESPIDER_DIET
 	food_type = feed_types(diet)
 	food_typecache = feed_typecache(diet)
-	AddComponent(/datum/component/domestic_animal, livestock_profile)
+	var/datum/component/domestic_animal/domestic = AddComponent(/datum/component/domestic_animal, livestock_profile)
+	var/mob/living/carbon/human/tamer = user // TA EDIT START
+	if(istype(tamer) && domestic && !domestic.brand)
+		domestic.set_brand(tamer.get_livestock_brand())
+	if(genetics && !ispath(genetics))
+		genetic_base_foods = food_type.Copy()
+		genetics.refresh() // TA EDIT END
 	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame
@@ -177,6 +233,10 @@
 	tame = TRUE
 	pet_passive = TRUE
 	livestock_profile = /datum/livestock_profile/beespider
+	childtype = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling = 50,
+		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling/male = 50,
+	)
 	diet = BEESPIDER_DIET
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 1)
 	butcher_results = list(

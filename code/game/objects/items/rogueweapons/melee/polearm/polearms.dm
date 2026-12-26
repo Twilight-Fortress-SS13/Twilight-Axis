@@ -502,7 +502,7 @@
 /obj/item/rogueweapon/fishspear/attack_self(mob/user)
 	if(user.used_intent.type == SPEAR_CAST)
 		if(user.doing)
-			user.doing = 0
+			user.stop_all_doing() // TA EDIT
 
 /obj/item/rogueweapon/fishspear/afterattack(obj/target, mob/user, proximity)
 	var/sl = user.get_skill_level(/datum/skill/labor/fishing) // User's skill level
@@ -783,9 +783,7 @@
 
 /obj/item/rogueweapon/halberd/silver/psy/relic
 	name = "\"Stigmata\""
-	desc = "Christened in the Siege of Lirvas, these silver-tipped poleaxes - wielded by a lonesome contingent of Saint Eora's \
-	paladins - kept the horrors at bay for forty daes-and-nites. Long-since-recovered from the rubble, this relic now serve as \
-	a bulwark for the defenseless."
+	desc = "It is said that stigmatas - wounds that mirror Psydon's own - appear without cause upon the bodies of All-Father's most devout. These silver-tipped poleaxes, wielded by Saint Eora's paladins in the last daes of the War in Heaven, were forged to cause a similar type of wound, striking directly at the hearts of those who threaten peace." //TA EDIT
 	icon_state = "psyhalberd"
 	force = 25
 	wdefense = 7

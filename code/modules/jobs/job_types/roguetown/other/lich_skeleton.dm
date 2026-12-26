@@ -21,6 +21,17 @@ LICH SKELETONS
 
 	change_origin(H, /datum/virtue/origin/unselectable/skeleton, "Legion")
 
+/datum/advclass/greater_skeleton/lich/equipme(mob/living/carbon/human/H, dummy = FALSE, list/given_answers = null, apply_prefs = TRUE) // TA EDIT START
+	. = ..(H, dummy, given_answers, apply_prefs)
+	if(H && !dummy && maximum_possible_slots != -1)
+		RegisterSignal(H, COMSIG_LIVING_DEATH, PROC_REF(on_limited_lich_skeleton_death))
+
+/datum/advclass/greater_skeleton/lich/proc/on_limited_lich_skeleton_death(mob/living/carbon/human/H)
+	SIGNAL_HANDLER
+	UnregisterSignal(H, COMSIG_LIVING_DEATH)
+	if(total_slots_occupied > 0)
+		SSrole_class_handler.adjust_class_amount(src, -1) // TA EDIT END
+
 // Melee goon w/ sidearm picks like javs/sling/knife/single use net. All-rounder.
 /datum/advclass/greater_skeleton/lich/legionnaire
 	name = "Ancient Legionnaire"
@@ -63,7 +74,7 @@ LICH SKELETONS
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/studded
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/paalloy
-	shoes = /obj/item/clothing/shoes/roguetown/sandals/paalloy
+	shoes = /obj/item/clothing/shoes/roguetown/boots/paalloy // TA EDIT
 	gloves = /obj/item/clothing/gloves/roguetown/chain/paalloy
 	belt = /obj/item/storage/belt/rogue/leather/black
 
@@ -166,7 +177,7 @@ LICH SKELETONS
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/studded
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/paalloy
-	shoes = /obj/item/clothing/shoes/roguetown/sandals/paalloy
+	shoes = /obj/item/clothing/shoes/roguetown/boots/paalloy // TA EDIT
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/padagger
 	gloves = /obj/item/clothing/gloves/roguetown/angle
 	belt = /obj/item/storage/belt/rogue/leather/black
@@ -403,7 +414,7 @@ LICH SKELETONS
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/jacket/artijacket/lich
 	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves/blacksmith/lich
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/paalloy
-	shoes = /obj/item/clothing/shoes/roguetown/sandals/paalloy
+	shoes = /obj/item/clothing/shoes/roguetown/boots/paalloy // TA EDIT
 	belt = /obj/item/storage/belt/rogue/leather //regular looks nicer
 
 	backl = /obj/item/storage/backpack/rogue/backpack
@@ -490,7 +501,7 @@ LICH SKELETONS
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/studded
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/paalloy
-	shoes = /obj/item/clothing/shoes/roguetown/sandals/paalloy
+	shoes = /obj/item/clothing/shoes/roguetown/boots/paalloy // TA EDIT
 	gloves = /obj/item/clothing/gloves/roguetown/chain/paalloy
 	belt = /obj/item/storage/belt/rogue/leather/black
 
@@ -548,7 +559,7 @@ LICH SKELETONS
 
 	ADD_TRAIT(H, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
 	ADD_TRAIT(H, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC) //Unique perk, you can splash out a TON of damage.
-	ADD_TRAIT(H, TRAIT_NORUN, TRAIT_GENERIC) //You can't sprint at all, lock in. Mages/Archers will wipe you.
+	//ADD_TRAIT(H, TRAIT_NORUN, TRAIT_GENERIC) //You can't sprint at all, lock in. Mages/Archers will wipe you.
 
 	H.adjust_skillrank(/datum/skill/combat/swords, 3, TRUE)
 	H.adjust_skillrank(/datum/skill/combat/shields, 3, TRUE)
@@ -658,7 +669,7 @@ LICH SKELETONS
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/studded
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy/chain
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/paalloy
-	shoes = /obj/item/clothing/shoes/roguetown/sandals/paalloy
+	shoes = /obj/item/clothing/shoes/roguetown/boots/paalloy // TA EDIT
 	gloves = /obj/item/clothing/gloves/roguetown/chain/paalloy
 	backr = /obj/item/rogueweapon/shield/bronze/paalloy
 	belt = /obj/item/storage/belt/rogue/leather/black
@@ -810,7 +821,7 @@ LICH SKELETONS
 	cloak = /obj/item/clothing/cloak/tabard/toga/lich //Goes with the fit, so you get no choice of picks
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/cloth/lich
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/paalloy
-	shoes = /obj/item/clothing/shoes/roguetown/sandals/paalloy
+	shoes = /obj/item/clothing/shoes/roguetown/boots/paalloy // TA EDIT
 	gloves = /obj/item/clothing/gloves/roguetown/bandages/weighted/lich //Second weak spot, hands.
 	id = /obj/item/clothing/neck/roguetown/psicross/inhumen/paalloy //UP THE Z
 	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded/dark
@@ -829,7 +840,7 @@ LICH SKELETONS
 	H.adjust_blindness(-3)
 
 	//Our offensive kit
-	H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+	H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen) // TA EDIT - ORIGINAL: H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 	H.mind.AddSpell(new /datum/action/cooldown/spell/raise_deadite) //SPREAD THE... ROT? turn-player-corpses-into-player-zombies spell. No skeleton mitosis please.
 	//Our Utility Spells
 	H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diagnose/secular)

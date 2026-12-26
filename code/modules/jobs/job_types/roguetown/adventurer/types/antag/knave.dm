@@ -1,11 +1,11 @@
-/datum/advclass/knave //sneaky bastards - ranged classes of two flavors archers and rogues
+/datum/advclass/bandit/knave //sneaky bastards - ranged classes of two flavors archers and rogues
 	name = "Knave"
 	tutorial = "Not all followers of Matthios take by force. Thieves, poachers, and ne'er-do-wells of all forms steal from others from the shadows, long gone before their marks realize their misfortune."
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/bandit/knave
 	category_tags = list(CTAG_BANDIT)
-	cmode_music = 'sound/music/cmode/antag/combat_cutpurse.ogg'
+	cmode_music = sound("sound/music/cmode/antag/combat_cutpurse.ogg")
 	subclass_choices = list(
 		/datum/class_choice/knave_path,
 	)
@@ -41,6 +41,7 @@
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/stealing = SKILL_LEVEL_EXPERT, // TA EDIT
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_EXPERT,
 		/datum/skill/craft/traps = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/tracking = SKILL_LEVEL_JOURNEYMAN,
@@ -77,6 +78,7 @@
 			"skills" = list(
 				/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER,
 				/datum/skill/misc/sneaking = SKILL_LEVEL_MASTER,
+				/datum/skill/misc/stealing = SKILL_LEVEL_MASTER, // TA EDIT
 				/datum/skill/misc/lockpicking = SKILL_LEVEL_MASTER,
 			),
 			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, //we really need to make this not a grenade launcher subtype

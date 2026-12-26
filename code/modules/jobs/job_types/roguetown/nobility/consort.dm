@@ -6,6 +6,7 @@
 	total_positions = 0
 	spawn_positions = 0
 
+	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED RACES_OOZE)
 	tutorial = "Picked out of your political value rather than likely any form of love, you have become the rulers most trusted confidant--and likely friend--throughout your time at their side. Your loyalty, patience and trust will be tested this day... for the daggers that threaten the neck of the one who wears the crown are as equally pointed at your own." //no more refence to marriage or love, can be platonic
 
@@ -19,25 +20,15 @@
 	min_pq = 10 //should probably be higher with duchess at 50
 	max_pq = null
 	round_contrib_points = 3
-	vice_restrictions = list(/datum/charflaw/mute, /datum/charflaw/unintelligible, /datum/charflaw/wanted) //Needs to use the throat - sometimes
+	vice_restrictions = list(/datum/charflaw/mute, /datum/charflaw/unintelligible, /datum/charflaw/wanted) // TA EDIT
+
+	same_job_respawn_delay = 30 MINUTES
 
 	advclass_cat_rolls = list(CTAG_CONSORT = 2)
 	job_subclasses = list(
 		/datum/advclass/consort
 	)
 	has_subprefs = FALSE
-
-/datum/job/roguetown/lady/special_check_latejoin(client/C)
-	if(!..())
-		return FALSE
-	if(!C?.prefs)
-		return FALSE
-	return ducal_consort_pronoun_allowed(C.prefs.pronouns)
-
-/datum/job/roguetown/lady/get_unavailable_details(unavailable, datum/preferences/prefs)
-	if(unavailable == JOB_UNAVAILABLE_GENERIC && prefs && !ducal_consort_pronoun_allowed(prefs.pronouns))
-		return "The Grand Duke rejects you. Your gender is incompatible. Must be ([english_list(GLOB.ducal_consort_pronouns, and_text = ", or ")])"
-	return ..()
 
 /datum/advclass/consort
 	name = "Consort"
@@ -56,6 +47,7 @@
 		"Wax Putty II" = /obj/item/waxputty,
 	)
 	subclass_skills = list(
+		/datum/skill/misc/stealing = SKILL_LEVEL_EXPERT, // TA EDIT
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT,
@@ -88,6 +80,7 @@
 	head = /obj/item/clothing/head/roguetown/nyle/consortcrown
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/lord //weaker than duke's one
 	pants = /obj/item/clothing/under/roguetown/tights/puritan
+	backr = /obj/item/storage/backpack/rogue/satchel/short
 	shoes = /obj/item/clothing/shoes/roguetown/rosa/nine
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold
 	neck = /obj/item/clothing/neck/roguetown/ornateamulet/noble
@@ -123,7 +116,7 @@
 	)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_RICH, H)
-		record_round_statistic(STATS_MARRIAGES_MADE) //Terrible way to do this but like, it wouldn't work off the "I'm married proc" so here we are.
+		record_round_statistic(STATS_MARRIAGES_MADE)//Terrible way to do this but like, it wouldn't work off the "I'm married proc" so here we are.
 
 /obj/effect/proc_holder/spell/self/convertrole/servant
 	name = "Recruit Servant"

@@ -24,6 +24,7 @@ SUBSYSTEM_DEF(treasury)
 		TAX_CATEGORY_EXPORT_DUTY = 0.15,
 		TAX_CATEGORY_RECOVERED_SPOILS = 0.50,
 		TAX_CATEGORY_FINE = 1.0,
+		TAX_CATEGORY_ESTATE_LEVY = 0.15, //TA EDIT
 	)
 	var/trade_spread = 0.10
 	var/list/bank_accounts = list()
@@ -407,18 +408,24 @@ SUBSYSTEM_DEF(treasury)
 		return
 	return TRUE
 
-/datum/controller/subsystem/treasury/proc/grant_estate_income(mob/living/recipient, amount, is_starter = FALSE)
+/*/datum/controller/subsystem/treasury/proc/grant_estate_income(mob/living/recipient, amount, is_starter = FALSE)
 	if(!recipient || amount <= 0)
 		return FALSE
 	if(HAS_TRAIT(recipient, TRAIT_OUTLAW))
 		return FALSE
+	var/datum/job/J = SSjob.GetJob(recipient.job) //TA EDIT START
+	if(HAS_TRAIT(recipient, TRAIT_NOBLE))
+		if(!J)
+			return FALSE
+		else if(!(J.department_flag & NOBLEMEN))
+			return FALSE //TA EDIT END
 	var/datum/fund/account = get_account(recipient)
 	if(!account)
 		create_bank_account(recipient)
 		account = get_account(recipient)
 	if(!account)
 		return FALSE
-	var/source = recipient.job == "Merchant" ? "Azurian Trading Company" : "Noble Estate"
+	var/source = recipient.job == "Merchant" ? "Azurian Trading Company" : "Treasury Sponsorship" //TA EDIT
 	var/payout = is_starter ? amount + ESTATE_STARTER_BONUS : amount
 	if(!mint(account, payout, source, null, LEDGER_CITIZEN_ESTATE))
 		return FALSE
@@ -426,7 +433,7 @@ SUBSYSTEM_DEF(treasury)
 	total_noble_income += payout
 	send_ooc_note("<b>MEISTER:</b> You received [format_mammon(payout)]m. ([source])", name = recipient.real_name)
 	return TRUE
-
+*/ //TA EDIT
 /datum/controller/subsystem/treasury/proc/distribute_daily_payments()
 	if(!discretionary_fund)
 		return
@@ -541,7 +548,7 @@ SUBSYSTEM_DEF(treasury)
 		lines += "[pretty] [verb] from [old_pct]% to [new_pct]%."
 
 	if(rejected_concordat)
-		to_chat(usr, span_warning("While the Concordat of Zenitstadt is in force, no levy can go below [round(CONCORDAT_TITHE_RATE * 100)]%."))
+		to_chat(usr, span_warning("The Twilight Concordat forbids any levy below [round(CONCORDAT_TITHE_RATE * 100)]% while in force - the Church's tithe must be honoured.")) //TA EDIT
 
 	if(!length(lines))
 		return
@@ -549,7 +556,7 @@ SUBSYSTEM_DEF(treasury)
 	levy_rates_changed_day = GLOB.dayspassed
 	var/final_text = jointext(lines, "<br>")
 	if(concordat_active)
-		final_text += "<br><i>Under the Concordat of Zenitstadt, the Church of Azuria takes [round(CONCORDAT_TITHE_RATE * 100)]% of every taxed payment out of the Crown's share.</i>"
+		final_text += "<br><i>By the Twilight Concordat, [round(CONCORDAT_TITHE_RATE * 100)]% of every taxed transaction is tithed to the Church of Azuria, drawn from the Crown's share.</i>" //TA EDIT
 	var/final_announcement_text = bad_guy ? bad_announcement_text : good_announcement_text
 	priority_announce(final_text, final_announcement_text, pick('sound/misc/royal_decree.ogg', 'sound/misc/royal_decree2.ogg'), "Captain", strip_html = FALSE)
 	log_game("TAX RATES: [usr ? key_name(usr) : "system"] changed levy rates - [jointext(lines, " | ")]")
@@ -566,6 +573,8 @@ SUBSYSTEM_DEF(treasury)
 			return "Export Duty"
 		if(TAX_CATEGORY_RECOVERED_SPOILS)
 			return "Recovered Spoils"
+		if(TAX_CATEGORY_ESTATE_LEVY) //TA EDIT
+			return "Estate Peasants Levy" //TA EDIT
 		if(TAX_CATEGORY_FINE)
 			return "Fine"
 	return capitalize(category)
@@ -577,6 +586,18 @@ SUBSYSTEM_DEF(treasury)
 		return FALSE
 	record_treasury_expense(TREASURY_FLOW_WITHDRAWAL, ismob(target) ? treasury_role_of(target) : "Unknown", amt)
 	return TRUE
+
+/datum/controller/subsystem/treasury/proc/give_money_treasury(amt, source = "Treasury income") // TA EDIT
+	if(!amt)
+		return FALSE
+	if(amt > 0)
+		return mint(discretionary_fund, amt, source)
+	return burn(discretionary_fund, abs(amt), source)
+
+/datum/controller/subsystem/treasury/proc/log_to_steward(msg) // TA EDIT
+	if(!msg)
+		return
+	log_game("STEWARD LOG: [msg]")
 
 /datum/controller/subsystem/treasury/proc/get_poll_levy_category(mob/living/H)
 	if(!H)

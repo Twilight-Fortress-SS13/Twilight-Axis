@@ -13,7 +13,7 @@
 	subclass_choices = list(
 		/datum/class_choice/isenban_smith_weapon,
 	)
-	cmode_music = 'sound/music/combat_dwarf.ogg'
+	cmode_music = sound("sound/music/combat_dwarf.ogg")
 	extra_context = "This subclass is race-limited to: Dwarves."
 	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_TRAINED_SMITH, TRAIT_SMITHING_EXPERT) //Another one off exception for a combat role
 	subclass_stats = list(
@@ -88,7 +88,7 @@
 	subclass_choices = list(
 		/datum/class_choice/isenban_soldier_weapon,
 	)
-	cmode_music = 'sound/music/combat_dwarf.ogg'
+	cmode_music = sound("sound/music/combat_dwarf.ogg")
 	extra_context = "This subclass is race-limited to: Dwarves."
 	traits_applied = list(TRAIT_HEAVYARMOR)
 	subclass_stats = list(

@@ -15,14 +15,19 @@ endmap
 map roguetest
 endmap
 
-map dun_manor
-endmap
-
 map jagged_jaw
 	votable
 endmap
 
 map dun_world
+	votable
+endmap
+
+map rockhill
+	votable
+endmap
+
+map deserttown
 	default
 	votable
 endmap

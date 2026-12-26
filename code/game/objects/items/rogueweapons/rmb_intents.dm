@@ -47,13 +47,13 @@
 	var/mob/living/carbon/human/HU = user
 	var/target_zone = HT.zone_selected
 	var/user_zone = HU.zone_selected
-	var/newcd = (BAIT_RCLICK_CD - HU.get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS))
+	var/newcd = HU.get_rclick_cd(BAIT_RCLICK_CD) //TA EDIT
 
 	if(HT.has_status_effect(/datum/status_effect/debuff/baited) || user.has_status_effect(/datum/status_effect/debuff/baitcd))
 		return	//We don't do anything if either of us is affected by bait statuses
 
 	if(!HT.can_see_cone(user) && HT.mind && HT.get_tempo_bonus(TEMPO_TAG_FEINTBAIT_FOV))
-		newcd = 5 SECONDS
+		newcd = HU.get_rclick_cd(5 SECONDS, apply_tempo = FALSE) //TA EDIT
 		to_chat(user, span_notice("[HT.p_they()] didn't see me! Nothing happened!"))
 		HU.apply_status_effect(/datum/status_effect/debuff/baitcd, newcd)
 		return
@@ -196,7 +196,7 @@
 	perc = CLAMP(perc, 10, 90) // guaranteed at least a 10% chance barring extenuations
 
 	var/special_msg
-	var/newcd = (FEINT_RCLICK_CD - user.get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS))
+	var/newcd = user.get_rclick_cd(FEINT_RCLICK_CD) //TA EDIT
 	var/channel_broken = L.channeling_spell?.is_committed_channel()
 
 	if(channel_broken)
@@ -208,7 +208,7 @@
 		if(L.has_status_effect(/datum/status_effect/buff/weapon_binded))
 			perc = 0
 			special_msg = span_warning("They had my tricks figured out and are too aware!")
-			newcd = 10 SECONDS
+			newcd = user.get_rclick_cd(10 SECONDS, apply_tempo = FALSE) //TA EDIT
 
 		if(L.has_status_effect(/datum/status_effect/debuff/feinted))
 			perc = 0
@@ -216,13 +216,13 @@
 
 		if(!L.can_see_cone(user) && L.mind && L.get_tempo_bonus(TEMPO_TAG_FEINTBAIT_FOV))
 			perc = 0
-			newcd = 5 SECONDS
+			newcd = user.get_rclick_cd(5 SECONDS, apply_tempo = FALSE) //TA EDIT
 			special_msg = span_warning("They need to see me for me to feint them!")
 
 	if(L.has_status_effect(/datum/status_effect/buff/clash))
 		L.remove_status_effect(/datum/status_effect/buff/clash)
 		to_chat(user, span_notice("[L.p_their(TRUE)] Guard disrupted!"))
-		newcd = ((BASE_RCLICK_CD + 10 SECONDS) - user.get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS))
+		newcd = user.get_rclick_cd(BASE_RCLICK_CD + 10 SECONDS) //TA EDIT
 		perc = 100
 
 	if(!prob(perc)) //feint intent increases the immobilize duration significantly
@@ -240,12 +240,15 @@
 	L.interrupt_spell_channel()
 
 	var/effect_to_apply = (L.mind ? /datum/status_effect/debuff/vulnerable : /datum/status_effect/debuff/exposed)
+	var/is_mount = FALSE
+	if(istype(L, /mob/living/simple_animal) && L.GetComponent(/datum/component/riding))
+		is_mount = TRUE
 
 	L.apply_status_effect(effect_to_apply, feintdur)
 	L.apply_status_effect(/datum/status_effect/debuff/clickcd, max(1.5 SECONDS + skill_factor, 2.5 SECONDS))
-	L.Immobilize(0.5 SECONDS)
+	L.Immobilize(is_mount ? 2 SECONDS : 0.5 SECONDS)
 	L.stamina_add(L.stamina * 0.1)
-	L.apply_slowdown(3 SECONDS)
+	L.apply_slowdown(is_mount ? 4 SECONDS : 3 SECONDS, is_mount ? SLOWDOWN_SEVERITY_HEAVY : SLOWDOWN_SEVERITY_MODERATE) // TA EDIT
 	if(L.d_intent == INTENT_DODGE)
 		L.changeNext_def(clamp(L.dodgetime + 3, 0, CLICK_CD_DODGE))
 		L.changeMaxDodge(-3)
@@ -281,5 +284,13 @@
 
 /datum/rmb_intent/weak
 	name = "weak"
-	desc = "Your attacks deal 20% damage and will never critically-hit. Useful for longer punishments, play-fighting, and bloodletting."
+	desc = "Your attacks deal 20% damage and will never critically-hit. Useful for longer punishments, play-fighting, and bloodletting.\nRight click will attempt to steal from the target." // TA EDIT
 	icon_state = "rmbweak"
+
+/datum/rmb_intent/weak/special_attack(mob/living/carbon/human/user, mob/living/carbon/human/target) // TA EDIT
+	if(!istype(target) || !istype(user) || !target.Adjacent(user)) // TA EDIT
+		return // TA EDIT
+	if(user.incapacitated()) // TA EDIT
+		return // TA EDIT
+	user.attempt_steal(user, target) // TA EDIT
+	return ..() // TA EDIT

@@ -7,8 +7,12 @@
 	total_positions = 1
 	spawn_positions = 1
 	round_contrib_points = 2
+	// TA REMOVAL START
+	/*
 	var/list/traits_applied
 	traits_applied = list(TRAIT_PSYCHOSIS, TRAIT_NOSTINK, TRAIT_MANIAC_AWOKEN, TRAIT_HOMESTEAD_EXPERT) // Maniac_Awoken no longer has any function other than the flavor text and trait
+	*/
+	// TA REMOVAL END
 	allowed_sexes = list(MALE, FEMALE)
 
 	allowed_ages = list(AGE_ADULT, AGE_MIDDLEAGED, AGE_OLD)
@@ -17,14 +21,14 @@
 	min_pq = 100 //the magic of an allowlist server.
 	max_pq = null
 	tutorial = "The Lunatic, shunned by society and a magnet for misfortune. Your task is simple yet perilous: survive by \
-	any means, though your very existence invites danger from every corner. It is said that Azure Peak drives those most \
+	any means, though your very existence invites danger from every corner. It is said that town drives those most \
 	familiar with it, the most insane."
 	display_order = JDO_LUNATIC
 	selection_color = JCOLOR_SIDEFOLK
 
-	cmode_music = 'sound/music/combat_bum.ogg'
+	cmode_music = sound("sound/music/combat_bum.ogg")
 
-	job_traits = list(TRAIT_JESTERPHOBIA)
+	job_traits = list(TRAIT_JESTERPHOBIA, TRAIT_PSYCHOSIS, TRAIT_NOSTINK, TRAIT_MANIAC_AWOKEN, TRAIT_HOMESTEAD_EXPERT) // TA EDIT - ORIGINAL: job_traits = list(TRAIT_JESTERPHOBIA)
 
 	advclass_cat_rolls = list(CTAG_LUNATIC = 2)
 	job_subclasses = list(
@@ -45,6 +49,7 @@
 	)
 	subclass_skills = list(
 		/datum/skill/misc/sneaking = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/stealing = SKILL_LEVEL_APPRENTICE, // TA EDIT
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,

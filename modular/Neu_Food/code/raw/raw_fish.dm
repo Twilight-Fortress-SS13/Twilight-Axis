@@ -10,7 +10,7 @@
 	obj_flags = CAN_BE_HIT
 	var/dead = TRUE
 	var/no_rarity_sprite = FALSE // Whether this fish has rarity based sprites. If not, don't change icon states
-	var/base_icon_state = "carp"
+	base_icon_state = "carp" // TA EDIT
 	var/sinkable = FALSE
 	max_integrity = 50
 	sellprice = FISH_PRICE_GOOD

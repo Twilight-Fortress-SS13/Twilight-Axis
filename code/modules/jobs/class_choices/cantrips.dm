@@ -17,3 +17,15 @@
 
 /datum/class_choice/cantrip/refugee
 	requires = list("Past" = "Wandering Yogi (Vizier)")
+
+// TA EDIT START
+/proc/grant_poke_spell(mob/living/carbon/human/user)
+	if(!user?.mind)
+		return
+	var/datum/class_choice/cantrip/choice = new
+	var/list/options = choice.get_options(user)
+	var/selected = tgui_input_list(user, "Choose your cantrip.", "Arcyne Progress", options)
+	if((selected in options) && !QDELETED(user) && user.mind)
+		choice.apply(user, null, selected)
+	qdel(choice)
+// TA EDIT END

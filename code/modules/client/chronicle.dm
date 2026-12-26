@@ -139,6 +139,7 @@ GLOBAL_DATUM(chronicle, /datum/chronicle)
 	rows += list(stat_row("Ankles Broken", "#ac5d5d", list(STATS_ANKLES_BROKEN)))
 	rows += list(stat_row("People Smitten", "#e6d927", list(STATS_PEOPLE_SMITTEN)))
 	rows += list(stat_row("People Drowned", "#50aeb4", list(STATS_PEOPLE_DROWNED)))
+	rows += list(stat_row("Items Stolen", "#8f816b", list(STATS_ITEMS_PICKPOCKETED))) // TA EDIT
 	rows += list(stat_row("Drugs Snorted", "#c24bc2", list(STATS_DRUGS_SNORTED)))
 	rows += list(stat_row("Laughs Had", "#90a037", list(STATS_LAUGHS_MADE)))
 	rows += list(stat_row("Taxes Collected", "#f5c02e", list(STATS_TAXES_COLLECTED)))
@@ -174,7 +175,7 @@ GLOBAL_DATUM(chronicle, /datum/chronicle)
 
 	var/list/races = list()
 	races += list(stat_row("Humens", "#8B4513", list(STATS_ALIVE_NORTHERN_HUMANS)))
-	races += list(stat_row("Dwarves", "#808080", list(STATS_ALIVE_DWARVES)))
+	races += list(stat_row("Dwarves & Gnomes", "#808080", list(STATS_ALIVE_DWARVES, STATS_ALIVE_GNOMES))) // TA EDIT
 	races += list(stat_row("Pure & Half-Elves", "#87CEEB", list(STATS_ALIVE_WOOD_ELVES, STATS_ALIVE_SUN_ELVES, STATS_ALIVE_HALF_ELVES)))
 	races += list(stat_row("Dark Elves", "#7729af", list(STATS_ALIVE_DARK_ELVES)))
 	races += list(stat_row("Tieflings & Aasimars", "#e7e3d9", list(STATS_ALIVE_AASIMAR, STATS_ALIVE_TIEFLINGS)))
@@ -183,7 +184,8 @@ GLOBAL_DATUM(chronicle, /datum/chronicle)
 	races += list(stat_row("Zardmen & Dracon", "#FFD700", list(STATS_ALIVE_LIZARDS, STATS_ALIVE_DRACON)))
 	races += list(stat_row("Half & Wildkins", "#d49d7c", list(STATS_ALIVE_HALFKIN, STATS_ALIVE_WILDKIN)))
 	races += list(stat_row("Lupians/Venardines & Tabaxi", "#99dfd5", list(STATS_ALIVE_LUPIANS, STATS_ALIVE_VULPS, STATS_ALIVE_TABAXI)))
-	races += list(stat_row("Constructs", "#c0c6c7", list(STATS_ALIVE_CONSTRUCTS)))
+	races += list(stat_row("Constructs and Revenants", "#c0c6c7", list(STATS_ALIVE_CONSTRUCTS, STATS_ALIVE_REVENANTS))) // TA EDIT
+	races += list(stat_row("Au Ra", "#6d214f", list(STATS_ALIVE_AURA))) // TA EDIT
 	races += list(stat_row("Fluvian & Axians", "#9ACD32", list(STATS_ALIVE_MOTHS, STATS_ALIVE_AXIAN)))
 
 	var/ruler_patron = GLOB.azure_round_stats[STATS_MONARCH_PATRON]

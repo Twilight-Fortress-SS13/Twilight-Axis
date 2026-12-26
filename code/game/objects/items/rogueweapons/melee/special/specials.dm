@@ -67,14 +67,14 @@
 	return H
 
 /obj/item/rogueweapon/mace/stunmace
+	wlength = WLENGTH_NORMAL // TA EDIT
 	name = "stunmace"
 	icon = 'icons/roguetown/weapons/special/special32.dmi'
-	force = 15
-	force_wielded = 15
+	force = 25 // TA EDIT
+	force_wielded = 25 // TA EDIT
 	icon_state = "stunmace0"
 	desc = "Pain is our currency here."
 	gripped_intents = null
-	special = /datum/special_intent/warhammer_swing
 	w_class = WEIGHT_CLASS_NORMAL
 	possible_item_intents = list(/datum/intent/mace/strike/stunner, /datum/intent/mace/smash/stunner)
 	wbalance = WBALANCE_NORMAL
@@ -113,11 +113,18 @@
 /obj/item/rogueweapon/mace/stunmace/funny_attack_effects(mob/living/target, mob/living/user, nodmg)
 	. = ..()
 	if(on)
-		target.electrocute_act(5, src)
-		charge -= 33
+		if(target.stamina >= target.max_stamina) // TA EDIT START
+			target.electrocute_act(5, src)
+			charge -= 6
+		else/// TODO: Check target.STACON!!!!!!!!!! - EDIT: I never did. Whoops!
+			target.energy_add(-10)
+			target.stamina_add(5)
+			charge -= 3 // TA EDIT END
 		if(charge <= 0)
 			on = FALSE
 			charge = 0
+			force = 25 // TA EDIT
+			force_wielded = 25 // TA EDIT
 			update_icon()
 			if(user.a_intent)
 				var/datum/intent/I = user.a_intent
@@ -133,6 +140,8 @@
 /obj/item/rogueweapon/mace/stunmace/attack_self(mob/user)
 	if(on)
 		on = FALSE
+		force = 25 // TA EDIT
+		force_wielded = 25 // TA EDIT
 	else
 		if(charge <= 33)
 			to_chat(user, span_warning("It's out of juice."))
@@ -140,6 +149,8 @@
 		user.visible_message(span_warning("[user] flicks [src] on."))
 		on = TRUE
 		charge--
+		force = 6 // TA EDIT
+		force_wielded = 6 // TA EDIT
 	playsound(user, pick('sound/items/stunmace_toggle (1).ogg','sound/items/stunmace_toggle (2).ogg','sound/items/stunmace_toggle (3).ogg'), 100, TRUE)
 	if(user.a_intent)
 		var/datum/intent/I = user.a_intent
@@ -157,6 +168,8 @@
 	if(charge <= 0)
 		on = FALSE
 		charge = 0
+		force = 25 // TA EDIT
+		force_wielded = 25 // TA EDIT
 		update_icon()
 		var/mob/user = loc
 		if(istype(user))
@@ -173,6 +186,8 @@
 			user.electrocute_act(5, src)
 		on = FALSE
 		charge = 0
+		force = 25 // TA EDIT
+		force_wielded = 25 // TA EDIT
 		update_icon()
 		playsound(src, pick('sound/items/stunmace_toggle (1).ogg','sound/items/stunmace_toggle (2).ogg','sound/items/stunmace_toggle (3).ogg'), 100, TRUE)
 
@@ -226,6 +241,8 @@
 
 /obj/item/rogueweapon/spear/keep_standard/Initialize(mapload)
 	. = ..()
+	if(SSmapping.config.map_name == "Desert Town") // TA EDIT
+		name = "Sultan's Standard" // TA EDIT
 	if(GLOB.lordprimary)
 		lordcolor(GLOB.lordprimary, GLOB.lordsecondary)
 	GLOB.lordcolor += src
@@ -374,17 +391,18 @@
 // Handclaws.
 	// Variant of the Katar, originally region-locked to Gronn. Harsh damage, harsher windups.
 /obj/item/rogueweapon/handclaw
+	special = /datum/special_intent/claw_rake // TA EDIT
 	name = "iron hound claws"
 	desc = "A pair of heavily curved claws, styled after beasts of the wilds for rending bare flesh, \
 			A show of the continual worship and veneration of beasts of strength in Gronn."
 	icon_state = "ironclaws"
 	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
-	wdefense = 3
-	force = 25
-	possible_item_intents = list(/datum/intent/claw/cut, /datum/intent/claw/chop)
-	wbalance = WBALANCE_NORMAL
+	wdefense = 5
+	force = 30
+	possible_item_intents = list(/datum/intent/claw/cut/iron, /datum/intent/claw/lunge/iron, /datum/intent/claw/rend)
+	wbalance = WBALANCE_SWIFT // TA EDIT
 	slot_flags = ITEM_SLOT_HIP
-	max_blade_int = 150
+	max_blade_int = 300 // TA EDIT
 	max_integrity = 200
 	gripsprite = FALSE
 	parrysound = list('sound/combat/parry/bladed/bladedthin (1).ogg', 'sound/combat/parry/bladed/bladedthin (2).ogg', 'sound/combat/parry/bladed/bladedthin (3).ogg')
@@ -409,7 +427,7 @@
 	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	wdefense = 6
 	force = 35
-	possible_item_intents = list(/datum/intent/claw/cut, /datum/intent/claw/chop)
+	possible_item_intents = list(/datum/intent/claw/cut/steel, /datum/intent/claw/lunge/steel, /datum/intent/claw/rend/steel) // TA EDIT
 	wbalance = WBALANCE_HEAVY
 	max_blade_int = 180
 	max_integrity = 200
@@ -419,14 +437,14 @@
 /obj/item/rogueweapon/handclaw/gronn
 	name = "gronn beast claws"
 	desc = "A pair of uniquely reinforced iron claws forged with the addition of bone by the Iskarn shamans of the Northern Empty. \
-			Their bone-weighted edges bite deep into hide and leather, and their light weight supports rapid aggressive slashes. \
+			Their unique design aids them in slipping between the plates in armor, and their light weight supports rapid aggressive slashes. \
 			</br>'To see the claws of the four, Is to see the true danger of the north. Not man, Not land but beast. We are all prey in their eyes.'"
 	icon_state = "gronnclaws"
 	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
-	wdefense = 4
+	wdefense = 3 // TA EDIT
 	force = 25
-	possible_item_intents = list(/datum/intent/claw/cut/gronn, /datum/intent/claw/chop/gronn, /datum/intent/claw/rend)
-	wbalance = WBALANCE_SWIFT
+	possible_item_intents = list(/datum/intent/claw/cut/gronn, /datum/intent/claw/lunge/gronn, /datum/intent/claw/rend)
+	wbalance = WBALANCE_NORMAL // TA EDIT
 	max_blade_int = 200
 	max_integrity = 200
 
@@ -439,7 +457,7 @@
 	smeltresult = /obj/item/ingot/silver
 	icon_state = "silverclaws"
 	wdefense = 3
-	possible_item_intents = list(/datum/intent/claw/cut, /datum/intent/claw/chop)
+	possible_item_intents = list(/datum/intent/claw/cut/gronn, /datum/intent/claw/lunge/gronn, /datum/intent/claw/rend) // TA EDIT
 	wbalance = WBALANCE_NORMAL
 	max_blade_int = 150
 	is_silver = TRUE
@@ -461,7 +479,7 @@
 	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	wdefense = 1
 	force = 35
-	possible_item_intents = list(/datum/intent/claw/cut/gronn, /datum/intent/claw/chop/gronn, /datum/intent/claw/rend)
+	possible_item_intents = list(/datum/intent/claw/cut/gronn, /datum/intent/claw/lunge/gronn, /datum/intent/claw/rend) // TA EDIT
 	wbalance = WBALANCE_HEAVY
 	max_blade_int = 350
 	smeltresult = /obj/item/ingot/blacksteel
@@ -484,7 +502,7 @@
 	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	wdefense = 3
 	force = 35
-	possible_item_intents = list(/datum/intent/claw/cut, /datum/intent/claw/chop)
+	possible_item_intents = list(/datum/intent/claw/cut/steel, /datum/intent/claw/lunge/steel, /datum/intent/claw/rend/steel) // TA EDIT
 	wbalance = WBALANCE_HEAVY
 	max_blade_int = 333
 	max_integrity = 333
@@ -528,10 +546,10 @@
 	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	wdefense = 3 // this is not a katar?
 	force = 20
-	possible_item_intents = list(/datum/intent/claw/cut, /datum/intent/claw/chop)
+	possible_item_intents = list(/datum/intent/claw/cut/iron, /datum/intent/claw/lunge/iron, /datum/intent/claw/rend) // TA EDIT
 	wbalance = WBALANCE_NORMAL
 	slot_flags = ITEM_SLOT_HIP
-	max_blade_int = 150 //nerfed compared to the gronn special claws
+	max_blade_int = 180 //nerfed compared to the gronn special claws // TA EDIT
 	max_integrity = 180
 	sharpness_mod = 2
 	gripsprite = FALSE
@@ -726,3 +744,12 @@
 
 /datum/component/ignitable/proc/on_examine(datum/source, mob/user, list/examine_list)
 	return
+
+/obj/item/rogueweapon/mace/stunmace/getonmobprop(tag) // TA EDIT START
+	. = ..()
+	if(tag)
+		switch(tag)
+			if("gen")
+				return list("shrink" = 0.5,"sx" = -8,"sy" = -7,"nx" = 10,"ny" = -7,"wx" = -1,"wy" = -8,"ex" = 1,"ey" = -7,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 91,"sturn" = -90,"wturn" = -90,"eturn" = 90,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
+			if("onbelt")
+				return list("shrink" = 0.4,"sx" = -3,"sy" = -4,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 70,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 1,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0) // TA EDIT END

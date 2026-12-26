@@ -20,12 +20,13 @@
 	advclass_cat_rolls = list(CTAG_WARDEN = 20)
 
 	give_bank_account = TRUE
-	min_pq = 0
+	min_pq = 3
 	max_pq = null
 	round_contrib_points = 2
+	same_job_respawn_delay = 30 MINUTES
 
-	cmode_music = 'sound/music/cmode/garrison/combat_warden.ogg'
-	job_traits = list(TRAIT_AZURENATIVE, TRAIT_OUTDOORSMAN, TRAIT_WOODSMAN, TRAIT_SURVIVAL_EXPERT, TRAIT_EXPERT_HUNTER)
+	cmode_music = sound("sound/music/cmode/garrison/combat_warden.ogg")
+	job_traits = list(TRAIT_LONGSTRIDER, TRAIT_OUTDOORSMAN, TRAIT_WOODSMAN, TRAIT_SURVIVAL_EXPERT, TRAIT_EXPERT_HUNTER) // TA EDIT TRAIT_AZURENATIVE —> TRAIT_LONGSTRIDER
 	job_subclasses = list(/datum/advclass/warden/warden)
 	has_subprefs = FALSE // only one subclass
 
@@ -65,7 +66,7 @@
 	subclass_skills = list(
 		/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/slings = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN, // TA EDIT
 		/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
@@ -125,12 +126,12 @@
 	desc = "JACK OF MANY TRADES, MASTER OF NONE."
 	options = list(
 		"Bowhunter - Blackhorn Bow + 20 Broadheads" = list(
-			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER),
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER, /datum/skill/combat/axes = SKILL_LEVEL_EXPERT), // TA EDIT
 			"beltr" = /obj/item/quiver/arrows,
-			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/warden,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/warden, // TA EDIT
 		),
 		"Spearhunter - Spear + Sling, +I STR / -I SPD" = list(
-			"skills" = list(/datum/skill/combat/slings = SKILL_LEVEL_EXPERT),
+			"skills" = list(/datum/skill/combat/slings = SKILL_LEVEL_EXPERT, /datum/skill/combat/polearms = SKILL_LEVEL_EXPERT), // TA EDIT
 			"stats" = list(STATKEY_SPD = -1, STATKEY_STR = 1),
 			"beltr" = /obj/item/quiver/sling/iron,
 			"r_hand" = /obj/item/rogueweapon/spear,

@@ -1,6 +1,6 @@
 /datum/weather/snow_gentle
-	name = "Rain"
-	desc = "Gentle Rain, la la description."
+	name = "Snowfall" // TA EDIT
+	desc = "Тихий снегопад. Снежинки медленно опускаются на землю." // TA EDIT
 	sprite_motion = /datum/weather_motion/snow
 	tile_color = "#ffffff"
 
@@ -21,10 +21,11 @@
 		L.add_stress(/datum/stressevent/parasol_snow)
 		return
 
+	L.ta_climate_weather_temperature(-rand(10, 15) / 10) // TA EDIT
 
 /datum/weather/snow_storm
-	name = "Rain"
-	desc = "Gentle Rain, la la description."
+	name = "Snowstorm" // TA EDIT
+	desc = "Сильный снегопад и порывистый ветер ухудшают видимость." // TA EDIT
 	sprite_motion = /datum/weather_motion/snow
 	tile_color = "#ffffff"
 
@@ -38,3 +39,6 @@
 	immunity_type = TRAIT_SNOWSTORM_IMMUNE
 	probability = 10
 	target_trait = WEATHER_SNOW
+
+/datum/weather/snow_storm/weather_act(mob/living/L) // TA EDIT
+	L.ta_climate_weather_temperature(-rand(15, 25) / 10) // TA EDIT

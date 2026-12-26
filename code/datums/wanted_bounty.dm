@@ -83,6 +83,8 @@
 	apply(H, answers)
 
 /datum/wanted_bounty/proc/apply(mob/living/carbon/human/H, list/answers)
+	if(posted) // TA EDIT
+		return
 	if(opt_in_question && answers?[opt_in_question] != opt_in_options[1])
 		return
 
@@ -104,7 +106,7 @@
 	crime ||= default_crime
 
 	if(severity_key in outlawing_severities)
-		if(poster_key == "AZURIA")
+		if(poster_key in list("AZURIA", "ENIGMA")) // TA EDIT
 			GLOB.outlawed_players += H.real_name
 		else
 			GLOB.excommunicated_players += H.real_name
@@ -144,7 +146,7 @@
 	if(posted && H.has_flaw(/datum/charflaw/wanted))
 		to_chat(H, span_danger("You are wanted; you have a price on your head. Expect conflict to find you whether you seek it or not."))
 	else
-		to_chat(H, span_danger("You are playing an Antagonist role. By choosing to spawn as a Wretch, you are expected to actively create conflict with other players. Failing to play this role with the appropriate gravitas may result in punishment for Low Roleplay standards."))
+		to_chat(H, span_danger("Вы - отступник от мира сего, малый антагонист. Выбирая эту лимитированную роль, вы обязуетесь проявлять инициативу и вносить вклад в развитие событий раунда, руководствуясь особенностями своего подкласса, мотивацией персонажа и правилами проекта. Вы можете преследовать собственные цели, строить интриги, заключать сделки, искать союзников, противодействовать другим персонажам или создавать иные ролевые ситуации. От вас не требуется обязательное создание конфликтов или применение насилия. Однако намеренное бездействие, изоляция от событий раунда и занятие исключительно той деятельностью, которой можно заниматься на обычных ролях, не соответствуют ожиданиям от роли Изгоя (Wretch).")) //TA EDIT
 
 /datum/wanted_bounty/wretch/optional
 	opt_in_question = "Wanted"

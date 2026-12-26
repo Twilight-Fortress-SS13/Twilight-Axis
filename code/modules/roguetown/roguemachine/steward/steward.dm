@@ -1,6 +1,6 @@
 /obj/structure/roguemachine/steward
 	name = "nerve master"
-	desc = "A magitech device connected to the arteries of Azuria's royal treasury. When unlocked with the proper key, it can sway the fate of an entire kingdom's \
+	desc = "A magitech device connected to the arteries of the realm's royal treasury. When unlocked with the proper key, it can sway the fate of an entire kingdom's \
 	finances. Stewards traditionally use these machines to export stockpiled goods for coinage, to pay-and-tax all accounts registered through the MEISTER, and to \
 	import supplies for taskings-a-plenty."
 	icon = 'icons/roguetown/misc/machines.dmi'
@@ -37,20 +37,58 @@
 //	For competence of life I will allow you,
 //	That lack of means enforce you not to evil:
 /obj/structure/roguemachine/steward/proc/setup_default_payments()
-	daily_payments["Marshal"] = 60 //Garrison
-	daily_payments["Knight"] = 40
-	daily_payments["Sergeant"] = 40
-	daily_payments["Man at Arms"] = 30
-	daily_payments["Warden"] = 20
-	daily_payments["Veteran"] = 20
-	daily_payments["Squire"] = 10
-	daily_payments["Seneschal"] = 40 //Manor-House
-	daily_payments["Servant"] = 20
-	daily_payments["Head Physician"] = 20 //Doctors
-	daily_payments["Apothecary"] = 10
-	daily_payments["Court Magician"] = 40 //University
-	daily_payments["Archivist"] = 20
-	daily_payments["Magicians Associate"] = 10
+	if(SSmapping.config.map_name == "Rockhill")
+		daily_payments["Royal Guard Sergeant"] = 40
+		daily_payments["Court Physician"] = 20
+		daily_payments["Court Magician"] = 40 //University
+		daily_payments["Magicians Associate"] = 10
+		daily_payments["Archivist"] = 20
+		daily_payments["Royal Guard"] = 20
+		daily_payments["Town Sheriff"] = 35
+		daily_payments["Town Watch"] = 20
+		daily_payments["Overseer"] = 30
+		daily_payments["Vanguard"] = 10
+		daily_payments["Veteran"] = 20
+		daily_payments["Squire"] = 10
+		daily_payments["Seneschal"] = 40 //Manor-House
+		daily_payments["Servant"] = 20
+		daily_payments["Apothecary"] = 10
+		daily_payments["Mayor"] = 40
+		daily_payments["Bailiff"] = 10
+	else if(SSmapping.config.map_name == "Desert Town") //TA EDIT
+		daily_payments["Marshal"] = 60 //TA EDIT
+		daily_payments["Cataphract"] = 40 //TA EDIT
+		daily_payments["Azeb Agha"] = 40 //TA EDIT
+		daily_payments["Azeb"] = 20 //TA EDIT
+		daily_payments["Janissary Sergeant"] = 40 //TA EDIT
+		daily_payments["Janissary"] = 30 //TA EDIT
+		daily_payments["Head Slave"] = 40 //TA EDIT
+		daily_payments["Slave Master"] = 30 //TA EDIT
+		daily_payments["Sheikh"] = 40 //TA EDIT
+		daily_payments["Veteran"] = 20 //TA EDIT
+		daily_payments["Squire"] = 10 //TA EDIT
+		daily_payments["Servant"] = 20 //TA EDIT
+		daily_payments["Head Physician"] = 20 //Doctors //TA EDIT
+		daily_payments["Apothecary"] = 10 //TA EDIT
+		daily_payments["Court Magician"] = 40 //University //TA EDIT
+		daily_payments["Archivist"] = 20 //TA EDIT
+		daily_payments["Magicians Associate"] = 10 //TA EDIT
+	else
+		daily_payments["Marshal"] = 60 //Garrison
+		daily_payments["Knight"] = 40
+		daily_payments["Sergeant"] = 40
+		daily_payments["Man at Arms"] = 30
+		daily_payments["Warden"] = 20
+		daily_payments["Veteran"] = 20
+		daily_payments["Squire"] = 10
+		daily_payments["Seneschal"] = 40 //Manor-House
+		daily_payments["Servant"] = 20
+		daily_payments["Head Physician"] = 20 //Doctors
+		daily_payments["Apothecary"] = 10
+		daily_payments["Court Magician"] = 40 //University
+		daily_payments["Archivist"] = 20
+		daily_payments["Magicians Associate"] = 10
+
 	enforce_wage_floors()
 
 /obj/structure/roguemachine/steward/proc/enforce_wage_floors()
@@ -65,12 +103,13 @@
 /proc/has_fiscal_authority(mob/user)
 	if(!user)
 		return FALSE
-	if(user.job == "Steward" || user.job == "Clerk" || user.job == "Grand Duke")
+	if(user.job in list("Steward", "Clerk", "Grand Duke", "Mayor", "Sultan", "Vizier",)) // TA edit
+		return TRUE
+	if(SSticker.rulermob && user == SSticker.rulermob)
 		return TRUE
 	if(SSticker.regentmob && user == SSticker.regentmob)
 		return TRUE
 	return FALSE
-
 
 
 /obj/structure/roguemachine/steward/attackby(obj/item/P, mob/user, params)

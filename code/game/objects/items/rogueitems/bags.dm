@@ -21,6 +21,13 @@
 	. += span_info("Sacks can be crafted into bags of bait for alluring huntable creechers, or roped into rucksacks for a larger-but-heftier backpack.")
 	. += span_info("Left-click a stockpile with it to sell everything inside that the stockpile takes.")
 
+/obj/item/storage/roguebag/StorageBlock(obj/item/I, mob/user) // TA EDIT START
+	if(I?.GetComponent(/datum/component/cursed_item))
+		if(user)
+			to_chat(user, span_warning("[I] cannot be hidden away in [src]."))
+		return TRUE
+	return ..() // TA EDIT END
+
 /obj/item/storage/roguebag/examine(mob/user)
 	. = ..()
 	if(contents.len)

@@ -123,45 +123,8 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 		GLOB.tod = "dusk"
 	if(GLOB.todoverride)
 		GLOB.tod = GLOB.todoverride
-	if((GLOB.tod != oldtod) && !GLOB.todoverride && (GLOB.dayspassed>1)) //weather check on tod changes
-		var/season = get_current_season()
-		if(!GLOB.forecast)
-			var/rain_scale = get_rain_scale_for_season(season)
-			switch(GLOB.tod)
-				if("dawn")
-					roll_dawn_weather(season, rain_scale)
-				if("day")
-					roll_day_weather(season, rain_scale)
-				if("dusk")
-					roll_dusk_weather(season, rain_scale)
-				if("night")
-					roll_night_weather(season, rain_scale)
-			if(GLOB.forecast != SSweather?.runningWeather?.target_trait)
-				switch(GLOB.forecast)
-					if(WEATHER_RAIN)
-						SSweather?.run_weather(pick(/datum/weather/rain_gentle, /datum/weather/rain_storm,/datum/weather/fog))
-					if(WEATHER_LEAVES)
-						SSweather?.run_weather(pick(/datum/weather/leaves_gentle, /datum/weather/leaves_storm))
-					if(WEATHER_BLOODRAIN)
-						SSweather?.run_weather(pick(/datum/weather/blood_rain_gentle, /datum/weather/blood_rain_storm))
-					if(WEATHER_SAKURA)
-						SSweather?.run_weather(pick(/datum/weather/sakura_gentle, /datum/weather/sakura_storm))
-					if(WEATHER_SNOW)
-						// The Autumn "rare early flurry" is always light; true Winter snow can be either tier.
-						if(season == SEASON_AUTUMN)
-							SSweather?.run_weather(/datum/weather/snow_gentle)
-						else
-							SSweather?.run_weather(pick(/datum/weather/snow_gentle, /datum/weather/snow_storm))
-
-		else
-			switch(GLOB.forecast) //end the weather now
-				if(WEATHER_RAIN)
-					if(GLOB.tod == "day" && season == SEASON_AUTUMN)
-						GLOB.forecast = WEATHER_LEAVES
-					else
-						GLOB.forecast = null
-				else
-					GLOB.forecast = null //clears leaves/snow/sakura/bloodrain forecasts too
+	if(GLOB.tod != oldtod && !GLOB.todoverride) // TA EDIT
+		SSta_climate_weather?.check_forecast(GLOB.tod) // TA EDIT
 
 	if(GLOB.tod != oldtod)
 		if(GLOB.tod == "dawn" && SSticker?.current_state == GAME_STATE_PLAYING)
@@ -170,7 +133,7 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 			scom_announce_new_dawn()
 			if(SStreasury?.initialized)
 				SStreasury.tick_rural_tax()
-				SSeconomy?.pay_estates()
+				SSeconomy?.process_manor_shipments() //TA EDIT
 				SStreasury.distribute_daily_payments()
 				SSeconomy?.daily_tick()
 				SStreasury.tick_burgher_pledge()
@@ -179,6 +142,9 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 				SStreasury.tick_poll_levy_arrears()
 				SStreasury.royal_subsidy_spent = list()
 			SScity_assembly?.on_day_tick()
+			process_manor_production_cycle(TRUE, FALSE) //TA EDIT
+		if(GLOB.tod == "dusk") //TA EDIT
+			process_manor_production_cycle(FALSE, TRUE) //TA EDIT
 		for(var/mob/living/player in GLOB.mob_list)
 			if(player.stat != DEAD && player.client)
 				player.do_time_change()
@@ -188,6 +154,26 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 	else
 
 		return null
+
+/proc/process_manor_production_cycle(is_dawn = FALSE, is_dusk = FALSE) //TA EDIT START
+	if(!SStreasury || !SSeconomy)
+		return
+
+	for(var/mob/living/player in GLOB.player_list)
+		if(ishuman(player) && player.mind) //TA EDIT START
+			var/datum/manor/manor = player.mind.get_owned_manor()
+			if(!manor && SSeconomy.estates[player])
+				var/datum/manor_panel/panel = new(player)
+				manor = panel.create_manor_for_user(player)
+				qdel(panel) //TA EDIT END
+			if(!manor)
+				continue
+			if(is_dawn && !(manor.patron == /datum/patron/divine/noc || manor.patron == /datum/patron/inhumen/zizo))
+				continue
+			if(is_dusk && manor.patron == /datum/patron/divine/noc)
+				continue
+			manor.ensure_initialized(player)
+			manor.produce_resources(player, is_dawn, is_dusk) //TA EDIT END
 
 /mob/living/proc/do_time_change()
 
@@ -232,7 +218,7 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 		T.maptext = {"<span style='vertical-align:top; text-align:center;
 					color: #7c5b10; font-size: 150%;
 					text-shadow: 1px 1px 2px black, 0 0 1em black, 0 0 0.2em black;
-					font-family: "Nosfer", "Pterra";'>[text_to_show]</span>"}
+					font-family: "Nosfer", "Mookmania";'>[text_to_show]</span>"}
 		T.maptext_width = 205
 		T.maptext_height = 209
 		T.maptext_x = 12

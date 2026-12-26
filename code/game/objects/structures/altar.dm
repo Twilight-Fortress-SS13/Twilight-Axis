@@ -9,7 +9,7 @@ GLOBAL_LIST_EMPTY(church_altars)
 /obj/structure/altar
 	name = "The Divine Altar of The Ten"
 	icon = 'icons/obj/sacrifice_altar.dmi'
-	desc = "An altar dedicated to the Ten, upon which the faithful may lay offerings of trinkets and items of value. Such gifts are gathered in reverence of the Gods, their generosity a testament to one's devotion and a prayer for divine favor."
+	desc = "Алтарь, посвященный Десяти. Здесь верные оставляют драгоценности и ценные изделия в знак почтения к Пантеону, свидетельствуя о своем благочестии и испрашивая благоволения богов." // TA EDIT
 	icon_state = "altar"
 	anchored = TRUE
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
@@ -78,7 +78,7 @@ SUBSYSTEM_DEF(church_altar)
 		altar.update_devotion_icon()
 	playsound(src, 'sound/magic/holyshield.ogg', 100, TRUE)
 	for(var/mob/living/carbon/witness in viewers(src))
-		to_chat(witness, span_danger("[src] emits a blinding light!"))
+		to_chat(witness, span_danger("[src] излучает ослепительный свет!")) // TA EDIT
 		log_combat(user, witness, "flashed(AOE)", src)
 		if(witness.flash_act())
 			witness.confused += min(5, 5 - witness.confused)
@@ -127,13 +127,13 @@ SUBSYSTEM_DEF(church_altar)
 
 /obj/structure/altar/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("The altar passively generates divine favor. Offerings increase the rate at which divine favor is gained based on their value.")
-	. += span_info("Additional favor can be earned through hosting sermons, feeding the hungry blessed food, blessing crops, performing successful sunblessed revivals, giving the permanently deceased a proper burial, communing with the Pestran heartbeast, delivering prophecies, taking good care of pomegranate trees, and capturing bounties at the church's Castifico.")
-	. += span_info("Faithful who donate to the altar receive the Ten's blessing and peace of mind.")
-	. += span_info("The gods will frown upon tennites who steal from the altar.")
-	. += span_info("In the absence of a living Bishop, the church can also use the altar to elect a Vicar to temporarily assume leadership of the clergy.")
-	. += span_info("If the Vicar dies, they lose their place as Vicar and a new election can be started at the altar.")
-	. += span_info("The Bishop or Vicar may choose a path of devotion and spend divine favor on upgrades for the church in line with their chosen path.")
+	. += span_info("Алтарь постепенно накапливает божественное благоволение. Ценные подношения ускоряют его накопление.") // TA EDIT START
+	. += span_info("Благоволение также приносят проповеди, раздача освященной пищи, благословение урожая, воскрешения Астраты, погребение окончательно усопших, служение Химерическому Сердцу Пестры, предсказания, уход за гранатовыми деревьями и поимка разыскиваемых преступников посредством Castifico.")
+	. += span_info("Верные, оставляющие подношения, обретают благословение Десяти и душевный покой.")
+	. += span_info("Кража подношений вызывает недовольство Десяти.")
+	. += span_info("В отсутствие живого Епископа духовенство может избрать у алтаря Викария, временно возглавляющего Церковь.")
+	. += span_info("После смерти Викария можно провести новые выборы у алтаря.")
+	. += span_info("Епископ или Викарий избирает путь служения и расходует божественное благоволение на соответствующие улучшения Церкви.") // TA EDIT END
 
 /obj/structure/altar/proc/is_decorated_weapon(obj/item/offering)
 	// Cache the accepted types so recipe subtypes are only scanned once.
@@ -153,30 +153,30 @@ SUBSYSTEM_DEF(church_altar)
 
 /obj/structure/altar/attackby(obj/item/offering, mob/living/user, params)
 	if(istype(offering, /obj/item/clothing/neck/roguetown/psicross/inhumen))
-		to_chat(user, span_warning("THE ALTAR REJECTS SYMBOLS OF THE FALSE GODS. BEGONE!"))
+		to_chat(user, span_warning("АЛТАРЬ ОТВЕРГАЕТ СИМВОЛЫ ЛОЖНЫХ БОГОВ. ПРОЧЬ!")) // TA EDIT
 		return TRUE
 	if(HAS_TRAIT(offering, TRAIT_CHURCH_IMPORTED))
-		to_chat(user, span_warning("The altar refuses items imported by the Church."))
+		to_chat(user, span_warning("Алтарь не принимает предметы, полученные через церковное снабжение.")) // TA EDIT
 		return TRUE
 	for(var/obj/item/item as anything in offering.GetAllContents(/obj/item))
 		if(item.unmintable)
-			to_chat(user, span_warning("The altar refuses stolen goods and town property."))
+			to_chat(user, span_warning("Алтарь не принимает краденые вещи и городское имущество.")) // TA EDIT
 			return TRUE
 	var/is_precious_metal_weapon = istype(offering, /obj/item/rogueweapon) && (offering.is_silver || offering.smeltresult == /obj/item/ingot/gold)
 	var/category = get_derived_category(offering.type)
 	var/is_fine_garment = category == ITEM_CAT_GARMENT_FINE
 	if((!is_type_in_list(offering, GLOB.offering_treasure_types) && !is_decorated_weapon(offering) && !is_precious_metal_weapon && !is_fine_garment) || istype(offering, /obj/item/roguecoin) || istype(offering, /obj/item/ingot))
-		to_chat(user, span_warning("The altar only accepts valuables and artisan goods - not coins, raw ingots/materials, armors, or ordinary weapons."))
+		to_chat(user, span_warning("Алтарь принимает только ценности и изделия ремесленников, но не монеты, слитки, сырье, доспехи или обычное оружие.")) // TA EDIT
 		return ..()
 	var/value = offering.get_real_price()
 	if(value < ALTAR_MINIMUM_OFFERING_VALUE)
-		to_chat(user, span_warning("[offering] must be worth at least [ALTAR_MINIMUM_OFFERING_VALUE] mammon to offer."))
+		to_chat(user, span_warning("Оценочная стоимость подношения [offering] должна быть не менее [ALTAR_MINIMUM_OFFERING_VALUE].")) // TA EDIT
 		return TRUE
 	if(!user.transferItemToLoc(offering, src))
-		to_chat(user, span_warning("[offering] is stuck to your hand!"))
+		to_chat(user, span_warning("[offering] не удается выпустить из руки!")) // TA EDIT
 		return TRUE
 	if(QDELETED(offering) || offering.loc != src)
-		to_chat(user, span_warning("The offering could not be placed on the altar."))
+		to_chat(user, span_warning("Не удалось положить подношение на алтарь.")) // TA EDIT
 		return TRUE
 	// Reoffering the same item cannot renew the temporary blessing.
 	var/previously_donated = HAS_TRAIT(offering, TRAIT_ALTAR_DONATED)
@@ -190,7 +190,7 @@ SUBSYSTEM_DEF(church_altar)
 		offering_sprites[offering] = preview
 	update_offering_rates()
 	update_icon()
-	user.visible_message(span_notice("[user] places [offering] upon [src] as an offering."), span_notice("I place [offering] upon the altar as an offering."))
+	user.visible_message(span_notice("[user] возлагает [offering] на [src] в дар Десяти."), span_notice("Я возлагаю [offering] на алтарь в дар Десяти.")) // TA EDIT
 	user.playsound_local(user, 'sound/misc/notice (2).ogg', 100, FALSE)
 
 	if(ishuman(user) && is_tennite(user) && !has_church_head_authority(user))
@@ -198,7 +198,7 @@ SUBSYSTEM_DEF(church_altar)
 			user.add_stress(/datum/stressevent/gave_altar_offering)
 			user.apply_status_effect(/datum/status_effect/buff/altar_divine_favor)
 		else
-			to_chat(user, span_notice("This offering has already been donated and cannot renew the Ten's blessing."))
+			to_chat(user, span_notice("Это подношение уже было принесено в дар и не может вновь даровать благословение Десяти.")) // TA EDIT
 
 	SStgui.update_uis(src)
 	return TRUE
@@ -213,7 +213,7 @@ SUBSYSTEM_DEF(church_altar)
 /obj/structure/altar/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "ChurchAltar", name)
+		ui = new(user, src, "ChurchAltar", "Алтарь Десяти") // TA EDIT
 		ui.open()
 
 /obj/structure/altar/ui_data(mob/user)
@@ -244,9 +244,14 @@ SUBSYSTEM_DEF(church_altar)
 			"value" = value,
 		))
 
+	var/list/favor_history = list() // TA EDIT START
+	for(var/list/gain as anything in GLOB.church_favor.gain_history)
+		favor_history += list(list("source" = church_favor_source_label(gain["source"]), "amount" = gain["amount"])) // TA EDIT END
+
 	return list(
+		"church_authority" = church_authority_name(), // TA EDIT
 		"divine_favor" = floor(GLOB.church_favor.favor * 10) / 10,
-		"favor_history" = GLOB.church_favor.gain_history,
+		"favor_history" = favor_history, // TA EDIT
 		"offerings" = offerings,
 		"can_manage_devotion" = has_church_head_authority(user),
 		"devotion" = GLOB.church_devotion.get_ui_data(),
@@ -267,7 +272,7 @@ SUBSYSTEM_DEF(church_altar)
 	if(action == "select_devotion_path" || action == "purchase_devotion_upgrade")
 		GLOB.church_election.update_state()
 		if(!has_church_head_authority(ui.user))
-			to_chat(ui.user, span_warning("Only the Bishop or Vicar may manage the Church's devotion."))
+			to_chat(ui.user, span_warning("Только Епископ или Викарий может определять путь служения Церкви.")) // TA EDIT
 			return FALSE
 		if(action == "select_devotion_path")
 			if(!GLOB.church_devotion.select_path(params["path"], ui.user))
@@ -286,7 +291,7 @@ SUBSYSTEM_DEF(church_altar)
 	if(action == "remove_offering")
 		var/obj/item/offering = locate(params["ref"]) in offering_values
 		if(!offering || offering.loc != src)
-			to_chat(ui.user, span_warning("That offering is no longer on the altar."))
+			to_chat(ui.user, span_warning("Этого подношения больше нет на алтаре.")) // TA EDIT
 			return FALSE
 		var/mob/living/user = ui.user
 		if(!istype(user))
@@ -294,16 +299,16 @@ SUBSYSTEM_DEF(church_altar)
 		var/offering_name = html_encode(offering.name)
 		user.put_in_hands(offering)
 		if(!QDELETED(offering) && offering.loc == src)
-			to_chat(user, span_warning("The offering could not be removed from the altar."))
+			to_chat(user, span_warning("Не удалось забрать подношение с алтаря.")) // TA EDIT
 			return FALSE
 		if(!has_church_head_authority(user))
 			if(GLOB.church_devotion.has_undivided_upgrade("voice_heavens"))
-				GLOB.church_devotion.notify_clergy("An ethereal voice rings through your head: [offering_name] has been stolen from the altar.")
+				GLOB.church_devotion.notify_clergy("В вашем разуме звучит неземной голос: [offering_name] похищено с алтаря.") // TA EDIT
 			user.remove_status_effect(/datum/status_effect/buff/altar_divine_favor)
 			user.remove_stress(/datum/stressevent/gave_altar_offering)
 			if(ishuman(user) && is_tennite(user))
 				user.add_stress(/datum/stressevent/took_altar_offering)
-		user.visible_message(span_warning("[user] takes [offering] from [src]."), span_warning("I take [offering] from the altar."))
+		user.visible_message(span_warning("[user] забирает [offering] с [src]."), span_warning("Я забираю [offering] с алтаря.")) // TA EDIT
 		return TRUE
 
 #undef ALTAR_BASE_FAVOR_PER_MINUTE

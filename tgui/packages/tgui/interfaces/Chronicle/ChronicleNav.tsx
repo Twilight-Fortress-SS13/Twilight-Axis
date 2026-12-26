@@ -111,7 +111,7 @@ const LARGE_BUTTONS: NavButton[] = [
   },
   {
     key: 'church',
-    name: 'Church',
+    name: 'Церковь', // TA EDIT
     top: '#6a5420',
     bottom: '#30230a',
     border: '#aa8a38',

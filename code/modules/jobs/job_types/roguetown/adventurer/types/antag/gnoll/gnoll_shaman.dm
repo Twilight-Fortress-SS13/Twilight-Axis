@@ -4,7 +4,7 @@
 	maximum_possible_slots = 1
 	outfit = /datum/outfit/job/roguetown/gnoll/shaman
 	traits_applied = list(TRAIT_RITUALIST, TRAIT_DODGEEXPERT, TRAIT_ALCHEMY_EXPERT, TRAIT_UNCONVERTIBLE, TRAIT_HALLOWED) // Surely this won't be broken.
-	reset_stats = TRUE
+	reset_stats = FALSE // TA EDIT
 	subclass_stats = list(
 		STATKEY_PER = 2,
 		STATKEY_WIL = 2,
@@ -13,7 +13,7 @@
 		STATKEY_INT = 2
 	)
 	subclass_skills = list(
-		/datum/skill/magic/holy = SKILL_LEVEL_MASTER,
+		/datum/skill/magic/holy = SKILL_LEVEL_EXPERT, // TA EDIT - ORIGINAL: SKILL_LEVEL_MASTER
 		/datum/skill/misc/tracking = SKILL_LEVEL_LEGENDARY,
 		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
@@ -33,7 +33,7 @@
 	)
 	category_tags = list(CTAG_GNOLL)
 	subclass_spells = list(
-		/datum/action/cooldown/spell/gnoll/claws,
+		/datum/action/cooldown/spell/gnoll/claws/light, // TA EDIT
 		/datum/action/cooldown/spell/gnoll/howl,
 		/datum/action/cooldown/spell/gnoll/consume,
 		/datum/action/cooldown/spell/gnoll/abduct/shaman,
@@ -44,7 +44,7 @@
 		/datum/action/cooldown/spell/gnoll/blood_cocoon,
 		/datum/action/cooldown/spell/convert_heretic,
 	)
-	cmode_music = 'sound/music/combat_graggar.ogg'
+	cmode_music = sound("sound/music/combat_graggar.ogg") // TA EDIT
 
 /datum/outfit/job/roguetown/gnoll/shaman
 	head_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/head/shaman
