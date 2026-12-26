@@ -950,7 +950,7 @@
 				else
 					qdel(cBP)
 
-	// ORGAN TRANSFER PREPARATION
+	// ORGAN TRANSFER PREPARATION TA EDIT START
 	var/list/organs_to_transfer = list()
 
 	for(var/slot in H.dna.species.organs)
@@ -971,6 +971,7 @@
 			continue
 
 		organs_to_transfer += cOrgan
+	//TA EDIT END
 
 	// WOUND TRANSFER
 	var/list/wounds = H.get_wounds()
@@ -1005,7 +1006,7 @@
 		if(tBP)
 			tBP.remove_wound(W.type)
 
-	// ORGAN TRANSFER
+	// ORGAN TRANSFER TA EDIT START
 	for(var/obj/item/organ/cOrgan in organs_to_transfer)
 
 		if(QDELETED(cOrgan))
@@ -1027,7 +1028,7 @@
 
 	H.update_body()
 	C.update_body()
-
+	//TA EDIT END
 
 
 	// CMODE FATIGUE TRANSFER
