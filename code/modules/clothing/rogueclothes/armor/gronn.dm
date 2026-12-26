@@ -88,6 +88,8 @@
 	max_integrity = ARMOR_INT_HELMET_HARDLEATHER
 	salvage_result = /obj/item/natural/hide/cured
 	var/on = FALSE
+	/// The shaman who took this hood off. Only set while we track where the hood went, see process()
+	var/datum/weakref/shaman_ref
 	var/lux_consumed = FALSE
 	var/lux_color = LIGHT_COLOR_CYAN
 	adjustable = CAN_CADJUST
@@ -101,6 +103,9 @@
 	. = ..()
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
+		if(shaman_ref?.resolve() == H)
+			shaman_ref = null
+			STOP_PROCESSING(SSobj, src)
 		H.remove_status_effect(/datum/status_effect/debuff/lost_shaman_hood)
 		H.remove_stress(/datum/stressevent/shamanhoodlost)
 
@@ -109,8 +114,31 @@
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		if(H.merctype == 1) //Atgervi
-			H.apply_status_effect(/datum/status_effect/debuff/lost_shaman_hood)
-			H.add_stress(/datum/stressevent/shamanhoodlost)
+			// It may be on its way into a bag, so the check itself happens in process()
+			shaman_ref = WEAKREF(H)
+			START_PROCESSING(SSobj, src)
+
+/// Runs only while the hood is unequipped. The shaman keeps it as long as it is somewhere on them.
+/obj/item/clothing/head/roguetown/helmet/leather/shaman_hood/process()
+	var/mob/living/carbon/human/H = shaman_ref?.resolve()
+	if(!H)
+		return PROCESS_KILL
+	if(get(src, /mob/living) == H)
+		return
+	lose_hood(H)
+	return PROCESS_KILL
+
+/obj/item/clothing/head/roguetown/helmet/leather/shaman_hood/proc/lose_hood(mob/living/carbon/human/H)
+	shaman_ref = null
+	H.apply_status_effect(/datum/status_effect/debuff/lost_shaman_hood)
+	H.add_stress(/datum/stressevent/shamanhoodlost)
+
+/obj/item/clothing/head/roguetown/helmet/leather/shaman_hood/Destroy()
+	. = ..() // If the hood was worn, this also calls dropped()
+	STOP_PROCESSING(SSobj, src)
+	var/mob/living/carbon/human/H = shaman_ref?.resolve()
+	if(H)
+		lose_hood(H)
 
 /obj/item/clothing/head/roguetown/helmet/leather/shaman_hood/Initialize(mapload)
 	. = ..()
