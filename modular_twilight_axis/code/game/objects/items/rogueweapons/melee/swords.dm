@@ -23,12 +23,6 @@
 	force = 22
 	force_wielded = 25
 
-/obj/item/rogueweapon/sword/falx
-	force = 25
-
-/obj/item/rogueweapon/sword/falx/dadao/iron
-	force = 22
-
 /obj/item/rogueweapon/sword/long/broadsword
 	force = 23
 	force_wielded = 28
