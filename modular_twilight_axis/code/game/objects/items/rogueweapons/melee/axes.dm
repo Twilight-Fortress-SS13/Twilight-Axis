@@ -109,7 +109,7 @@
 //raven's beak small axe
 /obj/item/rogueweapon/stoneaxe/handaxe/raven
 	name = "raven's beak"
-	desc = "For those who seek to be a little more discrete with their carving, chopping, and cleaving."
+	desc = "For those who can't decide between crushing skulls, piercing plate or just making a point."
 	force = 25
 	possible_item_intents = list(/datum/intent/axe/cut/handaxe/raven, /datum/intent/axe/chop/raven, /datum/intent/axe/thrust/raven, /datum/intent/axe/bash/raven)
 	icon = 'modular_twilight_axis/icons/roguetown/weapons/axes32.dmi'
@@ -123,7 +123,7 @@
 	wbalance = WBALANCE_NORMAL
 	grid_height = 96 //Can be stowed in the belt as a larger - if slightly more intimidating - counterpart to the Hunting Knife.
 	grid_width = 32
-	throw_speed = 3
+	throw_speed = 2
 
 /datum/intent/axe/cut/handaxe/raven
 	damfactor = 1.2
