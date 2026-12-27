@@ -273,3 +273,150 @@
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/masks.dmi'
 	icon_state = "shadowjawmask"
+
+/obj/item/clothing/mask/rogue/facemask/steel/confessor/volf
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/masks.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/masks.dmi'
+	desc = "A confessor's mask, reworked by the runesmiths of the Blackpowder Order for those who hunt in its name. The snout is packed with ash and bitter herbs, and the lenses are ground from violet glass, each etched along the rim with runes too small to read.<br> <br>The confessors call it a muzzle, and few of them mean it kindly. Lower the lenses, and the footsteps of a marked quarry glow as though they were left a moment ago. You can taste gunpowder whenever you draw breath."
+	icon_state = "volfmask"
+	var/lenses_lowered = FALSE
+	var/trail_radius = 7
+	var/trail_max_age = 5 MINUTES
+
+/obj/item/clothing/mask/rogue/facemask/steel/confessor/volf/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Right-click while worn to lower or raise the lenses.")
+	. += span_info("Lowered lenses show your mark's tracks within [trail_radius] tiles, if they are younger than [DisplayTimeText(trail_max_age)]. They also let you see in the dark.")
+
+/obj/item/clothing/mask/rogue/facemask/steel/confessor/volf/attackby(obj/item/I, mob/user, params)
+	if(istype(I, /obj/item/clothing/mask/rogue/spectacles/inq))
+		to_chat(user, span_info("These lenses won't fit in this mask."))
+		return
+	return ..()
+
+/obj/item/clothing/mask/rogue/facemask/steel/confessor/volf/attack_right(mob/user)
+	. = ..()
+	var/mob/living/carbon/human/wearer = user
+	if(!istype(wearer) || wearer.wear_mask != src)
+		return
+	if(lenses_lowered)
+		raise_lenses(wearer)
+		return
+	lower_lenses(wearer)
+
+/obj/item/clothing/mask/rogue/facemask/steel/confessor/volf/equipped(mob/user, slot)
+	. = ..()
+	if(slot == SLOT_WEAR_MASK && lenses_lowered)
+		start_trace_sight(user)
+
+/obj/item/clothing/mask/rogue/facemask/steel/confessor/volf/dropped(mob/user)
+	. = ..()
+	stop_trace_sight(user)
+
+/obj/item/clothing/mask/rogue/facemask/steel/confessor/volf/proc/lower_lenses(mob/living/carbon/human/wearer)
+	if(obj_broken)
+		to_chat(wearer, span_warning("The lenses are cracked."))
+		return
+	lenses_lowered = TRUE
+	playsound(wearer, 'sound/items/inqglasseson.ogg', 80)
+	to_chat(wearer, span_info("You discreetly slide the inner lenses back into place."))
+	start_trace_sight(wearer)
+
+/obj/item/clothing/mask/rogue/facemask/steel/confessor/volf/proc/raise_lenses(mob/living/carbon/human/wearer)
+	lenses_lowered = FALSE
+	stop_trace_sight(wearer)
+	playsound(wearer, 'sound/items/inqglassesoff.ogg', 80)
+	to_chat(wearer, span_info("You discreetly slide the inner lenses out of the way."))
+
+/obj/item/clothing/mask/rogue/facemask/steel/confessor/volf/proc/start_trace_sight(mob/living/wearer)
+	if(isliving(wearer))
+		wearer.apply_status_effect(/datum/status_effect/trace_lenses, src)
+
+/obj/item/clothing/mask/rogue/facemask/steel/confessor/volf/proc/stop_trace_sight(mob/living/wearer)
+	if(isliving(wearer))
+		wearer.remove_status_effect(/datum/status_effect/trace_lenses)
+
+/datum/status_effect/trace_lenses
+	id = "trace_lenses"
+	duration = -1
+	alert_type = null
+	tick_interval = 1 SECONDS
+
+	var/obj/item/clothing/mask/rogue/facemask/steel/confessor/volf/lenses
+	var/client/viewer
+	var/list/trail_images = list()
+
+/datum/status_effect/trace_lenses/on_creation(mob/living/new_owner, obj/item/clothing/mask/rogue/facemask/steel/confessor/volf/worn_lenses)
+	lenses = worn_lenses
+	return ..()
+
+/datum/status_effect/trace_lenses/on_apply()
+	if(!istype(lenses) || !ishuman(owner))
+		return FALSE
+	. = ..()
+	ADD_TRAIT(owner, TRAIT_VOLF, id)
+	refresh_trail()
+
+/datum/status_effect/trace_lenses/tick()
+	if(!are_lenses_in_use())
+		qdel(src)
+		return
+	refresh_trail()
+
+/datum/status_effect/trace_lenses/proc/are_lenses_in_use()
+	var/mob/living/carbon/human/wearer = owner
+	if(QDELETED(lenses) || wearer.wear_mask != lenses)
+		return FALSE
+	return lenses.lenses_lowered && !lenses.obj_broken
+
+/datum/status_effect/trace_lenses/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_VOLF, id)
+	clear_trail()
+	lenses = null
+	return ..()
+
+/datum/status_effect/trace_lenses/proc/refresh_trail()
+	if(owner.client != viewer)
+		clear_trail()
+		viewer = owner.client
+	if(!viewer)
+		return
+	var/list/trail_dirs = find_trail()
+	for(var/turf/tile as anything in trail_images)
+		if(trail_dirs[tile])
+			continue
+		viewer.images -= trail_images[tile]
+		trail_images -= tile
+	for(var/turf/tile as anything in trail_dirs)
+		var/image/trail = trail_images[tile]
+		if(!trail)
+			trail = image('icons/obj/effects/track.dmi', tile, "tracks_marked", ABOVE_OPEN_TURF_LAYER)
+			trail.plane = ABOVE_LIGHTING_PLANE
+			trail.alpha = 200
+			trail_images[tile] = trail
+			viewer.images += trail
+		trail.dir = trail_dirs[tile]
+
+/datum/status_effect/trace_lenses/proc/find_trail()
+	var/list/trail_dirs = list()
+	var/mob/living/mark = owner.current_mark
+	var/turf/origin = get_turf(owner)
+	if(QDELETED(mark) || !origin)
+		return trail_dirs
+	for(var/obj/effect/track/footprint in range(lenses.trail_radius, origin))
+		if(!footprint.markable || footprint.creator != mark)
+			continue
+		if(world.time - footprint.creation_time > lenses.trail_max_age)
+			continue
+		var/trail_dir = footprint.original_dir
+		if(!trail_dir)
+			trail_dir = SOUTH
+		trail_dirs[footprint.loc] = trail_dir
+	return trail_dirs
+
+/datum/status_effect/trace_lenses/proc/clear_trail()
+	if(viewer)
+		for(var/turf/tile as anything in trail_images)
+			viewer.images -= trail_images[tile]
+	trail_images.Cut()
+	viewer = null
