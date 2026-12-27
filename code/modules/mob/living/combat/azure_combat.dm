@@ -144,7 +144,8 @@
 	//Weapon checks.
 	var/lengthdiff = IM?.wlength - IU?.wlength //The longer the weapon the better.
 	var/wieldeddiff = IM?.wielded - IU?.wielded //If ours is wielded but theirs is not.
-	var/weightdiff = (IM?.wbalance < IU?.wbalance) //If our weapon is heavy-balanced and theirs is not.
+	// TA EDIT - ORIGINAL: var/weightdiff = (IM?.wbalance < IU?.wbalance) //If our weapon is heavy-balanced and theirs is not.
+	var/weightdiff = IU?.wbalance - IM?.wbalance // TA EDIT - Lower wbalance means a heavier weapon.
 	var/wildcard = pick(-1,0,1)
 
 	var/list/wepdiffs = list(lengthdiff, wieldeddiff, weightdiff)
@@ -176,9 +177,9 @@
 	else if(wildcard < 0 )
 		prob_opp += 10
 
-	//Small bonus to the first one to strike in a Clash.
+	// TA EDIT: HU struck first, so they get the bonus to disarm src.
 	var/initiator_bonus = rand(5, 10)
-	prob_us += initiator_bonus
+	prob_opp += initiator_bonus // TA EDIT
 
 	if(has_duelist_ring() && HU.has_duelist_ring())
 		prob_us = max(prob_us, prob_opp)
@@ -196,7 +197,7 @@
 	S.set_up(1, 1, front)
 	S.start()
 	var/success
-	if(prob(prob_us))
+	if(prob(prob_opp)) // TA EDIT
 		HU.play_overhead_indicator('icons/mob/overhead_effects.dmi', "clashtwo", 1 SECONDS, OBJ_LAYER, soundin = 'sound/combat/clash_disarm_us.ogg', y_offset = 24)
 		if(IM)
 			disarmed(IM)
@@ -205,7 +206,7 @@
 			apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
 		apply_slowdown(9 SECONDS)
 		success = TRUE
-	if(prob(prob_opp))
+	if(prob(prob_us)) // TA EDIT
 		if(IU)
 			HU.disarmed(IU)
 		else
@@ -553,6 +554,15 @@
 			else
 				return TRUE
 
+//TA EDIT START
+/mob/living/proc/get_rclick_cd(base_cd, apply_tempo = TRUE)
+	var/newcd = base_cd
+	if(apply_tempo)
+		newcd -= get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS)
+	if(holding_normal_balance())
+		newcd *= 0.7
+	return newcd
+// TA EDIT END
 
 /// A defensive boon from matching subzones.
 /mob/living/carbon/human/proc/try_bind(obj/item/used_weapon, mob/living/user, vuln_exception = FALSE)	//user is the attacker in this context
