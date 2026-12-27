@@ -270,7 +270,7 @@
 
 	for(var/t_name in boon_registry)
 		var/mob/living/carbon/target = find_target(t_name)
-		if(target && iscarbon(target) && target.extra_boon_budget) // cursed feybound DO NOT count towards tiering up
+		if(target && iscarbon(target) && HAS_TRAIT(target, TRAIT_FEYBOUND)) // TA EDIT - ORIGINAL: if(target && iscarbon(target) && target.extra_boon_budget) // cursed feybound DO NOT count towards tiering up
 			continue
 		var/datum/hag_boon/curse_scar/S = find_boon_by_type(t_name, /datum/hag_boon/curse_scar)
 		if(!S)
@@ -344,8 +344,12 @@
 			max_points = 120 // TA EDIT - ORIGINAL: 110
 
 	var/mob/living/carbon/C = L
-	if(istype(C) && HAS_TRAIT(C, TRAIT_FEYBOUND)) // TA EDIT - ORIGINAL: if(istype(C) && HAS_TRAIT(C, TRAIT_FEYTOUCHED))
+	// TA REMOVAL START - ORIGINAL:
+	/*
+	if(istype(C) && HAS_TRAIT(C, TRAIT_FEYTOUCHED))
 		max_points = C.extra_boon_budget
+	*/
+	// TA REMOVAL START
 
 	// Only block if we are trying to boon a NEW person and we're at the limit
 	// We check if the target currently has a real boon.
@@ -434,10 +438,10 @@
 	/*
 	if(C.mind.has_antag_datum(/datum/antagonist/assassin))
 		return FALSE
-	*/
-	// TA REMOVAL END
 	if(HAS_TRAIT(C, TRAIT_FEYBOUND) && !C.extra_boon_budget)
 		return FALSE
+	*/
+	// TA REMOVAL END
 	return TRUE
 
 /datum/component/hag_curio_tracker/proc/consume_prepared_boon(boon_path)
