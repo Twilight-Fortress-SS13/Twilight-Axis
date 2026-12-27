@@ -440,7 +440,7 @@
 			shoes = /obj/item/clothing/shoes/roguetown/boots
 			belt = /obj/item/storage/belt/rogue/leather/black
 			shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
-			H.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_JOURNEYMAN, TRUE)
+			H.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_EXPERT, TRUE)
 			H.adjust_skillrank_up_to(/datum/skill/craft/alchemy, SKILL_LEVEL_JOURNEYMAN, TRUE)
 			ADD_TRAIT(H, TRAIT_NOSTINK, TRAIT_GENERIC)
 		if (/datum/patron/divine/ravox)
@@ -621,7 +621,7 @@
 		"Broadsword" = list("r_hand" = /obj/item/rogueweapon/scabbard/sword, "beltr" = /obj/item/rogueweapon/sword/long/broadsword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN)),
 		"Mace" = list("skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN), "desc" = "Weapon depends on Psydonic Grit."),
 		"Flail" = list("beltr" = /obj/item/rogueweapon/flail, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)),
-		"Flail, Studded" = list("beltr" = /obj/item/rogueweapon/flail/alt, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)),
+		"Flail, Studded" = list("beltr" = /obj/item/rogueweapon/flail/studded, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)), // TA EDIT
 		"Whip" = list("beltr" = /obj/item/rogueweapon/whip, "skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN)),
 		"Spear" = list("skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN), "desc" = "Weapon depends on Psydonic Grit."),
 		"Axe" = list("r_hand" = /obj/item/rogueweapon/stoneaxe/woodcut, "skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN)),

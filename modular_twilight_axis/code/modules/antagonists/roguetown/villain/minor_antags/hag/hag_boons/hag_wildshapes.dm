@@ -194,12 +194,13 @@
 	demolition_mod = 1.6
 
 /obj/item/rogueweapon/troll_arm
+	abstract_type = /obj/item/rogueweapon/troll_arm
 	name = "troll arm"
 	desc = ""
 	item_state = null
 	lefthand_file = null
 	righthand_file = null
-	icon = 'icons/roguetown/weapons/misc32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	max_blade_int = 600
 	max_integrity = 600
 	force = 30

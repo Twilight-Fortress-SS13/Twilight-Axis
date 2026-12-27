@@ -913,15 +913,18 @@
 
 /mob/living/carbon/human/proc/generate_main_examine_body(mob/user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, list/unknown_names)
 	. = list()
+	var/ssd_examine_text = get_ssd_examine_text(m3)
 	var/datum/component/hag_name/HN = GetComponent(/datum/component/hag_name)
 	if((name in unknown_names) && !HN) // the identity datum can set your name to 'unknown' but we do still want full examine unless they're masked
 		. += span_info("ø ------------ ø\nThis is <EM>[name]</EM>.")
 		. += deadite_examine()
-		. += get_ssd_examine_text(m3)
+		if(ssd_examine_text)
+			. += ssd_examine_text
 	else if(obscure_name) // TA EDIT
 		. += span_info("ø ------------ ø\nThis is an unknown <EM>[name]</EM>.")
 		. += deadite_examine()
-		. += get_ssd_examine_text(m3)
+		if(ssd_examine_text)
+			. += ssd_examine_text
 	else
 		on_examine_face(user)
 		var/can_identify_face = !obscure_name || observer_privilege
@@ -1116,7 +1119,8 @@
 			. += span_greentext("[m1] wearing a castifico collar with markings belonging to [collar_faction]!") // TA EDIT END
 
 		. += deadite_examine()
-		. += get_ssd_examine_text(m3)
+		if(ssd_examine_text)
+			. += ssd_examine_text
 
 		var/datum/antagonist/vampire/vamp_inspect_vlord = src.mind?.has_antag_datum(/datum/antagonist/vampire/lord)
 		if(vamp_inspect_vlord && (!SEND_SIGNAL(src, COMSIG_DISGUISE_STATUS)))
@@ -1153,7 +1157,7 @@
 
 		if(ishuman(user))
 			var/mob/living/carbon/human/H = user
-			if(H.marriedto == name)
+			if(H.marriedto == name) // TA EDIT
 				. += span_love("It's my spouse.")
 
 		if((name in GLOB.excommunicated_players) || HAS_TRAIT(src, TRAIT_OATHBREAKER)) //TA EDIT

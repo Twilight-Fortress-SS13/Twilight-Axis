@@ -18,9 +18,9 @@
 	resistance_flags = null // This one is craftable.
 
 /obj/machinery/light/roguestreet/orange/midlamp
-	icon = 'modular_twilight_axis/icons/roguetown/misc/tallstructure.dmi'
-	icon_state = "o_midlamp1"
-	base_state = "o_midlamp"
+	icon = 'icons/roguetown/misc/64x64.dmi'
+	icon_state = "midlamp1"
+	base_state = "midlamp"
 	pixel_x = -16
 	density = TRUE
 	resistance_flags = INDESTRUCTIBLE // This item is not craftable yet, setting for anti-grief

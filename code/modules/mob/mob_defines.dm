@@ -119,6 +119,7 @@
 	var/list/possible_rmb_intents = list()
 	var/list/base_intents = list() //bare hand intents
 	var/datum/special_intent/unarmed_special //fallback special intent when no weapon is held
+	var/unarmed_balance = WBALANCE_SWIFT //TA EDIT
 	var/l_index = 1
 	var/r_index = 1
 	var/r_ua_index = 1
@@ -229,6 +230,8 @@
 	///Currently-channeling spell_cooldown datum, set by on_start_charge() and cleared by end_charging().
 	///Cached so checkdefense() can block parry without iterating /actions on every incoming swing.
 	var/datum/action/cooldown/spell/channeling_spell
+	// Cancel streak meant to prevent scummy canceling nonstop
+	var/spell_cancel_streak = 0
 
 	///For storing what do_after's someone has, key = string, value = amount of interactions of that type happening.
 	var/list/do_afters
