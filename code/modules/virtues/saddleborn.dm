@@ -111,7 +111,9 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 
 	the_real_honse.AddComponent(/datum/component/precious_creature, src)
 	saddleborn_mount = WEAKREF(the_real_honse)
-	the_real_honse.assign_livestock_owner(src)
+	the_real_honse.assign_livestock_owner(src) // TA EDIT START
+	the_real_honse.brand_starting_mount(src)
+	mind?.steed = WEAKREF(the_real_honse) // TA EDIT END
 
 	var/has_name = alert(src, "Have you named your noble steed?", "Saddleborn", "Yes", "No")
 	if(!has_name)

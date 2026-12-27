@@ -161,7 +161,7 @@
 		),
 		"Oath" = list(
 			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
-			"r_hand" = /obj/item/rogueweapon/stoneaxe/oath,
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel/doublehead/oath, // TA EDIT
 		),
 	) // TA EDIT END
 

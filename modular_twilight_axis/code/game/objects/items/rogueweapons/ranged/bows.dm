@@ -266,3 +266,12 @@
 	icon_state = "azurebow"
 	damfactor = 1.2
 	accfactor = 1.1
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/watchman
+	icon_state = "recurve_bow_watchman"
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/warden
+	icon_state = "recurve_bow_warden"
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/autumn
+	icon_state = "recurve_bow_autumned"

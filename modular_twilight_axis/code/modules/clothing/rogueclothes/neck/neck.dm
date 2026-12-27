@@ -81,10 +81,11 @@
 	item_state = "bloodchainmantle"
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/bloodraider.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/bloodraider.dmi'
+	smeltresult = /obj/item/ingot/darksteel
 
 /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/darksteel/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
+	AddComponent(/datum/component/darksteel_rejection)
 
 /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/darksteel/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
@@ -99,7 +100,7 @@
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel/Initialize()
 	. = ..()
-	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "CROSS")
+	AddComponent(/datum/component/darksteel_rejection)
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/darksteel/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ICON))
@@ -133,7 +134,7 @@
 	return ..()
 
 /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/shadowmantle
-	name = "darkmail mantle"
+	name = "darkmaille mantle"
 	desc = "A mantle of lightless links, heavy across the shoulders. A fitting weight for those who answer to something greater."
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/neck.dmi'
@@ -141,8 +142,8 @@
 	smeltresult = /obj/item/ingot/drow
 
 /obj/item/clothing/neck/roguetown/chaincoif/full/shadowcoif
-	name = "full darkmail coif"
-	desc = "A hood of blackened rings that shrouds the head and throat. Whatever stares out from behind it is of no concern to the metal."
+	name = "full darkmaille coif"
+	desc = "A hood of darkened rings that shrouds the head and throat. Whatever stares out from behind it is of no concern to the metal."
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/neck.dmi'
 	icon_state = "fshadowcoif"

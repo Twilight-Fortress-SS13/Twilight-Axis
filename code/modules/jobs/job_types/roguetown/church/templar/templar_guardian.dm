@@ -1,6 +1,6 @@
 /datum/advclass/templar/guardian
 	name = "Templar" // TA EDIT
-	tutorial = "You are a templar of the Church, trained in heavy weaponry and zealous warfare. You are the instrument of your God's wrath, clad in silver and faith." //TA EDIT
+	tutorial = "You are a templar of the Church, trained in heavy weaponry and zealous warfare. You are the instrument of your God's wrath, clad in silver and faith." // TA EDIT
 	outfit = /datum/outfit/job/roguetown/templar/guardian
 	subclass_choices = list(/datum/class_choice/ta_guardian_undivided_cloak, /datum/class_choice/ta_guardian_undivided_helmet, /datum/class_choice/ta_guardian_noc_helmet, /datum/class_choice/ta_templar_guardian_weapon) // TA EDIT
 	category_tags = list(CTAG_TEMPLAR)
@@ -168,9 +168,8 @@
 		H.adjust_skillrank(/datum/skill/misc/music, SKILL_LEVEL_NOVICE, TRUE)
 	// -- End of section for god specific bonuses --
 
-// TA EDIT START
 
-/datum/class_choice/ta_guardian_undivided_cloak
+/datum/class_choice/ta_guardian_undivided_cloak // TA EDIT START
 	name = "Covering"
 	options = list(
 		"Cloak" = list("cloak" = /obj/item/clothing/cloak/undivided, "patron" = /datum/patron/divine/undivided),
@@ -184,12 +183,10 @@
 	options = list(
 		"Bucket Helmet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/undivided_alt, "patron" = /datum/patron/divine/undivided),
 		"Barbute" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/holyseebarbute, "patron" = /datum/patron/divine/undivided),
-	)
-// TA EDIT END
+	) // TA EDIT END
 
-// TA EDIT START
 
-/datum/class_choice/ta_templar_guardian_weapon
+/datum/class_choice/ta_templar_guardian_weapon // TA EDIT START
 	name = "Weapon"
 	options = list(
 		"Arming Sword" = list("r_hand" = /obj/item/rogueweapon/sword/church, "beltl" = /obj/item/rogueweapon/scabbard/sword, "skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)),
@@ -234,14 +231,12 @@
 		return
 	H.adjust_skillrank(/datum/skill/combat/maces, -SKILL_LEVEL_NOVICE, TRUE)
 	H.adjust_skillrank(/datum/skill/combat/axes, -SKILL_LEVEL_NOVICE, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/whipsflails, -SKILL_LEVEL_NOVICE, TRUE)
-// TA EDIT END
+	H.adjust_skillrank(/datum/skill/combat/whipsflails, -SKILL_LEVEL_NOVICE, TRUE) // TA EDIT END
 
-// TA EDIT START
-/datum/class_choice/ta_guardian_noc_helmet
+
+/datum/class_choice/ta_guardian_noc_helmet // TA EDIT START
 	name = "Helm Visage"
 	options = list(
 		"Standard" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/nochelm, "patron" = /datum/patron/divine/noc),
 		"Snouted" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/nochelm/snouted, "patron" = /datum/patron/divine/noc),
-	)
-// TA EDIT END
+	) // TA EDIT END

@@ -125,7 +125,7 @@
 
 	return human_has_tat_role_bucket(H, required_tat_bucket)
 
-/datum/advclass/tat_class/equipme(mob/living/carbon/human/H, dummy = FALSE)
+/datum/advclass/tat_class/equipme(mob/living/carbon/human/H, dummy = FALSE, list/given_answers = null, apply_prefs = TRUE)
 	if(!H)
 		return FALSE
 
@@ -137,7 +137,7 @@
 		H.tat_pliant_title = name
 		get_human_active_tat_build(H)
 
-	return ..()
+	return ..(H, dummy, given_answers, apply_prefs)
 
 /datum/advclass/tat_class/towner
 	name = "Pliant Towner"
