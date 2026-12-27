@@ -1,3 +1,21 @@
+/datum/intent/mace/smash
+	damfactor = 1.2
+
+/datum/intent/mace/smash/grand
+	damfactor = 1.3
+
+/datum/intent/mace/smash/eaglebeak
+	damfactor = 1.3
+
+/datum/intent/mace/smash/shield
+	damfactor = 1
+
+/datum/intent/mace/smash/stunner
+	damfactor = 1
+
+/datum/intent/mace/smash/werewolf
+	damfactor = 1
+
 /datum/intent/mace/strike/tetsubo
 	reach = 2
 

@@ -1,3 +1,21 @@
+/datum/intent/axe/cut
+	clickcd = CLICK_CD_MELEE
+
+/datum/intent/axe/cut/long
+	damfactor = 1.2
+
+/datum/intent/axe/chop/long
+	damfactor = 1.4
+
+/obj/item/rogueweapon/greataxe
+	gripped_intents = list(/datum/intent/axe/cut/long, /datum/intent/axe/chop/long, /datum/intent/axe/sweep, SPEAR_BASH)
+
+/obj/item/rogueweapon/greataxe/bronze
+	gripped_intents = list(/datum/intent/axe/cut/long/bronze, /datum/intent/axe/chop/long, /datum/intent/axe/sweep, SPEAR_BASH)
+
+/obj/item/rogueweapon/greataxe/steel
+	force_wielded = 32
+
 /obj/item/rogueweapon/stoneaxe/woodcut/steel/graggar
 	force_wielded = 32
 	special = /datum/special_intent/ta_melee/axe/blood_tribute
