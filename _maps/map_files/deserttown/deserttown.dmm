@@ -110751,19 +110751,6 @@
 	},
 /turf/open/transparent/openspace,
 /area/rogue/outdoors/desert/above)
-"reU" = (
-/obj/structure/table/wood{
-	dir = 8;
-	icon_state = "largetable";
-	pixel_x = -5
-	},
-/obj/structure/table/wood{
-	dir = 8;
-	icon_state = "largetable";
-	pixel_x = -5
-	},
-/turf/open/floor/rogue/tile/harem,
-/area/rogue/indoors/town/dwarfin/desert)
 "rfa" = (
 /obj/structure/fluff/railing/border{
 	pixel_y = -8
@@ -483806,7 +483793,7 @@ uKs
 uKs
 nDO
 uKs
-reU
+aDo
 rca
 aDo
 aDo
