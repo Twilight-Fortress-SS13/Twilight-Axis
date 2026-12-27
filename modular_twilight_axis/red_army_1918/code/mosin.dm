@@ -113,8 +113,10 @@
 		колющий клинок в руке или для примыкания к стволу винтовки."
 	icon = TA_MOSIN_ITEMS_ICON
 	icon_state = "mosin_bayonet"
-	item_state = "bone_dagger"
+	item_state = "mosin_bayonet"
 	sheathe_icon = null
+	experimental_inhand = TRUE
+	experimental_onhip = TRUE
 	force = 14
 	throwforce = 12
 	wdefense = 3
@@ -469,7 +471,7 @@
 
 	return ..()
 
-// Снятие примкнутого штыка (Alt+ПКМ, Shift+ПКМ или контекстное меню ПКМ)
+// Снятие примкнутого штыка (Alt+ПКМ или Shift+ПКМ)
 /obj/item/gun/ballistic/twilight_firearm/ta_mosin/proc/detachBayonet(mob/user)
 	if(!user || QDELETED(src))
 		return FALSE
@@ -501,15 +503,6 @@
 	if(attached_bayonet)
 		return detachBayonet(user)
 	return ..()
-
-/obj/item/gun/ballistic/twilight_firearm/ta_mosin/verb/detach_bayonet_verb()
-	set name = "Detach Bayonet"
-	set category = "Object"
-	set src in usr
-	if(!attached_bayonet)
-		to_chat(usr, span_warning("К [src] не примкнут штык."))
-		return
-	detachBayonet(usr)
 
 /obj/item/gun/ballistic/twilight_firearm/ta_mosin/examine(mob/user)
 	. = ..()

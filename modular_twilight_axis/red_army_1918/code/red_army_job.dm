@@ -129,10 +129,21 @@
 		),
 	)
 
-// Модульное открытие слотов Wretch на тестовой карте roguetest
-/datum/map_adjustment/template/roguetest/job_change()
-	slot_adjust[/datum/job/roguetown/wretch] = 10
-	. = ..()
-	var/datum/job/wretch_job = SSjob.GetJobType(/datum/job/roguetown/wretch)
-	if(wretch_job)
-		wretch_job.admin_slot_override = TRUE
+#undef TA_MOSIN_CALIBER
+#undef TA_MOSIN_MAG_SIZE
+#undef TA_MOSIN_POUCH_MAX
+#undef TA_MOSIN_POUCH_START
+#undef TA_MOSIN_BULLET_DAMAGE
+#undef TA_MOSIN_BULLET_BURN
+#undef TA_MOSIN_EFFECTIVE_RANGE
+#undef TA_MOSIN_BOLT_BASE
+#undef TA_MOSIN_BOLT_MIN
+#undef TA_MOSIN_BOLT_SKILL_STEP
+#undef TA_MOSIN_LOAD_TIME
+#undef TA_MOSIN_BAYONET_ATTACH_TIME
+#undef TA_MOSIN_BAYONET_DETACH_TIME
+#undef TA_MOSIN_FORCE_BASE
+#undef TA_MOSIN_FORCE_WIELDED
+#undef TA_MOSIN_FORCE_BAYONET
+#undef TA_MOSIN_FORCE_BAYONET_WIELDED
+#undef TA_MOSIN_POWDER_NAME
