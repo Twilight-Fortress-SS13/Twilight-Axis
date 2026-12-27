@@ -898,13 +898,13 @@
 		remove_client_colour(/datum/client_colour/nocshaded)
 		clear_fullscreen("inqvision")
 
-	if(HAS_TRAIT(src, TRAIT_VOLF))	//TA EDIT VOLF START
+	if(HAS_TRAIT(src, TRAIT_VOLF)) // TA EDIT START
 		lighting_alpha = min(lighting_alpha, LIGHTING_PLANE_ALPHA_NOCSHADES)
 		see_in_dark = max(see_in_dark, 12)
 		add_client_colour(/datum/client_colour/volf)
 	else
 		remove_client_colour(/datum/client_colour/volf)
-	update_volf_overlay()	//TA EDIT VOLF END
+	update_volf_overlay() // TA EDIT END
 
 	if(HAS_TRAIT(src, TRAIT_GILDED_SIGHT))
 		lighting_alpha = min(lighting_alpha, LIGHTING_PLANE_ALPHA_NOCSHADES)
