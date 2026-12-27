@@ -1021,7 +1021,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	if(!real_name)
 		real_name = random_unique_name(gender)
 
-	nickname = reject_bad_name(nickname)
+	nickname = reject_bad_name(nickname, allow_cyrillic = TRUE) // TA EDIT
 	if(!nickname)
 		nickname = initial(nickname)
 
