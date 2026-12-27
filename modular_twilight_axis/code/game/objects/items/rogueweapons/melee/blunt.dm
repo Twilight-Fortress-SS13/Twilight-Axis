@@ -22,6 +22,12 @@
 /datum/intent/mace/smash/tetsubo
 	reach = 2
 
+/datum/intent/mace/smash/crush
+	reach = 2
+
+/datum/intent/mace/strike/grand
+	reach = 2
+
 /obj/item/rogueweapon/mace/goden/steel/tetsubo
 	name = "tetsubo"
 	desc = "A heavier variant of the kanabo, fitted with a steel sleeve bearing menacing spikes and favored by Ogre Warlords. Requires immense strength to use, but hits like a raging bull."
