@@ -394,7 +394,7 @@
 
 /datum/action/cooldown/spell/volf/shroud
 	name = "Shroud"
-	desc = "Draw the dark around you while sneaking, turning invisible for 30 seconds. Your steps make no sound and your SPD rises by 5. Attacking or casting tears the shroud away. Cannot be used in the light, or within a minute of taking damage."
+	desc = "Draw the dark around you while sneaking, turning invisible for 30 seconds. Your steps make no sound and your SPD rises by 5, but you cannot attack or shoot until it fades. Casting tears the shroud away early. Cannot be used in the light, or within a minute of taking damage."
 	fluff_desc = "No blessing hides a Rune Volf. The shroud is stolen from the hour between Astrata's leaving and Noc's arrival, when neither of them is watching, and the priests of the Order have never forgiven its makers for it. Fresh blood spoils the rune, for the dusk will not cling to something that reeks of life."
 	button_icon_state = "shroud"
 	click_to_activate = FALSE
@@ -463,6 +463,7 @@
 	ADD_TRAIT(owner, TRAIT_VOLF, id)
 	ADD_TRAIT(owner, TRAIT_SILENT_FOOTSTEPS, id)
 	ADD_TRAIT(owner, TRAIT_LIGHT_STEP, id)
+	ADD_TRAIT(owner, TRAIT_PACIFISM, id)
 	owner.update_sight()
 
 /datum/status_effect/buff/volf_shroud/on_remove()
@@ -471,6 +472,7 @@
 	REMOVE_TRAIT(owner, TRAIT_VOLF, id)
 	REMOVE_TRAIT(owner, TRAIT_SILENT_FOOTSTEPS, id)
 	REMOVE_TRAIT(owner, TRAIT_LIGHT_STEP, id)
+	REMOVE_TRAIT(owner, TRAIT_PACIFISM, id)
 	owner.update_sight()
 	owner.visible_message(span_warning("[owner] fades back into view."), span_notice("I become visible again."))
 
