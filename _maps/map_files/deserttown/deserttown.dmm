@@ -46755,6 +46755,9 @@
 	name = "The Throne";
 	redstone_id = "thronegate"
 	},
+/obj/structure/roguemachine/scomm/r{
+	scom_tag = "Qasr - West"
+	},
 /turf/open/floor/rogue/concrete{
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi';
 	color = "#D8B478"
@@ -53701,12 +53704,6 @@
 	icon = 'modular_deserttown/icons/alt/roguefloor.dmi'
 	},
 /area/rogue/under/town/basement/desert/keep)
-"iqa" = (
-/obj/structure/roguemachine/scomm/r{
-	scom_number = sssssssssssss
-	},
-/turf/open/floor/rogue/blocks/stonered,
-/area/rogue/indoors/town/church/basement)
 "iqf" = (
 /obj/structure/closet/crate/drawer,
 /obj/item/natural/cloth,
@@ -124239,6 +124236,9 @@
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 10
 	},
+/obj/structure/roguemachine/scomm/r{
+	scom_tag = "Church basement"
+	},
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/town/church/basement)
 "thW" = (
@@ -136110,7 +136110,7 @@
 /area/rogue/outdoors/town/desert)
 "uVe" = (
 /obj/structure/roguemachine/scomm/r{
-	scom_number = sssssssssssss
+	scom_tag = "Qasr - West"
 	},
 /turf/open/floor/rogue/deserttile{
 	icon_state = "tilewhitebluespecial"
@@ -238574,7 +238574,7 @@ uCJ
 uCJ
 uCJ
 uCJ
-iqa
+uCJ
 thU
 mia
 uCJ
