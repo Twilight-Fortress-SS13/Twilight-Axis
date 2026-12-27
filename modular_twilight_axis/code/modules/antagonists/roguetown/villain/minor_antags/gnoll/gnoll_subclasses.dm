@@ -34,10 +34,10 @@
 	maximum_possible_slots = -1
 	subclass_stats = list(
 		STATKEY_STR = 3,
-		STATKEY_CON = 4,
+		STATKEY_CON = 3,
 		STATKEY_WIL = 3,
-		STATKEY_SPD = 4,
-		STATKEY_INT = -3,
+		STATKEY_SPD = 3,
+		STATKEY_INT = -2,
 		STATKEY_PER = -1
 	)
 	subclass_skills = list(
@@ -65,13 +65,13 @@
 	maximum_possible_slots = -1
 	subclass_stats = list(
 		STATKEY_STR = 2,
-		STATKEY_WIL = 3,
-		STATKEY_CON = 3,
+		STATKEY_WIL = 2,
+		STATKEY_CON = 2,
 		STATKEY_SPD = 2,
 		STATKEY_PER = 1
 	)
 	subclass_skills = list(
-		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/swimming = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
@@ -96,9 +96,9 @@
 	maximum_possible_slots = -1
 	subclass_stats = list(
 		STATKEY_PER = 2,
-		STATKEY_WIL = 3,
+		STATKEY_WIL = 2,
 		STATKEY_SPD = 3,
-		STATKEY_CON = 2,
+		STATKEY_CON = 1,
 		STATKEY_INT = 2
 	)
 	subclass_skills = list(
@@ -184,7 +184,7 @@
 	possible_item_intents = list(/datum/intent/dagger/thrust/gnoll_claw, /datum/intent/dagger/thrust/pick, /datum/intent/dagger/cut/gnoll_claw, /datum/intent/dagger/sucker_punch)
 	wbalance = WBALANCE_SWIFT
 	wdefense = 3
-	force = 25
+	force = 22
 	associated_skill = /datum/skill/combat/unarmed
 	special = /datum/special_intent/dagger_dash
 
