@@ -328,6 +328,7 @@
 	droning_sound = 'sound/music/area/desert/Sandal.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
+	ceiling_protected = TRUE
 
 /area/rogue/indoors/town/physician/desert
 	name = "Physician"
