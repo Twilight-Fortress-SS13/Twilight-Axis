@@ -51,3 +51,8 @@
 /datum/sprite_accessory/hair/head/ta/long_twist
 	name = "Long Twist"
 	icon_state = "long_twist"
+
+/datum/sprite_accessory/hair/head/ta/braided_high_ponytail
+	name = "Braided High Ponytail"
+	icon = 'modular_twilight_axis/icons/mob/sprite_accessory/hair/braided_high_ponytail.dmi'
+	icon_state = "braided_high_ponytail"

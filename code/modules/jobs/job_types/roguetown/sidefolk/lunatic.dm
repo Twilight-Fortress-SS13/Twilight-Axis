@@ -7,8 +7,12 @@
 	total_positions = 1
 	spawn_positions = 1
 	round_contrib_points = 2
+	// TA REMOVAL START
+	/*
 	var/list/traits_applied
 	traits_applied = list(TRAIT_PSYCHOSIS, TRAIT_NOSTINK, TRAIT_MANIAC_AWOKEN, TRAIT_HOMESTEAD_EXPERT) // Maniac_Awoken no longer has any function other than the flavor text and trait
+	*/
+	// TA REMOVAL END
 	allowed_sexes = list(MALE, FEMALE)
 
 	allowed_ages = list(AGE_ADULT, AGE_MIDDLEAGED, AGE_OLD)
@@ -24,7 +28,7 @@
 
 	cmode_music = sound("sound/music/combat_bum.ogg")
 
-	job_traits = list(TRAIT_JESTERPHOBIA)
+	job_traits = list(TRAIT_JESTERPHOBIA, TRAIT_PSYCHOSIS, TRAIT_NOSTINK, TRAIT_MANIAC_AWOKEN, TRAIT_HOMESTEAD_EXPERT) // TA EDIT - ORIGINAL: job_traits = list(TRAIT_JESTERPHOBIA)
 
 	advclass_cat_rolls = list(CTAG_LUNATIC = 2)
 	job_subclasses = list(

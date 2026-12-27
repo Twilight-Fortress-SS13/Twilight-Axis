@@ -58,6 +58,17 @@
 	icon_state = "artijacket"
 	desc = "A thick leather jacket adorned with fur and cog decals. The height of Hagenwald fashion."
 
+/obj/item/clothing/suit/roguetown/armor/leather/jacket/noble
+	name = "imperial jacket"
+	desc = "A finely tailored coat of silken fabric, embellished with a golden trim. A fashionable style originating in the Grenzelhoft Empire, having since found favor amongst high societies abroad."
+	icon = 'icons/roguetown/clothing/shirts.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
+	detail_tag = "_detail"
+	detail_color = CLOTHING_BLACK
+	icon_state = "handcoat"
+	item_state = "handcoat"
+
 /obj/item/clothing/suit/roguetown/armor/leather/cuirass
 	name = "leather cuirass"
 	desc = "A leather cuirass."
@@ -233,11 +244,6 @@
 	icon_state = "shadowvest"
 	item_state = "shadowvest"
 	allowed_race = NON_DWARVEN_RACE_TYPES
-
-/obj/item/clothing/suit/roguetown/armor/leather/heavy/shadowvest/drowraider
-	name = "custom-fit drowcraft vest"
-	desc = "Traditional Drow armour, made from the hide of one of the Underdark's many beasts. Durable yet still flexible, perfect for skirmishers. Custom-fit for its (now deceased) wearer."
-	allowed_race = list(/datum/species/elf/dark/raider)
 
 /obj/item/clothing/suit/roguetown/armor/leather/heavy/freifechter
 	name = "fencing jacket"

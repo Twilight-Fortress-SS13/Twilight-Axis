@@ -295,51 +295,55 @@
 	antimagic_allowed = FALSE
 	miracle = TRUE
 	devotion_cost = 25
-	var/pull_distance = 1
-	var/slowdown = 1
 
 /obj/effect/proc_holder/spell/invoked/TAtug_of_war/cast(list/targets, mob/living/user)
-	if(isliving(targets[1]))
-		var/mob/living/target = targets[1]
-		if(spell_guard_check(target, TRUE))
-			target.visible_message(span_warning("[target] holds firm against the pull!"))
-			return TRUE
-		var/chance = 0
-		if(target.mob_biotypes & MOB_UNDEAD)
-			pull_distance++
-			chance += 20
-		if(ishuman(target))
-			var/mob/living/carbon/human/H = target
-			var/strdiff = user.STASTR - H.STASTR
-			var/condiff = user.STACON - H.STACON
-
-			var/list/statdiffs = list(strdiff, condiff)
-			var/count = 0
-			for(var/diff in statdiffs)
-				if(diff > 0)
-					chance += 10
-					count++
-				else if(diff < 0)
-					chance -= 10
-			var/holymod = user.get_skill_level(/datum/skill/magic/holy) * 10
-			pull_distance += floor((user.get_skill_level(/datum/skill/magic/holy) - 1) / 2)	//+1 pull dist at Jman and Master Holy skill
-			chance += holymod
-			user.visible_message(span_boldwarning("[user] yanks on a transluscent chain sticking out of [target]!"))
-			if(count > 3)	//More than half of the stats are in our favor.
-				pull_distance++
-				slowdown++
-			if(prob(chance))
-				H.throw_at(user, pull_distance, 1, H, FALSE)
-				H.visible_message(span_warning("[H]'s body moves on its own!"))
-				user.Beam(target, icon_state = "chain", time = 5)
-			else
-				H.visible_message(span_warning("[H] holds firm!"))
-			H.apply_status_effect(/datum/status_effect/debuff/slowed, slowdown)
-			return TRUE
-		revert_cast()
+	var/mob/living/carbon/human/target = targets[1]
+	if(!ishuman(target) || target == user || target.z != user.z)
+		to_chat(user, span_warning("I must aim the chain at another person on the same level!"))
+		revert_cast(user)
 		return FALSE
-	revert_cast()
-	return FALSE
+	if(!(get_turf(target) in view(range, get_turf(user))))
+		to_chat(user, span_warning("I cannot reach [target] with my chain!"))
+		revert_cast(user)
+		return FALSE
+	if(spell_guard_check(target, TRUE, user))
+		target.visible_message(span_warning("[target] holds firm against the pull!"))
+		return TRUE
+
+	var/holy_skill = user.get_skill_level(/datum/skill/magic/holy)
+	var/pull_distance = max(1, 1 + floor((holy_skill - 1) / 2))
+	var/slowdown = 1 SECONDS
+	var/chance = holy_skill * 10
+	if(target.mob_biotypes & MOB_UNDEAD)
+		pull_distance++
+		chance += 20
+
+	var/count = 0
+	var/list/statdiffs = list(user.STASTR - target.STASTR, user.STACON - target.STACON)
+	for(var/diff in statdiffs)
+		if(diff > 0)
+			chance += 10
+			count++
+		else if(diff < 0)
+			chance -= 10
+	if(count == 2)
+		pull_distance++
+		slowdown += 1 SECONDS
+
+	user.visible_message(span_boldwarning("[user] yanks on a translucent chain sticking out of [target]!"), span_notice("I yank on a chain of judgement attached to [target]!"))
+	user.Beam(target, icon_state = "chain", time = 5, max_distance = range)
+	if(prob(clamp(chance, 20, 100)))
+		var/distance = min(pull_distance, get_dist(user, target) - 1)
+		if(distance <= 0)
+			to_chat(user, span_notice("[target] is already within reach of my chain."))
+		else if(target.throw_at(get_turf(user), distance, 1, null, FALSE))
+			target.visible_message(span_warning("The chain pulls [target] forward!"), span_warning("The chain drags me forward!"))
+		else
+			target.visible_message(span_warning("[target] holds firm against the pull!"))
+	else
+		target.visible_message(span_warning("[target] holds firm!"))
+	target.apply_status_effect(/datum/status_effect/debuff/slowed, slowdown)
+	return TRUE
 
 /obj/effect/proc_holder/spell/invoked/TAchallenge
 	name = "Challenge"

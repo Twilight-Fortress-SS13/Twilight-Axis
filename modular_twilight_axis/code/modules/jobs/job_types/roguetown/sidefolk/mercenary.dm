@@ -1,6 +1,7 @@
 /datum/job/roguetown/mercenary/New()
 	job_traits += list(TRAIT_OUTLANDER)
 	job_subclasses += list(
+		/datum/advclass/mercenary/anthrax_paladin,
 		/datum/advclass/mercenary/twilight_gunslinger,
 		/datum/advclass/mercenary/twilight_heishi,
 		/datum/advclass/mercenary/twilight_yohei,

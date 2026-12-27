@@ -38,7 +38,7 @@
 	..()
 	add_verb(H, /mob/proc/haltyell)
 	add_verb(H, list(/mob/living/carbon/human/mind/proc/setorders))
-	head = /obj/item/clothing/head/roguetown/duelhat/hrthat
+	head = /obj/item/clothing/head/roguetown/helmet/kettle/republican
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/hrtpants
@@ -69,7 +69,6 @@
 			"shirt" = /obj/item/clothing/suit/roguetown/shirt/freifechter/hrtshirt,
 			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
 			"shoes" = /obj/item/clothing/shoes/roguetown/boots/armor/iron,
-			"beltr" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/iron/snouted,
 			"stats" = list(STATKEY_INT = 1, STATKEY_STR = 2),
 		),
 		"Orator" = list(
@@ -80,7 +79,6 @@
 			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/hrtcoat,
 			"shoes" = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/hrtboots,
 			"shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/light,
-			"beltr" = /obj/item/clothing/head/roguetown/helmet/skullcap,
 			"backl" = /obj/item/quiver/bolt/light,
 			"stats" = list(STATKEY_PER = 1, STATKEY_SPD = 2),
 		),

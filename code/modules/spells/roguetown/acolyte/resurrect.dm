@@ -39,22 +39,22 @@
 	var/mob/living/caster = user
 	if(!has_revival_upgrade(caster, "revival") && !has_revival_upgrade(caster, "revival_2"))
 		return desc
-	var/description = "Resurrects the chosen target. Undead targets may be destroyed instead. This can also resurrect devout Psydonians."
+	var/description = "Возвращает умершего к жизни. Нежить может быть уничтожена вместо воскрешения. Позволяет воскрешать и верных Псайдона." // TA EDIT
 	if(istype(src, /obj/effect/proc_holder/spell/invoked/resurrect/dream))
-		description += " Successful revivals produce higher-tier dream materials."
+		description += " Успешное воскрешение приносит более ценные материалы сновидений." // TA EDIT
 	var/atom/structure = required_structure
-	description += "<br>Requires [initial(structure.name)] near the target; normal casting requirements still apply."
+	description += "<br>Рядом с целью требуется [initial(structure.name)]; обычные условия сотворения чуда сохраняются." // TA EDIT
 	var/list/components = get_current_required_items(caster)
 	if(length(components))
 		var/list/component_descriptions = list()
 		for(var/item_path in components)
 			var/obj/item/item_type = item_path
 			component_descriptions += "[components[item_path]]x [initial(item_type.name)]"
-		description += "<br>Required components: [component_descriptions.Join(", ")]."
+		description += "<br>Необходимые материалы: [component_descriptions.Join(", ")]." // TA EDIT
 	else
-		description += "<br>" + span_honeyyellow("<b>Revival II:</b> No consumable components are required.")
+		description += "<br>" + span_honeyyellow("<b>Воскрешение II:</b> Расходуемые материалы не требуются.") // TA EDIT
 	if(has_revival_upgrade(caster, "revival"))
-		description += "<br>" + span_honeyyellow("<b>Revival I:</b> Only standard revival sickness applies; any patron-specific debuff is removed.")
+		description += "<br>" + span_honeyyellow("<b>Воскрешение I:</b> Сохраняется лишь обычная слабость после воскрешения, особый негативный эффект покровителя снимается.") // TA EDIT
 	return description
 
 /obj/effect/proc_holder/spell/invoked/resurrect/get_spell_statistics(mob/living/user)

@@ -25,6 +25,7 @@
 		part_keys += "[BP.get_cache_key(BP.body_zone == BODY_ZONE_CHEST ? hiden : FALSE)]-[obscured_flags]"
 	var/new_key = jointext(part_keys, "|")
 	if(!redraw && new_key == icon_render_key)
+		update_ta_adaptive_clothing() // TA EDIT
 		return
 	icon_render_key = new_key
 
@@ -48,6 +49,7 @@
 
 	apply_overlay(BODYPARTS_LAYER)
 	update_damage_overlays()
+	update_ta_adaptive_clothing() // TA EDIT
 
 // Produces a render caching key based on the human's limb state
 /mob/living/carbon/human/generate_icon_render_key()

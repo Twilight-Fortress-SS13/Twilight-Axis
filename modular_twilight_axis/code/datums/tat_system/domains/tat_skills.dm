@@ -703,10 +703,7 @@
 	if(owner_build?.has_trait(TRAIT_FIREARMS_MARKSMAN))
 		cap = TAT_SKILL_NONCOMBAT_CAP_SPECTRAIT
 
-	cap = max(cap, get_ranged_synergy_cap(skill_type))
-	cap = max(cap, get_virtue_skill_floor(skill_type))
-
-	return clamp(cap, 0, TAT_SKILL_NONCOMBAT_CAP_ABSOLUTE)
+	return clamp(max(cap, get_virtue_skill_floor(skill_type)), 0, SKILL_LEVEL_EXPERT) // TA EDIT
 
 /datum/tat_skills/proc/get_arcyne_armament_skill_cap(skill_type)
 	var/cap = 0

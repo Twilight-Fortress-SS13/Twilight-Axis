@@ -1,3 +1,6 @@
+/datum/emote
+	var/name
+
 /datum/emote/living/flap
 	key_third_person = "хлопает"
 	message = "хлопает крыльями."
@@ -152,3 +155,28 @@
 /datum/emote/living/emote_lizard_thump
 	key_third_person = "топает!"
 	message = "топает!"
+
+/datum/emote/living/emote_construct_tick
+	key_third_person = "тикает"
+	message = "издаёт механическое тиканье."
+
+/datum/emote/living/emote_construct_creak
+	key_third_person = "скрипит"
+	message = "скрипит."
+
+/datum/emote/living/emote_construct_spark
+	key_third_person = "искрит"
+	message = "вздрагивает и испускает маленькую искру арканы."
+
+/datum/emote/living/cackle/venardine
+	name = "Хохотать по-лисьи"
+	key = "venard_cackle"
+
+/mob/living/carbon/human/proc/emote_cackle_venard()
+	set name = /datum/emote/living/cackle/venardine::name
+	set category = "Emotes.Wildtongue"
+
+	if(!istype(usr.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/wild_tongue/venardine))
+		return
+
+	emote(/datum/emote/living/cackle/venardine::key, intentional = TRUE, animal = TRUE)

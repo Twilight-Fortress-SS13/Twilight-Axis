@@ -347,6 +347,9 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 			adjustHealth(-rand(10,20))
 			if(tame) // TA EDIT
 				return
+			var/mob/living/carbon/human/feeder = user
+			if(domestic?.brand && (!istype(feeder) || feeder.livestock_brand != domestic.brand))
+				return
 			var/mob/living/simple_animal/steed = user.mind?.steed?.resolve()
 			if(gallops && steed && steed != src && steed.stat != DEAD)
 				to_chat(user, span_warning("I already have a steed in [steed]."))
@@ -1190,6 +1193,13 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 	var/datum/mind/M = owner?.mind
 	if(M?.steed?.resolve() == src)
 		M.steed = null
+
+/mob/living/simple_animal/proc/brand_starting_mount(mob/living/carbon/human/keeper)
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(!domestic || !istype(keeper))
+		return
+	domestic.set_brand(keeper.get_livestock_brand())
+	domestic.breeding = FALSE
 
 /mob/living/simple_animal/proc/get_mount_time(mob/living/M, default_fail)
 	var/time2mount = 12

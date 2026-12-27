@@ -54,7 +54,6 @@
 	if(H.patron)
 		if(istype(H.patron, /datum/patron/divine))
 			H.add_stress(/datum/stressevent/excommunicated)
-			H.apply_status_effect(/datum/status_effect/debuff/excomm)
 			priority_announce("[H.patron.name] has excommunicated [H.real_name]! SHAME!", title = "EXCOMMUNICATION", sound = 'sound/misc/excomm.ogg')
 		else
 			priority_announce("Astrata has excommunicated [H.real_name]! SHAME!", title = "EXCOMMUNICATION", sound = 'sound/misc/excomm.ogg')
@@ -68,7 +67,6 @@
 	if(H.patron)
 		if(istype(H.patron, /datum/patron/divine))
 			H.remove_stress(/datum/stressevent/excommunicated)
-			H.remove_status_effect(/datum/status_effect/debuff/excomm)
 			priority_announce("[H.patron.name] has reconciled [H.real_name] with the Church. They are once again part of the flock!", title = "RECONCILIATION", sound = 'sound/misc/bell.ogg')
 		else
 			priority_announce("Astrata has reconciled [H.real_name] with the Church. They are once again part of the flock!", title = "RECONCILIATION", sound = 'sound/misc/bell.ogg')

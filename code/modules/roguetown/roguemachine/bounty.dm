@@ -531,7 +531,7 @@
 	if(bounty_faction)
 		. += span_info("This CASTIFICO only claims bounties posted by [bounty_faction].")
 	if(bounty_faction == "church")
-		. += span_info("Claiming a church bounty here earns divine favor for the Church.")
+		. += span_info("Поимка разыскиваемого Церковью приносит божественное благоволение.") // TA EDIT
 	. += span_info("If they have an active bounty, they will be fitted with a castifico collar whose effects scale with their bounty, and you will receive a reward.")
 	. += span_info("The target can submit or resist. Resisting is fatal.")
 	. += span_info("Outlaws cannot operate this machine.")

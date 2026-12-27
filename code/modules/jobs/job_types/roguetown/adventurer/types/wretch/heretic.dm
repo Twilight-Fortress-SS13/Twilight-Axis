@@ -111,6 +111,7 @@
 		if(/datum/patron/inhumen/baotha)
 			H.cmode_music = sound("sound/music/combat_baotha.ogg")
 			H.equip_to_slot_or_del(new /obj/item/clothing/neck/roguetown/psicross/inhumen/baotha, SLOT_RING, TRUE)
+			H.equip_to_slot_or_del(new /obj/item/book/rogue/bibble/baotha, SLOT_IN_BACKPACK, TRUE) // TA ADDITION
 			H.change_stat(STATKEY_INT, 1)
 			H.change_stat(STATKEY_PER, 3)
 			// TA ADDITION START - ADDS SKILLRANK BONUSES TO OTHER PATRONS
@@ -320,6 +321,7 @@
 		if(/datum/patron/inhumen/baotha)
 			H.cmode_music = sound("sound/music/combat_baotha.ogg")
 			H.equip_to_slot_or_del(new /obj/item/clothing/neck/roguetown/psicross/inhumen/baotha, SLOT_RING, TRUE)
+			H.equip_to_slot_or_del(new /obj/item/book/rogue/bibble/baotha, SLOT_IN_BACKPACK, TRUE) // TA ADDITION
 			// TA ADDITION START - ADDS SKILLRANK BONUSES TO OTHER PATRONS
 			H.adjust_skillrank(/datum/skill/misc/medicine, 1, TRUE)
 			H.adjust_skillrank(/datum/skill/craft/cooking, 2, TRUE)

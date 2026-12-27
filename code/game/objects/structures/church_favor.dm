@@ -76,4 +76,20 @@ GLOBAL_DATUM_INIT(church_favor, /datum/church_favor, new)
 	favor = round(favor)
 	return TRUE
 
+/proc/church_favor_source_label(source) // TA EDIT START
+	var/static/list/labels = list(
+		"UNDIVIDED - ALTAR" = "ПАНТЕОН - ПОДНОШЕНИЯ",
+		"UNDIVIDED - SERMON HOSTED" = "ПАНТЕОН - ПРОПОВЕДЬ",
+		"ASTRATA - SUNBLESSED REVIVAL" = "АСТРАТА - ВОСКРЕШЕНИЕ",
+		"DENDOR - BLESSED HARVEST" = "ДЕНДОР - БЛАГОСЛОВЕНИЕ УРОЖАЯ",
+		"NECRA - PROPER BURIAL" = "НЕКРА - ПОГРЕБЕНИЕ",
+		"RAVOX - VILLAIN APPREHENDED" = "РАВОКС - ПОИМКА ПРЕСТУПНИКА",
+		"ABYSSOR - DREAM VISIONS FORETOLD" = "АБИССОР - ПРЕДСКАЗАНИЕ",
+		"EORA - BLESSED ALMS" = "ЭОРА - ОСВЯЩЕННАЯ МИЛОСТЫНЯ",
+		"EORA - POMEGRANATE TREE" = "ЭОРА - ГРАНАТОВОЕ ДЕРЕВО",
+		"PESTRA - HEARTBEAST BONUS" = "ПЕСТРА - ХИМЕРИЧЕСКОЕ СЕРДЦЕ",
+		"DIVINE BLESSING" = "БОЖЕСТВЕННОЕ БЛАГОСЛОВЕНИЕ",
+	)
+	return labels[source] ? labels[source] : source // TA EDIT END
+
 #undef CHURCH_FAVOR_HISTORY_MAX

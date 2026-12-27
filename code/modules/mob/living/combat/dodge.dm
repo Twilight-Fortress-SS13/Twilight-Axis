@@ -157,8 +157,7 @@
 	if(attacker_weapon)
 		if(attacker_weapon.wbalance == WBALANCE_SWIFT && attacker.STASPD > defender.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE)) //nme weapon is quick, so they get a bonus based on spddiff
 			prob2defend = prob2defend - ( attacker_weapon.wbalance * ((attacker.STASPD - defender.STASPD) * 10) )
-		if(attacker_weapon.wbalance == WBALANCE_HEAVY && defender.STASPD > attacker.STASPD) //nme weapon is slow, so its easier to dodge if we're faster
-			prob2defend = prob2defend + ( attacker_weapon.wbalance * ((attacker.STASPD - defender.STASPD) * 10) )
+		//TA EDIT
 		prob2defend = prob2defend - (attacker_human.get_wskill(attacker_weapon) * 10)
 	if(defender_human)
 		if(!defender_human?.check_armor_skill() || defender_human?.legcuffed)
@@ -176,7 +175,7 @@
 				if(attacker_human.used_intent.unarmed)
 					prob2defend = prob2defend - (attacker_human.get_skill_level(/datum/skill/combat/unarmed) * 10)
 					prob2defend = prob2defend + (defender_human.get_skill_level(/datum/skill/combat/unarmed) * 10)
-					if(attacker.STASPD > defender.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE)) //unarmed is inherently swift
+					if(attacker.unarmed_balance != WBALANCE_HEAVY && attacker.STASPD > defender.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE)) //unarmed swift stance //TA EDIT
 						prob2defend = prob2defend - ((attacker.STASPD - defender.STASPD) * 10)
 			else if(attacker.skills)
 				var/datum/intent/attacker_intent = attacker.used_intent
@@ -216,7 +215,7 @@
 		if(attacker_weapon && defender_mainhand)	//Skilldiff applies extra stamloss, tentative
 			drained += (attacker_human.get_wskill(attacker_weapon) - defender_human.get_wskill(defender_mainhand)) * 2
 
-			if(istype(attacker.rmb_intent, /datum/rmb_intent/swift) && attacker_weapon.wbalance != WBALANCE_HEAVY)
+			if(attacker_weapon.wbalance == WBALANCE_HEAVY || istype(attacker.rmb_intent, /datum/rmb_intent/swift)) // TA EDIT
 				// We drain extra stam if we're being attacked by swift stance, inversely based on our dodgetime
 				// This is quite tentative and the numbers can be whatever, but this is meant to make Swift a good option
 				// Without allowing "just spam them down" to work all that well.
@@ -241,6 +240,9 @@
 		var/dualwield_penalty = HAS_TRAIT(src, TRAIT_DUALWIELDER) && (defender_human.can_dualwield(defender_mainhand, defender_offhand) || defender_human.can_unarmed_dualwield())
 		if(dualwield_penalty)
 			prob2defend = max(prob2defend - 5, 0)
+
+		if(world.time < mob_timers[MT_STUMBLE])
+			prob2defend = round(prob2defend * 0.5)
 
 		if(src.client?.prefs.showrolls)
 			var/text = "Roll to dodge... [HAS_TRAIT(user, TRAIT_DECEIVING_MEEKNESS) ? "???" : prob2defend]%"

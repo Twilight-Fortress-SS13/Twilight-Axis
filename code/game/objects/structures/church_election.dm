@@ -30,14 +30,14 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 /datum/church_election/proc/start(mob/living/carbon/human/user)
 	update_state()
 	if(!eligible(user) || living_bishop() || vicar || (user.mind in candidates))
-		to_chat(user, span_warning("You cannot become Vicar now."))
+		to_chat(user, span_warning("Сейчас вы не можете выдвинуться в Викарии.")) // TA EDIT
 		return FALSE
 	var/starting_election = !length(candidates)
 	candidates += user.mind
 	if(starting_election)
 		current_election = list(
 			"started" = max(0, world.time - SSticker.round_start_time),
-			"status" = "In progress",
+			"status" = "В процессе", // TA EDIT
 			"candidates" = list(),
 		)
 		election_history += list(current_election)
@@ -47,7 +47,7 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 		START_PROCESSING(SSobj, src)
 		for(var/mob/living/carbon/human/church_member in GLOB.human_list)
 			if(church_member.client && eligible(church_member))
-				to_chat(church_member, span_honeyyellow("The bishop is absent. An election for the Vicar has begun. Vote at the church altar within 15 minutes."))
+				to_chat(church_member, span_honeyyellow("Епископ отсутствует. Начаты выборы Викария. Отдайте свой голос у церковного алтаря в течение 15 минут.")) // TA EDIT
 				GLOB.church_devotion.play_church_chime(church_member)
 	var/list/candidate_record = list("name" = user.real_name, "votes" = 0, "withdrawn" = FALSE)
 	var/list/recorded_candidates = current_election["candidates"]
@@ -58,11 +58,11 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 /datum/church_election/proc/cast_vote(mob/user, datum/mind/choice)
 	update_state()
 	if(!length(candidates) || !eligible(user) || !(choice in candidates))
-		to_chat(user, span_warning("You cannot vote in this election."))
+		to_chat(user, span_warning("Вы не можете голосовать на этих выборах.")) // TA EDIT
 		return FALSE
 	votes[user.mind] = choice
 	update_recorded_votes()
-	to_chat(user, span_notice("Your vote has been recorded."))
+	to_chat(user, span_notice("Ваш голос принят.")) // TA EDIT
 	return TRUE
 
 /datum/church_election/proc/update_recorded_votes()
@@ -108,7 +108,7 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 
 /datum/church_election/proc/cancel_election()
 	if(current_election)
-		current_election["status"] = "Cancelled"
+		current_election["status"] = "Отменены" // TA EDIT
 		current_election["ended"] = max(0, world.time - SSticker.round_start_time)
 		current_election = null
 	candidate_records = list()
@@ -117,7 +117,7 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 	votes = list()
 	for(var/mob/living/carbon/human/church_member in GLOB.human_list)
 		if(church_member.client && eligible(church_member))
-			to_chat(church_member, span_honeyyellow("The Vicar election has been cancelled."))
+			to_chat(church_member, span_honeyyellow("Выборы Викария отменены.")) // TA EDIT
 
 /datum/church_election/proc/finish_election()
 	if(!length(candidates) || world.time < election_ends)
@@ -140,7 +140,7 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 	var/datum/mind/winner = pick(leaders)
 	if(current_election)
 		var/list/winner_record = candidate_records[winner]
-		current_election["status"] = "Completed"
+		current_election["status"] = "Завершены" // TA EDIT
 		current_election["winner"] = winner_record["name"]
 		current_election["tie"] = length(leaders) > 1
 		current_election["ended"] = max(0, world.time - SSticker.round_start_time)
@@ -181,15 +181,15 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 
 
 	priority_announce(
-		"By the grace and providence of the Ten, [vicar_body.real_name] has been appointed as Vicar to oversee the affairs of the Church in the Bishop's absence. May they serve dutifully as a guiding hand to the faithful and uphold the teachings of the Holy See.",
-		"The Church Announces",
+		"По милости Десяти [vicar_body.real_name] избран на должность Викария, дабы ведать делами Церкви в отсутствие Епископа. Да будет это служение верным заветам Божественного порядка и наставлением для паствы!", // TA EDIT
+		"Воззвание Церкви", // TA EDIT
 		'sound/misc/bell.ogg',
 	)
 
 /datum/church_election/proc/remove_vicar()
 	if(vicar_body && !QDELETED(vicar_body))
 		remove_verb(vicar_body, granted_verbs)
-		to_chat(vicar_body, span_honeyyellow("Your authority as Vicar has ended."))
+		to_chat(vicar_body, span_honeyyellow("Ваши полномочия Викария завершены.")) // TA EDIT
 	if(vicar && !QDELETED(vicar))
 		for(var/obj/effect/proc_holder/spell/spell as anything in granted_spells)
 			if(!QDELETED(spell) && (spell in vicar.spell_list))
@@ -204,7 +204,7 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 
 /proc/check_church_verb_authority(mob/user, verb_path)
 	if(!(verb_path in user.verbs) || (GLOB.church_election.vicar_body == user && !GLOB.church_election.is_vicar(user)))
-		to_chat(user, span_warning("You no longer have authority to do this."))
+		to_chat(user, span_warning("У вас больше нет полномочий для этого.")) // TA EDIT
 		return FALSE
 	return TRUE
 

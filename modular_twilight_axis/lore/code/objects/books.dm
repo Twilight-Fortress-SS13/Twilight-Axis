@@ -132,3 +132,42 @@
 		else
 			m = pick(verses)
 			user.say(m)
+
+/obj/item/book/rogue/bibble/baotha
+	name = "Book of Revelry"
+	desc = "<font color='b8326a'>'Потворствуй желаниям своим, ибо что есть жизнь без наслаждения?'</font> \
+	</br>Том в переплёте из тёмно-винной кожи, украшенный серебряным тиснением виноградной лозы, обвивающей кубок. Книга, запрещённая к прочтению Святым Престолом, содержащая Песни, Плачи и Откровения Баоты, Госпожи Удовольствий. Её строки воспевают упоение страстью, сладость разбитого сердца и бесконечный пир излишеств, маня отверженных, скорбящих и верных отбросить стыд и предаться каждому чувству.</br>"
+	icon = 'modular_twilight_axis/lore/icons/booksbaotha.dmi'
+	icon_state = "baothabible_0"
+	base_icon_state = "baothabible"
+	title = "Book of Revelry"
+	dat = "gott.json"
+
+/obj/item/book/rogue/bibble/baotha/attack(mob/living/M, mob/user)
+	return
+
+/obj/item/book/rogue/bibble/baotha/MiddleClick(mob/user, params)
+	return
+
+/obj/item/book/rogue/bibble/baotha/get_mechanics_examine(mob/user)
+	return
+
+/obj/item/book/rogue/bibble/baotha/read(mob/living/carbon/human/user)
+	if(!open)
+		to_chat(user, span_info("Open it first."))
+		return FALSE
+	if(!user.client || !user.hud_used)
+		return
+	if(!user.hud_used.reads)
+		return
+	if(!user.can_read(src))
+		return
+	if(in_range(user, src) || isobserver(user))
+		user.changeNext_move(CLICK_CD_MELEE)
+		var/list/verses = world.file2list("modular_twilight_axis/lore/strings/baotha.txt")
+		var/m = tgui_input_list(user, "Какой стих я зачитаю?", "БОЖЕСТВЕННОЕ ПРОСВЕЩЕНИЕ", verses)
+		if(m)
+			user.say(m)
+		else
+			m = pick(verses)
+			user.say(m)

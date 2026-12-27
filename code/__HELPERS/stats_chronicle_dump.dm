@@ -340,3 +340,68 @@
 	out += chronicle_kv("Exceitium rewards total", "[GLOB.azure_round_stats[STATS_BOUNTY_TOTAL_CLAIMED]]")
 	out += "\n"
 	return jointext(out, "")
+
+/proc/dump_round_economy_stats() // TA EDIT START
+	var/path = "[GLOB.log_directory]/economy_stats.json"
+	try
+		var/datum/chronicle/chronicle = get_chronicle()
+		var/list/test_merges = list()
+		if(GLOB.revdata)
+			for(var/datum/tgs_revision_information/test_merge/tm in GLOB.revdata.testmerge)
+				test_merges += list(list("number" = tm.number, "commit" = tm.commit, "head_commit" = tm.head_commit))
+
+		var/list/counters = list()
+		for(var/stat in list(
+			STATS_BATHMATRON_VAULT_INCOME,
+			STATS_WAGES_PAID,
+			STATS_DIRECT_TREASURY_TRANSFERS,
+			STATS_STOCKPILE_IMPORTS_VALUE,
+			STATS_LOANS_ISSUED,
+			STATS_LOANS_DEFAULTED,
+			STATS_BANDITRY_LOSSES,
+			STATS_ECON_EVENTS_FIRED,
+			STATS_ECON_EVENTS_EXPIRED,
+			STATS_BLOCKADES_FIRED,
+			STATS_BLOCKADES_CLEARED,
+			STATS_BLOCKADE_CONTRACTS_FAILED,
+			STATS_BLOCKADE_REWARDS_PAID,
+			STATS_COMMISSION_MAMMONS_PAID,
+			STATS_MATERIAL_UNITS_IN,
+			STATS_MATERIAL_UNITS_OUT,
+			STATS_BOUNTY_TOTAL_CLAIMED,
+			STATS_SHRINE_VALUE,
+		))
+			counters[stat] = GLOB.azure_round_stats[stat] || 0
+
+		var/list/data = list(
+			"schema_version" = 1,
+			"round_id" = "[GLOB.rogue_round_id || GLOB.round_id || "unknown"]",
+			"map" = SSmapping.config.map_name,
+			"ended_at" = time2text(world.realtime, "YYYY-MM-DD hh:mm:ss"),
+			"duration_seconds" = round(max(0, world.time - SSticker.round_start_time) / 10),
+			"commit" = GLOB.revdata?.commit,
+			"origin_commit" = GLOB.revdata?.originmastercommit,
+			"test_merges" = test_merges,
+			"players" = list(
+				"joined" = count_round_joined_players(),
+				"connected" = count_round_connected_players(),
+				"clients_at_end" = length(GLOB.clients),
+				"population" = GLOB.azure_round_stats[STATS_TOTAL_POPULATION] || 0,
+				"garrison_alive" = GLOB.azure_round_stats[STATS_ALIVE_GARRISON] || 0,
+				"clergy_alive" = GLOB.azure_round_stats[STATS_ALIVE_CLERGY] || 0,
+				"tradesmen_alive" = GLOB.azure_round_stats[STATS_ALIVE_TRADESMEN] || 0,
+				"nobles_alive" = GLOB.azure_round_stats[STATS_ALIVE_NOBLES] || 0,
+			),
+			"chronicle" = chronicle.get_section("economics"),
+			"fiscal" = SStreasury.compute_fiscal_snapshot(),
+			"merchant_favor" = SSmerchant_trade?.merchant_favor,
+			"counters" = counters,
+		)
+		var/encoded = json_encode(data)
+		rustg_file_write(encoded, path)
+		if(rustg_file_read(path) != encoded)
+			log_game("ECONOMY STATS: Failed to verify write to [path].")
+			return
+		log_game("ECONOMY STATS: Saved [path].")
+	catch(var/exception/error)
+		log_game("ECONOMY STATS: Failed to save [path]: [error]") // TA EDIT END
