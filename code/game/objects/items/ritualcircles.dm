@@ -1217,11 +1217,11 @@
 				pissdagger.visible_message(span_warning("[pissdagger] is suddenly thrust up into the air! Nigh-invisible threads tear at it, beginning to bend the metal!"))
 				if(do_after(user, 10 SECONDS))
 					playsound(user, 'sound/magic/soulsteal_2.ogg', 80, TRUE)
-					pissdagger.say(span_cult("NECRA DELIVER US!!"))
+					pissdagger.say(span_cult("NECRA DELIVER US!!"), sanitize = FALSE)
 					if(do_after(user, 5 SECONDS))
 						pissdagger.visible_message(span_warning("[pissdagger] is CRUSHED and TWISTED! TERRIBLE SCREAMS sounds from within!"))
 						playsound(user, 'sound/vo/mobs/ghost/death.ogg', 100, FALSE, -1)
-						pissdagger.say(span_cult("MASTER, I DON'T WANT TO GO!!"))
+						pissdagger.say(span_cult("MASTER, I DON'T WANT TO GO!!"), sanitize = FALSE)
 						if(do_after(user, 5 SECONDS))
 							user.say("UNDERMAIDEN, SHAKE FREE THE SOULS OF THE DAMNED!") // change this to something better thanks
 							playsound(user, 'sound/misc/carriage2.ogg', 80, TRUE)

@@ -65,6 +65,9 @@
 		usedcolor = user.voicecolor_override
 	user.whisper(input_text)
 	user.log_talk(input_text, LOG_GAME, tag="SCOMSTONE #[scomstone_number]") // TA EDIT
+	input_text = trim(copytext_char(sanitize(input_text), 1, MAX_MESSAGE_LEN))
+	if(!input_text)
+		return
 	if(length(input_text) > 100) //When these people talk too much, put that shit in slow motion, yeah
 		input_text = "<small>[input_text]</small>"
 	for(var/obj/structure/roguemachine/scomm/S in SSroguemachine.scomm_machines)
@@ -117,14 +120,16 @@
 		voicecolor_override = tcolor
 	if(speaking && message)
 		playsound(loc, messagereceivedsound, 100, TRUE, -1)
-		say(message, language = message_language)
+		say(message, language = message_language, sanitize = FALSE)
 	voicecolor_override = null
 
 
 /obj/item/scomstone/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null)
 	if(!can_speak())
 		return
-	if(message == "" || !message)
+	if(sanitize)
+		message = trim(copytext_char(sanitize(message), 1, MAX_MESSAGE_LEN))
+	if(!message || message == "")
 		return
 	spans |= speech_span
 	if(!language)
@@ -192,6 +197,9 @@
 		user.log_talk(input_text, LOG_GAME, tag="CROWNSTONE GARRISON SCOM #[scomstone_number]")
 	else
 		user.log_talk(input_text, LOG_GAME, tag="CROWNSTONE SCOM #[scomstone_number]") // TA EDIT END
+	input_text = trim(copytext_char(sanitize(input_text), 1, MAX_MESSAGE_LEN))
+	if(!input_text)
+		return
 	if(length(input_text) > 100) //When these people talk too much, put that shit in slow motion, yeah
 		input_text = "<small>[input_text]</small>"
 	playsound(loc, 'sound/misc/garrisonscom.ogg', 100, FALSE, -1)
