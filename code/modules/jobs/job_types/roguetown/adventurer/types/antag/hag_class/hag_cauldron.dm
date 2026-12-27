@@ -253,7 +253,7 @@
 		/obj/item/clothing/cloak/templar/pestran = /obj/item/hag_catalyst/synth_base,
 		/obj/item/clothing/cloak/templar/astratan = /obj/item/hag_catalyst/synth_base,
 		/obj/item/clothing/cloak/templar/ravox = /obj/item/hag_catalyst/synth_base,
-		/obj/item/clothing/cloak/templar/malum = /obj/item/hag_catalyst/synth_base,
+		/obj/item/clothing/cloak/templar/malumite = /obj/item/hag_catalyst/synth_base,
 		/obj/item/clothing/cloak/templar/eoran = /obj/item/hag_catalyst/synth_base,
 		/obj/item/clothing/cloak/templar/eoran/alt = /obj/item/hag_catalyst/synth_base,
 		/obj/item/clothing/cloak/templar/necran = /obj/item/hag_catalyst/synth_base,

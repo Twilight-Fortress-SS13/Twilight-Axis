@@ -343,9 +343,9 @@
 			max_victims = 12 // TA EDIT - ORIGINAL: 6
 			max_points = 120 // TA EDIT - ORIGINAL: 110
 
-	var/mob/living/carbon/C = L
 	// TA REMOVAL START - ORIGINAL:
 	/*
+	var/mob/living/carbon/C = L
 	if(istype(C) && HAS_TRAIT(C, TRAIT_FEYTOUCHED))
 		max_points = C.extra_boon_budget
 	*/
