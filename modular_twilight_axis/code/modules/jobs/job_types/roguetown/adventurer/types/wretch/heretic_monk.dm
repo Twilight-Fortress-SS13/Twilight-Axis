@@ -255,9 +255,9 @@
 			outfit.l_hand = /obj/item/rogueweapon/sword/sabre/mulyeog
 		if("Faith")
 			if(istype(H.patron, /datum/patron/divine))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 			if(istype(H.patron, /datum/patron/inhumen))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
 
 /datum/class_choice/ta_wretch_heretic_monk_weapon/atgervi
 	name = "Atgervi Shaman Weapon"
@@ -277,9 +277,9 @@
 			outfit.l_hand = /obj/item/rogueweapon/sword/short/messer
 		if("Faith")
 			if(istype(H.patron, /datum/patron/divine))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 			if(istype(H.patron, /datum/patron/inhumen))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
 
 /datum/class_choice/ta_wretch_heretic_monk_weapon/disgraced
 	name = "Disgraced Disciple Weapon"
@@ -299,9 +299,9 @@
 			outfit.l_hand = /obj/item/rogueweapon/sword/long/oldpsysword
 		if("Faith")
 			if(istype(H.patron, /datum/patron/divine))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 			if(istype(H.patron, /datum/patron/inhumen))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
 
 /datum/class_choice/ta_wretch_heretic_monk_weapon/itirenant
 	name = "Itinerant Monk Weapon"
@@ -321,6 +321,6 @@
 			outfit.l_hand = /obj/item/rogueweapon/sword/short/messer
 		if("Faith")
 			if(istype(H.patron, /datum/patron/divine))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 			if(istype(H.patron, /datum/patron/inhumen))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)

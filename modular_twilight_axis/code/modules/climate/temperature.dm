@@ -62,8 +62,8 @@ GLOBAL_VAR_INIT(ta_climate_cold_breath_overlay, mutable_appearance(
 	else if(GLOB.ta_climate_cold_breath_overlay in overlays)
 		cut_overlay(GLOB.ta_climate_cold_breath_overlay)
 	if(isturf(loc) && (env_adjust > 0 || bodytemperature > BODYTEMP_NORMAL_MAX))
-		var/datum/particle_weather/W = SSParticleWeather?.runningWeather
-		var/extreme_weather = W?.running && W.severity > 0 && istype(W, /datum/particle_weather/heatwave) && ta_climate_valid_outdoors(cur_turf)
+		var/datum/weather/W = SSweather?.runningWeather
+		var/extreme_weather = W?.running && W.severity > 0 && istype(W, /datum/weather/heatwave) && ta_climate_valid_outdoors(cur_turf)
 		if(!extreme_weather)
 			var/ordinary_heat = SSseason?.current_season == SEASON_WINTER && !ta_climate_is_desert_climate()
 			if(!ordinary_heat && isfloorturf(cur_turf))
@@ -331,8 +331,8 @@ GLOBAL_VAR_INIT(ta_climate_cold_breath_overlay, mutable_appearance(
 	var/turf/standing_turf = get_turf(src)
 	if(!standing_turf)
 		return
-	var/datum/particle_weather/W = SSParticleWeather?.runningWeather
-	if(W?.running && W.severity > 0 && istype(W, /datum/particle_weather/heatwave) && ta_climate_valid_outdoors(standing_turf))
+	var/datum/weather/W = SSweather?.runningWeather
+	if(W?.running && W.severity > 0 && istype(W, /datum/weather/heatwave) && ta_climate_valid_outdoors(standing_turf))
 		ta_climate_independent_heat_floor = max(BODYTEMP_NORMAL_MAX, bodytemperature)
 		return
 	var/near_ordinary_heat = FALSE

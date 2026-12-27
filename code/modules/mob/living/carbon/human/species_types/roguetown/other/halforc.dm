@@ -4,6 +4,9 @@
 /datum/species/halforc
 	name = "Half Orc"
 	id = "halforc"
+	race_titles = list(
+		"Orc",			//We do this to avoid adding more individual races.
+	)
 	origin_default = /datum/virtue/origin/avar
 	origin = "Aavnr"
 	base_name = "Humen"

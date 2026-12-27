@@ -1393,6 +1393,12 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			to_chat(user, span_warning("Unfortunately, there's nothing there."))
 			return 0
 
+		var/datum/status_effect/buff/clash/limbguard/LG = target.has_status_effect(/datum/status_effect/buff/clash/limbguard)
+		if(LG)
+			if(LG.protected_zone == selzone && LG.is_active)    // We "missed" into limbguard's protected zone.
+				LG.process_touch(target, user, target)
+				return
+
 		if(!target.lying_attack_check(user))
 			return 0
 
@@ -1681,7 +1687,18 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 			log_combat(user, target, "shoved", append_message)
 
-//shameless copypaste
+/// TA EDIT: Exhaustion takes priority over shorter knockdowns, even on a prone target.
+/datum/species/proc/apply_kick_knockdown(mob/living/carbon/human/target, duration = 0) // TA EDIT
+	if(target.stamina >= target.max_stamina) // TA EDIT
+		duration = 10 SECONDS // TA EDIT
+	else if(!duration && target.IsOffBalanced()) // TA EDIT
+		duration = SHOVE_KNOCKDOWN_SOLID // TA EDIT
+	if(!duration) // TA EDIT
+		return FALSE // TA EDIT
+	target.Knockdown(duration) // TA EDIT
+	target.drop_all_held_items() // TA EDIT
+	return TRUE // TA EDIT
+
 /datum/species/proc/kicked(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	SEND_SIGNAL(user, COMSIG_MOB_KICK_ATTACK, target) // TA EDIT
 	if(HAS_TRAIT(user, TRAIT_PACIFISM))
@@ -1701,12 +1718,11 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			return
 	if(user.stamina >= user.max_stamina)
 		return FALSE
-	var/stander = TRUE
+	var/stander = target.mobility_flags & MOBILITY_STAND // TA EDIT
 	var/kickchest = FALSE
-	if(!(target.mobility_flags & MOBILITY_STAND))
-		stander = FALSE
 	if(!get_dist(user, target))
 		if(!stander)
+			apply_kick_knockdown(target) // TA EDIT
 			user.break_invisibility_from_combat() // TA EDIT
 			target.lastattacker = user.real_name
 			target.lastattackerckey = user.ckey
@@ -1757,28 +1773,20 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		var/shove_dir = get_dir(user.loc, target_oldturf)
 		var/turf/target_shove_turf = get_step(target.loc, shove_dir)
 		var/mob/living/target_collateral_mob
-		var/obj/structure/table/target_table
-		var/shove_blocked = FALSE //Used to check if a shove is blocked so that if it is knockdown logic can be applied
-
-		target_collateral_mob = locate(/mob/living) in target_shove_turf.contents
-		if(target_collateral_mob)
-			if(stander)
-				shove_blocked = TRUE
+		if(stander) // TA EDIT
+			target_collateral_mob = locate(/mob/living) in target_shove_turf.contents // TA EDIT
 
 		ADD_TRAIT(target, TRAIT_KICKED, "kick")
 		target.Move(target_shove_turf, shove_dir)
 		REMOVE_TRAIT(target, TRAIT_KICKED, "kick")
 
-		if(get_turf(target) == target_oldturf)
-			if(stander)
-				target_table = get_table_surface(target_shove_turf.contents)
-				shove_blocked = TRUE
-		else
-			if(HAS_TRAIT(user, TRAIT_STRONGKICK))
-				target.Knockdown(SHOVE_KNOCKDOWN_HUMAN)
-				target.drop_all_held_items()
-				var/throwtarget = get_edge_target_turf(user, get_dir(user, get_step_away(target, user)))
+		var/moved = get_turf(target) != target_oldturf // TA EDIT
+		var/collision = (!moved || target_collateral_mob) && !target.buckled && !target.is_shove_knockdown_blocked() // TA EDIT
+		if(!stander || !collision) // TA EDIT
+			if(moved && HAS_TRAIT(user, TRAIT_STRONGKICK)) // TA EDIT
+				apply_kick_knockdown(target, SHOVE_KNOCKDOWN_HUMAN) // TA EDIT
 				if(target.pulling && target.grab_state < GRAB_AGGRESSIVE)
+					var/throwtarget = get_edge_target_turf(user, get_dir(user, get_step_away(target, user))) // TA EDIT
 					target.throw_at(throwtarget, 2, 2)
 				target.visible_message(span_danger("[user.name] kicks [target.name], knocking them back!"),
 				span_danger(
@@ -1790,9 +1798,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				to_chat(user, span_danger("I kick [target.name], knocking them back!"))
 				log_combat(user, target, "kicked", "knocking them back")
 
-			else if((stander && target.stamina >= target.max_stamina) || target.IsOffBalanced()) //if you are kicked while fatigued, you are knocked down no matter what
-				target.Knockdown(target.IsOffBalanced() ? SHOVE_KNOCKDOWN_SOLID : 100)
-				target.drop_all_held_items()
+			else if((moved || collision) && apply_kick_knockdown(target)) // TA EDIT
 				target.visible_message(span_danger("[user.name] kicks [target.name], knocking them down!"),
 				span_danger(
 					"I'm knocked down from a kick by [user.name]!"),
@@ -1802,10 +1808,17 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				)
 				to_chat(user, span_danger("I kick [target.name], knocking them down!"))
 				log_combat(user, target, "kicked", "knocking them down")
-
-		if(shove_blocked && !target.is_shove_knockdown_blocked() && !target.buckled)
+			else // TA EDIT
+				target.visible_message(span_danger("[user.name] kicks [target.name]!"), // TA EDIT
+								span_danger("I'm kicked by [user.name]!"), span_hear("I hear aggressive shuffling!"), COMBAT_MESSAGE_RANGE, user) // TA EDIT
+				to_chat(user, span_danger("I kick [target.name]!")) // TA EDIT
+				log_combat(user, target, "kicked") // TA EDIT
+		else // TA EDIT
+			var/obj/structure/table/target_table // TA EDIT
+			if(!moved) // TA EDIT
+				target_table = get_table_surface(target_shove_turf.contents) // TA EDIT
 			var/directional_blocked = FALSE
-			if(shove_dir in GLOB.cardinals) //Directional checks to make sure that we're not shoving through a windoor or something like that
+			if((target_table || target_collateral_mob) && (shove_dir in GLOB.cardinals)) // TA EDIT: Directional checks to make sure that we're not shoving through a windoor or something like that
 				var/target_turf = get_turf(target)
 				for(var/obj/O in target_turf)
 					if(O.flags_1 & ON_BORDER_1 && O.dir == shove_dir && O.density)
@@ -1817,33 +1830,25 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 							directional_blocked = TRUE
 							break
 			if((!target_table && !target_collateral_mob) || directional_blocked)
-				target.Knockdown(SHOVE_KNOCKDOWN_SOLID)
-				target.drop_all_held_items()
+				apply_kick_knockdown(target, SHOVE_KNOCKDOWN_SOLID) // TA EDIT
 				target.visible_message(span_danger("[user.name] kicks [target.name], knocking them down!"),
 								span_danger("I'm knocked down from a kick by [user.name]!"), span_hear("I hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, user)
 				to_chat(user, span_danger("I kick [target.name], knocking them down!"))
 				log_combat(user, target, "kicked", "knocking them down")
 			else if(target_table)
-				target.Knockdown(SHOVE_KNOCKDOWN_TABLE)
-				target.drop_all_held_items()
+				apply_kick_knockdown(target, SHOVE_KNOCKDOWN_TABLE) // TA EDIT
 				target.visible_message(span_danger("[user.name] kicked [target.name] onto \the [target_table]!"),
 								span_danger("I'm kicked onto \the [target_table] by [user.name]!"), span_hear("I hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, user)
 				to_chat(user, span_danger("I kick [target.name] onto \the [target_table]!"))
 				target.throw_at(target_table, 1, 1, null, FALSE) //1 speed throws with no spin are basically just forcemoves with a hard collision check
 				log_combat(user, target, "kicked", "onto [target_table] (table)")
 			else if(target_collateral_mob)
-				target.Knockdown(SHOVE_KNOCKDOWN_HUMAN)
-				target.drop_all_held_items()
+				apply_kick_knockdown(target, SHOVE_KNOCKDOWN_HUMAN) // TA EDIT
 				target_collateral_mob.Knockdown(SHOVE_KNOCKDOWN_COLLATERAL)
 				target.visible_message(span_danger("[user.name] kicks [target.name] into [target_collateral_mob.name]!"),
 					span_danger("I'm kicked into [target_collateral_mob.name] by [user.name]!"), span_hear("I hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, user)
 				to_chat(user, span_danger("I kick [target.name] into [target_collateral_mob.name]!"))
 				log_combat(user, target, "kicked", "into [target_collateral_mob.name]")
-		else
-			target.visible_message(span_danger("[user.name] kicks [target.name]!"),
-							span_danger("I'm kicked by [user.name]!"), span_hear("I hear aggressive shuffling!"), COMBAT_MESSAGE_RANGE, user)
-			to_chat(user, span_danger("I kick [target.name]!"))
-			log_combat(user, target, "kicked")
 
 		var/selzone = melee_accuracy_check(user.zone_selected, user, target, /datum/skill/combat/unarmed, user.used_intent)
 		if(kickchest)

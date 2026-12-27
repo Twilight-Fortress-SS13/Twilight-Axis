@@ -68,9 +68,8 @@
 		if(/datum/patron/divine/malum)
 			recipient.mind?.special_items["Amulet of Malum"] = /obj/item/clothing/neck/roguetown/psicross/malum
 		if(/datum/patron/old_god)
-			//ADD_TRAIT(recipient, TRAIT_PSYDONITE, TRAIT_GENERIC) // TA EDIT START
-			recipient.mind?.special_items["Silver Psycross"] = /obj/item/clothing/neck/roguetown/psicross/silver
-			recipient.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_APPRENTICE, TRUE) // TA EDIT END
+			// ADD_TRAIT(recipient, TRAIT_PSYDONITE, TRAIT_GENERIC) TA EDIT
+			recipient.mind?.special_items["Silver Psycross"] = /obj/item/clothing/neck/roguetown/psicross/silver // TA EDIT
 		if(/datum/patron/divine/undivided)
 			recipient.mind?.special_items["Amulet of the Undivided"] = /obj/item/clothing/neck/roguetown/psicross/undivided
 		if(/datum/patron/inhumen/matthios)

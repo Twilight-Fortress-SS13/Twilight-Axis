@@ -2309,8 +2309,8 @@
 			AT.get_remote_view_fullscreens(src)
 		else
 			clear_fullscreen("remote_view", 0)
-		client?.update_particle_weather_parallax()
-		client?.update_particle_weather_world_effect()
+		if(SSweather.runningWeather?.parallax_weather) // TA EDIT
+			client?.update_particle_weather_parallax() // TA EDIT
 
 GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 
@@ -2770,8 +2770,7 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	else
 		to_chat(src, message)
 	animate(client, pixel_x = world.icon_size*_x, pixel_y = world.icon_size*_y, ttime)
-	client.set_particle_weather_parallax_camera_offset(world.icon_size*_x, world.icon_size*_y, ttime)
-	client.set_particle_weather_world_camera_offset(world.icon_size*_x, world.icon_size*_y, ttime)
+	client.set_particle_weather_parallax_camera_offset(world.icon_size*_x, world.icon_size*_y, ttime) // TA EDIT
 //	RegisterSignal(src, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(stop_looking))
 	update_cone_show()
 
@@ -2824,9 +2823,7 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 		client.pixel_x = 0
 		client.pixel_y = 0
 	if(client.particle_weather_parallax_camera_offset_x || client.particle_weather_parallax_camera_offset_y)
-		client.set_particle_weather_parallax_camera_offset(0, 0, 2, SINE_EASING)
-	if(client.particle_weather_world_camera_offset_x || client.particle_weather_world_camera_offset_y)
-		client.set_particle_weather_world_camera_offset(0, 0, 2, SINE_EASING) // TA EDIT END
+		client.set_particle_weather_parallax_camera_offset(0, 0, 2, SINE_EASING) // TA EDIT END
 	if(isdullahan(src))
 		var/mob/living/carbon/human/human = src
 		var/obj/item/organ/dullahan_vision/vision = human.getorganslot(ORGAN_SLOT_HUD)

@@ -152,6 +152,8 @@
 
 		new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt)
 		new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+		new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast)
+		new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast/inhumen)
 
 		qdel(new_convert.devotion)
 

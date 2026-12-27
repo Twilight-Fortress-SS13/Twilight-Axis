@@ -330,6 +330,11 @@
 	icon_state = "bloodhalfplate"
 	item_state = "bloodhalfplate"
 	allowed_race = list(/datum/species/elf/wood, /datum/species/human/halfelf, /datum/species/elf/dark)
+	smeltresult = /obj/item/ingot/darksteel
+
+/obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/darksteel/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/darksteel_rejection)
 
 /obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/darksteel/light
 	name = "darksteel cuirass"

@@ -1005,7 +1005,7 @@
 			H.mind.AddSpell(new /datum/action/cooldown/spell/gate_of_reckoning)
 		if("Macebearer")
 			H.mind.AddSpell(new /datum/action/cooldown/spell/telegraphed_strike/spellblade/shatter)
-			H.mind.AddSpell(new /datum/action/cooldown/spell/telegraphed_strike/spellblade/tremor)
+			H.mind.AddSpell(new /datum/action/cooldown/spell/telegraphed_strike/spellblade/aftershock)
 			H.mind.AddSpell(new /datum/action/cooldown/spell/charge)
 			H.mind.AddSpell(new /datum/action/cooldown/spell/cataclysm)
 	H.mind.setup_mage_aspects(build_mage_aspects(FALSE))
