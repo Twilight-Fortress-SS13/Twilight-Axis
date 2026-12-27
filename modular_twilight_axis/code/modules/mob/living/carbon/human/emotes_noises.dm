@@ -156,6 +156,18 @@
 	key_third_person = "топает!"
 	message = "топает!"
 
+/datum/emote/living/emote_construct_tick
+	key_third_person = "тикает"
+	message = "издаёт механическое тиканье."
+
+/datum/emote/living/emote_construct_creak
+	key_third_person = "скрипит"
+	message = "скрипит."
+
+/datum/emote/living/emote_construct_spark
+	key_third_person = "искрит"
+	message = "вздрагивает и испускает маленькую искру арканы."
+
 /datum/emote/living/cackle/venardine
 	name = "Хохотать по-лисьи"
 	key = "venard_cackle"

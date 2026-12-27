@@ -594,77 +594,91 @@
 	desc = "A pile of loose sand."
 	icon_state = "sandpile"
 	var/sandamt = 5
-	icon = 'modular_deserttown/icons/temple_objects.dmi'
+	icon = 'icons/roguetown/items/natural.dmi'
 	climbable = FALSE
 	density = FALSE
 	climb_offset = 10
 
 /obj/structure/fluff/templedebris/pillar
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "ruined pillar"
 	desc = "The destroyed remains of a pillar."
 	icon_state = "pillar_1"
 
 /obj/structure/fluff/templedebris/pillar2
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "ruined pillar"
 	desc = "The destroyed remains of a pillar."
 	icon_state = "pillar_2"
 
 /obj/structure/fluff/templedebris/pillar3
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "ruined pillar"
 	desc = "The destroyed remains of a pillar."
 	icon_state = "pillar_3"
 
 /obj/structure/fluff/templedebris/pillar4
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "ruined pillar"
 	desc = "The destroyed remains of a pillar."
 	icon_state = "pillar_4"
 
 /obj/structure/fluff/templedebris/debris
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "ruined pillar"
 	desc = "The destroyed remains of a pillar."
 	icon_state = "debris_1"
 
 /obj/structure/fluff/templedebris/debris2
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "ruined pillar"
 	desc = "The destroyed remains of a pillar."
 	icon_state = "debris_2"
 
 /obj/structure/fluff/templedebris/debris3
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "rocky debris"
 	desc = "The destroyed remains of some old stone object."
 	icon_state = "debris_3"
 
 /obj/structure/fluff/templedebris/debris4
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "rocky debris"
 	desc = "The destroyed remains of some old stone object."
 	icon_state = "debris_4"
 
 /obj/structure/fluff/templedebris/debris5
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "rocky debris"
 	desc = "The destroyed remains of some old stone object."
 	icon_state = "debris_5"
 
 /obj/structure/fluff/templedebris/ruinedslab
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "cracked slab"
 	desc = "A stone slab now ruined and broken."
 	icon_state = "slab_6"
 
 /obj/structure/fluff/templedebris/ruinedslab2
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "cracked slab"
 	desc = "A stone slab now ruined and broken."
 	icon_state = "slab_7"
 
 /obj/structure/fluff/templedebris/bricks
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "pile of bricks"
 	desc = "A some stone bricks left about."
 	icon_state = "smallbricks_1"
 
 /obj/structure/fluff/templedebris/bricks2
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "pile of bricks"
 	desc = "A some stone bricks left about."
 	icon_state = "smallbricks_2"
 
 /obj/structure/fluff/templedebris/bricks3
+	icon = 'modular_deserttown/icons/temple_objects.dmi'
 	name = "pile of bricks"
 	desc = "A some stone bricks left about."
 	icon_state = "smallbricks_3"
@@ -699,13 +713,16 @@
 	item_chair = null
 
 /obj/structure/chair/sofa/left
-	icon_state = "sofaend_left"
+	icon = 'modular_deserttown/icons/chairs.dmi'
+	icon_state = "zybantinesofa_left"
 
 /obj/structure/chair/sofa/right
-	icon_state = "sofaend_right"
+	icon = 'modular_deserttown/icons/chairs.dmi'
+	icon_state = "zybantinesofa_right"
 
 /obj/structure/chair/sofa/corner
-	icon_state = "sofacorner"
+	icon = 'modular_deserttown/icons/chairs.dmi'
+	icon_state = "zybantinechair"
 
 
 /obj/structure/chair/zybantine_sofa/right

@@ -98,10 +98,15 @@
 	desc = "A ritual-acquired sash of purple cloth, lined with gold. Seemingly protects the gut, too."
 	icon_state = "zydras_iconosash"
 	item_state = "zydras_iconosash"
-	sleevetype = "zydras_iconosash"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi' //No sleeves
+	sleevetype = null
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = null
+
+/obj/item/clothing/suit/roguetown/shirt/apothshirt/donator
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/donor_sleeves_armor.dmi'
 
 //Imony donator item - zybantian acolyte robes
 /obj/item/clothing/suit/roguetown/shirt/robe/noc/stargazer

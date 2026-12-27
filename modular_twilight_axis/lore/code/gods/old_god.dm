@@ -45,7 +45,7 @@
 		"залупенец", "залупенца", "залупенцу", "залупенца", "залупенцем", "залупенце"
 	)
 	miracles = list()
-	traits_tier = list(TRAIT_PSYDONITE = CLERIC_T0, TRAIT_PSYDONITE_2 = CLERIC_T1, TRAIT_PSYDONIC_MEDICINE = CLERIC_T2, TRAIT_PSYDONITE_3 = CLERIC_T2, TRAIT_PSYDONITE_4 = CLERIC_T3, TRAIT_PSYDONITE_5 = CLERIC_T4)
+	traits_tier = list(TRAIT_PSYDONITE = CLERIC_T1, TRAIT_PSYDONITE_2 = CLERIC_T1, TRAIT_PSYDONIC_MEDICINE = CLERIC_T2, TRAIT_PSYDONITE_3 = CLERIC_T2, TRAIT_PSYDONITE_4 = CLERIC_T3, TRAIT_PSYDONITE_5 = CLERIC_T4)
 	domain = "Всё подвластно Архитектору сущего."
 	desc = "Архитектор вселенной, истинный владыка <b>Псайдонии</b>. Мученик. \n\
 «....» - Лишь давящая тишина в небесных залах отныне. Архитектор сущего более не провозглашает свои эдикты. \n\

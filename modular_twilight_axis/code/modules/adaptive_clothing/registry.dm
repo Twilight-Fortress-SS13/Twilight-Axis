@@ -5,6 +5,7 @@
 	var/closed_chest = FALSE
 	var/underwear_aligned = FALSE
 	var/list/required_detail_tags
+	var/max_sprite_size = BREAST_SIZE_ENORMOUS
 	var/list/size_map
 	var/list/available_states
 
@@ -46,6 +47,7 @@
 	return !!available_states[state]
 
 /datum/ta_adaptive_clothing/proc/variant_state(original_state, size, alignment_suffix = "")
+	size = min(size, max_sprite_size)
 	if(size_map)
 		if(size < 0 || size + 1 > length(size_map))
 			return null

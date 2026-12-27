@@ -242,8 +242,8 @@
 		pixel_y = 8
 /**
  * Closet preset for the duke ().
- * When opened for the first time by the ruler mob - spawns the blacksteel armor set.
- * Done to prevent nobles taking regency just to loot blacksteel
+ * When a duke enters the round, spawns their armor set.
+ * Done to prevent nobles taking regency just to loot the armor
 */
 /obj/structure/closet/crate/roguecloset/lord/duke_preset
 	desc = "Covered in strange runic symbols that seem to pulse with some sort of energy in the dark."
@@ -252,16 +252,16 @@
 
 /obj/structure/closet/crate/roguecloset/lord/duke_preset/Initialize(mapload)
 	. = ..()
-	RegisterSignal(SSdcs, COMSIG_TICKER_RULERMOB_SET, PROC_REF(spawn_blacksteel))
+	RegisterSignal(SSdcs, COMSIG_TICKER_RULERMOB_SET, PROC_REF(spawn_duke_armor))
 
 /obj/structure/closet/crate/roguecloset/lord/duke_preset/Destroy()
 	UnregisterSignal(SSdcs, COMSIG_TICKER_RULERMOB_SET)
 	return ..()
 
-/obj/structure/closet/crate/roguecloset/lord/duke_preset/proc/spawn_blacksteel(mob/living/user)
+/obj/structure/closet/crate/roguecloset/lord/duke_preset/proc/spawn_duke_armor(mob/living/user)
 	if(has_spawned_gear)
 		return
-
+	open(silent = TRUE)
 	new /obj/item/rogueweapon/sword/long/judgement(get_turf(src))
 	new /obj/item/clothing/wrists/roguetown/bracers(get_turf(src))
 	new /obj/item/clothing/neck/roguetown/gorget/steel(get_turf(src))
@@ -272,7 +272,7 @@
 	new /obj/item/clothing/suit/roguetown/armor/plate/full/blacksteel/modern(get_turf(src))
 	new /obj/item/clothing/under/roguetown/platelegs/blacksteel/modern(get_turf(src))
 	has_spawned_gear = TRUE
-	close()
+	close(silent = TRUE)
 
 /**
  * Coffins for grave robbers to indulge in.
