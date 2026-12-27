@@ -70,13 +70,13 @@
 	)
 	to_chat(
 		H,
-		span_warning(
-			"1918 год остался позади. В руках — трёхлинейка со штыком, \
+		span_warning("1918 год остался позади. В руках — трёхлинейка со штыком, \
 			в подсумке — счётные патроны. ПКМ по винтовке передёргивает \
-			затвор, Alt+ПКМ или Shift+ПКМ снимает штык.",
-		),
+			затвор, Alt+ПКМ или Shift+ПКМ снимает штык.")
 	)
 	if(H.mind)
+		// Форсируем веру в Маттиоса при появлении
+		H.set_patron(/datum/patron/inhumen/matthios)
 		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/red_army(H)
 
 /datum/class_choice/ta_red_army_headgear
@@ -104,14 +104,12 @@
 		return
 	to_chat(
 		H,
-		span_warning(
-			"Местные ещё не знают ни моего имени, ни грома моей винтовки.",
-		),
+		span_warning("Местные ещё не знают ни моего имени, ни грома моей винтовки.")
 	)
 
 /datum/wanted_bounty/wretch/ta_optional/red_army/apply_wanted_bonus(
 	mob/living/carbon/human/H,
-	list/answers,
+	list/answers
 )
 	if(!H)
 		return
@@ -123,10 +121,8 @@
 		H.equip_to_slot_or_del(round, SLOT_IN_BACKPACK, TRUE)
 	to_chat(
 		H,
-		span_warning(
-			"Слухи о чужаке с громовой палкой уже разлетелись по округе. \
-			За пазухой нашлась лишняя обойма.",
-		),
+		span_warning("Слухи о чужаке с громовой палкой уже разлетелись по округе. \
+			За пазухой нашлась лишняя обойма.")
 	)
 
 #undef TA_MOSIN_CALIBER

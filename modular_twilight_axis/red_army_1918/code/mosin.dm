@@ -255,7 +255,7 @@
 // Защита 5-зарядного магазина от get_ammo_list(FALSE, TRUE) в twilight_firearm
 /obj/item/gun/ballistic/twilight_firearm/ta_mosin/get_ammo_list(
 	countchambered = TRUE,
-	drop_all = FALSE,
+	drop_all = FALSE
 )
 	if(firing_single_shot)
 		if(chambered && !QDELETED(chambered) && chambered.BB)
@@ -269,7 +269,7 @@
 	message = TRUE,
 	params = null,
 	zone_override = "",
-	bonus_spread = 0,
+	bonus_spread = 0
 )
 	if(!user)
 		return
@@ -311,7 +311,7 @@
 		firearm_skill = user.get_skill_level(/datum/skill/combat/twilight_firearms)
 	var/cycle_time = max(
 		TA_MOSIN_BOLT_MIN,
-		TA_MOSIN_BOLT_BASE - (firearm_skill * TA_MOSIN_BOLT_SKILL_STEP),
+		TA_MOSIN_BOLT_BASE - (firearm_skill * TA_MOSIN_BOLT_SKILL_STEP)
 	)
 
 	bolt_busy = TRUE
@@ -336,10 +336,8 @@
 		playsound(src, rack_sound, 75, TRUE)
 		user.visible_message(
 			span_notice("[user] передёргивает затвор [src]."),
-			span_notice(
-				"Затвор досылает патрон. Осталось: \
-				[getLiveAmmoCount()]/[TA_MOSIN_MAG_SIZE].",
-			),
+			span_notice("Затвор досылает патрон. Осталось: \
+				[getLiveAmmoCount()]/[TA_MOSIN_MAG_SIZE].")
 		)
 	else
 		bolt_open = TRUE
@@ -398,7 +396,7 @@
 			to_chat(user, span_warning("К [src] уже примкнут штык!"))
 			return TRUE
 		user.visible_message(
-			span_notice("[user] начинает примыкать штык к [src]."),
+			span_notice("[user] начинает примыкать штык к [src].")
 		)
 		if(!do_after(user, TA_MOSIN_BAYONET_ATTACH_TIME, src))
 			return TRUE
@@ -409,7 +407,7 @@
 			applyBayonetState()
 			playsound(src, rack_sound, 80, TRUE)
 			user.visible_message(
-				span_notice("[user] со щелчком примыкает штык к [src]."),
+				span_notice("[user] со щелчком примыкает штык к [src].")
 			)
 			update_icon()
 		return TRUE
@@ -424,10 +422,8 @@
 		if(loadSingleRound(A, user))
 			to_chat(
 				user,
-				span_notice(
-					"Вставлен патрон ([getLiveAmmoCount()]/[TA_MOSIN_MAG_SIZE]). \
-					ПКМ — закрыть затвор.",
-				),
+				span_notice("Вставлен патрон ([getLiveAmmoCount()]/[TA_MOSIN_MAG_SIZE]). \
+					ПКМ — закрыть затвор.")
 			)
 		return TRUE
 
@@ -441,7 +437,7 @@
 			to_chat(user, span_warning("Магазин [src] уже полон!"))
 			return TRUE
 		user.visible_message(
-			span_notice("[user] начинает снаряжать магазин [src] из подсумка."),
+			span_notice("[user] начинает снаряжать магазин [src] из подсумка.")
 		)
 		var/loaded_count = 0
 		while(canLoadMore() && length(pouch.arrows))
@@ -461,11 +457,9 @@
 		if(loaded_count)
 			to_chat(
 				user,
-				span_notice(
-					"Снаряжено патронов: [loaded_count] \
+				span_notice("Снаряжено патронов: [loaded_count] \
 					([getLiveAmmoCount()]/[TA_MOSIN_MAG_SIZE]). \
-					ПКМ — закрыть затвор.",
-				),
+					ПКМ — закрыть затвор.")
 			)
 		return TRUE
 
@@ -518,18 +512,12 @@
 
 /obj/item/gun/ballistic/twilight_firearm/ta_mosin/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info(
-		"ПКМ по винтовке — передёрнуть затвор \
-		(дослать следующий патрон и выбросить гильзу).",
-	)
-	. += span_info(
-		"Клик патроном 7,62х54 мм R или подсумком — \
-		снарядить магазин до 5 патронов.",
-	)
-	. += span_info(
-		"Клик штыком Мосина — примкнуть штык; \
-		Alt+ПКМ / Shift+ПКМ — снять штык в руку.",
-	)
+	. += span_info("ПКМ по винтовке — передёрнуть затвор \
+		(дослать следующий патрон и выбросить гильзу).")
+	. += span_info("Клик патроном 7,62х54 мм R или подсумком — \
+		снарядить магазин до 5 патронов.")
+	. += span_info("Клик штыком Мосина — примкнуть штык, \
+		Alt+ПКМ или Shift+ПКМ — снять штык в руку.")
 
 #undef TA_MOSIN_RIFLE_ICON
 #undef TA_MOSIN_ITEMS_ICON
