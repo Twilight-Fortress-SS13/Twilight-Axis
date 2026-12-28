@@ -49,7 +49,7 @@
 
 /obj/item/alch/hag_moss/enchanted/altered/Initialize(mapload)
 	. = ..()
-	var/probability = rand(1, 2)
+	var/probability = rand(1, 4)
 	switch(probability)
 		if(1)
 			boon_path = /datum/hag_boon/spell/rat_form
