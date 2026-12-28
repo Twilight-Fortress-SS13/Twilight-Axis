@@ -21,11 +21,11 @@
 	var/outline_colour = "#F0E68C"
 	id = "haste_song"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/song/accelakathist
-	effectedstats = list(STATKEY_SPD = 1)
+	effectedstats = list(STATKEY_SPD = 2) //TA EDIT
 	duration = 15 SECONDS
 
 /datum/status_effect/buff/song/accelakathist/full
-	effectedstats = list(STATKEY_SPD = 2)
+	effectedstats = list(STATKEY_SPD = 3) //TA EDIT
 
 /datum/status_effect/buff/song/accelakathist/on_apply()
 	. = ..()

@@ -224,7 +224,7 @@
 	button_icon_state = "rhythm_concussive"
 	rhythm_type = RHYTHM_CONCUSSIVE
 	prime_alert = "Rhythm: Concuss!"
-	prime_signal = COMSIG_MOB_ITEM_ATTACK_SUCCESS
+	//prime_signal = COMSIG_MOB_ITEM_ATTACK_SUCCESS TA EDIT
 	unarmed_prime_signal = COMSIG_HUMAN_MELEE_UNARMED_ATTACK_SUCCESS
 
 /datum/action/cooldown/spell/rhythm/concussive/apply_rhythm(mob/living/target, mob/living/user)
@@ -248,7 +248,7 @@
 	button_icon_state = "rhythm_frigid"
 	rhythm_type = RHYTHM_FRIGID
 	prime_alert = "Rhythm: Chill!"
-	prime_signal = COMSIG_MOB_ITEM_ATTACK_SUCCESS
+	//prime_signal = COMSIG_MOB_ITEM_ATTACK_SUCCESS TA EDIT, ибо бред
 	unarmed_prime_signal = COMSIG_HUMAN_MELEE_UNARMED_ATTACK_SUCCESS
 
 /datum/action/cooldown/spell/rhythm/frigid/apply_rhythm(mob/living/target, mob/living/user)
