@@ -49,6 +49,7 @@ GLOBAL_LIST_EMPTY(escrow_machines)
 				var/list/rl = CR.result
 				if(length(rl))
 					result_path = rl[1]
+					want *= recipe_result_yield(CR, result_path) // TA EDIT
 			else
 				result_path = CR.result
 		if(!result_path)
