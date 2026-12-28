@@ -141,7 +141,7 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 				SStreasury.tick_loans()
 				SStreasury.tick_poll_levy_arrears()
 				SStreasury.royal_subsidy_spent = list()
-				advance_serv_contracts_one_day()
+				advance_serv_contracts_one_day() // TA EDIT
 			SScity_assembly?.on_day_tick()
 			process_manor_production_cycle(TRUE, FALSE) //TA EDIT
 		if(GLOB.tod == "dusk") //TA EDIT

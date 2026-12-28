@@ -409,3 +409,8 @@
 			duration += 15
 	else
 		return //sosiTM - no stacking on dead bodies!
+
+/datum/stressevent/origin_companion
+	stressadd = -2
+	desc = span_green("A familiar presence lifts the heart.")
+	timer = 2 MINUTES

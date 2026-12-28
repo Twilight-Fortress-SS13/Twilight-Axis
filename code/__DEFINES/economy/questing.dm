@@ -481,6 +481,7 @@
 
 #define MERC_CONTRACT_OOC_NOTE_LINE "OOC Note: Abusing this, such as making phony contracts with a friend and then not doing anything actually for them but just to benefit from the free stipend, will result in actions including but not limited to jobban."
 
+// TA EDIT START
 #define SERV_CONTRACT_MAX_DAYS 5
 #define SERV_CONTRACT_MAX_RATE 40
 #define SERV_CONTRACT_DAY_LENGTH ((24 HOURS) / SSticker.station_time_rate_multiplier)
@@ -493,3 +494,4 @@
 #define SERV_NATURE_OTHER "Other"
 #define SERV_CONTRACT_ELIGIBILITY_LINE "Only sidefolk, wanderers, or peasants may sign this contract."
 #define SERV_CONTRACT_OOC_NOTE_LINE "OOC Note: Abusing this, such as making phony contracts with a friend and then not actually serving them but just to benefit from the free daily payment, will result in actions including but not limited to jobban."
+// TA EDIT END

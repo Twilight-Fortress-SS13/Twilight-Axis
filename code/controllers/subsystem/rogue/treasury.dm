@@ -85,8 +85,7 @@ SUBSYSTEM_DEF(treasury)
 	var/list/poll_levy_owed = list()
 	var/list/poll_levies = list()
 	var/list/poll_levy_grace_until = list()
-	/// Payments held for citizens with no MEISTER account; released when they open one.
-	var/list/pending_deposits = list()
+	var/list/pending_deposits = list() // TA EDIT
 	var/levy_rates_changed_day = -1
 	var/list/royal_subsidy_spent = list()
 	var/list/cached_market_rows = null
@@ -251,13 +250,12 @@ SUBSYSTEM_DEF(treasury)
 	bank_accounts[owner] = account
 	if(initial_deposit > 0)
 		mint(account, initial_deposit, "Initial endowment", null, LEDGER_CITIZEN_COIN_IN)
-	release_pending_deposits(owner)
+		release_pending_deposits(owner) // TA EDIT
 	if(defer_levies && length(poll_levies))
 		addtimer(CALLBACK(src, PROC_REF(apply_past_poll_levies), owner), 5 SECONDS)
 	return TRUE
 
-/// Holds a payment for someone with no MEISTER account until they open one.
-/datum/controller/subsystem/treasury/proc/hold_citizen_payment(mob/living/person, amount, reason, from_label, income_acct)
+/datum/controller/subsystem/treasury/proc/hold_citizen_payment(mob/living/person, amount, reason, from_label, income_acct) // TA EDIT
 	if(!person || amount <= 0)
 		return FALSE
 	amount = mammon_round(amount)
@@ -268,8 +266,7 @@ SUBSYSTEM_DEF(treasury)
 	pending_deposits[person] += list(list("amount" = amount, "reason" = reason, "from" = from_label, "acct" = income_acct))
 	return TRUE
 
-/// Deposits any held payments into a newly opened account. Returns total deposited.
-/datum/controller/subsystem/treasury/proc/release_pending_deposits(mob/living/person)
+/datum/controller/subsystem/treasury/proc/release_pending_deposits(mob/living/person) // TA EDIT
 	if(QDELETED(person))
 		return 0
 	var/list/deposits = pending_deposits[person]
@@ -550,7 +547,7 @@ SUBSYSTEM_DEF(treasury)
 	write_off_poll_levy_receivable(poll_levy_owed[person] || 0, "Poll levy arrears written off (departed)")
 	poll_levy_owed -= person
 	poll_levy_grace_until -= person
-	pending_deposits -= person
+	pending_deposits -= person // TA EDIT
 	return TRUE
 
 /datum/controller/subsystem/treasury/proc/apply_rate_adjustments(list/adjustments, good_announcement_text, bad_announcement_text)
