@@ -128,3 +128,47 @@
 /datum/status_effect/debuff/gallowshumor/on_remove()
 	REMOVE_TRAIT(owner, TRAIT_PSYCHOSIS, TRAIT_MIRACLE)
 	return ..()
+
+/datum/status_effect/buff/twinned_gaze/on_apply()
+	// Reset base values because the miracle can
+	// now actually be recast at high enough skill and during day time
+	// This is a safeguard because buff code makes my head hurt
+	duration = 20 SECONDS
+	var/stat_to_buff = STATKEY_PER
+	var/stat_buff_power = 0
+	if(skill_level > SKILL_LEVEL_NOVICE)
+		stat_buff_power++
+
+	if(skill_level > SKILL_LEVEL_EXPERT)
+		ADD_TRAIT(owner, TRAIT_NITEVISION, TRAIT_GAZE)
+		stat_buff_power += 2
+	else if(skill_level >= SKILL_LEVEL_APPRENTICE)
+		ADD_TRAIT(owner, TRAIT_DARKVISION, TRAIT_GAZE)
+		stat_buff_power += 1
+
+	if(GLOB.tod == "dusk" || GLOB.tod == "night")
+		duration *= 1.5
+		stat_to_buff = STATKEY_INT
+	if(GLOB.tod == "day" || GLOB.tod == "dawn")
+		duration *= 2
+		stat_to_buff = STATKEY_PER
+
+	if(stat_to_buff == STATKEY_PER)
+		effectedstats = list(STATKEY_PER = stat_buff_power)
+	else
+		effectedstats = list(STATKEY_INT = stat_buff_power)
+	if(ishuman(owner))
+		var/mob/living/carbon/human/H = owner
+		H.viewcone_override = TRUE
+		H.hide_cone()
+		H.update_cone_show()
+
+	return ..()
+
+/datum/action/cooldown/spell/TAignition/undivided
+	name = "Enkindle"
+	background_icon = 'icons/mob/actions/undividedmiracles.dmi'
+	button_icon = 'icons/mob/actions/undividedmiracles.dmi'
+	button_icon_state = "enkindle"
+	spell_color = PATRON_COLOR_UNDIVIDED
+	required_items = list(/obj/item/clothing/neck/roguetown/psicross/undivided, /obj/item/clothing/neck/roguetown/psicross/silver/undivided)
