@@ -158,6 +158,7 @@
 	subclass_choices = list(
 		/datum/class_choice/armbrustschutze_armor,
 		/datum/class_choice/armbrustschutze_weapon,
+		/datum/class_choice/armbrustschutze_firearm, //TA EDIT
 	)
 	cmode_music = sound("modular_twilight_axis/sound/music/combat_grenzelhoft_mage.ogg") //TA EDIT
 	subclass_languages = list(/datum/language/grenzelhoftian)
@@ -242,13 +243,21 @@
 			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy,
 		),
 		"Arquebus Rifle & 30 Lead Spheres" = list( // TA EDIT START
-			"r_hand" = /obj/item/gun/ballistic/twilight_firearm/arquebus/axtgonne,
 			"l_hand" = /obj/item/twilight_powderflask,
 			"beltr" = /obj/item/quiver/twilight_bullet/lead,
 			"skills" = list(/datum/skill/combat/twilight_firearms = SKILL_LEVEL_MASTER, /datum/skill/combat/staves = SKILL_LEVEL_APPRENTICE),
 			"traits" = list(TRAIT_FIREARMS_MARKSMAN),
-		), // TA EDIT END
+		),
 	)
+
+/datum/class_choice/armbrustschutze_firearm
+	name = "Firearm"
+	slot = "r_hand"
+	requires = list("Weapon" = "Arquebus Rifle & 30 Lead Spheres")
+	options = list(
+		"Axtgonne" = /obj/item/gun/ballistic/twilight_firearm/arquebus/axtgonne,
+		"Arquebus" = /obj/item/gun/ballistic/twilight_firearm/arquebus,
+	) // TA EDIT END
 
 /datum/advclass/mercenary/grenzelhoft_mage
 	name = "Gefechtsgelehrter"
