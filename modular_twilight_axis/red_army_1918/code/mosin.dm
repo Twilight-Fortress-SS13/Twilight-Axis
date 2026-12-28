@@ -2,13 +2,20 @@
 
 #define TA_MOSIN_RIFLE_ICON 'modular_twilight_axis/red_army_1918/icons/mosin.dmi'
 #define TA_MOSIN_ITEMS_ICON 'modular_twilight_axis/red_army_1918/icons/items.dmi'
+#define TA_MOSIN_CALIBER "mosin_762x54r"
+#define TA_MOSIN_MAG_SIZE 5
+#define TA_MOSIN_BOLT_BASE (1.1 SECONDS)
+#define TA_MOSIN_BOLT_MIN (0.5 SECONDS)
+#define TA_MOSIN_BOLT_SKILL_STEP (0.1 SECONDS)
+#define TA_MOSIN_BAYONET_ATTACH_TIME (2 SECONDS)
+#define TA_MOSIN_BAYONET_DETACH_TIME (1.5 SECONDS)
 
 // === Боеприпасы 7.62x54 мм R ===
 
 /obj/projectile/bullet/ta_mosin_762
 	name = "7.62mm rifle bullet"
 	desc = "Остроконечная винтовочная пуля в мельхиоровой оболочке."
-	damage = TA_MOSIN_BULLET_DAMAGE
+	damage = 75
 	damage_type = BRUTE
 	icon = TA_MOSIN_ITEMS_ICON
 	icon_state = "mosin_proj"
@@ -22,7 +29,7 @@
 	speed = 0.1
 	critfactor = 0.75
 	intdamfactor = 1.5
-	secondary_damage = TA_MOSIN_BULLET_BURN
+	secondary_damage = 10
 	secondary_damage_type = BURN
 
 /obj/item/ammo_casing/caseless/rogue/ta_mosin_762
@@ -69,9 +76,9 @@
 	icon_state = "mosin_pouch1"
 	item_state = "mosin_pouch1"
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_BELT
-	max_storage = TA_MOSIN_POUCH_MAX
+	max_storage = 25
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/ta_mosin_762
-	var/start_ammo = TA_MOSIN_POUCH_START
+	var/start_ammo = 15
 
 /obj/item/quiver/twilight_bullet/ta_mosin_pouch/Initialize(mapload)
 	. = ..()
@@ -146,17 +153,17 @@
 	bolt_type = BOLT_TYPE_STANDARD
 	locktype = LOCKTYPE_BREECH
 	cartridge_wording = "cartridge"
-	force = TA_MOSIN_FORCE_BASE
-	force_wielded = TA_MOSIN_FORCE_WIELDED
+	force = 12
+	force_wielded = 18
 	wdefense = 3
 	max_integrity = 240
 	max_blade_int = 220
-	effective_range = TA_MOSIN_EFFECTIVE_RANGE
+	effective_range = 8
 	damfactor = 1
 	accfactor = 1.15
 	critfactor = 1
 	npcdamfactor = 2
-	load_time = TA_MOSIN_LOAD_TIME
+	load_time = 0.6 SECONDS
 	associated_skill = /datum/skill/combat/staves
 	possible_item_intents = list(/datum/intent/mace/strike/wood)
 	gripped_intents = list(
@@ -202,15 +209,15 @@
 	return ..()
 
 /obj/item/gun/ballistic/twilight_firearm/ta_mosin/proc/restoreInternalPowder()
-	gunpowder = TA_MOSIN_POWDER_NAME
+	gunpowder = "smokeless powder"
 	actual_gunpowder = internal_powder
 	powder_fire_sounds = mosin_fire_sounds
 	powder_smoke = /obj/effect/particle_effect/smoke/arquebus
 
 /obj/item/gun/ballistic/twilight_firearm/ta_mosin/proc/applyBayonetState()
 	if(attached_bayonet && !QDELETED(attached_bayonet))
-		force = TA_MOSIN_FORCE_BAYONET
-		force_wielded = TA_MOSIN_FORCE_BAYONET_WIELDED
+		force = 14
+		force_wielded = 26
 		sharpness = IS_SHARP
 		wdefense = 5
 		associated_skill = /datum/skill/combat/polearms
@@ -223,8 +230,8 @@
 		)
 	else
 		attached_bayonet = null
-		force = TA_MOSIN_FORCE_BASE
-		force_wielded = TA_MOSIN_FORCE_WIELDED
+		force = 12
+		force_wielded = 18
 		sharpness = IS_BLUNT
 		wdefense = 3
 		associated_skill = /datum/skill/combat/staves
@@ -417,7 +424,7 @@
 		if(!canLoadMore())
 			to_chat(user, span_warning("Магазин [src] уже полон!"))
 			return TRUE
-		if(!do_after(user, TA_MOSIN_LOAD_TIME, src))
+		if(!do_after(user, load_time, src))
 			return TRUE
 		if(loadSingleRound(A, user))
 			to_chat(
@@ -441,7 +448,7 @@
 		)
 		var/loaded_count = 0
 		while(canLoadMore() && length(pouch.arrows))
-			if(!do_after(user, TA_MOSIN_LOAD_TIME, src))
+			if(!do_after(user, load_time, src))
 				break
 			if(QDELETED(src) || QDELETED(pouch) || !length(pouch.arrows))
 				break
@@ -521,3 +528,10 @@
 
 #undef TA_MOSIN_RIFLE_ICON
 #undef TA_MOSIN_ITEMS_ICON
+#undef TA_MOSIN_CALIBER
+#undef TA_MOSIN_MAG_SIZE
+#undef TA_MOSIN_BOLT_BASE
+#undef TA_MOSIN_BOLT_MIN
+#undef TA_MOSIN_BOLT_SKILL_STEP
+#undef TA_MOSIN_BAYONET_ATTACH_TIME
+#undef TA_MOSIN_BAYONET_DETACH_TIME

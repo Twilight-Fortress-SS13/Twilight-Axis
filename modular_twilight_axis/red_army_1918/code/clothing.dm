@@ -128,6 +128,70 @@
 	flags_inv = HIDEHAIR
 	sellprice = 12
 
+// === Комплект обмундирования Комиссара РККА ===
+
+/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/ta_commissar_coat
+	name = "Commissar leather coat"
+	desc = "A double-breasted black leather commissar's coat with crimson \
+		collar tabs, a red star on the sleeve, and a russet Sam Browne belt."
+	icon = TA_REDARMY_ICONS
+	mob_overlay_icon = TA_REDARMY_ONMOB
+	sleeved = TA_REDARMY_SLEEVES
+	icon_state = "commissar_coat"
+	item_state = "commissar_coat"
+	color = null
+	boobed = FALSE
+	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
+	armor = ARMOR_LEATHER
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER
+	cold_protection = 20
+	sewrepair = TRUE
+	sellprice = 45
+
+/obj/item/clothing/under/roguetown/heavy_leather_pants/ta_commissar_pants
+	name = "Commissar breeches"
+	desc = "Dark navy-blue officer's riding breeches trimmed with sharp \
+		crimson piping down the sides."
+	icon = TA_REDARMY_ICONS
+	mob_overlay_icon = TA_REDARMY_ONMOB
+	icon_state = "commissar_pants"
+	item_state = "commissar_pants"
+	color = null
+	armor = ARMOR_LEATHER
+	max_integrity = ARMOR_INT_LEG_HARDLEATHER
+	sellprice = 22
+
+/obj/item/clothing/gloves/roguetown/leather/ta_commissar_gloves
+	name = "Commissar leather gloves"
+	desc = "Supple black leather officer's gloves cut for a firm grip on \
+		both pistol and dagger."
+	icon = TA_REDARMY_ICONS
+	mob_overlay_icon = TA_REDARMY_ONMOB
+	sleeved = TA_REDARMY_SLEEVES
+	icon_state = "commissar_gloves"
+	item_state = "commissar_gloves"
+	color = null
+	armor = ARMOR_LEATHER
+	max_integrity = ARMOR_INT_SIDE_LEATHER
+	cold_protection = 8
+	sellprice = 18
+
+/obj/item/clothing/head/roguetown/armingcap/ta_commissar_cap
+	name = "Commissar peaked cap"
+	desc = "A high-crowned navy officer's cap with crimson piping, a glossy \
+		black visor, and a bold five-pointed red star."
+	icon = TA_REDARMY_ICONS
+	mob_overlay_icon = TA_REDARMY_ONMOB
+	icon_state = "commissar_cap"
+	item_state = "commissar_cap"
+	color = null
+	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_HIP
+	body_parts_covered = HEAD|HAIR
+	armor = ARMOR_PADDED
+	max_integrity = ARMOR_INT_HELMET_LEATHER
+	flags_inv = HIDEHAIR
+	sellprice = 20
+
 #undef TA_REDARMY_ICONS
 #undef TA_REDARMY_ONMOB
 #undef TA_REDARMY_SLEEVES
