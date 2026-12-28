@@ -255,7 +255,8 @@ SUBSYSTEM_DEF(treasury)
 		addtimer(CALLBACK(src, PROC_REF(apply_past_poll_levies), owner), 5 SECONDS)
 	return TRUE
 
-/datum/controller/subsystem/treasury/proc/hold_citizen_payment(mob/living/person, amount, reason, from_label, income_acct) // TA EDIT
+// TA EDIT START
+/datum/controller/subsystem/treasury/proc/hold_citizen_payment(mob/living/person, amount, reason, from_label, income_acct)
 	if(!person || amount <= 0)
 		return FALSE
 	amount = mammon_round(amount)
@@ -266,7 +267,7 @@ SUBSYSTEM_DEF(treasury)
 	pending_deposits[person] += list(list("amount" = amount, "reason" = reason, "from" = from_label, "acct" = income_acct))
 	return TRUE
 
-/datum/controller/subsystem/treasury/proc/release_pending_deposits(mob/living/person) // TA EDIT
+/datum/controller/subsystem/treasury/proc/release_pending_deposits(mob/living/person)
 	if(QDELETED(person))
 		return 0
 	var/list/deposits = pending_deposits[person]
@@ -285,6 +286,7 @@ SUBSYSTEM_DEF(treasury)
 		to_chat(person, span_notice("Your held payments totaling [total] mammon have been deposited into your MEISTER account."))
 		log_game("HELD PAYMENTS: [key_name(person)] received [total]m on account creation")
 	return total
+// TA EDIT END
 
 /datum/controller/subsystem/treasury/proc/get_max_fine_for(mob/living/target)
 	if(!target)

@@ -1,4 +1,3 @@
-// TA EDIT
 import { useState } from 'react';
 
 import { Input, NumberInput } from 'tgui-core/components';

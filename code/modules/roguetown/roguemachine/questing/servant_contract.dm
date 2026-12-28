@@ -1,4 +1,3 @@
-// TA EDIT
 GLOBAL_LIST_EMPTY(serv_contracts)
 
 /proc/get_serv_contract(mob/living/M)
