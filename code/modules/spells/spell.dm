@@ -148,7 +148,6 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 /obj/effect/proc_holder/spell
 	name = "Spell"
 	desc = ""
-	var/mechanics_desc = ""
 	panel = "Spells"
 	var/sound = null //The sound the spell makes when it is cast
 	anchored = TRUE // Crap like fireball projectiles are proc_holders, this is needed so fireballs don't get blown back into your face via atmos etc.
@@ -446,6 +445,9 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 		var/met_requirement = FALSE
 		for(var/I in req_items)
 			met_requirement = FALSE
+			if(GLOB.church_devotion?.waives_miracle_psycross(user, type, I))
+				met_requirement = TRUE
+				continue
 			for(var/obj/item/IN in user.contents)
 				if(istype(IN, I))
 					met_requirement = TRUE
@@ -884,6 +886,14 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 	if(((!user.mind) || !(src in user.mind.spell_list)) && !(src in user.mob_spell_list))
 		return FALSE
 
+	if(isliving(user))
+		var/mob/living/living_user = user
+		if(GLOB.church_devotion?.blocks_inhumen_miracles(living_user))
+			if(miracle || GLOB.church_devotion.is_inhumen_patron_miracle(type))
+				if(feedback)
+					living_user.balloon_alert(living_user, "Освященная земля! Сила Презренных сюда не проникает!") // TA EDIT
+				return FALSE
+
 	// deny horsespellers
 	if(user.client && user.buckled && isliving(user.buckled))
 		if(feedback)
@@ -992,10 +1002,6 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 	if(length(invocations))
 		s_invocations = invocations.Join(", ")
 
-	var/s_mechanics_html = ""
-	if(mechanics_desc)
-		s_mechanics_html = "<details><summary>Full Description</summary><br>[mechanics_desc]</details>"
-
 	var/html = {"
 		<h2>[name]</h2>
 		[desc ? "<div class='recipe-desc'>[desc]</div>" : ""]
@@ -1008,7 +1014,6 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 			<tr><th>Invocations</th><td>[s_invocations]</td></tr>
 			<tr><th>Invocation Type</th><td>[s_invocation_type]</td></tr>
 		</table>
-		[s_mechanics_html]
 	"}
 	return html
 

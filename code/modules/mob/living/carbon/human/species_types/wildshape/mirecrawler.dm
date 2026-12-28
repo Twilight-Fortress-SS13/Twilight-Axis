@@ -6,7 +6,7 @@
 	skin_armor = new /obj/item/clothing/suit/roguetown/armor/skin_armor/spider_skin
 
 /mob/living/carbon/human/species/wildshape/mirecrawler/death(gibbed, nocutscene = FALSE)
-	wildshape_untransform(TRUE, gibbed)
+	wildshape_untransform(FALSE, gibbed) // TA EDIT
 
 /mob/living/carbon/human/species/wildshape/mirecrawler/gain_inherent_skills()
 	. = ..()

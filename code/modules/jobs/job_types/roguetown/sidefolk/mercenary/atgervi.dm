@@ -32,6 +32,7 @@
 		/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN, //TA EDIT
 	)
 
 /datum/outfit/job/roguetown/mercenary/atgervi
@@ -73,6 +74,9 @@
 			id = /obj/item/clothing/neck/roguetown/psicross/dendor/gronn
 		else
 			id = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/special //Failsafe. Gives a specially-fluffed version of Zizo's talisman, which can be reinterpreted as needed.
+
+	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)	//Capped to T1 miracles. // TA EDIT
 
 	backpack_contents = list(
 		/obj/item/roguekey/mercenary = 1,
@@ -313,7 +317,11 @@
 	icon_state = "gronnmatthios"
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gronn/get_examine_highlight_status()
-	..()
+	//reimplementing this due to inheritance issue with ..()
+	SHOULD_CALL_PARENT(FALSE)
+	var/datum/component/possessed_item/cursed = GetComponent(/datum/component/possessed_item)
+	if(cursed && cursed.heresy_severity && cursed.heresy_desc)
+		return list(cursed.heresy_severity, cursed.heresy_desc)
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/graggar/gronn
@@ -322,7 +330,11 @@
 	icon_state = "gronngraggar"
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/graggar/gronn/get_examine_highlight_status()
-	..()
+	//reimplementing this due to inheritance issue with ..()
+	SHOULD_CALL_PARENT(FALSE)
+	var/datum/component/possessed_item/cursed = GetComponent(/datum/component/possessed_item)
+	if(cursed && cursed.heresy_severity && cursed.heresy_desc)
+		return list(cursed.heresy_severity, cursed.heresy_desc)
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
 
 /obj/item/clothing/neck/roguetown/psicross/dendor/gronn

@@ -21,3 +21,9 @@
 	которая ныне печально известна как Зизо. По крайней мере так видят или хотели видеть ее последователи."
 	icon_state = "zaelorian_crynsaris"
 	icon = 'modular_twilight_axis/icons/roguetown/misc/statue_zizo.dmi'
+
+/obj/structure/fluff/statue/matthios
+	name = "idol of liberty"
+	desc = "Идол, обычно сделанный из камня и земли. Символ свободы среди бандитов, воров и дорожных разбойников."
+	icon_state = "idol_of_liberty"
+	icon = 'modular_twilight_axis/icons/roguetown/misc/idol_of_liberty.dmi'

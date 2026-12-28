@@ -89,4 +89,4 @@
 	..()
 	switch(option)
 		if("Momentum")
-			H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/zeybek_momentum/janissary)
+			H.mind.AddSpell(new /datum/action/cooldown/spell/zeybek_momentum/janissary)

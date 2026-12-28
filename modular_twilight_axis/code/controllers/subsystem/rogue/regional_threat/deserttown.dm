@@ -98,7 +98,7 @@
 			TRADE_GOOD_TURNIP = ESTATE_GOOD_OCCASIONAL,
 		),
 		list(
-			/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice,
+			/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrrice,
 			/obj/item/reagent_containers/food/snacks/rogue/biscuit,
 			/obj/item/soap/rosa,
 		)

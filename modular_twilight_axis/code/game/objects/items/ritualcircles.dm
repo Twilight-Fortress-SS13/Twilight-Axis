@@ -144,7 +144,7 @@
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
 			ADD_TRAIT(target, TRAIT_NOPAIN, TRAIT_RITUAL)
 			ADD_TRAIT(target, TRAIT_DODGEEXPERT, TRAIT_RITUAL)
-			var/is_heretic = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic || /datum/advclass/wretch/heretic/spy || /datum/advclass/gnoll/shaman)
+			var/is_heretic = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic || /datum/advclass/wretch/heretic/spy || /datum/advclass/gnoll/shaman || /datum/advclass/wretch/heretic/monk)// TA EDIT - ORIGINAL: ,.../datum/advclass/wretch/heretic || /datum/advclass/wretch/heretic/spy || /datum/advclass/gnoll/shaman)
 			if(is_heretic)
 				user.apply_status_effect(/datum/status_effect/debuff/armamentrites)
 			baothaarmamentsta(target)
@@ -364,10 +364,10 @@
 	switch(patron_type)
 		if(/datum/patron/inhumen/zizo)
 			weapon_options = list(
-				"Avantyne Longsword" = image(icon = 'icons/roguetown/weapons/swords64.dmi', icon_state = "zizosword"),
+				"Avantyne Longsword" = image(icon = 'icons/roguetown/weapons/melee/swords64.dmi', icon_state = "zizosword"),
 				"Cursed Greatsword" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi', icon_state = "zgtsword"),
-				"Avantyne Sword and Shield" = image(icon = 'icons/roguetown/weapons/swords32.dmi', icon_state = "zizoarming"),
-				"Avantyne Rapier" = image(icon = 'icons/roguetown/weapons/swords64.dmi', icon_state = "zizorapier"),
+				"Avantyne Sword and Shield" = image(icon = 'icons/roguetown/weapons/melee/swords32.dmi', icon_state = "zizoarming"),
+				"Avantyne Rapier" = image(icon = 'icons/roguetown/weapons/melee/swords64.dmi', icon_state = "zizorapier"),
 				"Cursed Axe and Shield" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone.dmi', icon_state = "Zaxe"),
 				"Cursed Greataxe" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi', icon_state = "Ztaxe"),
 				"Cursed Spear" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi', icon_state = "Zspear"),
@@ -376,8 +376,8 @@
 			)
 		if(/datum/patron/inhumen/graggar)
 			weapon_options = list(
-				"Vicious Greataxe" = image(icon = 'icons/roguetown/weapons/axes64.dmi', icon_state = "graggargaxe"),
-				"Vicious Axe and Shield" = image(icon = 'icons/roguetown/weapons/axes32.dmi', icon_state = "graggartomahawk"),
+				"Vicious Greataxe" = image(icon = 'icons/roguetown/weapons/melee/axes64.dmi', icon_state = "graggargaxe"),
+				"Vicious Axe and Shield" = image(icon = 'icons/roguetown/weapons/melee/axes32.dmi', icon_state = "graggartomahawk"),
 			)
 	if(!length(weapon_options))
 		return null

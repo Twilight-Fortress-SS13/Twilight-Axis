@@ -65,8 +65,8 @@
 				if(new_style == "none")
 					var/obj/item/organ/ears/ears = H.getorganslot(ORGAN_SLOT_EARS)
 					if(ears)
-						ears.Remove(H)
-						qdel(ears)
+						ears.accessory_type = null //TA EDIT
+						ears.accessory_colors = null //TA EDIT
 						should_update = TRUE
 				else
 					var/obj/item/organ/ears/ears = H.getorganslot(ORGAN_SLOT_EARS)

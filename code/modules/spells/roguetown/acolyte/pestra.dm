@@ -2,7 +2,6 @@
 /obj/effect/proc_holder/spell/invoked/diagnose
 	name = "Diagnose"
 	desc = "Call upon Pestra's medical wisdom to read the body's humors and hidden ailments at a distance. Reveals a target's condition with perfect clarity. To perceive one's blood content, all you'll need is but an incision."
-	mechanics_desc = "Examines a human within 4 tiles and reports their wounds and hidden ailments. It shows exact oxygen loss, toxin damage, blood volume, and bleeding rate; identifies infections and the stages of black rot; and detects reagents. To identify reagent names and exact amounts, the target must have a valid incision. Holy skill does not improve the diagnosis. It costs 5 devotion."
 	overlay_icon = 'icons/mob/actions/pestraspells.dmi'
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "diagnose"
@@ -224,7 +223,6 @@
 /obj/effect/proc_holder/spell/invoked/attach_bodypart
 	name = "Bodypart Miracle"
 	desc = "Attach all limbs and organs you are holding, and on the same tile as the target."
-	mechanics_desc = "Attaches a compatible missing limb or organ from your hands or the target's tile to a human within 2 tiles. Limbs must match the missing body part. Someone who has sworn Necra's Vow can only receive their own original limbs and organs. Successful surgery removes rot or skeletonization from a living target and restores the body. It has a 60-second cooldown; Holy skill does not improve it."
 	overlay_icon = 'icons/mob/actions/pestraspells.dmi'
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "flextape"
@@ -362,7 +360,6 @@
 /obj/effect/proc_holder/spell/invoked/infestation
 	name = "Infestation"
 	desc = "Causes a swarm of bugs to surround your target, bites them and causes sickness. Infecting targets gives you charges to use other spells."
-	mechanics_desc = "A swarm of bugs attacks a target within 7 tiles and makes them sick. The resulting infestation powers Pestilent Blade against that target and can earn charges for Rebirth. Holy skill does not improve the infestation."
 	overlay_icon = 'icons/mob/actions/pestraspells.dmi'
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "infestation0"
@@ -461,6 +458,11 @@
 	duration = 10 SECONDS
 	effectedstats = list(STATKEY_CON = -2)
 	var/static/mutable_appearance/rotten = mutable_appearance('icons/roguetown/mob/rotten.dmi', "rotten")
+	// TA ADDITION START
+	var/extended_duration = FALSE
+	var/next_spread = 0 // see I learned my lesson! :>
+	var/death_burst_done = FALSE
+	// TA ADDITION END
 
 /datum/status_effect/buff/infestation/on_apply()
 	if(owner.stat == DEAD)
@@ -471,17 +473,73 @@
 	target.Jitter(20)
 	target.add_overlay(rotten)
 	target.update_vision_cone()
+	// TA ADDITION START
+	if(!target.mind)
+		target.change_stat(STATKEY_SPD, -5) // rot take them
+	next_spread = world.time + 5 SECONDS
+	// TA ADDITION END
 
 /datum/status_effect/buff/infestation/on_remove()
 	var/mob/living/target = owner
 	target.cut_overlay(rotten)
 	target.update_vision_cone()
+	// TA ADDITION START
+	if(!target.mind)
+		target.change_stat(STATKEY_SPD, 5) // rot take them
+	// TA ADDITION END
 	. = ..()
 
 /datum/status_effect/buff/infestation/tick()
 	var/mob/living/target = owner
 	var/mob/living/carbon/M = target
-	target.adjustBruteLoss(2)
+	// TA ADDITION START
+	if(!extended_duration && !target.mind) // 30 seconds on npc so we don't need to worry too much about upkeep and can focus on healing friends
+		duration += 20 SECONDS
+		extended_duration = TRUE
+	if(!target.mind) // technically speaking we're just turning the brain rot into actual body rot, rotception
+		target.adjustToxLoss(3)
+		target.adjustBruteLoss(1)
+		target.adjustOxyLoss(2)
+		if(!target.getToxLoss())
+			target.adjustBruteLoss(3)
+		if(!target.getOxyLoss())
+			target.adjustBruteLoss(2)
+
+		if(world.time >= next_spread && !(HAS_TRAIT(target,TRAIT_NOBREATH)))
+			next_spread = world.time + 5 SECONDS
+
+			if(prob(15)) // I don't want this to be guaranteed or else it'll make pve boring
+				target.emote(pick("gag","cough","breathgasp"))
+				var/turf/open/T = get_turf(target)
+				if(istype(T))
+					T.pollute_turf(/datum/pollutant/rot, 5)
+
+				for(var/mob/living/carbon/C in range(2, target))
+					if(C == target || C.has_status_effect(/datum/status_effect/buff/infestation) || C.mind)
+						continue
+					if(!HAS_TRAIT(target,TRAIT_NOBREATH) && !target.mind)
+						C.visible_message(span_necrosis("[C] is engulfed by a cloud of pestilence!"), span_danger("The infestation spreads to me!"))
+						C.apply_status_effect(/datum/status_effect/buff/infestation)
+
+		if(target.stat == DEAD && !death_burst_done)
+			death_burst_done = TRUE
+			target.visible_message(span_userdanger("[target]'s corpse ruptures into a horrific cloud of rotting miasma!"))
+			var/turf/open/DT = get_turf(target)
+			if(istype(DT))
+				DT.pollute_turf(/datum/pollutant/rot, 15)
+
+			for(var/mob/living/carbon/C in range(5, target))
+				if(C == target)
+					continue
+				if(C.has_status_effect(/datum/status_effect/buff/infestation))
+					continue
+				if(!HAS_TRAIT(C,TRAIT_NOBREATH) && !C.mind)
+					C.visible_message(span_necrosis("[target] is contaminated by [C]!"), span_danger("The plague-ridden miasma descends upon me!"))
+					C.apply_status_effect(/datum/status_effect/buff/infestation)
+	else // i mean at least we got pestilent blade or something idk
+		target.adjustBruteLoss(2)
+	// TA ADDITION END
+	// TA REMOVAL - ORIGINAL: target.adjustBruteLoss(2)
 	var/prompt = pick(1,2,3)
 	var/message = pick(
 		"Ticks on my skin start to engorge with blood!",
@@ -514,7 +572,6 @@
 /obj/effect/proc_holder/spell/invoked/cure_rot
 	name = "Cure Rot"
 	desc = "Invoke Pestra's will though a Psycross to cast out rot from people or regrow their flesh."
-	mechanics_desc = "Requires a cross within 5 tiles and removes rot from the targeted living or zombified body. A heavily rotted zombie can be left permanently rotted rather than restored to normal. A Pestra devotee holding a black rose can instead grant Pestra's Blessing once. Successful casts can also teach the black-rose bed Miracle."
 	overlay_icon = 'icons/mob/actions/pestraspells.dmi'
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "rot"
@@ -610,7 +667,6 @@
 /obj/effect/proc_holder/spell/invoked/pestra_leech
 	name = "Leeching Purge"
 	desc = "Manifest leeches inside of target, causing them to puke them out while restoring some blood and curing minor poisoning."
-	mechanics_desc = "Targets a conscious person within 4 tiles who is not in Combat Mode. It makes them vomit, removes 30 toxin damage, restores up to 30 blood volume, and drops a leech where they stand. Each Holy-skill level gives a further 10% chance to drop a second leech. It cannot treat someone in Combat Mode."
 	overlay_icon = 'icons/mob/actions/pestraspells.dmi'
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "leech"
@@ -651,7 +707,6 @@
 /obj/effect/proc_holder/spell/invoked/pestra_heal
 	name = "Rebirth"
 	desc = "A greater heal, more effective on targets affected by some form of greater rot. Requires infestation charges to cast."
-	mechanics_desc = "Consumes one infestation charge and gives the target healing over time, starting at 5 healing each tick. Fortify increases this healing by 30%. The target also receives Pestra's Care, a longer-lasting restorative effect that is stronger when they have greater rot. Devoted Psydonites and Vheslynites cannot receive Rebirth."
 	overlay_icon = 'icons/mob/actions/pestraspells.dmi'
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "heal"
@@ -736,7 +791,6 @@
 /obj/effect/proc_holder/spell/invoked/divine_rebirth
 	name = "Divine Rebirth"
 	desc = "A miraculous heal that can restore even the most grievous wounds, including missing limbs. But it requires being at maximum infestation capacity. No force can resist this miracle."
-	mechanics_desc = "Requires a full supply of infestation charges and costs 250 devotion. It applies a powerful healing effect over time that can mend even severe wounds and missing limbs, and anti-magic does not stop it. The Miracle has a cooldown before it can be used again. It can affect devoted Psydonites."
 	overlay_icon = 'icons/mob/actions/pestraspells.dmi'
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "heal_ascended"
@@ -774,7 +828,6 @@
 /obj/effect/proc_holder/spell/invoked/pestilent_blade
 	name = "Pestilent Blade"
 	desc = "Enchant your blade with Pestra's power, consuming one infestation charge to make your next strike against an infested target more potent. Negligible effect if the target isn't infested..."
-	mechanics_desc = "Requires an infestation charge and a weapon in your active hand. It consumes one charge to empower the weapon's next strike. The strike is much more potent against an infested target and has little effect against anyone who is not infested. Holy skill does not improve it."
 	overlay_icon = 'icons/mob/actions/pestraspells.dmi'
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "blade"

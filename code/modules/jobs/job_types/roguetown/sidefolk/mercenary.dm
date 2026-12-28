@@ -22,6 +22,7 @@
 	outfit_female = null
 	advclass_cat_rolls = list(CTAG_MERCENARY = 20)
 	job_traits = list(TRAIT_STEELHEARTED)
+	advjob_examine = TRUE
 	always_show_on_latechoices = TRUE
 	class_categories = TRUE
 	same_job_respawn_delay = 30 MINUTES
@@ -60,9 +61,9 @@
 		/datum/advclass/mercenary/blackoak_ranger,
 		/datum/advclass/mercenary/blackoak_adept,
 		/datum/advclass/mercenary/underdweller,
-		/datum/advclass/mercenary/grudgebearer,
-		/datum/advclass/mercenary/grudgebearer_soldier,
-		/datum/advclass/mercenary/trollslayer,
+		/datum/advclass/mercenary/isenban,
+		/datum/advclass/mercenary/isenban_soldier,
+		/datum/advclass/mercenary/hornwulf,
 		/datum/advclass/mercenary/lirvanmerc
 	)
 	has_subprefs = TRUE

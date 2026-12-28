@@ -71,14 +71,14 @@ SUBSYSTEM_DEF(ta_clothing_wetness)
 		check_queue = GLOB.ta_climate_active_clothing.Copy()
 		phase = 1
 	if(phase == 1)
-		var/datum/particle_weather/weather = SSParticleWeather?.runningWeather
+		var/datum/weather/weather = SSweather?.runningWeather
 		var/rain_amount = 0
 		if(weather?.running && weather.severity > 0 && !weather.ta_climate_winding_down)
-			if(istype(weather, /datum/particle_weather/hurricane))
+			if(istype(weather, /datum/weather/hurricane))
 				rain_amount = 10
-			else if(istype(weather, /datum/particle_weather/rain_storm) || istype(weather, /datum/particle_weather/blood_rain_storm))
+			else if(istype(weather, /datum/weather/rain_storm) || istype(weather, /datum/weather/blood_rain_storm))
 				rain_amount = 7
-			else if(istype(weather, /datum/particle_weather/rain_gentle) || istype(weather, /datum/particle_weather/blood_rain_gentle))
+			else if(istype(weather, /datum/weather/rain_gentle) || istype(weather, /datum/weather/blood_rain_gentle))
 				rain_amount = 3
 		while(length(check_queue))
 			var/obj/item/clothing/C = check_queue[length(check_queue)]
@@ -157,8 +157,8 @@ SUBSYSTEM_DEF(ta_clothing_wetness)
 			drying += 20
 	if(ambient >= 303.15)
 		drying += clamp(1 + round((ambient - 303.15) / 10), 1, 4)
-	var/datum/particle_weather/W = SSParticleWeather?.runningWeather
-	if(W?.running && W.severity > 0 && istype(W, /datum/particle_weather/heatwave) && ta_climate_valid_outdoors(T))
+	var/datum/weather/W = SSweather?.runningWeather
+	if(W?.running && W.severity > 0 && istype(W, /datum/weather/heatwave) && ta_climate_valid_outdoors(T))
 		drying += 3
 	ta_climate_set_wetness(wetness - drying)
 
@@ -258,15 +258,15 @@ SUBSYSTEM_DEF(ta_clothing_wetness)
 	ta_climate_next_rain_wetting = world.time + 10 SECONDS
 	if(!isturf(loc) || !ta_climate_valid_outdoors(T) || HAS_TRAIT(src, TRAIT_WEATHER_PROTECTED) || HAS_TRAIT(src, TRAIT_WEATHER_IMMUNE))
 		return
-	var/datum/particle_weather/W = SSParticleWeather?.runningWeather
+	var/datum/weather/W = SSweather?.runningWeather
 	if(!W?.running || W.severity <= 0 || W.ta_climate_winding_down)
 		return
 	var/rain_amount = 0
-	if(istype(W, /datum/particle_weather/hurricane))
+	if(istype(W, /datum/weather/hurricane))
 		rain_amount = 10
-	else if(istype(W, /datum/particle_weather/rain_storm) || istype(W, /datum/particle_weather/blood_rain_storm))
+	else if(istype(W, /datum/weather/rain_storm) || istype(W, /datum/weather/blood_rain_storm))
 		rain_amount = 7
-	else if(istype(W, /datum/particle_weather/rain_gentle) || istype(W, /datum/particle_weather/blood_rain_gentle))
+	else if(istype(W, /datum/weather/rain_gentle) || istype(W, /datum/weather/blood_rain_gentle))
 		rain_amount = 3
 	if(!rain_amount || !W.can_weather(src))
 		return

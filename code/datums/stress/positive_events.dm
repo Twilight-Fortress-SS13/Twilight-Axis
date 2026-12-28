@@ -3,6 +3,16 @@
 	stressadd = -2
 	desc = span_green("The Gods smile upon me.")
 
+/datum/stressevent/glorious_sunlight
+	timer = 1 MINUTES
+	stressadd = -5
+	desc = span_green("Солнце Астраты высоко. Его свет защищает меня от зла этого мира.") // TA EDIT
+
+/datum/stressevent/gave_altar_offering
+	timer = 20 MINUTES
+	stressadd = -10
+	desc = span_boldgreen("Я принес дар Десяти! Боги благоволят мне.") // TA EDIT
+
 /datum/stressevent/convert
 	timer = 30 MINUTES
 	stressadd = -2

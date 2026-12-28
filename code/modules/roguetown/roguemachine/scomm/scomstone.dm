@@ -41,6 +41,9 @@
 
 /obj/item/scomstone/get_mechanics_examine(mob/user)
 	. = ..()
+	if(istype(src, /obj/item/scomstone/bad/church))
+		. += span_info("Rings of Communion only receive messages from the church SCOMline. Wear one to tune a SCOM to the church SCOMline. Middle-click the ring to mute or unmute it.")
+		return
 	. += span_info("Most SCOMSTONEs function as handheld SCOMs. The only exception are HOUNDSTONES, which have access to an exclusive SCOMline for the Keep's royalty and guards.")
 	// . += span_info("SCOMSTONEs, like their immobile forefathers, have a unique number attached to them. If someone knows this number, they can directly open a private SCOMline with the SCOMSTONE-in-question.") // commented until readdition
 	. += span_info("Right-click a SCOMSTONE or CROWNSTONE to prepare a message. This message will be heard through every SCOM in the kingdom-and-abroad, but comes with a minor cooldown.")
@@ -62,6 +65,9 @@
 		usedcolor = user.voicecolor_override
 	user.whisper(input_text)
 	user.log_talk(input_text, LOG_GAME, tag="SCOMSTONE #[scomstone_number]") // TA EDIT
+	input_text = trim(copytext_char(sanitize(input_text), 1, MAX_MESSAGE_LEN))
+	if(!input_text)
+		return
 	if(length(input_text) > 100) //When these people talk too much, put that shit in slow motion, yeah
 		input_text = "<small>[input_text]</small>"
 	for(var/obj/structure/roguemachine/scomm/S in SSroguemachine.scomm_machines)
@@ -114,14 +120,16 @@
 		voicecolor_override = tcolor
 	if(speaking && message)
 		playsound(loc, messagereceivedsound, 100, TRUE, -1)
-		say(message, language = message_language)
+		say(message, language = message_language, sanitize = FALSE)
 	voicecolor_override = null
 
 
 /obj/item/scomstone/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null)
 	if(!can_speak())
 		return
-	if(message == "" || !message)
+	if(sanitize)
+		message = trim(copytext_char(sanitize(message), 1, MAX_MESSAGE_LEN))
+	if(!message || message == "")
 		return
 	spans |= speech_span
 	if(!language)
@@ -189,6 +197,9 @@
 		user.log_talk(input_text, LOG_GAME, tag="CROWNSTONE GARRISON SCOM #[scomstone_number]")
 	else
 		user.log_talk(input_text, LOG_GAME, tag="CROWNSTONE SCOM #[scomstone_number]") // TA EDIT END
+	input_text = trim(copytext_char(sanitize(input_text), 1, MAX_MESSAGE_LEN))
+	if(!input_text)
+		return
 	if(length(input_text) > 100) //When these people talk too much, put that shit in slow motion, yeah
 		input_text = "<small>[input_text]</small>"
 	playsound(loc, 'sound/misc/garrisonscom.ogg', 100, FALSE, -1)
@@ -246,3 +257,15 @@
 /obj/item/scomstone/bad/garrison/dropped(mob/living/user)
 	..()
 	REMOVE_TRAIT(user, TRAIT_GARRISON_ITEM, "[ref(src)]")
+
+/obj/item/scomstone/bad/church
+	name = "ring of communion"
+	icon_state = "ring_ruby" //Placeholder sprite. Currently not used anywhere else.
+	desc = "A lavish golden ring bearing sigils of the ten engraved upon the signet. The red gemstone embedded in the center glows faintly."
+	hearrange = 0
+	sellprice = 50
+
+/obj/item/scomstone/bad/church/repeat_message(message, atom/source, tcolor, message_language, church_message = FALSE)
+	if(!church_message || !istype(source, /obj/structure/roguemachine/scomm))
+		return
+	return ..()

@@ -5,7 +5,6 @@
 /obj/effect/proc_holder/spell/invoked/eora_blessing
 	name = "Eora's Blessing"
 	desc = "Bestow a person with Eora's calm, if only for a little while. Restores their mood, as well as a tinge of hunger and thirst."
-	mechanics_desc = "On a human target, applies Eora's Calm for Holy-skill level minutes (1 minute at skill 0) and restores 100 + 2 × skill² nutrition and hydration. There is no cap in the formula; the greater stress event requires skill above Apprentice."
 	action_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_icon = 'icons/mob/actions/eoramiracles.dmi'
 	sound = 'sound/magic/eora_bless.ogg'
@@ -60,6 +59,14 @@
 	// Same as above, but adjusts thirst.
 	H.adjust_hydration(100 + ((assocskill * assocskill)*2))
 
+	// TA ADDITION START
+	H.energy_add(100 + ((assocskill * assocskill)*2))
+	H.adjustToxLoss(-4 * assocskill)
+	var/datum/reagents/holder = H.reagents
+	for(var/datum/reagent/R in H.reagents.reagent_list)
+		if(R.harmful)
+			holder.remove_reagent(R.type, 1)
+	// TA ADDITION END
 
 	// Apply stress effects
 	if(assocskill > SKILL_LEVEL_APPRENTICE)
@@ -90,6 +97,7 @@
 /////////////////////
 
 #define BLESSED_FOOD_FILTER "blessedfood"
+#define TRAIT_BLESSED_FOOD_FAVOR_GIVEN "blessed_food_favor_given"
 
 /datum/component/blessed_food
 	dupe_mode = COMPONENT_DUPE_UNIQUE
@@ -114,25 +122,35 @@
 	F.faretype = max(clamp(skill, 1, 5), quality)
 	if(skill < 5 || patron.type != /datum/patron/divine/eora)
 		F.add_filter(BLESSED_FOOD_FILTER, 1, list("type" = "outline", "color" = "#ff00ff", "size" = 1))
+		F.rotprocess *= 2 // TA ADDITION
 	else
 		F.add_filter(BLESSED_FOOD_FILTER, 1, list("type" = "outline", "color" = "#f0b000", "size" = 1))
+		F.rotprocess = FALSE // TA ADDITION
 	RegisterSignal(F, COMSIG_FOOD_EATEN, PROC_REF(on_food_eaten))
 
 /datum/component/blessed_food/proc/on_food_eaten(datum/source, mob/living/eater, mob/living/feeder)
 	SIGNAL_HANDLER
+	if(eater.nutrition <= NUTRITION_LEVEL_HUNGRY && !HAS_TRAIT(eater, TRAIT_NOHUNGER) && !HAS_TRAIT(parent, TRAIT_BLESSED_FOOD_FAVOR_GIVEN))
+		ADD_TRAIT(parent, TRAIT_BLESSED_FOOD_FAVOR_GIVEN, TRAIT_GENERIC)
+		GLOB.church_favor.earn(2, "EORA - BLESSED ALMS")
+	// TA REMOVAL START
+	/*
 	if(eater == caster)
 		eater.visible_message(span_notice("The divine energy fizzles harmlessly around [caster]."))
 		return
+	*/
+	// TA REMOVAL END
 
 	eater.apply_status_effect(/datum/status_effect/buff/healing, (quality + (skill / 5)) * bitesize_mod)
 	if(skill > 4 && patron.type == /datum/patron/divine/eora)
 		eater.apply_status_effect(/datum/status_effect/buff/attune_haste, 15 SECONDS)
 
+#undef TRAIT_BLESSED_FOOD_FAVOR_GIVEN
+
 /obj/effect/proc_holder/spell/invoked/bless_food
 	name = "Bless Food"
 	invocations = list("Eora, nourish this offering!")
 	desc = "Bless a food item. Items that take longer to eat heal slower. Skilled clergy can bless food more often. Finer food heals more. Eoran masters can make food a golden hue."
-	mechanics_desc = "The food's faretype becomes max(original quality, clamp(Holy skill, 1, 5)). Each bite applies the standard 10-second healing effect at (original quality + skill/5) ÷ bitesize per tick; the caster cannot benefit from their own blessing. Eora followers with skill 5+ also grant the eater 15 seconds of haste. Cooldown is max(90 − 6 × Holy skill, 0) seconds. No additional scaling is coded."
 	sound = 'sound/magic/magnet.ogg'
 	req_items = list(/obj/item/clothing/neck/roguetown/psicross)
 	devotion_cost = 25
@@ -191,9 +209,9 @@
 	w_class = WEIGHT_CLASS_TINY
 	throw_speed = 1
 	throw_range = 3
-	equip_delay_other = 10 SECONDS
 	// Pretty fragile
 	max_integrity = 150
+	var/debuffing_aura = FALSE
 
 /obj/item/clothing/head/peaceflower/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
@@ -201,10 +219,36 @@
 		ADD_TRAIT(user, TRAIT_PACIFISM, "peaceflower_[REF(src)]")
 		if(user.patron.type != /datum/patron/divine/eora)
 			user.AddComponent(/datum/component/peaceflower_tracker, src)
+		// TA ADDITION START
+		else
+			if(user.devotion?.level >= CLERIC_T1)
+				user.apply_status_effect(/datum/status_effect/buff/mass_eora_bond, debuffing_aura)
+
+/obj/item/clothing/head/peaceflower/AltRightClick(mob/user)
+	. = ..()
+	var/mob/living/carbon/human/H = user
+	if(H.devotion?.level >= CLERIC_T1)
+		if(debuffing_aura)
+			debuffing_aura = FALSE
+			to_chat(H, span_eora("If equiped on head, this flower will absorb damage from everyone around..."))
+		else
+			debuffing_aura = TRUE
+			to_chat(H, span_eora("If equiped on head, this flower will absorb damage from everyone around, and make them weak..."))
+
+/obj/item/clothing/head/peaceflower/examine(mob/user)
+	. = ..()
+	if(iscarbon(user))
+		var/mob/living/carbon/c = user
+		if(c.patron.type == /datum/patron/divine/eora)
+			. += skill_check_text("Eora", TRUE, "Alt-Clicking on it before equipping on head will create/remove debuffing effect.")
+		else
+			. += skill_check_text("Eora", FALSE, "My devotion to Eora is too weak, the whispers of the void remain silent.")
+// TA ADDITION END
 
 /obj/item/clothing/head/peaceflower/dropped(mob/living/carbon/human/user)
 	..()
 	REMOVE_TRAIT(user, TRAIT_PACIFISM, "peaceflower_[REF(src)]")
+	user.remove_status_effect(/datum/status_effect/buff/mass_eora_bond) // TA ADDITION
 	var/datum/component/peaceflower_tracker/T = user.GetComponent(/datum/component/peaceflower_tracker)
 	if(T)
 		qdel(T)
@@ -232,7 +276,6 @@
 /obj/effect/proc_holder/spell/invoked/bud
 	name = "Eoran Bloom"
 	desc = "Tries to grow an Eoran bud on the target tile or on the targets head, forcing their thoughts away from violence until removed."
-	mechanics_desc = "At up to 3 tiles, grows a flower on open turf immediately or spends 10 seconds fitting it to a human target's uncovered head/face. Wearing it applies pacifism until the item is removed; only an Eora follower can remove their own flower, with a 4-second action. It has no Holy-skill scaling."
 	clothes_req = FALSE
 	range = 3
 	action_icon = 'icons/mob/actions/eoramiracles.dmi'
@@ -254,7 +297,7 @@
 	if(istype(target, /mob/living/carbon/human)) //Putting flower on head check
 		var/mob/living/carbon/human/C = target
 		if(!C.get_item_by_slot(SLOT_HEAD))
-			if(!do_after_mob(user, target, 10 SECONDS))
+			if(!do_after_mob(user, target, 5 SECONDS)) // TA EDIT - ORIGINAL: 10 SECONDS
 				to_chat(user, span_warning("Both of you have to stand still for this to work!"))
 				revert_cast()
 				return FALSE
@@ -286,7 +329,6 @@
 /obj/effect/proc_holder/spell/invoked/eoracurse
 	name = "Eora's Curse"
 	desc = "Makes the target both high and drunk."
-	mechanics_desc = "At up to 7 tiles, applies the Druqks effect for 2 minutes and drunkenness for 5 minutes unless the target resists. It has no Holy-skill scaling."
 	action_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_state = "curse2"
@@ -354,7 +396,7 @@
 	wound_chance = 40 - (5 * holy_skill)
 
 	// Correct signal name
-	RegisterSignal(parent, COMSIG_MOB_APPLY_DAMGE, PROC_REF(on_damage))
+	RegisterSignal(parent, COMSIG_MOB_APPLY_DAMGE_BLOCKED, PROC_REF(on_damage)) // TA EDIT - ORIGINAL: RegisterSignal(parent, COMSIG_MOB_APPLY_DAMGE, PROC_REF(on_damage))
 	RegisterSignal(parent, COMSIG_LIVING_MIRACLE_HEAL_APPLY, PROC_REF(on_heal))
 	RegisterSignal(parent, COMSIG_PARENT_QDELETING, PROC_REF(on_deletion))
 
@@ -418,7 +460,7 @@
 	if(L)
 		L.remove_status_effect(/datum/status_effect/eora_bond)
 		UnregisterSignal(L, list(
-			COMSIG_MOB_APPLY_DAMGE,
+			COMSIG_MOB_APPLY_DAMGE, // TA EDIT - ORIGINAL: COMSIG_MOB_APPLY_DAMGE
 			COMSIG_LIVING_MIRACLE_HEAL_APPLY,
 			COMSIG_PARENT_QDELETING
 		))
@@ -443,12 +485,11 @@
 	name = "Heartweave"
 	desc = "Interlinks the caster's vitality with a chosen target, sharing any incoming healing-or-damage with each other. </br>If one interlinked person is healed, the other interlinked person will \
 	be healed as well. </br>Likewise, if one interlinked person is damaged, the other interlinked person will be damaged as well."
-	mechanics_desc = "After a 2-second channel and the target's consent, links the caster to a different carbon for 15 minutes or until either dies or they separate by more than 7 tiles. The shared healing fraction is 0.1 + 0.05 × caster Holy skill, plus 0.05 at skill 4+; this same fraction of each qualifying heal is applied to the other. When the partner (not the caster) takes brute damage, that fraction is also dealt to the caster and heals the partner. Each such hit has a 40 − 5 × skill percent chance to add a small bite wound to the caster. No formula cap is coded."
 	action_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_state = "bliss"
-	range = 1
-	chargetime = 0.5 SECONDS
+	range = 3 // TA EDIT - ORIGINAL: 1
+	chargetime = 1.5 SECONDS // TA EDIT - ORIGINAL: 0.5 SECONDS
 	invocations = list("By Eora's grace, let our fates intertwine!")
 	sound = 'sound/magic/magnet.ogg'
 	recharge_time = 60 SECONDS
@@ -469,10 +510,14 @@
 		revert_cast()
 		return FALSE
 
+	// TA REMOVAL START
+	/*
 	if(!do_after(user, 2 SECONDS, target = target))
 		to_chat(user, span_warning("The bond requires focused concentration!"))
 		revert_cast()
 		return FALSE
+	*/
+	// TA REMOVAL END
 
 	var/consent = alert(target, "[user] offers a lifebond. Accept?", "Heartweave", "Yes", "No")
 	if(consent != "Yes" || QDELETED(target))
@@ -519,8 +564,7 @@
 /obj/effect/proc_holder/spell/invoked/pomegranate
 	name = "Amaranth Sanctuary"
 	invocations = list("Eora, provide sanctuary for your beauty!")
-	desc = "Grow a pomegranate tree that when tended to grows Aurils with variety of effects. Additionally heals beautiful people and HEAVILY debuffs both STR and PER for everyone in visible range."
-	mechanics_desc = "After a 30-second channel, grows one tree on open grass/dirt; only one tree per spell instance. Growth to the first fruit takes 7.5 minutes, then fruit ripens in another 10–15 seconds; later harvests regrow over 6 minutes. At 40 minutes old, each harvest doubles its arils. Happiness tiers are <50/50/75/100 for tiers 1–4, yielding 0/5/5/6 random tier-specific arils (doubled on mature trees). Care can raise happiness to 100: watering and fertilizer each cap at +25, gain min(10 + 5 × farming skill, remaining cap); pruning adds up to 20, with farming skill 3+ pruning two branches per action; up to 3 unique offerings add 10 each. From 50% growth, the tree affects visible mobs within 7 tiles (ash reduces range after 15 seconds and silences it after 30). STR/PER penalties are −8/−8 generally, −6/−6 for Eora followers below Holy 1, and −4/−2 for Eora followers at Holy 1+. On each status tick, Beautiful targets have a 10% chance to heal 1; Eora-cursed targets have a 2% chance to take 10 brute and dizziness/blur, while Unsightly or leprous targets have a 1% chance to heal 1. Dead targets lose 10 blood per tick. Picking requires an Eora follower or Chosen trait and causes 10 seconds of 0.5× movement speed. Tree effects do not scale with the caster's Holy skill."
+	desc = "Grow a pomegranate tree that when tended to grows Aurils with variety of effects. Additionally heals beautiful people and HEAVILY debuffs both STR and PER for everyone in visible range. Keeping the tree sated awards divine favor for the church."
 	sound = 'sound/magic/magnet.ogg'
 	req_items = list(/obj/item/clothing/neck/roguetown/psicross)
 	devotion_cost = 500
@@ -592,6 +636,8 @@
 	var/prune_count = 0
 	var/list/tree_offerings = list()
 	var/happiness_tier = 1
+	/// Start of the current five-minute interval at happiness tier 3 or higher.
+	var/favor_interval_start
 
 	/// Range of the aura
 	var/aura_range = 7
@@ -614,6 +660,20 @@
 		happiness_tier = 2
 	else
 		happiness_tier = 1
+
+	if(happiness_tier >= 3 && isnull(favor_interval_start))
+		favor_interval_start = world.time
+	else if(happiness_tier < 3 && !isnull(favor_interval_start))
+		accrue_favor()
+		favor_interval_start = null
+
+/obj/structure/eoran_pomegranate_tree/proc/accrue_favor()
+	if(isnull(favor_interval_start))
+		return
+	var/intervals = floor((world.time - favor_interval_start) / (5 MINUTES))
+	if(intervals > 0)
+		GLOB.church_favor.earn(10 * intervals, "EORA - POMEGRANATE TREE")
+		favor_interval_start += intervals * (5 MINUTES)
 
 /obj/structure/eoran_pomegranate_tree/attackby(obj/item/I, mob/user)
 	if(istype(I, /obj/item/reagent_containers/food/snacks/eoran_aril/crimson))
@@ -846,6 +906,8 @@
 	var/delta_seconds = delta_time / 10 // Convert delta_time (ticks) to seconds Delta time is the amount of time that has passed since the last time process was called.
 
 	var/target_growth_rate_per_second = 0
+
+	accrue_favor()
 
 	if(ash_offered)
 		var/time_since_ash = world.time - ash_effect_start_time

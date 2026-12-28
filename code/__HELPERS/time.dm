@@ -65,50 +65,50 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 
 /proc/roll_dawn_weather(season, rain_scale)
 	if(prob(25 * rain_scale / 100))
-		GLOB.forecast = PARTICLEWEATHER_RAIN
+		GLOB.forecast = WEATHER_RAIN
 	if(season == SEASON_WINTER && prob(25))
-		GLOB.forecast = PARTICLEWEATHER_SNOW
+		GLOB.forecast = WEATHER_SNOW
 	if(season == SEASON_AUTUMN && prob(5))
-		GLOB.forecast = PARTICLEWEATHER_SNOW //rare early flurry
+		GLOB.forecast = WEATHER_SNOW //rare early flurry
 	if(season == SEASON_SPRING && prob(20))
-		GLOB.forecast = PARTICLEWEATHER_SAKURA
+		GLOB.forecast = WEATHER_SAKURA
 
 /proc/roll_day_weather(season, rain_scale)
 	if(prob(20 * rain_scale / 100))
-		GLOB.forecast = PARTICLEWEATHER_RAIN
+		GLOB.forecast = WEATHER_RAIN
 	if(season == SEASON_WINTER && prob(20))
-		GLOB.forecast = PARTICLEWEATHER_SNOW
+		GLOB.forecast = WEATHER_SNOW
 	if(season == SEASON_AUTUMN)
 		if(prob(45))
-			GLOB.forecast = PARTICLEWEATHER_LEAVES
+			GLOB.forecast = WEATHER_LEAVES
 		if(prob(5))
-			GLOB.forecast = PARTICLEWEATHER_SNOW //rare early flurry
+			GLOB.forecast = WEATHER_SNOW //rare early flurry
 	if(season == SEASON_SPRING && prob(20))
-		GLOB.forecast = PARTICLEWEATHER_SAKURA
+		GLOB.forecast = WEATHER_SAKURA
 
 /proc/roll_dusk_weather(season, rain_scale)
 	if(prob(30 * rain_scale / 100))
-		GLOB.forecast = PARTICLEWEATHER_RAIN
+		GLOB.forecast = WEATHER_RAIN
 	if(season == SEASON_WINTER && prob(30))
-		GLOB.forecast = PARTICLEWEATHER_SNOW
+		GLOB.forecast = WEATHER_SNOW
 	if(season == SEASON_AUTUMN)
 		if(prob(40))
-			GLOB.forecast = PARTICLEWEATHER_LEAVES
+			GLOB.forecast = WEATHER_LEAVES
 		if(prob(5))
-			GLOB.forecast = PARTICLEWEATHER_SNOW //rare early flurry
+			GLOB.forecast = WEATHER_SNOW //rare early flurry
 
 /proc/roll_night_weather(season, rain_scale)
 	if(prob(40 * rain_scale / 100))
-		GLOB.forecast = PARTICLEWEATHER_RAIN
+		GLOB.forecast = WEATHER_RAIN
 	if(season == SEASON_WINTER && prob(40))
-		GLOB.forecast = PARTICLEWEATHER_SNOW
+		GLOB.forecast = WEATHER_SNOW
 	if(season == SEASON_AUTUMN)
 		if(prob(35))
-			GLOB.forecast = PARTICLEWEATHER_LEAVES
+			GLOB.forecast = WEATHER_LEAVES
 		if(prob(5))
-			GLOB.forecast = PARTICLEWEATHER_SNOW //rare early flurry
+			GLOB.forecast = WEATHER_SNOW //rare early flurry
 	if(prob(40) && (SSgamemode.current_storyteller.name == "Zizo" || SSgamemode.current_storyteller.name == "Graggar"))
-		GLOB.forecast = PARTICLEWEATHER_BLOODRAIN
+		GLOB.forecast = WEATHER_BLOODRAIN
 
 /proc/settod()
 	var/time = station_time()

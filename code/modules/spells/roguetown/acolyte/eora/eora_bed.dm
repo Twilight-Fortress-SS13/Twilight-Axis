@@ -79,7 +79,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eora_bed
 	// Smoother than 10 seconds with the bed CD
 	duration = 11 SECONDS
-	healing_on_tick = 0.5
+	healing_on_tick = 0.8 // TA EDIT - ORIGINAL: 0.5
 	outline_colour = "#d04ae2"
 
 /atom/movable/screen/alert/status_effect/buff/healing/eora_bed
@@ -203,7 +203,6 @@
 	name = "Eora's Rest"
 	desc = "Summon a sacred Eoran bed to provide sanctuary and soothe the wounded. \
 	You may only maintain a limited amount of beds at a time depending on miracle skill."
-	mechanics_desc = "Summons a 50-integrity flower bed. The caster may maintain 1 bed, 2 at Holy skill 4+, or 3 at skill 5+; summoning past the limit removes the oldest. Every 10 seconds, a registered occupant unable to stand receives an 11-second healing effect that ticks once per second for 0.5: it heals wounds, brute, fire, toxin, and brain loss; it also heals blood to BLOOD_VOLUME_OKAY and oxygen loss only while bleed rate is at most 1. The healing amount has no Holy-skill scaling."
 	button_icon_state = "eorabed"
 	spell_color = "#b74ae2"
 	invocations = list("Eora, grant us respite!")

@@ -19,8 +19,4 @@
 	if(!mind)
 		return FALSE
 
-	for(var/obj/effect/proc_holder/spell/S in mind.spell_list)
-		if(istype(S, /obj/effect/proc_holder/spell/self/axedance))
-			return TRUE
-
-	return FALSE
+	return mind.has_spell(/datum/action/cooldown/spell/axedance)

@@ -168,7 +168,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 
 	// language comma detection.
 	var/datum/language/message_language = get_message_language(message)
-	if(findtext(message, ",y", 1, 3) == 1 || findtext(message, ",mst", 1, 5) == 1) // TA EDIT
+	if(findtext(message, ",mst", 1, 5) == 1) // TA EDIT P.S. какого то хуя префикс ,y не работал. Переписал. Хз зачем это сделали
 		message_language = null // TA EDIT
 	if(message_language)
 		// No, you cannot speak in xenocommon just because you know the key
@@ -414,7 +414,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 				S.verb_say = "shrieks in terror"
 				S.verb_exclaim = "shrieks in terror"
 				S.verb_yell = "shrieks in terror"
-				S.say(message, spans = list("info", "reallybig"))
+				S.say(message, spans = list("info", "reallybig"), sanitize = FALSE)
 				S.verb_say = initial(S.verb_say)
 				S.verb_exclaim = initial(S.verb_exclaim)
 				S.verb_yell = initial(S.verb_yell)

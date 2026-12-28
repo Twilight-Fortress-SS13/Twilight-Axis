@@ -10,7 +10,7 @@
 	allowed_patrons = ALL_DIVINE_PATRONS
 	allowed_sexes = list(MALE, FEMALE)
 	outfit = /datum/outfit/job/roguetown/monk
-	tutorial = "Chores, some more chores- Even more chores.. Oh how the life of a humble acolyte is exhausting… You have faith, but even you know you gave up a life of adventure for that of the security in the Church. Assist the Bishop in their daily tasks, maybe today will be the day something interesting happens."
+	tutorial = "An emissary of their patron, an Acolyte is a highly-trained priest that upholds the ideals of the Ten, seeks those who have lost their way, and keeps the Church functional. Often considered the 'spiritual warrior' to complement the 'martial warriors' they share rank with; while they have less sway on the matters of security, they are trusted more highly on the matters of religion."
 
 	display_order = JDO_ACOLYTE
 	give_bank_account = TRUE
@@ -30,9 +30,28 @@
 		/datum/advclass/herald,
 	)
 
+/datum/job/roguetown/monk/after_spawn(mob/living/acolyte, mob/player, latejoin = TRUE)
+	. = ..()
+	if(ishuman(acolyte))
+		var/mob/living/carbon/human/H = acolyte
+		var/prev_real_name = H.real_name
+		var/prev_name = H.name
+		var/honorary = "Brother"
+		if(H.titles_pref == TITLES_F)
+			honorary = "Sister"
+		if(findtextEx(H.real_name, "[honorary] ") == 0)
+			H.real_name = "[honorary] [prev_real_name]"
+			H.name = "[honorary] [prev_name]"
+
+		for(var/X in peopleknowme)
+			for(var/datum/mind/MF in get_minds(X))
+				if(MF.known_people)
+					MF.known_people -= prev_real_name
+					H.mind.person_knows_me(MF)
+
 /datum/advclass/acolyte
 	name = "Acolyte"
-	tutorial = "Chores, some more chores- Even more chores.. Oh how the life of a humble acolyte is exhausting… You have faith, but even you know you gave up a life of adventure for that of the security in the Church. Assist the Bishop in their daily tasks, maybe today will be the day something interesting happens."
+	tutorial = "An emissary of their patron, an Acolyte is a highly-trained priest that upholds the ideals of the Ten, seeks those who have lost their way, and keeps the Church functional. Often considered the 'spiritual warrior' to complement the 'martial warriors' they share rank with; while they have less sway on the matters of security, they are trusted more highly on the matters of religion."
 	outfit = /datum/outfit/job/roguetown/monk/basic
 	subclass_choices = list(/datum/class_choice/ta_acolyte_undivided_style, /datum/class_choice/ta_acolyte_necra_tool, /datum/class_choice/ta_acolyte_eora_robe, /datum/class_choice/ta_acolyte_xylix_instrument, /datum/class_choice/ta_acolyte_noc_style) // TA EDIT
 	subclass_languages = list(/datum/language/grenzelhoftian)
@@ -149,7 +168,7 @@
 			armor = /obj/item/clothing/suit/roguetown/shirt/robe/astrata
 	// -- End of section for god specific bonuses --
 	if(H.mind)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast) // TA EDIT - ORIGINAL: H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)	//Starts off maxed out.
 	if(H.mind)
@@ -270,7 +289,7 @@
 	H.cmode_music = sound("sound/music/cmode/church/combat_acolyte.ogg") // TA EDIT
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast) // TA EDIT - ORIGINAL: H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	ADD_TRAIT(H, TRAIT_INK_AFFINITY, ROUNDSTART_TRAIT)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)

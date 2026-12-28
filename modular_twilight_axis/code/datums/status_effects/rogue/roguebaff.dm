@@ -301,3 +301,111 @@
 /datum/status_effect/buff/starsugar/nextmove_modifier()
 	return 0.7
 //***************************************************//
+
+/obj/effect/proc_holder/spell/self/grenzel_discipline
+	source_aspect = /datum/magic_aspect/pseudo/grenzel/doppelsoldner
+	name = "Discipline"
+	desc = "Enter a defensive stance, cracking at enemies' tricks with each attack parried. You know more and more about every 5 strikes, and in the end, it grants you the tempo, your opponent cannot match.\n\
+	On first level gain +1 PER and +1 INT\n\
+	On second level also gain +2 STR, +1 WIL and +1 INT\n\
+	Third level grants you Tempo 2 and Combat Awareness. If you have later already, it's replaced with +1 INT bonus.\n\
+	<b>Effect ends on exhaustion or knockdown</b>."
+	overlay_state = "haste"
+	recharge_time = 2 MINUTES
+	ignore_cockblock = TRUE
+	invocations = list("Bereit!")
+	invocation_type = "shout"
+	sound = 'sound/magic/haste.ogg'
+
+/obj/effect/proc_holder/spell/self/grenzel_discipline/cast(mob/living/user)
+	if(user.has_status_effect(/datum/status_effect/buff/grenzel_discipline))
+		user.remove_status_effect(/datum/status_effect/buff/grenzel_discipline)
+	user.apply_status_effect(/datum/status_effect/buff/grenzel_discipline)
+	return TRUE
+
+/atom/movable/screen/alert/status_effect/buff/grenzel_discipline
+	name = "Discipline"
+	desc = "They're attacking, and my discipline helps me figure out their tricks."
+	icon_state = "buff"
+
+/datum/status_effect/buff/grenzel_discipline
+	id = "grenzel_discipline"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/grenzel_discipline
+	duration = 60 SECONDS
+	var/stacks = 0
+	var/curr_lvl = 0
+
+/datum/status_effect/buff/grenzel_discipline/on_apply()
+	. = ..()
+	RegisterSignal(owner,COMSIG_MOB_SUCCESFUL_PARRY, PROC_REF(do_stacks))
+	RegisterSignal(owner, COMSIG_LIVING_STATUS_STUN, PROC_REF(cancel_on_incapacitation))
+	RegisterSignal(owner, COMSIG_LIVING_STATUS_KNOCKDOWN, PROC_REF(cancel_on_incapacitation))
+
+//Shameless copypaste from Zeybek. Thx!
+/datum/status_effect/buff/grenzel_discipline/proc/cancel_on_incapacitation(mob/living/source, amount, updating, ignore)
+	SIGNAL_HANDLER
+	if(!amount || ignore)
+		return
+	if(!owner)
+		return
+	if(owner.stamina >= owner.max_stamina && !owner.IsKnockdown() && !owner.IsStun())
+		return
+	to_chat(owner, span_warning("Das ist unmöglich..!"))
+	qdel(src)
+
+/datum/status_effect/buff/grenzel_discipline/on_remove()
+	. = ..()
+	var/mob/living/carbon/human/H = owner
+	if(curr_lvl >= 1)
+		H.change_stat(STATKEY_PER, -1)
+		H.change_stat(STATKEY_INT, -1)
+
+	if(curr_lvl >= 2)
+		H.change_stat(STATKEY_STR, -2)
+		H.change_stat(STATKEY_WIL, -1)
+		H.change_stat(STATKEY_INT, -1)
+
+	if(curr_lvl == 3)
+		REMOVE_TRAIT(H, TRAIT_COMBAT_AWARE, STATUS_EFFECT_TRAIT)
+		if(HAS_TRAIT(H, TRAIT_COMBAT_AWARE))
+			H.change_stat(STATKEY_INT, -1)
+		H.tempo_attackers = list()
+		if(H.has_status_effect(/datum/status_effect/buff/tempo_two))
+			H.remove_status_effect(/datum/status_effect/buff/tempo_two)
+
+	stacks = 0
+	curr_lvl = 0 //Just in case
+
+/datum/status_effect/buff/grenzel_discipline/proc/do_stacks(mob/living/target)
+	SIGNAL_HANDLER
+	var/mob/living/carbon/human/H = owner
+	if(target.stat != DEAD)
+		stacks += 1
+		if(stacks == 5)
+			curr_lvl += 1
+			H.change_stat(STATKEY_PER, 1)
+			H.change_stat(STATKEY_INT, 1)
+			to_chat(H, span_notice("<i>Ich sehe es...</i>"))
+			H.balloon_alert(H,"I see it...")
+			duration += 15
+		if(stacks == 10)
+			curr_lvl += 1
+			H.change_stat(STATKEY_STR, 2)
+			H.change_stat(STATKEY_WIL, 1)
+			H.change_stat(STATKEY_INT, 1)
+			duration += 15
+			to_chat(H, span_notice("<i>Eine Chance!</i>"))
+			H.balloon_alert(H,"A chance!")
+		if(stacks == 15)
+			curr_lvl += 1
+			if(HAS_TRAIT(H, TRAIT_COMBAT_AWARE))
+				H.change_stat(STATKEY_INT, 1)
+			else
+				ADD_TRAIT(H, TRAIT_COMBAT_AWARE, STATUS_EFFECT_TRAIT)
+			to_chat(H, span_userdanger("Das war's."))
+			H.balloon_alert(H,"They're done.")
+			H.tempo_attackers = list(1,2,3) //FOR GOD'S SAKE I HOPE IT WON'T BRAKE ANYTHING
+			H.apply_status_effect(/datum/status_effect/buff/tempo_two, 30 SECONDS)
+			duration += 15
+	else
+		return //sosiTM - no stacking on dead bodies!

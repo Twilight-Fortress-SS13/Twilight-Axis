@@ -573,9 +573,9 @@
 	color = "#772C48"
 	quality = DRINK_GOOD
 
-//Avar boozes
+//Aavnr boozes
 
-/datum/reagent/consumable/ethanol/avarmead
+/datum/reagent/consumable/ethanol/aavnrmead
 	drink_type = DRINKTYPE_MEAD
 	name = "Zögiin bal"
 	boozepwr = 30
@@ -583,7 +583,7 @@
 	color = "#e0a400"
 	quality = DRINK_GOOD
 
-/datum/reagent/consumable/ethanol/avarrice
+/datum/reagent/consumable/ethanol/aavnrrice
 	drink_type = DRINKTYPE_RICEWINE
 	name = "Makkolir"
 	boozepwr = 30
@@ -591,7 +591,7 @@
 	color = "#ddcbc9"
 	quality = DRINK_GOOD
 
-/datum/reagent/consumable/ethanol/saigamilk //No way, kumys from avar!!!
+/datum/reagent/consumable/ethanol/saigamilk //No way, kumys from aavnr!!!
 	name = "Bökhiin Arkhi"
 	boozepwr = 15
 	taste_description = "bubbly saltiness with a sour aftertaste"
@@ -872,4 +872,4 @@
 	mix_sound = 'sound/items/fillbottle.ogg'
 	id = /datum/reagent/consumable/ethanol/xylix_spice
 	results = list(/datum/reagent/consumable/ethanol/xylix_spice = 2)
-	required_reagents = list(/datum/reagent/consumable/juice/orange = 1, /datum/reagent/consumable/ethanol/sazdistal = 1, /datum/reagent/consumable/allspice = 1)
+	required_reagents = list(/datum/reagent/consumable/juice/orange = 1, /datum/reagent/consumable/ethanol/sazdistal = 1, /datum/reagent/allspice = 1)

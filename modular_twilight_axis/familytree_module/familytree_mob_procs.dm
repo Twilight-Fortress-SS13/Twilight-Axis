@@ -436,15 +436,8 @@
 					return JOB_UNAVAILABLE_SLOTFULL
 		else
 			return JOB_UNAVAILABLE_SLOTFULL
-	if(length(job.vice_restrictions) || length(job.virtue_restrictions))
-		var/has_restricted_virtue = (job_prefs.virtue?.type in job.virtue_restrictions) || (job_prefs.virtuetwo?.type in job.virtue_restrictions)
-		var/has_restricted_vice = FALSE
-		for(var/datum/charflaw/cf in job_prefs.charflaws)
-			if(cf.type in job.vice_restrictions)
-				has_restricted_vice = TRUE
-				break
-		if(has_restricted_virtue || has_restricted_vice)
-			return JOB_UNAVAILABLE_VIRTUESVICE
+	if(length(job.get_virtue_vice_restrictions(job_prefs)))
+		return JOB_UNAVAILABLE_VIRTUESVICE
 	if(latejoin && !job.special_check_latejoin(client))
 		return JOB_UNAVAILABLE_GENERIC
 	return JOB_AVAILABLE
