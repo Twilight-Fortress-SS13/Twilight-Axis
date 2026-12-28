@@ -350,6 +350,10 @@
 	var/namechoice = input(user, "Input a new name", "Rename Object")
 	var/descchoice = input(user, "Input a new description", "Describe Object")
 	if(namechoice)
+		namechoice = trim(copytext_char(sanitize(namechoice), 1, MAX_NAME_LEN))
+	if(descchoice)
+		descchoice = trim(copytext_char(sanitize(descchoice), 1, MAX_MESSAGE_LEN))
+	if(namechoice)
 		name = namechoice
 		choicename = TRUE
 	if(descchoice)

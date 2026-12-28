@@ -41,13 +41,15 @@
 	if(speaking && message)
 		var/mob/living/carbon/human/wearer = loc
 		wearer.playsound_local(wearer, 'sound/vo/mobs/rat/rat_life.ogg', 50, TRUE)
-		say(message, language = message_language)
+		say(message, language = message_language, sanitize = FALSE)
 	voicecolor_override = null
 
 /obj/item/speakerinq/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null)
 	if(!can_speak())
 		return
-	if(message == "" || !message)
+	if(sanitize)
+		message = trim(copytext_char(sanitize(message), 1, MAX_MESSAGE_LEN))
+	if(!message || message == "")
 		return
 	spans |= speech_span
 	if(!language)
@@ -97,4 +99,3 @@
 	else
 		icon_state = "[initial(icon_state)]"
 	update_icon()
-

@@ -265,7 +265,7 @@
 
 	switch(type)
 		if("Say")
-			selected.say(msg)
+			selected.say(msg, sanitize = FALSE) // parse_admin_spans() already formats admin markup
 		if("Me")
 			selected.visible_message("<b>[selected]</b> [msg]")
 		if("Direct")

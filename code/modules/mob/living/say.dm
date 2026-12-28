@@ -414,7 +414,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 				S.verb_say = "shrieks in terror"
 				S.verb_exclaim = "shrieks in terror"
 				S.verb_yell = "shrieks in terror"
-				S.say(message, spans = list("info", "reallybig"))
+				S.say(message, spans = list("info", "reallybig"), sanitize = FALSE)
 				S.verb_say = initial(S.verb_say)
 				S.verb_exclaim = initial(S.verb_exclaim)
 				S.verb_yell = initial(S.verb_yell)
