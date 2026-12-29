@@ -451,11 +451,8 @@
 					temporary_unstoppable_movement = TRUE
 					ENABLE_BITFIELD(movement_type, UNSTOPPABLE)
 				M.playsound_local(T, "whiz", 100, FALSE, pressure_affected = FALSE)
-				// TA EDIT START
-				// A bow arrow passing over a bystander has not landed a close-range hit.
-				if(istype(fired_from, /obj/item/gun/ballistic/revolver/grenadelauncher/bow))
-					return TRUE
-				// TA EDIT END
+				if(istype(fired_from, /obj/item/gun/ballistic/revolver/grenadelauncher/bow)) // TA EDIT START
+					return TRUE // TA EDIT END
 				return process_hit(T, qdel_self=2, hit_something=TRUE)
 		return process_hit(T, select_target(T, A))
 	else
