@@ -77,7 +77,7 @@
 
 /obj/effect/temp_visual/abyssor_trident_hit
 	icon = 'icons/effects/effects.dmi'
-	icon_state = "splash"
+	icon_state = "extinguish"
 	layer = ABOVE_MOB_LAYER
 	duration = 0.6 SECONDS
 	alpha = 220

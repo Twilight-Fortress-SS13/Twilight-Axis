@@ -10,6 +10,7 @@
 	var/last_induced_ambush_time = 0 // Time between now and the previous ambush triggered by horn
 	var/list/faction_weights = list()
 	var/list/notorious_faction_weights = list()
+	var/list/infamous_faction_weights = list()
 	var/tp_budget_multiplier = 1.0
 	var/delivery_reward_multiplier = 1.0
 	var/payout_multiplier = 1.0
@@ -21,6 +22,7 @@
 	var/kill_target_floor = 2
 	var/evergreen_target = 0
 	var/notorious_target = 0
+	var/infamous_target = 0
 	// Mammons the region have stolen, for recovery
 	var/banditry_hoard = 0
 	var/datum/weakref/active_hoard_recovery_ref
@@ -43,7 +45,9 @@
 	_payout_multiplier = null,
 	_blockade_travel_fee = null,
 	_notorious_target = null,
-	_notorious_faction_weights = null
+	_notorious_faction_weights = null, // TA EDIT START
+	_infamous_target = null,
+	_infamous_faction_weights = null // TA EDIT END
 )
 	. = ..()
 
@@ -86,7 +90,8 @@
 			QUEST_COURIER,
 			QUEST_RETRIEVAL,
 			QUEST_RECOVERY,
-			QUEST_NOTORIOUS_BOUNTY
+			QUEST_NOTORIOUS_BOUNTY, // TA EDIT
+			QUEST_INFAMOUS_BOUNTY // TA EDIT
 		)
 	if(!isnull(_kill_target_floor))
 		kill_target_floor = _kill_target_floor
@@ -96,6 +101,10 @@
 		notorious_target = _notorious_target
 	if(!isnull(_notorious_faction_weights))
 		notorious_faction_weights = _notorious_faction_weights
+	if(!isnull(_infamous_target)) // TA EDIT START
+		infamous_target = _infamous_target
+	if(!isnull(_infamous_faction_weights))
+		infamous_faction_weights = _infamous_faction_weights // TA EDIT END
 
 /datum/threat_region/proc/has_active_blockade()
 	for(var/datum/blockade/B as anything in GLOB.active_blockades)

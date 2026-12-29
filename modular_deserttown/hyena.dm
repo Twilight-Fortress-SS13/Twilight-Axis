@@ -46,7 +46,7 @@
 	name = "remains"
 	gender = PLURAL
 	icon_state = "bones"
-//	icon = 'icons/roguetown/mob/monster/vol.dmi'
+	icon = 'modular_deserttown/icons/Hyena.dmi'
 
 /mob/living/simple_animal/hostile/retaliate/rogue/hyena/Initialize()
 	. = ..()

@@ -23,6 +23,7 @@
 /obj/item/magic_icicle
 	name = "magic icicle"
 	desc = "Sharp and unnaturally cold."
+	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "flight"
 	force = 10
 	throwforce = 20

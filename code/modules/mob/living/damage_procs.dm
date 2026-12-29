@@ -16,6 +16,12 @@
 	if(signal_result & COMPONENT_DAMAGE_HANDLED)
 		return 0
 
+	// TA ADDITION START
+	var/second_signal_result = SEND_SIGNAL(src, COMSIG_MOB_APPLY_DAMGE_BLOCKED, damage, damagetype, def_zone, blocked)
+	if(second_signal_result & COMPONENT_DAMAGE_HANDLED_NOTBLOCKED)
+		return 0
+	// TA ADDITION END
+
 	var/hit_percent = 1
 	damage = max(damage-blocked,0)
 //	var/hit_percent = (100-blocked)/100

@@ -75,6 +75,9 @@
 			user.log_talk(input_text, LOG_GAME, tag="CROWN GARRISON SCOM")
 		else
 			user.log_talk(input_text, LOG_GAME, tag="CROWN SCOM") // TA EDIT END
+		input_text = trim(copytext_char(sanitize(input_text), 1, MAX_MESSAGE_LEN))
+		if(!input_text)
+			return
 		if(length(input_text) > 100)
 			input_text = "<small>[input_text]</small>"
 		if(!garrisonline)
@@ -122,13 +125,15 @@
 		voicecolor_override = tcolor
 	if(speaking && message)
 		playsound(loc, messagereceivedsound, 100, TRUE, -1)
-		say(message, language = message_language)
+		say(message, language = message_language, sanitize = FALSE)
 	voicecolor_override = null
 
 /obj/item/clothing/head/roguetown/crown/serpcrown/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null)
 	if(!can_speak())
 		return
-	if(message == "" || !message)
+	if(sanitize)
+		message = trim(copytext_char(sanitize(message), 1, MAX_MESSAGE_LEN))
+	if(!message || message == "")
 		return
 	spans |= speech_span
 	if(!language)

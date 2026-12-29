@@ -130,17 +130,6 @@
 	appearance_flags = PLANE_MASTER
 	blend_mode = BLEND_OVERLAY
 
-/atom/movable/screen/plane_master/indoor_mask
-	plane = INDOOR_PLANE
-	mouse_opacity = 0
-	render_target = "*rainzone"
-	appearance_flags = PLANE_MASTER
-
-/atom/movable/screen/plane_master/weather
-	plane = WEATHER_PLANE
-	mouse_opacity = 0
-	appearance_flags = PLANE_MASTER
-
 /atom/movable/screen/plane_master/game_world_fov_hidden
 	name = "game world fov hidden plane master"
 	plane = GAME_PLANE_FOV_HIDDEN
@@ -300,7 +289,7 @@
 	blend_mode = BLEND_MULTIPLY
 	//render_relay_plane = null //Used as alpha filter for weather_effect fullscreen
 
-/atom/movable/screen/plane_master/weather_overlay/Initialize(mapload)
+/atom/movable/screen/plane_master/weather_overlay/Initialize(mapload) // TA EDIT START
 	. = ..()
 	// Pure converter stage - nothing is drawn on this plane anymore: it grabs the packed
 	// sunlight mask and turns its G channel (weather gate) into the alpha mask the
@@ -312,29 +301,41 @@
 			0, 0, 0, 1,
 			0, 0, 0, 0,
 			0, 0, 0, 0)),
-	)
-
+	) // TA EDIT END
 //Contains the weather effect itself
 /atom/movable/screen/plane_master/weather_effect
 	name = "weather effect plane master"
+	screen_loc = "WEST,SOUTH" // TA EDIT
 	plane = WEATHER_EFFECT_PLANE
 	blend_mode = BLEND_OVERLAY
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	screen_loc = "CENTER-2:-16, CENTER"
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT // TA EDIT
 	//render_relay_plane = RENDER_PLANE_GAME
-	var/obj/weather_effect/weather_visual
 
 /atom/movable/screen/plane_master/weather_effect/Initialize(mapload)
 	. = ..()
-	filters += filter(type="alpha", render_source=WEATHER_RENDER_TARGET)
-	weather_visual = new /obj/weather_effect()
-	vis_contents = list(weather_visual)
-	SSParticleWeather.registerWeatherEffect(weather_visual)
+	//filters += filter(type="alpha", render_source=WEATHER_RENDER_TARGET)
+	SSoutdoor_effects.weather_planes_need_vis |= src
+	SSweather.weather_planes += src
+	update_masks()
 
 /atom/movable/screen/plane_master/weather_effect/Destroy()
-	SSParticleWeather.unregisterWeatherEffect(weather_visual)
-	QDEL_NULL(weather_visual)
-	return ..()
+	SSoutdoor_effects.weather_planes_need_vis -= src // TA EDIT START
+	SSweather.weather_planes -= src
+	return ..() // TA EDIT END
+
+/atom/movable/screen/plane_master/weather_effect/proc/update_masks()
+	screen_loc = (SSweather.weather_visual?.active && SSweather.runningWeather?.parallax_weather) ? "CENTER-2:-16, CENTER" : initial(screen_loc) // TA EDIT
+	if(SSweather.fog_visual?.active || (SSweather.weather_visual?.active && SSweather.runningWeather?.ta_climate_fog_masks)) // TA EDIT
+		filters = list(
+			filter(type = "alpha", render_source = WEATHER_RENDER_TARGET),
+			filter(type = "alpha", render_source = O_LIGHTING_VISUAL_RENDER_TARGET, flags = MASK_INVERSE),
+			filter(type = "alpha", render_source = FOG_RENDER_TARGET, flags = MASK_INVERSE),
+		)
+	else if(SSweather.weather_visual?.active)
+		filters = list(filter(type = "alpha", render_source = WEATHER_RENDER_TARGET))
+	else
+		filters = list()
+
 /* Our sunlight planemaster mashes all of our sunlight overlays together into one				*/
 /* The fullscreen then grabs the plane_master with a layer filter, and colours it				*/
 /* We do this so the sunlight fullscreen acts as a big lighting object, in our lighting plane */
@@ -348,8 +349,8 @@
 
 /atom/movable/screen/fullscreen/lighting_backdrop/sunlight/Initialize(mapload)
 	. = ..()
-	filters += filter(type="layer", render_source=SUNLIGHT_WHITENED_RENDER_TARGET)
-	filters += GAUSSIAN_BLUR(SUNLIGHT_MASK_BLUR_SIZE)
+	filters += filter(type="layer", render_source=SUNLIGHT_WHITENED_RENDER_TARGET) // TA EDIT
+	filters += GAUSSIAN_BLUR(SUNLIGHT_MASK_BLUR_SIZE) // TA EDIT
 	SSoutdoor_effects.sunlighting_planes |= src
 	color = SSoutdoor_effects.last_color
 	SSoutdoor_effects.transition_sunlight_color(src)
@@ -366,7 +367,7 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	render_target = SUNLIGHTING_RENDER_TARGET
 
-/atom/movable/screen/plane_master/sunlight/Initialize(mapload)
+/atom/movable/screen/plane_master/sunlight/Initialize(mapload) // TA EDIT START
 	. = ..()
 
 //Whitening stage: flattens the packed mask (yellow/red = sun) into a plain white mask.
@@ -450,4 +451,4 @@
 /atom/movable/screen/plane_master/lobby_menu
 	name = "lobby menu plane master"
 	plane = LOBBY_MENU_PLANE
-	appearance_flags = PLANE_MASTER
+	appearance_flags = PLANE_MASTER // TA EDIT END
