@@ -141,15 +141,9 @@
 				owner.change_stat(STATKEY_CON, -EXORCIST_ASPYRANT_BONUS)
 				owner.change_stat(STATKEY_WIL, -EXORCIST_ASPYRANT_BONUS)
 			
-/datum/component/trophy_hunter/proc/get_armor_bonus_for_zone(def_zone, d_type)
-	var/list/valid_damage_types = list("blunt", "slash", "stab", "pierce")
-	if(!(d_type in valid_damage_types))
-		return 0
-
-	var/datum/trophy_effect/E = applied_effects[TROPHY_GROUP_ARMOR]
-	if(!E)
-		return 0
-
-	return E.value
+/datum/component/trophy_hunter/proc/get_armor_effect(d_type)
+	var/datum/trophy_effect/armor/E = applied_effects[TROPHY_GROUP_ARMOR]
+	if(E && (d_type in E.damage_types))
+		return E
 
 #undef EXORCIST_ASPYRANT_BONUS

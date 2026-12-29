@@ -23,7 +23,12 @@
 	var/obj/item/clothing/used
 	var/protection = 0
 	var/dr_armor_present = FALSE
+	var/datum/trophy_effect/armor/trophy = get_trophy_armor_effect(d_type) // Twilight Axis EDIT - throphy system
 	var/intdamage = damage
+	// Twilight Axis EDIT start - throphy system
+	if(trophy)
+		intdamage *= trophy.wear_multiplier
+	// Twilight Axis EDIT end - throphy system
 	// Only melee weapon should be able to cash in on Exposed / Vulnerable
 	var/consume_debuff = !no_debuff && !istype(used_weapon, /obj/projectile)
 
@@ -36,7 +41,7 @@
 
 		if(used)
 			protection = used.armor.getRating(d_type)
-			protection += get_trophy_armor_bonus_for_zone(def_zone, d_type)
+			protection += trophy?.value
 			if(!blade_dulling)
 				blade_dulling = BCLASS_BLUNT
 			if(used.blocksound)
@@ -47,14 +52,14 @@
 			if(d_type != "piercing")
 				if(armor_penetration >= protection)
 					consume_debuff = FALSE
-					intdamage = damage * (1 - (pen_info * PEN_PASSTHROUGH_RATIO))
+					intdamage *= 1 - (pen_info * PEN_PASSTHROUGH_RATIO)
 			else
 				if(armor_penetration == protection)
 					consume_debuff = FALSE
-					intdamage = damage * PEN_PASSTHROUGH_PROJ_EQUAL
+					intdamage *= PEN_PASSTHROUGH_PROJ_EQUAL
 				if(armor_penetration > protection)
 					consume_debuff = FALSE
-					intdamage = damage * PEN_PASSTHROUGH_PROJ_MORE
+					intdamage *= PEN_PASSTHROUGH_PROJ_MORE
 
 			if(intdamfactor != 1)
 				intdamage *= intdamfactor
@@ -98,7 +103,7 @@
 				if(!best_layer || layers[C] > protection)
 					protection = layers[C]
 					best_layer = C
-			protection += get_trophy_armor_bonus_for_zone(def_zone, d_type)
+			protection += trophy?.value
 			// DR tier formula: damage * 1 / (1 + 0.2 * tier)
 			if(protection > 0) //TA EDIT START
 				if(d_type in ARMOR_DR_PIERCE_TYPES)
