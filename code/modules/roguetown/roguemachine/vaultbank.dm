@@ -286,6 +286,11 @@
 		drill(src)
 
 /obj/structure/roguemachine/vaultbank/attackby(obj/item/I, mob/living/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT START
+		return
+	if(I.matthios_counterfeit)
+		matthios_reject_coin(I, user)
+		return // TA EDIT END
 	. = ..()
 	var/datum/fund/F = get_linked_fund()
 	if(!F)

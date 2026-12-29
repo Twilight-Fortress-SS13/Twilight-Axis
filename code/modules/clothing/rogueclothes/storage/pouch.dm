@@ -68,7 +68,7 @@
 	// First, try to find existing coin stacks of the same type that aren't full
 	for(var/obj/item/roguecoin/pouch_coin in storage_comp.contents())
 		// Skip if not the same type of coin
-		if(pouch_coin.base_type != target_coin.base_type)
+		if(!pouch_coin.can_merge_coin(target_coin)) // TA EDIT
 			continue
 
 		// Skip if this stack is already full
@@ -87,6 +87,7 @@
 
 	while(coins_to_collect > 0) // If we still have coins to collect, try to create new stacks in the pouch
 		var/obj/item/roguecoin/new_coin = new target_coin.type() // Create a new coin stack to insert into the pouch
+		new_coin.inherit_matthios_contraband(target_coin) // TA EDIT
 		var/coins_for_new_stack = min(coins_to_collect, 20)
 		new_coin.set_quantity(coins_for_new_stack)
 		new_coin.heads_tails = target_coin.heads_tails

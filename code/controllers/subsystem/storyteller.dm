@@ -740,6 +740,8 @@ SUBSYSTEM_DEF(gamemode)
 		update_bandits_slots(active_players) // TA EDIT
 //TA EDIT END
 
+	matthios_revolution_open(active_players) // TA EDIT
+
 	update_pop_scaling()
 
 /datum/controller/subsystem/gamemode/proc/update_pop_scaling()

@@ -43,6 +43,10 @@
 /atom/movable/proc/get_real_price()
 	if (special_item)
 		return 0
+	if(isobj(src)) // TA EDIT START
+		var/obj/O = src
+		if(O.matthios_contraband)
+			return 0 // TA EDIT END
 	if(isitem(src))
 		var/obj/item/as_item = src
 		if(as_item.item_quality == ITEM_QUALITY_GIFT)

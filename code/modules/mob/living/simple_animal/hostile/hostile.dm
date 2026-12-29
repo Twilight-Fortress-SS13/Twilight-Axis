@@ -43,7 +43,7 @@
 		target = null
 
 /mob/living/simple_animal/hostile/proc/AttackingTarget()
-	if(target == src)
+	if(target == src || matthios_contract_neutral_target(src, target)) // TA EDIT
 		return FALSE
 	if(SEND_SIGNAL(src, COMSIG_HOSTILE_PRE_ATTACKINGTARGET, target) & COMPONENT_HOSTILE_NO_PREATTACK)
 		return FALSE //but more importantly return before attack_animal called
@@ -70,7 +70,7 @@
 					return TRUE
 
 /mob/living/simple_animal/hostile/proc/OpenFire(atom/A)
-	if(binded)
+	if(binded || matthios_contract_neutral_target(src, A)) // TA EDIT
 		return FALSE
 	if(CheckFriendlyFire(A))
 		return
@@ -91,7 +91,7 @@
 /mob/living/simple_animal/hostile/proc/Shoot(atom/targeted_atom, turf/locked_turf)
 	if(QDELETED(src) || !loc)
 		return
-	if( QDELETED(targeted_atom) || targeted_atom == loc || targeted_atom == src )
+	if(QDELETED(targeted_atom) || targeted_atom == loc || targeted_atom == src || matthios_contract_neutral_target(src, targeted_atom)) // TA EDIT
 		return
 	var/turf/startloc = get_turf(src)
 	if(casingtype)

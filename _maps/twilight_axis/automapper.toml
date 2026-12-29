@@ -71,3 +71,15 @@ map_files = ["jagged_jaw_inq_fix.dmm"]
 directory = "_maps/twilight_axis/templates/jagged_jaw/jagged_jaw_inq_fix/"
 required_map = "jagged_jaw.dmm"
 coordinates = [61, 171, 2]
+
+[templates.matthios_dun_world]
+map_files = ["dun_world_idol.dmm"]
+directory = "_maps/twilight_axis/templates/matthios/"
+required_map = "dun_world.dmm"
+coordinates = [85, 37, 1]
+
+[templates.matthios_pilgrim]
+map_files = ["pilgrim_idol.dmm"]
+directory = "_maps/twilight_axis/templates/matthios/"
+required_map = "jagged_jaw.dmm"
+coordinates = [157, 41, 2]

@@ -273,7 +273,7 @@ have ways of interacting with a specific atom and control it. They posses a blac
 		return FALSE
 
 	var/mob/living/living_pawn = pawn
-	if(final_target == living_pawn)
+	if(final_target == living_pawn || matthios_contract_neutral_target(living_pawn, final_target)) // TA EDIT
 		return FALSE
 	if(nextmove && living_pawn.next_move > world.time)
 		return FALSE

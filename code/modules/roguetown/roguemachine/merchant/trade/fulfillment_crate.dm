@@ -256,6 +256,10 @@
 		if(message)
 			say("No account found for [user]. Submit your fingers to a Meister for inspection.")
 		return
+	if(I.matthios_contraband || I.matthios_counterfeit) // TA EDIT START
+		if(message)
+			to_chat(user, span_warning("Капитан отказывается принимать этот товар."))
+		return // TA EDIT END
 	if(I.atc_sealed)
 		if(message)
 			to_chat(user, span_warning("[I] bears an ATC seal. Foreign captains won't buy ATC stock back."))

@@ -18,6 +18,8 @@
 	. += span_info("Money in your account is never taxed. The Crown takes its levies when you earn. Contract payouts and headeater deliveries are both levied.")
 
 /obj/structure/roguemachine/atm/attack_hand(mob/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	if(!ishuman(user))
 		return
 	var/mob/living/carbon/human/H = user
@@ -71,6 +73,11 @@
 */
 
 /obj/structure/roguemachine/atm/attackby(obj/item/P, mob/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT START
+		return
+	if(P.matthios_counterfeit)
+		matthios_reject_coin(P, user)
+		return // TA EDIT END
 	if(ishuman(user))
 		if(istype(P, /obj/item/roguecoin/aalloy))
 			return
@@ -175,6 +182,8 @@
 			drill(src)
 
 /obj/structure/roguemachine/atm/attack_right(mob/living/carbon/human/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	if(drilling)
 		to_chat(user,"<font color='yellow'>I begin dismounting the Crown from the meister...</font>" )
 		if(do_after(user, 30, src))

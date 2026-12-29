@@ -25,6 +25,8 @@
 	return out
 
 /obj/structure/roguemachine/atm/proc/open_meister_tgui(mob/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	var/datum/tgui/ui = SStgui.try_update_ui(user, src, null)
 	if(!ui)
 		ui = new(user, src, "MeisterPanel")
@@ -34,6 +36,8 @@
 	return GLOB.human_adjacent_state
 
 /obj/structure/roguemachine/atm/ui_interact(mob/user, datum/tgui/ui)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	SStgui.try_update_ui(user, src, ui)
 
 /obj/structure/roguemachine/atm/ui_static_data(mob/user)
@@ -208,6 +212,8 @@
 	return data
 
 /obj/structure/roguemachine/atm/ui_act(action, list/params)
+	if(matthios_reject_busy(usr)) // TA EDIT
+		return TRUE // TA EDIT
 	. = ..()
 	if(.)
 		return

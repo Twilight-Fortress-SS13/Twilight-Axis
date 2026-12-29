@@ -190,6 +190,9 @@
 /datum/crafting_recipe/proc/TurfCheck(mob/user, turf/T)
 	return TRUE
 
+/datum/crafting_recipe/proc/can_craft_by(mob/user) // TA EDIT
+	return TRUE // TA EDIT
+
 /atom/proc/SelectDiagDirection()
 	var/list/options = list("NORTHWEST", "SOUTHWEST", "SOUTHEAST", "NORTHEAST")
 	var/select = input(usr, "Please select a direction.", "", null) in options
@@ -216,6 +219,9 @@
 			break
 
 /datum/component/personal_crafting/proc/construct_item(mob/user, datum/crafting_recipe/R)
+	if(!R.can_craft_by(user)) // TA EDIT START
+		to_chat(user, span_warning("You cannot craft this recipe."))
+		return FALSE // TA EDIT END
 	if (HAS_TRAIT(user, TRAIT_CURSE_MALUM))
 		to_chat(user, span_warning("Your cursed hands tremble and fail to craft... Malum forbids it."))
 		return
@@ -286,6 +292,8 @@
 			var/time2use = 10
 			for(var/i = 1 to 100)
 				if(do_after(user, time2use, target = user))
+					if(!R.can_craft_by(user)) // TA EDIT
+						return FALSE // TA EDIT
 					contents = get_surroundings(user)
 					if(!check_contents(R, contents))
 						return FALSE
@@ -411,6 +419,9 @@
 									else
 										CI.apply_quality(user, R.skillcraft)
 							else
+								if((crafted_seals & ITEM_SEAL_MATTHIOS) && isobj(I)) // TA EDIT START
+									var/obj/O = I
+									O.mark_matthios_contraband() // TA EDIT END
 								log_construction(user, I)
 							I.add_fingerprint(user)
 					else
@@ -441,6 +452,9 @@
 									else
 										CI.apply_quality(user, R.skillcraft)
 							else
+								if((crafted_seals & ITEM_SEAL_MATTHIOS) && isobj(I)) // TA EDIT START
+									var/obj/O = I
+									O.mark_matthios_contraband() // TA EDIT END
 								log_construction(user, I)
 							I.add_fingerprint(user)
 					user.visible_message(span_notice("[user] [R.verbage] \a [R.name]!"), \
@@ -710,6 +724,8 @@
 
 		if(!R.always_availible && !(R.type in user?.mind?.learned_recipes)) //User doesn't actually know how to make this.
 			continue
+		if(!R.can_craft_by(user)) // TA EDIT
+			continue // TA EDIT
 		if(R.required_tech_node && !R.tech_unlocked)
 			continue
 		if(R.required_trait && !HAS_TRAIT(user, R.required_trait))
@@ -730,6 +746,8 @@
 			continue
 		if(!R.always_availible && !(R.type in user?.mind?.learned_recipes))
 			continue
+		if(!R.can_craft_by(user)) // TA EDIT
+			continue // TA EDIT
 		if(R.required_tech_node && !R.tech_unlocked)
 			continue
 		if(R.required_trait && !HAS_TRAIT(user, R.required_trait))

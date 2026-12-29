@@ -87,7 +87,13 @@
 
 	// The price traits gate ONLY the mammon value - category and quality are always shown.
 	var/value_line = "Value: Unknown"
-	if(HAS_TRAIT(user, TRAIT_SEEPRICES) || simpleton_price || isobserver(user))
+	if(matthios_counterfeit) // TA EDIT START
+		var/obj/item/roguecoin/C = src
+		if(istype(C) && !HAS_TRAIT(user, TRAIT_SEEPRICES) && !HAS_TRAIT(user, TRAIT_SEEPRICES_SHITTY) && !isobserver(user))
+			value_line = "Value: [C.counterfeit_face_value()] mammon"
+		else
+			value_line = "Value: 0 mammon"
+	else if(HAS_TRAIT(user, TRAIT_SEEPRICES) || simpleton_price || isobserver(user)) // TA EDIT END
 		var/appraised_value = appraise_price()
 		if(appraised_value > 0)
 			value_line = "Value: [appraised_value] mammon"

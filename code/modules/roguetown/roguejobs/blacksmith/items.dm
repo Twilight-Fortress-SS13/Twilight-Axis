@@ -115,6 +115,8 @@
 		. += span_info("Can be glazed with a dye brush to increase its value.")
 
 /obj/item/get_real_price()
+	if(matthios_contraband || matthios_counterfeit) // TA EDIT
+		return 0 // TA EDIT
 	. = ..()
 	if(glazed && glaze_bonus_pct > 0)
 		. = max(1, round(. * (1 + glaze_bonus_pct / 100)))

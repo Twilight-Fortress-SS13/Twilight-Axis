@@ -220,6 +220,8 @@
 	return TRUE
 
 /obj/item/reagent_containers/glass/mortar/proc/can_grind(obj/item/I)
+	if(I.matthios_contraband || I.matthios_counterfeit) // TA EDIT
+		return FALSE // TA EDIT
 	return find_recipe(I) || I.grind_results || I.juice_results
 
 ///Looks through all the alch grind recipes to find what it should create, returns the correct one.

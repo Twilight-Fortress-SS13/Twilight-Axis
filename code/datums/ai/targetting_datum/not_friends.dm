@@ -9,6 +9,8 @@
 /datum/targetting_datum/basic/not_friends/can_attack(mob/living/living_mob, atom/target, vision_range)
 	if(!target) // bail out on invalids
 		return FALSE
+	if(matthios_contract_neutral_target(living_mob, target)) // TA EDIT
+		return FALSE // TA EDIT
 	if(attack_closed_turf && isclosedturf(target))
 		return TRUE
 

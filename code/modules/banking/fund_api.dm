@@ -131,6 +131,7 @@
 	// Only a fraction skims toward debt - the rest visibly lands in the purse.
 	var/skim = mammon_round(min(amount * BANDITRY_DEBT_SKIM_RATE, banditry_debt))
 	banditry_debt -= skim
+	ta_econ_record("banditry", "drain", list("debt_skimmed" = skim)) // TA EDIT
 	GLOB.azure_round_stats[STATS_BANDITRY_DEBT_OUTSTANDING] = banditry_debt
 	if(skim > 0)
 		debt_legs += list(list(LEDGER_CROWN_BANDITRY_DEBT, skim, 0))

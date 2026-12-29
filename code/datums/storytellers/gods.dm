@@ -558,7 +558,10 @@
 		),
 		"Set 7" = list(
 			STATS_TAXES_EVADED = list("name" = "Taxes evaded:", "points" = 0.15, "capacity" = 70), //free market
-		)
+		), // TA EDIT START
+		"Set 8" = list(
+			STATS_MATTHIOS_BROTHERHOOD_DONATED = list("name" = "Brotherhood contributions:", "points" = 0.08, "capacity" = 70),
+		) // TA EDIT END
 	)
 
 #undef DIVINE_STORYTELLERS

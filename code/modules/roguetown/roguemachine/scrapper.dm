@@ -49,7 +49,7 @@
 	return capitalize(initial(A.name))
 
 /obj/structure/roguemachine/scrapper/proc/identify_material(obj/item/I)
-	if(!I)
+	if(!I || I.matthios_contraband || I.matthios_counterfeit) // TA EDIT
 		return null
 	if((I.type in material_prices) && material_enabled[I.type])
 		return I.type
@@ -74,6 +74,11 @@
 	. += span_info("Right-click it to offer everything underneath yourself at once.")
 
 /obj/structure/roguemachine/scrapper/attackby(obj/item/P, mob/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT START
+		return
+	if(P.matthios_counterfeit)
+		matthios_reject_coin(P, user)
+		return // TA EDIT END
 	if(istype(P, /obj/item/roguekey))
 		var/obj/item/roguekey/K = P
 		if(K.lockid in keycontrol)
@@ -138,6 +143,8 @@
 	try_recycle(P, user)
 
 /obj/structure/roguemachine/scrapper/attack_right(mob/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	if(!ishuman(user))
 		return ..()
 	var/turf/T = get_turf(user)
@@ -273,6 +280,8 @@
 	return GLOB.human_adjacent_state
 
 /obj/structure/roguemachine/scrapper/attack_hand(mob/living/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	. = ..()
 	if(.)
 		return
@@ -282,6 +291,8 @@
 	ui_interact(user)
 
 /obj/structure/roguemachine/scrapper/ui_interact(mob/user, datum/tgui/ui)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		playsound(loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
@@ -322,6 +333,8 @@
 	return data
 
 /obj/structure/roguemachine/scrapper/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(matthios_reject_busy(usr)) // TA EDIT
+		return TRUE // TA EDIT
 	. = ..()
 	if(.)
 		return

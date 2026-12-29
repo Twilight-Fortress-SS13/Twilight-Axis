@@ -23,6 +23,9 @@
 	SIGNAL_HANDLER
 	if(!isliving(attacker))
 		return
+	var/datum/quest/Q = quest_ref?.resolve() // TA EDIT START
+	var/mob/living/living_attacker = attacker
+	Q?.matthios_record_aggressor(living_attacker) // TA EDIT END
 	var/datum/weakref/W = WEAKREF(attacker)
 	let_go -= W
 	if(W in pursued_since)
@@ -30,6 +33,9 @@
 
 /datum/component/contract_soft_leash/proc/on_vet_target(mob/living/source, mob/living/target)
 	SIGNAL_HANDLER
+	var/datum/quest/Q = quest_ref?.resolve() // TA EDIT START
+	if(Q?.matthios_neutral_to(target))
+		return COMPONENT_AI_REFUSE_TARGET // TA EDIT END
 	var/datum/weakref/W = WEAKREF(target)
 	if(W in let_go)
 		return COMPONENT_AI_REFUSE_TARGET

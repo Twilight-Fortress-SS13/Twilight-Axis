@@ -62,6 +62,8 @@
 	return TRUE
 
 /obj/structure/roguemachine/mail/attack_hand(mob/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	if(user.mind && length(user.mind.manor_packages)) //TA EDIT START
 		var/mob/living/carbon/human/H = user
 		var/obj/item/manor_delivery/D = pick(user.mind.manor_packages)
@@ -157,6 +159,8 @@
 		. += span_info("Properly sign them. Include an INDEXER where needed. Stamp them for two additional Marques.")
 
 /obj/structure/roguemachine/mail/attack_right(mob/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	. = ..()
 	if(.)
 		return
@@ -190,6 +194,8 @@
 	return GLOB.human_adjacent_state
 
 /obj/structure/roguemachine/mail/ui_interact(mob/user, datum/tgui/ui)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "Hermes", "HERMES")
@@ -543,6 +549,8 @@
 	return (is_court_agent && is_hand) // TA EDIT END
 
 /obj/structure/roguemachine/mail/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(matthios_reject_busy(usr)) // TA EDIT
+		return TRUE // TA EDIT
 	if(..())
 		return TRUE
 	var/mob/user = usr
@@ -643,6 +651,11 @@
 #define INDEXER_MISTAKE_MIN 20 // minimum false positive chance roll for heresy. a reduced value is used for the antag checks. used to be 1
 
 /obj/structure/roguemachine/mail/attackby(obj/item/P, mob/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT START
+		return
+	if(P.matthios_counterfeit)
+		matthios_reject_coin(P, user)
+		return // TA EDIT END
 	if(istype(P, /obj/item/parcel/towner_caravan))
 		var/obj/item/parcel/towner_caravan/box = P
 		box.post_to_owner(src, user)
@@ -1315,6 +1328,8 @@
 	marquette.ui_interact(user)
 
 /obj/structure/roguemachine/mail/Topic(href, href_list)
+	if(matthios_reject_busy(usr)) // TA EDIT
+		return TRUE // TA EDIT
 	. = ..()
 
 	if(!usr || !usr.canUseTopic(src, BE_CLOSE))

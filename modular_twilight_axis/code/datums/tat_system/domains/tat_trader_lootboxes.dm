@@ -810,6 +810,8 @@ GLOBAL_LIST_INIT(tat_trader_lootbox_clothing_otava_pool, list(
 	return FALSE
 
 /obj/structure/roguemachine/vendor/mobile/folding/attack_right(mob/user)
+	if(matthios_reject_busy(user))
+		return
 	if(!user_has_control(user))
 		to_chat(user, span_warning("You need to unlock [src] or hold its key to fold it."))
 		return TRUE

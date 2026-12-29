@@ -61,6 +61,7 @@
 	out += chronicle_section_population()
 	out += chronicle_section_treasury()
 	out += chronicle_section_foreign_trade()
+	out += chronicle_section_caravan_routes() // TA EDIT
 	out += chronicle_section_merchant_ships()
 	out += chronicle_section_navigator_buckets()
 	out += chronicle_section_banking()
@@ -136,6 +137,14 @@
 	out += chronicle_kv("Peddler revenue", "[GLOB.azure_round_stats[STATS_PEDDLER_REVENUE]]")
 	out += "\n"
 	return jointext(out, "")
+
+/proc/chronicle_section_caravan_routes() // TA EDIT START
+	var/list/out = list()
+	out += chronicle_section_header("Caravan routes by trading day (returns)")
+	for(var/list/row as anything in matthios_trade_history_snapshot())
+		out += "\tDay [row["day"]] | [row["name"]] | Caravans: [row["caravans"]] | Monetized: [row["monetized_caravans"]] | Revenue: [row["revenue"]]m | Potential toll 10/20/30%: [row["potential_10"]]/[row["potential_20"]]/[row["potential_30"]]m | Toll paid: [row["paid"]]m\n"
+	out += "\n"
+	return jointext(out, "") // TA EDIT END
 
 /proc/chronicle_section_merchant_ships()
 	var/list/out = list()
@@ -370,11 +379,20 @@
 			STATS_MATERIAL_UNITS_OUT,
 			STATS_BOUNTY_TOTAL_CLAIMED,
 			STATS_SHRINE_VALUE,
+			STATS_MATTHIOS_BROTHERHOOD_DONATED,
+			STATS_MATTHIOS_RACKET_STARTED,
+			STATS_MATTHIOS_RACKET_FUNDED,
+			STATS_MATTHIOS_RACKET_CLEARED,
+			STATS_MATTHIOS_RACKET_CARAVANS,
+			STATS_MATTHIOS_RACKET_REVENUE,
+			STATS_MATTHIOS_RACKET_PAID,
+			STATS_MATTHIOS_BLOCKADE_REVENUE,
+			STATS_MATTHIOS_BLOCKADE_SETTLEMENTS,
 		))
 			counters[stat] = GLOB.azure_round_stats[stat] || 0
 
 		var/list/data = list(
-			"schema_version" = 1,
+			"schema_version" = 2,
 			"round_id" = "[GLOB.rogue_round_id || GLOB.round_id || "unknown"]",
 			"map" = SSmapping.config.map_name,
 			"ended_at" = time2text(world.realtime, "YYYY-MM-DD hh:mm:ss"),
@@ -396,6 +414,15 @@
 			"fiscal" = SStreasury.compute_fiscal_snapshot(),
 			"merchant_favor" = SSmerchant_trade?.merchant_favor,
 			"counters" = counters,
+			"population_samples" = ta_econ_population_snapshot(),
+			"bank_distribution" = ta_econ_bank_snapshot(),
+			"treasury_reconciliation" = ta_econ_treasury_snapshot(),
+			"caravan_routes" = ta_econ_caravan_snapshot(),
+			"caravan_subroutes" = ta_econ_subroute_snapshot(),
+			"caravan_trade_days" = matthios_trade_history_snapshot(),
+			"blockade_routes" = ta_econ_blockade_snapshot(),
+			"matthios" = ta_econ_matthios_snapshot(),
+			"transaction_metrics" = GLOB.ta_econ_metrics,
 		)
 		var/encoded = json_encode(data)
 		rustg_file_write(encoded, path)
@@ -403,5 +430,12 @@
 			log_game("ECONOMY STATS: Failed to verify write to [path].")
 			return
 		log_game("ECONOMY STATS: Saved [path].")
+		var/caravan_path = "[GLOB.log_directory]/caravan_routes.json"
+		var/caravan_json = json_encode(data["caravan_trade_days"])
+		rustg_file_write(caravan_json, caravan_path)
+		if(rustg_file_read(caravan_path) == caravan_json)
+			log_game("ECONOMY STATS: Saved [caravan_path].")
+		else
+			log_game("ECONOMY STATS: Failed to verify write to [caravan_path].")
 	catch(var/exception/error)
 		log_game("ECONOMY STATS: Failed to save [path]: [error]") // TA EDIT END

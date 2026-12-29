@@ -274,6 +274,8 @@ GLOBAL_LIST_INIT(ledger_class_order, list(
 		var/datum/ledger_account/A = chart_of_accounts[leg[1]]
 		A.debits += leg[2]
 		A.credits += leg[3]
+		if(leg[1] == LEDGER_CROWN_CASH) // TA EDIT
+			ta_econ_record("crown_cash_by_kind", entry.kind, list("in" = leg[2], "out" = leg[3])) // TA EDIT
 		if(ordinary && leg[1] == LEDGER_CROWN_CASH)
 			purse_inflow_total += leg[2]
 			purse_outflow_total += leg[3]

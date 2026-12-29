@@ -231,6 +231,11 @@
 
 
 /obj/structure/roguemachine/goldface/attackby(obj/item/P, mob/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT START
+		return
+	if(P.matthios_counterfeit)
+		matthios_reject_coin(P, user)
+		return // TA EDIT END
 	if(istype(P, /obj/item/roguekey))
 		var/obj/item/roguekey/K = P
 		if(is_public)
@@ -279,6 +284,8 @@
 	return GLOB.human_adjacent_state
 
 /obj/structure/roguemachine/goldface/ui_interact(mob/user, datum/tgui/ui)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	if(!ishuman(user))
 		return
 	if(locked)
@@ -291,6 +298,8 @@
 		ui.open()
 
 /obj/structure/roguemachine/goldface/attack_hand(mob/living/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	. = ..()
 	if(.)
 		return
@@ -707,6 +716,8 @@
 	return result
 
 /obj/structure/roguemachine/goldface/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(matthios_reject_busy(usr)) // TA EDIT
+		return TRUE // TA EDIT
 	. = ..()
 	if(.)
 		return

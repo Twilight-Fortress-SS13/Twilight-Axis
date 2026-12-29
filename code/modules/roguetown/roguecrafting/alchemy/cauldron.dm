@@ -145,6 +145,8 @@
 					playsound(src,'sound/misc/smelter_fin.ogg', 30, FALSE)
 
 /obj/machinery/light/rogue/cauldron/attackby(obj/item/I, mob/user, params)
+	if(I.matthios_contraband || I.matthios_counterfeit) // TA EDIT
+		return FALSE // TA EDIT
 	if(istype(I,/obj/item/alch))
 		if(ingredients.len >= maxingredients)
 			to_chat(user, "<span class='warning'>Nothing else can fit.</span>")
@@ -217,7 +219,8 @@
 /obj/machinery/light/rogue/cauldron/folding/attack_right(mob/user)
 	if(do_after(user, 5 SECONDS, target = src))
 		user.visible_message(span_notice("[user] folds [src]."), span_notice("You fold [src]."))
-		new /obj/item/folding_alchcauldron_stored(drop_location())
+		var/obj/item/folding_alchcauldron_stored/packed = new(drop_location()) // TA EDIT
+		packed.inherit_matthios_contraband(src) // TA EDIT
 		qdel(src)
 		return ..()
 	return

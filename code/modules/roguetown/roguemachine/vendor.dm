@@ -83,6 +83,11 @@
 			return
 
 /obj/structure/roguemachine/vendor/attackby(obj/item/P, mob/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT START
+		return
+	if(P.matthios_counterfeit)
+		matthios_reject_coin(P, user)
+		return // TA EDIT END
 	if(istype(P, /obj/item/roguecoin/aalloy))
 		return
 	if(istype(P, /obj/item/roguecoin/inqcoin))
@@ -119,6 +124,8 @@
 	..()
 
 /obj/structure/roguemachine/vendor/Topic(href, href_list)
+	if(matthios_reject_busy(usr)) // TA EDIT
+		return TRUE // TA EDIT
 	. = ..()
 	// defensive checks
 	if(!usr || !ishuman(usr))
@@ -229,6 +236,8 @@
 	return attack_hand(usr)
 
 /obj/structure/roguemachine/vendor/attack_hand(mob/living/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	. = ..()
 	if(.)
 		return
@@ -360,9 +369,16 @@
 	var/list/cachey = list()
 
 /obj/structure/roguemachine/vendor/centcom/attack_hand(mob/living/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	return
 
 /obj/structure/roguemachine/vendor/centcom/attackby(obj/item/P, mob/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT START
+		return
+	if(P.matthios_counterfeit)
+		matthios_reject_coin(P, user)
+		return // TA EDIT END
 	if(istype(P, /obj/item/roguecoin))
 		if(!cachey[user])
 			cachey[user] = list()
@@ -714,6 +730,8 @@
 	return !anchored
 
 /obj/structure/roguemachine/vendor/mobile/attackby(obj/item/P, mob/user, params)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	if(!istype(P, /obj/item/roguekey))
 		return ..()
 	var/obj/item/roguekey/K = P
@@ -732,6 +750,8 @@
 	return
 
 /obj/structure/roguemachine/vendor/mobile/attack_right(mob/user)
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	var/obj/item/I = user.get_active_held_item()
 	if(istype(I, /obj/item/roguekey))
 		var/obj/item/roguekey/K = I

@@ -17,7 +17,7 @@
 		return null
 	return pickweight(eligible)
 
-/datum/controller/subsystem/economy/proc/pick_blockade_subroute()
+/datum/controller/subsystem/economy/proc/get_blockade_candidates() // TA EDIT
 	var/list/candidates = list()
 	for(var/subroute in subtypesof(/datum/trade_subroute))
 		if(gathering_blockades[subroute] || find_blockade_for_subroute(subroute))
@@ -38,6 +38,10 @@
 		if(!SSquestpool.has_landmark_for_region(threat_region_id))
 			continue
 		candidates += subroute
+	return candidates // TA EDIT
+
+/datum/controller/subsystem/economy/proc/pick_blockade_subroute() // TA EDIT
+	var/list/candidates = get_blockade_candidates() // TA EDIT
 	if(!length(candidates))
 		return null
 	return pick(candidates)
@@ -51,8 +55,11 @@
 		return null
 	return place_blockade(subroute, fid)
 
-/datum/controller/subsystem/economy/proc/gather_blockade()
-	var/subroute = pick_blockade_subroute()
+/datum/controller/subsystem/economy/proc/gather_blockade(subroute = null) // TA EDIT START
+	if(isnull(subroute))
+		subroute = pick_blockade_subroute()
+	else if(!(subroute in get_blockade_candidates()))
+		return FALSE // TA EDIT END
 	if(!subroute)
 		return FALSE
 	var/fid = pick_blockade_faction_for(SSregionthreat.get_region(get_subroute_threat_region(subroute)))
@@ -66,7 +73,12 @@
 
 /datum/controller/subsystem/economy/proc/land_gathering_blockades()
 	for(var/subroute in gathering_blockades)
-		place_blockade(subroute, gathering_blockades[subroute])
+		var/datum/blockade/B = place_blockade(subroute, gathering_blockades[subroute]) // TA EDIT START
+		if(B && GLOB.matthios_blockade_route == subroute)
+			B.matthios_ordered = TRUE
+			ta_econ_record("blockades", subroute, list("matthios_started" = 1))
+		if(!B && GLOB.matthios_blockade_route == subroute)
+			matthios_refund_failed_blockade(subroute) // TA EDIT END
 	gathering_blockades.Cut()
 
 /datum/controller/subsystem/economy/proc/place_blockade(subroute, faction_id)
@@ -85,11 +97,14 @@
 	B.faction_id = faction_id
 	B.day_started = ECONOMY_DAY
 	GLOB.active_blockades += B
+	B.ta_econ_started_at = world.time // TA EDIT
+	ta_econ_record("blockades", subroute, list("started" = 1)) // TA EDIT
 	for(var/datum/economic_region/ER as anything in regions)
 		ER.is_region_blockaded = TRUE
 	SStreasury.dirty_market_view()
 	record_round_statistic(STATS_BLOCKADES_FIRED, 1)
 	announce_blockade_start(B)
+	matthios_racket_on_blockade(subroute) // TA EDIT
 	return B
 
 /datum/controller/subsystem/economy/proc/clear_blockade(datum/blockade/B, reason = "cleared")
@@ -100,6 +115,10 @@
 		ER.day_last_cleared = ECONOMY_DAY
 	SStreasury.dirty_market_view()
 	GLOB.active_blockades -= B
+	var/duration = round(max(0, world.time - B.ta_econ_started_at) / 10, 0.1) // TA EDIT START
+	ta_econ_record("blockades", B.subroute, list("ended" = 1, "cleared" = (reason == "cleared" ? 1 : 0), "duration_seconds" = duration, "matthios_ended" = (B.matthios_ordered ? 1 : 0), "matthios_duration_seconds" = (B.matthios_ordered ? duration : 0)))
+	if(GLOB.matthios_blockade_route == B.subroute)
+		GLOB.matthios_blockade_route = null // TA EDIT END
 	release_manor_backlogs() //TA EDIT
 	if(reason == "cleared")
 		record_round_statistic(STATS_BLOCKADES_CLEARED, 1)

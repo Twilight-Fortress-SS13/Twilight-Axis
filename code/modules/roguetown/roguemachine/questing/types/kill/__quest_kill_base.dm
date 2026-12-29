@@ -38,6 +38,7 @@
 	clear_hunt_timers()
 	clear_stream_timers()
 	stop_leash_tick()
+	matthios_racket_on_contract(src) // TA EDIT
 	if(threat_bands_cleared <= 0 || !region)
 		return
 	var/datum/threat_region/TR = SSregionthreat.get_region(region)

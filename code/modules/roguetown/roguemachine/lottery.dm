@@ -25,12 +25,19 @@
 
 
 /obj/structure/roguemachine/lottery_roguetown/attack_hand(mob/living/user) //empty hand
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 
 	src.say("Your current tithe is [src.gamblingprice] mammons. Care to spin?")
 	playsound(src, 'sound/misc/machinetalk.ogg', 100, FALSE, -1)
 	return
 
 /obj/structure/roguemachine/lottery_roguetown/attackby(obj/item/roguecoin/P, mob/living/user)
+	if(matthios_reject_busy(user)) // TA EDIT START
+		return
+	if(P.matthios_counterfeit)
+		matthios_reject_coin(P, user)
+		return // TA EDIT END
 
 	. = ..()
 
@@ -59,6 +66,8 @@
 
 
 /obj/structure/roguemachine/lottery_roguetown/MiddleClick(mob/living/user, params) //LET'S GO GAMBLING
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 //checks - is it time to go gambling??
 	if(src.stopgambling == 1)
 		return
@@ -123,6 +132,8 @@
 
 
 /obj/structure/roguemachine/lottery_roguetown/attack_right(mob/living/user) //how the fuck do i
+	if(matthios_reject_busy(user)) // TA EDIT
+		return // TA EDIT
 	. = ..()
 
 	if(!ishuman(user))
