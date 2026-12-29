@@ -76,7 +76,7 @@
 	id = "hag_true_form"
 	species_traits = list(NO_UNDERWEAR, NO_ORGAN_FEATURES, NO_BODYPART_FEATURES)
 	inherent_traits = list(
-		TRAIT_DODGEEXPERT,
+		// TA REMOVAL: TRAIT_DODGEEXPERT,
 		TRAIT_STEELHEARTED,
 		TRAIT_ORGAN_EATER,
 		TRAIT_HARDDISMEMBER,
@@ -93,7 +93,9 @@
 		TRAIT_BOGWALKER,
 		TRAIT_NOWW,
 		TRAIT_UNCONVERTIBLE,
-		TRAIT_INFINITE_ENERGY,
+		TRAIT_BREADY,
+		TRAIT_CRITICAL_RESISTANCE,
+		TRAIT_NOPAIN,
 		// TA ADDITION END
 	)
 	no_equip = list(SLOT_SHIRT, SLOT_HEAD, SLOT_WEAR_MASK, SLOT_ARMOR, SLOT_GLOVES, SLOT_SHOES, SLOT_PANTS, SLOT_CLOAK, SLOT_BELT, SLOT_BACK_R, SLOT_BACK_L, SLOT_S_STORE)
@@ -112,7 +114,7 @@
 	desc = "I'm tired of these mortals invading MY bog, out with them!! I shall show them -true- terror!"
 	invocation_type = "none"
 	chargetime = 5 SECONDS
-	recharge_time = 10 SECONDS
+	recharge_time = 6 MINUTES // TA EDIT - ORIGINAL: 10 SECONDS
 	action_icon_state = "hag_transform"
 	miracle = FALSE
 	devotion_cost = 0
