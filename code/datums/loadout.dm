@@ -6361,3 +6361,36 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 	category = list("Головные уборы", "Донат")
 	path = /obj/item/enchantingkit/donator_norgi_mask
 	ckeywhitelist = list("nooriginality")
+
+
+/datum/loadout_item/angelic_armor
+	name = "Saint Robe"
+	category = list("Броня", "Донат")
+	path = /obj/item/clothing/suit/roguetown/shirt/robe/lunar/angelic
+	donatitem = TRUE
+	donat_tier = 3
+	donat_ignore = list("lazurazur")
+
+/datum/loadout_item/angelic_boots
+	name = "Saint Boots"
+	category = list("Обувь", "Донат")
+	path = /obj/item/clothing/shoes/roguetown/angelic
+	donatitem = TRUE
+	donat_tier = 3
+	donat_ignore = list("lazurazur")
+
+/datum/loadout_item/angelic_cloak
+	name = "Saint Cloak"
+	category = list("Плащи", "Донат")
+	path = /obj/item/clothing/cloak/angelic
+	donatitem = TRUE
+	donat_tier = 3
+	donat_ignore = list("lazurazur")
+
+/datum/loadout_item/angelic_coronet
+	name = "Saint Coronet"
+	category = list("Головные уборы", "Донат")
+	path = /obj/item/clothing/head/roguetown/circlet/angelic
+	donatitem = TRUE
+	donat_tier = 3
+	donat_ignore = list("lazurazur")
