@@ -153,7 +153,7 @@ GLOBAL_LIST_INIT(zone_translations, list(
 	message_param = "плюет в %t."
 
 /datum/emote/living/spit/run_emote(mob/user, params, type_override, intentional)
-	message_param = initial(message_param)
+	message_param = initial(message_param) 
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		if(H.mouth)
@@ -956,7 +956,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 
 #undef EMOTE_VISUAL_ICON
 
-
 /datum/emote/living/social/tilt
 	key = "tilt"
 	key_third_person = "склоняет голову"
@@ -1500,6 +1499,70 @@ GLOBAL_LIST_INIT(zone_translations, list(
 	set category = "Emotes.Анимированные"
 	emote("squat", intentional = TRUE)
 
+/mob/living/carbon/human/proc/can_do_situp()
+	if(incapacitated())
+		return FALSE
+	if(!resting)
+		to_chat(src, span_warning("Нужно лечь на пол, чтобы качать пресс."))
+		return FALSE
+	if(buckling)
+		to_chat(src, span_warning("Нужно лечь на пол, чтобы качать пресс."))
+		return FALSE
+	var/list/missing_limbs = get_missing_limbs()
+	if(length(missing_limbs))
+		to_chat(src, span_warning("Нельзя качать пресс без конечностей."))
+		return FALSE
+	if(!isturf(loc))
+		to_chat(src, span_warning("Здесь нельзя это сделать!"))
+		return FALSE
+	return TRUE
+
+/mob/living/carbon/human/proc/stop_situps()
+	setDir(null)
+
+/mob/living/carbon/human/proc/execute_situps()
+	if(!can_do_situp())
+		return FALSE
+	setDir(EAST)
+	visible_message(span_notice("[src] ложится на спину и начинает качать пресс."), span_notice("Ты начинаешь качать пресс."), span_notice("Слышен шорох."))
+	var/situps_in_a_row = 0
+	var/matrix/rest = matrix(transform)
+	var/stamina_loss = calculate_stamina_loss_per_pushup(FALSE)
+	while(stamina + stamina_loss < max_stamina)
+		if(!can_do_situp())
+			animate(src, transform = rest, pixel_y = 0, time = 0.2 SECONDS, easing = QUAD_EASING)
+			stop_situps()
+			return TRUE
+		var/matrix/bend = matrix(rest)
+		bend.Turn(-38)
+		animate(src, transform = bend, pixel_y = 5, time = 0.8 SECONDS, easing = QUAD_EASING)
+		if(!lying || !do_after(src, 0.6 SECONDS, needhand = FALSE, progress = FALSE))
+			visible_message(span_notice("[src] прекращает качать пресс."), span_notice("Ты прекращаешь качать пресс."), span_notice("Слышен шорох."))
+			animate(src, transform = rest, pixel_y = 0, time = 0.2 SECONDS, easing = QUAD_EASING)
+			stop_situps()
+			return TRUE
+		animate(src, transform = rest, pixel_y = 0, time = 0.8 SECONDS, easing = QUAD_EASING)
+		if(!lying || !do_after(src, 0.6 SECONDS, needhand = FALSE, progress = FALSE))
+			visible_message(span_notice("[src] прекращает качать пресс."), span_notice("Ты прекращаешь качать пресс."), span_notice("Слышен шорох."))
+			animate(src, transform = rest, pixel_y = 0, time = 0.2 SECONDS, easing = QUAD_EASING)
+			stop_situps()
+			return TRUE
+		situps_in_a_row++
+		var/number_words = numberToWords(situps_in_a_row)
+		balloon_alert_to_viewers(number_words, number_words, 7, y_offset = -12)
+		stamina_add(stamina_loss)
+		if(situps_in_a_row % 10 == 0)
+			var/obj/item/clothing/suit/roguetown/armor/manual/pushups/skin_armor
+			if(istype(wear_shirt, /obj/item/clothing/suit/roguetown/armor/manual/pushups))
+				skin_armor = wear_shirt
+			else if(istype(wear_armor, /obj/item/clothing/suit/roguetown/armor/manual/pushups))
+				skin_armor = wear_armor
+			if(skin_armor)
+				skin_armor.armour_regen()
+	to_chat(src, span_warning("Ты обессиленно валишься на пол, не в силах продолжать."))
+	stop_situps()
+	return TRUE
+
 /datum/emote/living/social/situp
 	key = "situp"
 	key_third_person = "качает пресс"
@@ -1509,7 +1572,7 @@ GLOBAL_LIST_INIT(zone_translations, list(
 	if(!ishuman(user))
 		return FALSE
 	var/mob/living/carbon/human/H = user
-	return H.do_exercise_emote("situp", "делает подъём корпуса.")
+	return H.execute_situps()
 
 /mob/living/carbon/human/verb/emote_situp()
 	set name = "Качать пресс"
