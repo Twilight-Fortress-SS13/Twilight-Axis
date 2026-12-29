@@ -414,8 +414,10 @@ GLOBAL_LIST_INIT(tat_donation_access_all_ckeys, TAT_DONATION_ACCESS_ALL_CKEYS)
 	/obj/item/storage/belt/rogue/leather/steel/tasset = TAT_ITEM_ENTRY("Tasseted Belt", 0, "clothing", "armor_family", TAT_ARMOR_PLATE, "belt"), \
 	/obj/item/storage/belt/rogue/leather/iron/tasset = TAT_ITEM_ENTRY("Tasseted Iron Belt", 1.5, "clothing", "armor_family", TAT_ARMOR_PLATE, "belt"), \
 	/obj/item/storage/belt/rogue/leather/rope = TAT_ITEM_ENTRY("Rope Belt", 0, "clothing", "armor_family", TAT_ARMOR_CLOTH, "belt"), \
+	/obj/item/storage/belt/rogue/leather/rope/upgraded = TAT_ITEM_ENTRY("Pouch-Fitted Rope Belt", 0.5, "clothing", "armor_family", TAT_ARMOR_CLOTH, "belt"), \
 	/obj/item/storage/belt/rogue/leather/black = TAT_ITEM_ENTRY("Black Leather Belt", 0.5, "clothing", "armor_family", TAT_ARMOR_CLOTH, "belt"), \
 	/obj/item/storage/belt/rogue/leather/cloth = TAT_ITEM_ENTRY("Cloth Belt", 0, "clothing", "armor_family", TAT_ARMOR_CLOTH, "belt"), \
+	/obj/item/storage/belt/rogue/leather/cloth/upgraded = TAT_ITEM_ENTRY("Pouch-Fitted Cloth Belt", 0.5, "clothing", "armor_family", TAT_ARMOR_CLOTH, "belt"), \
 	/obj/item/clothing/suit/roguetown/shirt/undershirt/black = TAT_ITEM_ENTRY("Shirt", 0, "clothing", "armor_family", TAT_ARMOR_CLOTH, "suit"), \
 	/obj/item/storage/belt/rogue/leather/tossbelt/blade/black/iron = TAT_ITEM_ENTRY("Iron Tossblade belt", 1, "clothing", "armor_family", TAT_ARMOR_LEATHER, "belt"), \
 	/obj/item/storage/belt/rogue/leather/tossbelt/blade/black/steel = TAT_ITEM_ENTRY("Steel Tossblade Belt", 2, "weapon", "weapon_supply", TAT_SUPPLY_STEEL, "belt"), \
