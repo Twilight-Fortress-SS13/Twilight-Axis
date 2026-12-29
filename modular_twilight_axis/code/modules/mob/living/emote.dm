@@ -153,7 +153,7 @@ GLOBAL_LIST_INIT(zone_translations, list(
 	message_param = "плюет в %t."
 
 /datum/emote/living/spit/run_emote(mob/user, params, type_override, intentional)
-	message_param = initial(message_param) // reset
+	message_param = initial(message_param)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		if(H.mouth)
@@ -658,7 +658,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 	var/voice_key
 	var/pose = FALSE
 
-/// Возвращает причину блокировки жеста на русском.
 /datum/emote/living/social/proc/blocked_reason(mob/living/carbon/human/performer)
 	if(vocal && !performer.can_speak())
 		return "Сейчас я не могу издать звук."
@@ -734,7 +733,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 /mob/living/carbon/human/proc/can_turn_slowly()
 	return isturf(loc) && (mobility_flags & MOBILITY_STAND) && (mobility_flags & MOBILITY_MOVE) && !cmode && !pulledby && canface() && can_show_social_gesture()
 
-/// Медленный разворот на 180 градусов через два промежуточных поворота.
 /mob/living/carbon/human/proc/social_slow_turn()
 	if(social_turning || !can_turn_slowly())
 		return
@@ -758,7 +756,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 	if(!QDELETED(src))
 		social_turning = FALSE
 
-/// Резкий взгляд по сторонам с возвратом в исходное направление.
 /mob/living/carbon/human/proc/social_look_around()
 	var/atom/origin = loc
 	var/facing = dir
@@ -772,7 +769,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 		expected = directions[i]
 		setDir(expected)
 
-/// Каждый ключевой кадр: (децисекунды, сдвиг X, подъём Y, угол по часовой[, scale_x, scale_y]).
 /mob/living/carbon/human/proc/social_motion(gesture_key, side)
 	if(!can_show_social_gesture())
 		return
@@ -884,12 +880,8 @@ GLOBAL_LIST_INIT(zone_translations, list(
 #undef SOCIAL_GLYPH_TIME
 #undef SOCIAL_MOTION_TAG
 
-// --- visual_emote_overlays.dm ---
-// Лицевые оверлеи эмоутов (blush, cry, sigh, glasses, tongue) через emote_visuals.dmi.
-
 #define EMOTE_VISUAL_ICON 'modular_twilight_axis/icons/mob/social_emotes/emote_visuals.dmi'
 
-/// Показывает временный лицевой оверлей из emote_visuals.dmi с учётом смещения головы в TA.
 /mob/living/carbon/human/proc/show_visual_emote_overlay(visual_state, duration = 5 SECONDS, draw_color = null, draw_alpha = 255)
 	if(!visual_state || stat)
 		return
@@ -904,7 +896,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 	if(marker)
 		marker.vis_flags = VIS_INHERIT_ID | VIS_INHERIT_PLANE
 
-// Отдельные новые эмоуты glasses и tongue с лицевыми оверлеями.
 /datum/emote/living/carbon/human/glasses
 	key = "glasses"
 	key_third_person = "поправляет очки"
@@ -945,7 +936,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 	set category = "Emotes.Анимированные"
 	emote("tongue", intentional = TRUE)
 
-// Хуки лицевых оверлеев на уже существующие в Twilight-Axis blush, cry и sigh.
 /datum/emote/living/blush/run_emote(mob/user, params, type_override, intentional = FALSE, targetted = FALSE)
 	. = ..()
 	if(. && ishuman(user))
@@ -1281,7 +1271,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 		var/mob/living/carbon/human/performer = user
 		performer.social_motion("wwhistle")
 
-// --- roleplay_emotes.dm ---
 #define ROLEPLAY_EMOTE_ICON 'modular_twilight_axis/icons/mob/social_emotes/roleplay_emotes.dmi'
 #define ROLEPLAY_EMOTE_VISUAL_DURATION (1.2 SECONDS)
 #define ROLEPLAY_EMOTE_INDICATOR_HEIGHT 32
