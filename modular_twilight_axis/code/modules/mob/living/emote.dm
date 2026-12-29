@@ -911,6 +911,12 @@ GLOBAL_LIST_INIT(zone_translations, list(
 	message = "поправляет очки."
 	emote_type = EMOTE_VISIBLE
 
+/datum/emote/living/carbon/human/glasses/can_run_emote(mob/user, status_check = TRUE, intentional = FALSE)
+	var/mob/living/carbon/human/H = user
+	if(!istype(H) || !istype(H.wear_mask, /obj/item/clothing/mask/rogue/spectacles))
+		return FALSE
+	return ..()
+
 /datum/emote/living/carbon/human/glasses/run_emote(mob/user, params, type_override, intentional = FALSE, targetted = FALSE)
 	. = ..()
 	if(. && ishuman(user))
