@@ -199,7 +199,7 @@
 	name = "Disgusting Form"
 	desc = "Turns yourself into a disgusting creature."
 	invocation_type = "none"
-	recharge_time = 10 SECONDS
+	recharge_time = 2 MINUTES
 	miracle = FALSE
 	devotion_cost = 0
 	clothes_req = FALSE
