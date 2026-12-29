@@ -81,7 +81,7 @@ GLOBAL_LIST_EMPTY(prepared_boons)
 	hag_slots = 2
 
 /obj/effect/proc_holder/spell/self/wildshape/hag_true_form
-	recharge_time = 6 MINUTES
+	recharge_time = 3 MINUTES
 	ignore_cockblock = TRUE
 
 /datum/species/hag_true_form
