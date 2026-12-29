@@ -14,12 +14,12 @@
 	name = "Trait - Sleepless"
 	trait_to_apply = TRAIT_NOSLEEP
 	desc = "The bearer will lose the ability to sleep."
-	points = 50
+	points = 20
 
 /datum/hag_boon/trait/curse/atheism
 	name = "Trait - Atheism Curse"
 	trait_to_apply = TRAIT_ATHEISM_CURSE
-	desc = "The bearer will be never affected by miracles, even positive one. The bearer WILL NOT BECOME ATHEIST."
+	desc = "The bearer can't be healed by most of miracles. The bearer WILL NOT BECOME ATHEIST."
 	points = 50
 
 /datum/hag_boon/curse/awful_voice
