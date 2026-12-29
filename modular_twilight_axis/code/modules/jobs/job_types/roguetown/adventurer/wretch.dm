@@ -301,7 +301,7 @@
 /datum/wanted_bounty/wretch/ta_optional/pariah/apply_wanted_bonus(mob/living/carbon/human/H, list/answers)
 	// We gain +6, cuz pariah have +8 statpack.
 	switch(severity_key)
-		if("UNFORGIVABLE")
+		if("ATROCITY")
 			H.change_stat(STATKEY_SPD, 1)
 			H.change_stat(STATKEY_WIL, 2)
 			H.change_stat(STATKEY_CON, 2)
