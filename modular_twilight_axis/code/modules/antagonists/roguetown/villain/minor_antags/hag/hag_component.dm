@@ -79,3 +79,49 @@ GLOBAL_LIST_EMPTY(prepared_boons)
 
 /datum/storyteller/gamemode
 	hag_slots = 2
+
+/obj/effect/proc_holder/spell/self/wildshape/hag_true_form
+	recharge_time = 6 MINUTES
+	ignore_cockblock = TRUE
+
+/datum/species/hag_true_form
+	inherent_traits = list(
+		TRAIT_STEELHEARTED,
+		TRAIT_ORGAN_EATER,
+		TRAIT_HARDDISMEMBER,
+		TRAIT_PIERCEIMMUNE,
+		TRAIT_LONGSTRIDER,
+		TRAIT_BOGWALKER,
+		TRAIT_ANCIENT_HAG,
+		TRAIT_NITEVISION,
+		TRAIT_WOODSMAN,
+		TRAIT_NOPVE,
+		TRAIT_NOHUNGER,
+		TRAIT_NOMOOD,
+		TRAIT_TOXIMMUNE,
+		TRAIT_UNLYCKERABLE,
+		TRAIT_BOGWALKER,
+		TRAIT_NOWW,
+		TRAIT_UNCONVERTIBLE,
+		TRAIT_BREADY,
+		TRAIT_CRITICAL_RESISTANCE,
+		TRAIT_NOPAIN,
+		TRAIT_NOBREATH
+	)
+
+/datum/status_effect/debuff/hag_bog_tether/wildshape/tick()
+	var/mob/living/carbon/human/species/wildshape/hag/H = owner
+	if(!istype(H))
+		return
+
+	var/area/A = get_area(H)
+	if(!istype(A, /area/rogue/outdoors/bog) && !istype(A, /area/rogue/indoors/shelter/bog) && !istype(A, /area/rogue/indoors/shelter/bog_hag) && !istype(A, /area/rogue/outdoors/bograt) && !istype(A, /area/rogue/under/cavewet) && !istype(A, /area/rogue/outdoors/mountains) && !istype(A, /area/rogue/outdoors/desert) && !istype(A, /area/rogue/outdoors/desertdeep) && !istype(A, /area/rogue/outdoors/desertdeepwest) && !istype(A, /area/rogue/outdoors/desertzoomerzone) && !istype(A, /area/rogue/indoors/cave))
+		to_chat(H, span_userdanger("The purity of the air shatters my form!"))
+
+		// Grab the human inside before we untransform
+		var/mob/living/carbon/human/original = H.stored_mob
+		if(original)
+			COOLDOWN_START(original, hag_transform_lockout, 3 MINUTES)
+
+		H.wildshape_untransform(TRUE)
+		H.remove_status_effect(/datum/status_effect/debuff/hag_bog_tether/wildshape)
