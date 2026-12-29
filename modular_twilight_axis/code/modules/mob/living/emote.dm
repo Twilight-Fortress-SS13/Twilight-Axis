@@ -966,9 +966,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 
 #undef EMOTE_VISUAL_ICON
 
-// --- social_gestures.dm ---
-// Социальные жесты с анимацией тела и значками над головой (локализованы под Twilight-Axis).
-// fsalute остаётся базовым TA-шным. Для pat, iwhistle и wwhistle добавлены только хуки анимации.
 
 /datum/emote/living/social/tilt
 	key = "tilt"
@@ -1266,7 +1263,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 	set category = "Emotes.Анимированные"
 	emote("slowturn", intentional = TRUE)
 
-// Хуки анимаций на уже существующие в Twilight-Axis эмоуты (без дублирования вербов).
 /datum/emote/living/pat/run_emote(mob/user, params, type_override, intentional = FALSE, targetted = FALSE)
 	. = ..()
 	if(. && ishuman(user))
@@ -1407,9 +1403,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 #undef ROLEPLAY_EMOTE_VISUAL_DURATION
 #undef ROLEPLAY_EMOTE_ICON
 
-// --- quest_emote.dm ---
-// Переключаемый маркер квеста над головой. Повторный вызов снимает иконку.
-
 /mob/living
 	var/mutable_appearance/quest_marker
 
@@ -1452,7 +1445,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 	set category = "Emotes.Анимированные"
 	emote("quest", intentional = TRUE)
 
-// --- exercise (pushup уже есть в TA в code/modules/mob/living/carbon/human/exercise.dm) ---
 #define EXERCISE_MOTION_TAG "social_exercise"
 #define EXERCISE_REP_TIME (1.2 SECONDS)
 
@@ -1538,7 +1530,6 @@ GLOBAL_LIST_INIT(zone_translations, list(
 #undef EXERCISE_REP_TIME
 #undef EXERCISE_MOTION_TAG
 
-// --- highfive & fistbump (RPS/armwrestle уже есть в TA в code/modules/mob/living/carbon/human/emote.dm) ---
 /mob/living/carbon/human/proc/pick_adjacent_social_partner(prompt_text)
 	var/list/candidates = list()
 	for(var/mob/living/carbon/human/H in orange(1, src))
