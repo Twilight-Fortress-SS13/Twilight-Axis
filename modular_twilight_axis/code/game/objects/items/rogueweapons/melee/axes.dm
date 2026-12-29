@@ -150,3 +150,11 @@
 	created_item = /obj/item/rogueweapon/stoneaxe/handaxe/raven
 	display_category = ITEM_CAT_WEAPONS_AXES
 	additional_items = list(/obj/item/ingot/steel, /obj/item/grown/log/tree/stick)
+
+/obj/item/rogueweapon/stoneaxe
+	twirly = SKILL_LEVEL_EXPERT
+	twirl_speed = 6
+
+/obj/item/rogueweapon/greataxe
+	twirly = SKILL_LEVEL_EXPERT
+	twirl_speed = 6
