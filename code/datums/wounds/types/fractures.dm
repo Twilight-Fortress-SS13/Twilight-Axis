@@ -31,7 +31,7 @@
 	bypass_bloody_wound_check = TRUE	//We bypass this proc-checkfor fractures.
 
 /datum/wound/fracture/can_apply_to_bodypart(obj/item/bodypart/affected)
-	if(isooze(affected.owner) && !istype(affected, /obj/item/bodypart/head) && !istype(affected, /obj/item/bodypart/chest))
+	if(affected.owner && HAS_TRAIT(affected.owner, TRAIT_BONELESS) && !istype(affected, /obj/item/bodypart/head) && !istype(affected, /obj/item/bodypart/chest))
 		return FALSE
 	return ..()
 
@@ -358,7 +358,7 @@
 	var/mob/living/carbon/carbon_owner = owner
 	if(!carbon_owner.stat && prob(5))
 		carbon_owner.vomit(1, blood = TRUE, stun = TRUE)
-		if(HAS_TRAIT(carbon_owner, TRAIT_IRONMAN)) // oops, compensating the lack of blood vomit with this
+		if(IS_ARTIFICIAL(carbon_owner)) // oops, compensating the lack of blood vomit with this
 			carbon_owner.OffBalance(50)
 			carbon_owner.Jitter(50)
 			carbon_owner.Immobilize(50)

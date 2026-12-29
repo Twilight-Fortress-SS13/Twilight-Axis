@@ -131,18 +131,21 @@
 	sleep_healing = 0.5
 	embed_chance = 75
 	werewolf_infection_probability = 0
-	var/weakzappy = 0
+	var/core_failcheck = 0
 
 /datum/wound/integrity/can_stack_with(datum/wound/other)
 	if(istype(other, /datum/wound/integrity) && (type == other.type))
 		return FALSE
 	return TRUE
 
+/datum/wound/integrity/proc/core_fails(mob/living/carbon/carbon_owner)
+	var/brute_limit = HAS_TRAIT(carbon_owner, TRAIT_ENTCORE) ? 400 : 500
+	return carbon_owner.getFireLoss() > 450 || carbon_owner.getBruteLoss() > brute_limit
+
 /datum/wound/integrity/on_mob_gain(mob/living/carbon/affected)
 	. = ..()
 	affected.emote("superagony", TRUE)
 	affected.apply_slowdown(39 SECONDS)
-	affected.electrocute_act(10, affected)
 	shake_camera(affected, 2, 2)
 	if(iscarbon(owner) && owner.mind)
 		affected.apply_status_effect(/datum/status_effect/debuff/critwounded) //apply critically wounded - more energy in cmode cost. Until fixed.
@@ -153,11 +156,9 @@
 		return
 	var/mob/living/carbon/carbon_owner = owner
 	if(!carbon_owner.has_status_effect(/datum/status_effect/debuff/integrity_rig))
-		if(world.time >= weakzappy)
-			weakzappy = world.time + rand(20 SECONDS, 40 SECONDS)
-			carbon_owner.electrocute_act(20, carbon_owner)
-			if(carbon_owner.getFireLoss() > 450 || carbon_owner.getBruteLoss() > 500)
-				core_meltdown(carbon_owner)
+		if(world.time >= core_failcheck)
+			core_failcheck = world.time + rand(20 SECONDS, 40 SECONDS)
+			if(core_fails(carbon_owner))
 				carbon_owner.death()
 
 /datum/wound/integrity/on_bodypart_gain(obj/item/bodypart/affected)
@@ -175,7 +176,7 @@
 	sewn_woundpain = 30
 	mob_overlay = "s1_throat"
 	mortal = TRUE
-	var/zoppy = 0
+	var/throat_failcheck = 0
 
 /datum/wound/integrity/neck/on_mob_gain(mob/living/affected)
 	. = ..()
@@ -191,11 +192,9 @@
 		return
 	var/mob/living/carbon/carbon_owner = owner
 	if(!carbon_owner.has_status_effect(/datum/status_effect/debuff/integrity_rig))
-		if(world.time >= zoppy)
-			zoppy = world.time + rand(10 SECONDS, 20 SECONDS)
-			carbon_owner.electrocute_act(15, carbon_owner)
-			if(carbon_owner.getFireLoss() > 450 || carbon_owner.getBruteLoss() > 500)
-				core_meltdown(carbon_owner)
+		if(world.time >= throat_failcheck)
+			throat_failcheck = world.time + rand(10 SECONDS, 20 SECONDS)
+			if(core_fails(carbon_owner))
 				carbon_owner.death()
 
 /datum/wound/integrity/chest
@@ -207,7 +206,7 @@
 	woundpain = 100
 	sewn_woundpain = 50
 	mortal = TRUE
-	var/zappy = 0
+	var/lattice_failcheck = 0
 
 /datum/wound/integrity/chest/on_mob_gain(mob/living/affected)
 	. = ..()
@@ -229,11 +228,9 @@
 		return
 	var/mob/living/carbon/carbon_owner = owner
 	if(!carbon_owner.has_status_effect(/datum/status_effect/debuff/integrity_rig))
-		if(world.time >= zappy)
-			zappy = world.time + rand(5 SECONDS, 15 SECONDS)
-			carbon_owner.electrocute_act(20, carbon_owner)
-			if(carbon_owner.getFireLoss() > 450 || carbon_owner.getBruteLoss() > 500)
-				core_meltdown(carbon_owner)
+		if(world.time >= lattice_failcheck)
+			lattice_failcheck = world.time + rand(5 SECONDS, 15 SECONDS)
+			if(core_fails(carbon_owner))
 				carbon_owner.death()
 
 /datum/wound/integrity/reattachment
