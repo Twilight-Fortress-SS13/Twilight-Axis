@@ -15,3 +15,18 @@
 	sharpness = IS_SHARP
 	minstr = 11
 	slot_flags = ITEM_SLOT_BACK
+
+/obj/item/rogueweapon/mace
+	twirly = SKILL_LEVEL_JOURNEYMAN
+	swingsound = BLUNTWOOSH_MED
+	twirl_verb = "flip"
+
+/obj/item/rogueweapon/mace/maul
+	twirly = SKILL_LEVEL_EXPERT
+	twirl_speed = 6
+	swingsound = BLUNTWOOSH_LARGE
+
+/obj/item/rogueweapon/hammer
+	twirly = SKILL_LEVEL_JOURNEYMAN
+	swingsound = BLUNTWOOSH_MED
+	twirl_verb = "flip"

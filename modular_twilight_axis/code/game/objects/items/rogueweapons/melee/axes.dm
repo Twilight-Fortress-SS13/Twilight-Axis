@@ -153,8 +153,9 @@
 
 /obj/item/rogueweapon/stoneaxe
 	twirly = SKILL_LEVEL_EXPERT
-	twirl_speed = 6
+	swingsound = BLADEWOOSH_MED
 
 /obj/item/rogueweapon/greataxe
 	twirly = SKILL_LEVEL_EXPERT
 	twirl_speed = 6
+	swingsound = BLADEWOOSH_LARGE
