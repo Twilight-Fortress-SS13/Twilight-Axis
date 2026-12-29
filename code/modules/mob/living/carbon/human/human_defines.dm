@@ -243,6 +243,7 @@
 
 	/// werewolf mob storage (this is bad and probably causes hard dels)
 	var/mob/stored_mob = null
+	var/paincrit_latched = FALSE // TA EDIT
 
 	var/mob/living/carbon/human/hostagetaker //Stores the person that took us hostage in a var, allows us to force them to attack the mob and such
 	var/mob/living/carbon/human/hostage //What hostage we have
