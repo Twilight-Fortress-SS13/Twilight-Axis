@@ -56,10 +56,11 @@
 /mob/living/carbon/human/species/wildshape/hag/gain_inherent_skills()
 	. = ..()
 	if(mind)
-		STASTR = 12
+		STASTR = 13 // TA EDIT - ORIGINAL: 12
 		STACON = 15
 		STAWIL = 15
 		STAPER = 12
+		STAINT = 14 // TA ADDITION - ORIGINAL: 14
 		STASPD = 8
 		adjust_skillrank(/datum/skill/combat/wrestling, SKILL_LEVEL_JOURNEYMAN, TRUE)
 		adjust_skillrank(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
