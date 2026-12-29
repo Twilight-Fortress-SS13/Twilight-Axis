@@ -452,6 +452,8 @@
 					ENABLE_BITFIELD(movement_type, UNSTOPPABLE)
 				M.playsound_local(T, "whiz", 100, FALSE, pressure_affected = FALSE)
 				if(istype(fired_from, /obj/item/gun/ballistic/revolver/grenadelauncher/bow)) // TA EDIT START
+					return TRUE
+				if(istype(fired_from, /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow))
 					return TRUE // TA EDIT END
 				return process_hit(T, qdel_self=2, hit_something=TRUE)
 		return process_hit(T, select_target(T, A))
