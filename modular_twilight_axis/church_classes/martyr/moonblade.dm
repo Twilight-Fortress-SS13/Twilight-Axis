@@ -78,7 +78,7 @@
 	use_clickloc = TRUE
 	range = 10
 	stamcost = 25
-	cooldown = 10 SECONDS
+	cooldown = 20 SECONDS
 
 /datum/special_intent/martyr_moonblade/check_range(atom/source, atom/target)
 	if(!get_turf(target) || get_turf(source) == get_turf(target))
@@ -105,6 +105,8 @@
 	shot.aim_peak = ACC_RANGED_BASE + max(1, howner.STAPER - 9) * ACC_RANGED_PER_SKILL
 	shot.def_zone = howner.zone_selected
 	shot.arcshot = arc
+	if(howner.buckled)
+		shot.max_range = max(ceil(shot.max_range / 2), 2)
 	shot.range = CEILING(get_dist_euclidian(howner, click_loc), 1)
 	shot.preparePixelProjectile(click_loc, howner)
 	playsound(howner, 'sound/magic/teleport_diss.ogg', 75, TRUE)
@@ -112,8 +114,11 @@
 
 /obj/projectile/bullet/twilight_lead/twilight_runelock/blessed/moonblade
 	name = "moonlight"
-	// Blessed runed sphere (100) with Doomsdae's 1.2 damage multiplier.
-	damage = 120
+	// Barker with a standard lead sphere. Only the primary hit scales with damfactor.
+	damage = 120 * 0.7
+	secondary_damage = 30
+	secondary_damage_type = BURN
+	max_range = 3
 	ammo_type = null
 	embedchance = 0
 	can_hit_turfs = TRUE
