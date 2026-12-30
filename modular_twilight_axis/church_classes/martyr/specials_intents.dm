@@ -1444,3 +1444,123 @@
 	var/turf/T = get_turf(L)
 	if(T)
 		new /obj/effect/temp_visual/dendor_vines_end(T)
+
+/datum/special_intent/martyr_noc_judgement
+	name = "Noc's Judgement"
+	desc = "Выпускает священную аркану собранную в клинке во врага. При клятве в клинке собирается больше арканы, выстреливая луч, что поражает всё на своём пути."
+	use_clickloc = TRUE
+	range = 10
+	stamcost = 25
+	cooldown = 20 SECONDS
+
+/datum/special_intent/martyr_noc_judgement/check_range(atom/source, atom/target)
+	if(!get_turf(target) || get_turf(source) == get_turf(target))
+		return FALSE
+	return ..()
+
+// The projectile or beam handles collisions instead of a stationary attack grid.
+/datum/special_intent/martyr_noc_judgement/_create_grid()
+	return
+
+/datum/special_intent/martyr_noc_judgement/on_create()
+	. = ..()
+	var/datum/component/martyrweapon/relic = iparent.GetComponent(/datum/component/martyrweapon)
+	howner.say("Нок, порази Предателя твоего!")
+	if(relic?.is_active)
+		INVOKE_ASYNC(src, PROC_REF(channel_beam), howner, click_loc)
+		return
+
+	var/obj/projectile/bullet/twilight_lead/twilight_runelock/blessed/moonblade/shot = new(get_turf(howner))
+	shot.firer = howner
+	shot.fired_from = iparent
+	shot.aim_peak = ACC_RANGED_BASE + max(1, howner.STAPER - 9) * ACC_RANGED_PER_SKILL
+	shot.def_zone = howner.zone_selected
+	// Middle-click replaces used_intent with Special. Read the selected blade intent.
+	shot.arcshot = howner.a_intent?.arc_check()
+	if(howner.buckled)
+		shot.max_range = max(ceil(shot.max_range / 2), 2)
+	shot.range = CEILING(get_dist_euclidian(howner, click_loc), 1)
+	shot.preparePixelProjectile(click_loc, howner)
+	playsound(howner, 'sound/magic/teleport_diss.ogg', 75, TRUE)
+	shot.fire()
+
+/obj/projectile/bullet/twilight_lead/twilight_runelock/blessed/moonblade
+	name = "moonlight"
+	damage = 75
+	secondary_damage = 30
+	secondary_damage_type = BURN
+	max_range = 5
+	ammo_type = null
+	embedchance = 0
+	can_hit_turfs = TRUE
+	light_color = "#abbdff"
+	light_outer_range = 2
+	light_power = 2
+
+// Special aims at a turf. Resolve its occupant first so ARC gets a direct hit too.
+/obj/projectile/bullet/twilight_lead/twilight_runelock/blessed/moonblade/select_target(turf/T, atom/target)
+	if(T == original && target == T)
+		for(var/mob/living/victim in T)
+			if(can_hit_target(victim, permutated, TRUE, TRUE))
+				return victim.lowest_buckled_mob()
+	return ..()
+
+/obj/projectile/bullet/twilight_lead/twilight_runelock/blessed/moonblade/on_hit(atom/target, blocked = FALSE)
+	. = ..()
+	// Runelock silver normally requires a firearm. Only the struck mob is affected.
+	if(isliving(target) && HAS_TRAIT(target, TRAIT_SILVER_WEAK))
+		var/mob/living/victim = target
+		victim.adjust_fire_stacks(3, /datum/status_effect/fire_handler/fire_stacks/sunder/blessed)
+		victim.ignite_mob()
+
+/datum/special_intent/martyr_noc_judgement/proc/channel_beam(mob/living/caster, turf/target)
+	var/datum/action/cooldown/spell/obelisk_beam/beam_type = /datum/action/cooldown/spell/obelisk_beam
+	caster.face_atom(target)
+	caster.visible_message(span_warning("[caster]'s blade gathers a blinding shaft of moonlight!"))
+	if(!do_after(caster, initial(beam_type.charge_duration), target = caster) || QDELETED(iparent) || caster.get_active_held_item() != iparent)
+		return
+	var/datum/component/martyrweapon/relic = iparent.GetComponent(/datum/component/martyrweapon)
+	if(!relic?.is_active)
+		return
+	var/empowered = relic.has_combat_oath()
+	var/beam_range = initial(beam_type.beam_range)
+	var/duration = initial(beam_type.beam_duration)
+	var/turf/origin = get_turf(caster)
+	var/turf/end = get_ranged_target_turf(caster, caster.dir, beam_range)
+	var/list/segments = list()
+	playsound(caster, 'sound/magic/obeliskbeam.ogg', 150, FALSE, 0, 3)
+	for(var/turf/T in get_line(origin, end) - origin)
+		if(T.opacity)
+			break
+		var/blocked = FALSE
+		for(var/obj/obstacle in T)
+			if(obstacle.opacity)
+				blocked = TRUE
+				break
+		if(blocked)
+			break
+		var/obj/effect/obeliskbeam/segment
+		if(empowered)
+			segment = new /obj/effect/obeliskbeam/moonblade(T)
+		else
+			segment = new /obj/effect/obeliskbeam(T)
+		segment.dir = caster.dir
+		segment.assign_creator(caster)
+		segments += segment
+		QDEL_IN(segment, duration + 0.5 SECONDS)
+		for(var/mob/living/victim in T)
+			victim.apply_damage(empowered ? 50 : 25, BURN)
+			to_chat(victim, span_userdanger("The Moonblade's light sears you!"))
+
+	if(!length(segments))
+		return
+	var/obj/effect/obeliskbeam/first = segments[1]
+	var/obj/effect/obeliskbeam/last = segments[length(segments)]
+	last.icon_state = "obeliskbeam_end"
+	first.icon_state = "obeliskbeam_start"
+	do_after(caster, duration, target = caster)
+	for(var/obj/effect/obeliskbeam/segment in segments)
+		segment.disperse()
+
+/obj/effect/obeliskbeam/moonblade/damage(mob/living/hit_mob)
+	hit_mob.apply_damage(30, BURN)

@@ -64,7 +64,7 @@
 
 	var/list/weapons_of_choice = list(
 		"Божественный меч",
-		"Лунный клинок Нока",
+		"Лунный клинок Нок",
 		"Божественный топор",
 		"Божественная булава",
 		"Божественный трезубец",
@@ -76,7 +76,7 @@
 		return FALSE
 
 	switch(chosen_weapon)
-		if("Лунный клинок Нока")
+		if("Лунный клинок Нок")
 			selected_weapon = /obj/item/rogueweapon/sword/sabre/moonblade
 			selected_invocations = list("Нок, даруй мне клинок лунного света!")
 

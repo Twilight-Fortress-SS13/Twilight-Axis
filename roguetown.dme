@@ -4069,7 +4069,6 @@
 #include "modular_twilight_axis\church_classes\martyr\specials_intents.dm"
 #include "modular_twilight_axis\church_classes\martyr\spells.dm"
 #include "modular_twilight_axis\church_classes\martyr\weapons.dm"
-#include "modular_twilight_axis\church_classes\martyr\moonblade.dm"
 #include "modular_twilight_axis\code\modules\jobs\job_types\roguetown\sidefolk\mercenary\spellblade\_weapons.dm"
 #include "modular_twilight_axis\code\modules\jobs\job_types\roguetown\sidefolk\mercenary\spellblade\clothings.dm"
 #include "modular_twilight_axis\code\modules\jobs\job_types\roguetown\sidefolk\mercenary\spellblade\effects.dm"

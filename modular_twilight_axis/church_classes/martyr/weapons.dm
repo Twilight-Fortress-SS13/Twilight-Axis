@@ -97,3 +97,82 @@
 	if(martyr)
 		martyr.ClearFromParent()
 	return ..()
+
+/obj/item/rogueweapon/sword/sabre/moonblade
+	name = "Moonblade"
+	desc = "A relic from the Holy See's own vaults, this blessed silver sabre bears the crescent seal of Noc, the Nite-Scholar.<br>Only in the hands of one who has taken the Oath do the runes along its edge kindle with cold blue moonlight."
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/martyrruneblade.dmi'
+	icon_state = "martyrruneblade"
+	item_state = "martyrruneblade"
+	light_system = MOVABLE_LIGHT
+	light_on = FALSE
+	light_color = "#4285ff"
+	light_power = 2
+	light_outer_range = 3
+	gripsprite = TRUE
+	bigboy = TRUE
+	dropshrink = 0.6
+	pixel_x = -16
+	pixel_y = -16
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	// Decaritterschwerte combat stats with Martyr relic durability.
+	force = 25
+	force_wielded = 28
+	max_integrity = 9999
+	max_blade_int = 200
+	minstr = 7
+	wdefense = 4
+	wbalance = WBALANCE_NORMAL
+	is_important = TRUE
+	is_silver = TRUE
+	smeltresult = null
+	possible_item_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/cut/sabre/heavy, /datum/intent/sword/thrust/sabre, /datum/intent/sword/strike, /datum/intent/arc/moonblade)
+	gripped_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/cut/sabre/heavy, /datum/intent/sword/thrust/sabre, /datum/intent/sword/strike, /datum/intent/arc/moonblade)
+	special = /datum/special_intent/martyr_noc_judgement
+
+/obj/item/rogueweapon/sword/sabre/moonblade/getonmobprop(tag)
+	if(tag != "wielded")
+		return ..()
+	// Both two-handed sprites point right in the DMI. Raise the tip above the grip.
+	return list(
+		"shrink" = 0.5,
+		"sx" = 8, "sy" = 4, "nx" = -7, "ny" = 4,
+		"wx" = -10, "wy" = 4, "ex" = 11, "ey" = 4,
+		"northabove" = 0, "southabove" = 1, "eastabove" = 1, "westabove" = 0,
+		"nturn" = 55, "sturn" = -55, "wturn" = 45, "eturn" = -45,
+		"nflip" = WEST, "sflip" = 0, "wflip" = WEST, "eflip" = 0,
+	)
+
+/datum/intent/arc/moonblade
+	desc = "Fire a single shot over intervening creatures. Oath beams strike everyone in their path."
+	needs_loaded_launcher = FALSE
+
+/obj/item/rogueweapon/sword/sabre/moonblade/ComponentInitialize()
+	AddComponent(/datum/component/silverbless, pre_blessed = BLESSING_TENNITE, silver_type = SILVER_TENNITE)
+
+/obj/item/rogueweapon/sword/sabre/moonblade/Initialize(mapload)
+	. = ..()
+	if(SSroguemachine.martyrweapon)
+		return INITIALIZE_HINT_QDEL
+	SSroguemachine.martyrweapon = src
+	var/safe_damage = 16
+	var/safe_damage_wielded = 20
+	AddComponent(/datum/component/martyrweapon, possible_item_intents, gripped_intents, safe_damage, safe_damage_wielded)
+
+/obj/item/rogueweapon/sword/sabre/moonblade/attack_hand(mob/user)
+	if(can_pick_up_martyr_blade(user))
+		return ..()
+	return FALSE
+
+/obj/item/rogueweapon/sword/sabre/moonblade/proc/anti_stall()
+	visible_message(span_notice("[src] dissolves into moonlight."))
+	qdel(src)
+
+/obj/item/rogueweapon/sword/sabre/moonblade/Destroy()
+	if(SSroguemachine.martyrweapon == src)
+		SSroguemachine.martyrweapon = null
+	var/datum/component/martyrweapon/relic = GetComponent(/datum/component/martyrweapon)
+	if(relic)
+		relic.ClearFromParent()
+	return ..()

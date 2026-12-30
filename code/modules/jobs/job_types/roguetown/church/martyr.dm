@@ -251,6 +251,7 @@
 			to_chat(user, span_info("You must be holding the weapon in your active hand!"))
 
 #define WEAPON_SWORD /obj/item/rogueweapon/sword/long/martyr
+#define WEAPON_SABRE /obj/item/rogueweapon/sword/sabre/moonblade
 #define WEAPON_AXE /obj/item/rogueweapon/greataxe/steel/doublehead/martyr
 #define WEAPON_MACE /obj/item/rogueweapon/mace/goden/martyr
 #define WEAPON_TRIDENT /obj/item/rogueweapon/spear/partizan/martyr
@@ -263,17 +264,12 @@
 	addtimer(CALLBACK(src, PROC_REF(summon_weapon), I), 5 SECONDS, TIMER_UNIQUE)
 
 /datum/component/martyrweapon/proc/summon_weapon(obj/item/rogueweapon/weapon)
-	var/weapontype = pick(WEAPON_SWORD, WEAPON_MACE, WEAPON_TRIDENT, WEAPON_AXE, /obj/item/rogueweapon/sword/sabre/moonblade)
+	var/weapontype = pick(WEAPON_SWORD, WEAPON_MACE, WEAPON_TRIDENT, WEAPON_AXE, WEAPON_SABRE)
 	var/obj/item/rogueweapon/newweapon = new weapontype(get_turf(weapon))
 	newweapon.visible_message(span_danger("[newweapon] hardens itself, finally."))
 	SSroguemachine.martyrweapon = newweapon
 	QDEL_NULL(weapon)
 	return
-
-#undef WEAPON_SWORD
-#undef WEAPON_AXE
-#undef WEAPON_MACE
-#undef WEAPON_TRIDENT
 
 //IF it gets dropped, somehow (likely delimbing), turn it off immediately.
 /datum/component/martyrweapon/proc/on_drop(datum/source, mob/user)
@@ -370,7 +366,7 @@
 
 /datum/component/martyrweapon/proc/adjust_icons(tonormal = FALSE)
 	var/obj/item/I = parent
-	var/moonblade = istype(I, /obj/item/rogueweapon/sword/sabre/moonblade)
+	var/moonblade = istype(I, WEAPON_SABRE)
 	if(moonblade)
 		I.set_light_on(!tonormal)
 	if(!tonormal)
@@ -386,6 +382,12 @@
 		I.override_state = null
 
 	current_holder.regenerate_icons()
+
+#undef WEAPON_SWORD
+#undef WEAPON_SABRE
+#undef WEAPON_AXE
+#undef WEAPON_MACE
+#undef WEAPON_TRIDENT
 
 //This is called once all the checks are passed and the options are made by the player to commit.
 /datum/component/martyrweapon/proc/activate(mob/user, status_flag)

@@ -162,10 +162,6 @@
 	return TRUE
 
 /datum/action/cooldown/spell/obelisk_beam/proc/fire_laser()
-	return fire_obelisk_beam(owner, beam_range, beam_parts)
-
-/// Shared by the Voidstone obelisk and the Martyr's Moonblade. The caller owns the segments.
-/proc/fire_obelisk_beam(mob/living/owner, beam_range, list/beam_parts, segment_type = /obj/effect/obeliskbeam, impact_damage = 25)
 	owner.visible_message(span_danger("[owner] fires a aberrant beam!"))
 	playsound(owner, 'sound/magic/obeliskbeam.ogg', 150, FALSE, 0, 3)
 	var/turf/target_turf = get_ranged_target_turf(owner, owner.dir, beam_range)
@@ -181,12 +177,12 @@
 				break
 		if(blocked)
 			break
-		var/obj/effect/obeliskbeam/new_obeliskbeam = new segment_type(affected_turf)
+		var/obj/effect/obeliskbeam/new_obeliskbeam = new(affected_turf)
 		new_obeliskbeam.dir = owner.dir
 		beam_parts += new_obeliskbeam
 		new_obeliskbeam.assign_creator(owner)
 		for(var/mob/living/hit_mob in affected_turf.contents)
-			hit_mob.apply_damage(damage = impact_damage, damagetype = BURN)
+			hit_mob.apply_damage(damage = 25, damagetype = BURN)
 			to_chat(hit_mob, span_userdanger("You're blasted by [owner]'s aberrant beam!"))
 	if(!length(beam_parts))
 		return FALSE
