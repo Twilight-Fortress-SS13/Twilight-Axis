@@ -2,7 +2,7 @@
 	name = "Trait - Light Sensivity"
 	trait_to_apply = TRAIT_SUNLIGHT_SENSITIVE
 	desc = "The bearer eyes becomes really sensitive to light!"
-	points = 65
+	points = 50
 
 /datum/hag_boon/trait/curse/pacifist
 	name = "Trait - Pacifist"
