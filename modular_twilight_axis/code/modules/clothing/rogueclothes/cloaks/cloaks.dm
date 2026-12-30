@@ -1,15 +1,3 @@
-/obj/item/clothing/cloak/captain/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/storage/concrete/roguetown/cloak)
-
-/obj/item/clothing/cloak/captain/dropped(mob/living/carbon/human/user)
-	..()
-	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
-	if(STR)
-		var/list/things = STR.contents()
-		for(var/obj/item/I in things)
-			STR.remove_from_storage(I, get_turf(src))
-
 /obj/item/clothing/cloak/captain/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
@@ -445,3 +433,18 @@
 	inhand_mod = FALSE
 	color = null
 	allowed_race = NON_DWARVEN_RACE_TYPES
+
+/obj/item/clothing/cloak/half/shadowcloak
+	desc = "A heavy leather cloak held together by a gilded pin in the shape of a spider. Among the Drow, it marks one who \
+	does the quiet work of a noble House, far from the eyes of its Matriarch."
+
+/obj/item/clothing/cloak/tabard/shadowtabard
+	name = "stalker tabard"
+	desc = "A tabard of dark silk, its hem embroidered with a web of tarnished gold. Drow of the noble Houses wear it over \
+	their armor, so that friend and foe alike know whose banner they march beneath."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/cloaks.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/cloaks.dmi'
+	icon_state = "shadowtabard"
+	item_state = "shadowtabard"
+	custom_design = TRUE
+	boobed = FALSE

@@ -29,7 +29,7 @@ const FACTION_HELP =
   "Your faction applies to your character in the realm where it is available. It is always visible to other nobles if you're a noble, but otherwise only to people of the same faction."; // TA EDIT
 
 const ESTATE_HELP =
-  "Your estate location determines which economic region your Manor is in. Manor income comes from staffed workstations and is held during blockades. When workstations provide shipments, those are held until the route is clear. Manors set to a foreign realm or Landless are outside blockaded regions.";
+  "Your estate location determines which economic region your Manor is in. Manor income comes from staffed workstations and is normally held during blockades, though a staffed outpost may get it through. When workstations provide shipments, those are usually held until the route is clear, but an outpost may deliver them. Manors set to a foreign realm or Landless are outside blockaded regions."; // TA EDIT
 
 const LANDLESS = 'landless';
 

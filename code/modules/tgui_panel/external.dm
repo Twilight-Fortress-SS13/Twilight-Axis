@@ -25,10 +25,16 @@
 /client/proc/nuke_chat()
 	// Catch all solution (kick the whole thing in the pants)
 	winset(src, "outputwindow.legacy_output_selector", "left=output_legacy")
-	if(!tgui_panel || !istype(tgui_panel))
+	if(QDELETED(src)) // TA EDIT
+		return // TA EDIT
+	if(QDELETED(tgui_panel) || QDELETED(tgui_panel.window)) // TA EDIT
 		log_tgui(src, "tgui_panel datum is missing",
 			context = "verb/fix_tgui_panel")
-		tgui_panel = new(src)
+		if(!QDELETED(tgui_panel)) // TA EDIT START
+			qdel(tgui_panel)
+		if(QDELETED(src))
+			return
+		tgui_panel = new(src, "browseroutput") // TA EDIT END
 	tgui_panel.initialize(force = TRUE)
 	// Force show the panel to see if there are any errors
 	winset(src, "outputwindow.legacy_output_selector", "left=output_browser")
@@ -39,4 +45,5 @@
 
 	for(var/window_id in tgui_windows)
 		var/datum/tgui_window/window = tgui_windows[window_id]
-		window.reinitialize()
+		if(!QDELETED(window)) // TA EDIT
+			window.reinitialize() // TA EDIT

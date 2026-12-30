@@ -585,6 +585,7 @@
 	/// Used to see whether or not we display the wrist icon or the neck icon regardless.
 	var/wrist_display = FALSE
 	no_loot_taint = TRUE
+	allowed_race = list(RACES_CLOTHED /datum/species/gnoll)
 
 /obj/item/clothing/neck/roguetown/psicross/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
 	if(slot == SLOT_WRISTS || (wrist_display && slot != SLOT_NECK))
@@ -1295,6 +1296,8 @@
 	var/current_time = world.time
 	var/namechoice = input(user, "Input a new name", "Rename Object")
 	if(namechoice)
+		namechoice = trim(copytext_char(sanitize(namechoice), 1, MAX_NAME_LEN))
+	if(namechoice)
 		name = namechoice
 		choicename = TRUE
 	else
@@ -1882,4 +1885,3 @@
 	name = "Aurum's Amulets"
 	desc = "A long gold chain that was double woven for strength. At regular intervals, a gold loop just barely big enough to have something attached to it. Two of the loops had charms dangling from them. Each gold still. One in the shape of a Xylixian mask, the other in the shape of Dendor's claws."
 	icon_state = "lief_amulet"
-

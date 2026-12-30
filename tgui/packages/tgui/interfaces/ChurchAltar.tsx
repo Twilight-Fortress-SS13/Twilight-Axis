@@ -669,7 +669,7 @@ export const ChurchAltar = () => {
             <div
               style={{
                 ...cardStyle,
-                color: '#e8dfd3',
+                color: INK,
                 fontFamily: 'sans-serif',
               }}
             >
@@ -688,7 +688,7 @@ export const ChurchAltar = () => {
                     right: 0,
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    color: electionOpen ? '#69c786' : '#cbb89c',
+                    color: electionOpen ? '#e1f3df' : '#f5e9d8',
                     background: electionOpen ? '#21452c' : '#514439',
                     borderRadius: 10,
                     padding: '1px 8px',
@@ -704,7 +704,7 @@ export const ChurchAltar = () => {
               </div>
               <div
                 style={{
-                  color: '#c4aa85',
+                  color: INK_SOFT,
                   marginTop: 10,
                   fontSize: FONT_SMALL,
                   textAlign: 'center',
@@ -716,9 +716,9 @@ export const ChurchAltar = () => {
               <div
                 style={{ borderTop: '1px solid #705134', margin: '18px 0' }}
               />
-              <div style={{ textAlign: 'center', color: '#c4aa85' }}>
+              <div style={{ textAlign: 'center', color: INK_SOFT }}>
                 <div
-                  style={{ color: '#dfb66f', fontSize: 20, fontWeight: 'bold' }}
+                  style={{ color: SEAL_AMBER, fontSize: 20, fontWeight: 'bold' }}
                 >
                   {electionTime}
                 </div>
@@ -761,21 +761,21 @@ export const ChurchAltar = () => {
                         alignItems: 'center',
                         textAlign: 'center',
                         padding: 10,
-                        background: '#382a20',
+                        background: PARCHMENT_DEEP,
                         border: '1px solid #705134',
                         borderRadius: 8,
                       }}
                     >
                       <div style={{ fontWeight: 'bold' }}>{candidate.name}</div>
-                      <div style={{ color: '#c4aa85', fontSize: FONT_SMALL }}>
+                      <div style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
                         {candidate.role}
                       </div>
-                      <div style={{ color: '#d3a762', fontSize: FONT_SMALL }}>
+                      <div style={{ color: SEAL_AMBER, fontSize: FONT_SMALL }}>
                         {candidate.patron || 'Без покровителя'}
                       </div>
                       <div
                         style={{
-                          color: '#c4aa85',
+                          color: INK_SOFT,
                           fontSize: FONT_SMALL,
                           margin: '4px 0 8px',
                         }}
@@ -791,10 +791,10 @@ export const ChurchAltar = () => {
                             ...tabStyle(data.vote === candidate.ref),
                             width: '100%',
                             marginTop: 'auto',
-                            color: '#e8dfd3',
+                            color: '#fff5e3',
                             background:
                               data.vote === candidate.ref
-                                ? '#80613d'
+                                ? '#705134'
                                 : '#59462f',
                             border: '1px solid #80613d',
                             borderRadius: 6,
@@ -810,13 +810,13 @@ export const ChurchAltar = () => {
                   ))}
                 </div>
               ) : (
-                <div style={{ color: '#c4aa85', textAlign: 'center' }}>
+                <div style={{ color: INK_SOFT, textAlign: 'center' }}>
                   Храмовник · Послушник · Мученик
                 </div>
               )}
               <div
                 style={{
-                  color: '#c4aa85',
+                  color: INK_SOFT,
                   margin: '12px 0',
                   fontSize: FONT_SMALL,
                   textAlign: 'center',

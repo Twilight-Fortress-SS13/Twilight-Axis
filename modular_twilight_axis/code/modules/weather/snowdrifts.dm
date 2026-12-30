@@ -44,9 +44,9 @@ SUBSYSTEM_DEF(ta_snowdrifts)
 	return ..("D:[length(snowdrifts)] F:[length(snowfall_candidates)] E:[length(snowfall_exposed_candidates)] I:[snowfall_index_progress]/[snowfall_index_total] N:[snowfall_created_last_fire] G:[snowfall_grown_last_fire]")
 
 /datum/controller/subsystem/ta_snowdrifts/fire(resumed = FALSE)
-	var/datum/particle_weather/current_weather = SSParticleWeather?.runningWeather
-	var/snowing = current_weather?.running && current_weather.severity > 0 && (istype(current_weather, /datum/particle_weather/snow_gentle) || istype(current_weather, /datum/particle_weather/snow_storm))
-	var/heavy = istype(current_weather, /datum/particle_weather/snow_storm)
+	var/datum/weather/current_weather = SSweather?.runningWeather
+	var/snowing = current_weather?.running && current_weather.severity > 0 && (istype(current_weather, /datum/weather/snow_gentle) || istype(current_weather, /datum/weather/snow_storm))
+	var/heavy = istype(current_weather, /datum/weather/snow_storm)
 	precipitation_first = !precipitation_first
 	if(!snowfall_index_total || (snowfall_index_complete && (snowfall_index_season != SSseason?.current_season || (!snowing && world.time >= snowfall_index_updated_at + 10 MINUTES))))
 		reset_snowfall_index()

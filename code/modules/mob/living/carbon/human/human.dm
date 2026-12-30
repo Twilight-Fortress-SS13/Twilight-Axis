@@ -662,15 +662,10 @@
 	return TRUE
 
 /mob/living/carbon/human/vomit(lost_nutrition = 10, blood = 0, stun = 1, distance = 0, message = 1, toxic = 0)
-	if(stat == DEAD)
-		return FALSE
-	if(blood && (NOBLOOD in dna.species.species_traits) && !HAS_TRAIT(src, TRAIT_TOXINLOVER))
-		if(message)
-			visible_message(span_warning("[src] dry heaves!"), \
-							span_danger("I try to throw up, but there's nothing in your stomach!"))
-		if(stun)
-			Immobilize(200)
-		return 1
+	if(stat == DEAD) // TA EDIT
+		return FALSE // TA EDIT
+	if(blood && (NOBLOOD in dna.species.species_traits))
+		return TRUE
 	..()
 
 /mob/living/carbon/human/vv_get_dropdown()

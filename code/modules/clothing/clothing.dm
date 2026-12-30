@@ -642,16 +642,6 @@ BLIND		// can't see anything
 	if(visor_vars_to_toggle & VISOR_TINT)
 		tint ^= initial(tint)
 
-/obj/item/clothing/head/helmet/space/plasmaman/visor_toggling() //handles all the actual toggling of flags
-	up = !up
-	clothing_flags ^= visor_flags
-	flags_inv ^= visor_flags_inv
-	icon_state = "[initial(icon_state)]"
-	if(visor_vars_to_toggle & VISOR_FLASHPROTECT)
-		flash_protect ^= initial(flash_protect)
-	if(visor_vars_to_toggle & VISOR_TINT)
-		tint ^= initial(tint)
-
 /obj/item/clothing/proc/can_use(mob/user)
 	if(user && ismob(user))
 		if(!user.incapacitated())
@@ -741,19 +731,19 @@ BLIND		// can't see anything
 		return examine_text // TA EDIT END
 
 	var/str
-	str += "<b>ABSORPTION:</b> [colorgrade_rating("🔨 BLUNT", armor.blunt, elaborate = TRUE, max_tier = 5)]<br>"
+	str += "<b>ABSORPTION:</b> [colorgrade_rating("🔨 Blunt", armor.blunt, elaborate = TRUE, max_tier = 5)]<br>"
 	str += "<b>BLOCK:</b> "
-	str += "[colorgrade_rating("🪓 SLASH", armor.slash, elaborate = TRUE)] | "
-	str += "[colorgrade_rating("🗡️ STAB", armor.stab, elaborate = TRUE)] | "
-	str += "[colorgrade_rating("🏹 PIERCE", armor.piercing, elaborate = TRUE)]"
-	if(armor.fire > NONE || armor.bullet > NONE)
+	str += "[colorgrade_rating("🪓 Slash", armor.slash, elaborate = TRUE)] | "
+	str += "[colorgrade_rating("🗡️ Stab", armor.stab, elaborate = TRUE)] | "
+	str += "[colorgrade_rating("🏹 Pierce", armor.piercing, elaborate = TRUE)]"
+	if(armor.fire > NONE || armor.bullet > NONE) // TA EDIT START
 		str += "<br><b>RESIST:</b> "
 		var/list/resists = list()
 		if(armor.fire > NONE)
-			resists += colorgrade_rating("🔥 FIRE", armor.fire, elaborate = TRUE)
+			resists += colorgrade_rating("🔥 Fire", armor.fire, elaborate = TRUE)
 		if(armor.bullet > NONE)
-			resists += colorgrade_rating("💣 BULLET", armor.bullet, elaborate = TRUE, max_tier = 5)
-		str += resists.Join(" | ")
+			resists += colorgrade_rating("💣 Bullet", armor.bullet, elaborate = TRUE, max_tier = 5)
+		str += resists.Join(" | ") // TA EDIT END
 
 	if(examine_highlight_status && can_reveal_heresy(user, examine_highlight_status[1])) // TA EDIT
 		var/heresy_desc = get_examine_highlight_description(examine_highlight_status)

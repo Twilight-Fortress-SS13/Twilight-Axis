@@ -22,7 +22,7 @@ GLOBAL_LIST_EMPTY(ta_climate_abyssors_rage)
 		return FALSE
 	return !!SSoutdoor_effects?.turf_weather_affectable_z_levels[T.z]
 
-/proc/ta_climate_lightning_exposed(mob/living/L, datum/particle_weather/weather_source)
+/proc/ta_climate_lightning_exposed(mob/living/L, datum/weather/weather_source)
 	if(!L || QDELETED(L) || L.stat == DEAD || !isturf(L.loc) || !ta_climate_valid_outdoors(get_turf(L)))
 		return FALSE
 	if(HAS_TRAIT(L, TRAIT_WEATHER_IMMUNE) || HAS_TRAIT(L, TRAIT_WEATHER_PROTECTED) || HAS_TRAIT(L, TRAIT_RAINSTORM_IMMUNE))
@@ -34,7 +34,7 @@ GLOBAL_LIST_EMPTY(ta_climate_abyssors_rage)
 			return FALSE
 	return TRUE
 
-/proc/ta_climate_spawn_lightning(datum/particle_weather/weather_source, strike_count = 6)
+/proc/ta_climate_spawn_lightning(datum/weather/weather_source, strike_count = 6)
 	var/list/targets = list()
 	for(var/client/C in GLOB.clients)
 		if(!isliving(C.mob))
@@ -92,13 +92,13 @@ GLOBAL_LIST_EMPTY(ta_climate_abyssors_rage)
 	animate(src, alpha = 65, time = 8)
 	animate(alpha = 0, time = 12)
 
-/datum/particle_weather/proc/ta_climate_clear_owned_wind_hazards()
+/datum/weather/proc/ta_climate_clear_owned_wind_hazards()
 	for(var/obj/effect/weather/ta_climate_tornado/T as anything in GLOB.ta_climate_tornadoes.Copy())
 		if(T && !QDELETED(T) && T.ta_climate_source_weather == src)
 			qdel(T)
 
-/proc/ta_climate_spawn_wind_hazard(path, max_active = 2, min_distance = 8, max_distance = 20, min_spacing = 30, max_attempts = 3, datum/particle_weather/source_weather = null)
-	if(source_weather && (QDELETED(source_weather) || SSParticleWeather?.runningWeather != source_weather || !source_weather.running || source_weather.severity <= 0 || source_weather.vars["ta_climate_winding_down"]))
+/proc/ta_climate_spawn_wind_hazard(path, max_active = 2, min_distance = 8, max_distance = 20, min_spacing = 30, max_attempts = 3, datum/weather/source_weather = null)
+	if(source_weather && (QDELETED(source_weather) || SSweather?.runningWeather != source_weather || !source_weather.running || source_weather.severity <= 0 || source_weather.vars["ta_climate_winding_down"]))
 		return FALSE
 	if(!ispath(path, /obj/effect/weather/ta_climate_tornado))
 		return FALSE
@@ -193,12 +193,12 @@ GLOBAL_LIST_EMPTY(ta_climate_abyssors_rage)
 	var/sound_range = 20
 	var/sound_volume = 75
 	var/wind_immunity_trait = TRAIT_RAINSTORM_IMMUNE
-	var/datum/particle_weather/ta_climate_source_weather
+	var/datum/weather/ta_climate_source_weather
 
 /obj/effect/weather/ta_climate_tornado/proc/ta_climate_has_active_source_weather()
 	if(!ta_climate_source_weather)
 		return TRUE
-	return !QDELETED(ta_climate_source_weather) && SSParticleWeather?.runningWeather == ta_climate_source_weather && ta_climate_source_weather.running && !ta_climate_source_weather.vars["ta_climate_winding_down"] && ta_climate_source_weather.severity > 0
+	return !QDELETED(ta_climate_source_weather) && SSweather?.runningWeather == ta_climate_source_weather && ta_climate_source_weather.running && !ta_climate_source_weather.vars["ta_climate_winding_down"] && ta_climate_source_weather.severity > 0
 
 /obj/effect/weather/ta_climate_tornado/Initialize(mapload)
 	. = ..()

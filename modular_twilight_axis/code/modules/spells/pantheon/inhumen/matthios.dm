@@ -1069,6 +1069,9 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 		TRAIT_HARDDISMEMBER,
 		TRAIT_PIERCEIMMUNE,
 		TRAIT_LONGSTRIDER,
+		TRAIT_UNLYCKERABLE,
+		TRAIT_NOWW,
+		TRAIT_UNCONVERTIBLE,
 		TRAIT_NOFALLDAMAGE1,
 	)
 	inherent_biotypes = MOB_HUMANOID
@@ -1175,6 +1178,7 @@ GLOBAL_LIST_INIT(ta_matthios_authority_symbols, list(
 	attack_verb = list("punches", "strikes", "tears")
 
 /obj/item/rogueweapon/twilight_dragon_claw
+	abstract_type = /obj/item/rogueweapon/twilight_dragon_claw
 	name = "dragon claw"
 	desc = "It is said that true dragons used to infuse their claws with metal alloys to make them more dangerous in combat. Regardless of whether that's true, those talons, blessed by Matthios, are no less powerful."
 	item_state = null

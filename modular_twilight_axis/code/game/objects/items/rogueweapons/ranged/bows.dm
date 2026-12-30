@@ -253,3 +253,18 @@
 	name = "yumi bow"
 	desc = "The asymmetrical and elegant relic from Kazengun, hard-hitting and powerful, bringing fear to orcish hordes and demons on a whim."
 	icon_state = "yumi_bow"
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/stalker
+	name = "stalker recurve bow"
+	desc = "A recurve bow of zurkhwood, its limbs strung with spidersilk and tipped in darkened steel, the grip wound in a pattern of webs. It draws slowly and speaks only once, for those who would rather their prey never hear the string."
+	icon_state = "spiderbow"
+	damfactor = 1.15
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/watchman
+	icon_state = "recurve_bow_watchman"
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/warden
+	icon_state = "recurve_bow_warden"
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/autumn
+	icon_state = "recurve_bow_autumned"

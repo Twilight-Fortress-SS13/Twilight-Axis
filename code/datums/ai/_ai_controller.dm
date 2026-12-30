@@ -305,14 +305,28 @@ have ways of interacting with a specific atom and control it. They posses a blac
 /datum/ai_controller/proc/check_target_max_distance()
 	if(get_dist_3d(pawn, current_movement_target) <= max_target_distance)
 		return
-	if(current_movement_target == blackboard[BB_TRAVEL_DESTINATION] || in_hot_pursuit(current_movement_target))
+	if(current_movement_target == blackboard[BB_TRAVEL_DESTINATION] || current_movement_target == blackboard[BB_GUARD_LEADER] || in_hot_pursuit(current_movement_target))
+		return
+	if(blackboard[BB_PURSUIT_TARGET] && current_movement_target == blackboard[BB_TARGET_SEARCH_TURF])
 		return
 	CancelActions()
 
 /datum/ai_controller/proc/in_hot_pursuit(atom/target)
-	if(!target || blackboard["bb_last_ranged_attacker"] != target)
+	if(!target)
+		return FALSE
+	if(blackboard[BB_PURSUIT_TARGET] == target)
+		return TRUE
+	if(blackboard["bb_last_ranged_attacker"] != target)
 		return FALSE
 	return world.time - (blackboard["bb_last_ranged_hit_time"] || 0) < AI_HOT_PURSUIT_GRACE
+
+/datum/ai_controller/proc/pursue_across_z(atom/target)
+	if(!target || blackboard[BB_PURSUIT_TARGET] != target || !isturf(target.loc) || target.z == pawn.z)
+		return FALSE
+	if(blackboard[BB_TARGET_LAST_SEEN] != target)
+		remember_target_at(target)
+	search_for_target(target)
+	return TRUE
 
 /datum/ai_controller/proc/remember_target_at(atom/target)
 	if(blackboard[BB_TARGET_LAST_SEEN] != target)
@@ -399,7 +413,7 @@ have ways of interacting with a specific atom and control it. They posses a blac
 	recalculate_idle()
 
 /datum/ai_controller/proc/should_idle()
-	if(!can_idle)
+	if(!can_idle || blackboard[BB_GUARD_LEADER])
 		return FALSE
 	if(idle_requires_client) // TA EDIT START
 		for(var/datum/spatial_grid_cell/grid as anything in our_cells.member_cells)

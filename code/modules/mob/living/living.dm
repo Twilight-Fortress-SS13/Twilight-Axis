@@ -16,6 +16,7 @@
 		real_name = name
 	faction += "[REF(src)]"
 	GLOB.mob_living_list += src
+	vis_contents += GLOB.canopy_cutout
 	init_faith()
 
 /mob/living/Destroy()
@@ -457,7 +458,14 @@
 	if(pulling && AM != pulling)
 		stop_pulling()
 
-	changeNext_move(CLICK_CD_GRABBING)
+	// TA EDIT START
+	var/skip_pull_cd = FALSE
+	if(iscarbon(AM) && !HAS_TRAIT(AM, TRAIT_NOPAIN))
+		var/mob/living/carbon/pain_src = AM
+		skip_pull_cd = pain_src.pain_threshold > 0 && pain_src.get_complex_pain() >= pain_src.pain_threshold
+	if(!skip_pull_cd)
+		changeNext_move(CLICK_CD_GRABBING)
+	// TA EDIT END
 
 //	if(AM.pulledby && AM.pulledby != src)
 //		if(AM == src)
@@ -553,8 +561,11 @@
 			var/signal_result = SEND_SIGNAL(target, COMSIG_LIVING_GRAB_SELF_ATTEMPT, target, used_limb)
 			if(signal_result & COMPONENT_CANCEL_GRAB_ATTACK)
 				return FALSE
+			// TA EDIT START
 			if(C.mind && C != src)
-				changeNext_move(CLICK_CD_WRESTLING)
+				if(HAS_TRAIT(C, TRAIT_NOPAIN) || C.pain_threshold <= 0 || C.get_complex_pain() < C.pain_threshold)
+					changeNext_move(CLICK_CD_WRESTLING)
+			// TA EDIT END
 		else
 			var/obj/item/grabbing/O = new()
 			O.name = "[target.name]"
@@ -1330,6 +1341,7 @@
 			animate(client, tag = CMODE_SHAKE_ANIMATION)
 		cmode = FALSE
 	hud_used?.cmode_button?.update_icon()
+	update_canopy_plane()
 	on_cmode()
 	return TRUE
 
@@ -1510,6 +1522,14 @@
 
 	resist_chance *= combat_modifier
 	resist_chance = clamp(resist_chance, 5, 95)
+
+	// TA EDIT START
+	if(iscarbon(src) && !HAS_TRAIT(src, TRAIT_NOPAIN))
+		var/mob/living/carbon/pain_src = src
+		var/pain_percent = (pain_src.get_complex_pain() / max(pain_threshold, 1)) * 100
+		resist_chance -= min(round(pain_percent / 20) * 5, 25)
+		resist_chance = clamp(resist_chance, 5, 95)
+	// TA EDIT END
 
 	if(!L.compliance || !compliance)
 		if(badluck(7))
@@ -2289,8 +2309,8 @@
 			AT.get_remote_view_fullscreens(src)
 		else
 			clear_fullscreen("remote_view", 0)
-		client?.update_particle_weather_parallax()
-		client?.update_particle_weather_world_effect()
+		if(SSweather.runningWeather?.parallax_weather) // TA EDIT
+			client?.update_particle_weather_parallax() // TA EDIT
 
 GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 
@@ -2750,8 +2770,7 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	else
 		to_chat(src, message)
 	animate(client, pixel_x = world.icon_size*_x, pixel_y = world.icon_size*_y, ttime)
-	client.set_particle_weather_parallax_camera_offset(world.icon_size*_x, world.icon_size*_y, ttime)
-	client.set_particle_weather_world_camera_offset(world.icon_size*_x, world.icon_size*_y, ttime)
+	client.set_particle_weather_parallax_camera_offset(world.icon_size*_x, world.icon_size*_y, ttime) // TA EDIT
 //	RegisterSignal(src, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(stop_looking))
 	update_cone_show()
 
@@ -2804,9 +2823,7 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 		client.pixel_x = 0
 		client.pixel_y = 0
 	if(client.particle_weather_parallax_camera_offset_x || client.particle_weather_parallax_camera_offset_y)
-		client.set_particle_weather_parallax_camera_offset(0, 0, 2, SINE_EASING)
-	if(client.particle_weather_world_camera_offset_x || client.particle_weather_world_camera_offset_y)
-		client.set_particle_weather_world_camera_offset(0, 0, 2, SINE_EASING) // TA EDIT END
+		client.set_particle_weather_parallax_camera_offset(0, 0, 2, SINE_EASING) // TA EDIT END
 	if(isdullahan(src))
 		var/mob/living/carbon/human/human = src
 		var/obj/item/organ/dullahan_vision/vision = human.getorganslot(ORGAN_SLOT_HUD)

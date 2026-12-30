@@ -175,7 +175,7 @@
 		"extra_context" = extra_context,
 	)
 
-/datum/advclass/proc/equipme(mob/living/carbon/human/H, dummy = FALSE)
+/datum/advclass/proc/equipme(mob/living/carbon/human/H, dummy = FALSE, list/given_answers = null, apply_prefs = TRUE)
 	// input sleeps....
 	set waitfor = FALSE
 	if(!H)
@@ -185,6 +185,8 @@
 	if(outfit)
 		var/datum/outfit/class_outfit = new outfit()
 		class_outfit.advclass = src
+		if(given_answers)
+			class_outfit.given_class_answers = given_answers
 		H.equipOutfit(class_outfit, dummy)
 
 		if(dummy)	//This means we're doing a Char Sheet preview. We don't need to equip the dummy with anything else, the outfits are likely to runtime on their own.
@@ -208,9 +210,12 @@
 	for(var/lang in get_subclass_languages()) // TA EDIT
 		H.grant_language(lang) // TA EDIT
 
-	if(length(subclass_spells) && H.mind)
-		for(var/spell in subclass_spells)
+	for(var/spell in subclass_spells)
+		if(H.mind)
 			H.mind.AddSpell(new spell)
+		else if(ispath(spell, /datum/action/cooldown/spell) && !(locate(spell) in H.actions))
+			var/datum/action/cooldown/spell/granted = new spell(H)
+			granted.Grant(H)
 
 	if(reset_stats)
 		H.record_build_changes(BUILD_SOURCE_JOB, snapshot)
@@ -249,7 +254,7 @@
 
 	// After the end of adv class equipping, apply a SPECIAL trait if able
 
-	if(applies_post_equipment)
+	if(applies_post_equipment && apply_prefs)
 		apply_character_post_equipment(H)
 	if(H.mind)
 		var/datum/job/assigned_job = SSjob.GetJob(H.mind.assigned_role)
@@ -261,6 +266,7 @@
 			if(istype(horse_mob, /mob/living/simple_animal/hostile/retaliate/rogue))
 				var/mob/living/simple_animal/hostile/retaliate/rogue/rogue_animal = horse_mob
 				rogue_animal.assign_livestock_owner(H) // TA EDIT
+				rogue_animal.brand_starting_mount(H)
 	H.set_advsetup(FALSE)
 	H.mind?.refresh_spell_buttons()
 //======== Massive shitcode, that works at least.
@@ -326,7 +332,7 @@
 	if(class_tempo_faction)
 		H.tempo_faction_flag = class_tempo_faction
 
-	if(length(origin_limits) && H.client) //TA EDIT START
+	if(length(origin_limits) && H.client) // TA EDIT START
 		var/correlation = FALSE
 		for(var/origintype in origin_limits)
 			if(istype(H.client.prefs?.virtue_origin, origintype))
@@ -334,7 +340,7 @@
 		if(!correlation)
 			var/datum/virtue/origin/first_origin = origin_limits[1]
 			to_chat(H, span_warning("I've spent so many daes in [first_origin.origin_name] that I've come to call it my home."))
-			change_origin(H, first_origin) // TA EDIT
+			change_origin(H, first_origin) // TA EDIT END
 
 /datum/advclass/proc/change_origin(mob/living/carbon/human/H, new_origin = /datum/virtue/none, wording, apply_immediately = TRUE) // TA EDIT
 	var/client/player = H?.client

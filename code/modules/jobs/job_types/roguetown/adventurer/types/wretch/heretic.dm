@@ -111,6 +111,7 @@
 		if(/datum/patron/inhumen/baotha)
 			H.cmode_music = sound("sound/music/combat_baotha.ogg")
 			H.equip_to_slot_or_del(new /obj/item/clothing/neck/roguetown/psicross/inhumen/baotha, SLOT_RING, TRUE)
+			H.equip_to_slot_or_del(new /obj/item/book/rogue/bibble/baotha, SLOT_IN_BACKPACK, TRUE) // TA ADDITION
 			H.change_stat(STATKEY_INT, 1)
 			H.change_stat(STATKEY_PER, 3)
 			// TA ADDITION START - ADDS SKILLRANK BONUSES TO OTHER PATRONS
@@ -320,6 +321,7 @@
 		if(/datum/patron/inhumen/baotha)
 			H.cmode_music = sound("sound/music/combat_baotha.ogg")
 			H.equip_to_slot_or_del(new /obj/item/clothing/neck/roguetown/psicross/inhumen/baotha, SLOT_RING, TRUE)
+			H.equip_to_slot_or_del(new /obj/item/book/rogue/bibble/baotha, SLOT_IN_BACKPACK, TRUE) // TA ADDITION
 			// TA ADDITION START - ADDS SKILLRANK BONUSES TO OTHER PATRONS
 			H.adjust_skillrank(/datum/skill/misc/medicine, 1, TRUE)
 			H.adjust_skillrank(/datum/skill/craft/cooking, 2, TRUE)
@@ -537,6 +539,16 @@
 		/datum/patron/inhumen/baotha = /obj/item/rogueweapon/huntingknife/idagger/steel/baotha,
 		/datum/patron/inhumen/graggar = /obj/item/rogueweapon/huntingknife/combat/graggar,
 		/datum/patron/inhumen/matthios = /obj/item/rogueweapon/huntingknife/idagger/steel/matthios,
+		/datum/patron/divine/malum = /obj/item/rogueweapon/huntingknife/idagger/steel/malum, //TA EDIT START
+		/datum/patron/divine/necra = /obj/item/rogueweapon/huntingknife/idagger/steel/necra,
+		/datum/patron/divine/dendor = /obj/item/rogueweapon/huntingknife/idagger/steel/dendor,
+		/datum/patron/divine/abyssor = /obj/item/rogueweapon/huntingknife/idagger/steel/abyssor,
+		/datum/patron/divine/ravox = /obj/item/rogueweapon/huntingknife/idagger/steel/ravox,
+		/datum/patron/divine/astrata = /obj/item/rogueweapon/huntingknife/idagger/steel/astrata,
+		/datum/patron/divine/noc = /obj/item/rogueweapon/huntingknife/throwingknife/steel/noc,
+		/datum/patron/divine/eora = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying/eora,
+		/datum/patron/divine/xylix = /obj/item/rogueweapon/huntingknife/idagger/steel/devilsknife,
+		/datum/patron/divine/pestra = /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle, //TA EDIT END
 	)
 
 /datum/class_choice/heretic_spy_primary/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
