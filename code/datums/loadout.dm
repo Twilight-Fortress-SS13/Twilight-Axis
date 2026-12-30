@@ -6365,7 +6365,7 @@ GLOBAL_LIST_EMPTY(loadout_items_by_category)
 
 /datum/loadout_item/angelic_armor
 	name = "Saint Robe"
-	category = list("Броня", "Донат")
+	category = list("Одежда", "Донат")
 	path = /obj/item/clothing/suit/roguetown/shirt/robe/lunar/angelic
 	donatitem = TRUE
 	donat_tier = 3
