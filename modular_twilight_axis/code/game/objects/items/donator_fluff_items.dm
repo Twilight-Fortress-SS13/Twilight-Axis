@@ -1706,6 +1706,10 @@
 	icon_state = "priboots"
 	item_state = "priboots"
 
+/obj/item/clothing/shoes/roguetown/angelic/ComponentInitialize()
+	. = ..()
+	stepnoise_flag = STEPNOISE_HEELS
+
 /obj/item/clothing/cloak/angelic
 	name = "saint cloak"
 	desc = "A pale ceremonial coat with golden trim."
