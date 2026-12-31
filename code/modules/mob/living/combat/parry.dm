@@ -52,6 +52,13 @@
 	var/highest_defense = 0
 	var/obj/item/mainhand = get_active_held_item()
 	var/obj/item/offhand = get_inactive_held_item()
+	// TA EDIT: Soundbreakers parry unarmed while holding only musical instruments.
+	if((mainhand || offhand) \
+		&& (!mainhand || istype(mainhand, /obj/item/rogue/instrument)) \
+		&& (!offhand || istype(offhand, /obj/item/rogue/instrument)) \
+		&& soundbreaker_get_component_safe(defender))
+		mainhand = null
+		offhand = null
 	var/obj/item/used_weapon = mainhand
 	var/obj/item/rogueweapon/shield/buckler/offhand_buckler = get_inactive_held_item()	// buckler code
 	var/obj/item/rogueweapon/shield/buckler/mainhand_buckler = get_active_held_item()

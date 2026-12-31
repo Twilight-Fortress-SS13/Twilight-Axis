@@ -652,9 +652,6 @@
 	P.d_type = GetDamageFlag(bclass, damage_type)
 	P.armor_penetration = armor_penetration
 
-	var/obj/item/active = owner.get_active_held_item()
-	P.name = active ? active.name : "soundbreaking strike"
-
 	P.last_attack_success = FALSE
 	P.last_attack_target = null
 	var/success_off = FALSE
@@ -712,9 +709,6 @@
 	P.thrown_bclass = bclass
 	P.d_type = GetDamageFlag(bclass, damage_type)
 	P.armor_penetration = CalcAP(bclass)
-
-	var/obj/item/active = owner.get_active_held_item()
-	P.name = active ? active.name : "soundbreaking strike"
 
 	P.last_attack_success = FALSE
 	P.last_attack_target = null

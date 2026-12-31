@@ -16,6 +16,9 @@
 	invisibility = 101
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
+/obj/item/soundbreaker_proxy/get_melee_attack_verb(datum/intent/attack_intent, passive = FALSE)
+	return passive ? "struck" : "strikes"
+
 #define ATTACK_OVERRIDE_NODEFENSE 2
 
 /obj/item/soundbreaker_proxy/attack(mob/living/M, mob/living/user)
