@@ -68,13 +68,11 @@
 	desc = "The bearer will be guaranteed to knockdown the victim on kick."
 	points = 40
 
-#ifdef TRAIT_SENTINELOFWITS
 /datum/hag_boon/trait/sentinel_of_wits
 	name = "Trait - Sentinel Of Wits"
 	trait_to_apply = TRAIT_SENTINELOFWITS
 	desc = "The bearer will gain bonus to parry/dodge the smarter he is."
 	points = 10
-#endif
 
 /datum/hag_boon/trait/firearms_marksman
 	name = "Trait - Firearms Marksman"

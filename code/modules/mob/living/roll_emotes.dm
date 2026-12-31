@@ -757,6 +757,7 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	key_third_person = "int"
 	modifiers_list = list(
 		TRAIT_INTELLECTUAL = -1,
+		TRAIT_SENTINELOFWITS = -1, // TA EDIT
 		TRAIT_ARCYNE = -1,
 		TRAIT_DUMB = 1,
 		TRAIT_SIMPLESPEECH = 1,

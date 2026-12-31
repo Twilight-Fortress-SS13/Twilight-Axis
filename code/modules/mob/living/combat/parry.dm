@@ -204,6 +204,10 @@
 	if(!(mobility_flags & MOBILITY_STAND) && !has_status_effect(/datum/status_effect/buff/weapon_binded))
 		prob2defend *= 0.65
 
+	if(ishuman(defender) && HAS_TRAIT(defender, TRAIT_SENTINELOFWITS)) // TA EDIT START
+		var/mob/living/carbon/human/sentinel_defender = defender
+		prob2defend += sentinel_defender.calculate_sentinel_bonus() // TA EDIT END
+
 	if(HAS_TRAIT(attacker, TRAIT_ARMOUR_LIKED))
 		if(HAS_TRAIT(attacker, TRAIT_FENCERDEXTERITY))
 			prob2defend -= 5

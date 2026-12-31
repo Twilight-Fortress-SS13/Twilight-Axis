@@ -4495,6 +4495,7 @@
 #include "modular_twilight_axis\code\modules\climate\temperature.dm"
 #include "modular_twilight_axis\code\modules\climate\temperature_hud.dm"
 #include "modular_twilight_axis\code\modules\climate\temperature_wounds.dm"
+#include "modular_twilight_axis\code\modules\virtues\combat.dm"
 #include "modular_twilight_axis\code\modules\virtues\crafter.dm"
 #include "modular_twilight_axis\code\modules\virtues\utility.dm"
 #include "modular_twilight_axis\code\modules\erp_system\actions\erp_action_editor_schema.dm"

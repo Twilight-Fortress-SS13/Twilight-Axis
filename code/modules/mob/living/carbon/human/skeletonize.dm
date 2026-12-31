@@ -152,8 +152,7 @@
 		mind.AddSpell(new /datum/action/cooldown/spell/bonemend)
 		mind.add_antag_datum(new /datum/antagonist/skeleton())
 		mind.AddSpell(new /obj/effect/proc_holder/spell/self/suicidebomb/lesser)
-		mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diagnose/secular/zizo) // TA EDIT
-		mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/engineeranalyze/zizo) // TA EDIT
+		grant_poke_spell_zizo(src) // TA EDIT
 
 	visible_message(
 		span_boldwarning("[src]'s flesh burns away in necrotic flames, revealing bone beneath as they are consumed by the Lesser Work!"),
