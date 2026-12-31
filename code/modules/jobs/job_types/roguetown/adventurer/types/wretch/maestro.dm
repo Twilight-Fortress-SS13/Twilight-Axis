@@ -72,7 +72,7 @@
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
 		H.set_blindness(0)
-		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/maestro(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/maestro(H) // TA EDIT - ORIGINAL: wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
 /datum/class_choice/maestro_instrument
 	name = "Instrument"

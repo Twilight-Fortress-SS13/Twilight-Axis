@@ -66,7 +66,7 @@
 	beltl = /obj/item/rogueweapon/huntingknife/combat
 	if(H.mind)
 		H.set_blindness(0)
-		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/pyromaniac(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/pyromaniac(H) // TA EDIT - ORIGINAL: wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
 /datum/class_choice/pyromaniac_weapon
 	name = "Weapon"

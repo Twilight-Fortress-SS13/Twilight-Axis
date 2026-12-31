@@ -86,7 +86,7 @@
 	given_class_answers = list("Chant" = spellblade_chant_selected)
 
 	if(H.mind)
-		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/pariah(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/pariah(H) // TA EDIT - ORIGINAL: wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
 /datum/class_choice/pariah_helm
 	name = "Helm"

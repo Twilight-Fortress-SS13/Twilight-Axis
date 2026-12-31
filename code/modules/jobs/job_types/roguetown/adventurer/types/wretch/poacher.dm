@@ -69,7 +69,7 @@
 		)
 	if(H.mind)
 		H.set_blindness(0)
-		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/poacher(H) // TA EDIT
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/poacher(H) // TA EDIT - ORIGINAL: wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
 /datum/class_choice/poacher_weapon
 	name = "Weapon"

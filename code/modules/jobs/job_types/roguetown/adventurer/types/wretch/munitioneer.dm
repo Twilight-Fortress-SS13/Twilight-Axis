@@ -79,7 +79,7 @@
 		/obj/item/dye_brush = 1
 		)
 	if(H.mind)
-		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/munitioneer(H, src) // TA EDIT
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/munitioneer(H, src) // TA EDIT - ORIGINAL: wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
 /datum/outfit/job/roguetown/wretch/munitioneer/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
