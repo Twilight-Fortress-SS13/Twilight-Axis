@@ -125,3 +125,59 @@ GLOBAL_LIST_EMPTY(prepared_boons)
 
 		H.wildshape_untransform(TRUE)
 		H.remove_status_effect(/datum/status_effect/debuff/hag_bog_tether/wildshape)
+
+/obj/structure/roguemachine/mossmother/travel
+	var/hag_hut_root = FALSE
+
+/obj/structure/roguemachine/mossmother/travel/Initialize(mapload)
+	. = ..()
+	var/area/A = get_area(src)
+	if(istype(A, /area/rogue/indoors/shelter/bog_hag) && !hag_hut_root)
+		qdel(src)
+		return FALSE
+
+/obj/structure/roguemachine/mossmother/travel/hag_hut_root
+	hag_hut_root = TRUE
+
+/obj/structure/roguemachine/hag_heart
+	var/hag_hut = FALSE
+
+/obj/structure/roguemachine/hag_heart/Initialize(mapload)
+	. = ..()
+	var/area/A = get_area(src)
+	if(istype(A, /area/rogue/indoors/shelter/bog_hag) && !hag_hut)
+		qdel(src)
+		return FALSE
+
+/obj/structure/roguemachine/hag_heart/hag_hut
+	hag_hut = TRUE
+
+/obj/effect/landmark/start/hag
+	name = "noname"
+	icon_state = "arrow"
+	jobspawn_override = null
+
+/obj/effect/landmark/start/haglate
+	name = "noname"
+	icon_state = "arrow"
+	delete_after_roundstart = FALSE
+	jobspawn_override = null
+
+/obj/effect/landmark/start/hag/Initialize(mapload)
+	. = ..()
+	qdel(src)
+
+/obj/effect/landmark/start/haglate/Initialize(mapload)
+	. = ..()
+	qdel(src)
+
+/obj/effect/landmark/start/TAhag
+	name = "hag"
+	icon_state = "arrow"
+	jobspawn_override = list("Hag")
+
+/obj/effect/landmark/start/TAhaglate
+	name = "hag"
+	icon_state = "arrow"
+	delete_after_roundstart = FALSE
+	jobspawn_override = list("Hag")

@@ -71,3 +71,10 @@ map_files = ["jagged_jaw_inq_fix.dmm"]
 directory = "_maps/twilight_axis/templates/jagged_jaw/jagged_jaw_inq_fix/"
 required_map = "jagged_jaw.dmm"
 coordinates = [61, 171, 2]
+
+# hag hut dun world rework
+[templates.hag_hut]
+map_files = ["hag_hut.dmm"]
+directory = "_maps/twilight_axis/templates/other/"
+required_map = "wretch_coast.dmm"
+coordinates = [90, 90, 1]
