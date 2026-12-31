@@ -950,6 +950,29 @@
 				else
 					qdel(cBP)
 
+	// ORGAN TRANSFER PREPARATION TA EDIT START
+	var/list/organs_to_transfer = list()
+
+	for(var/slot in H.dna.species.organs)
+		if(slot == ORGAN_SLOT_BRAIN)
+			continue
+
+		if(H.getorganslot(slot))
+			continue
+
+		if(!H.dna.species.is_organ_slot_allowed(H, slot))
+			continue
+
+		var/obj/item/organ/cOrgan = C.getorganslot(slot)
+		if(!cOrgan)
+			continue
+
+		if(!cOrgan.get_availability(H.dna.species))
+			continue
+
+		organs_to_transfer += cOrgan
+	//TA EDIT END
+
 	// WOUND TRANSFER
 	var/list/wounds = H.get_wounds()
 
@@ -982,6 +1005,31 @@
 
 		if(tBP)
 			tBP.remove_wound(W.type)
+
+	// ORGAN TRANSFER TA EDIT START
+	for(var/obj/item/organ/cOrgan in organs_to_transfer)
+
+		if(QDELETED(cOrgan))
+			continue
+
+		if(cOrgan.organ_flags & ORGAN_VITAL)
+			continue
+
+		if(H.getorganslot(cOrgan.slot))
+			continue
+
+		if(cOrgan.owner && cOrgan.owner != C)
+			continue
+
+		if(cOrgan.owner == C)
+			cOrgan.Remove(C)
+
+		cOrgan.Insert(H, TRUE, FALSE)
+
+	H.update_body()
+	C.update_body()
+	//TA EDIT END
+
 
 	// CMODE FATIGUE TRANSFER
 	if(H.has_status_effect(/datum/status_effect/debuff/critwounded))
