@@ -1,4 +1,4 @@
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm // TA EDIT
 	name = "sandworm"
 	desc = "A monstrous worm that swims effortlessly through the desert."
 
@@ -37,23 +37,23 @@
 		/turf/open/floor/rogue/darkpath,
 	))
 
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/Initialize(mapload)
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/Initialize(mapload) // TA EDIT
 	. = ..()
 	AddComponent(/datum/component/ai_aggro_system)
 	if(burrow_ability)
 		var/datum/action/cooldown/spell/telegraphed_strike/burrow = new burrow_ability(src)
 		burrow.Grant(src)
 
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/death(gibbed)
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/death(gibbed) // TA EDIT
 	emerge()
 	return ..()
 
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/proc/can_burrow(turf/Turf)
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/proc/can_burrow(turf/Turf) // TA EDIT
 	if(!Turf)
 		Turf = get_turf(src)
 	return isturf(Turf) && is_type_in_typecache(Turf, burrow_turfs)
 
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/proc/burrow(duration)
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/proc/burrow(duration) // TA EDIT
 	if(burrowed)
 		return
 	burrowed = TRUE
@@ -62,7 +62,7 @@
 	addtimer(CALLBACK(src, PROC_REF(go_underground)), min(burrow_anim_time, duration))
 	addtimer(CALLBACK(src, PROC_REF(emerge)), duration + 1 SECONDS)
 
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/proc/go_underground()
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/proc/go_underground() // TA EDIT
 	if(!burrowed)
 		return
 	status_flags |= GODMODE
@@ -70,7 +70,7 @@
 	density = FALSE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/proc/emerge(turf/destination)
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/proc/emerge(turf/destination) // TA EDIT
 	if(!burrowed)
 		return
 	burrowed = FALSE
@@ -83,7 +83,7 @@
 	visible_message(span_danger("[src] erupts from the ground!"))
 	play_burrow_fx(emerge_fx_state)
 
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/proc/play_burrow_fx(state)
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/proc/play_burrow_fx(state) // TA EDIT
 	var/image/fx = image(icon, loc = src, icon_state = state)
 	fx.layer = FLY_LAYER
 	fx.plane = plane
@@ -95,7 +95,7 @@
 
 	flick_overlay(fx, show_to, burrow_anim_time)
 
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/proc/get_flank_turf(atom/A)
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/proc/get_flank_turf(atom/A) // TA EDIT
 	if(!isliving(A))
 		return get_turf(A)
 	var/mob/living/Living = A
@@ -105,7 +105,7 @@
 		return behind
 	return get_turf(Living)
 
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/wormling
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/wormling // TA EDIT
 	name = "sand wormling"
 	threat_point = THREAT_LOW
 	icon_state = "hatchling"
@@ -122,7 +122,7 @@
 	STACON = 5
 	burrow_anim_time = 8
 
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/stalker
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/stalker // TA EDIT
 	name = "sand stalker"
 	threat_point = THREAT_DANGEROUS
 	icon_living = "juvenile"
@@ -141,7 +141,7 @@
 	burrow_fx_state = "leave-juvenile"
 	emerge_fx_state = "invade-juvenile"
 
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/elder
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/elder // TA EDIT
 	name = "elder sandworm"
 	threat_point = THREAT_DEADLY
 	icon_living = "adult"
@@ -163,7 +163,7 @@
 	var/slam_ability = /datum/action/cooldown/spell/telegraphed_strike/mob_ability/sandworm_slam
 	var/charge_ability = /datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce/sandworm_charge
 
-/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/elder/Initialize(mapload)
+/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/elder/Initialize(mapload) // TA EDIT
 	. = ..()
 	if(slam_ability)
 		var/datum/action/cooldown/spell/telegraphed_strike/slam = new slam_ability(src)

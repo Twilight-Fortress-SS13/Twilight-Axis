@@ -26,11 +26,11 @@
 	. = ..()
 	if(!.)
 		return
-	var/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/worm = owner
+	var/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/worm = owner // TA EDIT
 	return istype(worm) && !worm.burrowed && worm.can_burrow() && worm.can_burrow(get_turf(target))
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/ground/sandworm_burrow/cast(atom/cast_on)
-	var/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/worm = owner
+	var/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/worm = owner // TA EDIT
 	if(!istype(worm) || worm.burrowed || !worm.can_burrow())
 		return FALSE
 	. = ..(worm.get_flank_turf(cast_on))
@@ -38,7 +38,7 @@
 		worm.burrow(get_strike_duration())
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/ground/sandworm_burrow/strike(mob/living/H, facing, list/indicator, atom/cast_on)
-	var/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/worm = H
+	var/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/worm = H // TA EDIT
 	if(istype(worm))
 		worm.emerge(locked_turf)
 	return ..()

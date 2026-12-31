@@ -54,7 +54,7 @@
 	user.apply_status_effect(/datum/status_effect/noctite_fortify)
 
 /particles/noctite_fortify
-	icon = 'modular_twilight_axis/icons/pr1955/generic.dmi'
+	icon = 'modular_twilight_axis/icons/effects/generic.dmi'
 	icon_state = list("dot" = 8,"curl" = 1)
 	width = 64
 	height = 96

@@ -225,7 +225,7 @@ GLOBAL_LIST_INIT(threat_spawner_budget_mults, alist(
 	if(AR?.threat_region)
 		TR = SSregionthreat.get_region(AR.threat_region)
 	if(TR && wave_tp_spent > 0)
-		TR.reduce_latent_ambush(wave_tp_spent)
+		TR.apply_ambush_reduction(wave_tp_spent) // TA EDIT
 		var/list/mobs_to_message = list()
 		var/mob/living/last_hitter = source.lastattacker_weakref?.resolve()
 		if(isliving(last_hitter) && last_hitter.mind)

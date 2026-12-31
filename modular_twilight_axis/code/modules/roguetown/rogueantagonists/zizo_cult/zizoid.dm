@@ -156,7 +156,7 @@
 
 /// Very temporary sprite
 /mob/living/simple_animal/hostile/retaliate/blood/weird
-	icon = 'modular_twilight_axis/icons/pr1955/carriageman.dmi'
+	icon = 'modular_twilight_axis/icons/roguetown/mob/monster/carriageman.dmi'
 	icon_state = "weird"
 
 /datum/intent/unarmed/ascendedclaw

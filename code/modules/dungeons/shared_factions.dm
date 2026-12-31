@@ -230,14 +230,14 @@
 	)
 	mook_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/hyena = 3,
-		/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/wormling = 2,
+		/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/wormling = 2, // TA EDIT
 	)
 	guard_types = list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/stalker = 2,
+		/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/stalker = 2, // TA EDIT
 		/mob/living/simple_animal/hostile/retaliate/rogue/hyena = 1,
 	)
 	elite_types = list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/elder = 1,
+		/mob/living/simple_animal/hostile/retaliate/rogue/dungeon_sandworm/elder = 1, // TA EDIT
 		/mob/living/simple_animal/hostile/retaliate/rogue/ifrit = 1,
 		/mob/living/simple_animal/hostile/retaliate/rogue/antlion = 1,
 	)

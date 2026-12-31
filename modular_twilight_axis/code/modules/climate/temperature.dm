@@ -1,5 +1,5 @@
 GLOBAL_VAR_INIT(ta_climate_cold_breath_overlay, mutable_appearance(
-	icon = 'modular_twilight_axis/icons/pr1955/coldbreath.dmi',
+	icon = 'modular_twilight_axis/icons/mob/temperature/coldbreath.dmi',
 	icon_state = "breath_m",
 	layer = MOB_LAYER + 0.1
 ))
