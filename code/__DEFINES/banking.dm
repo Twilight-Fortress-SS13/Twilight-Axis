@@ -18,6 +18,7 @@
 #define TAX_CATEGORY_RECOVERED_SPOILS "recovered spoils"
 #define TAX_CATEGORY_FINE "fine"
 #define TAX_CATEGORY_POLL_LEVY "poll levy"
+#define TAX_CATEGORY_ESTATE_LEVY "estate levy" // TA EDIT
 
 #define GENERIC_RATE_CAP 0.75
 #define CROWN_PURSE_SEED_BASE 1000
@@ -57,12 +58,15 @@
 // their slot) but do catch Crown-adjacent power roles who could meaningfully grief by
 // hoarding Crown coin and leaving the round.
 // ============================================================================
+//TA EDIT: added Vizier, Sultan
 #define KEEP_INSIDER_JOBS list( \
 	"Lord", \
 	"Prince", \
 	"Consort", \
 	"Hand", \
 	"Steward", \
+	"Vizier", \
+	"Sultan", \
 	"Clerk", \
 	"Seneschal", \
 	"Councillor", \

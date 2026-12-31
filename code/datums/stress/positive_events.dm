@@ -6,12 +6,12 @@
 /datum/stressevent/glorious_sunlight
 	timer = 1 MINUTES
 	stressadd = -5
-	desc = span_green("Astrata's sun is high above. I feel safe; her light a shield from the evils of this world.")
+	desc = span_green("Солнце Астраты высоко. Его свет защищает меня от зла этого мира.") // TA EDIT
 
 /datum/stressevent/gave_altar_offering
 	timer = 20 MINUTES
 	stressadd = -10
-	desc = span_boldgreen("I have made an offering to the Ten! The gods smile upon me.")
+	desc = span_boldgreen("Я принес дар Десяти! Боги благоволят мне.") // TA EDIT
 
 /datum/stressevent/convert
 	timer = 30 MINUTES
@@ -590,4 +590,25 @@
 /datum/stressevent/blessed_neutral
 	timer = 15 MINUTES
 	stressadd = -2
-	desc = span_green("I feel a presence scarcely watching over me. Ah, blessed be the Ten Saints and their guidance! They, too, will me to ENDURE!")
+	desc = span_green("I feel a presence scarcely watching over me. Ah, blessed be the Ten Saints and their guidance! They too will me to ENDURE!")
+
+/datum/stressevent/lovezizo
+	timer = 666 MINUTES
+	stressadd = -666 // :)
+	desc = list(span_green("ZIZOZIZOZIZO"))
+
+/datum/stressevent/leechcult
+	timer = 1 MINUTES
+	stressadd = 3
+	desc = list("<span class='red'>There's a little goblin in my head telling me to do things and I don't like it!</span>","<span class='red'>\"Kill your friends.\"</span>","<span class='red'>\"Make them bleed.\"</span>","<span class='red'>\"Give them no time to squeal.\"</span>","<span class='red'>\"Praise Zizo.\"</span>","<span class='red'>\"Death to the Ten.\"</span>","<span class='red'>\"We will recycle them.\"</span>")
+
+/atom/movable/screen/alert/status_effect/buff/noc_light_blessing
+	name = "Noc light blessing"
+	desc = "Свет Нок дает мне сил!"
+	icon_state = "holybuff"
+
+/datum/status_effect/buff/noc_light_blessing
+	id = "noc_light_blessing"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/noc_light_blessing
+	effectedstats = list(STATKEY_INT = 1, STATKEY_SPD = 2, STATKEY_LCK = 3, STATKEY_WIL = 1)
+	duration = 40 MINUTES

@@ -35,7 +35,7 @@ GLOBAL_LIST_EMPTY(virtues)
 	var/triumph_cost = 0
 	/// A custom addendum that explains what the virtue does outside of the traits / skill adjustments.
 	var/custom_text
-	/// If a virtue hits the soft cap we give them a 1 skill point boost
+	//if a virtue hits the soft cap we give them a 1 skill point boost
 	var/softcap = FALSE
 	var/list/hardcapped_skills = list()
 	/// Whether a virtue should show up in regular selection
@@ -199,6 +199,8 @@ GLOBAL_LIST_EMPTY(virtues)
 	if(tracked && !istype(virtue_type, /datum/virtue/none))
 		LAZYADD(tracked.virtue_records, new /datum/virtue_record(virtue_type, source, skills_gained, triumphs_before - recipient.get_triumphs()))
 	if(HAS_TRAIT(recipient, TRAIT_RESIDENT))
+		REMOVE_TRAIT(recipient, TRAIT_OUTLANDER, JOB_TRAIT) //TA EDIT
+		REMOVE_TRAIT(recipient, TRAIT_OUTLANDER, TRAIT_GENERIC) //TA EDIT
 		if(SStreasury.has_account(recipient))
 			SStreasury.generate_money_account(20, recipient)
 		else

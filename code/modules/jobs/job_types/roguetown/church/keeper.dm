@@ -1,8 +1,8 @@
 /datum/job/roguetown/keeper
 	title = "Keeper"
-	tutorial = "Disfigured, shunned, or simply filled with purpose and dedication for Pestra. Some of you are horrifically mutated, disfigured, or diseased. No matter, even the pretty ones feel the toll as it leaves their strength atrophied. Someone has to harvest the holy blood required to purify lux and perpetuate Pestra's gift of medicine. Unfortunately, that's you. That's correct, I'm the one tasked with protecting the sacred Heart Beast of Pestra here. To study it and empower it so that Pestra's medicine may blossom even in the furthest reaches of Azure. Keep in mind you are NOT directly affiliated with the Church of Azuria, the bishop is not your boss. You answer to the sect of Pestra foremost."
+	tutorial = "The Cult of the Keepers is a distinct branch of Pestra's fanatics who have dedicated their lives to caring for the Chimera Hearts. They believe that these monstrous creatures are Pestra's creations, designed to preserve knowledge of all the world's ailments, both physical and mental. The mysterious magic of the Chimera Hearts affects the bodies and minds of the Keepers, causing strange changes and mutations. Although the Keepers' fanatical devotion to the Hearts and their often twisted moral compass cause serious discontent among the Holy Sees, the Church tolerates their presence within its walls in light of the undeniable benefits the Hearts provide. As part of the Cult, it is your duty to not only please your Patron's great creation, but also appease the Bishop, as it is they who decide whether you are useful enough to keep around." //TA EDIT
 	flag = KEEPER
-	department_flag = SIDEFOLK // A little awkward, but they aren't attached to the church anymore.
+	department_flag = CHURCHMEN //TA EDIT
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
@@ -12,9 +12,10 @@
 	outfit = /datum/outfit/job/roguetown/keeper
 	display_order = JDO_KEEPER
 	give_bank_account = TRUE
-	min_pq = 1
+	min_pq = 5
 	max_pq = null
 	round_contrib_points = 3
+	same_job_respawn_delay = 20 MINUTES
 
 	job_traits = list(TRAIT_MEDICINE_EXPERT, TRAIT_HOMESTEAD_EXPERT,
 							TRAIT_ALCHEMY_EXPERT, TRAIT_SEWING_EXPERT,
@@ -29,7 +30,7 @@
 
 /datum/advclass/keeper
 	name = "Keeper"
-	tutorial = "Disfigured, shunned, or simply filled with purpose and dedication for Pestra. Some of you are horrifically mutated, disfigured, or diseased. No matter, even the pretty ones feel the toll as it leaves their strength atrophied. Someone has to harvest the holy blood required to purify lux and perpetuate Pestra's gift of medicine. Unfortunately, that's you. That's correct, I'm the one tasked with protecting the sacred Heart Beast of Pestra here. To study it and empower it so that Pestra's medicine may blossom even in the furthest reaches of Azure. Keep in mind you are NOT directly affiliated with the Church of Azuria, the bishop is not your boss. You answer to the followers of Pestra foremost."
+	tutorial = "The Cult of the Keepers is a distinct branch of Pestra's fanatics who have dedicated their lives to caring for the Chimera Hearts. They believe that these monstrous creatures are Pestra's creations, designed to preserve knowledge of all the world's ailments, both physical and mental. The mysterious magic of the Chimera Hearts affects the bodies and minds of the Keepers, causing strange changes and mutations. Although the Keepers' fanatical devotion to the Hearts and their often twisted moral compass cause serious discontent among the Holy Sees, the Church tolerates their presence within its walls in light of the undeniable benefits the Hearts provide. As part of the Cult, it is your duty to not only please your Patron's great creation, but also appease the Bishop, as it is they who decide whether you are useful enough to keep around." //TA EDIT
 	outfit = /datum/outfit/job/roguetown/keeper/basic
 	category_tags = list(CTAG_KEEPER)
 	// No perception as to dissuade picking statpacks to negate the strength penalty.

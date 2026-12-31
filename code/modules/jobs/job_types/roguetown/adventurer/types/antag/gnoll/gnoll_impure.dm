@@ -3,7 +3,6 @@
 	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED)
 	tutorial = "You have proven yourself worthy to Graggar, and he's granted you his blessing most divine. Now you hunt for worthy opponents, seeking out those strong enough to make you bleed."
 	min_pq = 0
-	reset_stats = TRUE
 
 	category_tags = list(CTAG_GNOLL_IMPURE)
 	subclass_choices = list(
@@ -31,7 +30,7 @@
 	subclass_spells = list(
 		/datum/action/cooldown/spell/gnoll/claws,
 	)
-	cmode_music = 'sound/music/combat_graggar.ogg'
+	cmode_music = sound("sound/music/combat_graggar.ogg")
 
 /datum/outfit/job/roguetown/gnoll_impure
 	name_role = "GNOLL"

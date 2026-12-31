@@ -38,6 +38,7 @@
 	data["encampments"] = SSdungeons.build_encampment_rows()
 	if(user.job in GLOB.keep_vault_viewer_roles)
 		data["vault"] = vault_state()
+	data["estate_patrol_report"] = get_blockaded_estate_patrol_data() // TA EDIT
 
 	var/list/events = list()
 	for(var/datum/economic_event/E as anything in GLOB.active_economic_events)
@@ -52,7 +53,7 @@
 		))
 	data["events"] = events
 
-	var/can_draw_loan = (user.job in GLOB.crown_authority_roles)
+	var/can_draw_loan = (user.job in GLOB.crown_authority_roles) && !SScity_assembly?.is_alderman(user)
 	data["atc_loan"] = list(
 		"available" = (can_draw_loan && SStreasury.atc_loan_available()) ? TRUE : FALSE,
 		"can_view" = can_draw_loan ? TRUE : FALSE,
@@ -64,6 +65,12 @@
 		"arrears_consumed" = SStreasury.atc_loan_arrears_consumed ? TRUE : FALSE,
 		"loans_drawn" = SStreasury.atc_loans_drawn_this_round,
 		"outstanding" = SStreasury.atc_loan_arrears_consumed ? SStreasury.treasury_debt : 0,
+		"authority_capital" = ta_economy_authority_capital(),
+		"authority_lower" = ta_economy_authority_lower(),
+		"authority_possessive" = ta_economy_authority_possessive(),
+		"authority_purse" = ta_economy_authority_purse(),
+		"trade_company" = ta_economy_trade_company(),
+		"pledge_grace_capital" = ta_economy_pledge_grace_capital(),
 	)
 	return data
 
@@ -124,6 +131,8 @@ GLOBAL_LIST_INIT(keep_vault_viewer_roles, list(
 		if("print_residency")
 			host.print_residency_letter(user)
 		if("take_atc_loan")
+			if(SScity_assembly?.is_alderman(user))
+				return TRUE
 			if(!(user.job in GLOB.crown_authority_roles))
 				to_chat(user, span_warning("Only Crown officials can take loans from the ATC."))
 				return

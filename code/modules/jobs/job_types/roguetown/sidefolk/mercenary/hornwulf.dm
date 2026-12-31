@@ -13,7 +13,7 @@
 		/datum/class_choice/hornwulf_weapon,
 	)
 	class_select_category = CLASS_CAT_RACIAL
-	cmode_music = 'sound/music/combat_dwarf.ogg'
+	cmode_music = sound("sound/music/combat_dwarf.ogg")
 	extra_context = "The Hornwulfs worship only the deities sanctioned by the Celestial Empire by the time of \
 	its fall."
 
@@ -30,11 +30,11 @@
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE, // TA EDIT
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/tracking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/labor/butchering = SKILL_LEVEL_JOURNEYMAN, // Butcher trolls
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE, // Sew up the countless holes you will be receiving
-		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE, //bare minimum so they can use silverfaces and the like
 	)
 
 /datum/outfit/job/roguetown/mercenary/hornwulf
@@ -56,8 +56,10 @@
 		backpack_contents = list(
 			/obj/item/rogueweapon/huntingknife = 1,
 			/obj/item/roguekey/mercenary = 1,
-			/obj/item/rope/chain = 1
+			/obj/item/rope/chain = 1, // TA EDIT
+			/obj/item/book/rogue/trophy_rules = 1 // TA EDIT
 		)
+		H.AddComponent(/datum/component/trophy_hunter) //TA edit - added trophy_hunter component
 
 /datum/outfit/job/roguetown/mercenary/hornwulf/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
@@ -203,6 +205,12 @@
 			.++
 	return min(., 3)
 
+/datum/action/cooldown/spell/rage/axedance/get_adjusted_cooldown() // TA EDIT START
+	. = ..()
+	if(ishuman(owner))
+		var/mob/living/carbon/human/H = owner
+		. = round(. * H.get_trophy_rage_cooldown_mult()) // TA EDIT END
+
 /atom/movable/screen/alert/status_effect/buff/rage/axedance
 	name = "Dance of the Axes"
 	desc = span_bloody("I AM AN AVATAR OF DIVINE MIGHT")
@@ -212,6 +220,12 @@
 	outline_colour = "#EB4445"
 	start_message = "I AM AN AVATAR OF DIVINE MIGHT!"
 	end_message = "My rage subsides."
+
+/datum/status_effect/buff/rage/axedance/on_apply() // TA EDIT START
+	. = ..()
+	if(. && ishuman(owner))
+		var/mob/living/carbon/human/H = owner
+		duration += H.get_trophy_rage_duration_bonus() // TA EDIT END
 
 /obj/item/storage/belt/rogue/leather/hornwulf
 	name = "rugged dwarven belt"

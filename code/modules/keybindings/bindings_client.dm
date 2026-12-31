@@ -55,10 +55,15 @@
 		else
 			full_key = "[AltMod][CtrlMod][ShiftMod][_key]"
 	var/keycount = 0
+	var/hotbar_handled = FALSE // TA EDIT
 	for(var/kb_name in prefs.key_bindings[full_key])
 		keycount++
 		var/datum/keybinding/kb = GLOB.keybindings_by_name[kb_name]
 		if(kb)
+			if(is_hotbar_keybinding(kb)) // TA EDIT START
+				if(hotbar_handled)
+					continue
+				hotbar_handled = TRUE // TA EDIT END
 			if(kb.down(src) && keycount >= MAX_COMMANDS_PER_KEY)
 				break
 

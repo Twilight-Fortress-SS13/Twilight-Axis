@@ -36,6 +36,7 @@ export const DispatchesView = (props: { data: Data }) => {
   const blockades = data.blockades || [];
   const encampments = data.encampments || [];
   const vault = data.vault;
+  const patrolReport = data.estate_patrol_report; // TA EDIT
 
   const p = data.banditry_projection;
   const hasBrigands = !!p && (p.total > 0 || p.debt > 0 || p.hoard_total > 0);
@@ -87,6 +88,17 @@ export const DispatchesView = (props: { data: Data }) => {
         {blockades.length > 0 && (
           <div>
             <div style={headerStyle}>Blockaded Regions</div>
+            {/*TA EDIT START*/}
+            {!!patrolReport?.reduction && (
+              <div style={{ ...smallSoft, marginBottom: '6px' }}>
+                Estate patrols: up to -{patrolReport.reduction} villains due to estate
+                patrols when a blockade contract is issued.
+                {!!patrolReport.estates.length && (
+                  <> Contributing estates: {patrolReport.estates.join('; ')}.</>
+                )}
+              </div>
+            )}
+            {/*TA EDIT END*/}
             {blockades.map((route) => (
               <div key={route.name} style={{ marginBottom: '6px' }}>
                 <b>{route.name}</b>

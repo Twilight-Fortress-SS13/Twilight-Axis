@@ -207,4 +207,22 @@
 				used = list('sound/vo/wolfwhistle1.ogg', 'sound/vo/wolfwhistle2.ogg')
 			if("iwhistle")
 				used = list('sound/vo/impresswhistle1.ogg', 'sound/vo/impresswhistle2.ogg')
+
+			//MODULAR TWILIGHT AXIS
+			if("softmoan")
+				used = list('sound/misc/mat/sex_moans/fem_man/SWFMoan213.ogg')
+			if("moan")
+				used = list('modular_twilight_axis/sound/misc/vo/male/gen/moan.ogg')
+			if("lmeow")
+				used = list('modular_twilight_axis/sound/misc/vo/lmeow1.ogg', 'modular_twilight_axis/sound/misc/vo/lmeow2.ogg', 'modular_twilight_axis/sound/misc/vo/lmeow3.ogg', 'modular_twilight_axis/sound/misc/vo/lmeow4.ogg', 'modular_twilight_axis/sound/misc/vo/lmeow5.ogg',)
+			if("cpurr")
+				used = list('modular_twilight_axis/sound/misc/vo/cpurr.ogg')
+			if("squish")
+				used = list('modular_twilight_axis/sound/misc/vo/ooze/squish.ogg')
+			if("bubbling")
+				used = list('modular_twilight_axis/sound/misc/vo/ooze/bubble1.ogg', 'modular_twilight_axis/sound/misc/vo/ooze/blubbr1.ogg', 'modular_twilight_axis/sound/misc/vo/ooze/blubbr2.ogg', 'modular_twilight_axis/sound/misc/vo/ooze/blubbr3.ogg', 'modular_twilight_axis/sound/misc/vo/ooze/bubble2.ogg', 'modular_twilight_axis/sound/misc/vo/ooze/bubble3.ogg')
+			if("mhappy")
+				used = list('modular_twilight_axis/sound/misc/vo/moth/mothsqueak.ogg')
+			if("msaddly")
+				used = list('modular_twilight_axis/sound/misc/vo/moth/moth_bwa.ogg')
 	return used

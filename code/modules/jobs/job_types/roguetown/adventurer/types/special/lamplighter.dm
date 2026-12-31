@@ -3,6 +3,7 @@
 	vice_restrictions = list(/datum/charflaw/targeted, /datum/charflaw/hunted, /datum/charflaw/wanted) // The guild of Not Starting Shit does not allow you in their ranks if you're Going To Cause Shit
 	virtue_restrictions = list(/datum/virtue/combat/magical_potential, /datum/virtue/combat/devotee)
 	flag = LAMPLIGHTER
+	political_faction = POLITICAL_FACTION_NEUTRAL //TA EDIT
 	department_flag = WANDERERS
 	faction = "Station"
 	total_positions = 3
@@ -14,8 +15,9 @@
 	display_order = JDO_LAMPLIGHTER
 	selection_color = JCOLOR_WANDERER
 	show_in_credits = TRUE
-	min_pq = 5
+	min_pq = 10
 	max_pq = null
+	same_job_respawn_delay = 30 MINUTES
 
 	advclass_cat_rolls = list(CTAG_LAMPLIGHTER = 20)
 	PQ_boost_divider = 10

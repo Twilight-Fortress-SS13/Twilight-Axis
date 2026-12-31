@@ -6,7 +6,7 @@
 	forbidden_races = list(RACES_DESPISED)
 
 	outfit = /datum/outfit/job/roguetown/adventurer/peasant
-	cmode_music = 'sound/music/cmode/towner/combat_towner2.ogg'
+	cmode_music = sound("sound/music/cmode/towner/combat_towner2.ogg")
 	category_tags = list(CTAG_PILGRIM, CTAG_TOWNER)
 	subclass_spells = list(
 		/obj/effect/proc_holder/spell/targeted/blesscrop/secular,
@@ -60,7 +60,7 @@
 						/obj/item/natural/ash=1,
 						/obj/item/flashlight/flare/torch = 1,
 						/obj/item/rogueweapon/scabbard/sheath = 1,
-						/obj/item/halter = 1,
+						/obj/item/leash = 1,
 						/obj/item/rogueweapon/huntingknife/scissors = 1,
 						/obj/item/branding_iron = 1,
 						/obj/item/natural/bundle/cloth/roll = 1,
@@ -69,4 +69,3 @@
 	backr = /obj/item/rogueweapon/hoe
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_WORKING_CLASS, H)
-	H.set_blindness(0)

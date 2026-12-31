@@ -59,6 +59,14 @@
 	// Same as above, but adjusts thirst.
 	H.adjust_hydration(100 + ((assocskill * assocskill)*2))
 
+	// TA ADDITION START
+	H.energy_add(100 + ((assocskill * assocskill)*2))
+	H.adjustToxLoss(-4 * assocskill)
+	var/datum/reagents/holder = H.reagents
+	for(var/datum/reagent/R in H.reagents.reagent_list)
+		if(R.harmful)
+			holder.remove_reagent(R.type, 1)
+	// TA ADDITION END
 
 	// Apply stress effects
 	if(assocskill > SKILL_LEVEL_APPRENTICE)
@@ -114,8 +122,10 @@
 	F.faretype = max(clamp(skill, 1, 5), quality)
 	if(skill < 5 || patron.type != /datum/patron/divine/eora)
 		F.add_filter(BLESSED_FOOD_FILTER, 1, list("type" = "outline", "color" = "#ff00ff", "size" = 1))
+		F.rotprocess *= 2 // TA ADDITION
 	else
 		F.add_filter(BLESSED_FOOD_FILTER, 1, list("type" = "outline", "color" = "#f0b000", "size" = 1))
+		F.rotprocess = FALSE // TA ADDITION
 	RegisterSignal(F, COMSIG_FOOD_EATEN, PROC_REF(on_food_eaten))
 
 /datum/component/blessed_food/proc/on_food_eaten(datum/source, mob/living/eater, mob/living/feeder)
@@ -123,9 +133,13 @@
 	if(eater.nutrition <= NUTRITION_LEVEL_HUNGRY && !HAS_TRAIT(eater, TRAIT_NOHUNGER) && !HAS_TRAIT(parent, TRAIT_BLESSED_FOOD_FAVOR_GIVEN))
 		ADD_TRAIT(parent, TRAIT_BLESSED_FOOD_FAVOR_GIVEN, TRAIT_GENERIC)
 		GLOB.church_favor.earn(2, "EORA - BLESSED ALMS")
+	// TA REMOVAL START
+	/*
 	if(eater == caster)
 		eater.visible_message(span_notice("The divine energy fizzles harmlessly around [caster]."))
 		return
+	*/
+	// TA REMOVAL END
 
 	eater.apply_status_effect(/datum/status_effect/buff/healing, (quality + (skill / 5)) * bitesize_mod)
 	if(skill > 4 && patron.type == /datum/patron/divine/eora)
@@ -195,9 +209,9 @@
 	w_class = WEIGHT_CLASS_TINY
 	throw_speed = 1
 	throw_range = 3
-	equip_delay_other = 10 SECONDS
 	// Pretty fragile
 	max_integrity = 150
+	var/debuffing_aura = FALSE
 
 /obj/item/clothing/head/peaceflower/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
@@ -205,10 +219,36 @@
 		ADD_TRAIT(user, TRAIT_PACIFISM, "peaceflower_[REF(src)]")
 		if(user.patron.type != /datum/patron/divine/eora)
 			user.AddComponent(/datum/component/peaceflower_tracker, src)
+		// TA ADDITION START
+		else
+			if(user.devotion?.level >= CLERIC_T1)
+				user.apply_status_effect(/datum/status_effect/buff/mass_eora_bond, debuffing_aura)
+
+/obj/item/clothing/head/peaceflower/AltRightClick(mob/user)
+	. = ..()
+	var/mob/living/carbon/human/H = user
+	if(H.devotion?.level >= CLERIC_T1)
+		if(debuffing_aura)
+			debuffing_aura = FALSE
+			to_chat(H, span_eora("If equiped on head, this flower will absorb damage from everyone around..."))
+		else
+			debuffing_aura = TRUE
+			to_chat(H, span_eora("If equiped on head, this flower will absorb damage from everyone around, and make them weak..."))
+
+/obj/item/clothing/head/peaceflower/examine(mob/user)
+	. = ..()
+	if(iscarbon(user))
+		var/mob/living/carbon/c = user
+		if(c.patron.type == /datum/patron/divine/eora)
+			. += skill_check_text("Eora", TRUE, "Alt-Clicking on it before equipping on head will create/remove debuffing effect.")
+		else
+			. += skill_check_text("Eora", FALSE, "My devotion to Eora is too weak, the whispers of the void remain silent.")
+// TA ADDITION END
 
 /obj/item/clothing/head/peaceflower/dropped(mob/living/carbon/human/user)
 	..()
 	REMOVE_TRAIT(user, TRAIT_PACIFISM, "peaceflower_[REF(src)]")
+	user.remove_status_effect(/datum/status_effect/buff/mass_eora_bond) // TA ADDITION
 	var/datum/component/peaceflower_tracker/T = user.GetComponent(/datum/component/peaceflower_tracker)
 	if(T)
 		qdel(T)
@@ -257,7 +297,7 @@
 	if(istype(target, /mob/living/carbon/human)) //Putting flower on head check
 		var/mob/living/carbon/human/C = target
 		if(!C.get_item_by_slot(SLOT_HEAD))
-			if(!do_after_mob(user, target, 10 SECONDS))
+			if(!do_after_mob(user, target, 5 SECONDS)) // TA EDIT - ORIGINAL: 10 SECONDS
 				to_chat(user, span_warning("Both of you have to stand still for this to work!"))
 				revert_cast()
 				return FALSE
@@ -356,7 +396,7 @@
 	wound_chance = 40 - (5 * holy_skill)
 
 	// Correct signal name
-	RegisterSignal(parent, COMSIG_MOB_APPLY_DAMGE, PROC_REF(on_damage))
+	RegisterSignal(parent, COMSIG_MOB_APPLY_DAMGE_BLOCKED, PROC_REF(on_damage)) // TA EDIT - ORIGINAL: RegisterSignal(parent, COMSIG_MOB_APPLY_DAMGE, PROC_REF(on_damage))
 	RegisterSignal(parent, COMSIG_LIVING_MIRACLE_HEAL_APPLY, PROC_REF(on_heal))
 	RegisterSignal(parent, COMSIG_PARENT_QDELETING, PROC_REF(on_deletion))
 
@@ -420,7 +460,7 @@
 	if(L)
 		L.remove_status_effect(/datum/status_effect/eora_bond)
 		UnregisterSignal(L, list(
-			COMSIG_MOB_APPLY_DAMGE,
+			COMSIG_MOB_APPLY_DAMGE, // TA EDIT - ORIGINAL: COMSIG_MOB_APPLY_DAMGE
 			COMSIG_LIVING_MIRACLE_HEAL_APPLY,
 			COMSIG_PARENT_QDELETING
 		))
@@ -448,8 +488,8 @@
 	action_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_state = "bliss"
-	range = 1
-	chargetime = 0.5 SECONDS
+	range = 3 // TA EDIT - ORIGINAL: 1
+	chargetime = 1.5 SECONDS // TA EDIT - ORIGINAL: 0.5 SECONDS
 	invocations = list("By Eora's grace, let our fates intertwine!")
 	sound = 'sound/magic/magnet.ogg'
 	recharge_time = 60 SECONDS
@@ -470,10 +510,14 @@
 		revert_cast()
 		return FALSE
 
+	// TA REMOVAL START
+	/*
 	if(!do_after(user, 2 SECONDS, target = target))
 		to_chat(user, span_warning("The bond requires focused concentration!"))
 		revert_cast()
 		return FALSE
+	*/
+	// TA REMOVAL END
 
 	var/consent = alert(target, "[user] offers a lifebond. Accept?", "Heartweave", "Yes", "No")
 	if(consent != "Yes" || QDELETED(target))

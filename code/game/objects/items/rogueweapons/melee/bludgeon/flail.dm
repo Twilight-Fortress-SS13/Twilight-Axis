@@ -249,3 +249,14 @@
 	force = 27
 	wdefense = 3
 	wbalance = WBALANCE_HEAVY
+
+/obj/item/rogueweapon/flail/peasantwarflail/steel // TA EDIT START
+	name = "steel greatflail"
+	desc = "The greatflail's noblehearted brother, rebuking unruly assailants with a sextuple-spiked countermeasure."
+	force = 15
+	wdefense = 6
+	minstr = 12
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/legacy_blunt64.dmi'
+	icon_state = "sgreatflail"
+	smeltresult = /obj/item/ingot/steel
+	max_integrity = 200 // TA EDIT END

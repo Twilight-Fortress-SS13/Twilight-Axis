@@ -1,19 +1,19 @@
 // Templar monk equivalent
-// Identical stats/traitswise, but no access to templar unarmed gear and an unambiguously worse miracleset for combat. One slot. Their role is to guard the squishy painters and they can't do that if they have arms like wet noodles.
+// No dodge expert, relies on parrying and higher con instead
 /datum/advclass/templar/maris
 	name = "Maris"
 	tutorial = "One of Abyssor's sentinels dedicated to the path of the dream painter. You are amongst the protectors of the cult, keeping your fellow cultists safe from dreamfiends. You are beholden to the word of the Bishop whose basement you dwell in."
 	outfit = /datum/outfit/job/roguetown/maris
 	allowed_patrons = list(/datum/patron/divine/abyssor)
-	traits_applied = list(TRAIT_WATERBREATHING, TRAIT_CIVILIZEDBARBARIAN, TRAIT_DODGEEXPERT)
+	traits_applied = list(TRAIT_WATERBREATHING, TRAIT_CIVILIZEDBARBARIAN) // TA EDIT
 	category_tags = list(CTAG_TEMPLAR)
 	maximum_possible_slots = 1
-	subclass_stats = list(
-		STATKEY_STR = 2,
-		STATKEY_CON = 1,
-		STATKEY_WIL = 2,
-		STATKEY_SPD = 1
-	)
+	subclass_stats = list( // TA EDIT START
+		STATKEY_CON = 2,
+		STATKEY_WIL = 3,
+		STATKEY_SPD = 1,
+		STATKEY_PER = 1,
+	) // TA EDIT END
 	subclass_skills = list(
 		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
@@ -56,7 +56,7 @@
 		/obj/item/mini_flagpole/church,
 		/obj/item/rogueweapon/huntingknife/paint
 		)
-	H.cmode_music = 'sound/music/combat_holy.ogg' //on-par w/ monks
+	H.cmode_music = sound("sound/music/combat_holy.ogg") // TA EDIT //on-par w/ monks
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	ADD_TRAIT(H, TRAIT_INK_AFFINITY, ROUNDSTART_TRAIT)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_2)
@@ -67,7 +67,6 @@
 	name = "Weapon"
 	options = list(
 		"Discipline - Unarmed" = list(
-			"skills" = list(/datum/skill/misc/athletics = SKILL_LEVEL_MASTER),
 			"r_hand" = /obj/item/clothing/gloves/roguetown/bandages/pugilist,
 		),
 		"Knuckledusters" = list(

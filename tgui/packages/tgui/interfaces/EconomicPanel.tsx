@@ -895,8 +895,8 @@ export const EconomicPanel = () => {
                     </Button.Confirm>
                   </Stack.Item>
                   <Stack.Item>
-                    <Button.Confirm onClick={() => act('fire_estate_incomes')}>
-                      Distribute Estates
+                    <Button.Confirm onClick={() => act('process_manor_shipments')}>
+                      Process Manor Shipments
                     </Button.Confirm>
                   </Stack.Item>
                   <Stack.Item>

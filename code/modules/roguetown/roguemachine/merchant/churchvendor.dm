@@ -1,6 +1,6 @@
 /obj/structure/roguemachine/churchvendor
-	name = "Holy See Requisitions"
-	desc = "A gilded apparatus used to contact the Holy See, offering sanctioned equipment and provisions to the Church, shipped from Grenzelhoft. Its services are reserved for the faithful."
+	name = "Church Requisitions" // TA EDIT
+	desc = "Позолоченный аппарат для связи с высшим духовенством. Позволяет служителям Церкви заказывать одобренное снаряжение и припасы." // TA EDIT
 	icon = 'icons/roguetown/misc/machines.dmi'
 	icon_state = "goldvendor" //this sprite has been sitting around in machines.dmi and isn't actually used anywhere else
 	density = FALSE
@@ -46,11 +46,11 @@
 
 /obj/structure/roguemachine/churchvendor/ui_interact(mob/user, datum/tgui/ui)
 	if(!is_church_member(user))
-		to_chat(user, span_warning("Only members of the Church may use these requisitions."))
+		to_chat(user, span_warning("Церковным снабжением могут пользоваться только служители Церкви.")) // TA EDIT
 		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "ChurchVendor", name)
+		ui = new(user, src, "ChurchVendor", "Церковное снабжение") // TA EDIT
 		ui.open()
 
 /obj/structure/roguemachine/churchvendor/ui_data(mob/user)
@@ -85,6 +85,7 @@
 			"unlocked" = GLOB.church_devotion.has_undivided_upgrade(category.required_upgrade) && (!entry.required_upgrade || GLOB.church_devotion.has_undivided_upgrade(entry.required_upgrade)),
 		))
 	return list(
+		"church_authority" = church_authority_name(), // TA EDIT
 		"divine_favor" = floor(GLOB.church_favor.favor * 10) / 10,
 		"unlocked" = GLOB.church_devotion.has_undivided_upgrade("requisitions"),
 		"categories" = category_data,
@@ -100,10 +101,10 @@
 		return FALSE
 	var/mob/user = ui.user
 	if(!is_church_member(user))
-		to_chat(user, span_warning("Only members of the Church may use these requisitions."))
+		to_chat(user, span_warning("Церковным снабжением могут пользоваться только служители Церкви.")) // TA EDIT
 		return FALSE
 	if(!GLOB.church_devotion.has_undivided_upgrade("requisitions"))
-		to_chat(user, span_warning("Divine Requisitions has not been unlocked."))
+		to_chat(user, span_warning("Церковное снабжение еще не открыто.")) // TA EDIT
 		return FALSE
 	var/id = params["id"]
 	var/list/catalog = get_catalog()
@@ -111,17 +112,17 @@
 	var/list/categories = get_categories()
 	var/datum/church_requisition_category/category = entry ? categories[entry.category] : null
 	if(!entry || !category || !GLOB.church_devotion.has_undivided_upgrade(category.required_upgrade) || (entry.required_upgrade && !GLOB.church_devotion.has_undivided_upgrade(entry.required_upgrade)))
-		to_chat(user, span_warning("That requisition is unavailable."))
+		to_chat(user, span_warning("Этот заказ недоступен.")) // TA EDIT
 		return FALSE
 	var/list/destinations = list()
 	for(var/turf/open/floor/destination in get_area_turfs(/area/rogue/indoors/town/church/import))
 		destinations += destination
 	if(!length(destinations))
-		to_chat(user, span_warning("The Church's import area has no delivery floor."))
+		to_chat(user, span_warning("В зоне церковного снабжения нет места для доставки.")) // TA EDIT
 		return FALSE
 	var/cost = entry.cost
 	if(!GLOB.church_favor.spend(cost))
-		to_chat(user, span_warning("The Church does not have enough divine favor."))
+		to_chat(user, span_warning("Церкви недостает божественного благоволения.")) // TA EDIT
 		return FALSE
 	var/turf/destination = pick(destinations)
 	var/item_type = entry.item_type
@@ -133,8 +134,8 @@
 				qdel(delivery)
 			for(var/obj/item/spawned in deliveries)
 				qdel(spawned)
-			GLOB.church_favor.add(cost, "GRENZELHOFT - REQUISITION REFUND", count_as_earned = FALSE)
-			to_chat(user, span_warning("The requisition could not be delivered. Divine favor has been refunded."))
+			GLOB.church_favor.add(cost, "ЦЕРКОВНОЕ СНАБЖЕНИЕ - ВОЗВРАТ", count_as_earned = FALSE) // TA EDIT
+			to_chat(user, span_warning("Не удалось доставить заказ. Божественное благоволение возвращено.")) // TA EDIT
 			return FALSE
 		ADD_TRAIT(delivery, TRAIT_CHURCH_IMPORTED, TRAIT_GENERIC)
 		deliveries += delivery
@@ -147,5 +148,5 @@
 		"day" = max(1, GLOB.dayspassed),
 		"time" = station_time_timestamp("hh:mm"),
 	)))
-	to_chat(user, span_notice("[delivery_name] has been delivered to the Church's import area."))
+	to_chat(user, span_notice("[delivery_name]: заказ доставлен в зону церковного снабжения.")) // TA EDIT
 	return TRUE

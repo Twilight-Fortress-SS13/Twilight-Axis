@@ -28,6 +28,12 @@
 	var/wave_boss_name
 	var/has_final_wave = TRUE
 	var/participant_count = 0
+	var/estate_patrol_workers = 0 // TA EDIT START
+	var/estate_patrol_reduction = 0
+	var/estate_patrol_reduction_remaining = 0
+	var/estate_patrol_reduction_applied = 0
+	var/current_wave_patrol_reduction = 0
+	var/list/estate_patrol_estates = list() // TA EDIT END
 
 /datum/quest/kill/blockade_defense/get_defense_regions()
 	. = list()
@@ -73,9 +79,13 @@
 
 /datum/quest/kill/blockade_defense/get_objective_text()
 	var/wave_label = get_wave_label()
-	if(!faction)
-		return "[wave_label]. Hold the line."
-	return "[wave_label]. Rout the [faction.name_plural]."
+	var/objective = faction ? "[wave_label]. Rout the [faction.name_plural]." : "[wave_label]. Hold the line." // TA EDIT START
+	var/patrol_reduction = current_wave ? estate_patrol_reduction_applied : estate_patrol_reduction
+	if(patrol_reduction > 0)
+		objective += (current_wave ? " -[patrol_reduction] villains due to estate patrols." : " Up to -[patrol_reduction] villains due to estate patrols, capped at half the initial enemy force.")
+		if(length(estate_patrol_estates))
+			objective += " Patrols serving [english_list(estate_patrol_estates)] contributed."
+	return objective // TA EDIT END
 
 /datum/quest/kill/blockade_defense/on_first_pop()
 	return
@@ -190,6 +200,21 @@
 	var/mult = (wave_num < BLOCKADE_TOTAL_WAVES) ? BLOCKADE_FIRST_WAVE_TP_MULT : 1
 	return BLOCKADE_WAVE_BASE_TP * mult
 
+//TA EDIT START
+/datum/quest/kill/blockade_defense/compose_warband(reserved_tp = 0)
+	var/list/warband = ..()
+	current_wave_patrol_reduction = 0
+	if(!current_wave || !length(warband) || estate_patrol_reduction_remaining <= 0)
+		return warband
+	current_wave_patrol_reduction = min(estate_patrol_reduction_remaining, floor(length(warband) / 2))
+	estate_patrol_reduction_remaining -= current_wave_patrol_reduction
+	estate_patrol_reduction_applied += current_wave_patrol_reduction
+	for(var/i in 1 to current_wave_patrol_reduction)
+		var/remove_index = rand(1, length(warband))
+		warband.Cut(remove_index, remove_index + 1)
+	return warband
+//TA EDIT END
+
 /datum/quest/kill/blockade_defense/compose_candidates()
 	return archetype_weights(..())
 
@@ -227,6 +252,9 @@
 	total_spawned_tp = 0
 	progress_current = 0
 	progress_required = 1
+	//TA EDIT START
+	current_wave_patrol_reduction = 0
+	//TA EDIT END
 	spawn_kill_mobs(landmark)
 	wave_boss_refs.Cut()
 	if(wave_num >= BLOCKADE_TOTAL_WAVES)

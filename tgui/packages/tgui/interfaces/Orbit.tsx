@@ -53,6 +53,11 @@ type RoleGroup = {
   items: OrbitTargetIndexed[];
 };
 
+type RoleColor = {
+  backgroundColor: string;
+  color: string;
+};
+
 type OrbitTargetIndexed = OrbitTarget & {
   searchKey: string;
   displayName: string;
@@ -62,6 +67,7 @@ type OrbitTargetIndexed = OrbitTarget & {
   groupKey: string;
   healthStateColor: string;
   healthTextColor: string;
+  roleStateColor?: string;
   roleTextColor?: string;
 };
 
@@ -81,8 +87,85 @@ const openSectionsAtom = atomWithTguiStorage<Partial<Record<string, boolean>>>(
   'orbit-open-sections',
   {},
 );
+const ROLE_GROUP_COLORS: Record<string, RoleColor> = {
+  'Ducal Family': {
+    backgroundColor: '#aa83b9',
+    color: '#443a39',
+  },
+  Courtiers: {
+    backgroundColor: '#81adc8',
+    color: '#443a39',
+  },
+  Retinue: {
+    backgroundColor: '#223273',
+    color: '#ffffff',
+  },
+  Garrison: {
+    backgroundColor: '#b18484',
+    color: '#443a39',
+  },
+  Church: {
+    backgroundColor: '#c0ba8d',
+    color: '#443a39',
+  },
+  Inquisition: {
+    backgroundColor: '#cc4242',
+    color: '#443a39',
+  },
+  Wanderers: {
+    backgroundColor: '#819e82',
+    color: '#443a39',
+  },
+  Peasants: {
+    backgroundColor: '#b09262',
+    color: '#443a39',
+  },
+  Burghers: {
+    backgroundColor: '#c86e3a',
+    color: '#443a39',
+  },
+  Sidefolk: {
+    backgroundColor: '#65b2b5',
+    color: '#443a39',
+  },
+  ATC: {
+    backgroundColor: '#c86e3a',
+    color: '#443a39',
+  },
+  'Azurian Trading Company': {
+    backgroundColor: '#c86e3a',
+    color: '#443a39',
+  },
+  'Ghost and Other Roles': {
+    backgroundColor: '#2e0073',
+    color: '#ffffff',
+  },
+  'Antagonist Positions': {
+    backgroundColor: '#361f1f',
+    color: '#ffffff',
+  },
+};
+const GHOST_AND_OTHER_ROLE_NAMES = [
+  'necromancer skeleton',
+  'lich skeleton',
+  'unbound death knight',
+  'death knight',
+  'dark itinerant',
+] as const;
+const LESSER_ANTAGONIST_ROLE_NAMES = [
+  'wretch',
+  'dreamwalker',
+  'gnoll',
+  'vampire',
+] as const;
+const LESSER_VAMPIRE_ROLE_NAMES = [
+  'lesser vampire',
+  'thinblood vampire',
+  'ancillae vampire',
+  'vampire spawn',
+] as const;
 const ALIVE_NORMAL_GROUP_ORDER = [
-  'Noblemen',
+  'Ducal Family',
   'Courtiers',
   'Retinue',
   'Garrison',
@@ -121,21 +204,57 @@ function getAntagFamilyLabel(item: OrbitTargetIndexed) {
     return 'Vampires';
   }
 
-  if (role.includes('werewolf') || role.includes('verevolf')) {
+  if (
+    role.includes('werewolf') ||
+    role.includes('verevolf')
+  ) {
     return 'Werewolves';
   }
 
-  if (role === 'lich' || role.includes('lich') || role === 'death knight') {
+  if (
+    role === 'lich' ||
+    role.includes('lich') ||
+    role === 'death knight'
+  ) {
     return 'Lich';
   }
 
   return null;
 }
 
-function getAntagTier(
-  item: OrbitTargetIndexed,
-  familyLabel: string | null,
-): AntagTier | null {
+function roleNameMatches(roleLabelLower: string, roleNames: readonly string[]) {
+  return roleNames.some(
+    (roleName) =>
+      roleLabelLower === roleName || roleLabelLower.includes(roleName),
+  );
+}
+
+function getRoleColor(
+  item: OrbitTarget,
+  roleLabelLower: string,
+  groupKey: string,
+) {
+  if (roleNameMatches(roleLabelLower, GHOST_AND_OTHER_ROLE_NAMES)) {
+    return ROLE_GROUP_COLORS['Ghost and Other Roles'];
+  }
+
+  if (
+    LESSER_ANTAGONIST_ROLE_NAMES.some(
+      (roleName) => roleLabelLower === roleName,
+    ) ||
+    roleNameMatches(roleLabelLower, LESSER_VAMPIRE_ROLE_NAMES)
+  ) {
+    return undefined;
+  }
+
+  if (item.antag_group || groupKey === 'Antagonists') {
+    return ROLE_GROUP_COLORS['Antagonist Positions'];
+  }
+
+  return ROLE_GROUP_COLORS[groupKey];
+}
+
+function getAntagTier(item: OrbitTargetIndexed, familyLabel: string | null): AntagTier | null {
   const antagTier = mapAntagGroupToTier(item.antag_group);
   if (antagTier === 'Major') {
     return antagTier;
@@ -181,10 +300,8 @@ function sortAliveNormalGroups(groups: RoleGroup[]) {
   const unknownGroupIndex = ALIVE_NORMAL_GROUP_ORDER.length;
 
   return [...groups].sort((a, b) => {
-    const aIndex =
-      ALIVE_NORMAL_GROUP_ORDER_INDEX.get(a.label) ?? unknownGroupIndex;
-    const bIndex =
-      ALIVE_NORMAL_GROUP_ORDER_INDEX.get(b.label) ?? unknownGroupIndex;
+    const aIndex = ALIVE_NORMAL_GROUP_ORDER_INDEX.get(a.label) ?? unknownGroupIndex;
+    const bIndex = ALIVE_NORMAL_GROUP_ORDER_INDEX.get(b.label) ?? unknownGroupIndex;
 
     if (aIndex !== bIndex) {
       return aIndex - bIndex;
@@ -353,6 +470,31 @@ function buildItemTooltip(
   return `${fullName} | ${roleText} | ${healthText} health`;
 }
 
+function getRoleGroupKey(department: string | undefined, roleLabel: string) {
+  const normalizedDepartment = department?.trim();
+
+  if (
+    normalizedDepartment === 'Vanguard' ||
+    normalizedDepartment === 'Town Guard' ||
+    normalizedDepartment === 'City Watch'
+  ) {
+    return 'Garrison';
+  }
+
+  if (normalizedDepartment === 'Noblemen') {
+    return 'Ducal Family';
+  }
+
+  if (
+    normalizedDepartment === 'ATC' ||
+    normalizedDepartment === 'Azurian Trading Company'
+  ) {
+    return 'Burghers';
+  }
+
+  return normalizedDepartment || roleLabel;
+}
+
 function buildIndexedTarget(
   item: OrbitTarget,
   sectionKey: OrbitSectionKey,
@@ -360,11 +502,8 @@ function buildIndexedTarget(
   const displayName = getDisplayName(item.full_name);
   const roleLabel = getRoleLabel(item);
   const healthStateColor = getHealthStateColor(item.health_percent);
-  const roleTextColor = item.selection_color
-    ? getTextColorForBackground(item.selection_color)
-    : undefined;
-
-  const groupKey = item.department || roleLabel;
+  const groupKey = getRoleGroupKey(item.department, roleLabel);
+  const roleColor = getRoleColor(item, roleLabel.toLowerCase(), groupKey);
 
   return {
     ...item,
@@ -376,7 +515,8 @@ function buildIndexedTarget(
     groupKey,
     healthStateColor,
     healthTextColor: getTextColorForBackground(healthStateColor),
-    roleTextColor,
+    roleStateColor: roleColor?.backgroundColor,
+    roleTextColor: roleColor?.color,
   };
 }
 
@@ -392,10 +532,12 @@ type OrbitTargetButtonProps = {
 const OrbitTargetButton = memo((props: OrbitTargetButtonProps) => {
   const { item, selected, sectionColor, colorMode, showRole, onOrbit } = props;
   const appliedColor =
-    colorMode === 'health' ? item.healthStateColor : item.selection_color;
+    colorMode === 'health' ? item.healthStateColor : item.roleStateColor;
   const hasSelectionColor = !!appliedColor;
   const textColor =
     colorMode === 'health' ? item.healthTextColor : item.roleTextColor;
+  const fallbackColor =
+    colorMode === 'role' && showRole ? undefined : sectionColor;
   const buttonStyle = hasSelectionColor
     ? {
         backgroundColor: appliedColor,
@@ -407,7 +549,7 @@ const OrbitTargetButton = memo((props: OrbitTargetButtonProps) => {
   return (
     <Stack.Item>
       <Button
-        color={hasSelectionColor ? 'transparent' : sectionColor}
+        color={hasSelectionColor ? 'transparent' : fallbackColor}
         onClick={() => onOrbit(item.ref)}
         selected={selected}
         style={buttonStyle}
@@ -417,9 +559,7 @@ const OrbitTargetButton = memo((props: OrbitTargetButtonProps) => {
         <Stack>
           <Stack.Item>
             {item.displayName}
-            {showRole &&
-              item.roleLabel !== UNASSIGNED_ROLE_LABEL &&
-              ` [${item.roleLabel}]`}
+            {showRole && item.roleLabel !== UNASSIGNED_ROLE_LABEL && ` [${item.roleLabel}]`}
           </Stack.Item>
           {!!item.orbiters && (
             <Stack.Item>
@@ -554,11 +694,7 @@ export const Orbit = () => {
                   </Stack.Item>
                 )}
                 <Stack.Item>
-                  <Button
-                    icon="sync-alt"
-                    onClick={handleRefresh}
-                    tooltip="Refresh"
-                  />
+                  <Button icon="sync-alt" onClick={handleRefresh} tooltip="Refresh" />
                 </Stack.Item>
                 <Stack.Item>
                   <Button
@@ -584,19 +720,7 @@ export const Orbit = () => {
               )}
 
               {sections.map((section) => (
-                // Collapsible only reads `open` on mount and our onClick replaces
-                // its toggle, so remount it whenever the stored state changes.
-                <Collapsible
-                  key={`${section.key}-${!!openSections[section.key]}`}
-                  open={!!openSections[section.key]}
-                  onClick={() =>
-                    setOpenSections({
-                      ...openSections,
-                      [section.key]: !openSections[section.key],
-                    })
-                  }
-                  title={`${section.title} - (${section.items.length})`}
-                >
+                <Collapsible key={section.key} title={`${section.title} - (${section.items.length})`}>
                   {section.key === 'ghosts' ? (
                     <Stack wrap>
                       {section.items.map((item) => (

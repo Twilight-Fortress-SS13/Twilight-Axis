@@ -24,7 +24,7 @@
 	var/atom/target = controller.blackboard[target_key]
 	var/datum/targetting_datum/targetting_datum = controller.blackboard[targetting_datum_key]
 
-	if(!targetting_datum.can_attack(basic_mob, target))
+	if(controller.is_melee_target_ignored(target) || !targetting_datum.can_attack(basic_mob, target)) // TA EDIT
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 
 	var/hiding_target = targetting_datum.find_hidden_mobs(basic_mob, target) //If this is valid, theyre hidden in something!
@@ -38,14 +38,24 @@
 	if(forced_zone)
 		basic_mob.zone_selected = forced_zone
 	basic_mob.a_intent = basic_mob.choose_attack_intent(target)
+	if(!basic_mob.a_intent) // TA EDIT
+		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED // TA EDIT
 	basic_mob.used_intent = basic_mob.a_intent
 
 	var/atom/swing_at = resolve_swing_target(controller, basic_mob, target, target_key, hiding_target)
 	if(!swing_at)
 		return AI_BEHAVIOR_DELAY
+
 	if(world.time >= basic_mob.next_move && !basic_mob.claim_pack_swing(target))
 		return AI_BEHAVIOR_DELAY
-	basic_mob.ClickOn(swing_at, list())
+	if(hiding_target) // TA EDIT
+		controller.reset_melee_attack_progress() // TA EDIT
+		basic_mob.ClickOn(swing_at, list()) // TA EDIT
+	else // TA EDIT
+		var/next_click_before = basic_mob.next_click // TA EDIT
+		basic_mob.ClickOn(swing_at, list()) // TA EDIT
+		if(swing_at == target && basic_mob.next_click != next_click_before && controller.record_melee_attack_progress(target, target_key, hiding_location_key)) // TA EDIT
+			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED // TA EDIT
 
 	if(sidesteps_after && prob(sidestep_chance))
 		basic_mob.combat_sidestep(target, sidestep_offsets, sidestep_seeks_flank)
@@ -92,7 +102,7 @@
 			plain += option
 	if(length(plain))
 		return pick(plain)
-	return possible_a_intents[1]
+	return length(possible_a_intents) ? possible_a_intents[1] : a_intent // TA EDIT
 
 /mob/living/simple_animal/proc/ready_reaching_swing(atom/target)
 	if(client || swinging || !istype(a_intent, /datum/intent))
@@ -288,4 +298,3 @@
 		controller.clear_blackboard_key(target_key)
 		var/mob/living/simple_animal/hostile/retaliate/rogue/mimic/mimic_pawn = controller.pawn
 		mimic_pawn.disguise()
-

@@ -27,6 +27,9 @@
 	var/list/base_intents
 	var/base_species_blood_color
 
+	var/granted_undead_language = FALSE // TA EDIT
+	var/previous_default_language // TA EDIT
+
 	/// Whether or not we have been turned
 	var/has_turned = FALSE
 	/// Last time we bit someone - Zombies will try to bite after 10 seconds of not biting
@@ -127,6 +130,7 @@
 		zombie.dna.species.blood_color = base_species_blood_color
 		for(var/datum/charflaw/cf in zombie.charflaws)
 			cf.ephemeral = FALSE
+		zombie.remove_status_effect(/datum/status_effect/debuff/rotted_zombie)
 		zombie.update_body()
 
 		GLOB.dead_mob_list -= zombie // Remove it from global dead/alive mob list here here, if they're a zombie they probably died.
@@ -139,9 +143,13 @@
 		for(var/trait in traits_zombie)
 			REMOVE_TRAIT(zombie, trait, "[type]")
 		zombie.remove_client_colour(/datum/client_colour/monochrome)
-		zombie.remove_language(/datum/language/undead)
+		var/underdark_drow = istype(zombie.client?.prefs?.virtue_origin, /datum/virtue/origin/racial/underdark_drow)
+		if(!underdark_drow && granted_undead_language) // TA EDIT
+			zombie.remove_language(/datum/language/undead)
+
 		var/datum/language_holder/language_holder = zombie.get_language_holder()
-		language_holder.selected_default_language = null
+		if(!underdark_drow && has_turned) // TA EDIT
+			language_holder.selected_default_language = previous_default_language // TA EDIT
 
 		if(has_turned && become_rotman)
 			for(var/trait in traits_rotman)
@@ -185,8 +193,11 @@
 	revived = TRUE //so we can die for real later
 	add_antag_hud(antag_hud_type, antag_hud_name, owner.current) //Easier for zombies to tell, fellow zombies. Nessessary because our screen is black and white.
 
+	var/datum/language_holder/language_holder = zombie.get_language_holder() // TA EDIT (moved above grant)
+	if(!has_turned) // TA EDIT
+		granted_undead_language = !language_holder.has_language(/datum/language/undead) // TA EDIT
+		previous_default_language = language_holder.selected_default_language // TA EDIT
 	zombie.grant_language(/datum/language/undead) //Now we give you the language.
-	var/datum/language_holder/language_holder = zombie.get_language_holder()
 	language_holder.selected_default_language = /datum/language/undead
 
 	for(var/trait_applied in traits_zombie)
@@ -237,8 +248,8 @@
 //We greet them there, play a stinger and yeah.
 	zombie.update_body()
 	zombie.playsound_local(get_turf(zombie), 'sound/music/wolfintro.ogg', 80, FALSE, pressure_affected = FALSE) //Extra bit of AURA
-	to_chat(zombie, span_cult(pick("SO... HUNGRY... CRAVE FLESH!", "FLESH... MUST HAVE FLESH!", "HUNGER... KILL... FLESH!")))
-	zombie.cmode_music = 'sound/music/combat_weird.ogg'
+	to_chat(zombie, span_cult(pick("SO... HUNGRY... CRAVE FLESH!", "FLESH... MUST HAVE FLESH!", "HUNGER... KILL... FLESH!"))) // TA EDIT
+	zombie.cmode_music = sound("sound/music/combat_weird.ogg")
 	zombie.apply_status_effect(/datum/status_effect/debuff/deadite_grace)
 
 	last_bite = world.time

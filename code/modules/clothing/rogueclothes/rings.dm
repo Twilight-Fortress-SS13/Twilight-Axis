@@ -352,6 +352,10 @@
 	var/namechoice = input(user, "Input a new name", "Rename Object")
 	var/descchoice = input(user, "Input a new description", "Describe Object")
 	if(namechoice)
+		namechoice = trim(copytext_char(sanitize(namechoice), 1, MAX_NAME_LEN))
+	if(descchoice)
+		descchoice = trim(copytext_char(sanitize(descchoice), 1, MAX_MESSAGE_LEN))
+	if(namechoice)
 		name = namechoice
 		choicename = TRUE
 	if(descchoice)
@@ -640,3 +644,4 @@
 	name = "Blortz Blacksteel Engagement Ring"
 	desc = "A promise bound in blacksteel and a memory to stand the tests of time. The glimmering gem winks back at you to remind you of a time unchanged. Delicately engraved on the inside of the band, Always there for you. -Lief."
 	icon_state = "blacksteel_blortz"
+	sellprice = 0

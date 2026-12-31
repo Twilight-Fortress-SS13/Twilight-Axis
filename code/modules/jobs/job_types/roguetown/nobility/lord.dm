@@ -28,12 +28,13 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	display_order = JDO_LORD
 	tutorial = "Elevated upon your throne through a web of intrigue and political upheaval, you are the absolute authority of these lands and at the center of every plot within it. Every man, woman and child is envious of your position and would replace you in less than a heartbeat: Show them the error of their ways."
 	whitelist_req = FALSE
-	min_pq = 50 //staff request
+	min_pq = 10
 	max_pq = null
 	round_contrib_points = 4
 	quest_claim_barred = TRUE
 	give_bank_account = 250
-	cmode_music = 'sound/music/combat_noble.ogg'
+	cmode_music = sound("sound/music/combat_noble.ogg")
+	same_job_respawn_delay = 30 MINUTES
 
 	// Can't use the Throat when you can't talk properly or.. at all for that matter.
 	vice_restrictions = list(/datum/charflaw/mute, /datum/charflaw/unintelligible, /datum/charflaw/wanted)
@@ -44,49 +45,27 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		/datum/advclass/lord/mage,
 		/datum/advclass/lord/inbred
 	)
-	default_subprefs = list("favorite_advclass" = null, "primcolor" = null, "seccolor" = null, "relationship" = null, "affections" = null, "heirs" = null)
+	default_subprefs = list("favorite_advclass" = null, "primcolor" = null, "seccolor" = null)
 
 /datum/outfit/job/roguetown/lord
 	job_bitflag = BITFLAG_ROYALTY
 	has_loadout = TRUE
 
 /datum/job/roguetown/lord/update_subprefs_window(mob/user)
-	if(!advclass_cat_rolls)
-		return
 	var/client/C = usr.client
 	if(!C || !C.prefs)
 		return
 	var/list/roleprefs = get_roleprefs(C)
-	var/datum/advclass/favorite = roleprefs["favorite_advclass"]
-	var/favorite_name = favorite ? favorite::name : "Choose"
-	var/relationship = (roleprefs["relationship"] in GLOB.ducal_relationship_choices) ? roleprefs["relationship"] : "Choose"
-	var/list/affections = normalize_ducal_affection_selection(roleprefs["affections"])
-	roleprefs["affections"] = affections
-	var/affections_display = length(affections) ? english_list(affections) : "Choose"
-	var/heirs = (roleprefs["heirs"] in GLOB.ducal_heir_choices) ? roleprefs["heirs"] : "Choose"
 	var/HTML = {"
-		<i>You can choose a favorite subclass here. You'll automatically select this subclass on roundstart if possible.</i><br/><br/>
-		<b>Selected class:</b> <a href="?src=[REF(src)];class=1">[favorite_name]</a><br/>
+		[subprefs_subclass_html(C)]
+		<hr>
 		<i>You can choose your ducal colors here; this will only take effect if both are set.</i><br/>
 		<b>Primary color:</b> <a href="?src=[REF(src)];primcolor=1">[roleprefs["primcolor"] || "Choose"]</a><br/>
 		<b>Secondary color:</b> <a href="?src=[REF(src)];seccolor=1">[roleprefs["seccolor"] || "Choose"]</a><br/>
-		<hr/><b>Your story and lineage</b><br/>
-		<i>Complete these choices to skip the lineage prompt on spawn.</i><br/>
-		<b>My relationship status is:</b> <a href="?src=[REF(src)];ducal_relationship=1">[relationship]</a><br/>"}
-	if(relationship == DUCAL_RELATIONSHIP_MARRIED || relationship == DUCAL_RELATIONSHIP_POLYGAMOUS)
-		HTML += {"<b>My affections lay with:</b> [affections_display]<br/>"}
-		for(var/choice_index in 1 to length(GLOB.ducal_affection_choices))
-			var/choice = GLOB.ducal_affection_choices[choice_index]
-			var/checkbox = (choice in affections) ? "&#x2611;" : "&#x2610;"
-			HTML += "<a href='?src=[REF(src)];ducal_affection_toggle=[choice_index]'>[checkbox] [choice]</a> "
-		HTML += "<br/>"
-	else
-		HTML += {"<b>My affections lay with:</b> Only applicable when married or polygamous<br/>"}
-	HTML += {"
-		<b>The heirs to the crown are my:</b> <a href="?src=[REF(src)];ducal_heirs=1">[heirs]</a><br/>
-		<center><a href="?src=[REF(src)];subprefsexit=1">EXIT</a>\t\t<a href="?src=[REF(src)];subprefsreset=1">RESET</a></center>"}
+		<center><a href="?src=[REF(src)];subprefsexit=1">EXIT</a>\t\t<a href="?src=[REF(src)];subprefsreset=1">RESET</a></center>
+	"}
 	// the fact that the window width/height will be different each time is the main reason this isn't all done in a parent proc on /datum/job
-	var/datum/browser/popup = new(user, "[JOB_SUBPREFS_WINDOW_ID]", "<div align='center'>[title] Preferences</div>", 500, 500)
+	var/datum/browser/popup = new(user, "[JOB_SUBPREFS_WINDOW_ID]", "<div align='center'>[title] Preferences</div>", 500, 400)
 	popup.set_content(HTML)
 	popup.open(FALSE)
 	if(winexists(usr, "[JOB_SUBPREFS_WINDOW_ID]"))
@@ -108,34 +87,16 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		if(choice)
 			roleprefs["seccolor"] = choice
 			update_subprefs_window(usr)
-	if(href_list["ducal_relationship"])
-		var/list/choices = GLOB.ducal_relationship_choices + list("Unset")
-		var/choice = tgui_input_list(usr, "My relationship status is...", "YOUR STORY AND LINEAGE", choices)
-		if(choice in choices)
-			roleprefs["relationship"] = choice == "Unset" ? null : choice
-			update_subprefs_window(usr)
-	if(href_list["ducal_affection_toggle"] && (roleprefs["relationship"] == DUCAL_RELATIONSHIP_MARRIED || roleprefs["relationship"] == DUCAL_RELATIONSHIP_POLYGAMOUS))
-		var/choice_index = text2num(href_list["ducal_affection_toggle"])
-		if(choice_index >= 1 && choice_index <= length(GLOB.ducal_affection_choices))
-			var/choice = GLOB.ducal_affection_choices[choice_index]
-			var/list/affections = normalize_ducal_affection_selection(roleprefs["affections"])
-			if(choice in affections)
-				affections -= choice
-			else
-				affections += choice
-			roleprefs["affections"] = affections
-			update_subprefs_window(usr)
-	if(href_list["ducal_heirs"])
-		var/list/choices = GLOB.ducal_heir_choices + list("Unset")
-		var/choice = tgui_input_list(usr, "The heirs to the crown are my...", "YOUR STORY AND LINEAGE", choices)
-		if(choice in choices)
-			roleprefs["heirs"] = choice == "Unset" ? null : choice
-			update_subprefs_window(usr)
 
 /datum/job/roguetown/lord/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
 	. = ..()
 	if(L)
-		GLOB.lordsurname = get_lord_surname(L.real_name)
+		var/list/chopped_name = splittext(L.real_name, " ")
+		if(length(chopped_name) > 1)
+			chopped_name -= chopped_name[1]
+			GLOB.lordsurname = jointext(chopped_name, " ")
+		else
+			GLOB.lordsurname = "of [L.real_name]"
 		SSticker.set_ruler_mob(L)
 		var/realm = SSticker.realm_name || "Azure Peak"
 		to_world("<b><span class='notice'><span class='big'>[L.real_name] is [SSticker.rulertype] of [realm].</span></span></b>")
@@ -145,10 +106,9 @@ GLOBAL_LIST_EMPTY(lord_titles)
 			to_chat(L, span_notice("Word reached me on the approach that [regentbuddy.real_name], the [regentbuddy.job], served as regent in my absence."))
 		SSticker.regentmob = null //Time for regent to give up the position.
 
-		GLOB.ducal_heir_relationship = null
-		GLOB.ducal_lineage_ruler_mind = null
-		GLOB.ducal_relationship_status = null
-		if(STATION_TIME_PASSED() <= 30 MINUTES)
+		addtimer(CALLBACK(L, TYPE_PROC_REF(/mob, lord_marriage_choice)), 50)
+		//addtimer(CALLBACK(L, TYPE_PROC_REF(/mob, lord_suitor_choice)), 50) //TA EDIT
+		if(STATION_TIME_PASSED() <= 30 MINUTES) //Late to the party? Stuck with default colors, sorry!
 			spawn(50){
 				var/list/prefs = get_roleprefs(L.client)
 				if(prefs && prefs["primcolor"] && prefs["seccolor"])
@@ -160,6 +120,8 @@ GLOBAL_LIST_EMPTY(lord_titles)
 						O.lordcolor(prim,sec)
 					for(var/turf/T in GLOB.lordcolor)
 						T.lordcolor(prim,sec)
+				else
+					L.lord_color_choice()
 			}
 
 /datum/outfit/job/roguetown/lord
@@ -261,11 +223,11 @@ GLOBAL_LIST_EMPTY(lord_titles)
 */
 /datum/advclass/lord/merchant
 	name = "Merchant Lord"
-	tutorial = "You were always talented with coins and trade. And your talents have brought you to the position of the Lord of Azure Peak. You could be a merchant who bought his way into nobility and power, or an exceptionally talented noble who were inclined to be good with coins. Fighting directly is not your forte\
+	tutorial = "You were always talented with coins and trade. And your talents have brought you to the position of the Lord of Twilight Axis. You could be a merchant who bought his way into nobility and power, or an exceptionally talented noble who were inclined to be good with coins. Fighting directly is not your forte\
 	But you have plenty of wealth, keen ears, and know a good deal from a bad one."
 	outfit = /datum/outfit/job/roguetown/lord/merchant
 	category_tags = list(CTAG_LORD)
-	noble_income = 275 // Decently high but shouldn't remove any need for economic management
+	//noble_income = 275 // Decently high but shouldn't remove any need for economic management //TA EDIT
 	traits_applied = list(TRAIT_NOBLE, TRAIT_SEEPRICES, TRAIT_CICERONE, TRAIT_KEENEARS, TRAIT_MEDIUMARMOR, TRAIT_DNR)
 	subclass_stats = list(
 		STATKEY_LCK = 5,
@@ -380,7 +342,7 @@ GLOBAL_LIST_EMPTY(lord_titles)
 */
 /datum/advclass/lord/inbred
 	name = "Inbred Lord"
-	tutorial = "Psydon and Astrata smiles upon you. For despite your inbred and weak body, and your family's conspiracies to remove you from succession, you have somehow become the Lord of Azure Peak. May your reign lasts a hundred years."
+	tutorial = "Psydon and Astrata smiles upon you. For despite your inbred and weak body, and your family's conspiracies to remove you from succession, you have somehow become the Lord of Twilight Axis. May your reign lasts a hundred years."
 	outfit = /datum/outfit/job/roguetown/lord/inbred
 	category_tags = list(CTAG_LORD)
 	traits_applied = list(TRAIT_NOBLE, TRAIT_CRITICAL_WEAKNESS, TRAIT_NORUN, TRAIT_HEAVYARMOR, TRAIT_GOODLOVER, TRAIT_DNR)
@@ -429,33 +391,17 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	..()
 	head = /obj/item/clothing/head/roguetown/crown/fakecrown //Prevents the crown of woe from happening again.
 
-/proc/get_lord_surname(lord_name)
-	if(!lord_name)
-		return null
-	var/list/chopped_name = splittext(lord_name, " ")
-	if(length(chopped_name) > 1)
-		chopped_name.Cut(1, 2)
-		return jointext(chopped_name, " ")
-	return "of [lord_name]"
-
-/proc/royal_name_with_surname(current_name, surname)
-	var/list/chopped_name = splittext(current_name, " ")
-	return "[chopped_name[1]] [surname]"
-
-/proc/give_lord_surname(mob/living/carbon/human/family_guy, surname)
-	if(isnull(surname))
-		surname = GLOB.lordsurname
-	if(!surname)
+/proc/give_lord_surname(mob/living/carbon/human/family_guy, preserve_original = FALSE)
+	if(!GLOB.lordsurname)
 		return
-	var/new_name = royal_name_with_surname(family_guy.real_name, surname)
-	if(new_name != family_guy.real_name)
-		var/old_name = family_guy.real_name
-		family_guy.update_known_name(new_name)
-		for(var/mob/living/carbon/human/spouse as anything in GLOB.human_list)
-			if(family_guy.marriedto == spouse.real_name && spouse.marriedto == old_name)
-				spouse.marriedto = new_name
-		family_guy.fully_replace_character_name(old_name, new_name)
-		SStreasury?.rename_account(family_guy, new_name)
+	if(preserve_original)
+		family_guy.fully_replace_character_name(family_guy.real_name, family_guy.real_name + " " + GLOB.lordsurname)
+		return family_guy.real_name
+	var/list/chopped_name = splittext(family_guy.real_name, " ")
+	if(length(chopped_name) > 1)
+		family_guy.fully_replace_character_name(family_guy.real_name, chopped_name[1] + " " + GLOB.lordsurname)
+	else
+		family_guy.fully_replace_character_name(family_guy.real_name, family_guy.real_name + " " + GLOB.lordsurname)
 	return family_guy.real_name
 
 /obj/effect/proc_holder/spell/self/grant_title
@@ -569,6 +515,8 @@ GLOBAL_LIST_EMPTY(lord_titles)
 			recruiter.say("I HEREBY STRIP YOU, [uppertext(recruit.name)], OF NOBILITY!!")
 			REMOVE_TRAIT(recruit, TRAIT_NOBLE, TRAIT_GENERIC)
 			REMOVE_TRAIT(recruit, TRAIT_NOBLE, TRAIT_VIRTUE)
+			REMOVE_TRAIT(recruit, TRAIT_NOBLE, JOB_TRAIT)
+			REMOVE_TRAIT(recruit, TRAIT_NOBLE, ROUNDSTART_TRAIT)
 			return FALSE
 		else
 			to_chat(recruiter, span_warning("Their nobility is not mine to strip!"))

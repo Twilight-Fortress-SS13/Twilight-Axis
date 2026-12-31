@@ -4,7 +4,7 @@
 		//BLACK MAGIC THINGS//
 		//////////////////////
 	parent_type = /datum
-	show_verb_panel = FALSE
+	show_verb_panel = FALSE //TA EDIT
 		////////////////
 		//ADMIN THINGS//
 		////////////////
@@ -123,6 +123,7 @@
 
 	///these persist between logins/logouts during the same round.
 	var/datum/player_details/player_details
+	var/has_pq_sapling = FALSE //TA EDIT
 
 	/**
 	 * Assoc list with all the active maps - when a screen obj is added to
@@ -150,7 +151,7 @@
 	var/list/seen_messages
 
 	/// our current tab
-	var/stat_tab
+	var/stat_tab = "Round Info" //TA EDIT
 
 	/// list of all tabs
 	var/list/panel_tabs = list()
@@ -178,3 +179,8 @@
 	/// Last asset send job id.
 	var/last_asset_job = 0
 	var/last_completed_asset_job = 0
+
+	/// Cooldowns for Real like - For Mentor
+	var/list/real_like_cooldowns  = list()
+	/// Total Real likes recieved in a round - For Mentor
+	var/real_likes_received  = 0

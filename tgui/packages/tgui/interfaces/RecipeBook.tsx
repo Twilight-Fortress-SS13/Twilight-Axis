@@ -104,6 +104,7 @@ export type RecipeBookData = {
   recipe_entry_data?: RecipeEntryData | null;
   recipe_stat_card?: ItemStatCardData | null;
   initial_category?: string;
+  locked_book?: boolean;
 };
 
 export const RecipeBook = () => {

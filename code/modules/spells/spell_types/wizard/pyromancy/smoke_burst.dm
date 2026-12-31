@@ -59,7 +59,7 @@
 		return
 	has_burst = TRUE
 	playsound(epicenter, 'sound/items/firesnuff.ogg', 70, TRUE)
-	for(var/turf/T in range(smoke_range, epicenter))
+	for(var/turf/T in ta_oneway_magic_range(smoke_range, epicenter)) // TA EDIT
 		if(T.density)
 			continue
 		new /obj/effect/particle_effect/smoke/pyro_screen(T)

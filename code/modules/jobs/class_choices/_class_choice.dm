@@ -140,9 +140,23 @@
 	var/list/option_data = list()
 	for(var/option in options)
 		option_data += list(list("name" = option, "summary" = get_option_summary(option)))
+	// TA EDIT START
+	var/preview_desc = desc
+	var/list/conditions = list()
+	for(var/other in requires)
+		var/required = requires[other]
+		if(islist(required))
+			var/list/allowed = required
+			conditions += "[other]: [allowed.Join(" / ")]"
+		else
+			conditions += "[other]: [required]"
+	if(length(conditions))
+		var/requirement_text = "Requires [conditions.Join("; ")]."
+		preview_desc = preview_desc ? "[preview_desc] [requirement_text]" : requirement_text
+	// TA EDIT END
 	return list(
 		"name" = name,
-		"desc" = desc,
+		"desc" = preview_desc, // TA EDIT
 		"options" = option_data,
 	)
 

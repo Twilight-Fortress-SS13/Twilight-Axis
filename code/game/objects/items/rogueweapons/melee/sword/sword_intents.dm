@@ -352,7 +352,7 @@
 	clickcd = 7
 	damfactor = 1.25
 	penfactor = PEN_MEDIUM
-	max_intent_damage = 25
+	//max_intent_damage = 25 // TA EDIT
 
 /datum/intent/effect/daze/freisabre
 	name = "uszkodzić"
@@ -633,3 +633,15 @@
 /datum/intent/sword/chop/cleave/super
 	name = "unstoppable cleave"
 	penfactor = PEN_BSTEEL
+
+/datum/intent/sword/cut/zwei/greatsword // TA EDIT START
+	damfactor = 1.2
+	penfactor = PEN_LIGHT
+
+/datum/intent/sword/cut/zwei/cleave/greatsword
+	damfactor = 1.1
+	penfactor = PEN_LIGHT
+
+/datum/intent/sword/cut/zwei/sweep/greatsword
+	damfactor = 1.2
+	penfactor = PEN_LIGHT // TA EDIT END

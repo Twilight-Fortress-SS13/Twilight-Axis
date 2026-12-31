@@ -1,4 +1,4 @@
-/datum/advclass/hedgealchemist
+/datum/advclass/bandit/hedgealchemist
 	name = "Hedge Alchemist"
 	tutorial = "Where most devotees greedily take from others you create your own wealth out of nothing, expert in both medicine and alchemical matters you are true menace to society - as your old Lord found out the hard way."
 	allowed_sexes = list(MALE, FEMALE)
@@ -6,7 +6,7 @@
 	outfit = /datum/outfit/job/roguetown/bandit/hedgealchemist
 	category_tags = list(CTAG_BANDIT)
 	maximum_possible_slots = 2
-	cmode_music = 'sound/music/combat_physician.ogg'
+	cmode_music = sound("sound/music/combat_physician.ogg")
 	subclass_choices = list(
 		/datum/class_choice/hedgealchemist_armor,
 	)
@@ -16,6 +16,9 @@
 		STATKEY_SPD = 3,
 		STATKEY_LCK = 3
 	)
+
+	tempo_capable = FALSE
+
 	age_mod = /datum/class_age_mod/bandit/hedgealchemist
 	subclass_skills = list(
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,

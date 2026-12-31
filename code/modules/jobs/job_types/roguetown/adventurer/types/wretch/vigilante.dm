@@ -4,7 +4,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/wretch/vigilante
-	cmode_music = 'sound/music/combatmaniac.ogg'
+	cmode_music = sound("sound/music/combatmaniac.ogg")
 	class_select_category = CLASS_CAT_ROGUE
 	category_tags = list(CTAG_WRETCH)
 	traits_applied = list(TRAIT_PERFECT_TRACKER)
@@ -16,7 +16,7 @@
 	subclass_skills = list(
 		/datum/skill/misc/swimming = SKILL_LEVEL_EXPERT, //To make a clean getaway from the constables
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT, // RUN BOY RUN
-		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN, // To escape grapplers, fuck you
+		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT, // To escape grapplers, fuck you
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
@@ -51,7 +51,7 @@
 		)
 	if(H.mind)
 		H.set_blindness(0)
-		wanted_bounty = new /datum/wanted_bounty/wretch(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional(H) // TA EDIT
 
 /datum/class_choice/vigilante_archetype
 	name = "Archetype"

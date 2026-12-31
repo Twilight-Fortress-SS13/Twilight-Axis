@@ -11,12 +11,6 @@
 	var/list/atom/movable/weather_sprite/sprites
 	var/tier
 
-/atom/movable/weather_visual/Initialize(mapload)
-	. = ..()
-	var/list/view_size = getviewsize(world.view)
-	pixel_x = -((view_size[1] - 1) / 2) * world.icon_size
-	pixel_y = -((view_size[2] - 1) / 2) * world.icon_size
-
 /atom/movable/weather_visual/proc/show_blocks(new_icon_large, new_icon_small, new_tier, new_color)
 	icon_large = new_icon_large
 	icon_small = new_icon_small
@@ -190,6 +184,8 @@
 	var/last_message = ""
 
 /datum/weather/proc/severityMod()
+	if(severity <= 0) // TA EDIT
+		return 0 // TA EDIT
 	return max(0.3, severity / maxSeverity)
 
 /datum/weather/proc/tile_tier()
@@ -222,8 +218,8 @@
  *
  */
 /datum/weather/proc/start(color)
-	if(running)
-		return //some cheeky git has started you early
+	if(running || SSweather.runningWeather != src) // TA EDIT
+		return // TA EDIT
 	weather_duration = rand(weather_duration_lower, weather_duration_upper)
 	running = TRUE
 	addtimer(CALLBACK(src, PROC_REF(wind_down)), weather_duration)
@@ -232,13 +228,15 @@
 		SSweather.show_weather_blocks(tile_icon_large, tile_icon_small, tile_tier(), color || tile_color)
 	else if(sprite_motion)
 		SSweather.show_weather_sprites(sprite_motion, tile_tier(), color || tile_color)
+	else if(weather_icon_state) // TA EDIT
+		SSweather.ta_show_climate_visual(src, color || weather_visual_color) // TA EDIT
 
 	//Always step severity to start
 	ChangeSeverity()
 
 
 /datum/weather/proc/ChangeSeverity()
-	if(!running)
+	if(!running || ta_climate_winding_down || SSweather.runningWeather != src) // TA EDIT
 		return
 	severityStepsTaken++
 
@@ -252,6 +250,8 @@
 
 	if(tile_icon_large || sprite_motion)
 		SSweather.set_weather_visual_tier(tile_tier())
+	else if(weather_icon_state) // TA EDIT
+		SSweather.ta_set_climate_visual_severity(src) // TA EDIT
 
 	//Send new severity message if the message has changed
 	if(last_message != scale_range_pick(minSeverity, maxSeverity, severity, weather_messages))
@@ -270,10 +270,16 @@
  *
  */
 /datum/weather/proc/wind_down()
+	if(!running || SSweather.runningWeather != src || severity <= 0) // TA EDIT START
+		return
+	ta_climate_winding_down = TRUE
 	severity = 0
+	var/fade_time = max(1, weather_fade_time)
 	if(tile_icon_large || sprite_motion)
 		SSweather.fade_weather_visual()
-		addtimer(CALLBACK(src, PROC_REF(end)), WEATHER_TILE_FADE_OUT_TIME)
+	else if(weather_icon_state)
+		SSweather.ta_fade_climate_visual(fade_time)
+	addtimer(CALLBACK(src, PROC_REF(end)), fade_time) // TA EDIT END
 
 
 
@@ -285,6 +291,8 @@
  *
  */
 /datum/weather/proc/end()
+	if(SSweather.runningWeather != src) // TA EDIT
+		return // TA EDIT
 	running = FALSE
 	for(var/mob/living/M in currentSounds)
 		if(M.client)
@@ -455,10 +463,7 @@
 	)
 
 	var/color = input(usr, "Choose a weather color", "Weather")	as null|anything in selectable_colors
-	if(!color )
-		color = "#ccffff" //base rain color
-
-	SSweather.run_weather(weather_type, TRUE, color)
+	SSweather.run_weather(weather_type, TRUE, selectable_colors[color] || "#ccffff") // TA EDIT
 
 	message_admins("[key_name_admin(usr)] started weather of type [weather_type].")
 	log_admin("[key_name(usr)] started weather of type [weather_type].")

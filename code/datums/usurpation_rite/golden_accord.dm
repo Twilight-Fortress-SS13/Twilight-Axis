@@ -43,7 +43,7 @@
 /datum/usurpation_rite/golden_accord/can_invoke(mob/living/carbon/human/user)
 	if(!..())
 		return FALSE
-	if(!(user.job in list("Steward", "Merchant", "Guildmaster", "Bathmaster")))
+	if(!(user.job in list("Steward", "Vizier", "Merchant", "Guildmaster", "Bathmaster"))) //TA EDIT
 		return FALSE
 	return TRUE
 

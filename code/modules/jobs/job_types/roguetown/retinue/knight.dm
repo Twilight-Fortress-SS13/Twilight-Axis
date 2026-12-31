@@ -17,11 +17,12 @@
 	job_traits = list(TRAIT_NOBLE, TRAIT_STEELHEARTED, TRAIT_GUARDSMAN, TRAIT_EXPERT_HUNTER)
 	give_bank_account = TRUE
 	noble_rank = NOBLE_RANK_GENTRY
-	min_pq = 8
+	min_pq = 10
 	max_pq = null
 	round_contrib_points = 2
+	same_job_respawn_delay = 30 MINUTES
 
-	cmode_music = 'sound/music/combat_knight.ogg'
+	cmode_music = sound("sound/music/combat_knight.ogg")
 
 	job_subclasses = list(
 		/datum/advclass/knight/heavy,
@@ -41,7 +42,7 @@
 		var/prev_real_name = H.real_name
 		var/prev_name = H.name
 		var/honorary = "Ser"
-		if(H.titles_pref == TITLES_F)
+		if(should_wear_femme_clothes(H))
 			honorary = "Dame"
 		// check if they already have it to avoid stacking titles
 		if(findtextEx(H.real_name, "[honorary] ") == 0)
@@ -165,6 +166,9 @@
 		"None",
 	)
 
+/datum/advclass/knight
+	tempo_capable = TRUE
+
 /datum/advclass/knight/heavy
 	name = "Heavy Knight"
 	tutorial = "You've trained thoroughly and hit far harder than most - adept with massive swords, axes, maces, and polearms. People may fear the mounted knights, but they should truly fear those who come off their mount..."
@@ -176,6 +180,7 @@
 		/datum/class_choice/knight_helm,
 		/datum/class_choice/knight_armor,
 		/datum/class_choice/garrison_cloak/knight,
+		/datum/class_choice/ta_helm_decor/knight, // TA EDIT
 	)
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_GOODTRAINER)
 	subclass_stats = list(
@@ -190,7 +195,7 @@
 		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/riding = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
@@ -269,6 +274,7 @@
 		/datum/class_choice/knight_helm,
 		/datum/class_choice/knight_armor,
 		/datum/class_choice/garrison_cloak/knight,
+		/datum/class_choice/ta_helm_decor/knight, // TA EDIT
 	)
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_GOODTRAINER)
 	subclass_stats = list(
@@ -284,7 +290,7 @@
 		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/riding = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
@@ -304,6 +310,7 @@
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail
 	pants = /obj/item/clothing/under/roguetown/chainlegs
 	backl = /obj/item/rogueweapon/shield/tower/metal
+
 
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
@@ -347,6 +354,7 @@
 		/datum/class_choice/knight_helm/mounted,
 		/datum/class_choice/knight_armor,
 		/datum/class_choice/garrison_cloak/knight,
+		/datum/class_choice/ta_helm_decor/knight, // TA EDIT
 	)
 
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_GOODTRAINER)
@@ -365,7 +373,7 @@
 		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN, //Gets expert due to saddleborn.
 		/datum/skill/combat/crossbows = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/bows = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
@@ -460,6 +468,7 @@
 		/datum/class_choice/knight_irregular_armor,
 		/datum/class_choice/knight_helm,
 		/datum/class_choice/garrison_cloak/knight,
+		/datum/class_choice/ta_helm_decor/knight, // TA EDIT
 	)
 	subclass_stats = list(
 		STATKEY_STR = 1,
@@ -556,6 +565,26 @@
 			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
 			"beltr" = /obj/item/quiver/sling/iron,
 		),
+		"Threaded Sword-Whip" = list( // TA EDIT START
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/threaded,
+			"l_hand" = /obj/item/rogueweapon/scabbard/sword/cane_bb,
+		),
+		"Shamshir + Pistol" = list(
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/shamshir,
+			"l_hand" = /obj/item/twilight_powderflask,
+			"backl" = /obj/item/rogueweapon/scabbard/sword,
+			"beltr" = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol,
+			"beltl" = /obj/item/quiver/twilight_bullet/lead,
+			"skills" = list(/datum/skill/combat/twilight_firearms = SKILL_LEVEL_EXPERT),
+		),
+		"Rapier + Pistol" = list(
+			"r_hand" = /obj/item/rogueweapon/sword/rapier,
+			"l_hand" = /obj/item/twilight_powderflask,
+			"backl" = /obj/item/rogueweapon/scabbard/sword/noble,
+			"beltr" = /obj/item/gun/ballistic/twilight_firearm/arquebus_pistol,
+			"beltl" = /obj/item/quiver/twilight_bullet/lead,
+			"skills" = list(/datum/skill/combat/twilight_firearms = SKILL_LEVEL_EXPERT),
+		), // TA EDIT END
 	)
 
 /datum/class_choice/knight_irregular_armor
@@ -594,6 +623,7 @@
 		/datum/class_choice/knight_champion_armor,
 		/datum/class_choice/knight_helm/champion,
 		/datum/class_choice/knight_banneret_helm,
+		/datum/class_choice/ta_helm_decor/knight, // TA EDIT
 	)
 	outfit = /datum/outfit/job/roguetown/knightchampion
 	traits_applied = list(TRAIT_HEAVYARMOR)
@@ -633,8 +663,6 @@
 		/datum/virtue/utility/riding
 	)
 
-	tempo_capable = FALSE
-
 /datum/outfit/job/roguetown/knightchampion/pre_equip(mob/living/carbon/human/H)
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
@@ -662,6 +690,7 @@
 	SStreasury.grant_savings(ECONOMIC_RICH, H)
 
 	H.set_blindness(0)
+
 
 	if(HAS_TRAIT(H, TRAIT_GOODTRAINER))
 		REMOVE_TRAIT(H, TRAIT_GOODTRAINER, JOB_TRAIT)

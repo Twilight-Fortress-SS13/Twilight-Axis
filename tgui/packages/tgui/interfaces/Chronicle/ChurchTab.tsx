@@ -8,11 +8,7 @@ import {
   subTabStyle,
   TabHeading,
 } from './shared';
-import type {
-  ChurchSnapshot,
-  DevotionPurchase,
-  VicarElection,
-} from './types';
+import type { ChurchSnapshot, DevotionPurchase, VicarElection } from './types';
 
 const GOLD = '#d6b85f';
 const GOLD_INK = tintedInk(GOLD);
@@ -46,9 +42,7 @@ const BranchList = (props: { purchases: DevotionPurchase[] }) => {
             .map((entry) => (
               <div key={`${entry.name}-${entry.time}`} style={entryStyle}>
                 <div>{entry.name}</div>
-                <div style={{ color: INK_SOFT }}>
-                  Purchased at {entry.time}
-                </div>
+                <div style={{ color: INK_SOFT }}>Открыто в {entry.time}</div>
               </div>
             ))}
         </div>
@@ -70,12 +64,12 @@ const DevotionSection = (props: { church: ChurchSnapshot }) => {
     : purchases;
   return (
     <div>
-      <TabHeading color={GOLD}>Devotion Upgrades</TabHeading>
+      <TabHeading color={GOLD}>Улучшения служения</TabHeading>
       <div style={{ textAlign: 'center', marginBottom: '10px' }}>
-        <div style={{ color: tintedInk('#b6a36e') }}>Chosen Path</div>
-        <div>{path ?? 'No devotion path was chosen.'}</div>
+        <div style={{ color: tintedInk('#b6a36e') }}>Избранный путь</div>
+        <div>{path ?? 'Путь служения не избран.'}</div>
         <div style={{ color: tintedInk('#8bc59a') }}>
-          {purchases.length} purchased
+          Открыто улучшений: {purchases.length}
         </div>
       </div>
       {groups.length > 0 && (
@@ -104,8 +98,8 @@ const DevotionSection = (props: { church: ChurchSnapshot }) => {
       ) : (
         <CenteredEmpty>
           {purchases.length > 0
-            ? `No upgrades were purchased for ${selected}.`
-            : 'No upgrades were purchased.'}
+            ? `Для божества ${selected} нет открытых улучшений.`
+            : 'Улучшения не открывались.'}
         </CenteredEmpty>
       )}
     </div>
@@ -116,23 +110,22 @@ const ElectionEntry = (props: { election: VicarElection; number: number }) => {
   const { election, number } = props;
   return (
     <div style={entryStyle}>
-      <span style={{ color: GOLD_INK }}>Election {number}</span>{' '}
+      <span style={{ color: GOLD_INK }}>Выборы {number}</span>{' '}
       <span style={{ color: INK_SOFT }}>
-        started {election.started}, {election.status}
+        начало в {election.started}, {election.status}
       </span>
       {election.winner && (
         <div>
           {election.winner}{' '}
           {election.tie
-            ? 'was randomly chosen to break a tie.'
-            : 'was elected Vicar.'}
+            ? 'избран по жребию при равенстве голосов.'
+            : 'избран Викарием.'}
         </div>
       )}
       {election.candidates.map((candidate, index) => (
         <div key={index} style={{ color: INK_SOFT }}>
-          {candidate.name}: {candidate.votes}{' '}
-          {candidate.votes === 1 ? 'vote' : 'votes'}
-          {candidate.withdrawn && ' (withdrew; votes discarded)'}
+          {candidate.name}, голосов: {candidate.votes}
+          {candidate.withdrawn && ' (снял кандидатуру, голоса аннулированы)'}
         </div>
       ))}
     </div>
@@ -152,24 +145,24 @@ export const ChurchTab = (props: { church: ChurchSnapshot }) => {
     >
       <DevotionSection church={church} />
       <div>
-        <TabHeading color={GOLD}>Vicar Elections</TabHeading>
+        <TabHeading color={GOLD}>Выборы Викария</TabHeading>
         {church.elections.length === 0 && (
-          <CenteredEmpty>No Vicar elections took place.</CenteredEmpty>
+          <CenteredEmpty>Выборы Викария не проводились.</CenteredEmpty>
         )}
         {church.elections.map((election, index) => (
           <ElectionEntry key={index} election={election} number={index + 1} />
         ))}
         <div style={{ marginTop: '20px' }}>
-          <TabHeading color={GOLD}>Divine Favor Earned</TabHeading>
+          <TabHeading color={GOLD}>Полученное благоволение</TabHeading>
         </div>
         <div style={{ textAlign: 'center', marginBottom: '10px' }}>
           <span style={{ color: GOLD_INK, fontSize: '1.6em' }}>
             {church.favor_total}
           </span>
-          <div style={{ color: INK_SOFT }}>Total divine favor generated</div>
+          <div style={{ color: INK_SOFT }}>Всего получено благоволения</div>
         </div>
         {church.favor_sources.length === 0 && (
-          <CenteredEmpty>No divine favor was earned.</CenteredEmpty>
+          <CenteredEmpty>Благоволение не было получено.</CenteredEmpty>
         )}
         {church.favor_sources.map((source) => (
           <div

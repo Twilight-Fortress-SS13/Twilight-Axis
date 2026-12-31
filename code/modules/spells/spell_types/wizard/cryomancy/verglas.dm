@@ -93,6 +93,8 @@
 		rings += list(list())
 	var/patch_size = 0
 	for(var/turf/T in get_hear(verglas_radius, centerpoint))
+		if(ta_oneway_blocks_magic(centerpoint, T) || ta_oneway_blocks_magic(source_turf, T)) // TA EDIT
+			continue // TA EDIT
 		if(!(T in get_hear(cast_range, source_turf)))
 			continue
 		if(T.density)

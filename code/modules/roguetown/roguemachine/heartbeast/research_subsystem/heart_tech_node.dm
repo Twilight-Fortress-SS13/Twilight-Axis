@@ -81,36 +81,36 @@
 	return M.get_skill_level(/datum/skill/magic/holy) >= 4
 
 /datum/chimeric_tech_node/divine_favor
-	name = "Nurture Divine Favor I"
-	description = "Increases all divine favor generation to 120%."
+	name = "Божественное благоволение I" // TA EDIT
+	description = "Увеличивает получение божественного благоволения до 120%." // TA EDIT
 	string_id = "DIVINE_FAVOR_TIER1"
 	required_tier = 1
 	cost = 30
 	selection_weight = 10
 	should_notify = TRUE
-	unlock_message = "The realm's connection to the Ten feels strengthened. Divine Favor generation is slightly improved."
+	unlock_message = "Связь мира с Десятью крепнет. Получение божественного благоволения немного ускорено." // TA EDIT
 
 /datum/chimeric_tech_node/divine_favor/tier_2
-	name = "Nurture Divine Favor II"
-	description = "Increases all divine favor generation to 150%."
+	name = "Божественное благоволение II" // TA EDIT
+	description = "Увеличивает получение божественного благоволения до 150%." // TA EDIT
 	string_id = "DIVINE_FAVOR_TIER2"
 	required_tier = 2
 	cost = 60
 	selection_weight = 8
 	prerequisites = list("DIVINE_FAVOR_TIER1")
 	should_notify = TRUE
-	unlock_message = "The Ten's favor flows more freely through the faithful. Divine Favor generation is moderately improved."
+	unlock_message = "Десять благоволят верным. Получение божественного благоволения ускорено." // TA EDIT
 
 /datum/chimeric_tech_node/divine_favor/tier_3
-	name = "Nurture Divine Favor III"
-	description = "Increases all divine favor generation to 200%."
+	name = "Божественное благоволение III" // TA EDIT
+	description = "Увеличивает получение божественного благоволения до 200%." // TA EDIT
 	string_id = "DIVINE_FAVOR_TIER3"
 	required_tier = 3
 	cost = 120
 	selection_weight = 6
 	prerequisites = list("DIVINE_FAVOR_TIER2")
 	should_notify = TRUE
-	unlock_message = "The blessings of the Ten descend upon the realm with renewed abundance. Divine Favor generation is greatly improved."
+	unlock_message = "На мир нисходит щедрое благословение Десяти. Получение божественного благоволения значительно ускорено." // TA EDIT
 
 // CRAFTING RECIPE TECHS
 /datum/chimeric_tech_node/residual_frankenbrew

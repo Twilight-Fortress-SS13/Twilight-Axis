@@ -171,6 +171,8 @@
 
 /// Checks if the passed victim can be cast on by the caster.
 /datum/action/cooldown/spell/touch/proc/can_hit_with_hand(atom/victim, mob/caster)
+	if(ta_oneway_blocks_magic(caster, victim)) // TA EDIT
+		return FALSE // TA EDIT
 	if(!is_valid_target(victim))
 		return FALSE
 	if(!can_cast_spell(feedback = TRUE))

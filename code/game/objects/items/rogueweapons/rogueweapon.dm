@@ -39,6 +39,9 @@
 	/// Icon for sheathing. Only null for weapons that are unsheathable.
 	var/sheathe_icon = null
 
+	/// Optional .dmi with this weapon's sheathed sprites. Null = use the scabbard's own .dmi.
+	var/sheathe = null // TA EDIT
+
 	var/datum/special_intent/special
 	var/list/special_picks
 
@@ -101,7 +104,7 @@
 	drop_church_relic(user)
 
 /obj/item/proc/burn_church_relic_holder(mob/living/user)
-	to_chat(user, span_danger("Divine flames reject my unworthy grasp on [src]!"))
+	to_chat(user, span_danger("Божественное пламя [src] отвергает меня!")) // TA EDIT
 	user.adjust_fire_stacks(5)
 	user.ignite_mob()
 

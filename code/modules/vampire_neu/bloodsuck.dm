@@ -60,13 +60,11 @@
 			to_chat(src, span_warning("I'm going to puke..."))
 			addtimer(CALLBACK(src, TYPE_PROC_REF(/mob/living/carbon, vomit), 0, TRUE), rand(8 SECONDS, 15 SECONDS))
 		if(HAS_TRAIT(src, TRAIT_HEMOPHAGE) && ishuman(src))
-			var/mob/living/carbon/human/H = src // better nutrition/hydration from carbon blood than still blood
-			H.adjust_nutrition(40)
-			H.adjust_hydration(40)
-			if(H.reagents)
-				H.reagents.add_reagent(/datum/reagent/medicine/vital_essence, 22)
-			if(H.blood_volume < BLOOD_VOLUME_NORMAL)
-				H.blood_volume = min(H.blood_volume+35, BLOOD_VOLUME_NORMAL)
+			var/mob/living/carbon/human/H = src // TA EDIT
+			H.apply_hemophage_bite() // TA EDIT
+		src.reagents?.add_reagent(/datum/reagent/medicine/strongmana, 5) // TA EDIT START
+		src.reagents?.add_reagent(/datum/reagent/water, 5)
+		src.reagents?.add_reagent(/datum/reagent/medicine/stronghealth, 5) // TA EDIT END
 		return
 
 	if(VDrinker && istype(victim.wear_neck, /obj/item/clothing/neck/roguetown/psicross/silver) || HAS_TRAIT(victim, TRAIT_SILVER_BLESSED))

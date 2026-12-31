@@ -346,7 +346,7 @@
 	color = null
 	armor = ARMOR_PADDED
 	shiftable = FALSE
-	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
+	body_parts_covered = COVERAGE_ALL_BUT_LEGS
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/inq/cleric //trash varient for aura
 	name = "worn psydonic leather tunic"
@@ -361,7 +361,7 @@
 	icon_state = "shadowrobe"
 	color = null
 	armor = ARMOR_PADDED
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MEDIUM + ARMOR_INT_LIGHT_BETWEENTIER_MODIFIER //225
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER //TA EDIT - 225 -> 240
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe/loadout
 	name = "aesthetic stalker robe"

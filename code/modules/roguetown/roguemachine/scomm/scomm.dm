@@ -329,7 +329,7 @@
 		voicecolor_override = tcolor
 	if(speaking && message)
 		playsound(loc, 'sound/vo/mobs/rat/rat_life.ogg', 100, TRUE, -1)
-		say(message, language = message_language)
+		say(message, language = message_language, sanitize = FALSE)
 	voicecolor_override = null
 
 /obj/structure/roguemachine/scomm/Hear(message, atom/movable/speaker, message_language, raw_message, radio_freq, list/spans, message_mode, original_message)
@@ -362,8 +362,13 @@
 	if(raw_message)
 		if(calling)
 			if(calling.calling == src)
+				speaker.log_talk(raw_message, LOG_GAME, tag="SCOM JABBERLINE #[scom_number] -> #[calling.scom_number]") // TA EDIT
 				calling.repeat_message(raw_message, src, usedcolor, message_language)
 			return
+		if(garrisonline) // TA EDIT START
+			speaker.log_talk(raw_message, LOG_GAME, tag="GARRISON SCOM #[scom_number][scom_tag ? " ([scom_tag])" : ""]")
+		else
+			speaker.log_talk(raw_message, LOG_GAME, tag="SCOM #[scom_number][scom_tag ? " ([scom_tag])" : ""]") // TA EDIT END
 		if(length(raw_message) > 100) //When these people talk too much, put that shit in slow motion, yeah
 			raw_message = "<small>[raw_message]</small>"
 
@@ -432,7 +437,7 @@
 		if(istype(S, /obj/structure/roguemachine/scomm))
 			var/obj/structure/roguemachine/scomm/station = S
 			if(station.speaking)
-				station.say(message, spans = list("info"))
+				station.say(message, spans = list("info"), sanitize = FALSE)
 			continue
 		if(istype(S, /obj/item/scomstone))
 			var/obj/item/scomstone/stone = S

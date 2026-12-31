@@ -1,0 +1,4 @@
+author: "voorex2"
+delete-after: True
+changes:
+  - rscadd: "Добавлена возможность ковки пищи (waffels, crackers) из металлов."

@@ -66,7 +66,7 @@
 			p.client.mouseovertext.movethis(PM, TRUE)
 		else
 			p.client.mouseovertext.movethis(PM)
-		p.client.mouseovertext.maptext = {"<span style='font-size:8pt;font-family:"Pterra";color:#ddd7df;text-shadow:0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;' class='center maptext '>[name]"}
+		p.client.mouseovertext.maptext = {"<span style='font-size:8pt;font-family:"Mookmania";color:#ddd7df;text-shadow:0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;' class='center maptext '>[name]"}
 		p.client.screen |= p.client.mouseovertext
 	return TRUE
 
@@ -96,11 +96,11 @@
 			var/rotation_chat = return_rotation_chat(p.client.mouseovertext)
 			p.client.mouseovertext.maptext_width = 96
 			p.client.mouseovertext.maptext = {"[rotation_chat]
-			<span style='font-size:8pt;font-family:"Pterra";color:#ddd7df;text-shadow:0 0 1px #fff, 0 0 2px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;' class='center maptext '>[name]"}
+			<span style='font-size:8pt;font-family:"Mookmania";color:#ddd7df;text-shadow:0 0 1px #fff, 0 0 2px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;' class='center maptext '>[name]"}
 		else
 			p.client.mouseovertext.maptext_height = 32
 			p.client.mouseovertext.maptext_width = 96
-			p.client.mouseovertext.maptext = {"<span style='font-size:8pt;font-family:"Pterra";color:#ddd7df;text-shadow:0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;' class='center maptext '>[name]"}
+			p.client.mouseovertext.maptext = {"<span style='font-size:8pt;font-family:"Mookmania";color:#ddd7df;text-shadow:0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;' class='center maptext '>[name]"}
 
 /atom/proc/return_rotation_chat(atom/movable/screen/movable/mouseover/mouseover)
 	return
@@ -153,7 +153,7 @@
 		if(offset_x < 1 || offset_x > 15 || offset_y < 1 || offset_x > 15)
 			return FALSE
 		var/list/PM = list("screen-loc" = "[offset_x]:0,[offset_y]:0")
-		p.client.mouseovertext.maptext = {"<span style='font-size:8pt;font-family:"Pterra";color:#607d65;text-shadow:0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;' class='center maptext '>[name]"}
+		p.client.mouseovertext.maptext = {"<span style='font-size:8pt;font-family:"Mookmania";color:#607d65;text-shadow:0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;' class='center maptext '>[name]"}
 		p.client.mouseovertext.movethis(PM)
 		p.client.screen |= p.client.mouseovertext
 	return TRUE
@@ -177,7 +177,7 @@
 		var/offset_x = 8 - (AT.x - x) - (p.client.pixel_x / world.icon_size)
 		var/offset_y = 8 - (AT.y - y) - (p.client.pixel_y / world.icon_size)
 		var/list/PM = list("screen-loc" = "[offset_x]:0,[offset_y]:0")
-		p.client.mouseovertext.maptext = {"<span style='font-size:8pt;font-family:"Pterra";color:#6b3f3f;text-shadow:0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;' class='center maptext '>[name]"}
+		p.client.mouseovertext.maptext = {"<span style='font-size:8pt;font-family:"Mookmania";color:#6b3f3f;text-shadow:0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;' class='center maptext '>[name]"}
 		p.client.mouseovertext.movethis(PM)
 		p.client.screen |= p.client.mouseovertext
 	return TRUE
@@ -212,13 +212,18 @@
 		var/offset_y = 8 - (AT.y - y) - (p.client.pixel_y / world.icon_size)
 		var/list/PM = list("screen-loc" = "[offset_x]:0,[offset_y]:0")
 		var/mousecolor = "#c1aaaa"
+		var/display_name = "[name]" // TA EDIT START
+		var/has_sapling = FALSE
 		if(ishuman(src))
 			var/mob/living/carbon/human/H = src
 			if(H.voice_color && H.show_descriptors)
 				if(H.name == H.get_unmasked_name())
 					mousecolor = "[H.voice_color]"
-		p.client.mouseovertext.maptext = {"<span style='font-size:8pt;font-family:"Pterra";color:[mousecolor];text-shadow:0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;' class='center maptext '>[name]"}
-		p.client.mouseovertext.movethis(PM)
+			has_sapling = H.can_show_pq_sapling(p)
+			if(has_sapling)
+				display_name += " <img style='width:8px;height:8px' src=\ref['icons/pq-sapling-maptext.png']>" // TA EDIT END
+		p.client.mouseovertext.maptext = {"<span style='font-size:8pt;font-family:"Mookmania";color:[mousecolor];text-shadow:0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;' class='center maptext '>[display_name]"}
+		p.client.mouseovertext.movethis(PM, text_width = has_sapling ? 112 : null) // TA EDIT
 		p.client.screen |= p.client.mouseovertext
 	return TRUE
 
@@ -241,7 +246,7 @@
 	maptext_width = 96
 	alpha = 150
 
-/atom/movable/screen/movable/mouseover/proc/movethis(list/PM, hudobj = FALSE)
+/atom/movable/screen/movable/mouseover/proc/movethis(list/PM, hudobj = FALSE, text_width) // TA EDIT
 	if(locked) //no! I am locked! begone!
 		return
 
@@ -262,6 +267,8 @@
 	var/pix_X = text2num(screen_loc_X[2])
 	var/pix_Y = text2num(screen_loc_Y[2])
 
+	maptext_width = text_width || initial(maptext_width) // TA EDIT
+
 	if(hudobj)
 		maptext_y = 28
 		maptext_x = -48
@@ -276,6 +283,8 @@
 		screen_loc_Y[1] = 1
 
 	screen_loc = "[screen_loc_X[1]]:[pix_X],[screen_loc_Y[1]]:[pix_Y]"
+
+	maptext_x -= (maptext_width - initial(maptext_width)) / 2 // TA EDIT
 
 	moved = screen_loc
 

@@ -137,7 +137,7 @@
 	playsound(src, pick('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg'), 60, TRUE)
 
 	var/turf/center = get_turf(src)
-	for(var/turf/T in range(effect_radius, center))
+	for(var/turf/T in ta_oneway_magic_range(effect_radius, center)) // TA EDIT
 		if(T == center)
 			continue
 		for(var/mob/living/L in T.contents)

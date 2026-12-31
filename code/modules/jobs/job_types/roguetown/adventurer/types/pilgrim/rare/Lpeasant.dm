@@ -57,7 +57,7 @@
 						/obj/item/flashlight/flare/torch = 1,
 						/obj/item/rogueweapon/huntingknife = 1,
 						/obj/item/rogueweapon/scabbard/sheath = 1,
-						/obj/item/halter = 1,
+						/obj/item/leash = 1, // TA EDIT
 						)
 	beltl = /obj/item/rogueweapon/sickle
 	beltr = /obj/item/flint

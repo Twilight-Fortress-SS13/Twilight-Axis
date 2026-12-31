@@ -268,8 +268,53 @@
 /**
 	* Makes you speak like you're drunk
 	*/
-/proc/slur(n)
-	return slur_phrase(n, "slurring_drunk_text.json", common_prob = 33, uncommon_prob = 5, replacement_prob = 5, doubletext_prob = 10)
+/proc/slur(n) // TA EDIT START
+	var/phrase = STRIP_HTML_SIMPLE(n, MAX_MESSAGE_LEN)
+	var/leng = length_char(phrase)
+	var/has_cyrillic = FALSE
+	for(var/i = 1 to leng)
+		var/checkletter = LOWER_TEXT(copytext_char(phrase, i, i + 1))
+		if(checkletter in list("а", "б", "в", "г", "д", "е", "ё", "ж", "з", "и", "й", "к", "л", "м", "н", "о", "п", "р", "с", "т", "у", "ф", "х", "ц", "ч", "ш", "щ", "ъ", "ы", "ь", "э", "ю", "я"))
+			has_cyrillic = TRUE
+			break
+
+	if(!has_cyrillic)
+		return slur_phrase(n, "slurring_drunk_text.json", common_prob = 33, uncommon_prob = 5, replacement_prob = 5, doubletext_prob = 10)
+	var/counter = leng
+	var/newphrase = ""
+	var/newletter = ""
+	while(counter >= 1)
+		newletter = copytext_char(phrase, (leng - counter) + 1, (leng - counter) + 2)
+		var/lowerletter = LOWER_TEXT(newletter)
+
+		if(prob(20))
+			switch(lowerletter)
+				if("с")
+					newletter = (newletter == uppertext(newletter)) ? "Ш" : "ш"
+				if("з")
+					newletter = (newletter == uppertext(newletter)) ? "Ж" : "ж"
+				if("ц")
+					newletter = (newletter == uppertext(newletter)) ? "С" : "с"
+				if("ч")
+					newletter = (newletter == uppertext(newletter)) ? "Щ" : "щ"
+
+		if(lowerletter in list("а", "е", "ё", "и", "о", "у", "ы", "э", "ю", "я"))
+			if(prob(12))
+				newletter += newletter
+				if(prob(20))
+					newletter += copytext_char(newletter, 1, 2)
+		else if(lowerletter in list("б", "в", "г", "д", "ж", "з", "к", "л", "м", "н", "п", "р", "с", "т", "ф", "х", "ц", "ч", "ш", "щ"))
+			if(prob(4))
+				newletter += newletter
+
+		if(newletter == " " && prob(7))
+			newletter = "... э-э... "
+		else if(newletter == "." && prob(5))
+			newletter = " *ИК*."
+
+		newphrase += "[newletter]"
+		counter -= 1
+	return copytext_char(newphrase, 1, MAX_MESSAGE_LEN) // TA EDIT END
 
 /// Makes you talk like you got cult stunned, which is slurring but with some dark messages
 // Except up, its Psyphied so this is what you get from being sundered instead, thank you whoever left this, I will cook.
@@ -290,7 +335,7 @@
 	// * 1st capture group is any leading invalid characters (can be empty)
 	// * 2nd capture group is either a digraph (th, qu, ch) or a consonant
 	// * 3rd capture group is the rest of the word (can be empty)
-	var/static/regex/stutter_regex = regex(@{"^([\s"'()[\]{}.!?,:;_`~-]*\b)([^aeoiuh\d]h|qu|[^\d])(.*)"}, "i")
+	var/static/regex/stutter_regex = regex(@{"^([\s"'()[\]{}.!?,:;_`~-]*)([бвгджзйклмнпрстфхцчшщ]|\b(?:[^aeoiuh\d]h|qu|[^\d]))(.*)"}, "i") // TA EDIT
 
 	var/phrase = UNLINT(html_decode(n))
 	if(!length(phrase))
@@ -314,6 +359,63 @@
 		return "[some_char]-[some_char]"
 
 	return some_char
+
+/proc/get_stutter_letter_position(word) // TA EDIT START
+	var/static/list/stutter_letters = list(
+		"a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z",
+		"A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z",
+		"а","б","в","г","д","е","ё","ж","з","и","й","к","л","м","н","о","п","р","с","т","у","ф","х","ц","ч","ш","щ","ъ","ы","ь","э","ю","я",
+		"А","Б","В","Г","Д","Е","Ё","Ж","З","И","Й","К","Л","М","Н","О","П","Р","С","Т","У","Ф","Х","Ц","Ч","Ш","Щ","Ъ","Ы","Ь","Э","Ю","Я",
+	)
+	for(var/position in 1 to length_char(word))
+		if(copytext_char(word, position, position + 1) in stutter_letters)
+			return position
+	return 0
+
+/proc/pain_stutter(message, strength)
+	if(!message || strength <= 0)
+		return message
+
+	strength = clamp(strength, 1, 100)
+	var/list/words = splittext_char(STRIP_HTML_SIMPLE(message, MAX_MESSAGE_LEN), " ")
+	var/list/candidates = list()
+
+	for(var/index in 1 to words.len)
+		if(get_stutter_letter_position(words[index]))
+			candidates += index
+
+	if(!candidates.len)
+		return message
+
+	var/target_words = round((candidates.len * strength) / 100)
+	if(target_words <= 0)
+		return message
+	target_words = min(target_words, candidates.len)
+
+	for(var/i in 1 to target_words)
+		var/index = pick_n_take(candidates)
+		var/word = words[index]
+		var/letter_position = get_stutter_letter_position(word)
+		if(!letter_position)
+			continue
+
+		var/letter = copytext_char(word, letter_position, letter_position + 1)
+		var/prefix = copytext_char(word, 1, letter_position)
+		var/body = copytext_char(word, letter_position)
+		var/repeats = 1
+
+		if(strength >= 80)
+			repeats = rand(2, 3)
+		else if(strength >= 45)
+			repeats = rand(1, 2)
+
+		var/stammer = ""
+		for(var/repeat in 1 to repeats)
+			stammer += "[letter]-"
+
+		words[index] = "[prefix][stammer][body]"
+
+	return copytext_char(jointext(words, " "), 1, MAX_MESSAGE_LEN) // TA EDIT END
 
 ///Convert a message to derpy speak
 /proc/derpspeech(message, stuttering)
@@ -605,11 +707,7 @@
 	var/list/intents = list()
 	var/obj/item/Masteritem = get_active_held_item()
 	if(Masteritem)
-		intents = Masteritem.possible_item_intents
-		if(Masteritem.wielded)
-			intents = Masteritem.gripped_intents
-		if(Masteritem.altgripped)
-			intents = Masteritem.get_altgrip_intents()
+		intents = Masteritem.ta_get_current_weapon_intents() // TA EDIT
 	else
 		if(active_hand_index == 1)
 			l_index = l_ua_index
@@ -625,11 +723,7 @@
 		apply_intent_customizations(intent)
 	Masteritem = get_inactive_held_item()
 	if(Masteritem)
-		intents = Masteritem.possible_item_intents
-		if(Masteritem.wielded)
-			intents = Masteritem.gripped_intents
-		if(Masteritem.altgripped)
-			intents = Masteritem.get_altgrip_intents()
+		intents = Masteritem.ta_get_current_weapon_intents() // TA EDIT
 	else
 		if(active_hand_index == 1)
 			r_index = r_ua_index

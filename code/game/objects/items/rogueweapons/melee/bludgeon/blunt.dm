@@ -269,7 +269,7 @@
 	icon_state = "justice"
 	wdefense = 6
 
-/obj/item/rogueweapon/mace/cudgel/justice/getonmobprop(tag)
+/obj/item/rogueweapon/mace/cudgel/flanged/justice/getonmobprop(tag) // TA EDIT
 	. = ..()
 	if(tag)
 		switch(tag)
@@ -601,6 +601,7 @@
 	gripped_intents = list(/datum/intent/mace/strike/grand, /datum/intent/mace/smash/grand, /datum/intent/effect/daze)
 
 /obj/item/rogueweapon/mace/goden/steel/ravox
+	special = /datum/special_intent/ground_smash // TA EDIT
 	name = "duel settler"
 	desc = "The tenets of Ravoxian duels are enscribed upon the head of this maul."
 	icon_state = "ravoxhammer"

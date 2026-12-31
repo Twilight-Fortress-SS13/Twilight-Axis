@@ -1,4 +1,4 @@
-//Misc
+/*//Misc
 /datum/loadout_item/tutorialbook
 	name = "A Tutorialeer's Handbook"
 	path = /obj/item/recipe_book/survival
@@ -91,3 +91,5 @@
 	path = /obj/item/tablecloth/hankerchief/azurosa
 	sort_category = "Misc"
 	cost = 2
+
+*/

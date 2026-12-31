@@ -1,4 +1,4 @@
-/datum/advclass/psydoniantemplar // A templar, but for the Inquisition
+/datum/advclass/inq/psydoniantemplar // A templar, but for the Inquisition
 	name = "Adjudicator"
 	tutorial = "Psydonite knights, clad in fluted chainmaille and blessed with the capacity to invoke lesser \
 	miracles. In lieu of greater miracles and rituals, they compensate through martial discipline and blessed weaponry."
@@ -7,7 +7,7 @@
 	outfit = /datum/outfit/job/roguetown/psydoniantemplar
 	category_tags = list(CTAG_ORTHODOXIST)
 	subclass_languages = list(/datum/language/otavan)
-	cmode_music = 'sound/music/templarofpsydonia.ogg'
+	cmode_music = sound("sound/music/templarofpsydonia.ogg")
 	subclass_choices = list(
 		/datum/class_choice/psydoniantemplar_helm,
 		/datum/class_choice/psydoniantemplar_weapon,
@@ -66,7 +66,6 @@
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_2) //Capped to T2 miracles. ENDURE. WITH RESPITE.
 
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
 
 /datum/class_choice/psydoniantemplar_helm
 	name = "Helmet"

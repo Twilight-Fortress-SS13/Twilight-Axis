@@ -12,8 +12,8 @@
 		/datum/class_choice/rumaclan_attire,
 		/datum/class_choice/rumaclan_gunin_weapon,
 	)
-	traits_applied = list(TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_HONORBOUND)
-	cmode_music = 'sound/music/combat_Kazengun_Runaway_Chariot.ogg' //'sound/music/combat_Kazengun_Overlord.ogg' also exists.
+	traits_applied = list(TRAIT_CRITICAL_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_HONORBOUND) //TA EDIT
+	cmode_music = sound("sound/music/combat_Kazengun_Runaway_Chariot.ogg") //'sound/music/combat_Kazengun_Overlord.ogg' also exists.
 	subclass_stats = list(
 		STATKEY_CON = 3,
 		STATKEY_WIL = 3,
@@ -155,7 +155,7 @@
 		/datum/class_choice/rumaclan_attire,
 		/datum/class_choice/rumaclan_sasu_weapon,
 	)
-	traits_applied = list(TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_HONORBOUND)
+	traits_applied = list(TRAIT_CRITICAL_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_HONORBOUND)
 	subclass_stats = list(
 		STATKEY_SPD = 4,
 		STATKEY_PER = 2,

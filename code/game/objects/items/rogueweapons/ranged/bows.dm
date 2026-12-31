@@ -173,6 +173,10 @@
 	cut_overlays()
 	if(chambered)
 		var/mutable_appearance/ammo = mutable_appearance(chambered.icon, chambered.icon_state)
+		// TA EDIT START - Match the bow's canvas for both the hand slot and the in-hand sprite.
+		if(bigboy && chambered.icon == 'icons/roguetown/weapons/ranged/arrows32.dmi' && icon_exists('modular_twilight_axis/icons/roguetown/weapons/ranged/arrow_mob.dmi', chambered.icon_state))
+			ammo.icon = 'modular_twilight_axis/icons/roguetown/weapons/ranged/arrow_mob.dmi'
+		// TA EDIT END
 		ammo.transform = mat
 		add_overlay(ammo)
 

@@ -51,6 +51,10 @@
 	if(HAS_TRAIT(src, TRAIT_PSYDONIAN_GRIT))
 		handle_psydonian_grit()
 
+	if(HAS_TRAIT(src, TRAIT_WOUNDREGEN))
+		for(var/datum/wound/wound as anything in get_wounds())
+			wound.heal_wound(10)
+
 	// REGEN RESTRICTIONS -- Starving, or being on fire/silverfired.
 	var/noregen = nutrition < NUTRITION_LEVEL_STARVING - 75 || has_status_effect(/datum/status_effect/fire_handler/fire_stacks/sunder) || has_status_effect(/datum/status_effect/fire_handler/fire_stacks/sunder/blessed)
 
@@ -184,12 +188,31 @@
 	return TRUE
 
 /mob/living/proc/handle_psydonite_regen()
-	if(!can_psydonian_regen() || blood_volume < BLOOD_VOLUME_SURVIVE)
+	if(!can_psydonian_regen() || blood_volume < BLOOD_VOLUME_SURVIVE || HAS_TRAIT(src, TRAIT_BLACKBLOOD)) // TA EDIT
 		return
 	var/heal = PSYDONITE_REGEN_WOUND_HEAL
 	if(blood_volume > BLOOD_VOLUME_BAD && !HAS_TRAIT(src, TRAIT_DEATHLESS))
 		heal += PSYDONITE_REGEN_BLOODED_WOUND_HEAL
 	heal_wounds(heal, psydonite = TRUE, maxsev = PSYDONITE_REGEN_MAX_SEVERITY)
+	if(cmode || in_combat_until > world.time) // TA EDIT START
+		return
+	for(var/datum/wound/wound as anything in get_wounds())
+		if(wound.bleed_rate)
+			var/obj/item/bodypart/part = wound.bodypart_owner
+			if(!part || !length(part.grabbedby))
+				return
+	if(HAS_TRAIT(src, TRAIT_PSYDONITE_5))
+		adjustBruteLoss(-2.5)
+		adjustFireLoss(-2.5)
+	else if(HAS_TRAIT(src, TRAIT_PSYDONITE_4))
+		adjustBruteLoss(-1)
+		adjustFireLoss(-1)
+	else if(HAS_TRAIT(src, TRAIT_PSYDONITE_3))
+		adjustBruteLoss(-0.6)
+		adjustFireLoss(-0.6)
+	else if(HAS_TRAIT(src, TRAIT_PSYDONITE_2))
+		adjustBruteLoss(-0.3)
+		adjustFireLoss(-0.3) // TA EDIT END
 
 /mob/living/proc/handle_psydonian_grit()
 	if(!can_psydonian_regen() || cmode || in_combat_until > world.time)

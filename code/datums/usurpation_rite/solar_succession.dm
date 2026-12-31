@@ -69,7 +69,7 @@
 /// Insiders need fewer (insider / diplomatic coup).
 /datum/usurpation_rite/solar_succession/get_required_assents()
 	if(invoker.job == "Consort" || invoker.job == "Prince" || invoker.job == "Hand" || \
-	invoker.job == "Steward" || invoker.job == "Councillor" || HAS_TRAIT(invoker, TRAIT_HEARTFELT))
+	invoker.job == "Steward" || invoker.job == "Vizier" || invoker.job == "Councillor" || HAS_TRAIT(invoker, TRAIT_HEARTFELT)) //TA EDIT
 		return SOLAR_REQUIRED_ASSENTS_INSIDER
 	return ..()
 

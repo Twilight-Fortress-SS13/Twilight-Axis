@@ -46,6 +46,9 @@
 	if(istype(target, /obj/effect/proc_holder/spell/invoked/resurrect))
 		var/obj/effect/proc_holder/spell/invoked/resurrect/revival = target
 		return revival.get_display_desc(user)
+	if(istype(target, /obj/effect/proc_holder/spell/invoked/TArevive)) // TA EDIT START
+		var/obj/effect/proc_holder/spell/invoked/TArevive/ta_revival = target
+		return ta_revival.get_display_desc(user) // TA EDIT END
 	return ..()
 
 /// Updates maptext on all viewer buttons. Used by the legacy spell recharge system.

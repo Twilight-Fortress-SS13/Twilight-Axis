@@ -12,7 +12,7 @@
 	outfit_female = null
 	display_order = JDO_GNOLL
 	show_in_credits = TRUE
-	min_pq = 10
+	min_pq = 40 // TA EDIT
 	max_pq = null
 	allowed_patrons = list(/datum/patron/inhumen/graggar)
 
@@ -22,14 +22,14 @@
 	job_traits = list(TRAIT_OUTLAW)
 	preview_species = /datum/species/gnoll
 	PQ_boost_divider = 10
-	round_contrib_points = 2
+	round_contrib_points = null // TA EDIT
 
 	announce_latejoin = FALSE
 	wanderer_examine = TRUE
 	advjob_examine = TRUE
 	always_show_on_latechoices = TRUE
 	job_reopens_slots_on_death = FALSE
-	same_job_respawn_delay = 1 MINUTES
+	same_job_respawn_delay = 30 MINUTES // TA EDIT
 	virtue_restrictions = list(
 		/datum/virtue/utility/noble,
 		/datum/virtue/combat/dualwielder, //Claws are too powerful, abusable
@@ -55,7 +55,7 @@
 	vice_restrictions = list(/datum/charflaw/hunted, /datum/charflaw/targeted)
 
 /datum/advclass/gnoll
-	tempo_capable = FALSE
+	tempo_capable = TRUE // TA EDIT
 	subclass_choices = list(
 		/datum/class_choice/gnoll_pelt,
 	)
@@ -63,11 +63,15 @@
 /datum/job/roguetown/gnoll/special_job_check(mob/dead/new_player/player)
 	if(is_storyteller_soft_antag_blocked())
 		return FALSE
+	if(get_active_player_count(alive_check = 1, afk_check = 1, human_check = 1) < 40) // TA EDIT
+		return FALSE // TA EDIT
 	return ..()
 
 /datum/job/roguetown/gnoll/special_check_latejoin(client/C)
 	if(is_storyteller_soft_antag_blocked())
 		return FALSE
+	if(get_active_player_count(alive_check = 1, afk_check = 1, human_check = 1) < 40) // TA EDIT
+		return FALSE // TA EDIT
 	return ..()
 
 /datum/job/roguetown/gnoll/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
@@ -151,6 +155,9 @@
 	if(SSgamemode.current_storyteller?.preferred_gnoll_mode == GNOLL_SCALING_NONE)
 		result["final_slots"] = 0
 		return result
+	if(get_active_player_count(alive_check = 1, afk_check = 1, human_check = 1) < 40) // TA EDIT START
+		result["final_slots"] = 0
+		return result // TA EDIT END
 	var/mode = SSgnoll_scaling ? SSgnoll_scaling.get_gnoll_scaling() : GNOLL_SCALING_SINGLE
 	result["final_slots"] = gnoll_scaled_slots(mode)
 	return result

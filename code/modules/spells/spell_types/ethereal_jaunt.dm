@@ -83,6 +83,10 @@
 	if ((movedelay > world.time) || reappearing || !direction)
 		return
 	var/turf/newLoc = get_step(src,direction)
+	// TA EDIT START
+	if(ta_oneway_blocks_magic(src, newLoc))
+		to_chat(user, span_warning("A magical barrier blocks my path!"))
+		return // TA EDIT END
 	setDir(direction)
 
 	movedelay = world.time + movespeed

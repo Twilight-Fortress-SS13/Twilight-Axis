@@ -107,7 +107,7 @@
 	text += "<br><b>Hands:</b> [grip.is_two_handed(src) ? "Two-handed" : "One-handed"]"
 	var/trait_text = grip.get_trait_text()
 	text += "<br><b>Required Trait:</b> [trait_text ? trait_text : "None"]"
-	text += "<br><b>Intents:</b> [format_altgrip_intents(grip.get_grip_intents(src))]"
+	text += "<br><b>Intents:</b> [format_altgrip_intents(ta_get_grip_intents(grip))]" // TA EDIT
 	text += "<br><b>Weapon Stat Changes:</b> [format_altgrip_stats(grip, overrides)]"
 	return text.Join("")
 
@@ -217,12 +217,7 @@
 	return "Normal"
 
 /obj/item/proc/get_altgrip_intents()
-	if(!current_alt_grip)
-		return possible_item_intents
-	var/list/intents = current_alt_grip.get_grip_intents(src)
-	if(length(intents))
-		return intents
-	return possible_item_intents
+	return ta_get_grip_intents(current_alt_grip) // TA EDIT
 
 
 /obj/item/proc/get_altgrip_message(mob/user)
@@ -296,6 +291,7 @@
 		clear_grip_state()
 	else
 		clear_altgrip_state()
+	SEND_SIGNAL(src, COMSIG_ITEM_TA_GRIP_CHANGED) // TA EDIT
 	current_alt_grip = state
 	current_alt_grip_index = index
 	state.apply_to(src)
@@ -808,3 +804,10 @@
 	var/datum/component/spade/scoop = source.GetComponent(/datum/component/spade)
 	scoop?.drop_clod(source.drop_location())
 	return ..()
+
+/datum/alt_grip/halfsword/greatsword/ta // TA EDIT START
+	grip_intents = list(
+		/datum/intent/sword/thrust/long/halfsword/jab,
+		/datum/intent/sword/thrust/long/deep/halfsword,
+		/datum/intent/sword/thrust/long/halfsword
+	) // TA EDIT END

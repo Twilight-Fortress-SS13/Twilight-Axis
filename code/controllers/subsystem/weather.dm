@@ -28,6 +28,8 @@ SUBSYSTEM_DEF(weather)
 
 	if(!resumed)
 		runningWeather.tick()
+		if(!runningWeather?.running) // TA EDIT
+			return // TA EDIT
 		currentrun_mobs = GLOB.player_list.Copy()
 		// Every registered obj's weather_act_on() gates on WEATHER_RAIN, and target_trait is
 		// what we pass it - so only rain-trait weather (incl. fog) can affect objs. Skip the whole
@@ -51,7 +53,8 @@ SUBSYSTEM_DEF(weather)
 	while(curr_objs?.len)
 		var/obj/act_on = curr_objs[curr_objs.len]
 		curr_objs.len--
-		runningWeather.weather_obj_act(act_on)
+		if(!QDELETED(act_on)) // TA EDIT
+			runningWeather.weather_obj_act(act_on) // TA EDIT
 		if(MC_TICK_CHECK)
 			return
 
@@ -149,7 +152,9 @@ SUBSYSTEM_DEF(weather)
 
 /datum/controller/subsystem/weather/proc/stopWeather()
 	for(var/obj/act_on as anything in GLOB.weather_act_upon_list)
-		act_on.weather = FALSE
+		if(!QDELETED(act_on)) // TA EDIT
+			act_on.weather = FALSE // TA EDIT
 	clear_fog()
+	ta_clear_climate_visual() // TA EDIT
 	clear_weather_visual()
 	QDEL_NULL(runningWeather)

@@ -109,7 +109,7 @@
 
 			//add sleeve overlays, then offset
 			var/list/sleeves = list()
-			if(gloves.sleeved && armsindex > 0 && !should_hide_sleeves_for_layer(GLOVESLEEVE_LAYER))
+			if(gloves.has_worn_sleeves(src) && armsindex > 0 && !should_hide_sleeves_for_layer(GLOVESLEEVE_LAYER))
 				sleeves = get_sleeves_layer(gloves,armsindex,GLOVESLEEVE_LAYER)
 
 			if(sleeves)
@@ -151,7 +151,7 @@
 			//add sleeve overlays, then offset
 			var/list/sleeves = list()
 			var/wristsleevelayer = (wear_wrists.alternate_worn_layer == OVER_ARMOR_LAYER) ? OVER_GLOVES_LAYER : WRISTSLEEVE_LAYER
-			if(wear_wrists.sleeved && armsindex > 0 && !should_hide_sleeves_for_layer(wristsleevelayer))
+			if(wear_wrists.has_worn_sleeves(src) && armsindex > 0 && !should_hide_sleeves_for_layer(wristsleevelayer))
 				sleeves = get_sleeves_layer(wear_wrists,armsindex,wristsleevelayer)
 
 			if(sleeves)
@@ -196,7 +196,7 @@
 
 			//add sleeve overlays, then offset
 			var/list/sleeves = list()
-			if(shoes.sleeved && footindex > 0 && !should_hide_sleeves_for_layer(SHOESLEEVE_LAYER))
+			if(shoes.has_worn_sleeves(src) && footindex > 0 && !should_hide_sleeves_for_layer(SHOESLEEVE_LAYER))
 				sleeves = get_sleeves_layer(shoes,footindex,SHOESLEEVE_LAYER)
 			if(sleeves)
 				for(var/mutable_appearance/S as anything in sleeves)
@@ -495,6 +495,8 @@
 /mob/living/carbon/human/proc/build_taur_tabard_overlay(obj/item/bodypart/taur/taur, obj/item/clothing/cloak/cloak)
 	if(!taur?.taur_clothing_category || !istype(cloak, /obj/item/clothing/cloak/tabard))
 		return null
+	if(cloak.get_taur_worn_state(src))
+		return null // The replacement already includes the taur body.
 	var/list/taur_tabard_layers = list()
 	var/mutable_appearance/base_tabard_ov = mutable_appearance('icons/roguetown/clothing/onmob/64x32/saiga_barding.dmi', "[taur.taur_clothing_category]_tabard", -TABARD_LAYER)
 	base_tabard_ov.pixel_x = taur.offset_x
@@ -560,7 +562,7 @@
 
 			//add sleeve overlays, then offset
 			var/list/cloaksleeves = list()
-			if(cloak.sleeved)
+			if(cloak.has_worn_sleeves(src))
 				var/sleevelayer = CLOAK_LAYER
 				if(cloak.alternate_worn_layer == UNDER_ARMOR_LAYER)
 					sleevelayer = cloak.sleevetype ? UNDER_ARMORSLEEVE_LAYER : UNDER_ARMOR_LAYER
@@ -593,7 +595,7 @@
 
 			//add sleeve overlays, then offset
 			var/list/cloaksleeves = list()
-			if(backr.sleeved)
+			if(backr.has_worn_sleeves(src))
 				cloaksleeves = get_sleeves_layer(backr,0,CLOAK_LAYER)
 
 			if(length(cloaksleeves))
@@ -641,7 +643,7 @@
 
 			//add sleeve overlays, then offset
 			var/list/sleeves = list()
-			if(wear_shirt.sleeved && armsindex > 0 && !should_hide_sleeves_for_layer(SHIRTSLEEVE_LAYER))
+			if(wear_shirt.has_worn_sleeves(src) && armsindex > 0 && !should_hide_sleeves_for_layer(SHIRTSLEEVE_LAYER))
 				sleeves = get_sleeves_layer(wear_shirt,armsindex,SHIRTSLEEVE_LAYER)
 
 			if(sleeves)
@@ -690,7 +692,7 @@
 
 			//add sleeve overlays, then offset
 			var/list/sleeves = list()
-			if(wear_armor.sleeved && armsindex > 0 && !should_hide_sleeves_for_layer(ARMORSLEEVE_LAYER))
+			if(wear_armor.has_worn_sleeves(src) && armsindex > 0 && !should_hide_sleeves_for_layer(ARMORSLEEVE_LAYER))
 				sleeves = get_sleeves_layer(wear_armor,armsindex,ARMORSLEEVE_LAYER)
 
 			//cosmetics stored in the armor's aesthetic storage need their sleeves drawn too
@@ -699,7 +701,7 @@
 				var/datum/component/storage/concrete/roguetown/armor_storage = worn_armor.GetComponent(worn_armor.attachment_component)
 				if(armor_storage)
 					for(var/obj/item/stored as anything in armor_storage.item_to_grid_coordinates)
-						if(!stored.sleeved || (stored.item_flags & NOT_SHOW_IN_STORAGE) || should_hide_sleeves_for_layer(ARMORSLEEVE_LAYER))
+						if(!stored.has_worn_sleeves(src) || (stored.item_flags & NOT_SHOW_IN_STORAGE) || should_hide_sleeves_for_layer(ARMORSLEEVE_LAYER))
 							continue
 						var/list/stored_sleeves = get_sleeves_layer(stored, armsindex, ARMORSLEEVE_LAYER)
 						if(length(stored_sleeves))
@@ -749,9 +751,9 @@
 			//add sleeve overlays, then offset
 			var/list/sleeves = list()
 			var/femw = (!is_bulky_body()) ? "_f" : ""
-			if(wear_pants.sleeved && legsindex > 0 && wear_pants.adjustable != CADJUSTED && !should_hide_sleeves_for_layer(LEGSLEEVE_LAYER))
+			if(wear_pants.has_worn_sleeves(src) && legsindex > 0 && wear_pants.adjustable != CADJUSTED && !should_hide_sleeves_for_layer(LEGSLEEVE_LAYER))
 				sleeves = get_sleeves_layer(wear_pants,legsindex,LEGSLEEVE_LAYER)
-			if(wear_pants.adjustable == CADJUSTED)
+			if(wear_pants.adjustable == CADJUSTED && !wear_pants.get_taur_worn_state(src))
 				var/mutable_appearance/overleg = mutable_appearance(wear_pants.mob_overlay_icon, "[wear_pants.icon_state][femw][racecustom ? "_[racecustom]" : ""]", -LEGSLEEVE_LAYER)
 				sleeves += overleg
 			if(sleeves)
@@ -805,7 +807,7 @@
 
 	overlays_standing[ARMOR_LAYER] = armor_overlay
 
-	add_overlay(armor_overlay)
+	apply_overlay(ARMOR_LAYER) // TA EDIT
 
 //endrogue
 
@@ -819,7 +821,7 @@
 		throw_alert("legcuffed", /atom/movable/screen/alert/restrained/legcuffed, new_master = src.legcuffed)
 
 /proc/wear_dismembered_version(t_color, icon, layer, sleeveindex, type)
-	var/index = "[t_color][sleeveindex]"
+	var/index = ta_clothing_dismemberment_key(icon, t_color, sleeveindex, type) // TA EDIT
 	var/icon/clothing_icon = GLOB.dismembered_clothing_icons[index]
 	if(!clothing_icon)	//Create standing/laying icons if they don't exist
 		generate_dismembered_clothing(index,t_color,icon,sleeveindex, type)
@@ -881,6 +883,28 @@ generate/load female uniform sprites matching all previously decided variables
 		file2use = mob_overlay_icon
 	if(!file2use)
 		file2use = default_icon_file
+	var/taur_state = isinhands ? null : get_taur_worn_state(default_icon_file = default_icon_file, override_state = override_state)
+	var/obj/item/bodypart/taur/taur
+	if(taur_state)
+		var/mob/living/carbon/human/taur_wearer = get_taur_sprite_wearer()
+		taur = taur_wearer.get_taur_tail()
+		t_state = taur_state
+		file2use = get_taur_worn_icon(default_icon_file)
+		clip_mask = null
+
+	var/ta_original_worn_icon = file2use // TA EDIT START
+	var/ta_adaptive_state
+	var/mob/living/carbon/human/ta_wearer
+	if(!isinhands && !override_state && (default_layer == SHIRT_LAYER || default_layer == ARMOR_LAYER || default_layer == CLOAK_LAYER))
+		ta_wearer = get_taur_sprite_wearer()
+		if(!taur_state && female && ta_wearer)
+			var/datum/ta_adaptive_clothing/definition = get_ta_adaptive_definition(file2use)
+			if(definition)
+				ta_adaptive_state = ta_adaptive_worn_state(ta_wearer, definition, t_state, default_layer)
+				if(ta_adaptive_state)
+					file2use = definition.adaptive_icon
+					t_state = ta_adaptive_state
+					boobed_overlay = FALSE // TA EDIT END
 
 	//Find a valid layer from variables+arguments
 	var/layer2use
@@ -897,7 +921,7 @@ generate/load female uniform sprites matching all previously decided variables
 			sleeveindex -= 2
 
 	var/mutable_appearance/standing
-	if(sleeved && sleevejazz && sleeveindex < 4) //cut out sleeves from north/south sprites
+	if(!taur_state && sleeved && sleevejazz && sleeveindex < 4) //cut out sleeves from north/south sprites
 		if(!nodismemsleeves)
 			standing = wear_dismembered_version(t_state,file2use,layer2use,sleeveindex,sleevejazz)
 		else
@@ -907,37 +931,37 @@ generate/load female uniform sprites matching all previously decided variables
 
 	//Get the overlays for this item when it's being worn
 	//eg: ammo counters, primed grenade flashes, etc.
-	var/list/worn_overlays = worn_overlays(isinhands, file2use)
+	var/list/worn_overlays = worn_overlays(isinhands, ta_original_worn_icon) // TA EDIT
 	if(worn_overlays && worn_overlays.len)
 //		for(var/mutable_appearance/MA in worn_overlays)
 //			MA.blend_mode = BLEND_MULTIPLY
 		standing.overlays.Add(worn_overlays)
-	if(!isinhands && boobed_overlay && boobed)
+	if(!isinhands && boobed_overlay && boobed && (!taur_state || icon_exists(file2use, "[t_state]_boob")))
 		var/mutable_appearance/boob_overlay = mutable_appearance(file2use, "[t_state]_boob", -layer2use)
 		standing.overlays.Add(boob_overlay)
 
-	var/detail_state = get_detail_state(t_state)
+	var/detail_state = ta_adaptive_state ? ta_adaptive_state : (taur_state || get_detail_state(t_state)) // TA EDIT
 
-	if(get_detail_tag())
+	if(get_detail_tag() && ((!taur_state && !ta_adaptive_state) || icon_exists(file2use, "[detail_state][get_detail_tag()]"))) // TA EDIT
 		var/mutable_appearance/pic = mutable_appearance(file2use, "[detail_state][get_detail_tag()]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
 		standing.overlays.Add(pic)
-		if(!isinhands && boobed_overlay && boobed_detail && boobed)
+		if(!isinhands && boobed_overlay && boobed_detail && boobed && (!taur_state || icon_exists(file2use, "[detail_state]_boob[get_detail_tag()]")))
 			pic = mutable_appearance(file2use, "[detail_state]_boob[get_detail_tag()]")
 			pic.appearance_flags = RESET_COLOR
 			if(get_detail_color())
 				pic.color = get_detail_color()
 			standing.overlays.Add(pic)
 
-	if(get_altdetail_tag())
+	if(get_altdetail_tag() && ((!taur_state && !ta_adaptive_state) || icon_exists(file2use, "[detail_state][get_altdetail_tag()]"))) // TA EDIT
 		var/mutable_appearance/pic = mutable_appearance(file2use, "[detail_state][get_altdetail_tag()]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
 			pic.color = get_altdetail_color()
 		standing.overlays.Add(pic)
-		if(!isinhands && boobed_overlay && boobed_detail && boobed)
+		if(!isinhands && boobed_overlay && boobed_detail && boobed && (!taur_state || icon_exists(file2use, "[detail_state]_boob[get_altdetail_tag()]")))
 			pic = mutable_appearance(file2use, "[detail_state]_boob[get_altdetail_tag()]")
 			pic.appearance_flags = RESET_COLOR
 			if(get_altdetail_color())
@@ -946,13 +970,20 @@ generate/load female uniform sprites matching all previously decided variables
 
 	var/datum/component/decal/blood/item_blood = GetComponent(/datum/component/decal/blood)
 	var/mutable_appearance/bloodpic
-	if(!isinhands && (HAS_BLOOD_DNA(src) || item_blood))
+	if(taur_state && (HAS_BLOOD_DNA(src) || item_blood))
+		var/mob/living/carbon/human/wearer = get_taur_sprite_wearer()
+		var/blood_color = item_blood?.blood_color || wearer.get_blood_color() || "#C80000"
+		standing.add_overlay(mutable_appearance(get_taur_blood_icon(file2use, t_state, blood_color, taur.offset_x), layer = -layer2use))
+	else if(!isinhands && (HAS_BLOOD_DNA(src) || item_blood))
 		var/mob/living/carbon/human/wearer = loc
 		bloodpic = mutable_appearance(bloody_icon, bloody_icon_state)
 		bloodpic.color = item_blood?.blood_color || (ishuman(wearer) ? wearer.get_blood_color() : "#C80000")
 		bloodpic.blend_mode = BLEND_INSET_OVERLAY
 
-	standing = center_image(standing, isinhands ? inhand_x_dimension : worn_x_dimension, isinhands ? inhand_y_dimension : worn_y_dimension)
+	if(taur_state)
+		standing.pixel_x = taur.offset_x
+	else
+		standing = center_image(standing, isinhands ? inhand_x_dimension : worn_x_dimension, isinhands ? inhand_y_dimension : worn_y_dimension)
 
 	if(worn_offsets)
 		standing.pixel_x += worn_offsets["x"]
@@ -988,6 +1019,7 @@ generate/load female uniform sprites matching all previously decided variables
 		wrap.overlays += bloodpic
 		standing = wrap
 
+	ta_wearer?.ta_adaptive_record_render(src, default_layer, file2use, ta_adaptive_state) // TA EDIT
 	return standing
 
 /mob/living/carbon/human/proc/should_hide_sleeves_for_layer(layer)
@@ -995,27 +1027,25 @@ generate/load female uniform sprites matching all previously decided variables
 	// This prevents lower-layer sleeve overlays from clipping through
 	switch(layer)
 		if(GLOVESLEEVE_LAYER)
-			if(wear_armor && (wear_armor.body_parts_covered & ARMS) && !wear_armor.sleeved)
+			if(wear_armor && (wear_armor.body_parts_covered & ARMS) && !wear_armor.has_worn_sleeves(src))
 				return TRUE
-			if(wear_shirt && (wear_shirt.body_parts_covered & ARMS) && !wear_shirt.sleeved)
+			if(wear_shirt && (wear_shirt.body_parts_covered & ARMS) && !wear_shirt.has_worn_sleeves(src))
 				return TRUE
-			if(wear_wrists && (wear_wrists.body_parts_covered & ARMS) && !wear_wrists.sleeved)
+			if(wear_wrists && (wear_wrists.body_parts_covered & ARMS) && !wear_wrists.has_worn_sleeves(src))
 				return TRUE
-		if(ARMORSLEEVE_LAYER)
-			if(wear_armor && (wear_armor.body_parts_covered & ARMS) && !wear_armor.sleeved)
-				return TRUE
-			if(wear_shirt && (wear_shirt.body_parts_covered & ARMS) && !wear_shirt.sleeved)
+		if(ARMORSLEEVE_LAYER) // TA EDIT
+			if(wear_armor && (wear_armor.body_parts_covered & ARMS) && !wear_armor.has_worn_sleeves(src))
 				return TRUE
 		if(WRISTSLEEVE_LAYER)
-			if(wear_armor && (wear_armor.body_parts_covered & ARMS) && !wear_armor.sleeved)
+			if(wear_armor && (wear_armor.body_parts_covered & ARMS) && !wear_armor.has_worn_sleeves(src))
 				return TRUE
-			if(wear_shirt && (wear_shirt.body_parts_covered & ARMS) && !wear_shirt.sleeved)
+			if(wear_shirt && (wear_shirt.body_parts_covered & ARMS) && !wear_shirt.has_worn_sleeves(src))
 				return TRUE
 		if(SHIRTSLEEVE_LAYER)
-			if(wear_armor && (wear_armor.body_parts_covered & ARMS) && !wear_armor.sleeved)
+			if(wear_armor && (wear_armor.body_parts_covered & ARMS) && !wear_armor.has_worn_sleeves(src))
 				return TRUE
 		if(SHOESLEEVE_LAYER, LEGSLEEVE_LAYER)
-			if(wear_pants && (wear_pants.body_parts_covered & LEGS) && !wear_pants.sleeved)
+			if(wear_pants && (wear_pants.body_parts_covered & LEGS) && !wear_pants.has_worn_sleeves(src))
 				return TRUE
 	return FALSE
 
@@ -1030,6 +1060,11 @@ generate/load female uniform sprites matching all previously decided variables
 	if(I.l_sleeve_status == SLEEVE_TORN || I.l_sleeve_status == SLEEVE_ROLLED)
 		if(sleeveindex == 4 || sleeveindex == 3)
 			sleeveindex -= 2
+	if(ishuman(src))
+		var/mob/living/carbon/human/wearer = src
+		var/taur_state = I.get_taur_worn_state(wearer)
+		if(taur_state)
+			return wearer.get_taur_sleeves_layer(I, taur_state, sleeveindex, layer2use)
 
 	var/racecustom
 	if(dna.species.custom_clothes)

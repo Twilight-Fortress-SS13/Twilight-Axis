@@ -17,17 +17,22 @@
 
 	var/column = rand(-world.icon_size / 2, width - world.icon_size / 2)
 	var/sway = motion.roll_range(motion.sway) * pick(-1, 1)
+	var/top = height + WEATHER_SPRITE_MARGIN // TA EDIT START
+	var/bottom = -world.icon_size - WEATHER_SPRITE_MARGIN
+	var/fall_time = ((top - bottom) / motion.roll_range(motion.speed)) SECONDS
+	// Start at a random height. Both visible segments use the same fall speed.
+	var/start_y = rand(bottom + WEATHER_SPRITE_MARGIN, top - WEATHER_SPRITE_MARGIN)
+	var/to_bottom = fall_time * (start_y - bottom) / (top - bottom)
+	pixel_y = start_y // TA EDIT END
 	pixel_x = column - sway
 	if(abs(sway) >= 1)
 		var/sway_time = motion.roll_range(motion.sway_time)
 		animate(src, pixel_x = column + sway, time = sway_time / 2, loop = -1, easing = SINE_EASING)
 		animate(pixel_x = column - sway, time = sway_time / 2, easing = SINE_EASING)
 
-	var/top = height + WEATHER_SPRITE_MARGIN
-	var/bottom = -world.icon_size - WEATHER_SPRITE_MARGIN
-	var/fall_time = ((top - bottom) / motion.roll_range(motion.speed)) SECONDS
-	pixel_y = top
-	animate(src, pixel_y = bottom, time = fall_time, loop = -1, delay = -rand() * fall_time, tag = "fall")
+	animate(src, pixel_y = bottom, time = to_bottom, loop = -1, tag = "fall") // TA EDIT START
+	animate(pixel_y = top, time = 0)
+	animate(pixel_y = start_y, time = fall_time - to_bottom) // TA EDIT END
 
 /atom/movable/weather_sprite/proc/fade_to(new_alpha)
 	if(alpha == new_alpha)

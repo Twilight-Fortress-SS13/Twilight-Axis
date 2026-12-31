@@ -1,6 +1,7 @@
 /obj/effect/fog_parter
 	icon = 'icons/effects/light_overlays/light_288.dmi'
 	icon_state = "light2"
+	alpha = 160 // TA EDIT
 	plane = PLANE_FOG_CUTTER
 	invisibility = INVISIBILITY_LIGHTING
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
@@ -49,9 +50,6 @@
 
 /atom/movable/fog_visual/Initialize(mapload)
 	. = ..()
-	var/list/view_size = getviewsize(world.view)
-	pixel_x = -((view_size[1] - 1) / 2) * world.icon_size
-	pixel_y = -((view_size[2] - 1) / 2) * world.icon_size
 	layers = list(
 		new /atom/movable/fog_layer(null, "fog1", FOG_SCROLL_TIME_NEAR),
 		new /atom/movable/fog_layer(null, "fog2", FOG_SCROLL_TIME_FAR),
@@ -126,34 +124,7 @@
 	var/color_low = "#a1a1a1"
 	var/color_high = "#e2dcd8"
 	var/fog_alpha = 227
-
-/datum/weather/fog/start()
-	if(running)
-		return
-	. = ..()
-	for(var/area/area as anything in GLOB.areas)
-		if(area.outdoors)
-			area.icon = 'icons/effects/weather_overlay.dmi'
-			area.icon_state = "weather_overlay"
-			area.plane = WEATHER_OVERLAY_PLANE
-			area.blend_mode = BLEND_OVERLAY
-			area.invisibility = INVISIBILITY_LIGHTING
-	SSweather.show_fog(color_low, color_high, fog_alpha)
-
-/datum/weather/fog/wind_down()
-	. = ..()
-	SSweather.fade_fog()
-	addtimer(CALLBACK(src, PROC_REF(end)), FOG_FADE_OUT_TIME)
-
-/datum/weather/fog/end()
-	. = ..()
-	for(var/area/area as anything in GLOB.areas)
-		if(area.outdoors)
-			area.icon = initial(area.icon)
-			area.icon_state = ""
-			area.plane = initial(area.plane)
-			area.blend_mode = initial(area.blend_mode)
-			area.invisibility = initial(area.invisibility)
+	weather_fade_time = 10 // TA EDIT
 
 /datum/weather/fog/necra
 	name = "Necra Fog"
@@ -190,6 +161,7 @@
 	color_low = "#7c9b88"
 	color_high = "#7ead93"
 	fog_alpha = 255
+	probability = 0 // TA EDIT
 	weather_duration_upper = 15 MINUTES //long as Zizo's defilement lasts
 
 /datum/weather/fog/zizo/weather_act(mob/living/L)
@@ -203,6 +175,7 @@
 	color_low = "#7c9b88"
 	color_high = "#7ead93"
 	fog_alpha = 255
+	probability = 0 // TA EDIT
 	//shorter duration, used for pet cemetary
 
 /datum/weather/fog/zizo_short/weather_act(mob/living/L)

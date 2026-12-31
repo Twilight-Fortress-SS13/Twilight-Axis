@@ -8,14 +8,13 @@
 	display_order = JDO_SOILSON
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_DESPISED)
-	cmode_music = 'sound/music/cmode/towner/combat_towner2.ogg'
+	cmode_music = sound("sound/music/cmode/towner/combat_towner2.ogg")
 
 	tutorial = "It is a simple life you live, your basic understanding of life is something many would be envious of if they knew just how perfect it was. You know a good day's work, the sweat on your brow is yours: Famines and plague may take their toll, but you know how to celebrate life well. Till the soil and produce fresh food for those around you, and maybe you'll be more than an unsung hero someday."
 
 
 	f_title = "Soilbride"
 	outfit = /datum/outfit/job/roguetown/farmer
-	display_order = 24
 	give_bank_account = TRUE
 	min_pq = -10
 	max_pq = null
@@ -76,7 +75,7 @@
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
 	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
 	beltr = /obj/item/storage/keyring/soilson
-	beltl = /obj/item/halter
+	beltl = /obj/item/leash
 	backl = /obj/item/storage/backpack/rogue/backpack
 	backpack_contents = list(
 		/obj/item/flashlight/flare/torch = 1,
@@ -97,7 +96,6 @@
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_WORKING_CLASS, H)
 	if(H.mind)
-		H.set_blindness(0)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/blesscrop/secular)
 
 /datum/class_choice/herd_specialty

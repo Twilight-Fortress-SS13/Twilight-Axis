@@ -9,37 +9,37 @@
 
 /datum/church_requisition_category/general
 	id = "general"
-	name = "General"
+	name = "Общее" // TA EDIT
 	required_upgrade = "requisitions"
-	locked_message = "Unlock Divine Requisitions at the church altar to order supplies from the Holy See."
+	locked_message = "Откройте «Церковное снабжение» у алтаря, чтобы заказывать припасы у высшего духовенства." // TA EDIT
 	order = 1
 
 /datum/church_requisition_category/medical
 	id = "medical"
-	name = "Medical"
+	name = "Медицина" // TA EDIT
 	required_upgrade = "requisitions"
-	locked_message = "Unlock Divine Requisitions at the church altar to order supplies from the Holy See."
+	locked_message = "Откройте «Церковное снабжение» у алтаря, чтобы заказывать припасы у высшего духовенства." // TA EDIT
 	order = 2
 
 /datum/church_requisition_category/garments
 	id = "garments"
-	name = "Garments"
+	name = "Одеяния" // TA EDIT
 	required_upgrade = "requisitions"
-	locked_message = "Unlock Divine Requisitions at the church altar to order supplies from the Holy See."
+	locked_message = "Откройте «Церковное снабжение» у алтаря, чтобы заказывать припасы у высшего духовенства." // TA EDIT
 	order = 3
 
 /datum/church_requisition_category/armory
 	id = "armory"
-	name = "Armor"
+	name = "Доспехи" // TA EDIT
 	required_upgrade = "armaments"
-	locked_message = "Unlock Divine Armaments to order armor and weapons."
+	locked_message = "Откройте «Церковное вооружение», чтобы заказывать оружие и доспехи." // TA EDIT
 	order = 4
 
 /datum/church_requisition_category/weapons
 	id = "weapons"
-	name = "Weapons"
+	name = "Оружие" // TA EDIT
 	required_upgrade = "armaments"
-	locked_message = "Unlock Divine Armaments to order armor and weapons."
+	locked_message = "Откройте «Церковное вооружение», чтобы заказывать оружие и доспехи." // TA EDIT
 	order = 5
 
 /datum/church_requisition

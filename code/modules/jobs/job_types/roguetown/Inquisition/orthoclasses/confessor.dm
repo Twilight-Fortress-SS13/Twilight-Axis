@@ -1,4 +1,4 @@
-/datum/advclass/confessor
+/datum/advclass/inq/confessor
 	name = "Confessor"
 	tutorial = "Psydonite hunters, unmatched in the fields of subterfuge and investigation. There is no suspect too powerful to investigate, no room too guarded to infiltrate, and no weakness too hidden to exploit."
 	allowed_sexes = list(MALE, FEMALE)
@@ -6,7 +6,7 @@
 	outfit = /datum/outfit/job/roguetown/confessor
 	category_tags = list(CTAG_ORTHODOXIST)
 	subclass_languages = list(/datum/language/otavan)
-	cmode_music = 'sound/music/cmode/antag/combat_deadlyshadows.ogg'
+	cmode_music = sound("sound/music/cmode/antag/combat_deadlyshadows.ogg")
 	subclass_choices = list(
 		/datum/class_choice/confessor_underlayer,
 		/datum/class_choice/confessor_weapon,
@@ -40,6 +40,7 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/medicine = SKILL_LEVEL_JOURNEYMAN, //Ensures that captured individuals are less likely to die, if subdued with harsher force.
 		/datum/skill/misc/sneaking = SKILL_LEVEL_MASTER,
+		/datum/skill/misc/stealing = SKILL_LEVEL_MASTER, // TA EDIT
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/tracking = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/crossbows = SKILL_LEVEL_EXPERT,
@@ -58,7 +59,7 @@
 	head = /obj/item/clothing/head/roguetown/roguehood/psydon/confessor
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/confessor
 	cloak = /obj/item/storage/backpack/rogue/satchel/beltpack
-	wrists = /obj/item/clothing/neck/roguetown/psicross/silver
+	//wrists = /obj/item/clothing/neck/roguetown/psicross/silver //TA EDIT
 	gloves = /obj/item/clothing/gloves/roguetown/otavan/psygloves
 	neck = /obj/item/clothing/neck/roguetown/gorget
 	backr = /obj/item/storage/backpack/rogue/satchel/otavan
@@ -77,13 +78,14 @@
 		/obj/item/grapplinghook = 1,
 		/obj/item/paper/inqslip/arrival/ortho = 1,
 		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/psy = 1,
-		/obj/item/rogueweapon/scabbard/sheath = 1
+		/obj/item/rogueweapon/scabbard/sheath = 1,
+		/obj/item/clothing/neck/roguetown/psicross/silver = 1 //TA EDIT
 		)
 
 	add_verb(H, /mob/living/carbon/human/proc/faith_test)
 	add_verb(H, /mob/living/carbon/human/proc/torture_victim)
 
-	change_origin(H, /datum/virtue/origin/otava, "Holy order")
+	//change_origin(H, /datum/virtue/origin/otava, "Holy order") // TA EDIT
 
 /datum/class_choice/confessor_underlayer
 	name = "Underlayer"
@@ -130,6 +132,10 @@
 	name = "Bow"
 	desc = "TAKE UP PSYDON'S ARCAGE."
 	options = list(
+		"Bracer-mounted crossbow" = list( // TA EDIT START
+			"desc" = "Lesser Damage, Compact",
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/handcrossbow,
+		), // TA EDIT END
 		"Slurbow" = list(
 			"desc" = "Lesser Damage, Rapid & Accurate",
 			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow,
@@ -143,7 +149,7 @@
 /datum/class_choice/confessor_light_munitions
 	name = "Light Munitions"
 	desc = "TAKE UP PSYDON'S MISSILES."
-	requires = list("Bow" = "Slurbow")
+	requires = list("Bow" = list("Slurbow", "Bracer-mounted crossbow")) // TA EDIT
 	options = list(
 		"Light Bolts" = list("desc" = "Steel-Tipped", "beltl" = /obj/item/quiver/bolt/light),
 		"Light Sunderbolts" = list("desc" = "Silver-Tipped, Halved Damage", "beltl" = /obj/item/quiver/bolt/lightholy),

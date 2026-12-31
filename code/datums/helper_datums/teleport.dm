@@ -51,6 +51,8 @@
 
 	if(!destturf || !curturf || destturf.is_transition_turf())
 		return FALSE
+	if((!forced || channel == TELEPORT_CHANNEL_MAGIC) && ta_oneway_blocks_magic(curturf, destturf)) // TA EDIT
+		return FALSE // TA EDIT
 
 	var/area/A = get_area(curturf)
 	var/area/B = get_area(destturf)
@@ -59,6 +61,11 @@
 
 	if(SEND_SIGNAL(destturf, COMSIG_ATOM_INTERCEPT_TELEPORT, channel, curturf, destturf))
 		return FALSE
+
+	// TA EDIT START
+	if(isliving(teleatom))
+		detach_mob_leashes(teleatom)
+	// TA EDIT END
 
 	tele_play_specials(teleatom, curturf, effectin, asoundin)
 	var/success = forceMove ? teleatom.forceMove(destturf) : teleatom.Move(destturf)

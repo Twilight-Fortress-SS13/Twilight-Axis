@@ -1,4 +1,4 @@
-//Donator Section
+/*//Donator Section
 
 // All these items are stored in the donator_fluff.dm in the azure modular folder for simplicity.
 // All should be subtypes of existing weapons/clothes/armor/gear, whatever, to avoid balance issues I guess. Idk, I'm not your boss.
@@ -1571,3 +1571,4 @@
 	name = "Donator Kit - Sureiyā"
 	path = /obj/item/enchantingkit/limekatana
 	ckeywhitelist = list("limetease", "koruu")
+*/

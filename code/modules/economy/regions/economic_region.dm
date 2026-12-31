@@ -156,7 +156,7 @@ GLOBAL_LIST_INIT(economic_regions, init_economic_regions())
 /proc/build_regions_primer_html()
 	var/list/parts = list()
 	parts += "<details>"
-	parts += "<summary><strong><span style='font-size:130%'> REGIONS OF AZURIA </span></strong></summary>"
+	parts += "<summary><strong><span style='font-size:130%'> REGIONS OF [uppertext(ta_economy_realm_name())] </span></strong></summary>" //TA EDIT
 	parts += "<strong><span style='font-size:115%'> THE INTERNAL VASSALS AND DEMESNES </span></strong>"
 	parts += "<br><br>"
 	for(var/region_id in GLOB.economic_regions)

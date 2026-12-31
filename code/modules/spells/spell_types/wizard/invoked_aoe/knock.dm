@@ -23,7 +23,7 @@
 
 /obj/effect/proc_holder/spell/invoked/knock/cast(list/targets, mob/user = usr)
 	playsound(get_turf(user), 'sound/misc/chestopen.ogg', 100, TRUE, -1)
-	for(var/turf/T in range(1, usr))
+	for(var/turf/T in ta_oneway_magic_range(1, usr)) // TA EDIT
 		for(var/obj/structure/mineral_door/door in T.contents)
 			INVOKE_ASYNC(src, PROC_REF(open_door), door)
 		for(var/obj/structure/closet/C in T.contents)

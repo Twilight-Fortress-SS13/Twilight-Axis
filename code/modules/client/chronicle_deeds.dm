@@ -64,7 +64,7 @@
 		purchases += list(list(
 			"name" = purchase["name"],
 			"group" = purchase["group"],
-			"branch" = purchase["branch"] || "Other Upgrades",
+			"branch" = purchase["branch"] || "Другие улучшения", // TA EDIT
 			"time" = time2text(purchase["time"], "hh:mm:ss", 0),
 		))
 
@@ -87,7 +87,7 @@
 
 	var/list/sources = list()
 	for(var/source in favor.earned_by_source)
-		sources += list(list("label" = source, "value" = favor.earned_by_source[source]))
+		sources += list(list("label" = church_favor_source_label(source), "value" = favor.earned_by_source[source])) // TA EDIT
 
 	return list(
 		"path" = devotion.selected_path?.name,

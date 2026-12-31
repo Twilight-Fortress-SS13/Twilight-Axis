@@ -23,16 +23,16 @@
 	..()
 
 	ADD_TRAIT(H, TRAIT_OUTLAW, TRAIT_GENERIC) //No miesters for skeletons, you're an undead, bloodless skeletal abomination.
-	ADD_TRAIT(H, TRAIT_SHATTER_KILL, TRAIT_GENERIC) //Softer version of crit weakness that only kills with paralysis/rib fractures and nothing else.
+	//TA_EDIT ADD_TRAIT(H, TRAIT_SHATTER_KILL, TRAIT_GENERIC) //Softer version of crit weakness that only kills with paralysis/rib fractures and nothing else.
 	ADD_TRAIT(H, TRAIT_UNCONVERTIBLE, TRAIT_GENERIC)
 	ADD_TRAIT(H, TRAIT_NO_VOICEPACK_OVERRIDE, TRAIT_GENERIC) //In case we get edge-cases I.E siege skeletons. Otherwise its on the skeleton race too.
 
 	H.set_patron(/datum/patron/inhumen/zizo)
 	H.can_do_sex = FALSE // we've had one too many skeletons panel themselves in public
 
-	if(H.mind) // fixes runtime w/ dummys and credit generation(?)
+	if(H.mind) // TA EDIT START
 		var/datum/antagonist/new_antag = new /datum/antagonist/skeleton()
-		H.mind.add_antag_datum(new_antag)
+		H.mind.add_antag_datum(new_antag) // TA EDIT END
 
 	H.grant_language(/datum/language/undead)
 
