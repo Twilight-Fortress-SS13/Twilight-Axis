@@ -32,8 +32,8 @@ GLOBAL_LIST_INIT(church_weapon_list, list(
 /obj/item/rogueweapon/Initialize()
 	. = ..()
 	if(src.type in GLOB.church_weapon_list)
-		AddComponent(/datum/component/church_weapon, TRAIT_CLERGY)
+		AddComponent(/datum/component/church_weapon, list(TRAIT_CLERGY, TRAIT_DIVINE_HERETIC))
 
 /obj/item/clothing/gloves/roguetown/knuckles/eora/Initialize()
 	. = ..()
-	AddComponent(/datum/component/church_weapon, TRAIT_CLERGY)
+	AddComponent(/datum/component/church_weapon, list(TRAIT_CLERGY, TRAIT_DIVINE_HERETIC))
