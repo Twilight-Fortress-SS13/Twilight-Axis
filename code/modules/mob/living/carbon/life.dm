@@ -630,7 +630,7 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 				if(!limb && nutrition > 100)
 					regenerate_limb(zone)
 					nutrition -= 100
-		else if(isturf(loc)) //No illegal tech.
+		if(isturf(loc) && !buckled?.sleepy) //No illegal tech. //TA EDIT
 			var/obj/structure/bed/rogue/bed = locate() in loc
 			if(bed)
 				sleepy_mod = bed.sleepy
@@ -679,6 +679,7 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 				if(HAS_TRAIT(src, TRAIT_WATERSLEEP) && istype(loc, /turf/open/water))
 					sleepy_mod = 2 // ditto
 		if(sleepy_mod > 0)
+			energy_add(sleepy_mod * 10) //TA EDIT
 			if(eyesclosed)
 				if(HAS_TRAIT(src, TRAIT_NOSLEEP) && !sleepless_flaw)
 					message = "I am completely unable to sleep. I should just get up."
@@ -767,7 +768,6 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 			else
 				is_asleep = FALSE
 				fallingas = FALSE
-				energy_add(sleepy_mod * 10)
 		else if(fallingas)
 			fallingas = FALSE
 
