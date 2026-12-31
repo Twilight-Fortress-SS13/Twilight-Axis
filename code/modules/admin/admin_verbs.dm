@@ -67,7 +67,7 @@ GLOBAL_PROTECT(admin_verbs_admin)
 	/client/proc/recalc_pq_single,
 	/client/proc/reestablish_db_connection, /*reattempt a connection to the database*/
 	/client/proc/cmd_admin_pm_context,	/*right-click adminPM interface*/
-	/client/proc/cmd_admin_godmode_targetable,	/*right-click godmode toggle*/
+	/client/proc/cmd_admin_godmode,	/*right-click godmode toggle*/
 	/client/proc/cmd_admin_pm_panel,		/*admin-pm list*/
 	/client/proc/stop_sounds,
 	/client/proc/mark_datum_mapview,
@@ -254,6 +254,7 @@ GLOBAL_PROTECT(admin_verbs_debug)
 	/client/proc/cleanup_stress_test_mobs,
 	/client/proc/cmd_admin_economic_panel,
 	/client/proc/cmd_admin_quest_debug_panel,
+	/client/proc/cmd_admin_dungeon_debug_panel,
 	/client/proc/cmd_admin_ledger_report,
 	/client/proc/cmd_admin_view_chronicle,
 	/client/proc/link_ckey2discord // TA EDIT

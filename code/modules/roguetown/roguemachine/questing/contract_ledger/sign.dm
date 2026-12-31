@@ -161,6 +161,10 @@
 		tax_amt += leftover_tax
 		guild_fee_paid += leftover_fee
 		leftover_net = leftover - leftover_tax - leftover_fee
+	for(var/mob/living/payee as anything in shares)
+		SStreasury.collect_goldleech_debt(payee)
+	if(leftover_net > 0)
+		SStreasury.collect_goldleech_debt(sink)
 	var/unbanked = split_ways ? split_ways - length(shares) : 0
 	var/take_home = base_reward - tax_amt - guild_fee_paid
 	SSquestpool.record_completion(user, completed_quest, take_home, tax_amt)
@@ -227,6 +231,9 @@
 	var/obj/item/quest_writ/matched_scroll = matched_quest.quest_scroll_ref?.resolve()
 	if(matched_quest.complete)
 		to_chat(user, span_warning("That contract is already complete. Turn it in instead."))
+		return
+	if(matched_quest.settled)
+		matched_quest.force_complete()
 		return
 	var/forfeited = matched_quest.forfeit_deposit()
 	log_quest(user.ckey, user.mind, user, "Abandon [matched_quest.quest_type]")

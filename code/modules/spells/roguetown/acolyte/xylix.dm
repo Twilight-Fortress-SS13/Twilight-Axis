@@ -676,7 +676,7 @@
 
 //Говно астраты
 /particles/astartian_favor
-	icon = 'icons/effects/particles/generic.dmi'
+	icon = 'modular_twilight_axis/icons/effects/generic.dmi' // TA EDIT
 	icon_state = list("dot" = 8,"curl" = 1)
 	width = 64
 	height = 96

@@ -1411,6 +1411,7 @@
 	key = "warcry"
 	key_third_person = "warcrys"
 	message = "lets out an inspiring battle cry!"
+	message_param = "%t"
 	emote_type = EMOTE_AUDIBLE
 	message_muffled = "makes a muffled shout!"
 	show_runechat = FALSE

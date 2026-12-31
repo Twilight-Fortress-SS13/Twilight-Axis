@@ -881,3 +881,267 @@
   - bugfix: you can no longer deflect objects/weapons thrown from outside your vision
       cone
   - bugfix: running now has its intended parry chance penalty
+2026-12-27:
+  WeNeedMorePhoron:
+  - rscadd: Bloodless mobs no longer vomit and immobilize for at least 20 seconds
+      when ribcracked.
+  - rscadd: Moved Chronicle to TGUI and moved the Economics / Gods Influence theme
+      into it
+  - rscadd: Added a new "Charcoal" theme for Parchments that closely match the classical
+      RT look
+  borneblood:
+  - rscadd: Added a Farming skill option to Labourious Apprentice.
+  - rscadd: Added supply bundles to Labourious Apprentice that you can unwrap to get
+      several items.
+  - rscadd: Added tooltips to Labourious Apprentice choices.
+  changelingonberry:
+  - bugfix: Forlorne can no longer spawn you on maneaters
+  - refactor: Speech modifier procs
+  - rscadd: Being sundered always slurs your speech.
+  - bugfix: Being drunk no longer makes your text hideous with doubled punctuation,
+      etc
+  - qol: Pain stuttering is milder
+  mumblemancer:
+  - code_imp: replaced the previous stat description text w/ "better" text
+  plsleavemealon:
+  - balance: Pestran Missionaries have Expert Medicine skill
+  radarseas:
+  - bugfix: Ritualist now gives you novice holy skill so you can actually use it in
+      cases you got it.
+  - balance: Lich gets a lockpick ring in line for the upcoming lockpick rework.
+  - refactor: Lich now uses the proper system instead of numbers for skill levels
+  - refactor: Dreamwalker rites properly use less code w/ _ and now use the proper
+      system for skill levels instead of numbers... again.
+  - refactor: Dreamwalker job is now gone, it wasn't properly ever applied anyway
+      to you and was just sitting unused.
+  - refactor: Vampire Lord now uses the proper system instead of numbers for skill
+      levels
+2026-12-28:
+  FreeStylaLT:
+  - rscadd: Added a Swift Stance Rclick -- Juke
+  OrbisAnima:
+  - rscadd: Adds the Canvas, Paint Brush, Paint Palette and Easel recipes to the crafting
+      menu.
+  Potatocrip:
+  - rscadd: added new 'Hemophage' vice
+  - rscdel: removed 'Sanguivore' quirk
+  Quinalion:
+  - bugfix: Mace smashes deal their intended bonus damage to armor integrity again.
+  - bugfix: Arbelos cuts are now as fast as a katar's, as intended.
+  Ryan180602:
+  - rscadd: two ckeys to a donor item
+  ShadowLarkens:
+  - bugfix: Chat should scroll a little more consistently, more chat fixes coming
+      soon
+  - bugfix: TGUI now has 60 seconds to open a new window instead of timing out after
+      <10 seconds. Should take less time to detect broken zombie windows too.
+  WeNeedMorePhoron:
+  - rscadd: Rotten eggs disappear
+  - rscadd: Made chickens hatching try to respect herd limits etc and less laggy,
+      also tried to make food finding less laggy.
+  - rscadd: Autosmither goods count as locally crafted.
+  - rscdel: Removed the Sentinel of Wits virtue.
+  - bugfix: Fixed NPC not switching intents
+  - rscadd: Swift intent has been readded to Skeletons.
+  - rscadd: 'Numerous items that used to have clothing armor, including but not limited
+      to: Dark Boots, Noble Boots, Fur Lined Boots, Anklets, Tricorns, Briar''s Thorns,
+      Antlerhood, Leather Boots now have some poor armor (bad padded armor, protect
+      vs blunt and penned by anything with pen)'
+  - rscdel: Deleted the TG slapcrafting system. Food slapcrafting, stake sharpening
+      etc. still works
+  - rscdel: deleted a large amount unused assets. Report any oddities.
+  - rscadd: Implemented a 4 seconds do after for stealing from the Church's altar
+  - rscadd: Also fix up the red-handed alert to block you from running with feedback,
+      and give you it if you steal from the altar.  It will also reveal you if you
+      were stealthed
+  - rscadd: Added GOLDLEECH, a special leech all wretches starts with that allows
+      them to press against a living person (with a meister account) to rob them of
+      some deposit. It is time-gated and clamped to 25% of your balance or 100m maximum,
+      whichever is lesser.
+  - rscadd: Ported 4 PRs and deleted an unused z level to cut down initialization
+      time by around 30 - 35% on dun world.
+  - balance: 'Psydonite''s passive has been nerfed back to its state before #9721
+      ''s massive stealth buff that allowed it to heal 1 WHP per wound across the
+      body on top of all brute / burn damage, increasing linearly per wound. It now
+      heals each wound 1 by 1 and do not heal general HP.'
+  - rscadd: Health Panel is now in TGUI
+  borneblood:
+  - refactor: Converted Baotha's miracles to the new spell system.
+  - refactor: Baotha miracle stamina costs and cooldowns now follow the new spell
+      system.
+  - refactor: Converted Baotha miracles now require a psicross worn to be used.
+  - qol: Phentis / Melancholia no longer needs a target to be used.
+  - bugfix: False Serenity Bloom now places its ring on the clicked tile.
+  - rscadd: People examining you can now tell when you're high, with a different description
+      for each drug.
+  changelingonberry:
+  - qol: "Auto-capitalization of custom descriptors now allows for Otavan grammar\
+      \ \xE0 la \"d'Atagne\" without capitalizing the D."
+  - bugfix: Makes the "Print descriptor setup to chat" button actually mimic how a
+      real descriptor set will look.
+  - qol: Prominent descriptors are no longer required.
+  dopamiin0:
+  - balance: berserk sword wielded wdef 13 -> 9
+  fffelinid:
+  - qol: Changed the text when getting Castifico'd to more clearly explain how to
+      remove the collars.
+  mumblemancer:
+  - rscadd: whip wine now has a chance to make you cough up blood!
+  - bugfix: errant .s on taste descs are no more
+  - code_imp: removed bad comment
+  - rscadd: you can rename all  of the gemcrafting stuff & any statues/statuettes/figurines/stuff
+      u make from the forge
+  - rscadd: the steward's rats have returned...
+  - code_imp: hardcoded steward's cats
+  radarseas:
+  - bugfix: Profane shard can actually hurt you again instead of only hitting your
+      armor due to the wrong flags.
+  - balance: Profane shard actually does damage with armor now instead of entirely
+      ignoring you for it. As was likely intended.
+2026-12-29:
+  Quinalion:
+  - rscadd: Four new tiefling tails (Curled / Straight / Pointer / Crooked), also
+      available to revenants and goblins.
+  - rscadd: 'New tiefling skin tone: Saphyra.'
+  - image: Added sprites for the new tails, made by Blumengama.
+  SpartanBobby:
+  - rscadd: Updated SpartanBobby donor item
+  Stutternov:
+  - rscdel: Removed ability to hang werewolves and gnolls.
+  - bugfix: Dwarfs, Kobolds, and Goblins now properly pixel-shift up to rope when
+      hanged.
+  - rscadd: Unique gallows interaction when hanging mobs with crit-weakness or easy
+      dismember.
+  - bugfix: On map Dunworld, fixed the improperly pixel-shifted gallows to properly
+      hang the mob visually.
+  borneblood:
+  - spellcheck: Hankerchief -> Handkerchief, strings only.
+  mumblemancer:
+  - bugfix: corks now prevent pouring, filling, splashing, ETC.
+  - qol: two-handing buckets, pots, ETC, now has "fast pour" intent, which feeds into
+      containers at 1.5x the rate. fill up barrels and stuff with 1.5x the ease!
+  voidwytch:
+  - bugfix: Martyr Ult Activation
+2026-12-30:
+  Linzolle:
+  - bugfix: hemophage vice no longer makes you hungry 5 times faster than normal
+  WeNeedMorePhoron:
+  - rscadd: When a zadcote message is sent through, it will be displayed on the receiving
+      zadcage. I have no idea how I missed that in my original PR
+  - rscadd: To encourage more interactions of the zadcote having roles with adventurers
+      and others, Zadcage now have free scrying that is activated every 3 minutes.
+      However, it will show a big red fat zad icon above whomever is being scried
+      so no one can be unknowingly spied on. The caw and icon will appear at the BEGINNING
+      of the wind-up instead of when it complete, so it can be intercepted or anyone
+      can run out.
+  mumblemancer:
+  - rscadd: old people can be bath attendants. i guess. did anyone actually awnt this.
+      help me
+  - bugfix: dwarven chest hair works after 3 fucking years by teh weay. 3 wyears.
+      is that fucked up or what
+2026-12-31:
+  Potatocrip:
+  - bugfix: Vital Essence from the Hemophage vice now metabolizes properly
+  - bugfix: Hemophage vice restricts species and overrides traits as intended
+  TankTheBirb:
+  - bugfix: Clipping weapons will now favor the person with the higher fortune. Higher
+      attacker fortune means a greater chance at clipping a weapon, while higher defender
+      fortune means a lower chance of clipping a weapon.
+  WeNeedMorePhoron:
+  - rscadd: Implemented cultural name lists by pulling from wikidata. There's still
+      a tiny chance for a poser (i.e. wrong culture name list pull), and now it will
+      be the exception instead of the norm
+  - rscadd: Custom-fit weapons / gears crumble when taken after its owner is dead.
+  - rscadd: Made trolls actually regenerate, which were broken for a long time
+  - rscadd: Added AOE intents to troll and minotaurs, including yellow / red intents
+      to allow them to also pose a threat to dodger
+  - rscadd: Made intents also able to have weapon balance, allowing for swift / heavy
+      balanced weapons, just like in 2025 before I removed the BS (at the time) parry
+      drain.
+  - rscadd: You can now charge animals that are not excessively large if you have
+      the stats, stunning them briefly.
+  - rscadd: Nerfed down bramblesnout to be fairer and less able to gore people through
+      armor or bypass guard, or do a chain charge.
+  - rscadd: Added Maneater immunity to some animals.
+  - rscadd: Simple mobs is now able to switch intents. There's now indicator for yellow
+      / red intents attack on simple mobs
+  - rscadd: Added HUD to simple animals, simplified from a human's version.
+  - rscadd: Made strength matter for simple animal attacks.
+  - rscadd: Added missing hitsounds to multiple simple animal intents
+  - rscadd: Added and adjusted various mob abilities, added text "icons" to make it
+      easier to tell them apart. Stand in icons.
+  - rscadd: Adjusted animal stats. Made simple animals have energy and stamina and
+      it matters now, to prevent infinite running / charging by player controlled
+      trolls / minotaurs
+  - rscadd: Adjusted lot of other adjustments like intents etc. for animals to make
+      them much closer to how a human behave and able to gain some skill expression
+      in the hand of player.
+  - rscadd: Added Watcher, Behemoth, Drakkyn, Trolls and Minotaur to Notorious / Infamous
+      contracts
+  - rscadd: Simple Mobs (under player control) now have access to riposte, feint and
+      kick.
+  - rscadd: Ported TGStation's seethrough_mob component with some changes, which is
+      given to large or above monsters so they can toggle it on and off to click through
+      themselves.
+  - rscadd: All simplemobs now have night vision by default. Removed now redundant
+      ooze NV.
+  - rscadd: All simplemobs may parry.
+  - rscadd: All simplemobs, under player control, have access to all intents, and
+      keybinds for them also work.
+  - rscdel: Removed the concept of freely picking poke spells. Greater Arcyne Bolt
+      is now Arcyne Bolt, it is now pierce. Mystagogue and Heir's Offense bundle now
+      gain the Arcyne Bolt instead of Arcyne Lance. Maestro's Cipher and Rituos no
+      longer gain a poke spell. They gain Arcane Diagnosis and Noechian Analyze.
+  - balance: Bard Rework / Nerf 2. T1 Bards no longer gain vicious mockery unless
+      you're a xylixian miraclist. They no longer have Rhythm (exempting spellsinger).
+      Cantor (Inspiration), Vaquero (Bardic Inspiration) and Psyaltrist loses 1 SPD.
+  - balance: Maestro Expert subclasses goes from 2 SPD to 1 SPD. Boomwhacker loses
+      1 STR. Vampire Guard Bard gives 1 SPD. Bard gain a sword choice and no statweight
+      reduction as they lose an entire weapon skill over duelist / other dexpert .
+  - balance: generally speaking, Rhythm goes from 7 to 15 seconds CD to lower its
+      oppressiveness. Crescendo now only need 2 rhythm and has 45 seconds before decaying.
+      Vicious Mockery no longer stack and deals -1 SPD and -1 WIL. In general, bards
+      will now follow the idea that they will sacrifice raw stats they must make up
+      for through their buffs compared to their conventional dexpert counterpart,
+      OR lose a single skill level (I.e. adv. bard)
+  - rscdel: Maestro has lost the Allegro mechanics.
+  - balance: Psyaltrist is now locked to T1 bard and t1 miracles.
+  - balance: Spellsinger is no longer a sorcerer subtype, no lonhave arcyne lance
+      and vicious mockery. They keep Rhythm. They keep Jman sword and sabre, and can
+      pick 1 rhythm as an exemption to the rules. They gain bolstering note with 8
+      seconds CD that pierces 3 target and grant them stam.
+  - balance: Noc Missionary's Magister Greater Arcyne Bolt has been swapped out for
+      Arcyne Bolt, Arcyne Forge and Mending. Arcyne Bolt replaces their divine bolt.
+      Enchanter's Stygian Effloresence has been replaced with Battle Ward.
+  - balance: Vizier lost Acceleration, Shadowstep and the Free Bolt. They gain Kinetic
+      Pulse to replace poke spell. Yogi gained free Mending. Restoration goes from
+      0 to 30 stamina. Restoration Healing no longer heal 8% of the limb's damage
+      per tick. Blood restored per tick halved. No longer gives target stamina and
+      energy. This bring it much closer in line with a normal miracle instead of restoring
+      3x the blood and functionally making someone unkillable
+  - bugfix: Stamina Regeneration is no longer paused by things like Rhapsody and other
+      similar effects.
+  - bugfix: Healing from regeneration now ends when a song is swapped or stopped
+  - bugfix: Cantor's calling is now picked in the modal
+  - rscadd: Hornwulf now have ruma-like double layers skin armor, with TRAIT_HONORBOUND,
+      which has been rewritten to accomodate a more generic description, so that they
+      cannot wear metal armor or certain padded armor. They are still forced shirtless,
+      as a point of balance vs Ruma and Barb. They now have blood resistance and ignore
+      damage slowdown, but lose critical resistance, a highly problematic trait. Slight
+      flavor rewrite to bring in some Hammerholdian lore.
+  - rscadd: Hornwulf's Dance of the Axe is now reworked to be a variant of the Barbarian
+      Rage which counts skin armor breaking toward the rage, instead of being an extreme
+      ability that give you infinite stamina and leave you completely defenseless.
+  - balance: Hornwulf's int is now -2, from -3, and per 0, from -1, to technically
+      put it in line with 9 statweight as merc and also make its statline less minmaxed.
+  - rscadd: Flail is now added as an option for maceberear spellblades.
+  azurexautyr-arch:
+  - bugfix: fixed Waziac's donor items
+  borneblood:
+  - code_imp: Moved Divine Bolt before Miracle Trees for Missionary.
+  changelingonberry:
+  - config: Removed stale config.
+  mumblemancer:
+  - rscadd: new skintone option for half-orcs. old stonekeepheads rejoice
+  - code_imp: new bitflag for items! NO_RESKIN
+  - code_imp: removed several ancient bitflags

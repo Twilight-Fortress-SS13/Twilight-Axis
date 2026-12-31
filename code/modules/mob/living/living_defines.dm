@@ -274,3 +274,5 @@
 
 	/// i hate this, AKA, grace window against wake/sleep spam
 	var/sleep_wake_timer
+
+	COOLDOWN_DECLARE(failed_reach_notif)

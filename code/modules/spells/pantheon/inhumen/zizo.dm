@@ -176,6 +176,7 @@
 	icon_state = "chronobolt"
 	damage = 15
 	damage_type = BRUTE
+	flag = "piercing"
 	nodamage = FALSE
 	expose_caster_on_deflect = TRUE
 	armor_penetration = PEN_BSTEEL
@@ -587,7 +588,7 @@
 
 	return TRUE
 
-//Reskin + Flavor of diagnose spell w/ some different flavor. Used for Necromancers/Lich. Pickable instead of an offensive cantrip too.
+//Reskin + Flavor of diagnose spell w/ some different flavor. Used for Necromancers/Lich.
 /obj/effect/proc_holder/spell/invoked/diagnose/secular/zizo
 	name = "Arcane Diagnosis"
 	desc = "A highly-practiced reading of the body's humors and hidden ailments performed afar with left-handed magicks. Reveals a target's condition, with greater skill in medicine granting deeper detail. By embedding a Forceps on your patient, you may even identify substances within the blood; but even the most unskilled physicker can tell from a Cheele or Leech's reactions."
@@ -607,7 +608,7 @@
 	range = SPELL_RANGE_GROUND //Longer than regular diagnosis range. Progress Baby!
 	devotion_cost = 15 //Significantly more expensive (3x)
 
-// Enochian Analyze (T?) - Comes w/ diagnosis cantrip for free, tradeoff from an offensive cantrip.
+// Enochian Analyze (T?) - Comes w/ diagnosis from Rituos.
 /obj/effect/proc_holder/spell/invoked/engineeranalyze/zizo
 	name = "Enochian Analyze"
 	desc = "Examine a structure's details through invoking Enochian magicka to see the world through Zizo's design without the need of specialised tools, close or afar."

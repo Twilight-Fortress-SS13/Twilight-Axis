@@ -1,6 +1,6 @@
 GLOBAL_LIST_EMPTY(church_altars)
 
-#define ALTAR_BASE_FAVOR_PER_MINUTE 5
+#define ALTAR_BASE_FAVOR_PER_MINUTE 1
 #define ALTAR_FAVOR_VALUE_PER_MINUTE 100
 #define ALTAR_FAVOR_PROCESS_INTERVAL (6 MINUTES)
 #define ALTAR_MINIMUM_OFFERING_VALUE 30
@@ -44,6 +44,36 @@ SUBSYSTEM_DEF(church_altar)
 	. = ..()
 	GLOB.church_altars += src
 	update_devotion_icon()
+	if(mapload)
+		reserve_starting_artifact()
+
+/obj/structure/altar/proc/reserve_starting_artifact()
+	var/list/candidates = list()
+	for(var/artifact_type in get_tagged_artifacts(ARTIFACT_TAG_SACRED))
+		if(!ispath(artifact_type, /obj/item/rogueweapon) && !ispath(artifact_type, /obj/item/clothing))
+			candidates += artifact_type
+	if(!length(candidates))
+		return
+	var/picked = pick(candidates)
+	SSdungeons.dropped_loot |= picked
+	SSticker.OnRoundstart(CALLBACK(src, PROC_REF(place_starting_artifact), picked))
+
+/obj/structure/altar/proc/place_starting_artifact(artifact_type)
+	var/obj/item/artifact = new artifact_type(src)
+	var/datum/component/artifact/relic = artifact.GetComponent(/datum/component/artifact)
+	relic.deposited = TRUE
+	ADD_TRAIT(artifact, TRAIT_ALTAR_DONATED, TRAIT_GENERIC)
+	add_offering(artifact, relic.get_altar_value())
+
+/obj/structure/altar/proc/add_offering(obj/item/offering, value)
+	offering_values[offering] = value
+	var/icon/preview = getFlatIcon(offering, SOUTH, no_anim = TRUE)
+	offering_icons[offering] = icon2base64(preview)
+	if(!istype(offering, /obj/item/rogueweapon))
+		preview.Scale(16, 16)
+		offering_sprites[offering] = preview
+	update_offering_rates()
+	update_icon()
 
 /obj/structure/altar/Destroy()
 	GLOB.church_altars -= src
@@ -128,6 +158,7 @@ SUBSYSTEM_DEF(church_altar)
 /obj/structure/altar/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Алтарь постепенно накапливает божественное благоволение. Ценные подношения ускоряют его накопление.") // TA EDIT START
+	. += span_info("Ценность священных артефактов и священных регалий при подношении умножается на [ARTIFACT_TAG_PAYOUT_MULT].")
 	. += span_info("Благоволение также приносят проповеди, раздача освященной пищи, благословение урожая, воскрешения Астраты, погребение окончательно усопших, служение Химерическому Сердцу Пестры, предсказания, уход за гранатовыми деревьями и поимка разыскиваемых преступников посредством Castifico.")
 	. += span_info("Верные, оставляющие подношения, обретают благословение Десяти и душевный покой.")
 	. += span_info("Кража подношений вызывает недовольство Десяти.")
@@ -165,10 +196,11 @@ SUBSYSTEM_DEF(church_altar)
 	var/is_precious_metal_weapon = istype(offering, /obj/item/rogueweapon) && (offering.is_silver || offering.smeltresult == /obj/item/ingot/gold)
 	var/category = get_derived_category(offering.type)
 	var/is_fine_garment = category == ITEM_CAT_GARMENT_FINE
-	if((!is_type_in_list(offering, GLOB.offering_treasure_types) && !is_decorated_weapon(offering) && !is_precious_metal_weapon && !is_fine_garment) || istype(offering, /obj/item/roguecoin) || istype(offering, /obj/item/ingot))
+	if((!HAS_TRAIT(offering, TRAIT_RELIC) && !is_type_in_list(offering, GLOB.offering_treasure_types) && !is_decorated_weapon(offering) && !is_precious_metal_weapon && !is_fine_garment) || istype(offering, /obj/item/roguecoin) || istype(offering, /obj/item/ingot))
 		to_chat(user, span_warning("Алтарь принимает только ценности и изделия ремесленников, но не монеты, слитки, сырье, доспехи или обычное оружие.")) // TA EDIT
 		return ..()
-	var/value = offering.get_real_price()
+	var/datum/component/artifact/relic = offering.GetComponent(/datum/component/artifact)
+	var/value = relic ? relic.get_altar_value() : offering.get_real_price()
 	if(value < ALTAR_MINIMUM_OFFERING_VALUE)
 		to_chat(user, span_warning("Оценочная стоимость подношения [offering] должна быть не менее [ALTAR_MINIMUM_OFFERING_VALUE].")) // TA EDIT
 		return TRUE
@@ -182,14 +214,7 @@ SUBSYSTEM_DEF(church_altar)
 	var/previously_donated = HAS_TRAIT(offering, TRAIT_ALTAR_DONATED)
 	ADD_TRAIT(offering, TRAIT_ALTAR_DONATED, TRAIT_GENERIC)
 
-	offering_values[offering] = value
-	var/icon/preview = getFlatIcon(offering, SOUTH, no_anim = TRUE)
-	offering_icons[offering] = icon2base64(preview)
-	if(!istype(offering, /obj/item/rogueweapon))
-		preview.Scale(16, 16)
-		offering_sprites[offering] = preview
-	update_offering_rates()
-	update_icon()
+	add_offering(offering, value)
 	user.visible_message(span_notice("[user] возлагает [offering] на [src] в дар Десяти."), span_notice("Я возлагаю [offering] на алтарь в дар Десяти.")) // TA EDIT
 	user.playsound_local(user, 'sound/misc/notice (2).ogg', 100, FALSE)
 
@@ -297,6 +322,15 @@ SUBSYSTEM_DEF(church_altar)
 		if(!istype(user))
 			return FALSE
 		var/offering_name = html_encode(offering.name)
+		if(!has_church_head_authority(user))
+			if(user.doing)
+				return FALSE
+			user.visible_message(span_warning("[user] пытается забрать [offering] с [src]!"), span_warning("Я пытаюсь забрать [offering] с алтаря...")) // TA EDIT
+			if(!do_after(user, 4 SECONDS, target = src))
+				return FALSE
+			if(QDELETED(offering) || offering.loc != src)
+				to_chat(user, span_warning("Этого подношения больше нет на алтаре.")) // TA EDIT
+				return FALSE
 		user.put_in_hands(offering)
 		if(!QDELETED(offering) && offering.loc == src)
 			to_chat(user, span_warning("Не удалось забрать подношение с алтаря.")) // TA EDIT
@@ -306,6 +340,7 @@ SUBSYSTEM_DEF(church_altar)
 				GLOB.church_devotion.notify_clergy("В вашем разуме звучит неземной голос: [offering_name] похищено с алтаря.") // TA EDIT
 			user.remove_status_effect(/datum/status_effect/buff/altar_divine_favor)
 			user.remove_stress(/datum/stressevent/gave_altar_offering)
+			user.apply_status_effect(/datum/status_effect/debuff/thiefalert)
 			if(ishuman(user) && is_tennite(user))
 				user.add_stress(/datum/stressevent/took_altar_offering)
 		user.visible_message(span_warning("[user] забирает [offering] с [src]."), span_warning("Я забираю [offering] с алтаря.")) // TA EDIT

@@ -845,7 +845,8 @@
 	if(!epicenter || isnull(impact_radius))
 		return
 	for(var/turf/affected in ta_oneway_magic_range(impact_radius, epicenter)) // TA EDIT
-		. += affected
+		if(affected && !affected.GetComponent(/datum/component/active_evade))
+			. += affected
 
 /proc/get_visible_area_turfs(turf/center, radius)
 	. = list()
@@ -854,7 +855,8 @@
 	var/list/visible = get_hear(radius, center)
 	for(var/turf/T in range(radius, center))
 		if((T in visible) && !ta_oneway_blocks_magic(center, T)) // TA EDIT
-			. += T
+			if(!T.GetComponent(/datum/component/active_evade))
+				. += T
 
 /**
  * Check if the target we're casting on is a valid target.
@@ -1124,11 +1126,13 @@
 	SEND_SIGNAL(owner, COMSIG_MOB_AFTER_SPELL_CAST, src, cast_on)
 
 	// Casting while guarding breaks guard stance with a strain
+	if(isliving(owner))
+		var/mob/living/guarding_caster = owner
+		if(guarding_caster.has_status_effect(/datum/status_effect/buff/clash))
+			guarding_caster.bad_guard(span_warning("I can't focus while casting spells!"), cheesy = TRUE)
+
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		if(H.has_status_effect(/datum/status_effect/buff/clash))
-			H.bad_guard(span_warning("I can't focus while casting spells!"), cheesy = TRUE)
-
 		if(!ignore_combat_tag)
 			H.changeNext_inCombat(IN_COMBAT_DELAY)
 

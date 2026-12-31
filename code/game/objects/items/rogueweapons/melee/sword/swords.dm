@@ -1007,19 +1007,6 @@
 	sheathe_icon = "decrapier"
 	no_loot_taint = TRUE
 
-/obj/item/rogueweapon/sword/rapier/lord
-	name = "sword of the Mad Duke"
-	desc = "A royal heirloom whose spiraling basket hilt is inlaid with fine cut gems. It bears the burnish of \
-	time, where once sharply defined features have been worn down by so many hands. An old rumor ties this implement \
-	to the siege that smashed the Mad Duke's keep to rubble, and burnt the Duke himself to cinders."
-	icon_state = "lordrap"
-	sheathe_icon = "lordrapier"
-	sellprice = 150
-	max_integrity = 300
-	max_blade_int = 300
-	wdefense = 7
-	no_loot_taint = TRUE //unique blade
-
 /obj/item/rogueweapon/sword/rapier/courtphysician
 	name = "cane blade"
 	desc = "A steel blade with a gold handle, intended to be concealed inside of a cane, bears the visage of a vulture on its pommel."
@@ -2202,6 +2189,7 @@
 	wbalance = WBALANCE_HEAVY //Stronger but sturdier executioner's sword, exchanging its peelage for an armor-piercing variant of Ansari's knockback variable.
 	minstr = 13 //Should be uncraftable, but obtainable through other variants. Challenge classes, dungeon rewards?
 	wdefense = 9
+	wdefense_wbonus = 0
 	minstr_req = TRUE
 	max_blade_int = 400
 

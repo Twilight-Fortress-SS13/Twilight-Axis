@@ -85,6 +85,10 @@
 	var/mob/living/victim = AM
 	if(victim == planter)
 		return
+	if(HAS_TRAIT(victim, TRAIT_MANEATER_IMMUNE))
+		return
+	if(!victim.mind && victim.mob_size >= MOB_SIZE_LARGE)
+		return
 	if(!victim.ambushable() && victim.mind)
 		return
 	if(victim.m_intent == MOVE_INTENT_SNEAK || HAS_TRAIT(victim, TRAIT_AZURENATIVE)) // TA_EDIT +HAS_TRAIT(victim, TRAIT_AZURENATIVE)

@@ -106,6 +106,8 @@
 		return FALSE
 	if(check_turf.density)
 		return FALSE
+	if(check_turf.GetComponent(/datum/component/active_evade))
+		return FALSE
 	for(var/atom/movable/AM in check_turf.contents)
 		if(AM.density)
 			return FALSE
@@ -159,6 +161,13 @@
 			prob2defend = prob2defend - ( attacker_weapon.wbalance * ((attacker.STASPD - defender.STASPD) * 10) )
 		//TA EDIT
 		prob2defend = prob2defend - (attacker_human.get_wskill(attacker_weapon) * 10)
+	else
+		var/datum/intent/natural_intent = attacker?.used_intent
+		var/natural_balance = istype(natural_intent) ? natural_intent.natural_wbalance() : WBALANCE_NORMAL
+		if(natural_balance == WBALANCE_SWIFT && attacker.STASPD > defender.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE))
+			prob2defend = prob2defend - ( natural_balance * ((attacker.STASPD - defender.STASPD) * 10) )
+		if(natural_balance == WBALANCE_HEAVY && defender.STASPD > attacker.STASPD)
+			prob2defend = prob2defend + ( natural_balance * ((attacker.STASPD - defender.STASPD) * 10) )
 	if(defender_human)
 		if(!defender_human?.check_armor_skill() || defender_human?.legcuffed)
 			defender_human.Knockdown(1)
@@ -197,9 +206,8 @@
 			prob2defend *= 0.25
 			ignore_DE_bonus = TRUE
 
-		if(defender_human && HAS_TRAIT(defender_human, TRAIT_SENTINELOFWITS))
-			var/sentinel = defender_human.calculate_sentinel_bonus()
-			prob2defend += sentinel
+		if(HAS_TRAIT(defender_human, TRAIT_SENTINELOFWITS)) // TA EDIT
+			prob2defend += defender_human.calculate_sentinel_bonus() // TA EDIT
 
 		if(attacker_human && HAS_TRAIT(attacker_human, TRAIT_ARMOUR_LIKED))
 			if(HAS_TRAIT(attacker_human, TRAIT_FENCERDEXTERITY))
@@ -275,10 +283,14 @@
 			prob2defend -= attacker_human.get_wskill(attacker_weapon) * SIMPLEMOB_DODGE_PER_SKILL
 		if(beast)
 			prob2defend -= beast.current_dodge_fatigue()
+		if(defender.has_status_effect(/datum/status_effect/swingdelay/penalty))
+			prob2defend -= 50
 		prob2defend = clamp(prob2defend, 5, SIMPLEMOB_DODGE_CAP)
 		if(client?.prefs.showrolls)
 			to_chat(src, span_info("Roll to dodge... [prob2defend]%"))
 		if(!prob(prob2defend))
+			return FALSE
+		if(!defender.stamina_add(5))
 			return FALSE
 		beast?.spend_dodge_reserve()
 	dodgecd = TRUE
@@ -302,7 +314,7 @@
 		if(dist > 0)
 			probclip += dist * 10
 		if(defender.STALUC != attacker.STALUC)
-			var/lucmod = defender.STALUC - attacker.STALUC
+			var/lucmod = attacker.STALUC - defender.STALUC //if attacker is luckier, add to the chance to clip. if defender is luckier, remove from the chance to clip
 			probclip += lucmod * 10
 		if(prob(probclip) && defender_clip_weapon && attacker_clip_weapon)
 			var/intdam = defender_clip_weapon.max_blade_int ? INTEG_PARRY_DECAY : INTEG_PARRY_DECAY_NOSHARP

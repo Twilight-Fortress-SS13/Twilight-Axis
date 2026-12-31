@@ -201,7 +201,7 @@ drinksomeblood()
 	addtimer(CALLBACK(src, TYPE_PROC_REF(/mob/living/carbon, vomit), 0, TRUE), rand(8 SECONDS, 15 SECONDS))
 
 /mob/living/carbon/human/proc/should_puke_nonvamp()
-	if(HAS_TRAIT(src, TRAIT_HORDE) || HAS_TRAIT(src, TRAIT_NASTY_EATER) || HAS_TRAIT(src, TRAIT_SANGUIVORE))
+	if(HAS_TRAIT(src, TRAIT_HORDE) || HAS_TRAIT(src, TRAIT_NASTY_EATER) || HAS_TRAIT(src, TRAIT_HEMOPHAGE))
 		return FALSE
 	return TRUE
 
@@ -871,6 +871,8 @@ drinksomeblood()
 	if(!VDrinker)
 		if(handle_pallid_blood_drink_reaction(victim))
 			return
+		if(HAS_TRAIT(src, TRAIT_HEMOPHAGE))
+			apply_hemophage_bite()
 		if(should_puke_nonvamp())
 			force_puke()
 		return
@@ -989,3 +991,10 @@ drinksomeblood()
 #undef TA_VAMP_BLOODDRINK_FULL_DRAIN_BITES
 #undef TA_VAMP_BLOODDRINK_TARGET_FINAL_BLOOD
 #undef TA_VAMP_BLOODDRINK_LOCK_TIMEOUT
+
+/mob/living/carbon/human/proc/apply_hemophage_bite()
+	adjust_nutrition(40)
+	adjust_hydration(40)
+	reagents?.add_reagent(/datum/reagent/medicine/vital_essence, 22)
+	if(blood_volume < BLOOD_VOLUME_NORMAL)
+		blood_volume = min(blood_volume + 35, BLOOD_VOLUME_NORMAL)

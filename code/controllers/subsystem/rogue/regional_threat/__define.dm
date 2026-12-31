@@ -6,6 +6,7 @@
 #define AMBUSH_BUDGET_PCT_REGULAR 0.03 // TA EDIT
 #define AMBUSH_BUDGET_PCT_SAFE_REGION 0.02 // TA EDIT
 #define AMBUSH_BUDGET_FLOOR 16
+#define AMBUSH_MIXED_CHANCE 15
 
 #define AMBUSH_AGGRO_DELAY (1.5 SECONDS)
 // Make them focus their original target for a little bit first
@@ -30,6 +31,9 @@
 /// Lowpop: 5% of max per tick -> full refill in 20 ticks (10 hours).
 #define THREAT_HIGHPOP_TICK_RATE 0.1
 #define THREAT_LOWPOP_TICK_RATE 0.05
+#define THREAT_GROWTH_BASE_PCT 120
+#define THREAT_GROWTH_ARTIFACT_CUT_PCT 10
+#define THREAT_GROWTH_MIN_PCT 50
 
 #define THREAT_SPAWNER_COOLDOWN_MIN (10 MINUTES)
 #define THREAT_SPAWNER_COOLDOWN_MAX (17 MINUTES)

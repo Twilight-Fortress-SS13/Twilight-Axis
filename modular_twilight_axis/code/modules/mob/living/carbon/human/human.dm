@@ -19,4 +19,4 @@
 	if(!mind)
 		return FALSE
 
-	return mind.has_spell(/datum/action/cooldown/spell/axedance)
+	return mind.has_spell(/datum/action/cooldown/spell/rage/axedance)

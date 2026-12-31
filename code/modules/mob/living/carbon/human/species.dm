@@ -690,7 +690,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 #ifdef MATURESERVER
 		if(H.dna.species.hairyness)
 			var/mutable_appearance/bodyhair_overlay = mutable_appearance(H.dna.species.get_limbs_icon(H), "[H.dna.species.hairyness]", -BODY_LAYER)
-			bodyhair_overlay.color = "#" + H.hair_color
+			var/hairycolor = H.get_hair_color()
+			bodyhair_overlay.color = hairycolor
 			standing += bodyhair_overlay
 #endif
 
@@ -1090,6 +1091,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 	if(H.nutrition > 0 && H.stat != DEAD && !HAS_TRAIT(H, TRAIT_NOHUNGER))
 		var/hunger_rate = HUNGER_FACTOR
+		if(HAS_TRAIT(H, TRAIT_HEMOPHAGE)) // default hunger rate has proven way too high for hemophages
+			hunger_rate *= 0.7
 		if(H.bodytemperature < BODYTEMP_NORMAL_MIN && !H.ta_climate_undead_temperature_immune()) // TA EDIT
 			hunger_rate *= 1.5 // TA EDIT
 		H.adjust_nutrition(-hunger_rate)
@@ -1097,6 +1100,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	if(H.hydration > 0 && H.stat != DEAD && !HAS_TRAIT(H, TRAIT_NOHUNGER))
 
 		var/hydration_rate = HUNGER_FACTOR
+		if(HAS_TRAIT(H, TRAIT_HEMOPHAGE))
+			hydration_rate *= 0.7
 		if(H.bodytemperature > BODYTEMP_NORMAL_MAX && !H.ta_climate_undead_temperature_immune()) // TA EDIT
 			hydration_rate *= 1.5 // TA EDIT
 		H.adjust_hydration(-hydration_rate)
@@ -1735,7 +1740,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			var/armor_block = target.run_armor_check(selzone, "blunt", blade_dulling = BCLASS_BLUNT, damage = damage)
 			target.next_attack_msg.Cut()
 			var/nodmg = FALSE
-			if(!target.apply_damage(damage, user.dna.species.attack_type, affecting, armor_block))
+			if(!target.apply_damage(damage, ishuman(user) ? user.dna.species.attack_type : BRUTE, affecting, armor_block))
 				nodmg = TRUE
 				target.next_attack_msg += VISMSG_ARMOR_BLOCKED
 			else
@@ -1858,7 +1863,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			affecting = target.get_bodypart(BODY_ZONE_CHEST)
 		var/armor_block = target.run_armor_check(selzone, "blunt", blade_dulling = BCLASS_BLUNT)
 		var/damage = user.get_punch_dmg()
-		if(!target.apply_damage(damage, user.dna.species.attack_type, affecting, armor_block))
+		if(!target.apply_damage(damage, ishuman(user) ? user.dna.species.attack_type : BRUTE, affecting, armor_block))
 			target.next_attack_msg += VISMSG_ARMOR_BLOCKED
 		else
 			affecting.bodypart_attacked_by(BCLASS_BLUNT, damage, user, selzone)

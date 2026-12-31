@@ -14,6 +14,7 @@
 	) // TA EDIT END
 
 /mob/living/carbon/human/species/skeleton/npc/summon //Unique skilled NPC summons exclusive to necromancers, these guys are a menace to fight.
+	MAP_LABEL("SKEL - SUMMON") // TA EDIT
 	npc_archetype = /datum/npc_archetype/skeleton/summon
 	ai_controller = /datum/ai_controller/human_npc/melee/summoned_skeleton // TA EDIT
 	pet_passive = FALSE // TA EDIT

@@ -162,6 +162,8 @@
 
 	//We are now going to move
 	var/add_delay = mob.cached_multiplicative_slowdown
+	if(isanimal(mob))
+		add_delay = max(round(add_delay, world.tick_lag), world.tick_lag)
 	if(old_move_delay + (add_delay*MOVEMENT_DELAY_BUFFER_DELTA) + MOVEMENT_DELAY_BUFFER > world.time)
 		move_delay = old_move_delay
 	else
@@ -711,7 +713,9 @@
 	// We don't get to sneak OR sprint.
 	if(isliving(src))	// ugh
 		var/mob/living/L = src
-		if(L.has_status_effect(/datum/status_effect/debuff/thiefalert) && m_intent != MOVE_INTENT_WALK)
+		if(L.has_status_effect(/datum/status_effect/debuff/thiefalert))
+			if(intent != MOVE_INTENT_WALK && !silent)
+				to_chat(L, span_warning("I've been caught red-handed stealing, I can't run for now!"))
 			m_intent = MOVE_INTENT_WALK
 			if(hud_used?.static_inventory) //Update UI
 				for(var/atom/movable/screen/rogmove/selector in hud_used.static_inventory)
@@ -808,13 +812,8 @@
 			return FALSE
 	if(istype(src.head, /obj/item/clothing))
 		var/obj/item/clothing/CL = src.head
-		if(CL.armor_class == ARMOR_CLASS_HEAVY)
-			if(!HAS_TRAIT(src, TRAIT_HEAVYARMOR))
-				return FALSE
-		if(CL.armor_class == ARMOR_CLASS_MEDIUM)
-			if(!HAS_TRAIT(src, TRAIT_HEAVYARMOR))
-				if(!HAS_TRAIT(src, TRAIT_MEDIUMARMOR))
-					return FALSE
+		if(CL.armor_class > ARMOR_CLASS_LIGHT)
+			return FALSE
 	return TRUE
 
 

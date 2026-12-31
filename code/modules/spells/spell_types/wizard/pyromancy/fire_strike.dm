@@ -62,7 +62,11 @@
 	var/turf/epicenter = get_turf(center)
 	if(!epicenter)
 		return list()
-	return ta_oneway_magic_range(blast_radius, epicenter) // TA EDIT
+	var/list/all_turfs = ta_oneway_magic_range(blast_radius, epicenter) // TA EDIT
+	for(var/turf/T in all_turfs)
+		if(T && T.GetComponent(/datum/component/active_evade))
+			all_turfs -= T
+	return all_turfs
 
 /datum/action/cooldown/spell/fire_strike/proc/drop_fireball(turf/center)
 	if(QDELETED(src) || QDELETED(owner))

@@ -631,7 +631,7 @@
 		return
 	var/mob/living/carbon/human/wise = user
 	if(wise.get_item_by_slot(SLOT_HEAD) == src)
-		wise.change_stat(STATKEY_INT, -2, "wisehat")
+		wise.change_stat(STATKEY_INT, 0, "wisehat")
 		to_chat(wise, span_red("I lose wisdom."))
 
 /obj/item/clothing/head/roguetown/shawl
@@ -706,7 +706,7 @@
 	among sailors in particular."
 	body_parts_covered = HEAD|HAIR|EARS|NOSE
 	icon_state = "tricorn"
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 	max_integrity = 100
 	anvilrepair = null
 	smeltresult = null

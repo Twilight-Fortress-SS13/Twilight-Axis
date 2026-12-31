@@ -166,7 +166,7 @@
 GLOBAL_LIST_INIT(magearmor_advclasses, list(
 	/datum/advclass/bandit/hedgemage,
 	/datum/advclass/mage,
-	/datum/advclass/mage/spellsinger,
+	/datum/advclass/spellsinger,
 	/datum/advclass/heartfelt/hand/advisor,
 	/datum/advclass/heartfelt/lord/archmage,
 	/datum/advclass/heartfelt/retinue/magos,

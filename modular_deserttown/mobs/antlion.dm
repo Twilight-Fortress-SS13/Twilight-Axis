@@ -53,16 +53,6 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/antlion/tame
 	tame = TRUE
 
-/mob/living/simple_animal/hostile/retaliate/rogue/antlion/Initialize(mapload)
-	. = ..()
-	if(ai_controller)
-		AddComponent(/datum/component/ai_aggro_system)
-		AddElement(/datum/element/ai_retaliate)
-		AddElement(/datum/element/ai_flee_while_injured, 0.3, 0.5)
-	ADD_TRAIT(src, TRAIT_CRITICAL_RESISTANCE, TRAIT_GENERIC)
-	ADD_TRAIT(src, TRAIT_NOFALLDAMAGE2, TRAIT_GENERIC)
-	ADD_TRAIT(src, TRAIT_NOFIRE, TRAIT_GENERIC)
-
 /mob/living/simple_animal/hostile/retaliate/rogue/antlion/update_icon()
 	cut_overlays()
 	..()
