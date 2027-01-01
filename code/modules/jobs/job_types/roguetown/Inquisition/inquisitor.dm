@@ -366,6 +366,11 @@
 			"r_hand" = /obj/item/rogueweapon/stoneaxe/battle/silver/psy,
 			"l_hand" = /obj/item/rogueweapon/shield/tower/metal/psy,
 		),
+		"Relic, 'Eviscerator' (Chainsword)" = list( // TA EDIT START
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/greatsword/silver/psy/relic/chainsword,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		), // TA EDIT END
 		"Psydonic Mace" = list(
 			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_MASTER),
 			"r_hand" = /obj/item/rogueweapon/mace/goden/psy,

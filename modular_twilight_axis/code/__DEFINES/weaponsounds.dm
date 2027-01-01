@@ -1,0 +1,6 @@
+#define CHAINSWORD_SOUND_IDLE 'modular_twilight_axis/sound/combat/chainsword/chainsword_idle.ogg'
+#define CHAINSWORD_SOUND_REV_UP 'modular_twilight_axis/sound/combat/chainsword/chainsword_lunge_rev.ogg'
+#define CHAINSWORD_SOUND_LOW_REV 'modular_twilight_axis/sound/combat/chainsword/chainsword_low_rev.ogg'
+#define CHAINSWORD_SOUND_STRIKE 'modular_twilight_axis/sound/combat/chainsword/chainsword_strike.ogg'
+#define CHAINSWORD_SOUND_IMPACT 'modular_twilight_axis/sound/combat/chainsword/chainsword_impact_surface.ogg'
+#define CHAINSWORD_SOUND_SWING 'modular_twilight_axis/sound/combat/chainsword/chainsword_swing.ogg'

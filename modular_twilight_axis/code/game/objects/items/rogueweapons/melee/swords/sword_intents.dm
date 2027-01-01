@@ -7,3 +7,6 @@
 	name = "flickering edge"
 	attack_verb = list("slashes", "flicks", "clips")
 	clickcd = 9
+
+/datum/intent/sword/cut/zwei/greatsword/chainsword
+	penfactor = PEN_MEDIUM
