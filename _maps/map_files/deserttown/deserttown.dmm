@@ -34060,14 +34060,6 @@
 	pixel_y = 0
 	},
 /obj/structure/rack/rogue/shelf,
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice{
-	pixel_x = 6;
-	pixel_y = 20
-	},
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarmead{
-	pixel_x = -1;
-	pixel_y = 9
-	},
 /obj/item/reagent_containers/glass/bottle/rogue/beer/saigamilk{
 	pixel_y = 46;
 	pixel_x = -5
@@ -123427,6 +123419,8 @@
 "ujw" = (
 /obj/item/clothing/head/roguetown/helmet/winged/iron,
 /obj/effect/decal/remains/human,
+/obj/item/explosive/fused/powder/stick,
+/obj/item/rogueweapon/pick/bronze,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/kingtomb)
 "ujy" = (
@@ -126654,7 +126648,7 @@
 /area/rogue/under/town/basement/desert/town/tavern)
 "uLk" = (
 /obj/structure/vampthrone,
-/mob/living/carbon/human/species/human/northern/dungeonboss/forgottenking,
+/mob/living/carbon/human/species/skeleton/npc/dungeon/forgottenking,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/kingtomb)
 "uLo" = (

@@ -97,7 +97,7 @@
 
 /mob/living/simple_animal/hostile/rogue/spectral/Initialize()
 	. = ..()
-	set_light(2, 2, 4, l_color = "#62bee9")
+	set_light(2, 2, 4, l_color = "#62e98b")
 	ADD_TRAIT(src, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOPAINSTUN, TRAIT_GENERIC)
 

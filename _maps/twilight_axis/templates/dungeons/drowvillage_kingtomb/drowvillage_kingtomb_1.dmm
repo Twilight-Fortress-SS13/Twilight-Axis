@@ -1002,7 +1002,7 @@
 /area/rogue/under/kingtomb)
 "nz" = (
 /obj/structure/vampthrone,
-/mob/living/carbon/human/species/human/northern/dungeonboss/forgottenking,
+/mob/living/carbon/human/species/skeleton/npc/dungeon/forgottenking,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/kingtomb/bossarena)
 "nE" = (
@@ -1619,6 +1619,8 @@
 "vJ" = (
 /obj/item/clothing/head/roguetown/helmet/winged/iron,
 /obj/effect/decal/remains/human,
+/obj/item/rogueweapon/pick/bronze,
+/obj/item/explosive/fused/powder/stick,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/kingtomb)
 "vQ" = (
@@ -1887,10 +1889,6 @@
 "yX" = (
 /obj/structure/flora/roguegrass/bush/wall/tall,
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/kingtomb)
-"zr" = (
-/obj/item/satchel_bomb,
-/turf/open/floor/rogue/blocks,
 /area/rogue/under/kingtomb)
 "zA" = (
 /obj/item/roguebin/water,
@@ -2642,7 +2640,6 @@
 "MU" = (
 /obj/structure/table/wood/poor/alt,
 /obj/item/clothing/neck/roguetown/psicross/g,
-/obj/item/clothing/cloak/cape/inquisitorgold,
 /obj/item/rogueweapon/huntingknife/idagger/steel/silver,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /turf/open/floor/rogue/blocks,
@@ -4399,7 +4396,7 @@ sR
 sR
 sR
 Ft
-zr
+pr
 BV
 Tm
 Tm
