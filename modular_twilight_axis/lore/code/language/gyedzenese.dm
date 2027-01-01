@@ -4,7 +4,7 @@
 	speech_verb = "remarks"
 	ask_verb = "inquires"
 	exclaim_verb = "asserts"
-	key = "z"
+	key = "y"
 	space_chance = 50
 	default_priority = 90
 	icon = 'modular_twilight_axis/icons/misc/language.dmi'

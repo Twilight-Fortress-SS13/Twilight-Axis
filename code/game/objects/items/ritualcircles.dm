@@ -95,6 +95,9 @@
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more.")) // If you have already done a ritual in the last 30 minutes, you cannot do another.
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of the Sun", "make your choice", null|solarrites)// When you use an open hand on a rune, It'll give you a selection of all the rites available from that rune
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection) // rite selection goes in this section, try to do something fluffy. Presentation is most important here, truthfully.
 		if("Guiding Light") // User selects Guiding Light, begins the stuff for it
 			if(!do_after(user, 5 SECONDS)) // just flavor stuff before activation
@@ -148,6 +151,9 @@
 		to_chat(user,warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of the Moon", src, null|lunarrites)
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection) // put ur rite selection here
 		if("Moonlight Dance")
 			if(!do_after(user, 5 SECONDS))
@@ -217,6 +223,9 @@
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
 	var/riteselection = tgui_input_list(user, "The Twin-Mask's Trickeries", src, null|trickstersrites)
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection) // put ur rite selection here
 		if("Stagehand's Silence")
 			if(!do_after(user, 5 SECONDS))
@@ -257,6 +266,9 @@
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of Justice", src, ravoxrites)
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection)
 		if("Vow to Ravox") // Ideally stick to this style for rites. Early returns + negatives. Minimises the "pyramid" shape you can see in Astrata, which I've left untouched for now -- CODEATHON
 			var/target = user
@@ -298,6 +310,9 @@
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of Plague", src, plaguerites)
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection) // put ur rite selection here
 		if("Flylord's Triage")
 			if(do_after(user, 50))
@@ -389,6 +404,9 @@
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of the Beast", src, null|dendorrites)
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection)
 		if("Rite of the Lesser Volf")
 			var/mob/living/target = null
@@ -443,6 +461,9 @@
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of Creation", src, null|forgerites)
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection)
 		if("Bestow Blessing")
 			if(!do_after(user, 5 SECONDS))
@@ -526,6 +547,9 @@
 		return
 
 	var/riteselection = tgui_input_list(user, "Rites of his dream", src, null|available_rites)
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection)
 		if("Rite of the Crystal Spire")
 			if(do_after(user, 50))
@@ -1132,6 +1156,9 @@
 	var/riteselection = tgui_input_list(user, "Rituals of Death", src, null|current_rites)
 	if(!riteselection)
 		return
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection) // put ur rite selection here
 		if("Hollow the Mist")
 			loc.visible_message(span_warning("[user] begins to chant in a low, vibrating hum, their voice sounding like grinding bone..."))
@@ -1401,6 +1428,9 @@
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of Love", src, null|peacerites)
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection) // put ur rite selection here
 		if("Rite of Pacification")
 			if(!do_after(user, 5 SECONDS))
@@ -1526,6 +1556,9 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of Progress", src, null|zizorites)
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection)
 		if("Rite of Armaments")
 			if(!ta_armaments_rite_pop_gate(user)) //TA EDIT
@@ -1770,6 +1803,9 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of Brotherhood", src, null|matthiosrites)
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection) // put ur rite selection here
 		if("Rite of Armaments")
 			if(!ta_armaments_rite_pop_gate(user)) //TA EDIT
@@ -1965,6 +2001,9 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of Violence", src, null|graggarrites)
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_warning("I have performed enough rituals for the day... I must rest before communing more."))
+		return
 	switch(riteselection) // put ur rite selection here
 		if("Rite of Armaments")
 			if(!ta_armaments_rite_pop_gate(user)) //TA EDIT

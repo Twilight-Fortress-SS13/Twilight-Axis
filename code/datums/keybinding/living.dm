@@ -206,12 +206,21 @@
 	var/mob/living/L = user.mob
 	if(!istype(L))
 		return FALSE
-	if(!lastrest || world.time > lastrest + 15)
-		L.toggle_rest()
-		lastrest = world.time
-		return TRUE
-	else
-		return FALSE
+
+	//TA Remove
+
+	// if(!lastrest || world.time > lastrest + 15)
+	// 	L.toggle_rest()
+	// 	lastrest = world.time
+	// 	return TRUE
+	// else
+	// 	return FALSE
+
+	//TA Remove
+
+	L.toggle_rest()
+	lastrest = world.time
+	return TRUE
 
 /datum/keybinding/living/standu
 	hotkey_keys = list()
