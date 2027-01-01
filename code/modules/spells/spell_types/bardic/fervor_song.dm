@@ -1,4 +1,4 @@
-/datum/action/cooldown/spell/song/fervor_song
+/*datum/action/cooldown/spell/song/fervor_song TA EDIT, баффы в отдельном файле now
 	name = "Fervorous Fantasia"
 	desc = "Inspire the rhythm of battle, sharpening your allies' senses in combat!"
 	button_icon_state = "bardsong_t2_base"
@@ -40,3 +40,4 @@
 	owner.remove_filter(FERVOR_FILTER)
 
 #undef FERVOR_FILTER
+*/

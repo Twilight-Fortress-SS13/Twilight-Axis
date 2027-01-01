@@ -14,6 +14,7 @@ GLOBAL_LIST_INIT(learnable_songs, list(
 	/datum/action/cooldown/spell/song/discordant_dirge,
 	/datum/action/cooldown/spell/song/enervating_elegy,
 	/datum/action/cooldown/spell/song/rattling_requiem,
+	/datum/action/cooldown/spell/song/dirge_fortune, // TA EDIT
 	// TA ADDITION END
 	// Fluff Songs
 	/datum/action/cooldown/spell/song/muses_grace

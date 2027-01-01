@@ -27,6 +27,8 @@
 	var/effect_color
 	var/datum/status_effect/debuff/debuff_to_apply // Applied by T1 (lesser) bards, or as default if no full variant
 	var/datum/status_effect/debuff/debuff_to_apply_full // Applied by T2 (full) bards. If null, uses debuff_to_apply for all tiers
+	var/datum/status_effect/debuff/debuff_to_apply_full_vaquero
+	var/datum/status_effect/buff/buff_to_apply_full_vaquero
 	var/pulse = 0
 	var/ticks_to_apply = SONG_SUSTAIN_TICKS
 	duration = -1
@@ -60,13 +62,18 @@
 /// Apply debuff to all non-audience in range. Separated so on_apply can call it too.
 /datum/status_effect/buff/playing_dirge/proc/apply_song_effects(mob/living/carbon/human/O)
 	var/debuff = debuff_to_apply
+	var/buff = buff_to_apply_full_vaquero
 	if(debuff_to_apply_full && O.inspiration.level >= BARD_T2)
 		debuff = debuff_to_apply_full
+		if(HAS_TRAIT(O, TRAIT_VAQUERO))
+			debuff = debuff_to_apply_full_vaquero
 	for (var/mob/living/carbon/human/H in hearers(10, O))
 		if (H.stat == DEAD)
 			continue
 		if(!O.in_audience(H))
 			H.apply_status_effect(debuff)
+		if(O.in_audience(H))
+			H.apply_status_effect(buff)
 
 /datum/status_effect/buff/playing_dirge/on_apply()
 	. = ..()
@@ -102,6 +109,8 @@
 	effect = /obj/effect/temp_visual/songs/inspiration_dirget1
 	debuff_to_apply = /datum/status_effect/debuff/song/discordant_dirge
 	debuff_to_apply_full = /datum/status_effect/debuff/song/discordant_dirge/full
+	debuff_to_apply_full_vaquero = /datum/status_effect/debuff/song/discordant_dirge/full/vaquero
+	buff_to_apply_full_vaquero = /datum/status_effect/buff/song/discordant_dirge/full/vaquero
 
 /datum/status_effect/debuff/song/discordant_dirge
 	id = "discordant_dirge"
@@ -111,6 +120,20 @@
 
 /datum/status_effect/debuff/song/discordant_dirge/full
 	effectedstats = list(STATKEY_SPD = -BARD_STAT_FULL)
+
+/datum/status_effect/debuff/song/discordant_dirge/full/vaquero
+	effectedstats = list(STATKEY_SPD = -4)
+
+/datum/status_effect/buff/song/discordant_dirge/full/vaquero
+	id = "discordant_dirge"
+	duration = 15 SECONDS
+	alert_type = /atom/movable/screen/alert/status_effect/buff/song/discordant_dirge/full/vaquero
+	effectedstats = list(STATKEY_SPD = 2)
+
+/atom/movable/screen/alert/status_effect/buff/song/discordant_dirge/full/vaquero
+	name = "Musical buff!"
+	desc = "My music emprove me!"
+	icon_state = "buff"
 
 /atom/movable/screen/alert/status_effect/debuff/song/discordant_dirge
 	name = "Discordant Dirge"
@@ -130,6 +153,7 @@
 	effect = /obj/effect/temp_visual/songs/inspiration_dirget2
 	debuff_to_apply = /datum/status_effect/debuff/song/enervating_elegy
 	debuff_to_apply_full = /datum/status_effect/debuff/song/enervating_elegy/full
+	debuff_to_apply_full_vaquero = /datum/status_effect/debuff/song/enervating_elegy/full //ибо и так неплохо думаю
 
 /atom/movable/screen/alert/status_effect/debuff/song/enervating_elegy
 	name = "Enervating Elegy"
@@ -162,6 +186,8 @@
 	effect = /obj/effect/temp_visual/songs/inspiration_dirget3
 	debuff_to_apply = /datum/status_effect/debuff/song/rattling_requiem
 	debuff_to_apply_full = /datum/status_effect/debuff/song/rattling_requiem/full
+	debuff_to_apply_full_vaquero = /datum/status_effect/debuff/song/rattling_requiem/full/vaquero
+	buff_to_apply_full_vaquero = /datum/status_effect/buff/song/rattling_requiem
 
 /atom/movable/screen/alert/status_effect/debuff/song/rattling_requiem
 	name = "Rattling Requiem"
@@ -177,6 +203,105 @@
 /datum/status_effect/debuff/song/rattling_requiem/full
 	effectedstats = list(STATKEY_PER = -3)
 
+/datum/status_effect/debuff/song/rattling_requiem/full/vaquero
+	effectedstats = list(STATKEY_PER = -4)
+
+/datum/status_effect/buff/song/rattling_requiem
+	id = "rattling_requiem"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/song/rattling_requiem
+	duration = 15 SECONDS
+	effectedstats = list(STATKEY_PER = 2)
+
+/atom/movable/screen/alert/status_effect/buff/song/rattling_requiem
+	name = "Musical buff!"
+	desc = "My music emprove me!"
+	icon_state = "buff"
+// Dirge fortune
+
+/datum/action/cooldown/spell/song/dirge_fortune
+	name = "Misfortunate Melody"
+	desc = "Play a dirge which inflicts misfortune upon thy foes. -2 LUCK to non-audience members nearby. Vaquero will buff +3 and debuff -6 for non-audience."
+	invocations = list("plays the world's saddest song. The world around them seems to sulk.")
+	invocation_type = "emote"
+	button_icon_state = "dirge_t3_base"
+	sound = list('sound/magic/debuffroll.ogg')
+	song_effect = /datum/status_effect/buff/playing_dirge/dirge_fortune
+
+/datum/status_effect/buff/playing_dirge/dirge_fortune
+	effect = /obj/effect/temp_visual/songs/inspiration_dirget3
+	debuff_to_apply = /datum/status_effect/debuff/song/dirge_misfortune
+	debuff_to_apply_full = /datum/status_effect/debuff/song/dirge_misfortune/full
+	debuff_to_apply_full_vaquero = /datum/status_effect/debuff/song/dirge_misfortune/full/vaquero
+	buff_to_apply_full_vaquero = /datum/status_effect/buff/song/dirge_misfortune/full/vaquero
+
+/datum/status_effect/debuff/song/dirge_misfortune
+	id = "dirge_misfortune"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/song/dirge_misfortune
+	effectedstats = list(STATKEY_LCK = -1)
+	duration = 15 SECONDS
+
+/datum/status_effect/debuff/song/dirge_misfortune/full
+	effectedstats = list(STATKEY_LCK = -3)
+
+/datum/status_effect/debuff/song/dirge_misfortune/full/vaquero
+	effectedstats = list(STATKEY_LCK = -6)
+
+
+/datum/status_effect/buff/song/dirge_misfortune/full/vaquero
+	id = "dirge_misfortune"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/song/dirge_misfortune
+	effectedstats = list(STATKEY_LCK = 3)
+	duration = 15 SECONDS
+
+/atom/movable/screen/alert/status_effect/debuff/song/dirge_misfortune
+	name = "Dirge of Misfortune"
+	desc = "I can feel the sky laughing at my back. This music is reminding me of my fleeting, insignificant life."
+	icon_state = "restrained"
+
+/atom/movable/screen/alert/status_effect/buff/song/dirge_misfortune
+	name = "Fortune buff"
+	desc = "I can feel the sky smiling to my song!."
+	icon_state = "buff"
+
+//vaquero unical, Pied Piper
+
+/datum/action/cooldown/spell/song/pestilent_piedpiper
+	name = "Pied Piper"
+	desc = "Play a horrofying song, which will debuff -2 wil and -2 con for others and buff you for +2 will"
+	invocations = list("plays the world's saddest song. The world around them seems to sulk.")
+	invocation_type = "emote"
+	button_icon_state = "dirge_t3_base"
+	sound = list('sound/magic/debuffroll.ogg')
+	song_effect = /datum/status_effect/buff/playing_dirge/pestilent_piedpiper
+
+/datum/status_effect/buff/playing_dirge/pestilent_piedpiper
+	effect = /obj/effect/temp_visual/songs/inspiration_dirget3
+	debuff_to_apply = /datum/status_effect/debuff/song/pestilentpiper
+	debuff_to_apply_full_vaquero = /datum/status_effect/debuff/song/pestilentpiper
+	buff_to_apply_full_vaquero = /datum/status_effect/buff/song/pestilentpiper
+
+/datum/status_effect/debuff/song/pestilentpiper
+	id = "pestilentpiper"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/song/pestilentpiper
+	duration = 15 SECONDS
+	effectedstats = list(STATKEY_WIL = -2, STATKEY_CON = -2)
+
+
+/datum/status_effect/buff/song/pestilentpiper
+	id = "pestilentpiper"
+	duration = 15 SECONDS
+	alert_type = /atom/movable/screen/alert/status_effect/buff/song/pestilentpiper
+	effectedstats = list(STATKEY_WIL = 2)
+
+/atom/movable/screen/alert/status_effect/buff/song/pestilentpiper
+	name = "Musical buff!"
+	desc = "My music emprove me!"
+	icon_state = "buff"
+
+/atom/movable/screen/alert/status_effect/debuff/song/pestilentpiper
+	name = "Musical Droning!"
+	desc = "This music is terrifying! My heart catches in my throat as I am magically weakened!"
+	icon_state = "debuff"
 // Effects
 /obj/effect/temp_visual/songs/inspiration_dirget1
 	icon_state = "dirge_t1_base"

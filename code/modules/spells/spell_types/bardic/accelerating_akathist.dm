@@ -1,4 +1,4 @@
-/datum/action/cooldown/spell/song/accelakathist
+/*/datum/action/cooldown/spell/song/accelakathist TA EDIT, баффы в отдельном файле now
 	name = "Accelerating Akathist"
 	desc = "Accelerate your allies with your bardic song!"
 	button_icon_state = "bardsong_t3_base"
@@ -43,3 +43,4 @@
 
 /datum/status_effect/buff/song/accelakathist/nextmove_modifier()
 	return 0.85
+*/
