@@ -54,6 +54,7 @@
 	add_verb(H, /mob/living/carbon/human/proc/faith_test)
 	add_verb(H, /mob/living/carbon/human/proc/torture_victim)
 
+	cloak = /obj/item/clothing/cloak/bandolier/inq
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/scale/inqcoat
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/inq
 	neck = /obj/item/clothing/neck/roguetown/bevor/blackpowder
@@ -72,7 +73,6 @@
 		"Vanguard - Runelock Rifle, Medium Armor" = list(
 			"desc" = "A veteran of the Blackpowder Order, hardened by years of service and entrusted with its deadliest weapons. Armed with a Doomsdae runelock rifle and blessed by Psydon, you bring overwhelming firepower and unwavering faith to the battlefield.",
 			"head" = /obj/item/clothing/head/roguetown/inqhat,
-			"cloak" = /obj/item/clothing/cloak/bandolier/inq,
 			"belt" = /obj/item/storage/belt/rogue/leather/black,
 			"beltr" = /obj/item/quiver/twilight_bullet/runicbag/blessed,
 			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
@@ -84,13 +84,12 @@
 		"Volfseeker - Silent Firearm, Runic Magic & Dodge Expert" = list(
 			"desc" = "A hunter trained to stalk Psydon's enemies from the shadows. Through forbidden runic arts and ruthless discipline, you became something between an inquisitor and an assassin, striking from concealment before your prey can even draw breath.",
 			"head" = /obj/item/clothing/head/roguetown/roguehood/psydon/confessor,
-			"mask" = /obj/item/clothing/mask/rogue/facemask/steel/confessor,
-			"cloak" = /obj/item/storage/backpack/rogue/satchel/beltpack,
+			"mask" = /obj/item/clothing/mask/rogue/facemask/steel/confessor/volf,
 			"belt" = /obj/item/storage/belt/rogue/leather/twilight_holsterbelt/blackpowder/umbra,
 			"r_hand" = /obj/item/clothing/gloves/roguetown/knuckles/silver/psy/relic,
 			"beltr" = /obj/item/quiver/twilight_bullet/silver,
 			"backpack_contents" = list( /obj/item/storage/keyring/inquisitor = 1, /obj/item/lockpickring/mundane = 1, /obj/item/rogueweapon/huntingknife/idagger/steel/silver/psy, /obj/item/clothing/head/inqarticles/blackbag = 1, /obj/item/inqarticles/garrote = 1, /obj/item/rope/inqarticles/inquirycord = 1, /obj/item/storage/belt/rogue/pouch/coins/rich = 1, /obj/item/paper/inqslip/arrival/inq = 1, /obj/item/rogueweapon/scabbard/sheath/noble = 1 ),
-			"skills" = list(/datum/skill/misc/sneaking = 5, /datum/skill/misc/lockpicking = 5, /datum/skill/magic/arcane = 3, /datum/skill/combat/knives = 3, /datum/skill/combat/unarmed = 4, /datum/skill/misc/climbing = 4),
+			"skills" = list(/datum/skill/misc/sneaking = 5, /datum/skill/misc/lockpicking = 5, /datum/skill/magic/arcane = 3, /datum/skill/combat/knives = 3, /datum/skill/combat/unarmed = 4, /datum/skill/combat/wrestling = 4, /datum/skill/misc/climbing = 4),
 		),
 	)
 
@@ -103,10 +102,11 @@
 			ADD_TRAIT(H, TRAIT_PERFECT_TRACKER, TRAIT_GENERIC)
 			ADD_TRAIT(H, TRAIT_BLACKBAGGER, TRAIT_GENERIC)
 			ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-			H.mind?.AddSpell(new /datum/action/cooldown/spell/blink/shadowstep/runed)
-			H.mind?.AddSpell(new /obj/effect/proc_holder/spell/invoked/shadowstep/runed)
-			H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/repel/runed)
-			H.mind?.AddSpell(new /obj/effect/proc_holder/spell/self/invisibility/runed)
+			ADD_TRAIT(H, TRAIT_CIVILIZEDBARBARIAN, TRAIT_GENERIC)
+			H.mind?.AddSpell(new /datum/action/cooldown/spell/blink/shadowstep/volf)
+			H.mind?.AddSpell(new /datum/action/cooldown/spell/volf/walk)
+			H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/repel/volf)
+			H.mind?.AddSpell(new /datum/action/cooldown/spell/volf/shroud)
 			H.mind?.AddSpell(new /datum/action/cooldown/spell/stasis)
 
 /datum/class_choice/ta_blackpowder_emissary_powder

@@ -307,8 +307,7 @@
 	icon_state = "psysmallsword"
 	sheathe = 'modular_twilight_axis/icons/obj/items/scabbard.dmi'
 	sheathe_icon = "psysmallsword"
-	max_integrity = 175
-	max_blade_int = 175
+	max_blade_int = 200
 	grid_width = 32
 	grid_height = 64
 	dropshrink = 0
