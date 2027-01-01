@@ -47,9 +47,9 @@
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	belt = /obj/item/storage/belt/rogue/leather
 	neck = /obj/item/clothing/neck/roguetown/gorget
-	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft
-	head = /obj/item/clothing/head/roguetown/grenzelhofthat
-	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants
+	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/grenzelhoft //TA EDIT START
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/grenzelhoft
+	pants = /obj/item/clothing/under/roguetown/chainlegs/grenzelhoft //TA EDIT END
 	shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft
 	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves
 	backr = /obj/item/storage/backpack/rogue/satchel/black
@@ -121,10 +121,10 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	belt = /obj/item/storage/belt/rogue/leather
-	neck = /obj/item/clothing/neck/roguetown/gorget
-	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft
-	head = /obj/item/clothing/head/roguetown/grenzelhofthat
-	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants
+	neck = /obj/item/clothing/neck/roguetown/bevor //TA EDIT START
+	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/grenzelhoft
+	head = /obj/item/clothing/head/roguetown/helmet/sallet/visored/grenzelhoft
+	pants = /obj/item/clothing/under/roguetown/chainlegs/grenzelhoft //TA EDIT END
 	shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft
 	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves
 	backr = /obj/item/storage/backpack/rogue/satchel/black
@@ -152,12 +152,13 @@
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/mercenary/grenzelhoft_crossbowman
-	traits_applied = list(TRAIT_SURVIVAL_EXPERT, TRAIT_DODGEEXPERT) //DE to be replaced with Concealment Expert
+	traits_applied = list(TRAIT_SURVIVAL_EXPERT, TRAIT_DODGEEXPERT, TRAIT_PERFECT_TRACKER) //DE to be replaced with Concealment Expert //TA EDIT
 	class_select_category = CLASS_CAT_GRENZELHOFT
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_MARKSMAN)
 	subclass_choices = list(
 		/datum/class_choice/armbrustschutze_armor,
 		/datum/class_choice/armbrustschutze_weapon,
+		/datum/class_choice/armbrustschutze_firearm, //TA EDIT
 	)
 	cmode_music = sound("modular_twilight_axis/sound/music/combat_grenzelhoft_mage.ogg") //TA EDIT
 	subclass_languages = list(/datum/language/grenzelhoftian)
@@ -165,17 +166,17 @@
 		STATKEY_SPD = 2,
 		STATKEY_WIL = 2,
 		STATKEY_PER = 3,
-		STATKEY_CON = -1
+//		STATKEY_CON = -1 //TA EDIT война за 9 статблок
 	)
 	subclass_skills = list(
 		/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,		// gotta get to a vantage point
+		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,		// gotta get to a vantage point
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN,		// this is not only a tool!
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_NOVICE,
 		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,	// gotta be able to throw a knife if you run out of ammo //TA EDIT
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,		// Make your energy count, little silly individual
 		/datum/skill/labor/butchering = SKILL_LEVEL_JOURNEYMAN,		// meant to live off the land and set up camp.
@@ -185,7 +186,7 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/labor/lumberjacking = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,	// crafting for pallisades, lumberjacking for not fucking up wood
-		/datum/skill/misc/tracking = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/tracking = SKILL_LEVEL_MASTER, // TA EDIT
 		/datum/skill/misc/hunting = SKILL_LEVEL_EXPERT,
 	)
 	subclass_spells = list(/obj/effect/proc_holder/spell/invoked/takeapprentice) // TA EDIT
@@ -242,13 +243,21 @@
 			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy,
 		),
 		"Arquebus Rifle & 30 Lead Spheres" = list( // TA EDIT START
-			"r_hand" = /obj/item/gun/ballistic/twilight_firearm/arquebus,
 			"l_hand" = /obj/item/twilight_powderflask,
 			"beltr" = /obj/item/quiver/twilight_bullet/lead,
 			"skills" = list(/datum/skill/combat/twilight_firearms = SKILL_LEVEL_MASTER, /datum/skill/combat/staves = SKILL_LEVEL_APPRENTICE),
 			"traits" = list(TRAIT_FIREARMS_MARKSMAN),
-		), // TA EDIT END
+		),
 	)
+
+/datum/class_choice/armbrustschutze_firearm
+	name = "Firearm"
+	slot = "r_hand"
+	requires = list("Weapon" = "Arquebus Rifle & 30 Lead Spheres")
+	options = list(
+		"Axtgonne" = /obj/item/gun/ballistic/twilight_firearm/arquebus/axtgonne,
+		"Arquebus" = /obj/item/gun/ballistic/twilight_firearm/arquebus,
+	) // TA EDIT END
 
 /datum/advclass/mercenary/grenzelhoft_mage
 	name = "Gefechtsgelehrter"
