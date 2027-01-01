@@ -1,3 +1,10 @@
+/datum/intent/dagger/cut/heavy
+	penfactor = PEN_LIGHT
+	clickcd = 9
+
+/datum/intent/dagger/chop/cleaver
+	clickcd = CLICK_CD_MELEE
+
 /datum/intent/dagger/chop/necra
 	damfactor = 1.2
 	intent_intdamage_factor = 1.35 // I HAVE NO PICK BUT I MUST KILL

@@ -1,3 +1,44 @@
+/obj/item/rogueweapon/sword
+	force = 25
+	force_wielded = 28
+	wdefense = 5
+
+/obj/item/rogueweapon/sword/iron
+	force = 22
+	force_wielded = 25
+
+/obj/item/rogueweapon/sword/short
+	force = 22
+	force_wielded = 25
+
+/obj/item/rogueweapon/sword/sabre
+	force = 22
+	force_wielded = 25
+
+/obj/item/rogueweapon/sword/rapier
+	force = 22
+	force_wielded = 25
+
+/obj/item/rogueweapon/sword/donator_smallsword
+	force = 22
+	force_wielded = 25
+
+/obj/item/rogueweapon/sword/long/broadsword
+	force = 23
+	force_wielded = 28
+
+/obj/item/rogueweapon/sword/long/broadsword/bronze
+	force = 25
+	force_wielded = 30
+
+/obj/item/rogueweapon/sword/long/broadsword/steel
+	force = 25
+	force_wielded = 30
+
+/obj/item/rogueweapon/sword/long/broadsword/silver
+	force = 25
+	force_wielded = 30
+
 /obj/item/rogueweapon/sword/long/exe/berserk
 	special = /datum/special_intent/wave_swing/greatsword
 	parrysound = list(

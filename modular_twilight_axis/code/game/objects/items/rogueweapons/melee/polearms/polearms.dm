@@ -1,3 +1,9 @@
+/datum/intent/spear/cut/bardiche/cleave
+	damfactor = 1.2
+
+/obj/item/rogueweapon/halberd/bardiche
+	gripped_intents = list(/datum/intent/spear/cut/glaive, /datum/intent/spear/cut/bardiche/cleave, /datum/intent/spear/cut/glaive/sweep, SPEAR_BASH)
+
 /obj/item/rogueweapon/spear/boar/kazengun
 	name = "jūmonji yari"
 	icon = 'modular_twilight_axis/icons/roguetown/weapons/polearms64.dmi'

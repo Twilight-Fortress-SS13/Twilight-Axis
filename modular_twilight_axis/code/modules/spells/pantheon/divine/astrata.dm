@@ -699,6 +699,7 @@
 	hitsound = list('sound/items/firelight.ogg', 'sound/misc/frying.ogg', 'sound/misc/explode/incendiary (1).ogg', 'sound/misc/explode/incendiary (2).ogg')
 
 /datum/intent/mace/smash/TAastrata
+	damfactor = 1
 	hitsound = list('sound/items/firelight.ogg', 'sound/misc/frying.ogg', 'sound/misc/explode/incendiary (1).ogg', 'sound/misc/explode/incendiary (2).ogg')
 
 /obj/item/melee/touch_attack/rogueweapon/TAastratagrasp/Initialize()
