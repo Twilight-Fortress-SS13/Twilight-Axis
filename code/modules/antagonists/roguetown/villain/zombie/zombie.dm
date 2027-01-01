@@ -82,6 +82,10 @@
 		return span_boldnotice("Another deadite.")
 	if(istype(examined_datum, /datum/antagonist/lich))
 		return span_boldnotice("Another deadite.")
+	// TA ADDITION START
+	if(HAS_TRAIT(examined, TRAIT_FAKE_ZOMBIE))
+		return span_boldnotice("Another deadite. My ally.")
+	// TA ADDITION END
 
 /datum/antagonist/zombie/on_gain(admin_granted = FALSE)
 	var/mob/living/carbon/human/zombie = owner?.current
