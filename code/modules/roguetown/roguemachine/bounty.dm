@@ -35,6 +35,8 @@
 
 	if(!ishuman(user)) return
 
+	user.log_message("Interacted with EXCIDIUM at [AREACOORD(src)].", LOG_GAME, log_globally = FALSE) // TA EDIT
+
 	// We need to check the user's bank account later
 	var/mob/living/carbon/human/H = user
 
