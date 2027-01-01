@@ -260,6 +260,13 @@
 	icon_state = "spiderbow"
 	damfactor = 1.15
 
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/azure
+	name = "Black Horn"
+	desc = "A bow crafted from the horn of a black goat that lives on the slopes of Decapitated Mountain."
+	icon_state = "azurebow"
+	damfactor = 1.2
+	accfactor = 1.1
+
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/watchman
 	icon_state = "recurve_bow_watchman"
 
