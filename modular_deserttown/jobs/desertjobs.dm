@@ -230,7 +230,7 @@
 /obj/effect/proc_holder/spell/targeted/unconvert_slave
 	name = "Unbind Slave"
 	desc = "Освобождает раба от его оков. Примените на цель, чтобы снять с неё статус раба. Этот процесс занимает 30 секунд."
-	action_icon = 'modular_twilight_axis/icons/mob/actions/matthios_miracles.dmi'
+	action_icon = 'modular_twilight_axis/icons/mob/actions/matthiosmiracles.dmi'
 	action_icon_state = "shacklebreaker"
 	recharge_time = 600
 	range = 1
