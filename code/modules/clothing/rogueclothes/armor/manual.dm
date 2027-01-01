@@ -171,12 +171,12 @@
 /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/ruma/blacksteel
 	name = "bouhoi bujeog tattoos (defiant)"
 	armor = ARMOR_PLATE_BSTEEL //Will stop nigh-everything, but pop even faster.
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MEDIUM
+	max_integrity = 350 //TA EDIT
 
 /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/ruma/padded
 	name = "bouhoi bujeog tattoos (enduring)"
 	armor = ARMOR_PADDED //Should last well, but you will get stabbed right through it.
-	max_integrity = ARMOR_INT_CHEST_LIGHT_ELITE
+	max_integrity = 450 //TA EDIT
 
 /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/mistwalker
 	name = "seon-mul tattoos"

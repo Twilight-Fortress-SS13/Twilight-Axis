@@ -50,7 +50,7 @@
 		/datum/advclass/mercenary/gronn_heavy,
 		/datum/advclass/mercenary/routier,
 		/datum/advclass/mercenary/rumaclan,
-		/datum/advclass/mercenary/rumaclan_sasu,
+		// /datum/advclass/mercenary/rumaclan_sasu, //TA EDIT
 		/datum/advclass/mercenary/hangyaku,
 		/datum/advclass/mercenary/chonin,
 		/datum/advclass/mercenary/steppesman,
