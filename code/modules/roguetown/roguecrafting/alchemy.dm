@@ -6,6 +6,50 @@
 	subtype_reqs = TRUE
 	structurecraft = /obj/structure/fluff/alch
 
+/datum/crafting_recipe/roguetown/alchemy/incense_blackberry
+	name = "blackberry incense"
+	category = "Table"
+	result = list(/obj/item/church_incense/blackberry)
+	reqs = list(
+		/obj/item/alch/berrypowder = 1,
+		/datum/reagent/water/holywater = 20,
+		/obj/item/reagent_containers/food/snacks/grown/manabloom = 1
+	)
+	craftdiff = 2
+
+/datum/crafting_recipe/roguetown/alchemy/incense_calendula
+	name = "calendula incense"
+	category = "Table"
+	result = list(/obj/item/church_incense/calendula)
+	reqs = list(
+		/obj/item/alch/calendula = 1,
+		/obj/item/alch/viscera = 1,
+		/datum/reagent/water/holywater = 20
+	)
+	craftdiff = 2
+
+/datum/crafting_recipe/roguetown/alchemy/incense_rose
+	name = "rose incense"
+	category = "Table"
+	result = list(/obj/item/church_incense/rose)
+	reqs = list(
+		/obj/item/alch/rosa = 1,
+		/obj/item/alch/airdust = 1,
+		/datum/reagent/water/holywater = 20
+	)
+	craftdiff = 2
+
+/datum/crafting_recipe/roguetown/alchemy/incense_citrus
+	name = "citrus incense"
+	category = "Table"
+	result = list(/obj/item/church_incense/citrus)
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/grown/fruit/lemon = 1,
+		/obj/item/alch/puresalt = 1,
+		/datum/reagent/water/holywater = 20
+	)
+	craftdiff = 2
+
 /datum/crafting_recipe/roguetown/alchemy/bbomb
 	name = "bottle bomb"
 	category = "Table"
