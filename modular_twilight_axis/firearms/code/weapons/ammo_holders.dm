@@ -7,6 +7,15 @@
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_NECK
 	max_storage = 30
 	var/ammo_type = /obj/item/ammo_casing/caseless/rogue/twilight_lead
+	var/list/extra_ammo_types = list(/obj/item/ammo_casing/caseless/rogue/crow_lead)
+
+/obj/item/quiver/twilight_bullet/proc/accepts_ammo(obj/A)
+	if(istype(A, ammo_type))
+		return TRUE
+	for(var/path in extra_ammo_types)
+		if(istype(A, path))
+			return TRUE
+	return FALSE
 
 /obj/item/quiver/twilight_bullet/update_icon()
 	if(arrows.len)
@@ -19,13 +28,15 @@
 		to_chat(user, span_warning("My [src.name] is full!"))
 		return
 	to_chat(user, span_notice("I begin to gather the ammunition..."))
-	for(var/obj/item/ammo_casing/caseless/rogue/twilight_lead/arrow in T.contents)
+	for(var/obj/item/ammo_casing/caseless/rogue/arrow in T.contents)
+		if(!accepts_ammo(arrow))
+			continue
 		if(do_after(user, 5))
 			if(!eatarrow(arrow, T))
 				break
 
 /obj/item/quiver/twilight_bullet/eatarrow(obj/A, loc)
-	if(A.type in typesof(ammo_type))
+	if(accepts_ammo(A))
 		if(arrows.len < max_storage)
 			if(ismob(loc))
 				var/mob/M = loc
@@ -53,7 +64,7 @@
 	update_icon()
 
 /obj/item/quiver/twilight_bullet/attackby(obj/A, loc, params)
-	if(A.type in typesof(ammo_type))
+	if(accepts_ammo(A))
 		if(!eatarrow(A, loc))
 			to_chat(loc, span_warning("My [src.name] is full!"))
 		return
@@ -114,6 +125,7 @@
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_CLOAK|ITEM_SLOT_BELT
 	max_storage = 20
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/twilight_cannonball
+	extra_ammo_types = null
 
 /obj/item/quiver/twilight_bullet/cannonball/update_icon()
 	if(arrows.len)
@@ -152,6 +164,7 @@
 	item_state = "runebag"
 	max_storage = 6
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/twilight_lead/runelock
+	extra_ammo_types = null
 	var/list/linked_ammo_types = list()
 
 /obj/item/quiver/twilight_bullet/runicbag/update_icon()
@@ -214,6 +227,7 @@
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_CLOAK|ITEM_SLOT_BELT
 	max_storage = 20
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/twilight_lead/paper
+	extra_ammo_types = null
 
 /obj/item/quiver/twilight_bullet/paper/update_icon()
 	if(arrows.len)
