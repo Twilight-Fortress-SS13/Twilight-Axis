@@ -87,3 +87,13 @@
 		pre_blessed = BLESSING_TENNITE,\
 		silver_type = SILVER_TENNITE,\
 	)
+
+/obj/item/rogueweapon/halberd
+	twirly = SKILL_LEVEL_EXPERT
+	twirl_speed = 6
+	swingsound = BLADEWOOSH_LARGE
+
+/obj/item/rogueweapon/eaglebeak
+	twirly = SKILL_LEVEL_EXPERT
+	twirl_speed = 6
+	swingsound = BLUNTWOOSH_MED
