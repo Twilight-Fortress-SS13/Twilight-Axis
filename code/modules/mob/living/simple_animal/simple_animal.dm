@@ -1250,6 +1250,9 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 	var/datum/component/riding/D = LoadComponent(/datum/component/riding/no_ocean)
 	D.riding_offsets[RIDING_OFFSET_ALL] = riding_offsets
 	D.directional_vehicle_layers = list(TEXT_NORTH = north_layer, TEXT_SOUTH = south_layer, TEXT_EAST = east_layer, TEXT_WEST = west_layer)
+	if(tame && (istype(src, /mob/living/simple_animal/hostile/retaliate/rogue/drider) || istype(src, /mob/living/simple_animal/hostile/retaliate/rogue/spider))) // TA EDIT
+		mount_fear_enabled = TRUE // TA EDIT
+		mount_initialize(boost_health = FALSE) // TA EDIT
 
 /mob/living/simple_animal/proc/add_saddleicon(saddle_above_state, saddle_state, overlay_layer = 4.3)
 	if(!ssaddle)

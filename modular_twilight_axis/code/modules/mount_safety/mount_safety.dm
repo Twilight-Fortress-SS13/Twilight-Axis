@@ -86,12 +86,16 @@
 		penalty += 3
 	return penalty
 
-/mob/living/simple_animal/proc/mount_initialize()
+// /mob/living/simple_animal/proc/mount_initialize() // TA EDIT
+/mob/living/simple_animal/proc/mount_initialize(boost_health = TRUE) // TA EDIT
 	if(!mount_fear_enabled || mount_initialized || !can_buckle)
 		return
 	mount_initialized = TRUE
-	maxHealth = round(maxHealth * 1.25)
-	health = min(maxHealth, round(health * 1.25))
+	// maxHealth = round(maxHealth * 1.25) // TA EDIT
+	// health = min(maxHealth, round(health * 1.25)) // TA EDIT
+	if(boost_health) // TA EDIT
+		maxHealth = round(maxHealth * 1.25) // TA EDIT
+		health = min(maxHealth, round(health * 1.25)) // TA EDIT
 	ADD_TRAIT(src, TRAIT_SIMPLE_WOUNDS, TRAIT_GENERIC)
 	AddElement(/datum/element/relay_attackers)
 	RegisterSignal(src, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(mount_on_attacked))
@@ -141,6 +145,8 @@
 /mob/living/simple_animal/proc/mount_startle(atom/source, duration = 5 SECONDS, chance = 100, loud_noise = FALSE)
 	if(!mount_initialized || stat != CONSCIOUS || !isturf(loc) || world.time < mount_fear_until)
 		return FALSE
+	if(!can_buckle && istype(src, /mob/living/simple_animal/hostile/retaliate/rogue/spider)) // TA EDIT - Grouped beespiders cannot be ridden.
+		return FALSE // TA EDIT
 	if(loud_noise && world.time < mount_next_noise)
 		return FALSE
 	if(mount_has_broken_leg())
