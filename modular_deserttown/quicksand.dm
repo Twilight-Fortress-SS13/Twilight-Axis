@@ -12,7 +12,7 @@
 	can_buckle = 1
 	buckle_lying = FALSE
 	buckle_prevents_pull = TRUE
-	max_integrity = -1
+	max_integrity = 200
 	alpha = 175
 	plane = FLOOR_PLANE
 
