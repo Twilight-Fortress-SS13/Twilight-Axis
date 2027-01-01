@@ -1296,6 +1296,8 @@
 	var/current_time = world.time
 	var/namechoice = input(user, "Input a new name", "Rename Object")
 	if(namechoice)
+		namechoice = trim(copytext_char(sanitize(namechoice), 1, MAX_NAME_LEN))
+	if(namechoice)
 		name = namechoice
 		choicename = TRUE
 	else
@@ -1864,7 +1866,7 @@
 		return
 	else if(slot == SLOT_NECK)
 		active_item = TRUE
-		to_chat(user, span_warning("This accursed collar blocks my spellcasting!"))
+		to_chat(user, span_danger("Your wicked deeds have finally caught up to you, but this need not be the end of your story. The collar fastened around your neck may temporarily weaken you, but your freedom is not beyond reach. Seek out a LIBERTAS machine, purchase a key of liberation through the black market, or work with your captors and negotiate to earn your freedom."))
 		ADD_TRAIT(user, TRAIT_SPELLCOCKBLOCK, "castificocollar")
 		if(bounty_amount >= 100 && bounty_amount <= 250)
 			user.apply_status_effect(/datum/status_effect/debuff/castificot1)
@@ -1883,4 +1885,3 @@
 	name = "Aurum's Amulets"
 	desc = "A long gold chain that was double woven for strength. At regular intervals, a gold loop just barely big enough to have something attached to it. Two of the loops had charms dangling from them. Each gold still. One in the shape of a Xylixian mask, the other in the shape of Dendor's claws."
 	icon_state = "lief_amulet"
-

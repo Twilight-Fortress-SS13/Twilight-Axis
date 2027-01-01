@@ -34,6 +34,11 @@
 		var/new_author = input(user, "Кто автор этой картины?", "Подпись", user.real_name)
 		var/new_title = input(user, "Как называется эта картина?", "Название", "Без названия")
 
+		if(new_author)
+			new_author = trim(copytext_char(sanitize(new_author), 1, MAX_NAME_LEN))
+		if(new_title)
+			new_title = trim(copytext_char(sanitize(new_title), 1, MAX_NAME_LEN))
+
 		if(new_author && new_title)
 			author = new_author
 			author_ckey = user.ckey
@@ -127,10 +132,10 @@
 	src.painting_id = id
 	var/list/data = json_decode(file2text(json_path))
 	if(!islist(data)) return FALSE
-	src.author = data["author"]
+	src.author = sanitize(data["author"] || "Unknown")
 	src.author_ckey = data["author_ckey"]
-	src.title = data["title"]
-	src.ic_date = data["ic_date"]
+	src.title = sanitize(data["title"] || "Untitled")
+	src.ic_date = sanitize(data["ic_date"] || "")
 	src.name = src.title
 	src.desc = "Painted by: [src.author]. Написана: [src.ic_date]."
 	src.round_id = data["round_id"]

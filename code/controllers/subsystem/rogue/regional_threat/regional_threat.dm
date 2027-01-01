@@ -38,17 +38,33 @@ SUBSYSTEM_DEF(regionthreat)
 	flags = SS_KEEP_TIMING | SS_BACKGROUND
 	runlevels = RUNLEVEL_GAME
 	// Regions are loaded from the active map_adjustment template in on_map_ready().
-	var/list/threat_regions = list()
+	var/list/threat_regions = list() // TA EDIT
 
 /datum/controller/subsystem/regionthreat/fire(resumed)
 	var/player_count = (SSeconomy && SSeconomy.simulated_player_scalar > 0) ? SSeconomy.simulated_player_scalar : GLOB.player_list.len
 	var/ishighpop = player_count >= LOWPOP_THRESHOLD
+	var/growth_mult = get_threat_growth_pct() / 100
 	for(var/T in threat_regions)
 		var/datum/threat_region/TR = T
 		if(ishighpop)
-			TR.increase_latent_ambush(TR.highpop_tick)
+			TR.increase_latent_ambush(TR.highpop_tick * growth_mult)
 		else
-			TR.increase_latent_ambush(TR.lowpop_tick)
+			TR.increase_latent_ambush(TR.lowpop_tick * growth_mult)
+
+/datum/controller/subsystem/regionthreat/proc/get_threat_growth_pct()
+	if(!SStreasury.find_jawbank_for_fund_id("crown"))
+		return 100
+	var/artifact_count = length(get_vault_artifacts("crown"))
+	return max(THREAT_GROWTH_BASE_PCT - artifact_count * THREAT_GROWTH_ARTIFACT_CUT_PCT, THREAT_GROWTH_MIN_PCT)
+
+/datum/controller/subsystem/regionthreat/proc/reduce_highest_threat(bands)
+	var/datum/threat_region/highest
+	for(var/datum/threat_region/region as anything in threat_regions)
+		if(region.fixed_ambush || region.latent_ambush <= region.min_ambush)
+			continue
+		if(!highest || region.get_threat_weight() > highest.get_threat_weight())
+			highest = region
+	highest?.reduce_latent_ambush(bands * THREAT_POINTS_PER_BAND)
 
 /datum/controller/subsystem/regionthreat/proc/get_region(region_name)
 	for(var/T in threat_regions)

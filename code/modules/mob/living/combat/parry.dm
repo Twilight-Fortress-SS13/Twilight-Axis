@@ -35,7 +35,7 @@
 	if(!attack_intent)
 		attack_intent = user.used_intent
 
-	if(attack_intent && !attack_intent.canparry)
+	if(!attack_intent || !attack_intent.canparry) // TA EDIT
 		return FALSE
 
 	if(!paired_swing)
@@ -52,6 +52,13 @@
 	var/highest_defense = 0
 	var/obj/item/mainhand = get_active_held_item()
 	var/obj/item/offhand = get_inactive_held_item()
+	// TA EDIT: Soundbreakers parry unarmed while holding only musical instruments.
+	if((mainhand || offhand) \
+		&& (!mainhand || istype(mainhand, /obj/item/rogue/instrument)) \
+		&& (!offhand || istype(offhand, /obj/item/rogue/instrument)) \
+		&& soundbreaker_get_component_safe(defender))
+		mainhand = null
+		offhand = null
 	var/obj/item/used_weapon = mainhand
 	var/obj/item/rogueweapon/shield/buckler/offhand_buckler = get_inactive_held_item()	// buckler code
 	var/obj/item/rogueweapon/shield/buckler/mainhand_buckler = get_active_held_item()
@@ -113,7 +120,7 @@
 		unarmed_defense = (unarmed_skill * PARRY_PER_SKILL_LEVEL) + ((is_pugilist ? UNARMED_BASE_WDEF_EQUIPPED : UNARMED_BASE_WDEF_BARE) * PARRY_PER_WDEF_POINT)
 		unarmed_bandages = hand_item
 	else
-		unarmed_defense = (unarmed_skill * PARRY_PER_SKILL_LEVEL) + (UNARMED_BASE_WDEF_BARE * PARRY_PER_WDEF_POINT)
+		unarmed_defense = (unarmed_skill * PARRY_PER_SKILL_LEVEL) + (defender.get_unarmed_base_wdef() * PARRY_PER_WDEF_POINT)
 
 	// If held weapon uses unarmed skill (katar, etc), allow unarmed parry fallback
 	var/allow_unarmed_fallback = FALSE
@@ -151,6 +158,7 @@
 				prob2defend += 10
 
 	var/obj/item/attacker_weapon = attack_intent.masteritem
+	var/natural_balance = attack_intent.natural_wbalance()
 	if(attacker_weapon)
 		attacker_skill = attacker.get_wskill(attacker_weapon)
 
@@ -161,30 +169,14 @@
 		if(att_swift_capable)
 			if(!has_status_effect(/datum/status_effect/buff/weapon_binded))
 				if((attacker_weapon.wbalance == WBALANCE_SWIFT) && (user.STASPD > src.STASPD)) //enemy weapon is quick, so get a bonus based on spddiff
-					var/spdmod = ((user.STASPD - src.STASPD) * 10)
-					var/permod = ((src.STAPER - user.STAPER) * 5)
-					var/intmod = ((src.STAINT - user.STAINT) * 5)
-					var/finalmod = spdmod
-					if(mind)
-						var/ceilclamp = SWIFTCAP_CHEST
-
-						if(permod > 0)
-							spdmod -= permod
-						if(intmod > 0)
-							spdmod -= intmod
-
-						if(user.zone_selected != check_zone(user.zone_selected))
-							ceilclamp = SWIFTCAP_PRECISE
-
-						else if((check_zone(user.zone_selected) == user.zone_selected) && user.zone_selected != BODY_ZONE_CHEST)
-							ceilclamp = SWIFTCAP_LIMBS
-						//TA EDIT
-						finalmod = clamp(spdmod, 0, ceilclamp)
-					prob2defend -= finalmod
+					prob2defend -= swift_parry_penalty(user)
 	else
 		attacker_skill = attacker.get_skill_level(/datum/skill/combat/unarmed)
 		prob2defend -= (attacker_skill * PARRY_PER_SKILL_LEVEL)
-		if(user.STASPD > src.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE)) //unarmed is inherently swift
+		if(natural_balance == WBALANCE_SWIFT)
+			if(att_swift_capable && !has_status_effect(/datum/status_effect/buff/weapon_binded) && user.STASPD > src.STASPD)
+				prob2defend -= swift_parry_penalty(user)
+		else if(natural_balance != WBALANCE_HEAVY && attacker.unarmed_balance != WBALANCE_HEAVY && user.STASPD > src.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE)) // TA EDIT
 			var/spdmod = ((user.STASPD - src.STASPD) * 10)
 			var/permod = ((src.STAPER - user.STAPER) * 10)
 			var/intmod = ((src.STAINT - user.STAINT) * 3)
@@ -219,12 +211,9 @@
 	if(!(mobility_flags & MOBILITY_STAND) && !has_status_effect(/datum/status_effect/buff/weapon_binded))
 		prob2defend *= 0.65
 
-
-	if(HAS_TRAIT(defender, TRAIT_SENTINELOFWITS))
-		if(ishuman(defender))
-			var/mob/living/carbon/human/sentinel_defender = defender
-			var/sentinel = sentinel_defender.calculate_sentinel_bonus()
-			prob2defend += sentinel
+	if(ishuman(defender) && HAS_TRAIT(defender, TRAIT_SENTINELOFWITS)) // TA EDIT START
+		var/mob/living/carbon/human/sentinel_defender = defender
+		prob2defend += sentinel_defender.calculate_sentinel_bonus() // TA EDIT END
 
 	if(HAS_TRAIT(attacker, TRAIT_ARMOUR_LIKED))
 		if(HAS_TRAIT(attacker, TRAIT_FENCERDEXTERITY))
@@ -376,7 +365,7 @@
 			if(attacker_weapon)
 				if(attacker_weapon.wbalance == WBALANCE_HEAVY)
 					heavy_hit = TRUE
-			else if(attacker.unarmed_balance == WBALANCE_HEAVY)
+			else if(natural_balance == WBALANCE_HEAVY || attacker.unarmed_balance == WBALANCE_HEAVY) // TA EDIT
 				heavy_hit = TRUE
 			if(heavy_hit && used_weapon && !has_status_effect(/datum/status_effect/buff/weapon_binded))
 				var/heavy_str = min(user.STASTR, 15)
@@ -430,6 +419,24 @@
 			SEND_SIGNAL(src, COMSIG_MOB_UNSUCCESFUL_PARRY, user) //TA addition
 			return FALSE
 
+/mob/living/proc/swift_parry_penalty(mob/living/user)
+	var/spdmod = ((user.STASPD - src.STASPD) * 10) // TA EDIT START
+	var/permod = ((src.STAPER - user.STAPER) * 5)
+	var/intmod = ((src.STAINT - user.STAINT) * 5)
+	var/finalmod = spdmod
+	if(mind)
+		var/ceilclamp = SWIFTCAP_CHEST
+		if(permod > 0)
+			spdmod -= permod
+		if(intmod > 0)
+			spdmod -= intmod
+		if(user.zone_selected != check_zone(user.zone_selected))
+			ceilclamp = SWIFTCAP_PRECISE
+		else if((check_zone(user.zone_selected) == user.zone_selected) && user.zone_selected != BODY_ZONE_CHEST)
+			ceilclamp = SWIFTCAP_LIMBS
+		finalmod = clamp(spdmod, 0, ceilclamp)
+	return finalmod // TA EDIT END
+
 /mob/proc/do_parry(obj/item/parry_weapon, parrydrain as num, mob/living/user, untrained_armor = FALSE)
 	if(ishuman(src))
 		var/mob/living/carbon/human/defender_human = src
@@ -467,6 +474,8 @@
 			to_chat(src, span_warning("I'm too tired to parry!"))
 			return FALSE //crush through
 	else
+		if(!stamina_add(parrydrain))
+			return FALSE
 		if(parry_weapon)
 			playsound(get_turf(src), pick(parry_weapon.parrysound), 100, FALSE)
 		return TRUE
@@ -491,10 +500,13 @@
 			to_chat(src, span_boldwarning("I'm too tired to parry!"))
 			return FALSE
 	else
+		if(!stamina_add(parrydrain))
+			return FALSE
 		if(src.client)
 			record_round_statistic(STATS_PARRIES)
 			log_combat(src, user, "parried")
 		playsound(get_turf(src), pick(parry_sound), 100, FALSE)
+		visible_message(span_warning("<b>[src]</b> parries [user]!"))
 		return TRUE
 
 /mob/living/proc/pick_bind_sfx(wbalance)

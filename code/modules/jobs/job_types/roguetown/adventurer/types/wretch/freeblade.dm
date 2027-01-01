@@ -7,7 +7,7 @@
 	cmode_music = 'sound/music/cmode/antag/combat_cutpurse.ogg'
 	class_select_category = CLASS_CAT_WARRIOR
 	category_tags = list(CTAG_WRETCH)
-	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_FREEBLADE, TRAIT_FREEBLADEDEXTERITY, TRAIT_BADTRAINER)
+	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_FREEBLADE, TRAIT_FREEBLADEDEXTERITY, TRAIT_PARRYEXPERT, TRAIT_BADTRAINER)
 	allowed_patrons = list(/datum/patron/inhumen/matthios)
 	maximum_possible_slots = 1
 
@@ -32,7 +32,6 @@
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_JOURNEYMAN
 	)
 	virtue_limits = list(/datum/virtue/combat/dualwielder)
-	adv_stat_ceiling = list(STAT_STRENGTH = 12, STAT_CONSTITUTION = 13, STAT_SPEED = 12, STAT_WILLPOWER = 14)
 	subclass_stashed_items = list(
 		"Sewing Kit" =	/obj/item/repair_kit,
 		"Armor Plates" =	/obj/item/repair_kit/metal,

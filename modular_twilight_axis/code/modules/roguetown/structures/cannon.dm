@@ -100,7 +100,7 @@
 /obj/projectile/bullet/cannon_debris
 	name = "flying debris"
 	desc = "Куски земли и камня."
-	icon = 'icons/effects/debris.dmi'
+	icon = 'modular_twilight_axis/icons/obj/structures/siege/cannon/debris.dmi'
 	icon_state = "shards"
 	color = "#5c544d"
 	damage = 0

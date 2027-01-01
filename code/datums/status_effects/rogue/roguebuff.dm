@@ -237,6 +237,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_INT = 5,STATKEY_SPD = 3,STATKEY_LCK = -5)
 	duration = 2 MINUTES
+	examine_text = "They're high as a kite! They seem wired, with blown pupils and words tumbling out too fast."
 
 /datum/status_effect/buff/druqks/on_apply()
 	. = ..()
@@ -277,6 +278,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_SPD = -5, STATKEY_PER = 2)
 	duration = 30 SECONDS
+	examine_text = "They're high as a kite! They seem dull-eyed and sluggish, numb to any pain."
 
 /datum/status_effect/buff/ozium/on_apply()
 	. = ..()
@@ -293,6 +295,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_SPD = 2, STATKEY_WIL = 2, STATKEY_INT = -2)
 	duration = 30 SECONDS
+	examine_text = "They're high as a kite! They seem twitchy, sniffling and unable to keep still."
 
 /datum/status_effect/buff/moondust/on_apply()
 	. = ..()
@@ -303,6 +306,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_SPD = 3, STATKEY_WIL = 3, STATKEY_INT = -2)
 	duration = 40 SECONDS
+	examine_text = "They're high as a kite! They seem violently jittery, jaw grinding and eyes darting everywhere."
 
 /datum/status_effect/buff/moondust_purest/on_apply()
 	. = ..()
@@ -314,6 +318,7 @@
 	effectedstats = list(STATKEY_SPD = -5, STATKEY_WIL = 4, STATKEY_INT = -3, STATKEY_CON = 3)
 	duration = 80 SECONDS
 	var/originalcmode = ""
+	examine_text = "They're high as a kite! They seem heavy-lidded and slow, as if transcending reality in their own lenses."
 
 /datum/status_effect/buff/herozium/on_apply()
 	. = ..()
@@ -336,6 +341,7 @@
 	effectedstats = list(STATKEY_SPD = 4, STATKEY_WIL = 4, STATKEY_INT = -3, STATKEY_CON = -3)
 	duration = 80 SECONDS
 	var/originalcmode = ""
+	examine_text = "They're high as a kite! They seem frantic, with huge pupils and a body that won't stop moving."
 
 /datum/status_effect/buff/starsugar/on_apply()
 	. = ..()
@@ -360,6 +366,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/weed
 	effectedstats = list(STATKEY_INT = 2,STATKEY_SPD = -2,STATKEY_LCK = 2)
 	duration = 10 SECONDS
+	examine_text = "They're high as a kite! They seem mellow and red-eyed, lost in slow thought."
 
 /datum/status_effect/buff/weed/on_apply()
 	. = ..()
@@ -436,6 +443,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_SPD = -1, STATKEY_PER = 1)
 	duration = 30 SECONDS
+	examine_text = "They're high as a kite! They seem paranoid, staring at things that aren't there."
 
 /datum/status_effect/buff/abyss/on_apply()
 	. = ..()
@@ -651,7 +659,7 @@
 	H.color = "#ffda95"
 
 	if(owner.blood_volume < BLOOD_VOLUME_NORMAL)
-		owner.blood_volume = min(owner.blood_volume + (BLOOD_VOLUME_NORMAL * 0.02), BLOOD_VOLUME_NORMAL)
+		owner.blood_volume = min(owner.blood_volume + (BLOOD_VOLUME_NORMAL * 0.01), BLOOD_VOLUME_NORMAL)
 
 	// Rewind the most damaged limb.
 	if(ishuman(owner))
@@ -666,12 +674,7 @@
 		if(most_damaged)
 			var/total_damage = most_damaged.brute_dam + most_damaged.burn_dam
 			if(total_damage > 0)
-				var/brute_heal = healing_on_tick
-				var/burn_heal = healing_on_tick
-				// Additional 8% rewind of current limb damage.
-				brute_heal += most_damaged.brute_dam * 0.08
-				burn_heal += most_damaged.burn_dam * 0.08
-				most_damaged.heal_damage(brute_heal, burn_heal)
+				most_damaged.heal_damage(healing_on_tick, healing_on_tick)
 				HM.update_damage_overlays()
 
 	var/list/wCount = owner.get_wounds()
@@ -685,9 +688,6 @@
 
 	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -healing_on_tick)
 	owner.adjustCloneLoss(-healing_on_tick, 0)
-
-	owner.stamina_add(-6)
-	owner.energy_add(9)
 
 #undef REWIND_AURA
 
@@ -1560,7 +1560,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_INT = 2, STATKEY_WIL = 4, STATKEY_SPD = -3)
 	duration = 20 SECONDS
-
+	examine_text = "They're high as a kite! They seem dreamy and faraway."
 
 /datum/status_effect/buff/clash
 	id = "clash"
@@ -1609,6 +1609,10 @@
 /datum/status_effect/buff/clash/proc/process_bite(mob/living/carbon/human/parent, mob/living/user)
 	if(!ishuman(user))
 		return
+	if(isanimal(owner))
+		var/mob/living/simple_animal/beast = owner
+		beast.guard_riposte(user)
+		return COMPONENT_HAND_NO_ATTACK
 	var/obj/item/I = parent.get_active_held_item()
 	parent.process_clash(user, I, null, is_bite = TRUE)
 	return COMPONENT_HAND_NO_ATTACK
@@ -1628,10 +1632,13 @@
 			IU = user.used_intent.masteritem
 		HM.process_clash(user, IM, IU)
 		return COMPONENT_NO_ATTACK
+	if(isanimal(target) && target.has_status_effect(/datum/status_effect/buff/clash))
+		var/mob/living/simple_animal/beast = target
+		beast.guard_riposte(user, user.used_intent.masteritem)
+		return COMPONENT_NO_ATTACK
 	if(bad_guard)
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			H.bad_guard(span_suicide("I tried to strike while focused on defense whole! It drains me!"), cheesy = TRUE)
+		if(isliving(user))
+			U.bad_guard(span_suicide("I tried to strike while focused on defense whole! It drains me!"), cheesy = TRUE)
 
 //Mostly here so the child (limbguard) can have special behaviour.
 // Deflectable magic projectiles are handled earlier via guard_deflect_projectile() in bullet_act,
@@ -1656,9 +1663,7 @@
 
 //Our guard was disrupted by normal means.
 /datum/status_effect/buff/clash/proc/guard_disrupted()
-	if(ishuman(owner))
-		var/mob/living/carbon/human/H = owner
-		H.bad_guard("My focus was disrupted!")
+	owner.bad_guard("My focus was disrupted!")
 
 // TA ADDITION START
 /datum/status_effect/buff/clash/proc/guard_disrupted_swaphand()
@@ -1670,28 +1675,21 @@
 
 //We tried to cheese it. Generally reserved for egregious things, like attacking / casting while its active.
 /datum/status_effect/buff/clash/proc/guard_disrupted_cheesy()
-	if(ishuman(owner))
-		var/mob/living/carbon/human/H = owner
-		H.bad_guard("My focus was <b>heavily</b> disrupted!")
+	owner.bad_guard("My focus was <b>heavily</b> disrupted!")
 
 /datum/status_effect/buff/clash/on_apply()
 	. = ..()
-	if(!ishuman(owner))
-		return
 	dur = world.time
-	var/mob/living/carbon/human/H = owner
 	if(sfx_on_apply)
-		playsound(H, sfx_on_apply, 100, TRUE)
+		playsound(owner, sfx_on_apply, 100, TRUE)
 
 /datum/status_effect/buff/clash/tick()
 	if(!(owner.mobility_flags & MOBILITY_STAND))
-		var/mob/living/carbon/human/H = owner
-		H.bad_guard()
+		owner.bad_guard()
 		return
 	if(!owner.get_active_held_item())
-		if(!ishuman(owner) || owner.get_skill_level(/datum/skill/combat/unarmed) < 3)
-			var/mob/living/carbon/human/H = owner
-			H.bad_guard(span_warning("I'm not skilled enough in the art of unarmed combat to maintain my guard without a weapon!"))
+		if(!owner.can_guard_unarmed())
+			owner.bad_guard(span_warning("I'm not skilled enough in the art of unarmed combat to maintain my guard without a weapon!"))
 
 /datum/status_effect/buff/clash/on_remove()
 	. = ..()
@@ -2961,7 +2959,7 @@
 
 	owner.overlays_standing[EORANAURA_FILTER] = effect
 	owner.apply_overlay(EORANAURA_FILTER)
-	ADD_TRAIT(owner, TRAIT_CRITICAL_WEAKNESS, TRAIT_RITUAL)
+	// TA REMOVAL: ADD_TRAIT(owner, TRAIT_CRITICAL_WEAKNESS, TRAIT_RITUAL)
 
 	RegisterSignal(owner, COMSIG_LIVING_LIFE, PROC_REF(on_life))
 
@@ -2970,7 +2968,7 @@
 
 	owner.remove_filter(EORANAURA_FILTER)
 	owner.remove_overlay(EORANAURA_FILTER)
-	REMOVE_TRAIT(owner, TRAIT_CRITICAL_WEAKNESS, TRAIT_RITUAL)
+	// TA REMOVAL: REMOVE_TRAIT(owner, TRAIT_CRITICAL_WEAKNESS, TRAIT_RITUAL)
 
 	UnregisterSignal(owner, COMSIG_LIVING_LIFE)
 

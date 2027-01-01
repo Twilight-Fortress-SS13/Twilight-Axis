@@ -35,8 +35,8 @@
 	limbs_icon_f = 'icons/roguetown/mob/bodies/f/fm.dmi'
 	dam_icon = 'icons/roguetown/mob/bodies/dam/dam_male.dmi'
 	dam_icon_f = 'icons/roguetown/mob/bodies/dam/dam_female.dmi'
-	soundpack_m = /datum/voicepack/male
-	soundpack_f = /datum/voicepack/female
+	soundpack_m = /datum/voicepack/male/ooze // TA EDIT
+	soundpack_f = /datum/voicepack/female/ooze // TA EDIT
 	allowed_body_builds = STANDARD_BODY_BUILDS
 	default_body_build_m = BODY_BUILD_BULKY
 	default_body_build_f = BODY_BUILD_SLIM

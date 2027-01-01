@@ -1440,6 +1440,8 @@
 	allow for it to be scarfed with ducal colors."
 	icon_state = "irockhillarmet"
 	item_state = "irockhillarmet"
+	smeltresult = /obj/item/ingot/iron
+	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
@@ -1511,7 +1513,7 @@
 	sheathe_icon = "decbollockdagger"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 
-/obj/item/rogueweapon/donator_longsword
+/obj/item/rogueweapon/example/donator_longsword
 	name = "elegant longsword"
 	desc = "A lethal and perfectly balanced weapon, endowed with regional flair. The longsword is the protagonist of endless tales and myths \
 	all across Psydonia, seen in the hands of noblemen and an ever-decreasing quantity of master duelists. \
@@ -1793,7 +1795,7 @@
 	icon_state = "donator_urumi"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 
-/obj/item/rogueweapon/donator_imbuedlongsword
+/obj/item/rogueweapon/example/donator_imbuedlongsword
 	name = "imbued longsword"
 	desc = "A lethal and perfectly balanced weapon, imbued with decorative flair. The longsword is the protagonist of endless tales and myths \
 	all across Psydonia, seen in the hands of noblemen and an ever-decreasing quantity of master duelists. \
@@ -2046,6 +2048,54 @@
 	item_state = "gildedsallet_visor"
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/rogueweapon/sword/sabre/tribute
+	name = "'Tribute'"
+	desc = "A sabre that has been crafted and refined with unmatched care; a testament to the skill and dedication of its maker. \
+	The word <i>'Tribute'</i> is inscribed along the fuller of the blade. The inscription itself written in a flowing, elegant script. \
+	<br><br> \
+	This is accompanied by a strange crimson gem embedded in the handle of the blade, setting forth a red, shimmering light upon reflection."
+	icon_state = "tribute_sabre"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	sheathe_icon = "tribute_sabre"
+	bigboy = TRUE
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	var/unpossessed_desc
+
+/obj/item/rogueweapon/sword/sabre/tribute/Initialize(mapload)
+	. = ..()
+	RegisterSignal(src, COMSIG_COMPONENT_ADDED, PROC_REF(on_component_added))
+	RegisterSignal(src, COMSIG_COMPONENT_REMOVING, PROC_REF(on_component_removing))
+
+
+/obj/item/rogueweapon/sword/sabre/tribute/proc/on_component_added(datum/source, datum/component/possessed_item/possession)
+	SIGNAL_HANDLER
+	if(istype(possession) && istype(possession.spirit, /mob/living/carbon/human/species/familiar/infernal))
+		set_sprite_state("[initial(icon_state)]_alt")
+		unpossessed_desc = desc
+		desc = "A sabre that has been crafted and refined with unmatched care; a testament to the skill and dedication of its maker. \
+		The word <i>'Tribute'</i> is inscribed along the fuller of the blade. The inscription itself written in a flowing, elegant script. \
+		<br><br> \
+		This is accompanied by a strange crimson gem embedded in the handle of the blade, setting forth a red, shimmering light upon reflection. \
+		When holding the blade you swear you can almost hear an odd whisper emenating from the gem itself. Like a low-toned whistle of the wind.."
+
+/obj/item/rogueweapon/sword/sabre/tribute/proc/on_component_removing(datum/source, datum/component/removed)
+	SIGNAL_HANDLER
+	if(!istype(removed, /datum/component/possessed_item))
+		return
+	set_sprite_state(null)
+	if(unpossessed_desc)
+		desc = unpossessed_desc
+		unpossessed_desc = null
+
+/obj/item/rogueweapon/sword/sabre/tribute/proc/set_sprite_state(new_state)
+	override_state = new_state
+	icon_state = "[new_state || initial(icon_state)]"
+	update_transform()
+	if(ismob(loc))
+		var/mob/holder = loc
+		holder.regenerate_icons()
 
 // Bigfoot
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/gilded
@@ -2560,7 +2610,7 @@
 	sheathe_icon = "wazialong"
 	bigboy = TRUE
 
-/obj/item/rogueweapon/example/koruu_etrusca
+/obj/item/rogueweapon/example/pneumothorax_etrusc
 	name = "Colada"
 	desc = "The wounds received in battle bestow honor, they do not take it away..."
 	icon_state = "waziaetrusc"
@@ -2568,7 +2618,7 @@
 	sheathe_icon = "waziaetrusc"
 	bigboy = TRUE
 
-/obj/item/rogueweapon/example/koruu_judgement
+/obj/item/rogueweapon/example/pneumothorax_judgement
 	name = "A Durthurian Tale"
 	desc = "Strength Above All. To Protect What We Love."
 	icon_state = "waziajudgement"
@@ -5741,3 +5791,24 @@
 	icon_state = "litepurple_longsword"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	sheathe_icon = "litepurple_longsword"
+
+/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/wazkatana
+	name = "Shogyō Mujō"
+	desc = "An ornate Chokutō forged to be used by the Late Lord Shishido, a Sword Saint. \
+	A blade with a legacy of terror, pain, and brutality. \
+	Yet, the story of this blade is still being written. For good, for bad. Psydonia shall see. \
+	<i>'My boy. You are no slave to your blood. Be better than your terrible father.'</i> \
+	<i>'I love you.'</i>"
+	icon_state = "wazkatana"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	sheathe_icon = "wazkatana"
+
+/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/limekatana
+	name = "Sureiyā"
+	desc = "An ornate Chokutō forged to be used by the Late Lord Shishido, a Sword Saint. \
+	A blade with a legacy of thievery, bloody, and brutality. \
+	Yet, the story of this blade is still being written. For good, for bad. Psydonia shall see. \
+	The sword shares a twin-blade with the Shogyō Mujō, forged for the same Sword Saint."
+	icon_state = "limekatana"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	sheathe_icon = "limekatana"

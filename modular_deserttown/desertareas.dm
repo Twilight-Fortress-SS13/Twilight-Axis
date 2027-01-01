@@ -1,3 +1,8 @@
+#define DT_LOOT_BUDGET_NECRAN_LABYRINTH 2550
+#define DT_LOOT_BUDGET_MINOTAUR_FORT 1100
+#define DT_LOOT_BUDGET_BOGMANFORT 1450
+#define DT_LOOT_BUDGET_TARICHEA_MANOR 950
+
 #define DETAIL_TEXT_BIZZARE_BAZAARE "Известный в узкий кругах подземный рынок-порт контрабандистов, разместившийся в древней гробнице. Товары и рабы, в основном, доставляются с помощью секретной сети подземных рек. Местным рейдерам всё равно, кого выставлять на продажу, что часто приводит к бедам."
 //desert areas
 
@@ -504,7 +509,7 @@
 
 /area/rogue/under/cave/dtsanctum
 	name = "The Crimson Sanctum"
-	loot_budget = LOOT_BUDGET_NECRAN_LABYRINTH
+	loot_budget = DT_LOOT_BUDGET_NECRAN_LABYRINTH
 	icon_state = "spidercave"
 	first_time_text = "The Crimson Sanctum"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
@@ -514,7 +519,7 @@
 
 /area/rogue/under/dungeon/desertgraggar
 	name = "Graggar Sanctuary"
-	loot_budget = LOOT_BUDGET_MINOTAUR_FORT
+	loot_budget = DT_LOOT_BUDGET_MINOTAUR_FORT
 	icon_state = "under"
 	first_time_text = "Graggar's Sanctuary"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
@@ -537,7 +542,7 @@
 	droning_sound = 'sound/music/area/desert/Iberia1.ogg'
 	droning_sound_dusk = 'sound/music/area/desert/NightPrayer.ogg'
 	droning_sound_night = 'sound/music/area/desert/Moonrise.ogg'
-	loot_budget = LOOT_BUDGET_BOGMANFORT
+	loot_budget = DT_LOOT_BUDGET_BOGMANFORT
 
 /area/rogue/outdoors/desertzoomerzone
 	name = "Crimson Dunes"
@@ -679,7 +684,7 @@
 
 /area/rogue/under/cave/dwarffortress
 	name = "Abandoned fortress"
-	loot_budget = LOOT_BUDGET_TARICHEA_MANOR
+	loot_budget = DT_LOOT_BUDGET_TARICHEA_MANOR
 	icon_state = "under"
 	first_time_text = "Abandoned fortress"
 	droning_sound = 'sound/music/area/grimcaves.ogg'
@@ -775,3 +780,8 @@
 	loot_pool_key = "rh_wizard_dungeon"
 	ambush_mobs = null
 	ceiling_protected = TRUE
+
+#undef DT_LOOT_BUDGET_NECRAN_LABYRINTH
+#undef DT_LOOT_BUDGET_MINOTAUR_FORT
+#undef DT_LOOT_BUDGET_BOGMANFORT
+#undef DT_LOOT_BUDGET_TARICHEA_MANOR

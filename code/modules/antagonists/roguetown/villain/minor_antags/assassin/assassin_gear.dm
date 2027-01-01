@@ -10,6 +10,7 @@
 	// maybe add TRAIT_NOEMBED on initalize??? Fuck IDK man
 	resistance_flags = INDESTRUCTIBLE
 	stealthy_audio = TRUE
+	item_flags = NO_RESKIN
 
 	// BEGIN THE STATJAKS.
 	force = 24 // it actually always did 24 to non-targets this is just explicit. does 40 to targets. someone smarter than me replace it w/ extra pen.
@@ -494,13 +495,13 @@
 		return
 
 	user.say("VISAGE: NECRA - 1:2... To her arms did she call the dead and dying, to save them from their empty and wandering fate did they rest forevermore in her embrace!")
-	pissdagger.say(span_gamedeadsay("NECRA, FREE US!!"))
+	pissdagger.say(span_gamedeadsay("NECRA, FREE US!!"), sanitize = FALSE)
 	playsound(user, 'sound/misc/carriage2.ogg', 100)
 	if(!do_after(user, 7 SECONDS))
 		return
 
 	user.say("DECA: NECRA - 5:4... The dead shall rest eternum. Within HER grasp. The FAITHFUL have NAUGHT to fear of HER realm.")
-	pissdagger.say(span_cult("MASTER! SAVE ME!! I DON'T WANT TO GO!!")) // dagger is not happy
+	pissdagger.say(span_cult("MASTER! SAVE ME!! I DON'T WANT TO GO!!"), sanitize = FALSE) // dagger is not happy
 	playsound(user, 'sound/magic/battle_cry_graggar.ogg', 60)
 	pissdagger.visible_message(span_warning("[pissdagger] begins thrashing around on the ground! Souls scream from within! The metal begins to twist!"))
 	if(!do_after(user, 5 SECONDS))
@@ -508,14 +509,14 @@
 
 	user.say("DECA: RAVOX - 7:1... Though outmatched, outnumbered and with inferior weapons, there the man stood... and He gave him the strength to see the fight to the end, for Justice is its own armor!")
 	pissdagger.visible_message(span_warning("CURSED METAL TWISTS INTO NAUGHT! THE HILTED GLUT TREMBLES, NEARLY FALLING OUT OF ITS METAL EMPLACEMENT!"))
-	pissdagger.say(span_cult("IT HUUURTS!!")) // hes so fucking sad
+	pissdagger.say(span_cult("IT HUUURTS!!"), sanitize = FALSE) // hes so fucking sad
 	playsound(user, 'sound/magic/bloodcurse.ogg', 60)
 
 	if(!do_after(user, 5 SECONDS))
 		return
 
 	user.say("DAWN: RAVOX - 6:1... The warrior had just enough strength to see the fight through, finally DRIVING HIS BLADE through the WRETCHED HIDE OF THE BEAST and saving all, NO MATTER THE COST!!")
-	pissdagger.say(span_cult("MAAAASTER!! PLEAAAASE!!"))
+	pissdagger.say(span_cult("MAAAASTER!! PLEAAAASE!!"), sanitize = FALSE)
 	playsound(user, 'sound/magic/battle_cry_undivided.ogg', 70) // gaggar loses
 
 	if(!do_after(user, 7 SECONDS))
@@ -545,19 +546,19 @@
 		return
 
 	user.say("PSY 80:2... The fighting stopped as they all watched the heavens; HE had struck the DOOMSTAR alone and with it, swallowed the lands in an immense light.")
-	pissdagger.say(span_gamedeadsay("WE SEE YOUR LIGHT! PLEASE! FREE US!"))
+	pissdagger.say(span_gamedeadsay("WE SEE YOUR LIGHT! PLEASE! FREE US!"), sanitize = FALSE)
 	playsound(user, 'sound/magic/psydonrespite.ogg', 100)
 	if(!do_after(user, 10 SECONDS))
 		return
 
 	user.say("PSY 9:4... Lo, HIS tears healed even the deepest of wounds; the droplets would spur LYFE wherever they fell!")
-	pissdagger.say(span_artery("...why am I... so tired? Maa...ster?"))
+	pissdagger.say(span_artery("...why am I... so tired? Maa...ster?"), sanitize = FALSE)
 	playsound(user, 'sound/magic/ENDVRE.ogg', 100)
 	if(!do_after(user, 10 SECONDS))
 		return
 
 	user.say("PSY 1:30... HE is our shepherd, and cradles those who’ve passed while waiting for the salvation of our kind; HE holds them with loving arms!")
-	pissdagger.say(span_artery("Master... I don't want to go to sleep...!"))
+	pissdagger.say(span_artery("Master... I don't want to go to sleep...!"), sanitize = FALSE)
 	playsound(user, 'sound/magic/psyabsolution.ogg', 100)
 	if(!do_after(user, 3 SECONDS))
 		return

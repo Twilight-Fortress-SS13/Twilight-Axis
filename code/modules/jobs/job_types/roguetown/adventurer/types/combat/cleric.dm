@@ -673,7 +673,7 @@
 	name = "Calling"
 	options = list(
 		"Devotion" = list("desc" = "Tier 2 miracles."),
-		"Inspiration" = list("desc" = "Tier 1 miracles, tier 1 inspiration and Vicious Mockery."),
+		"Inspiration" = list("stats" = list(STATKEY_SPD = -1), "desc" = "Tier 1 miracles and tier 1 inspiration. -1 Speed."),
 	)
 
 /datum/class_choice/ta_cleric_cantor_calling/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
@@ -683,7 +683,6 @@
 		C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
 		var/datum/inspiration/I = new /datum/inspiration(H)
 		I.grant_inspiration(H, bard_tier = BARD_T1)
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
 	else
 		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_2)
 		if (istype (H.patron, /datum/patron/inhumen/zizo))

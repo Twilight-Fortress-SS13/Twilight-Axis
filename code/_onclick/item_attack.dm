@@ -509,6 +509,10 @@
 
 	return newforce
 
+// TA EDIT: A proxy strike can have its own wording without changing the wielder's intent.
+/obj/item/proc/get_melee_attack_verb(datum/intent/attack_intent, passive = FALSE)
+	return pick(attack_intent.attack_verb)
+
 /obj/attacked_by(obj/item/I, mob/living/user)
 	user.changeNext_move(CLICK_CD_INTENTCAP)
 
@@ -549,8 +553,7 @@
 	if(user.used_intent.no_attack)
 		return 0
 	log_combat(user, src, "attacked", I)
-	var/verbu = "hits"
-	verbu = pick(user.used_intent.attack_verb)
+	var/verbu = I.get_melee_attack_verb(user.used_intent)
 	if(newforce > 1)
 		if(user.stamina_add(5))
 			user.visible_message(span_danger("[user] [verbu] [src] with [I]!"))
@@ -594,6 +597,9 @@
 		throw_at(target_turf, dist, 12, user, FALSE)
 
 /turf/proc/attacked_by(obj/item/I, mob/living/user, multiplier)
+	if(density && (turf_flags & TURF_UNBREAKABLE))
+		to_chat(user, span_warning("This wall seems unbreakable.."))
+		return 0
 	var/newforce = get_complex_damage(I, user, blade_dulling)
 	if(!newforce)
 
@@ -605,8 +611,7 @@
 		return 0
 	user.changeNext_move(CLICK_CD_INTENTCAP)
 	log_combat(user, src, "attacked", I)
-	var/verbu = "hits"
-	verbu = pick(user.used_intent.attack_verb)
+	var/verbu = I.get_melee_attack_verb(user.used_intent)
 	if(newforce > 1)
 		if(user.stamina_add(5))
 			user.visible_message(span_danger("[user] [verbu] [src] with [I]!"))
@@ -791,26 +796,17 @@
 			return CLAMP(w_class * 6, 10, 100) // Multiply the item's weight class by 6, then clamp the value between 10 and 100
 
 /mob/living/proc/send_item_attack_message(obj/item/I, mob/living/user, hit_area, obj/item/bodypart/BP, bladec)
-	var/message_verb = "attacked"
-	var/static/list/verb_override = list("hits", "strikes")
-	var/use_override = FALSE
-	var/verb_appendix
 	if(!I.force_dynamic)
 		return
 	var/message_hit_area = ""
 	hit_area = parse_zone(hit_area, BP)
-	if(user.used_intent)
-		if(!use_override)
-			message_verb = "[pick(user.used_intent.attack_verb)]"
-		else
-			message_verb = "[pick(verb_override)]"
-	if(verb_appendix)
-		message_verb += verb_appendix
+	var/attacker_visible = (user in viewers(src, null))
+	var/message_verb = user.used_intent ? I.get_melee_attack_verb(user.used_intent, !attacker_visible) : "attacked"
 	if(hit_area)
 		message_hit_area = "[hit_area]"
 	var/attack_message = span_combatsecondary("[src] is [message_verb] in the [span_combatsecondarybp(message_hit_area)] with [I]!")
 	var/attack_message_local = span_danger("I'm [message_verb] in the [span_userdanger(message_hit_area)] with [I]!")
-	if(user in viewers(src, null))
+	if(attacker_visible)
 		attack_message = span_combatsecondary("[user] [message_verb] [src] in the [span_combatsecondarybp(message_hit_area)] with [I]!")
 		attack_message_local = span_danger("[user] [message_verb] me in the [span_userdanger(message_hit_area)] with [I]!")
 

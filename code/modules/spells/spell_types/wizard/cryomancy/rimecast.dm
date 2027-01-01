@@ -49,7 +49,8 @@
 	var/obj/projectile/magic/ice_burst/burst = modes[current_mode]["proj"]
 	if(ispath(burst, /obj/projectile/magic/ice_burst))
 		for(var/turf/T in ta_oneway_magic_range(initial(burst.aoe_radius), epicenter)) // TA EDIT
-			. += T
+			if(!T.GetComponent(/datum/component/active_evade))
+				. += T
 		return
 	epicenter = get_turf_in_angle(Get_Angle(start, epicenter), start, cast_range) || epicenter
 	. = getline(start, epicenter)

@@ -386,7 +386,7 @@
 	var/turf/current = origin
 	for(var/i in 1 to beam_range)
 		var/turf/next = get_step(current, beam_dir)
-		if(!next || next.density || ta_oneway_blocks_magic(current, next)) // TA EDIT
+		if(!next || next.density || ta_oneway_blocks_magic(current, next) || next.GetComponent(/datum/component/active_evade)) // TA EDIT
 			break
 		line += next
 		current = next

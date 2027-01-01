@@ -21,6 +21,12 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 /mob/living/simple_animal
 	name = "animal"
 	npc_tactics = NPC_TACTICS_BASIC
+	possible_rmb_intents = list(/datum/rmb_intent/feint,\
+	/datum/rmb_intent/aimed,\
+	/datum/rmb_intent/strong,\
+	/datum/rmb_intent/swift,\
+	/datum/rmb_intent/riposte,\
+	/datum/rmb_intent/weak)
 	icon = 'icons/mob/animal.dmi'
 	health = 20
 	maxHealth = 20
@@ -154,6 +160,7 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 	///If the creature has, and can use, hands.
 	var/dextrous = FALSE
 	var/dextrous_hud_type = /datum/hud/dextrous
+	hud_type = /datum/hud/creature
 
 	///Domestication.
 	var/tame = FALSE
@@ -182,6 +189,9 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 
 	var/swinging = FALSE
 	var/cleaving = FALSE
+	var/last_swing_stopped = FALSE
+	var/matrix/topple_upright
+	var/charge_topple_ready = 0
 
 	var/familiar_headshot_link = null
 	var/familiar_ooc_notes = null
@@ -189,6 +199,7 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 
 	buckle_lying = FALSE
 	cmode = 1
+	canparry = TRUE
 
 	var/remains_type
 	var/binded = FALSE // Whether it is bound to a summoning circle or not
@@ -251,6 +262,11 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 /mob/living/simple_animal/get_blood_color()
 	return blood_color
 
+/mob/living/simple_animal/get_bleed_mod()
+	. = ..()
+	if(maxHealth > SIMPLEMOB_BLEED_REFERENCE_HEALTH)
+		. *= SIMPLEMOB_BLEED_REFERENCE_HEALTH / maxHealth
+
 /mob/living/simple_animal/Initialize(mapload)
 	. = ..()
 	if(gender == PLURAL)
@@ -263,6 +279,11 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 		npc_tactics = NPC_TACTICS_TRAINED
 	apply_combat_skill()
 	apply_anatomy_traits()
+	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
+	ADD_TRAIT(src, TRAIT_DARKVISION, TRAIT_GENERIC)
+	calculate_stamina()
+	calculate_energy()
+	energy = max_energy
 	if(length(diet))
 		food_type = feed_types(diet)
 		food_typecache = feed_typecache(diet)
@@ -412,6 +433,13 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 		return
 	return ..()
 
+/mob/living/simple_animal/play_overhead_indicator_flick(icon_path, overlay_name, clear_time, overlay_layer = ABOVE_MOB_LAYER, soundin = null, y_offset = 0, x_offset = 0)
+	var/list/dimensions = get_icon_dimensions(icon)
+	x_offset += round((dimensions["width"] - world.icon_size) / 2)
+	if(y_offset >= 0 && dimensions["height"] > world.icon_size)
+		y_offset += dimensions["height"] - world.icon_size + 8
+	return ..()
+
 /mob/living/simple_animal/update_icon()
 	cut_overlays()
 	. = ..()
@@ -505,9 +533,7 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 	update_damage_overlays()
 	show_damage_stage()
 	mount_update_health_movement() // TA EDIT
-	if(istype(hud_used, /datum/hud/dextrous/oozeling))
-		var/datum/hud/dextrous/oozeling/oozeling_hud = hud_used
-		oozeling_hud.update_health_indicator(src)
+	hud_used?.update_health_indicator(src)
 
 /mob/living/simple_animal/hostile/forceMove(turf/T)
 	var/list/BM = list()
@@ -810,9 +836,10 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 		head.scale_butchering_quality(head_quality)
 	gib()
 
-/mob/living/simple_animal/mark_contract_spawned(dust_corpse = TRUE)
+/mob/living/simple_animal/mark_contract_spawned(dust_corpse = TRUE, head_bounty = FALSE)
 	. = ..()
-	head_butcher = null
+	if(!head_bounty)
+		head_butcher = null
 
 /mob/living/proc/butcher_summary(botch_count, normal_count, perfect_count, botch_chance, perfect_chance)
 	var/list/parts = list()
@@ -1097,7 +1124,12 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 
 	see_invisible = initial(see_invisible)
 	see_in_dark = initial(see_in_dark)
+	lighting_alpha = initial(lighting_alpha)
 	sight = initial(sight)
+
+	if(HAS_TRAIT(src, TRAIT_DARKVISION))
+		lighting_alpha = min(lighting_alpha, LIGHTING_PLANE_ALPHA_DARKVISION)
+		see_in_dark = max(see_in_dark, 12)
 
 	if(client.eye != src)
 		var/atom/A = client.eye
@@ -1389,22 +1421,37 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 /mob/living/simple_animal/Move(NewLoc, Dir, step_x, step_y)
 	if(binded)
 		return FALSE
-	var/oldloc = loc
+	var/oldloc = loc // TA EDIT
 	. = ..()
-	if(. && loc != oldloc)
+	if(. && m_intent == MOVE_INTENT_RUN && !buckled && !throwing && !pulledby)
+		stamina_add(SIMPLEMOB_RUN_STAMINA_COST)
+	if(. && loc != oldloc) // TA EDIT START
 		if(client)
 			// client/Move re-sets glide from cached_multiplicative_slowdown right after this; mirror the same cadence so any path bypassing it stays in step
 			set_glide_size(DELAY_TO_GLIDE_SIZE(max(cached_multiplicative_slowdown, world.tick_lag)))
 		else
 			var/datum/component/riding/riding_datum = get_riding_datum()
 			if(riding_datum && has_buckled_mobs())
-				set_glide_size(DELAY_TO_GLIDE_SIZE(riding_datum.current_move_delay || riding_datum.vehicle_move_delay)) // TA EDIT
+				set_glide_size(DELAY_TO_GLIDE_SIZE(riding_datum.current_move_delay || riding_datum.vehicle_move_delay))
 			else if(ai_controller)
 				// ai_movement gates steps on ai_controller.movement_delay (cached_multiplicative_slowdown ceiled to SSai_movement.wait), not the raw modifier sum
 				set_glide_size(DELAY_TO_GLIDE_SIZE(ai_controller.movement_delay))
 			else
-				set_glide_size(DELAY_TO_GLIDE_SIZE(get_move_base_delay())) // TA EDIT
-	return .
+				set_glide_size(DELAY_TO_GLIDE_SIZE(get_move_base_delay()))
+	return . // TA EDIT END
+
+/mob/living/simple_animal/calculate_energy()
+	max_energy = STAWIL * 100
+
+/mob/living/simple_animal/update_stamina_hud()
+	if(!client || !hud_used?.stamina || stat == DEAD)
+		return
+	hud_used.stamina.set_meter_fill(max_stamina ? 1 - stamina / max_stamina : 0)
+
+/mob/living/simple_animal/update_energy_hud()
+	if(!client || !hud_used?.energy || stat == DEAD)
+		return
+	hud_used.energy.set_meter_fill(max_energy ? energy / max_energy : 0)
 
 /mob/living/simple_animal/proc/hold_still()
 	if(!ai_controller || ai_controller.has_aggro())
@@ -1434,10 +1481,36 @@ GLOBAL_VAR_INIT(ta_wild_bred_animals, 0) // TA EDIT
 /mob/living/simple_animal/Login()
 	. = ..()
 	walk(src, 0)
+	grant_mend_wounds()
+	grant_see_through()
+
+/mob/living/simple_animal/proc/grant_see_through()
+	if(mob_size < MOB_SIZE_LARGE)
+		return
+	if(!GetComponent(/datum/component/seethrough_mob))
+		AddComponent(/datum/component/seethrough_mob, 128)
+	to_chat(src, span_notice("You can use See Through to see and click what is under you."))
+
+/mob/living/simple_animal/proc/grant_mend_wounds()
+	if(!HAS_TRAIT(src, TRAIT_SIMPLE_WOUNDS) || (locate(/obj/shapeshift_holder) in src))
+		return
+	if(locate(/datum/action/cooldown/spell/mend_wounds) in actions)
+		return
+	var/datum/action/cooldown/spell/mend_wounds/mend = new(src)
+	mend.Grant(src)
+
+/mob/living/simple_animal/proc/close_wounds(amount)
+	var/static/list/unclosable = list(/datum/wound/cripple)
+	return heal_wounds(amount, excluded_types = unclosable)
 
 /mob/living/simple_animal/Life()
 	. = ..()
 	if(.)
+		if(client || stamina > 0 || energy < max_energy)
+			update_energy()
+			update_stamina()
+		if(simple_bleeding > 0 && !is_in_combat())
+			close_wounds(SIMPLEMOB_WOUND_CLOSE_RATE)
 		if(stat == CONSCIOUS && ai_controller?.ai_status == AI_STATUS_ON)
 			handle_automated_speech()
 		if(food > 0)

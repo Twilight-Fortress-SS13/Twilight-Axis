@@ -19,7 +19,7 @@
 	wanderer_examine = FALSE
 	advjob_examine = FALSE
 	give_bank_account = 15
-	vice_restrictions = list(/datum/charflaw/silverweakness, /datum/charflaw/wanted) // TA EDIT
+	vice_restrictions = list(/datum/charflaw/silverweakness, /datum/charflaw/wanted, /datum/charflaw/hemophage)
 	same_job_respawn_delay = 30 MINUTES // TA EDIT
 
 	job_traits = list(
