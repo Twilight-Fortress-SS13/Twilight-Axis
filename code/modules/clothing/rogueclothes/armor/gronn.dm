@@ -263,7 +263,8 @@
 	icon_state = "gronnplate"
 	item_state = "gronnplate"
 	boobed = FALSE
-	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	armor_class = ARMOR_CLASS_HEAVY //TA EDIT
+	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
 	max_integrity = ARMOR_INT_CHEST_PLATE_STEEL
 	smeltresult = /obj/item/ingot/iron
 

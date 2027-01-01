@@ -40,7 +40,7 @@
 	backr = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
 		/obj/item/roguekey/mercenary,
-		/obj/item/flashlight/flare/torch,
+		/obj/item/flashlight/flare/torch/lantern,
 		/obj/item/rogueweapon/huntingknife/idagger/steel,
 		/obj/item/storage/belt/rogue/pouch/coins/poor,
 		/obj/item/rogueweapon/whip/nagaika,
@@ -62,7 +62,7 @@
 				/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 				/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
 				/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
-				/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN, //TA EDIT +1 unarmed
 				/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
 			),
 			"stats" = list(
@@ -93,7 +93,7 @@
 				/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
 				/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
-				/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN, //TA EDIT +1 unarmed
 				/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE, //To avoid virtue cheese
 				/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE, //Ditto
 				/datum/skill/labor/mining = SKILL_LEVEL_JOURNEYMAN, //Ditto
@@ -156,9 +156,9 @@
 				/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT, //Bit high but he doesn't get huge strength boons so makes up for it. Same as a guard.
 				/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
 				/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
-				/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN, //TA EDIT
 				/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
-				/datum/skill/combat/shields = SKILL_LEVEL_NOVICE,
+				//datum/skill/combat/shields = SKILL_LEVEL_NOVICE, //TA EDIT
 			),
 			"stats" = list(
 				STATKEY_STR = 1,
@@ -174,9 +174,9 @@
 			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/steppe,
 			"cloak" = /obj/item/clothing/cloak/volfmantle, //Crazed man, gives the look.
 			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather,
-			"beltr" = /obj/item/rogueweapon/shield/buckler, //Doesn't get good shield skill + no armor, so they get this to compensate for no parry on whip.
+			"beltr" = /obj/item/rogueweapon/whip/witcher_chain, //TA EDIT //Doesn't get good shield skill + no armor, so they get this to compensate for no parry on whip.
 			"beltl" = /obj/item/rogueweapon/whip,
-			"neck" = /obj/item/clothing/neck/roguetown/bevor, //Better neckpiece for slightly less skill variety. Based it off a cool piece of art...
+			"neck" = /obj/item/clothing/neck/roguetown/chaincoif/full, //TA EDIT //Better neckpiece for slightly less skill variety. Based it off a cool piece of art...
 			"desc" = "Being a Kozak is not a title one earns, nor is born with. It's a way of life. Known to be eccentric, living life on the edge - but living as free as possible. Skilled with whips, these madmen are the bane of civilized warriors.",
 		),
 	)
