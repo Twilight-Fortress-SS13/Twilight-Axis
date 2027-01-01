@@ -161,9 +161,32 @@
 	AddComponent(/datum/component/martyrweapon, possible_item_intents, gripped_intents, safe_damage, safe_damage_wielded)
 
 /obj/item/rogueweapon/sword/sabre/moonblade/attack_hand(mob/user)
-	if(can_pick_up_martyr_blade(user))
-		return ..()
-	return FALSE
+	if(ishuman(user))
+		var/mob/living/carbon/human/H = user
+		var/datum/job/J = SSjob.GetJob(H.mind?.assigned_role)
+		if(J?.title == "Bishop" || J?.title == "Martyr")
+			return ..()
+		else if (H.job in GLOB.church_positions)
+			to_chat(user, span_warning("You feel a jolt of holy energies just for a split second, and then the sabre slips from your grasp! You are not devout enough."))
+			return FALSE
+		else if(istype(H.patron, /datum/patron/inhumen))
+			var/datum/component/martyrweapon/marty = GetComponent(/datum/component/martyrweapon)
+			to_chat(user, span_warning("YOU FOOL! IT IS ANATHEMA TO YOU! GET AWAY!"))
+			H.Stun(40)
+			H.Knockdown(40)
+			if(marty?.is_active)
+				visible_message(span_warning("[H] lets out a painful shriek as the sabre lashes out at them!"))
+				H.emote("agony")
+				H.adjust_fire_stacks(5)
+				H.ignite_mob()
+			return FALSE
+		else
+			to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
+			H.emote("groan", forced = TRUE)
+			H.Stun(10)
+			return FALSE
+	else
+		return FALSE
 
 /obj/item/rogueweapon/sword/sabre/moonblade/proc/anti_stall()
 	visible_message(span_notice("[src] dissolves into moonlight."))

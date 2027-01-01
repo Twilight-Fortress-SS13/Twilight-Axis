@@ -692,16 +692,11 @@
 	qdel(src)
 
 /obj/item/rogueweapon/sword/long/martyr/attack_hand(mob/user)
-	if(can_pick_up_martyr_blade(user))
-		return ..()
-	return FALSE
-
-/obj/item/rogueweapon/sword/proc/can_pick_up_martyr_blade(mob/user)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		var/datum/job/J = SSjob.GetJob(H.mind?.assigned_role)
-		if(J?.title == "Bishop" || J?.title == "Martyr")
-			return TRUE
+		if(J.title == "Bishop" || J.title == "Martyr")
+			return ..()
 		else if (H.job in GLOB.church_positions)
 			to_chat(user, span_warning("You feel a jolt of holy energies just for a split second, and then the sword slips from your grasp! You are not devout enough."))
 			return FALSE
