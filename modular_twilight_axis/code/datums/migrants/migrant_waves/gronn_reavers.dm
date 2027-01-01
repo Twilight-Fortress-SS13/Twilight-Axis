@@ -7,12 +7,7 @@
 /datum/migrant_wave/gronn_reavers
 	name = "Gronnian Reavers"
 	track = MIGRANT_TRACK_SPECIAL
-	weight = 6
-	min_round_time = 40 MINUTES
-	min_pop = 45
-	max_spawns = 1
-	triumph_threshold = 100
-	triumph_weight_multiplier = 4
+	weight = 20
 	required_roles = list(
 		/datum/migrant_role/gronn/jarl = 1,
 	)
