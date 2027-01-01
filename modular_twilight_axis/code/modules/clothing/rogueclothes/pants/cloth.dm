@@ -73,3 +73,28 @@
 	break_sound = 'sound/foley/cloth_rip.ogg'
 	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
 	allowed_race = NON_DWARVEN_RACE_TYPES
+
+/obj/item/clothing/under/roguetown/manticore
+	name = "manticore trousers"
+	desc = "Fitted brown riding trousers with dark quilted leather thigh panels and heavy harness straps."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/pants.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/pants.dmi'
+	icon_state = "manticore_pants"
+	item_state = "manticore_pants"
+	allowed_race = NON_DWARVEN_RACE_TYPES
+	body_parts_covered = GROIN | LEGS
+	slot_flags = ITEM_SLOT_PANTS
+	armor = ARMOR_LEATHER_NPC
+	blocksound = SOFTHIT
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MEDIUM
+	sewrepair = TRUE
+
+/obj/item/clothing/under/roguetown/manticore/grandmaster
+	name = "grandmaster manticore trousers"
+	desc = "Reinforced dark riding trousers fitted with quilted leather panels and strapped steel knee cops."
+	icon_state = "manticore_gm_pants"
+	item_state = "manticore_gm_pants"
+	armor = ARMOR_MAILLE
+	blocksound = PLATEHIT
+	max_integrity = ARMOR_INT_LEG_STEEL_CHAIN
+	armor_class = ARMOR_CLASS_MEDIUM

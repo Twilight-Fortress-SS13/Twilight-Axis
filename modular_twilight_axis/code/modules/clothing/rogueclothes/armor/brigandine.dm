@@ -61,3 +61,19 @@
 	item_state = "renegadecoat"
 	body_parts_covered = COVERAGE_ALL_BUT_LEGS
 	max_integrity = 300
+
+/obj/item/clothing/suit/roguetown/armor/brigandine/manticore_gm
+	name = "grandmaster manticore armor"
+	desc = "A mastercrafted dark quilted leather doublet layered with gunmetal chainmail across the yoke and upper sleeves, secured with crossed mahogany straps."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/armor.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/armor.dmi'
+	sleeved = 'modular_twilight_axis/icons/roguetown/clothing/onmob/helpers/sleeves_armor.dmi'
+	icon_state = "manticore_gm_armor"
+	item_state = "manticore_gm_armor"
+	allowed_race = NON_DWARVEN_RACE_TYPES
+	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	armor = ARMOR_MAILLE
+	armor_class = ARMOR_CLASS_MEDIUM
+	max_integrity = ARMOR_INT_CHEST_MEDIUM_STEEL
+	sewrepair = TRUE
+	chunkcolor = "#2e2420"

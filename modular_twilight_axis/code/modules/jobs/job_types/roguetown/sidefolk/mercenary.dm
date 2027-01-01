@@ -11,6 +11,7 @@
 		/datum/advclass/mercenary/twilight_hussar,
 		/datum/advclass/mercenary/twilight_noctite_spellblade,
 		/datum/advclass/mercenary/twilight_republican_troublemaker,
-		/datum/advclass/mercenary/twilight_republican_comendant
+		/datum/advclass/mercenary/twilight_republican_comendant,
+		/datum/advclass/mercenary/twilight_witcher
 	)
 	. = ..()
