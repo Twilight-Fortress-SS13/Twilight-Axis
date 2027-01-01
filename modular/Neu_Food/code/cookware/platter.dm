@@ -11,7 +11,6 @@
 	grid_width = 32
 	grid_height = 32
 	obj_flags = UNIQUE_RENAME
-	var/loaded_grid_width = 512
 
 
 /obj/item/cooking/platter/get_mechanics_examine(mob/user)
@@ -23,15 +22,12 @@
 
 /obj/item/cooking/platter/Entered(atom/movable/AM, atom/oldLoc)
 	. = ..()
-	update_grid_size()
+	ADD_TRAIT(src, TRAIT_NO_GRID_STORAGE, REF(src)) //TA EDIT
 
 /obj/item/cooking/platter/Exited(atom/movable/AM, atom/newLoc)
 	. = ..()
-	update_grid_size(AM)
-
-/obj/item/cooking/platter/proc/update_grid_size(atom/movable/leaving)
-	grid_width = length(contents - leaving) ? loaded_grid_width : initial(grid_width)
-	grid_height = initial(grid_height)
+	if(!length(contents - AM))								//TA EDIT
+		REMOVE_TRAIT(src, TRAIT_NO_GRID_STORAGE, REF(src))	//TA EDIT
 
 /*
 NEW SYSTEM

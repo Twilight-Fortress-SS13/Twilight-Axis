@@ -643,6 +643,10 @@
 /datum/component/storage/concrete/slave_can_insert_object(datum/component/storage/slave, obj/item/storing, stop_messages = FALSE, mob/user, params, storage_click = FALSE)
 	//This is where the pain begins
 	if(grid)
+		if(HAS_TRAIT(storing, TRAIT_NO_GRID_STORAGE)) //TA EDIT START
+			if(user && !stop_messages)
+				to_chat(user, span_warning("[storing] cannot be stored in [parent]."))
+			return FALSE	//TA EDIT END
 		var/list/modifiers = params2list(params)
 		var/coordinates = LAZYACCESS(modifiers, "screen-loc")
 		var/grid_box_ratio = (world.icon_size/grid_box_size)
