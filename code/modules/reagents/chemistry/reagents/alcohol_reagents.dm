@@ -58,8 +58,8 @@ All effects don't start immediately, but rather get worse over time; the rate is
 			con_mult *= 0.8
 			if(con_mult <= 0)
 				con_mult = 0.1
-//		if(HAS_TRAIT(C, TRAIT_ALCOHOL_TOLERANCE))
-//			alcohol_rate *= 0.5
+		if(HAS_TRAIT(C, TRAIT_ALCOHOL_TOLERANCE)) //TA EDIT
+			alcohol_rate *= 0.5 //TA EDIT
 		C.drunkenness = max((C.drunkenness + (sqrt(volume) * booze_power * alcohol_rate * con_mult)), 0) //Volume, power, and server alcohol rate effect how quickly one gets drunk
 	if(C.blood_volume < BLOOD_VOLUME_NORMAL && !holder.has_reagent(/datum/reagent/water)) // TA EDIT END
 		C.blood_volume = min(C.blood_volume + ALCOHOL_BLOOD_RESTORE, BLOOD_VOLUME_NORMAL)

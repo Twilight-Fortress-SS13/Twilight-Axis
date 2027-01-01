@@ -237,3 +237,11 @@
 		return
 	hallucination--
 	new hallucination_type(src, FALSE)
+
+/proc/ta_overdose_mult(mob/living/carbon/C)
+	if(!ishuman(C))
+		return 1
+	var/mob/living/carbon/human/H = C
+	if(HAS_TRAIT(H, TRAIT_DRUG_TOLERANT) || H.has_flaw(/datum/charflaw/addiction/junkie))
+		return 2
+	return 1
