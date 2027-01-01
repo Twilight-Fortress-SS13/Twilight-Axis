@@ -991,7 +991,7 @@
 	icon_state = "muscles"
 
 /datum/status_effect/debuff/lost_shaman_hood
-	id = "naledimask"
+	id = "shamanhood"
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/shamanhood
 	effectedstats = list(STATKEY_WIL = -3, STATKEY_LCK = -3)
 
