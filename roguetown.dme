@@ -3968,6 +3968,7 @@
 #include "modular_twilight_axis\code\modules\jobs\class_choices\arcyne_progress.dm"
 #include "modular_twilight_axis\code\modules\jobs\job_types\roguetown\adventurer\types\wretch\heretic.dm"
 #include "modular_twilight_axis\code\modules\library\lib_items.dm"
+#include "modular_twilight_axis\code\modules\lockpicking\lockpick_minigame.dm"
 #include "code\modules\surgery\surgeries\amputation.dm"
 #include "code\modules\surgery\surgeries\bloodletting.dm"
 #include "code\modules\surgery\surgeries\dislocation.dm"
