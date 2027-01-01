@@ -35,7 +35,6 @@
 		/datum/action/cooldown/spell/gnoll/abduct,
 		/datum/action/cooldown/spell/gnoll/track,
 		/datum/action/cooldown/spell/gnoll/trackless,
-		/datum/action/cooldown/spell/graggar/rush/gnoll,
 		/datum/action/cooldown/spell/gnoll/pack_tactics,
 	)
 	cmode_music = 'sound/music/cmode/antag/combat_thewall.ogg'
