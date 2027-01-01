@@ -102,8 +102,9 @@
 /datum/intent/shoot/crossbow/can_charge(atom/clicked_object)
 	if(mastermob && masteritem)
 		var/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/c_bow = masteritem
-		if(mastermob.get_num_arms(FALSE) < 2 && !c_bow.onehanded || mastermob.get_inactive_held_item() && !c_bow.onehanded)
-			to_chat(mastermob, span_warning("I need a free hand to draw [masteritem]!"))
+		// if(mastermob.get_num_arms(FALSE) < 2 && !c_bow.onehanded || mastermob.get_inactive_held_item() && !c_bow.onehanded)
+			// to_chat(mastermob, span_warning("I need a free hand to draw [masteritem]!"))
+		if(!c_bow.free_hand_check(mastermob, "draw")) // TA EDIT
 			return FALSE
 	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
 		return FALSE
@@ -145,8 +146,9 @@
 /datum/intent/arc/crossbow/can_charge(atom/clicked_object)
 	if(mastermob && masteritem)
 		var/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/c_bow = masteritem
-		if(mastermob.get_num_arms(FALSE) < 2 && !c_bow.onehanded || mastermob.get_inactive_held_item() && !c_bow.onehanded)
-			to_chat(mastermob, span_warning("I need a free hand to draw [masteritem]!"))
+		// if(mastermob.get_num_arms(FALSE) < 2 && !c_bow.onehanded || mastermob.get_inactive_held_item() && !c_bow.onehanded)
+			// to_chat(mastermob, span_warning("I need a free hand to draw [masteritem]!"))
+		if(!c_bow.free_hand_check(mastermob, "draw")) // TA EDIT
 			return FALSE
 	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
 		return FALSE
@@ -172,7 +174,8 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/proc/free_hand_check(mob/user, action = "cock")
 	if(onehanded) // Allows slurbow / stakers to be reloaded one handed. Can be adjusted later if it turns out to be an issue
 		return TRUE
-	if(user.get_num_arms(FALSE) < 2 || user.get_inactive_held_item())
+	// if(user.get_num_arms(FALSE) < 2 || user.get_inactive_held_item())
+	if(user.get_num_arms() < 2 || user.get_inactive_held_item()) // TA EDIT
 		to_chat(user, span_warning("I need a free hand to [action] [src]!"))
 		return FALSE
 	return TRUE
@@ -187,6 +190,8 @@
 			to_chat(user, span_info("I step on the stirrup and use all my might..."))
 			if(!movingreload)
 				if(do_after(user, reloadtime - user.STASTR - user.get_skill_level(ranged_skill), target = user ))
+					if(!free_hand_check(user)) // TA EDIT START
+						return // TA EDIT END
 					playsound(user, 'sound/combat/Ranged/crossbow_medium_reload-01.ogg', 100, FALSE) //11 STR + MASTER Crossbow = 2.5~ second reload not including TIDI
 					cocked = TRUE //13 STR + NO Crossbow still amounts to around 3 seconds reload, so as it is each level of skill is +1 STR equivalent.
 			else
@@ -222,9 +227,10 @@
 	bonus_spread = 0
 )
 	// Two-handed restriction
-	if(user.get_num_arms(FALSE) < 2 && !onehanded)
-		return FALSE
-	if(user.get_inactive_held_item() && !onehanded)
+	// if(user.get_num_arms(FALSE) < 2 && !onehanded)
+		// return FALSE
+	// if(user.get_inactive_held_item() && !onehanded)
+	if(!free_hand_check(user, "fire")) // TA EDIT
 		return FALSE
 
 	// Spread calculation
