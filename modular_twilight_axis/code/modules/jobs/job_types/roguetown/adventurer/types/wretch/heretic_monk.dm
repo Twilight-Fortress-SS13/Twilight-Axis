@@ -79,6 +79,15 @@
 
 /datum/outfit/job/roguetown/wretch/hereticmonk/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
+	var/gronnic_loadout = class_answers && class_answers["Monk Subtype"] == "Atgervi Shaman"
+	var/static/list/gronnic_crosses = list(
+		/datum/patron/inhumen/zizo = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn,
+		/datum/patron/inhumen/matthios = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gronn,
+		/datum/patron/inhumen/baotha = /obj/item/clothing/neck/roguetown/psicross/inhumen/baothagronn,
+		/datum/patron/inhumen/graggar = /obj/item/clothing/neck/roguetown/psicross/inhumen/graggar/gronn,
+		/datum/patron/divine/abyssor = /obj/item/clothing/neck/roguetown/psicross/abyssor/gronn,
+		/datum/patron/divine/dendor = /obj/item/clothing/neck/roguetown/psicross/dendor/gronn,
+	)
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
 			H.cmode_music = 'sound/music/combat_heretic.ogg'
@@ -158,6 +167,13 @@
 		if(/datum/patron/old_god)
 			H.change_stat(STATKEY_WIL, 2)
 			H.equip_to_slot_or_del(new /obj/item/clothing/neck/roguetown/psicross/silver, SLOT_RING, TRUE)
+	if(gronnic_loadout)
+		var/cross_type = gronnic_crosses[H.patron?.type]
+		if(cross_type)
+			var/obj/item/clothing/neck/equipped_cross = H.get_item_by_slot(SLOT_RING)
+			if(equipped_cross)
+				qdel(equipped_cross)
+			H.equip_to_slot_or_del(new cross_type, SLOT_RING, TRUE)
 
 /datum/class_choice/ta_wretch_heretic_monk_subtype
 	name = "Monk Subtype"
