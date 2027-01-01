@@ -6,6 +6,11 @@
 	else
 		. = ..()
 
+/mob/living/carbon/human/species/wildshape/handle_random_events() // TA EDIT START
+	. = ..()
+	if(!stat && pain_threshold > 0 && get_complex_pain() >= pain_threshold)
+		paincrit_latched = TRUE // TA EDIT END
+
 //Will drop or destroy items depending on their allowed status within the proc
 /mob/living/carbon/human/proc/wildshape_drop_items(list/allowed_types, list/disallowed_types)
 
@@ -145,6 +150,7 @@
 	if(!mind)
 		log_runtime("NO MIND ON [src.name] WHEN UNTRANSFORMING")
 	Paralyze(1, ignore_canstun = TRUE)
+	var/was_in_paincrit = paincrit_latched || get_complex_pain() >= pain_threshold // TA EDIT
 	icon = null
 	invisibility = INVISIBILITY_MAXIMUM
 
@@ -192,7 +198,12 @@
 
 	W.forceMove(get_turf(src))
 	mind.transfer_to(W)
-	W.set_resting(FALSE) // TA EDIT - stand up after revert if possible
+	if(was_in_paincrit) // TA EDIT START
+		W.set_resting(TRUE)
+		W.Stun(10 SECONDS)
+	else
+		W.set_resting(FALSE)
+	// TA EDIT END
 
 	W.copy_known_languages_from(WA.stored_language)
 	// TA EDIT START

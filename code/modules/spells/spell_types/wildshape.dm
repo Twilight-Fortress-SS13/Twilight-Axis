@@ -6,7 +6,7 @@
 	human_req = FALSE
 	chargedrain = 0
 	chargetime = 0
-	recharge_time = 3 MINUTES // TA EDIT
+	recharge_time = 10 MINUTES // TA EDIT
 	cooldown_min = 50
 	invocations = list("Treefather grant me your form!")
 	invocation_type = "shout"
@@ -27,6 +27,12 @@
 	)
 	var/list/disallowed_equipment_type = list(/obj/item/storage, /obj/item/rogueweapon)
 	var/list/allowed_equipment_type = list(/obj/item/rogueweapon/woodstaff, /obj/item/storage/belt)
+	var/list/quick_shapes = list( // TA EDIT START
+		/mob/living/carbon/human/species/wildshape/cat,
+		/mob/living/carbon/human/species/wildshape/cabbit,
+		/mob/living/carbon/human/species/wildshape/spider,
+	)
+	var/dynamic_recharge_time = 10 MINUTES // TA EDIT END
 
 /obj/effect/proc_holder/spell/self/wildshape/cast(list/targets, mob/living/carbon/human/user = usr)
 	. = ..()
@@ -68,6 +74,7 @@
 		revert_cast()
 		return FALSE // TA EDIT START
 
+	dynamic_recharge_time = (shapes_by_name[chosen_name] in quick_shapes) ? 5 MINUTES : 10 MINUTES // TA EDIT
 	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob/living/carbon/human, wildshape_transformation), shapes_by_name[chosen_name], allowed_equipment_type, disallowed_equipment_type, TRUE) // TA EDIT END
 
 	return TRUE
@@ -84,6 +91,16 @@
 		charge_counter = 0
 		return
 	return ..() // TA EDIT END
+
+/obj/effect/proc_holder/spell/self/wildshape/calculate_cooldown(mob/living/user) // TA EDIT START
+	if(type != /obj/effect/proc_holder/spell/self/wildshape)
+		return ..()
+	return dynamic_recharge_time // TA EDIT END
+
+/obj/effect/proc_holder/spell/self/wildshape/get_cooldown_breakdown(mob/living/user) // TA EDIT START
+	if(type != /obj/effect/proc_holder/spell/self/wildshape)
+		return ..()
+	return list() // TA EDIT END
 
 // Mob itself
 /mob/living/carbon/human/species/wildshape
