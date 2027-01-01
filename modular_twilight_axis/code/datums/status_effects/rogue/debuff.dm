@@ -337,3 +337,78 @@
 	id = "darksteel_rejection"
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/darksteel_rejection
 	effectedstats = list(STATKEY_WIL = -3, STATKEY_LCK = -3)
+
+/datum/status_effect/debuff/permadeath
+	examine_text = "<font color='#b40000'>SUBJECTPRONOUN seems mentally and spiritually unstable. Another death would scar their soul.</font>"
+	var/ta_pacify_on_death = TRUE
+
+/datum/status_effect/debuff/permadeath/permanent
+	ta_pacify_on_death = FALSE
+
+/atom/movable/screen/alert/status_effect/debuff/permadeath
+	desc = "Your heart beats with arrhythmic fright, as an otherworldly chill rolls through your very spirit. Should you perish again within this tyme, your soul will return broken, unable to raise a hand against another for an hour."
+
+/atom/movable/screen/alert/status_effect/debuff/permadeath/permanent
+	desc = "Your heart beats with arrhythmic fright, as an otherworldly chill rolls through your very spirit. Should you perish again, nothing will be able to bring you back from death's grasp."
+
+/datum/status_effect/debuff/permadeath/on_apply()
+	. = ..()
+	if(!. || !ta_pacify_on_death)
+		return
+	REMOVE_TRAIT(owner, TRAIT_DNR, id)
+	RegisterSignal(owner, COMSIG_LIVING_DEATH, PROC_REF(ta_on_owner_death))
+
+/datum/status_effect/debuff/permadeath/on_remove()
+	UnregisterSignal(owner, COMSIG_LIVING_DEATH)
+	return ..()
+
+/datum/status_effect/debuff/permadeath/proc/ta_on_owner_death(datum/source, gibbed)
+	SIGNAL_HANDLER
+	owner.apply_status_effect(/datum/status_effect/debuff/ta_deaths_door_pending)
+	qdel(src)
+
+/datum/status_effect/debuff/ta_deaths_door_pending
+	id = "ta_deaths_door_pending"
+	alert_type = null
+	duration = -1
+	needs_processing = FALSE
+
+/datum/status_effect/debuff/ta_deaths_door_pending/on_apply()
+	. = ..()
+	RegisterSignal(owner, COMSIG_LIVING_REVIVE, PROC_REF(on_owner_revive))
+
+/datum/status_effect/debuff/ta_deaths_door_pending/on_remove()
+	UnregisterSignal(owner, COMSIG_LIVING_REVIVE)
+	return ..()
+
+/datum/status_effect/debuff/ta_deaths_door_pending/proc/on_owner_revive(datum/source, full_heal, admin_revive)
+	SIGNAL_HANDLER
+	addtimer(CALLBACK(src, PROC_REF(check_revived)), 1)
+
+/datum/status_effect/debuff/ta_deaths_door_pending/proc/check_revived()
+	if(QDELETED(src) || QDELETED(owner) || owner.stat == DEAD)
+		return
+	owner.apply_status_effect(/datum/status_effect/debuff/ta_deaths_door_pacifism)
+	qdel(src)
+
+/datum/status_effect/debuff/ta_deaths_door_pacifism
+	id = "ta_deaths_door_pacifism"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/ta_deaths_door_pacifism
+	duration = 60 MINUTES
+	status_type = STATUS_EFFECT_REFRESH
+	examine_text = "<font color='#b40000'>SUBJECTPRONOUN has a hollow, haunted look, as if part of them never came back.</font>"
+
+/datum/status_effect/debuff/ta_deaths_door_pacifism/on_apply()
+	. = ..()
+	ADD_TRAIT(owner, TRAIT_PACIFISM, id)
+	to_chat(owner, span_danger("I crossed death's door twice. My soul returned scarred, and my hands refuse to bring harm to anyone."))
+
+/datum/status_effect/debuff/ta_deaths_door_pacifism/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_PACIFISM, id)
+	to_chat(owner, span_notice("The chill of death's door finally leaves me. I can fight again."))
+	return ..()
+
+/atom/movable/screen/alert/status_effect/debuff/ta_deaths_door_pacifism
+	name = "Scarred Soul"
+	desc = "I came back from beyond death's door once too often. For now, I cannot bring myself to harm another living being."
+	icon_state = "permadeath"
