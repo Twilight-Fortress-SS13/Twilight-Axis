@@ -74,33 +74,43 @@
 		/obj/effect/proc_holder/spell/invoked/TAastrataspark::name	=/obj/effect/proc_holder/spell/invoked/TAastrataspark,
 		/datum/action/cooldown/spell/astrata/miracle_pyre::name		=/datum/action/cooldown/spell/astrata/miracle_pyre,
 	)
+	var/currently_choosing = FALSE
+	var/choose_remain = 3
 
 /datum/action/cooldown/spell/undivided/TAundivided_spellpack/cast(atom/cast_on)
 	. = ..()
-	add_spells(owner, undivided_spell_choice, choice_count = 3)
-	owner.mind?.RemoveSpell(src.type)
+	if(currently_choosing)
+		return FALSE
+	if(choose_remain <= 0)
+		owner.mind?.RemoveSpell(src.type)
+		return FALSE
+	add_spells(owner, undivided_spell_choice)
 	return TRUE
 
-/datum/action/cooldown/spell/undivided/TAundivided_spellpack/proc/add_spells(mob/owner, list/spells, choice_count = 1)
+/datum/action/cooldown/spell/undivided/TAundivided_spellpack/proc/add_spells(mob/owner, list/spells)
+	currently_choosing = TRUE
 	var/mob/living/carbon/human/H = owner
 	for(var/spell_type in spells)
 		if(H?.mind.has_spell(spells[spell_type]))
 			spells.Remove(spell_type)
-	var/choice_count_visual = choice_count
-	for(var/i in 1 to choice_count)
-		var/choice = tgui_input_list(H, "Choose a spell! Choices remaining: [choice_count_visual]", "make your choice", spells)
-		if(!isnull(choice))
-			var/picked_spell = spells[choice]
-			if(ispath(picked_spell, /obj/effect/proc_holder/spell))
-				var/obj/effect/proc_holder/spell/new_spell = picked_spell
-				H?.AddSpell(new new_spell)
-				choice_count_visual--
-				spells.Remove(choice)
-			else if(ispath(picked_spell, /datum/action/cooldown/spell))
-				var/datum/action/cooldown/spell/new_spell = picked_spell
-				H?.mind.AddSpell(new new_spell)
-				choice_count_visual--
-				spells.Remove(choice)
+	var/choice = tgui_input_list(H, "Choose a spell! Choices remaining: [choose_remain]", "make your choice", spells)
+	if(!isnull(choice))
+		var/picked_spell = spells[choice]
+		if(ispath(picked_spell, /obj/effect/proc_holder/spell))
+			var/obj/effect/proc_holder/spell/new_spell = picked_spell
+			H?.AddSpell(new new_spell)
+			spells.Remove(choice)
+		else if(ispath(picked_spell, /datum/action/cooldown/spell))
+			var/datum/action/cooldown/spell/new_spell = picked_spell
+			H?.mind.AddSpell(new new_spell)
+			spells.Remove(choice)
+		choose_remain--
+		currently_choosing = FALSE
+		if(choose_remain < 1)
+			owner.mind?.RemoveSpell(src.type)
+	else
+		currently_choosing = FALSE
+		return FALSE
 
 /datum/action/cooldown/spell/undivided/undivided_battlecry
 	cooldown_time = 6 MINUTES
