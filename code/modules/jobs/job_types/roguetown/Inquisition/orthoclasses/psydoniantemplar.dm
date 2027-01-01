@@ -1,7 +1,6 @@
 /datum/advclass/inq/psydoniantemplar // A templar, but for the Inquisition
 	name = "Adjudicator"
-	tutorial = "Psydonite knights, clad in fluted chainmaille and blessed with the capacity to invoke lesser \
-	miracles. In lieu of greater miracles and rituals, they compensate through martial discipline and blessed weaponry."
+	tutorial = "Psydonite knights, clad in fluted chainmaille, who fight with martial discipline and blessed weaponry." // TA EDIT
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/psydoniantemplar

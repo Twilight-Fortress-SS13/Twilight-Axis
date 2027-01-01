@@ -71,7 +71,8 @@
 
 	// You can convert those the church has shunned.
 	H.mind?.AddSpell(new /datum/action/cooldown/spell/convert_heretic)
-	H.mind?.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
+	if(!istype(H.patron, /datum/patron/old_god))
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
 	if(istype (H.patron, /datum/patron/inhumen/zizo))
 		if(H.mind)
 			H.mind.current.faction += "[H.name]_faction"
@@ -257,8 +258,6 @@
 				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 			if(istype(H.patron, /datum/patron/inhumen))
 				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
-			if(istype(H.patron, /datum/patron/old_god))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //THROW ZE ROCKS!
 
 /datum/class_choice/ta_wretch_heretic_monk_weapon/atgervi
 	name = "Atgervi Shaman Weapon"
@@ -281,8 +280,6 @@
 				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 			if(istype(H.patron, /datum/patron/inhumen))
 				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
-			if(istype(H.patron, /datum/patron/old_god))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //THROW ZE ROCKS!
 
 /datum/class_choice/ta_wretch_heretic_monk_weapon/disgraced
 	name = "Disgraced Disciple Weapon"
@@ -305,8 +302,6 @@
 				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 			if(istype(H.patron, /datum/patron/inhumen))
 				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
-			if(istype(H.patron, /datum/patron/old_god))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //THROW ZE ROCKS!
 
 /datum/class_choice/ta_wretch_heretic_monk_weapon/itirenant
 	name = "Itinerant Monk Weapon"
@@ -329,5 +324,3 @@
 				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 			if(istype(H.patron, /datum/patron/inhumen))
 				H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
-			if(istype(H.patron, /datum/patron/old_god))
-				H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //THROW ZE ROCKS!

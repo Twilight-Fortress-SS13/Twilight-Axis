@@ -171,7 +171,7 @@
 		H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_EXPERT, TRUE)
 		ADD_TRAIT(H, TRAIT_STEELHEARTED, TRAIT_GENERIC)
 
-//Oblate
+// Oblate
 /datum/advclass/cleric/oblate
 	subclass_choices = list(/datum/class_choice/ta_cleric_oblate_facewear)
 	name = "Oblate"
@@ -231,7 +231,6 @@
 		/obj/item/storage/belt/rogue/pouch/medicine = 1
 		)
 	if(H.mind)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/touch/asperges)
 		H.mind.RemoveSpell(/datum/action/cooldown/spell/psydon/respite)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/persist)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/psydon/lux/weep/oblate)
@@ -239,6 +238,7 @@
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diagnose/secular)
 
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	C.keep_psydonite_devotion = TRUE
 	C.grant_miracles(H, cleric_tier = CLERIC_T3, passive_gain = (CLERIC_REGEN_ABSOLVER / 2), start_maxed = TRUE)
 
 /obj/item/clothing/mask/rogue/blindfold/psydon

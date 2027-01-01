@@ -213,6 +213,13 @@ GLOBAL_LIST_EMPTY(miracle_tiers)
 		if(tier_limit)
 			max_devotion = tier_limit
 			max_progression = tier_limit
+	// TA EDIT START
+	if(istype(patron, /datum/patron/old_god))
+		H.grant_psydonite_sermon()
+		if(!keep_psydonite_devotion)
+			replace_with_psydonite_discipline(H, cleric_tier, start_maxed)
+			return
+	// TA EDIT END
 	if(passive_gain)
 		passive_devotion_gain = passive_gain
 		passive_progression_gain = passive_gain
