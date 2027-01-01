@@ -67,7 +67,7 @@
 			H.mind.current.faction += "[H.name]_faction"
 		var/datum/devotion/C = new /datum/devotion(H, H.patron)
 		C.grant_miracles(H, cleric_tier = CLERIC_T3, passive_gain = CLERIC_REGEN_MAJOR, devotion_limit = CLERIC_REQ_3, start_maxed = FALSE)
-		wretch_select_bounty(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/hereticmonk(H)
 
 	// You can convert those the church has shunned.
 	H.mind?.AddSpell(new /datum/action/cooldown/spell/convert_heretic)

@@ -73,7 +73,7 @@
 		var/datum/inspiration/I = new /datum/inspiration(H)
 		I.grant_inspiration(H, bard_tier = BARD_T2)
 		H.set_blindness(0)
-		wanted_bounty = new /datum/wanted_bounty/wretch/ta_herald(H, src)
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/ta_herald(H, src)
 
 /datum/class_choice/ta_herald_species
 	name = "Become a skeleton?"
@@ -81,20 +81,6 @@
 		"No" = list(),
 		"Yes" = list(),
 	)
-
-/datum/wanted_bounty/wretch/ta_herald
-	var/datum/outfit/job/roguetown/wretch/herald_of_progress/outfit
-
-/datum/wanted_bounty/wretch/ta_herald/New(mob/living/carbon/human/H, datum/outfit/job/roguetown/wretch/herald_of_progress/outfit)
-	..(H)
-	src.outfit = outfit
-
-/datum/wanted_bounty/wretch/ta_herald/apply(mob/living/carbon/human/H, list/answers)
-	if(posted)
-		return
-	..()
-	if(answers?["Become a skeleton?"] == "Yes")
-		outfit.skelet(H)
 
 /datum/outfit/job/roguetown/wretch/herald_of_progress/proc/skelet(mob/living/carbon/human/H)
 	REMOVE_TRAITS_IN(H, SPECIES_TRAIT)

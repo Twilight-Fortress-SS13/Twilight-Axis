@@ -135,10 +135,10 @@
 	preset_severity_var = "preset_bounty_severity_key"
 	outlawing_severities = list("ATROCITY", "UNFORGIVABLE")
 	severities = list(
-		"MISDEED" = list("name" = "Misdeed", "min" = 100, "max" = 250), //T1 Debuff
-		"HARM" = list("name" = "Harm towards lyfe", "min" = 250, "max" = 400), //T2 Debuff
-		"ATROCITY" = list("name" = "Horrific atrocities", "min" = 400, "max" = 500), //T3 Debuff
-		"UNFORGIVABLE" = list("name" = "Unforgivable sins against mankind", "min" = 501, "max" = 750), //Pacifism
+		"MISDEED" = list("name" = "Misdeed (NO BONUSES IF WRETCH)", "min" = 100, "max" = 250), //T1 Debuff
+		"HARM" = list("name" = "Harm towards lyfe (NO BONUSES IF WRETCH)", "min" = 250, "max" = 400), //T2 Debuff
+		"ATROCITY" = list("name" = "Horrific atrocities (ADDITIONAL BONUSES IF WRETCH)", "min" = 400, "max" = 500), //T3 Debuff
+		"UNFORGIVABLE" = list("name" = "Unforgivable sins against mankind (ADDITIONAL BONUSES IF WRETCH)", "min" = 501, "max" = 750), //Pacifism
 	)
 
 /datum/wanted_bounty/wretch/apply(mob/living/carbon/human/H, list/answers)

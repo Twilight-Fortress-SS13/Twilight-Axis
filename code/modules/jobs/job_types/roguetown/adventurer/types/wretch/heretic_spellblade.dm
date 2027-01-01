@@ -102,7 +102,7 @@
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_1, start_maxed = TRUE)
 	//Minor regen, T1 only. Cannot progress beyond that (hah). Mostly for self healing.
 	if(H.mind)
-		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/spellblade(H) // TA EDIT
+		wanted_bounty = new /datum/wanted_bounty/wretch/ta_optional/spellblade(H) // TA EDIT - ORIGINAL: wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
 /datum/class_choice/heretic_spellblade_blade_weapon
 	name = "Blade Weapon"
