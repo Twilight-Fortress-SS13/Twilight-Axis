@@ -61,15 +61,35 @@
 
 /obj/structure/roguemachine/hag_heart/Initialize(mapload)
 	. = ..()
+	// TA ADDITION START
+	if(!hag_hut)
+		return FALSE
+	// TA ADDITION END
 	GLOB.hag_hearts += src
 
 /obj/structure/roguemachine/hag_heart/Destroy()
+	// TA ADDITION START
+	if(!hag_hut)
+		return ..()
+	// TA ADDITION END
+	// TA EDIT START - ORIGINAL:
+	/*
 	GLOB.hag_hearts -= src
 	for(var/mob/living/H in GLOB.active_hags)
 		to_chat(H, span_userdanger("My heart is gone. If I die now, I won't return until many yils have passed."))
 	if(timer_id)
 		deltimer(timer_id)
 		priority_announce("The Grand Rite has been thwarted! The cackling fades into a pathetic whimper.", "Rite Severed")
+	*/
+	// TA ORIGINAL END
+	else
+		GLOB.hag_hearts -= src
+		for(var/mob/living/H in GLOB.active_hags)
+			to_chat(H, span_userdanger("My heart is gone. If I die now, I won't return until many yils have passed."))
+		if(timer_id)
+			deltimer(timer_id)
+			priority_announce("The Grand Rite has been thwarted! The cackling fades into a pathetic whimper.", "Rite Severed")
+	// TA EDIT END
 	return ..()
 
 /obj/structure/roguemachine/hag_heart/examine(mob/user)

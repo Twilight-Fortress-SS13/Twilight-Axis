@@ -103,7 +103,7 @@
 		return
 
 	var/mob/living/carbon/human/target = possible_targets[selection]
-	if(!target || QDELETED(target) || target.stat == DEAD || !HAS_TRAIT(target, TRAIT_FEYTOUCHED))
+	if(!target || QDELETED(target) || target.stat == DEAD || !HAS_TRAIT(target, TRAIT_FEYBOUND)) // TA EDIT - ORIGINAL: if(!target || QDELETED(target) || target.stat == DEAD || !HAS_TRAIT(target, TRAIT_FEYTOUCHED))
 		to_chat(src, span_warning("The rhythm vanishes before you can grasp it."))
 		return
 

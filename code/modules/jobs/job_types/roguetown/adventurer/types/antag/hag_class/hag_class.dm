@@ -58,7 +58,7 @@
 	beltl = /obj/item/storage/belt/rogue/pouch/coins/aalloy
 	beltr = /obj/item/roguekey/hag
 	backpack_contents = list(
-		/obj/item/handmirror = 1,
+		/obj/item/handmirror/hag = 1, // TA EDIT - ORIGINAL: /obj/item/handmirror = 1,
 		// TA ADDITION START
 		/obj/item/chalk = 1,
 		/obj/item/ritechalk = 1,
