@@ -64,13 +64,13 @@
 	nodamage = FALSE
 	intdamfactor = SPELL_INTDAM(1)
 	spell_damage_scaled = TRUE
-	reduced_damage = SPELL_DMG(6.75)
+	reduced_damage = SPELL_DMG(9) //TA EDIT
 	var/repeat_hit = FALSE
 
 /obj/projectile/magic/frost_shard/arc
 	name = "arced frost shard"
 	damage = SPELL_DMG(30)
-	reduced_damage = SPELL_DMG(6)
+	reduced_damage = SPELL_DMG(8) //TA EDIT
 	arcshot = TRUE
 
 /obj/projectile/magic/frost_shard/prehit(atom/target)

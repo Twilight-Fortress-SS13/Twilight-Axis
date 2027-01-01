@@ -204,7 +204,7 @@
 				continue
 			if(spell_guard_check(L, TRUE))
 				continue
-			apply_frost_stack(L, 2)
+			apply_frost_stack(L, 3) //TA EDIT
 			L.visible_message(span_danger("A wave of frost chills [L] to the bone!"))
 
 /datum/action/cooldown/spell/crescendo/proc/crescendo_regenerating(mob/living/carbon/human/user)

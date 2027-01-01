@@ -63,14 +63,14 @@
 		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/psy,
 		/obj/item/rogueweapon/scabbard/sheath
 		)
-
-	var/datum/devotion/C = new /datum/devotion(H, H.patron)
-	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
+	var/datum/devotion/C = new /datum/devotion(H, H.patron) //TA EDIT START
+	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_2)	//Capped to T2 miracles.
 	var/datum/inspiration/I = new /datum/inspiration(H)
-	I.grant_inspiration(H, bard_tier = BARD_T1)
+	I.grant_inspiration(H, bard_tier = BARD_T2)
+	H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
 
-	//change_origin(H, /datum/virtue/origin/otava, "Holy order") // TA EDIT
-
+	//change_origin(H, /datum/virtue/origin/otava, "Holy order")
+//TA EDIT END
 /datum/class_choice/psyaltrist_weapon
 	name = "Weapon"
 	desc = "TAKE UP PSYDON'S ARMS."
