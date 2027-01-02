@@ -35,3 +35,12 @@
 	            /obj/item/natural/fibers = 4)
 	tools = list(/obj/item/needle)
 	craftdiff = 3
+
+/datum/crafting_recipe/roguetown/sewing/twilight_desert_cloak
+	name = "desert cloak"
+	category = "Cloaks"
+	result = list(/obj/item/clothing/cloak/twilight_desert)
+	reqs = list(/obj/item/natural/cloth = 4,
+	            /obj/item/natural/fibers = 2)
+	tools = list(/obj/item/needle)
+	craftdiff = 4
