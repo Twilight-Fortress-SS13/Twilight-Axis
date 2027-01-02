@@ -85,6 +85,7 @@ SUBSYSTEM_DEF(treasury)
 	var/list/poll_levy_owed = list()
 	var/list/poll_levies = list()
 	var/list/poll_levy_grace_until = list()
+	var/list/pending_deposits = list() // TA EDIT
 	var/list/goldleech_debts = list()
 	var/list/goldleech_draw_until = list()
 	var/levy_rates_changed_day = -1
@@ -260,9 +261,43 @@ SUBSYSTEM_DEF(treasury)
 	bank_accounts[owner] = account
 	if(initial_deposit > 0)
 		mint(account, initial_deposit, "Initial endowment", null, LEDGER_CITIZEN_COIN_IN)
+		release_pending_deposits(owner) // TA EDIT
 	if(defer_levies && length(poll_levies))
 		addtimer(CALLBACK(src, PROC_REF(apply_past_poll_levies), owner), 5 SECONDS)
 	return TRUE
+
+// TA EDIT START
+/datum/controller/subsystem/treasury/proc/hold_citizen_payment(mob/living/person, amount, reason, from_label, income_acct)
+	if(!person || amount <= 0)
+		return FALSE
+	amount = mammon_round(amount)
+	if(amount <= 0)
+		return FALSE
+	if(!pending_deposits[person])
+		pending_deposits[person] = list()
+	pending_deposits[person] += list(list("amount" = amount, "reason" = reason, "from" = from_label, "acct" = income_acct))
+	return TRUE
+
+/datum/controller/subsystem/treasury/proc/release_pending_deposits(mob/living/person)
+	if(QDELETED(person))
+		return 0
+	var/list/deposits = pending_deposits[person]
+	if(!length(deposits))
+		return 0
+	var/datum/fund/account = get_account(person)
+	if(!account)
+		return 0
+	var/total = 0
+	for(var/list/deposit as anything in deposits)
+		var/amount = deposit["amount"]
+		if(mint(account, amount, deposit["reason"], deposit["from"], deposit["acct"]))
+			total += amount
+	pending_deposits -= person
+	if(total > 0)
+		to_chat(person, span_notice("Your held payments totaling [total] mammon have been deposited into your MEISTER account."))
+		log_game("HELD PAYMENTS: [key_name(person)] received [total]m on account creation")
+	return total
+// TA EDIT END
 
 /datum/controller/subsystem/treasury/proc/get_max_fine_for(mob/living/target)
 	if(!target)
@@ -527,6 +562,7 @@ SUBSYSTEM_DEF(treasury)
 	write_off_poll_levy_receivable(poll_levy_owed[person] || 0, "Poll levy arrears written off (departed)")
 	poll_levy_owed -= person
 	poll_levy_grace_until -= person
+	pending_deposits -= person // TA EDIT
 	goldleech_debts -= person
 	goldleech_draw_until -= person
 	return TRUE

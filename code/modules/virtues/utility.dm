@@ -9,7 +9,7 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 	races = list(/datum/species/construct, /datum/species/dullahan, /datum/species/ooze) //TA EDIT
 	added_traits = list(TRAIT_NOBLE, TRAIT_EXPERT_HUNTER)
 	added_skills = list(list(/datum/skill/misc/reading, 1, 6))
-	added_stashed_items = list("Hefty Coinpurse" = /obj/item/storage/belt/rogue/pouch/coins/virtuepouch)
+	added_stashed_items = list("Hefty Coinpurse" = /obj/item/storage/belt/rogue/pouch/coins/virtuepouch, "Contract of Servitude" = /obj/item/servant_contract) // TA EDIT
 	choice_costs = list(0)
 	extra_choices = list(
 		"Gold Ring" = /obj/item/clothing/ring/gold/triumph,										//Golden Ring, Ornate
@@ -38,7 +38,7 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 		"Cerulite Circlet"	= /obj/item/clothing/head/roguetown/circlet/carvedgem/turq,
 		"Onyxa Circlet"	= /obj/item/clothing/head/roguetown/circlet/carvedgem/onyxa,
 		"Heartstone Circlet"	= /obj/item/clothing/head/roguetown/circlet/carvedgem/coral,
-		"Opal Circlet"	= /obj/item/clothing/head/roguetown/circlet/carvedgem/opal
+		"Opal Circlet"	= /obj/item/clothing/head/roguetown/circlet/carvedgem/opal // TA EDIT
 	)
 
 
