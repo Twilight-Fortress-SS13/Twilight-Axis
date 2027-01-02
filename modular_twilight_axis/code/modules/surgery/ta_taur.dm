@@ -70,6 +70,8 @@
 	return ..()
 
 /obj/item/enchantingkit/taur_armor_plate
+	replaces_item = TRUE
+	reject_artifacts = TRUE
 	name = "tauric plate armor morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It refits plate armor for a feline taur body."
 	target_items = list(
@@ -97,6 +99,8 @@
 	return ..()
 
 /obj/item/enchantingkit/taur_armor_gambeson
+	replaces_item = TRUE
+	reject_artifacts = TRUE
 	name = "tauric gambeson morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It refits a padded gambeson for a feline taur body."
 	target_items = list(
@@ -174,6 +178,8 @@
 	return ..()
 
 /obj/item/enchantingkit/taur_armor_hauberk
+	replaces_item = TRUE
+	reject_artifacts = TRUE
 	name = "tauric hauberk morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It refits a hauberk for a feline taur body."
 	target_items = list(

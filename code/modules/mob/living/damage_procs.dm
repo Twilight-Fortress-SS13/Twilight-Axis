@@ -16,6 +16,12 @@
 	if(signal_result & COMPONENT_DAMAGE_HANDLED)
 		return 0
 
+	// TA ADDITION START
+	var/second_signal_result = SEND_SIGNAL(src, COMSIG_MOB_APPLY_DAMGE_BLOCKED, damage, damagetype, def_zone, blocked)
+	if(second_signal_result & COMPONENT_DAMAGE_HANDLED_NOTBLOCKED)
+		return 0
+	// TA ADDITION END
+
 	var/hit_percent = 1
 	damage = max(damage-blocked,0)
 //	var/hit_percent = (100-blocked)/100
@@ -292,17 +298,6 @@
 	adjustBruteLoss(brute, FALSE) //zero as argument for no instant health update
 	adjustFireLoss(burn, FALSE)
 	adjustStaminaLoss(stamina, FALSE)
-	if(updating_health)
-		updatehealth()
-
-// heal MANY bodyparts, in random order, scaling from the damage. EXCLUSIVE FOR PSYDONITES.
-/mob/living/proc/heal_psydonite(brute = 0, burn = 0, stamina = 0, required_status, updating_health = TRUE)
-	brute += getBruteLoss() * 0.015
-	burn += getFireLoss() * 0.015
-	stamina += getStaminaLoss() * 0.015
-	adjustBruteLoss(-brute, FALSE)
-	adjustFireLoss(-burn, FALSE)
-	adjustStaminaLoss(-stamina, FALSE)
 	if(updating_health)
 		updatehealth()
 

@@ -329,7 +329,7 @@
 		voicecolor_override = tcolor
 	if(speaking && message)
 		playsound(loc, 'sound/vo/mobs/rat/rat_life.ogg', 100, TRUE, -1)
-		say(message, language = message_language)
+		say(message, language = message_language, sanitize = FALSE)
 	voicecolor_override = null
 
 /obj/structure/roguemachine/scomm/Hear(message, atom/movable/speaker, message_language, raw_message, radio_freq, list/spans, message_mode, original_message)
@@ -437,7 +437,7 @@
 		if(istype(S, /obj/structure/roguemachine/scomm))
 			var/obj/structure/roguemachine/scomm/station = S
 			if(station.speaking)
-				station.say(message, spans = list("info"))
+				station.say(message, spans = list("info"), sanitize = FALSE)
 			continue
 		if(istype(S, /obj/item/scomstone))
 			var/obj/item/scomstone/stone = S

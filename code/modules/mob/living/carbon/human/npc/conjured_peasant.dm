@@ -1,9 +1,9 @@
 /mob/living/carbon/human/species/human/northern/conjured_peasant
+	MAP_LABEL("CONJ - PEAS")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/melee
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_NEUTRAL)
-	dodgetime = 25
 	var/loadout = "pitchfork"
 	var/datum/weakref/summoner_ref
 

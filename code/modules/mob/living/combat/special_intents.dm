@@ -288,7 +288,7 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 			wave = list()
 			affected_turfs[dtimer] = wave
 		var/turf/step = locate(origin.x + l[1] * xx + l[2] * xy, origin.y + l[1] * yx + l[2] * yy, origin.z)
-		if(step && !step.density)	//We try to avoid doing Specials in walls.
+		if(step && !step.density && !step.GetComponent(/datum/component/active_evade))	//We try to avoid doing Specials in walls.
 			wave += step
 
 ///More like manages gridS. Calls process on every made grid with the appropriate timer.
@@ -354,6 +354,11 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 			to_chat(howner, span_danger("I moved too far from my manoeuvre!"))
 			return
 	for(var/turf/T in turfs)
+		// Our Special landed in an active evade turf. The Special is denied in that tile.
+		var/datum/component/active_evade/AE = T.GetComponent(/datum/component/active_evade)
+		if(AE)
+			AE.denied_aoe()
+			continue
 		if(post_icon_state)
 			var/obj/effect/temp_visual/special_intent/fx = new (T, fade_delay)
 			fx.icon = _icon
@@ -373,6 +378,7 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 	var/cd_to_apply = cooldown
 	if(cd)
 		cd_to_apply = cd
+	cd_to_apply = howner.get_rclick_cd(cd_to_apply, apply_tempo = FALSE) //TA EDIT
 	if(override)
 		howner.remove_status_effect(/datum/status_effect/debuff/specialcd)
 		howner.apply_status_effect(/datum/status_effect/debuff/specialcd, cd_to_apply)
@@ -596,6 +602,40 @@ SPECIALS START HERE
 				apply_generic_weapon_damage(L, dam, "stab", hit_zone, bclass = BCLASS_STAB, full_pen = TRUE)	//Ignores armor, applies a stab wound with the weapon force.
 			L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 3 SECONDS)
 	..()
+
+// TA EDIT START
+/datum/special_intent/claw_rake
+	name = "Rending Rake"
+	desc = "Two-hit point-blank attack with significant delay. First does little damage and immobilize target if they are vulnurable, second does devastating hit. Does not penetrate any armor. Always targets the chest"
+	tile_coordinates = list(list(0,0), list(0,0, 1.5 SECONDS))
+	post_icon_state = "stab" // TA EDIT
+	sfx_post_delay = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg') // TA EDIT
+	delay = 1.2 SECONDS
+	cooldown = 30 SECONDS
+	stamcost = 25
+	var/hits_done = 0
+	var/self_immob_dur = 1.5 SECONDS
+
+/datum/special_intent/claw_rake/on_create()
+	. = ..()
+	hits_done = 0
+	howner.OffBalance(self_immob_dur)
+	howner.Immobilize(self_immob_dur)
+
+/datum/special_intent/claw_rake/apply_hit(turf/T)
+	hits_done++
+	for(var/mob/living/L in T)
+		if(L == howner)
+			continue
+		if(hits_done == 1)
+			if(L.has_status_effect(/datum/status_effect/debuff/vulnerable))
+				L.Immobilize(2 SECONDS)
+			if(L.mobility_flags & MOBILITY_STAND)
+				apply_generic_weapon_damage(L, 30, "slash", BODY_ZONE_CHEST, bclass = BCLASS_CUT)
+		else if(L.mobility_flags & MOBILITY_STAND)
+			apply_generic_weapon_damage(L, 150, "slash", BODY_ZONE_CHEST, bclass = BCLASS_CUT)
+	..()
+// TA EDIT END
 
 //Hard to hit, freezes you in place. Offbalances & slows the targets hit. If they're already offbalanced they get knocked down.
 /datum/special_intent/ground_smash

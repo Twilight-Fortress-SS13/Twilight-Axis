@@ -53,17 +53,19 @@
 		return TRUE
 	return FALSE
 
-/proc/ai_stowed_melee_in(obj/item/carried)
+/proc/ai_stowed_melee_in(obj/item/carried, skill)
 	var/datum/component/holster/holster = carried?.GetComponent(/datum/component/holster)
 	var/obj/item/weapon = holster ? holster.sheathed : carried
-	if(ai_is_melee_weapon(weapon) && !istype(weapon, /obj/item/rogueweapon/shield) && !istype(weapon, /obj/item/rogueweapon/scabbard))
-		return weapon
-	return null
+	if(!ai_is_melee_weapon(weapon) || istype(weapon, /obj/item/rogueweapon/shield) || istype(weapon, /obj/item/rogueweapon/scabbard))
+		return null
+	if(skill && weapon.associated_skill != skill)
+		return null
+	return weapon
 
-/proc/ai_find_stowed_weapon(mob/living/carbon/human/pawn)
-	var/static/list/stow_slots = list(SLOT_BELT_R, SLOT_BELT_L, SLOT_BACK_R, SLOT_BACK_L, SLOT_WRISTS, SLOT_SHOES, SLOT_BELT)
+/proc/ai_find_stowed_weapon(mob/living/carbon/human/pawn, skill)
+	var/static/list/stow_slots = list(SLOT_BELT_R, SLOT_BELT_L, SLOT_BACK_R, SLOT_BACK_L, SLOT_WRISTS, SLOT_SHOES, SLOT_RING, SLOT_BELT)
 	for(var/slot in stow_slots)
-		var/obj/item/weapon = ai_stowed_melee_in(pawn.get_item_by_slot(slot))
+		var/obj/item/weapon = ai_stowed_melee_in(pawn.get_item_by_slot(slot), skill)
 		if(weapon)
 			return weapon
 	for(var/slot in stow_slots)
@@ -71,12 +73,14 @@
 		if(!worn?.GetComponent(/datum/component/storage))
 			continue
 		for(var/obj/item/stored in worn.held_contents())
-			var/obj/item/weapon = ai_stowed_melee_in(stored)
+			var/obj/item/weapon = ai_stowed_melee_in(stored, skill)
 			if(weapon)
 				return weapon
 	return null
 
 /proc/ai_draw_stowed_weapon(mob/living/carbon/human/pawn, obj/item/weapon, active = TRUE)
+	if(npc_click_locked(pawn))
+		return FALSE
 	if(active ? pawn.get_active_held_item() : pawn.get_inactive_held_item())
 		return FALSE
 	var/obj/item/container = isitem(weapon.loc) ? weapon.loc : null
@@ -104,6 +108,9 @@
 		return TRUE
 	var/datum/status_effect/buff/arcyne_momentum/momentum = pawn.has_status_effect(/datum/status_effect/buff/arcyne_momentum)
 	return momentum?.chant == "unarmed"
+
+/proc/ai_npc_draws_unarmed_weapons(mob/living/carbon/human/pawn)
+	return ai_npc_fights_unarmed(pawn) && !HAS_TRAIT(pawn, TRAIT_WEAPONLESS)
 
 /datum/ai_planning_subtree/find_weapon/SelectBehaviors(datum/ai_controller/controller, seconds_per_tick)
 	. = ..()

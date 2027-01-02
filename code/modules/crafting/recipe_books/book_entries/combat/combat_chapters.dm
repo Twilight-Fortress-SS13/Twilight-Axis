@@ -362,7 +362,7 @@
 		<ul>
 			<li><b>MIN.STR</b>: Minimum Strength needed to wield the weapon effectively. Halved on every weapon when wielded. To be changed later.</li>
 			<li><b>FORCE / WIELDED FORCE</b>: How hard the weapon strikes one handed and wielded, shown as a word, with the underlying figure available by clicking the (?) beside it. Strength moves it by [round(STRENGTH_MULT * 100)]% per point away from 10, dropping to [round(STRENGTH_CAPPEDMULT * 100)]% per point once you are at [STRENGTH_SOFTCAP] or above.</li>
-			<li><b>BALANCE</b>: A SWIFT balanced weapon has an easier time targeting harder to hit zones and reduce parry chance based on speed differences - capped at [SWIFTCAP_PRECISE]% against precise zones, [SWIFTCAP_LIMBS]% against large limbs, and only [SWIFTCAP_CHEST]% against the chest. A HEAVY balanced weapon is easier to dodge and inflict stamina damage on other parry-ers, at [abs(STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL)] per level of strength difference.</li>
+			<li><b>BALANCE</b>: A SWIFT balanced weapon has an easier time targeting harder to hit zones and reduce parry chance based on speed differences - capped at [SWIFTCAP_PRECISE]% against precise zones, [SWIFTCAP_LIMBS]% against large limbs, and only [SWIFTCAP_CHEST]% against the chest. A HEAVY balanced weapon instead chews the enemy's weapon when they parry you: each of your STR points above 10 damages their weapon's integrity by 0.30% (up to 1.5% at STR 15) and its sharpness by 70% of that. A NORMAL balanced weapon instead reduces the cooldown of bait, feint, defend and special by 30% and lowers the extra stamina swift and strong attacks cost from 10 to 7.</li><!--TA EDIT-->
 			<li><b>LENGTH</b>: The length of the weapon, which determines what body parts it can strike. SHORT weapons aim better, at +[ACC_SHORT_WEAPON_BONUS]. LONG weapons can reach the chest and down from the ground, whereas GREAT weapons can reach anywhere even if you are on the ground.</li>
 			<li><b>TWO-HANDED</b>: Whether it can be two-handed (Click on the weapon to grip it, or press the Q / E while it is in your left / right hand respectively while the other hand is empty).</li>
 			<li><b>DEFENSE</b>: The baseline parry abilities of the weapon. Higher is better - each point is worth [PARRY_PER_WDEF_POINT]% parry chance, and the figure shifts by [PARRY_PER_SKILL_LEVEL]% per level of skill difference between you and your attacker. A lot of weapons that are wieldable have more force and defense when wielded.</li>
@@ -541,9 +541,39 @@
 		</div>
 	"}
 
+/datum/book_entry/combat/juke
+	name = "15. Juke"
+
+/datum/book_entry/combat/juke/inner_book_html(mob/user)
+	return {"
+		<div>
+
+		<p>Juke is used by right clicking while in Swift Stance. It costs ENERGY (blue) rather than STAMINA (green). The amount scales with the total energy.</p>
+
+		<p>Juke has different results depending on the user's proficiencies. Anyone will always dash a step backwards and gain a boost to STAMINA (green) regeneration.</p>
+
+		<p>A user who is a dodge expert and meets all of the requirements for dodging will move freely in the direction they're facing (towards the cursor). This step is swift and can slip right past other creatures.</p>
+
+		<p>A user who is an Expert in their held weapon (or unarmed if holding nothing) will leave behind two marked Higher Guard tiles after their juke, where the user's defense is focused to a greater degree. These are the tile they moved from and the tile they moved to.</p>
+
+		<p>Those marked tiles can be freely moved between each other by the owner of them, but moving from a neutral tile to a Higher Guard marked tile will halve its duration.</p>
+
+		<p>Higher Guard tiles will mark anyone that isn't the owner stepping on them as Vulnerable, and anyone Vulnerable as Exposed. Anyone trying to sprint or leap over them will be knocked down and exposed.</p>
+
+		<p>Reach weapons cannot pass through Higher Guard tiles. Thrown projectiles cannot pass Higher Guard tiles, bouncing off of them as if it was a wall.</p>
+
+		<p>Striking a Higher Guard tile will consume some STAMINA (green), but effectively neutralize the effect.</p>
+
+		<p>Area of Effect spells and Specials cannot target Higher Guard tiles regardless of affiliation. A Special will never be able to strike a Higher Guard tile.</p>
+
+		<p>The Higher Guard tiles expire when the owner is no longer adjacent to them, or after roughly 10 seconds.</p>
+
+		</div>
+	"}
+
 
 /datum/book_entry/combat/ranged
-	name = "15. Ranged Weapons"
+	name = "16. Ranged Weapons"
 
 /datum/book_entry/combat/ranged/inner_book_html(mob/user)
 	return {"
@@ -583,7 +613,7 @@
 
 
 /datum/book_entry/combat/archetypes
-	name = "16. Character Archetypes"
+	name = "17. Character Archetypes"
 
 /datum/book_entry/combat/archetypes/inner_book_html(mob/user)
 	return {"
@@ -670,7 +700,7 @@
 
 
 /datum/book_entry/combat/revival
-	name = "17. Death, Deadite & Revival"
+	name = "18. Death, Deadite & Revival"
 
 /datum/book_entry/combat/revival/inner_book_html(mob/user)
 	return {"
@@ -708,7 +738,7 @@
 
 
 /datum/book_entry/combat/misc
-	name = "18. Misc. Tips"
+	name = "19. Misc. Tips"
 
 /datum/book_entry/combat/misc/inner_book_html(mob/user)
 	return {"
@@ -724,7 +754,7 @@
 
 
 /datum/book_entry/combat/looting
-	name = "19. Looting, Contracts & Scrapping"
+	name = "20. Looting, Contracts & Scrapping"
 
 /datum/book_entry/combat/looting/inner_book_html(mob/user)
 	return {"
@@ -748,7 +778,7 @@
 
 
 /datum/book_entry/combat/hunting
-	name = "20. Hunting"
+	name = "21. Hunting"
 
 /datum/book_entry/combat/hunting/inner_book_html(mob/user)
 	return {"

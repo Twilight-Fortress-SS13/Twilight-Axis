@@ -29,11 +29,19 @@
 		/obj/item/needle,
 	))
 	var/mob/living/outlaw = parent
-	if(ishuman(outlaw))
-		stow_needle(outlaw)
 	for(var/obj/item/supply in outlaw.GetAllContents(/obj/item))
 		if(is_type_in_typecache(supply, supply_types))
 			supply.AddComponent(/datum/component/notorious_supply, outlaw)
+
+/datum/component/notorious_combatant/proc/bind_taken_over_gear()
+	var/mob/living/outlaw = parent
+	if(QDELETED(outlaw))
+		return
+	var/datum/component/contract_spawn/contract = outlaw.GetComponent(/datum/component/contract_spawn)
+	contract?.mark_gear()
+	if(ishuman(outlaw))
+		stow_needle(outlaw)
+	bind_supplies()
 
 /datum/component/notorious_combatant/proc/stow_needle(mob/living/carbon/human/outlaw)
 	if(length(outlaw.GetAllContents(/obj/item/needle)))
@@ -58,7 +66,7 @@
 	UnregisterSignal(parent, COMSIG_LIVING_DEATH)
 
 /datum/component/notorious_combatant/proc/take_control(mob/dead/chosen)
-	var/mob/living/carbon/human/outlaw = parent
+	var/mob/living/outlaw = parent
 	if(istype(chosen, /mob/dead/new_player))
 		var/mob/dead/new_player/N = chosen
 		N.close_spawn_windows()
@@ -66,13 +74,14 @@
 	outlaw.set_cmode(FALSE)
 	outlaw.key = chosen.key
 	taken_over = TRUE
+	addtimer(CALLBACK(src, PROC_REF(bind_taken_over_gear)), CONTRACT_GEAR_MARK_DELAY)
 	record_notorious_play(outlaw.ckey)
 	outlaw.stop_sound_channel(CHANNEL_LOBBYMUSIC)
 	if(outlaw.client && outlaw.ai_controller)
 		QDEL_NULL(outlaw.ai_controller)
 	if(quest.faction?.cmode_music)
 		outlaw.cmode_music = quest.faction.cmode_music
-	outlaw.set_cmode(TRUE)
+	outlaw.set_cmode(!quest.parley_active)
 	if(lieutenant)
 		combatant_name = outlaw.real_name
 	else if(quest.blood_marques_played)
@@ -82,7 +91,12 @@
 	// Prevent the mob from getting instaambushed
 	outlaw.ambushable = FALSE
 	REMOVE_TRAIT(outlaw, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
-	ADD_TRAIT(outlaw, TRAIT_TEMPO, TRAIT_GENERIC)
+	REMOVE_TRAIT(outlaw, TRAIT_LEECHIMMUNE, null)
+	if(ishuman(outlaw))
+		var/mob/living/carbon/human/human_outlaw = outlaw
+		var/datum/advclass/worn_class = human_outlaw.get_advclass_datum()
+		if(!worn_class || worn_class.tempo_capable)
+			ADD_TRAIT(human_outlaw, TRAIT_TEMPO, TRAIT_GENERIC)
 	outlaw.adjust_skillrank(/datum/skill/misc/tracking, 6, TRUE) //You should be able to hunt your hunters back!
 	outlaw.adjust_skillrank(/datum/skill/misc/climbing, 4, TRUE)
 	outlaw.adjust_skillrank(/datum/skill/misc/swimming, 4, TRUE)
@@ -96,7 +110,10 @@
 	else
 		to_chat(outlaw, span_danger("You are [combatant_name]. Someone signed a contract for your head and the bounty hunters are on their way."))
 	to_chat(outlaw, span_danger("You can leave this ground for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE] Fight them [DisplayTimeText(timeleft(quest.hunt_timer_id), 1)] to earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH. Success or failure does not matter, only that you have fought in glorious combat."))
-	to_chat(outlaw, span_boldnotice("You may kill them. Do not remove them from the round. Follow escalation rules. You may join any fight your gang has already started."))
+	to_chat(outlaw, span_boldnotice("You may kill them. Do not remove them from the round. Follow escalation rules. You may join any fight your allies have already started."))
+	if(quest.parley_active)
+		outlaw.grant_escalate(CALLBACK(quest, TYPE_PROC_REF(/datum/quest/kill/notorious_bounty, end_parley)))
+		to_chat(outlaw, span_boldnotice("Your allies will not attack the bounty hunters until either side strikes, you use ESCALATE, or [DisplayTimeText(NOTORIOUS_BOUNTY_PARLEY_TIME)] pass after you meet. Talking will not end the contract. Fight to the death!"))
 	to_chat(outlaw, span_boldnotice("The bounty hunters are marked. [quest.describe_hunting_party()]"))
 	var/list/allies = list()
 	for(var/datum/component/notorious_combatant/other as anything in quest.get_combatants())
@@ -104,12 +121,15 @@
 			allies += other.combatant_name
 	if(length(allies))
 		to_chat(outlaw, span_boldnotice("[english_list(allies)] fight[length(allies) == 1 ? "s" : ""] beside you."))
-	to_chat(outlaw, span_notice("Nearly all Notorious Contract target starts with a whetstone, a needle, a single alchemical vial and a waterskin. Somewhere on them. Make use of them."))
+	if(isanimal(outlaw))
+		to_chat(outlaw, span_notice("You carry no supplies. Use Mend Wounds to close your wounds and heal between fights."))
+	else
+		to_chat(outlaw, span_notice("Nearly all Notorious or Infamous Contract target starts with a whetstone, a needle, a single alchemical vial and a waterskin. Somewhere on them. Make use of them."))
 	if(length(quest.rolled_crimes))
 		var/list/accusations = list()
 		for(var/crime in quest.rolled_crimes)
 			accusations += "- [capitalize(crime)]"
-		to_chat(outlaw, "[span_boldnotice("You stand accused of:")]<br>[span_notice(jointext(accusations, "<br>"))]")
+		to_chat(outlaw, "[span_boldnotice(isanimal(outlaw) ? "They say you have:" : "You stand accused of:")]<br>[span_notice(jointext(accusations, "<br>"))]")
 
 /datum/component/notorious_combatant/proc/free_from_grabs_and_stuns()
 	var/mob/living/outlaw = parent
@@ -145,7 +165,7 @@
 	quest.whisper_hunter_location(outlaw)
 	if(outlaw.client.inactivity >= NOTORIOUS_BOUNTY_HUNT_TICK)
 		return
-	if(quest.hunter_in_range(outlaw))
+	if(!quest.parley_active && quest.hunter_in_range(outlaw))
 		engaged_ticks++
 
 /datum/component/notorious_combatant/proc/on_death(datum/source, gibbed)
@@ -210,18 +230,24 @@
 	paid = TRUE
 	var/turf/outlaw_turf = get_turf(outlaw)
 	var/fell = outlaw.stat == DEAD
+	var/outcome
 	if(fell)
+		outcome = "fought and died in"
 		to_chat(outlaw, span_danger("<b>You fought them and fell in glorious battle. You earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else if(quest.complete)
+		outcome = "slipped away after losing"
 		to_chat(outlaw, span_danger("<b>The [quest.quarry_noun]s are dead, but you slip away and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else if(quest.party_wiped)
+		outcome = "wiped the hunting party in"
 		to_chat(outlaw, span_danger("<b>You are victorious, the bounty hunters are dead or maimed. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else if(quest.party_fled)
+		outcome = "saw the hunting party flee in"
 		to_chat(outlaw, span_danger("<b>The bounty hunters have fled. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else
+		outcome = "outlasted"
 		to_chat(outlaw, span_danger("<b>The bounty hunters fail to end you in time. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	outlaw.adjust_triumphs(NOTORIOUS_BOUNTY_TRIUMPH, TRUE, fell ? "notorious bounty: fought and died" : "notorious bounty: survived the bounty hunters")
-	message_admins("[key_name_admin(outlaw)] [fell ? "fought and died in" : (quest.party_wiped ? "wiped the hunting party in" : (quest.party_fled ? "saw the hunting party flee in" : "outlasted"))] notorious bounty '[combatant_name]' at [ADMIN_COORDJMP(outlaw_turf)] ([quest.region]).")
+	message_admins("[key_name_admin(outlaw)] [outcome] notorious bounty '[combatant_name]' at [ADMIN_COORDJMP(outlaw_turf)] ([quest.region]).")
 	return TRUE
 
 /datum/component/notorious_combatant/proc/refresh_marks()

@@ -23,6 +23,15 @@
 					/obj/item/explosive/fused/bottle
 				)
 
+/datum/supply_pack/rogue/medical_utility_wretch/goldleech
+	name = "Goldleech III Pack"
+	cost = 30
+	contains = list(
+					/obj/item/goldleech,
+					/obj/item/goldleech,
+					/obj/item/goldleech
+				)
+
 /datum/supply_pack/rogue/medical_utility_wretch/lockpicks
 	name = "Ring of Lockpicks, III"
 	cost = 15 //Cheaper, because Matthiosian miracles exist
@@ -42,6 +51,21 @@
 	name =	"Grappling Hook"
 	cost =	200 //Still extremely expensive compared to artificer but considering you need a virtue/soft antagonist to lead you here. IDC anymore.
 	contains = list(/obj/item/grapplinghook)
+
+/datum/supply_pack/rogue/medical_utility_wretch/replica_red_ring
+	name = "Replica Red Ring"
+	cost = REPLICA_GLOW_RING_COST
+	contains = list(/obj/item/clothing/ring/glow/replica/red)
+
+/datum/supply_pack/rogue/medical_utility_wretch/replica_blue_ring
+	name = "Replica Blue Ring"
+	cost = REPLICA_GLOW_RING_COST
+	contains = list(/obj/item/clothing/ring/glow/replica/blue)
+
+/datum/supply_pack/rogue/medical_utility_wretch/replica_green_ring
+	name = "Replica Green Ring"
+	cost = REPLICA_GLOW_RING_COST
+	contains = list(/obj/item/clothing/ring/glow/replica/green)
 
 //Technically medical but this bloats up the category less (artificer is still tenfold cheaper for these)
 

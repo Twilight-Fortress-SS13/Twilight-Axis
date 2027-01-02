@@ -15,11 +15,15 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 
 	/mob/living/carbon/human/species/human/northern/highwayman = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/bog_deserters = FACTION_BANDITS,
+	/mob/living/carbon/human/species/human/northern/deserter = FACTION_BANDITS,
+	/mob/living/carbon/human/species/elf/wood/grovewalker = FACTION_BANDITS,
+	/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/outlaw_tank = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/outlaw_ranger = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/outlaw_duelist = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/outlaw_thespian = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/outlaw_paladin = FACTION_BANDITS,
+	/mob/living/carbon/human/species/human/northern/outlaw_battlemaster = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/thief = FACTION_THIEVES,
 	/mob/living/carbon/human/species/human/northern/bum = FACTION_BUMS,
 	/mob/living/carbon/human/species/human/northern/border_reiver = FACTION_REIVER,
@@ -27,6 +31,8 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/simple_animal/hostile/rogue/border_reiver_crossbow = FACTION_REIVER,
 	/mob/living/carbon/human/species/human/northern/searaider = FACTION_GRONNMEN,
 	/mob/living/carbon/human/species/human/northern/militia = FACTION_STATION,
+	/mob/living/carbon/human/species/human/northern/manatarms = FACTION_STATION,
+	/mob/living/carbon/human/species/human/northern/knight = FACTION_STATION,
 
 	/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter = FACTION_MADMEN,
 	/mob/living/carbon/human/species/human/northern/deranged_knight = FACTION_MADMEN,
@@ -41,7 +47,8 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/simple_animal/hostile/retaliate/rogue/elemental = FACTION_ELEMENTAL,
 	/mob/living/simple_animal/hostile/retaliate/rogue/primordial = FACTION_PRIMORDIAL,
 	/mob/living/simple_animal/hostile/rogue/dreamfiend = FACTION_DREAM,
-	/mob/living/simple_animal/hostile/rogue/deepone = FACTION_DEEPONE,
+	/mob/living/carbon/human/species/deepone = FACTION_DEEPONE,
+	/mob/living/simple_animal/hostile/rogue/depth_hound = FACTION_DEEPONE,
 	/mob/living/simple_animal/hostile/retaliate/rogue/troll = FACTION_TROLLS,
 	/mob/living/simple_animal/hostile/retaliate/rogue/mimic = FACTION_MIMIC,
 
@@ -51,6 +58,7 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/simple_animal/hostile/retaliate/rogue/spider = FACTION_SPIDERS,
 
 	/mob/living/simple_animal/hostile/retaliate/rogue/saiga = FACTION_SAIGA,
+	/mob/living/simple_animal/hostile/retaliate/rogue/camel = FACTION_SAIGA,
 	/mob/living/simple_animal/hostile/retaliate/rogue/boar = FACTION_BOARS,
 	/mob/living/simple_animal/hostile/retaliate/rogue/swine = FACTION_BOARS,
 	/mob/living/simple_animal/hostile/retaliate/rogue/wolf = FACTION_WOLFS,

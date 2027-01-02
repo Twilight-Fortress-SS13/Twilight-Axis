@@ -129,8 +129,8 @@
 	message_muffled = "издает приглушенное стрекотание!"
 
 /datum/emote/living/flutter
-	key_third_person = "трепещет!"
-	message = "трепещет!"
+	key_third_person = "трепещет крыльями!"
+	message = "трепещет крыльями!"
 
 /datum/emote/living/yip
 	key_third_person = "тявкает!"
@@ -156,6 +156,18 @@
 	key_third_person = "топает!"
 	message = "топает!"
 
+/datum/emote/living/emote_construct_tick
+	key_third_person = "тикает"
+	message = "издаёт механическое тиканье."
+
+/datum/emote/living/emote_construct_creak
+	key_third_person = "скрипит"
+	message = "скрипит."
+
+/datum/emote/living/emote_construct_spark
+	key_third_person = "искрит"
+	message = "вздрагивает и испускает маленькую искру арканы."
+
 /datum/emote/living/cackle/venardine
 	name = "Хохотать по-лисьи"
 	key = "venard_cackle"
@@ -168,3 +180,79 @@
 		return
 
 	emote(/datum/emote/living/cackle/venardine::key, intentional = TRUE, animal = TRUE)
+
+/datum/emote/living/squish
+	key = "squish"
+	key_third_person = "хлюпает слизью!"
+	message = "хлюпает слизью!"
+	emote_type = EMOTE_AUDIBLE | EMOTE_VISIBLE
+	message_muffled = "издает приглушенное хлюпанье!"
+	vary = TRUE
+	show_runechat = TRUE
+	is_animal = TRUE
+
+/mob/living/carbon/human/proc/emote_squish()
+	set name = TA_EMOTE_NAME_EMOTE_SQUISH
+	set category = "Emotes.Wildtongue"
+	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
+	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue/ooze))
+		to_chat(src, span_warning("Your tongue doesn't do that"))
+		return
+	emote("squish", intentional = TRUE, animal = TRUE)
+
+/datum/emote/living/bubbling
+	key = "bubbling"
+	key_third_person = "булькает!"
+	message = "булькает!"
+	emote_type = EMOTE_AUDIBLE | EMOTE_VISIBLE
+	message_muffled = "издает приглушенное хлюпанье!"
+	vary = TRUE
+	show_runechat = TRUE
+	is_animal = TRUE
+
+/mob/living/carbon/human/proc/emote_bubbling()
+	set name = TA_EMOTE_NAME_EMOTE_BUBBLE
+	set category = "Emotes.Wildtongue"
+	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
+	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue/ooze))
+		to_chat(src, span_warning("Your tongue doesn't do that"))
+		return
+	emote("bubbling", intentional = TRUE, animal = TRUE)
+
+/datum/emote/living/mhappy
+	key = "mhappy"
+	key_third_person = "издает радостный писк!"
+	message = "издает радостный писк!"
+	emote_type = EMOTE_AUDIBLE | EMOTE_VISIBLE
+	message_muffled = "издает приглушенный писк!"
+	vary = TRUE
+	show_runechat = TRUE
+	is_animal = TRUE
+
+/mob/living/carbon/human/proc/emote_mhappy()
+	set name = TA_EMOTE_NAME_EMOTE_MHAPPY
+	set category = "Emotes.Wildtongue"
+	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
+	if(!istype(tongue, /obj/item/organ/tongue/moth))
+		to_chat(src, span_warning("Your tongue doesn't do that"))
+		return
+	emote("mhappy", intentional = TRUE, animal = TRUE)
+
+/datum/emote/living/msaddly
+	key = "msaddly"
+	key_third_person = "издает жалобный писк!"
+	message = "издает жалобный писк!"
+	emote_type = EMOTE_AUDIBLE | EMOTE_VISIBLE
+	message_muffled = "издает приглушенный писк!"
+	vary = TRUE
+	show_runechat = TRUE
+	is_animal = TRUE
+
+/mob/living/carbon/human/proc/emote_msaddly()
+	set name = TA_EMOTE_NAME_EMOTE_MSADDLY
+	set category = "Emotes.Wildtongue"
+	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
+	if(!istype(tongue, /obj/item/organ/tongue/moth))
+		to_chat(src, span_warning("Your tongue doesn't do that"))
+		return
+	emote("msaddly", intentional = TRUE, animal = TRUE)

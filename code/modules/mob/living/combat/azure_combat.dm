@@ -144,7 +144,8 @@
 	//Weapon checks.
 	var/lengthdiff = IM?.wlength - IU?.wlength //The longer the weapon the better.
 	var/wieldeddiff = IM?.wielded - IU?.wielded //If ours is wielded but theirs is not.
-	var/weightdiff = (IM?.wbalance < IU?.wbalance) //If our weapon is heavy-balanced and theirs is not.
+	// TA EDIT - ORIGINAL: var/weightdiff = (IM?.wbalance < IU?.wbalance) //If our weapon is heavy-balanced and theirs is not.
+	var/weightdiff = IU?.wbalance - IM?.wbalance // TA EDIT - Lower wbalance means a heavier weapon.
 	var/wildcard = pick(-1,0,1)
 
 	var/list/wepdiffs = list(lengthdiff, wieldeddiff, weightdiff)
@@ -176,9 +177,9 @@
 	else if(wildcard < 0 )
 		prob_opp += 10
 
-	//Small bonus to the first one to strike in a Clash.
+	// TA EDIT: HU struck first, so they get the bonus to disarm src.
 	var/initiator_bonus = rand(5, 10)
-	prob_us += initiator_bonus
+	prob_opp += initiator_bonus // TA EDIT
 
 	if(has_duelist_ring() && HU.has_duelist_ring())
 		prob_us = max(prob_us, prob_opp)
@@ -196,7 +197,7 @@
 	S.set_up(1, 1, front)
 	S.start()
 	var/success
-	if(prob(prob_us))
+	if(prob(prob_opp)) // TA EDIT
 		HU.play_overhead_indicator('icons/mob/overhead_effects.dmi', "clashtwo", 1 SECONDS, OBJ_LAYER, soundin = 'sound/combat/clash_disarm_us.ogg', y_offset = 24)
 		if(IM)
 			disarmed(IM)
@@ -205,7 +206,7 @@
 			apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
 		apply_slowdown(9 SECONDS)
 		success = TRUE
-	if(prob(prob_opp))
+	if(prob(prob_us)) // TA EDIT
 		if(IU)
 			HU.disarmed(IU)
 		else
@@ -236,13 +237,52 @@
 	throw_item(target_turf, FALSE)
 	apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
 
-/mob/living/carbon/human/proc/try_guard()
-	if(stat || !(mobility_flags & MOBILITY_STAND) || !(mobility_flags & MOBILITY_MOVE))
+/mob/living/simple_animal/proc/guard_riposte(mob/living/attacker, obj/item/weapon)
+	if(attacker == src)
+		bad_guard(span_warning("I hit myself."))
+		return
+	SEND_SIGNAL(attacker, COMSIG_LIVING_RIPOSTED, src)
+	if(weapon)
+		if(weapon.max_blade_int)
+			weapon.remove_bintegrity((weapon.blade_int * RIPOSTE_SHARPNESS_FACTOR), attacker)
+		else
+			var/integdam = max((weapon.max_integrity / RIPOSTE_INTEG_DIVISOR), (INTEG_PARRY_DECAY_NOSHARP * 5))
+			if(weapon.blade_dulling == DULLING_SHAFT_CONJURED)
+				integdam *= 2
+			weapon.take_damage(integdam, BRUTE, "blunt")
+	visible_message(span_suicide("[src] ripostes [attacker]!"))
+	playsound(src, 'sound/combat/clash_struck.ogg', 100)
+	attacker.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
+	attacker.apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
+	if(attacker.mind)
+		attacker.dodgetime = clamp(attacker.dodgetime + 5, 0, CLICK_CD_HEAVY)
+	dodgetime = clamp(dodgetime - 5, 0, CLICK_CD_DODGE)
+	attacker.apply_slowdown(5 SECONDS)
+	to_chat(src, span_notice("[capitalize(attacker.p_theyre())] exposed!"))
+	remove_status_effect(/datum/status_effect/buff/clash)
+	apply_status_effect(/datum/status_effect/buff/adrenaline_rush/melee)
+	if(ishuman(attacker))
+		var/mob/living/carbon/human/human_attacker = attacker
+		human_attacker.reset_desert_rider_momentum_tier()
+
+/mob/living/proc/can_guard_unarmed()
+	return get_skill_level(/datum/skill/combat/unarmed) >= 3
+
+/mob/living/simple_animal/can_guard_unarmed()
+	return TRUE
+
+/mob/living/simple_animal/try_guard()
+	if(swinging)
 		return FALSE
-	if(has_status_effect(/datum/status_effect/buff/clash) || has_status_effect(/datum/status_effect/debuff/clashcd) || has_status_effect(/datum/status_effect/buff/clash/limbguard) || has_status_effect(/datum/status_effect/buff/ta_serpents_bind)) // TA EDIT
+	return ..()
+
+/mob/living/proc/try_guard()
+	if(stat || !(mobility_flags & MOBILITY_STAND) || !(mobility_flags & MOBILITY_MOVE)) // TA EDIT START
+		return FALSE
+	if(has_status_effect(/datum/status_effect/buff/clash) || has_status_effect(/datum/status_effect/debuff/clashcd) || has_status_effect(/datum/status_effect/buff/clash/limbguard) || has_status_effect(/datum/status_effect/buff/ta_serpents_bind)) // TA EDIT END
 		return FALSE
 	if(!get_active_held_item())
-		if(get_skill_level(/datum/skill/combat/unarmed) < 3)
+		if(!can_guard_unarmed())
 			to_chat(src, span_warning("I'm not skilled enough in the art of unarmed combat to guard without a weapon!"))
 			return FALSE
 	if(r_grab || l_grab || length(grabbedby))
@@ -270,14 +310,15 @@
 	return TRUE
 
 ///Proc that cancels Riposte with a small stamina penalty, unless it's an extreme case.
-/mob/living/carbon/human/proc/bad_guard(msg, cheesy = FALSE, custom_value)
+/mob/living/proc/bad_guard(msg, cheesy = FALSE, custom_value)
 	stamina_add(((max_stamina * (custom_value ? custom_value : BAD_GUARD_FATIGUE_DRAIN)) / 100))
 	if(cheesy)	//We tried to hit someone with Riposte (Not Limb Guard) up. Unfortunately this must be super punishing to prevent cheese.
 		energy_add(-((max_energy * (custom_value ? custom_value : BAD_GUARD_FATIGUE_DRAIN)) / 100))
 		Immobilize(2 SECONDS)
 	if(msg)
 		to_chat(src, msg)
-		emote("strain", forced = TRUE)
+		if(ishuman(src))
+			emote("strain", forced = TRUE)
 	remove_status_effect(/datum/status_effect/buff/clash)
 	remove_status_effect(/datum/status_effect/buff/clash/limbguard)
 
@@ -552,7 +593,36 @@
 				return FALSE
 			else
 				return TRUE
+		// Whether marked tiles slow us.
+		if(TEMPO_MARK_SLOW)
+			if(has_status_effect(/datum/status_effect/buff/tempo_one))
+				return TRUE
+			if(has_status_effect(/datum/status_effect/buff/tempo_two))
+				return FALSE
+			if(has_status_effect(/datum/status_effect/buff/tempo_three))
+				return FALSE
+			else
+				return TRUE
+		// Whether marked tiles do anything at all if stepped on.
+		if(TEMPO_MARK_EFFECT)
+			if(has_status_effect(/datum/status_effect/buff/tempo_one))
+				return TRUE
+			if(has_status_effect(/datum/status_effect/buff/tempo_two))
+				return TRUE
+			if(has_status_effect(/datum/status_effect/buff/tempo_three))
+				return FALSE
+			else
+				return TRUE
 
+//TA EDIT START
+/mob/living/proc/get_rclick_cd(base_cd, apply_tempo = TRUE)
+	var/newcd = base_cd
+	if(apply_tempo)
+		newcd -= get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS)
+	if(holding_normal_balance())
+		newcd *= 0.7
+	return newcd
+// TA EDIT END
 
 /// A defensive boon from matching subzones.
 /mob/living/carbon/human/proc/try_bind(obj/item/used_weapon, mob/living/user, vuln_exception = FALSE)	//user is the attacker in this context

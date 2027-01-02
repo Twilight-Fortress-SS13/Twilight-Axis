@@ -202,6 +202,8 @@
 	if(istype(user.rmb_intent, /datum/rmb_intent/swift))
 		if(user.used_intent.clickcd > CLICK_CD_INTENTCAP)	//If we're on Swift and our intent is not already at the cap by default, we consume extra stamina.
 			rmb_stam_penalty = EXTRA_STAMDRAIN_SWIFSTRONG
+	if(rmb_stam_penalty && user.holding_normal_balance())
+		rmb_stam_penalty *= 0.7 //TA EDIT
 	// Release drain on attacks besides unarmed attacks/grabs is 1, so it'll just be whatever the penalty is + 1.
 	// Unarmed attacks are the only ones right now that have differing releasedrain, see unarmed attacks for their calc.
 	user.stamina_add(user.used_intent.releasedrain + rmb_stam_penalty)
@@ -242,6 +244,7 @@
 
 	SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_SUCCESS, M, user)
 	SEND_SIGNAL(M, COMSIG_ITEM_ATTACKED_SUCCESS, src, user)
+	SEND_SIGNAL(user, COMSIG_MOB_ITEM_ATTACK_SUCCESS, M, user, src)
 	if(M.attacked_by(src, user))
 		M.on_hit_as_pacifist(user)
 
@@ -363,7 +366,7 @@
 			strmod += strcappedmod
 		else
 			strmod = ((used_str - 10) * STRENGTH_MULT)
-		if(dullness_ratio && I.sharpness != IS_BLUNT)
+		if(!isnull(dullness_ratio)) // TA EDIT: A fully dulled blade still loses its strength bonus.
 			if(dullness_ratio <= SHARPNESS_TIER1_FLOOR)
 				strmod = 0
 			else if(dullness_ratio < SHARPNESS_TIER1_THRESHOLD)
@@ -489,7 +492,7 @@
 		newforce *= 0.5
 	newforce = round(newforce,1)
 	newforce = max(newforce, 1)
-	if(dullness_ratio && I.sharpness != IS_BLUNT)
+	if(!isnull(dullness_ratio)) // TA EDIT: Apply the base damage penalty even at 0% sharpness.
 		if(dullness_ratio < SHARPNESS_TIER2_THRESHOLD)
 			var/lerpratio = LERP(0, SHARPNESS_TIER2_THRESHOLD, (dullness_ratio / SHARPNESS_TIER2_THRESHOLD))	//Yes, it's meant to LERP between 0 and 0.x using ratio / tier2. The damage falls off a cliff. Intended!
 			if(prob(33))
@@ -505,6 +508,10 @@
 	newforce = CLAMP(newforce, user.used_intent.min_intent_damage, user.used_intent.max_intent_damage)
 
 	return newforce
+
+// TA EDIT: A proxy strike can have its own wording without changing the wielder's intent.
+/obj/item/proc/get_melee_attack_verb(datum/intent/attack_intent, passive = FALSE)
+	return pick(attack_intent.attack_verb)
 
 /obj/attacked_by(obj/item/I, mob/living/user)
 	user.changeNext_move(CLICK_CD_INTENTCAP)
@@ -546,8 +553,7 @@
 	if(user.used_intent.no_attack)
 		return 0
 	log_combat(user, src, "attacked", I)
-	var/verbu = "hits"
-	verbu = pick(user.used_intent.attack_verb)
+	var/verbu = I.get_melee_attack_verb(user.used_intent)
 	if(newforce > 1)
 		if(user.stamina_add(5))
 			user.visible_message(span_danger("[user] [verbu] [src] with [I]!"))
@@ -591,6 +597,9 @@
 		throw_at(target_turf, dist, 12, user, FALSE)
 
 /turf/proc/attacked_by(obj/item/I, mob/living/user, multiplier)
+	if(density && (turf_flags & TURF_UNBREAKABLE))
+		to_chat(user, span_warning("This wall seems unbreakable.."))
+		return 0
 	var/newforce = get_complex_damage(I, user, blade_dulling)
 	if(!newforce)
 
@@ -602,8 +611,7 @@
 		return 0
 	user.changeNext_move(CLICK_CD_INTENTCAP)
 	log_combat(user, src, "attacked", I)
-	var/verbu = "hits"
-	verbu = pick(user.used_intent.attack_verb)
+	var/verbu = I.get_melee_attack_verb(user.used_intent)
 	if(newforce > 1)
 		if(user.stamina_add(5))
 			user.visible_message(span_danger("[user] [verbu] [src] with [I]!"))
@@ -788,26 +796,17 @@
 			return CLAMP(w_class * 6, 10, 100) // Multiply the item's weight class by 6, then clamp the value between 10 and 100
 
 /mob/living/proc/send_item_attack_message(obj/item/I, mob/living/user, hit_area, obj/item/bodypart/BP, bladec)
-	var/message_verb = "attacked"
-	var/static/list/verb_override = list("hits", "strikes")
-	var/use_override = FALSE
-	var/verb_appendix
 	if(!I.force_dynamic)
 		return
 	var/message_hit_area = ""
 	hit_area = parse_zone(hit_area, BP)
-	if(user.used_intent)
-		if(!use_override)
-			message_verb = "[pick(user.used_intent.attack_verb)]"
-		else
-			message_verb = "[pick(verb_override)]"
-	if(verb_appendix)
-		message_verb += verb_appendix
+	var/attacker_visible = (user in viewers(src, null))
+	var/message_verb = user.used_intent ? I.get_melee_attack_verb(user.used_intent, !attacker_visible) : "attacked"
 	if(hit_area)
 		message_hit_area = "[hit_area]"
 	var/attack_message = span_combatsecondary("[src] is [message_verb] in the [span_combatsecondarybp(message_hit_area)] with [I]!")
 	var/attack_message_local = span_danger("I'm [message_verb] in the [span_userdanger(message_hit_area)] with [I]!")
-	if(user in viewers(src, null))
+	if(attacker_visible)
 		attack_message = span_combatsecondary("[user] [message_verb] [src] in the [span_combatsecondarybp(message_hit_area)] with [I]!")
 		attack_message_local = span_danger("[user] [message_verb] me in the [span_userdanger(message_hit_area)] with [I]!")
 

@@ -56,7 +56,7 @@
 
 		var/descriptor_type = entry.descriptor_type
 		if(isnull(descriptor_type) || !(descriptor_type in choice.descriptors))
-			descriptor_type = choice.default_descriptor
+			descriptor_type = choice.get_default_descriptor(src) // TA EDIT
 			if(!(descriptor_type in choice.descriptors))
 				descriptor_type = pick(choice.descriptors)
 		entry.set_values(choice_type, descriptor_type)
@@ -86,10 +86,7 @@
 	for(var/choice_type in pref_species.descriptor_choices)
 		var/datum/descriptor_choice/choice = DESCRIPTOR_CHOICE(choice_type)
 		var/datum/descriptor_entry/entry = new /datum/descriptor_entry()
-		if(choice.default_descriptor)
-			entry.set_values(choice_type, choice.default_descriptor)
-		else
-			entry.set_values(choice_type, pick(choice.descriptors))
+		entry.set_values(choice_type, choice.get_default_descriptor(src) || pick(choice.descriptors))
 		descriptor_entries += entry
 	for(var/i in 1 to CUSTOM_DESCRIPTOR_AMOUNT)
 		var/datum/custom_descriptor_entry/custom_entry = new /datum/custom_descriptor_entry()

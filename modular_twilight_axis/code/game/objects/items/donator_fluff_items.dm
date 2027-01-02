@@ -98,10 +98,15 @@
 	desc = "A ritual-acquired sash of purple cloth, lined with gold. Seemingly protects the gut, too."
 	icon_state = "zydras_iconosash"
 	item_state = "zydras_iconosash"
-	sleevetype = "zydras_iconosash"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi' //No sleeves
+	sleevetype = null
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = null
+
+/obj/item/clothing/suit/roguetown/shirt/apothshirt/donator
+	icon = 'modular_twilight_axis/icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/donor_sleeves_armor.dmi'
 
 //Imony donator item - zybantian acolyte robes
 /obj/item/clothing/suit/roguetown/shirt/robe/noc/stargazer
@@ -1681,3 +1686,43 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	item_state = "chainkinis"
 	icon_state = "chainkinis"
+
+
+/obj/item/clothing/suit/roguetown/shirt/robe/lunar/angelic
+	name = "saint robe"
+	desc = "A bright ceremonial robe, adorned with delicate golden accents."
+	icon = 'modular_twilight_axis/icons/clothing/angel_donator_items.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/angel_donator_set.dmi'
+	sleeved = 'modular_twilight_axis/icons/clothing/onmob/angel_donator_set.dmi'
+	icon_state = "angelarmor"
+	item_state = "angelarmor"
+	armor = null
+
+/obj/item/clothing/shoes/roguetown/angelic
+	name = "saint boots"
+	desc = "A pair of pale boots with golden details."
+	icon = 'modular_twilight_axis/icons/clothing/angel_donator_items.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/angel_donator_set.dmi'
+	icon_state = "priboots"
+	item_state = "priboots"
+
+/obj/item/clothing/shoes/roguetown/angelic/ComponentInitialize()
+	. = ..()
+	stepnoise_flag = STEPNOISE_HEELS
+
+/obj/item/clothing/cloak/angelic
+	name = "saint cloak"
+	desc = "A pale ceremonial coat with golden trim."
+	icon = 'modular_twilight_axis/icons/clothing/angel_donator_items.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/angel_donator_set.dmi'
+	icon_state = "angelcoat"
+	item_state = "angelcoat"
+	sleeved = null
+
+/obj/item/clothing/head/roguetown/circlet/angelic
+	name = "saint coronet"
+	desc = "A delicate golden coronet."
+	icon = 'modular_twilight_axis/icons/clothing/angel_donator_items.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/clothing/onmob/angel_donator_set.dmi'
+	icon_state = "angelcrown"
+	item_state = "angelcrown"

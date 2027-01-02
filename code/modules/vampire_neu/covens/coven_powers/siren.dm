@@ -38,7 +38,7 @@
 		SSblackbox.record_feedback("tally", "ic_blocked_words", 1, LOWER_TEXT(config.ic_filter_regex.match))
 		return
 
-	target.say(message = new_say, forced = "melpominee 1")
+	target.say(message = new_say, forced = "melpominee 1", sanitize = FALSE)
 
 	if (!isliving(target))
 		return

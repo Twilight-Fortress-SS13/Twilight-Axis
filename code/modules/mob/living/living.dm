@@ -110,6 +110,12 @@
 	last_bumped = world.time
 
 //Called when we bump onto a mob
+/mob/living/proc/charge_size_points()
+	return 0
+
+/mob/living/proc/knocked_down_by_charge()
+	return Knockdown(1)
+
 /mob/living/proc/MobBump(mob/M)
 	//Even if we don't push/swap places, we "touched" them, so spread fire
 	spreadFire(M)
@@ -199,7 +205,7 @@
 			var/mob/living/L = M
 
 			var/self_points = FLOOR((STACON + STASTR)/2, 1)
-			var/target_points = FLOOR((L.STACON + L.STASTR)/2, 1)
+			var/target_points = FLOOR((L.STACON + L.STASTR)/2, 1) + L.charge_size_points()
 
 			src.log_message("charged into [key_name(M)]", LOG_ATTACK, color="red")  // TA edit
 			M.log_message("has been charged by [key_name(src)]", LOG_ATTACK, color="red") // TA edit
@@ -269,12 +275,13 @@
 					playsound(src, 'sound/combat/clash_charge.ogg', 100)
 				clash_blocked = TRUE
 				fail_reason = "target was clashing"
+			var/target_fell = FALSE
 			if(self_points > target_points)
-				L.Knockdown(1)
+				target_fell = L.knocked_down_by_charge()
 			if(self_points < target_points)
 				Knockdown(30)
 			if(self_points == target_points)
-				L.Knockdown(1)
+				target_fell = L.knocked_down_by_charge()
 				Knockdown(30)
 			Immobilize(5)
 			var/playsound = FALSE
@@ -290,8 +297,16 @@
 					visible_message(span_warning("[src] smashes into [L] with no headstart!"), span_warning("I charge into [L] too early!"))
 				if(clash_blocked)
 					visible_message(span_warning("[src] gets tripped by [L]!"), span_warning("I get tripped by [L]!"))
+					apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
 			else
-				visible_message(span_warning("[src] charges into [L]!"), span_warning("I charge into [L]!"))
+				if(self_points < target_points || (self_points == target_points && !target_fell))
+					visible_message(span_warning("[src] charges into [L] and bounces off!"), span_warning("I charge into [L] and bounce off!"))
+				else if(self_points == target_points)
+					visible_message(span_warning("[src] charges into [L] and they both go down!"), span_warning("I charge into [L] and we both go down!"))
+				else if(target_fell)
+					visible_message(span_warning("[src] charges into [L] and knocks [L.p_them()] down!"), span_warning("I charge into [L] and knock [L.p_them()] down!"))
+				else
+					visible_message(span_warning("[src] charges into [L], but [L] keeps [L.p_their()] footing!"), span_warning("I charge into [L], but [L] keeps [L.p_their()] footing!"))
 			var/charge_outcome
 			if(self_points > target_points)
 				charge_outcome = "SUCCESS"
@@ -2309,8 +2324,8 @@
 			AT.get_remote_view_fullscreens(src)
 		else
 			clear_fullscreen("remote_view", 0)
-		client?.update_particle_weather_parallax()
-		client?.update_particle_weather_world_effect()
+		if(SSweather.runningWeather?.parallax_weather) // TA EDIT
+			client?.update_particle_weather_parallax() // TA EDIT
 
 GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 
@@ -2770,8 +2785,7 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	else
 		to_chat(src, message)
 	animate(client, pixel_x = world.icon_size*_x, pixel_y = world.icon_size*_y, ttime)
-	client.set_particle_weather_parallax_camera_offset(world.icon_size*_x, world.icon_size*_y, ttime)
-	client.set_particle_weather_world_camera_offset(world.icon_size*_x, world.icon_size*_y, ttime)
+	client.set_particle_weather_parallax_camera_offset(world.icon_size*_x, world.icon_size*_y, ttime) // TA EDIT
 //	RegisterSignal(src, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(stop_looking))
 	update_cone_show()
 
@@ -2824,9 +2838,7 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 		client.pixel_x = 0
 		client.pixel_y = 0
 	if(client.particle_weather_parallax_camera_offset_x || client.particle_weather_parallax_camera_offset_y)
-		client.set_particle_weather_parallax_camera_offset(0, 0, 2, SINE_EASING)
-	if(client.particle_weather_world_camera_offset_x || client.particle_weather_world_camera_offset_y)
-		client.set_particle_weather_world_camera_offset(0, 0, 2, SINE_EASING) // TA EDIT END
+		client.set_particle_weather_parallax_camera_offset(0, 0, 2, SINE_EASING) // TA EDIT END
 	if(isdullahan(src))
 		var/mob/living/carbon/human/human = src
 		var/obj/item/organ/dullahan_vision/vision = human.getorganslot(ORGAN_SLOT_HUD)
@@ -2975,8 +2987,8 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	return TRUE
 
 /// Marks a freshly-spawned mob as belonging to a contract/quest: strips its head bounty so it
-/// can't be farmed at a HEADEATER, and arranges for the corpse to dust shortly after death.
-/mob/living/proc/mark_contract_spawned(dust_corpse = TRUE)
+/// can't be farmed at a HEADEATER unless head_bounty is set, and arranges for the corpse to dust shortly after death.
+/mob/living/proc/mark_contract_spawned(dust_corpse = TRUE, head_bounty = FALSE)
 	ADD_TRAIT(src, TRAIT_CONTRACT_SPAWNED, CONTRACT_SPAWN_TRAIT)
 	ADD_TRAIT(src, TRAIT_ZOMBIE_IMMUNE, CONTRACT_SPAWN_TRAIT)
 	ADD_TRAIT(src, TRAIT_UNLYCKERABLE, CONTRACT_SPAWN_TRAIT)
@@ -2984,8 +2996,10 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	ADD_TRAIT(src, TRAIT_UNCONVERTIBLE, CONTRACT_SPAWN_TRAIT)
 	AddComponent(/datum/component/contract_spawn, dust_corpse)
 
-/mob/living/carbon/mark_contract_spawned(dust_corpse = TRUE)
+/mob/living/carbon/mark_contract_spawned(dust_corpse = TRUE, head_bounty = FALSE)
 	. = ..()
+	if(head_bounty)
+		return
 	var/obj/item/bodypart/head/head = get_bodypart(BODY_ZONE_HEAD)
 	if(istype(head))
 		head.no_head_bounty = TRUE
@@ -2993,5 +3007,24 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 ///the humanmob version of this proc accounts for hag names. in general, use real_name directly when you want to use it INTERNALLY. use get_unmasked_name if you want to display someone's "real name" to players
 /mob/living/proc/get_unmasked_name()
 	return real_name
+
+/mob/living/proc/accept_ghost_player(mob/dead/chosen)
+	if(istype(chosen, /mob/dead/new_player))
+		var/mob/dead/new_player/lobby = chosen
+		lobby.close_spawn_windows()
+	pulledby?.stop_pulling()
+	set_cmode(FALSE)
+	key = chosen.key
+	stop_sound_channel(CHANNEL_LOBBYMUSIC)
+	set_cmode(TRUE)
+	ambushable = FALSE
+	REMOVE_TRAIT(src, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
+
+/mob/living/proc/release_ghost_player()
+	if(!key)
+		return
+	ghostize(FALSE)
+	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
+
 /mob/living/proc/resist_leash()
 	return

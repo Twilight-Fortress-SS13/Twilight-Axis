@@ -31,6 +31,14 @@
 		),
 	)
 
+/datum/npc_archetype/searaider/initiate
+	name = "Sea Raider Initiate"
+	job = "Sea Raider Initiate"
+	threat_point = THREAT_HIGH
+	statpack = /datum/npc_statpack/line/t1
+	melee = SKILL_LEVEL_APPRENTICE
+	brawl = SKILL_LEVEL_APPRENTICE
+
 /datum/npc_archetype/searaider/archer
 	name = "Sea Raider Archer"
 	statpack = /datum/npc_statpack/marksman/t2
@@ -41,6 +49,15 @@
 		/datum/npc_loadout/weapon/searaider_bow,
 	)
 	ai_controller = /datum/ai_controller/human_npc/archer
+
+/datum/npc_archetype/searaider/archer/initiate
+	name = "Sea Raider Initiate (Bow)"
+	job = "Sea Raider Initiate"
+	threat_point = THREAT_HIGH
+	statpack = /datum/npc_statpack/marksman/t1
+	melee = SKILL_LEVEL_APPRENTICE
+	brawl = SKILL_LEVEL_APPRENTICE
+	skills = list(/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE)
 
 /datum/npc_archetype/searaider/archer/reaver
 	name = "Sea Raider Archer (Reaver Arrows)"
@@ -72,8 +89,9 @@
 	job = "Sea Raider Berserker"
 	tactics = NPC_TACTICS_ELITE
 	threat_point = THREAT_ELITE
-	statpack = /datum/npc_statpack/berserker/t4
-	stat_modifiers = null
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 3, "constitution" = 2, "willpower" = 1, "intelligence" = -2)
+	player_statpack = /datum/statpack/physical/trained
 	armor_training = ARMOR_CLASS_LIGHT
 	magic = null
 	athletics = SKILL_LEVEL_JOURNEYMAN
@@ -155,6 +173,8 @@
 /datum/npc_body/northern_commoner/searaider
 	male_name_file = "strings/rt/names/human/vikingm.txt"
 	female_name_file = "strings/rt/names/human/vikingf.txt"
+	male_epithet_file = "strings/rt/names/human/vikingepithetm.txt"
+	female_epithet_file = "strings/rt/names/human/vikingepithetf.txt"
 	voice = /datum/npc_voice/sea_raider
 	voicepack_chance = 100
 	voicepacks = list(
@@ -239,8 +259,7 @@
 		/obj/item/clothing/head/roguetown/helmet/leather = 40,
 	)
 	weapons = list(
-		list(/obj/item/rogueweapon/handclaw),
-		list(/obj/item/rogueweapon/handclaw/ironclaw),
+		list(/obj/item/rogueweapon/katar/bronze),
 		list(/obj/item/rogueweapon/handclaw/ironclaw/blunt),
 	)
 

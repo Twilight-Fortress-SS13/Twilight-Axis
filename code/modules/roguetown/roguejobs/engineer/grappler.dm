@@ -28,6 +28,7 @@ Reel teleports the attached atom to the grabbed turf.
 	var/max_range_z = 3
 	var/max_range_noz = 6
 	var/leash_range = 7
+	var/work_time_mult = 1
 	var/list/obj_to_destroy = list()
 	grid_height = 32
 	grid_width = 64
@@ -113,7 +114,7 @@ Reel teleports the attached atom to the grabbed turf.
 			user.visible_message(span_info("[user] begins cranking the [src]..."))
 			isloading = TRUE
 			playsound(user, 'sound/misc/grapple_crank.ogg', 100, FALSE, 3)
-			if(move_after(user, (70 - stat), FALSE, user))
+			if(move_after(user, (70 - stat) * work_time_mult, FALSE, user))
 				playsound(src, 'sound/foley/trap_arm.ogg', 100, FALSE , 5)
 				to_chat(user, span_info("It's loaded!"))
 				isloading = FALSE
@@ -127,8 +128,8 @@ Reel teleports the attached atom to the grabbed turf.
 			var/reason = reel_path_block_reason(attached, user)
 			if(!reason)
 				user.visible_message("[user] reels in the [src]!")
-				if(do_after(user, 10))
-					reel(user)
+				if(do_after(user, 10 * work_time_mult))
+					reel(user) // TA EDIT
 			else
 				to_chat(user, span_info(reason))
 	else if(!is_loaded && in_use && grappled_turf && tile_effect)	//Reset option.
@@ -453,8 +454,8 @@ Reel teleports the attached atom to the grabbed turf.
 					safe_to_teleport = FALSE
 			if(safe_to_teleport)
 				to_chat(user, span_info("I begin to attach the hook..."))
-				if(do_after(user, 30))
-					reason = grapple_path_block_reason(get_turf(user), target, target)
+				if(do_after(user, 30 * work_time_mult))
+					reason = grapple_path_block_reason(get_turf(user), target, target) // TA EDIT START
 					if(reason)
 						to_chat(user, span_info(reason))
 						return
@@ -462,7 +463,7 @@ Reel teleports the attached atom to the grabbed turf.
 					reason = grapple_path_block_reason(grappled_turf, target, target)
 					if(reason)
 						to_chat(user, span_info(reason))
-						return
+						return // TA EDIT END
 
 					if(target != user)
 						user.visible_message(span_warning("[user] attaches the hook to [target]."))
@@ -479,8 +480,8 @@ Reel teleports the attached atom to the grabbed turf.
 			var/reason = reel_path_block_reason(attached, user)
 			if(!reason)
 				user.visible_message("[user] reels in \the [src]!")
-				if(do_after(user, 10))
-					reel(user)
+				if(do_after(user, 10 * work_time_mult))
+					reel(user) // TA EDIT
 			else
 				to_chat(user, span_info(reason))
 		else

@@ -46,45 +46,10 @@
 		//passively heal even wounds with no passive healing
 		heal_wounds(1)
 
-	// PSYDONITE REGEN -- Passively heals wounds and damage. Damage cannot be healed in combat or while bleeding.
-	// Blocks Constructs, Deadites, Werewolves, NoRegen and disabled users.
-	if(!stat && (HAS_TRAIT(src, TRAIT_PSYDONITE) && blood_volume >= BLOOD_VOLUME_SURVIVE && !HAS_TRAIT(src, TRAIT_PARALYSIS) && !HAS_TRAIT(src, TRAIT_NOREGEN) && !HAS_TRAIT(src, TRAIT_BLACKBLOOD) && !HAS_TRAIT(src, TRAIT_IRONMAN) && !HAS_TRAIT(src, TRAIT_DEADITE) && !HAS_TRAIT(src, TRAIT_LYCANRESILENCE)))
-		var/list/wCount = src.get_wounds()
-		var/bleeding = FALSE
-		for(var/datum/wound/wound as anything in wCount)
-			if(istype(wound, /datum/wound/slash/incision) || wound.severity > WOUND_SEVERITY_SEVERE) // Also this, prevents healing arteries and other lethal injuries. It's been unnerfed in the psydon changes for some reason, so bringing it back.
-				continue
-			if(wound.bleed_rate)
-				var/obj/item/bodypart/BP = wound.bodypart_owner
-				var/stemmed = BP && length(BP.grabbedby)
-				if(!stemmed)
-					bleeding = TRUE
-			wound.heal_wound(0.4) // 40% of the heal happens naturally.
-			if(!HAS_TRAIT(src, TRAIT_DEATHLESS) && !HAS_TRAIT(src, TRAIT_BLOODLOSS_IMMUNE) && !HAS_TRAIT(src, TRAIT_BLOOD_RESISTANCE))
-				wound.heal_wound(0.6) // The other bulk of the effects, only if you are not Deathless nor have any form of thing that can stall your death.
-				heal_psydonite(0.1, 0.1)
-		if(!(in_combat_until > world.time) && !cmode && !bleeding)
-			heal_psydonite(0.2, 0.2) // Heals damage over time, but you must be completely out of trouble to proc.
-			if(HAS_TRAIT(src, TRAIT_PSYDONITE_5))
-				adjustBruteLoss(-2.5)
-				adjustFireLoss(-2.5)
-			else if(HAS_TRAIT(src, TRAIT_PSYDONITE_4))
-				adjustBruteLoss(-1)
-				adjustFireLoss(-1)
-			else if(HAS_TRAIT(src, TRAIT_PSYDONITE_3))
-				adjustBruteLoss(-0.6)
-				adjustFireLoss(-0.6)
-			else if(HAS_TRAIT(src, TRAIT_PSYDONITE_2))
-				adjustBruteLoss(-0.3)
-				adjustFireLoss(-0.3) //TA EDIT END
-
-	if(!stat && HAS_TRAIT(src, TRAIT_PSYDONIAN_GRIT) && !HAS_TRAIT(src, TRAIT_PARALYSIS) && !HAS_TRAIT(src, TRAIT_NOREGEN) && !HAS_TRAIT(src, TRAIT_IRONMAN) && !HAS_TRAIT(src, TRAIT_DEADITE) && !HAS_TRAIT(src, TRAIT_LYCANRESILENCE))
-		var/in_combat = in_combat_until > world.time
-		if(!in_combat && !cmode)
-			var/list/wCount = src.get_wounds()
-			for(var/datum/wound/wound as anything in wCount)
-				if(wound.woundpain)
-					wound.woundpain = max(0, wound.woundpain - 0.2) // ENDURE! Over time it will make the wound hurt less.
+	if(HAS_TRAIT(src, TRAIT_PSYDONITE))
+		handle_psydonite_regen()
+	if(HAS_TRAIT(src, TRAIT_PSYDONIAN_GRIT))
+		handle_psydonian_grit()
 
 	if(HAS_TRAIT(src, TRAIT_WOUNDREGEN))
 		for(var/datum/wound/wound as anything in get_wounds())
@@ -212,6 +177,49 @@
 			wound.on_life()
 		else
 			wound.on_death()
+
+/mob/living/proc/can_psydonian_regen()
+	if(stat)
+		return FALSE
+	if(HAS_TRAIT(src, TRAIT_PARALYSIS) || HAS_TRAIT(src, TRAIT_NOREGEN))
+		return FALSE
+	if(HAS_TRAIT(src, TRAIT_IRONMAN) || HAS_TRAIT(src, TRAIT_DEADITE) || HAS_TRAIT(src, TRAIT_LYCANRESILENCE))
+		return FALSE
+	return TRUE
+
+/mob/living/proc/handle_psydonite_regen()
+	if(!can_psydonian_regen() || blood_volume < BLOOD_VOLUME_SURVIVE || HAS_TRAIT(src, TRAIT_BLACKBLOOD)) // TA EDIT
+		return
+	var/heal = PSYDONITE_REGEN_WOUND_HEAL
+	if(blood_volume > BLOOD_VOLUME_BAD && !HAS_TRAIT(src, TRAIT_DEATHLESS))
+		heal += PSYDONITE_REGEN_BLOODED_WOUND_HEAL
+	heal_wounds(heal, psydonite = TRUE, maxsev = PSYDONITE_REGEN_MAX_SEVERITY)
+	if(cmode || in_combat_until > world.time) // TA EDIT START
+		return
+	for(var/datum/wound/wound as anything in get_wounds())
+		if(wound.bleed_rate)
+			var/obj/item/bodypart/part = wound.bodypart_owner
+			if(!part || !length(part.grabbedby))
+				return
+	if(HAS_TRAIT(src, TRAIT_PSYDONITE_5))
+		adjustBruteLoss(-2.5)
+		adjustFireLoss(-2.5)
+	else if(HAS_TRAIT(src, TRAIT_PSYDONITE_4))
+		adjustBruteLoss(-1)
+		adjustFireLoss(-1)
+	else if(HAS_TRAIT(src, TRAIT_PSYDONITE_3))
+		adjustBruteLoss(-0.6)
+		adjustFireLoss(-0.6)
+	else if(HAS_TRAIT(src, TRAIT_PSYDONITE_2))
+		adjustBruteLoss(-0.3)
+		adjustFireLoss(-0.3) // TA EDIT END
+
+/mob/living/proc/handle_psydonian_grit()
+	if(!can_psydonian_regen() || cmode || in_combat_until > world.time)
+		return
+	for(var/datum/wound/wound as anything in get_wounds())
+		if(wound.woundpain)
+			wound.woundpain = max(0, wound.woundpain - PSYDONIAN_GRIT_PAIN_RELIEF)
 
 /obj/item/proc/on_embed_life(mob/living/user, obj/item/bodypart/bodypart)
 	return

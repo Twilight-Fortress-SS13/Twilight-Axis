@@ -7,7 +7,7 @@
 	name = "unfinished structure"
 	desc = "A skeleton of a structure in progress."
 	icon = 'icons/obj/structures.dmi'
-	icon_state = "state0"
+	abstract_type = /obj/structure/multistage
 	anchored = TRUE
 	density = TRUE
 	max_integrity = 300

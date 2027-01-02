@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react';
 import type { BooleanLike } from 'tgui-core/react';
 
+import { SERIF } from '../common/parchment';
+
 export type QuestScrollData = {
   empty?: BooleanLike;
   title?: string;
@@ -39,6 +41,7 @@ export type QuestScrollData = {
   fellowship_split?: BooleanLike;
   fellowship_threat_pct?: number;
   fellowship_reward_pct?: number;
+  can_refresh_roster?: BooleanLike;
   proclaimed?: BooleanLike;
   proclamation_threat_pct?: number;
   levy_rate?: number;
@@ -57,6 +60,10 @@ export type QuestScrollData = {
   blockade_timer_seconds?: number;
   blockade_armed?: BooleanLike;
   blockade_can_call_wave?: BooleanLike;
+  blockade_final_offer?: BooleanLike;
+  blockade_greater_blocker?: string | null;
+  blockade_large_party?: BooleanLike;
+  blockade_second_artifact_chance?: number;
   armed?: BooleanLike;
   arrival_scan_range?: number;
   blockade_failed?: BooleanLike;
@@ -94,7 +101,7 @@ export const capitalize = (s: string) =>
 
 export const parchment: CSSProperties = {
   color: 'var(--p-ink)',
-  fontFamily: "'Lora', Georgia, serif",
+  fontFamily: SERIF,
   padding: '24px 28px',
   minHeight: '100%',
   boxSizing: 'border-box',

@@ -68,7 +68,7 @@
 		if(/datum/patron/divine/malum)
 			recipient.mind?.special_items["Amulet of Malum"] = /obj/item/clothing/neck/roguetown/psicross/malum
 		if(/datum/patron/old_god)
-			ADD_TRAIT(recipient, TRAIT_PSYDONITE, TRAIT_GENERIC)
+			// ADD_TRAIT(recipient, TRAIT_PSYDONITE, TRAIT_GENERIC) TA EDIT
 			recipient.mind?.special_items["Psycross"] = /obj/item/clothing/neck/roguetown/psicross
 		if(/datum/patron/divine/undivided)
 			recipient.mind?.special_items["Amulet of the Undivided"] = /obj/item/clothing/neck/roguetown/psicross/undivided
@@ -268,12 +268,6 @@
 /datum/virtue/combat/dualwielder/apply_to_human(mob/living/carbon/human/recipient)
 	. = ..()
 	add_verb(recipient, /mob/living/carbon/human/proc/toggle_dual_wielder)
-
-/datum/virtue/combat/sharp
-	name = "Sentinel of Wits"
-	desc = "Whether it's by having an annoying sibling that kept prodding me with a stick, or years of study and observation, I've become adept at both parrying and dodging stronger opponents, by learning their moves and studying them."
-	ui_fa_icon = "user-ninja"
-	added_traits = list(TRAIT_SENTINELOFWITS)
 
 /datum/virtue/combat/combat_aware
 	name = "Combat Aware"

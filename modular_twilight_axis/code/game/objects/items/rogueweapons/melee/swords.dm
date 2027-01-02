@@ -382,11 +382,7 @@
 	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords32.dmi'
 	icon_state = "bloodsabre"
 	sheathe_icon = "zizoarming"
-	smeltresult = /obj/item/ingot/component/zizo
-
-/obj/item/rogueweapon/sword/sabre/stalker/darksteel/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "SWORD")
+	smeltresult = /obj/item/ingot/darksteel
 
 /obj/item/rogueweapon/sword/sabre/stalker/darksteel/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))

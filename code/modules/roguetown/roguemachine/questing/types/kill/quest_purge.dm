@@ -3,6 +3,7 @@
 	chronicle_order = QUEST_CHRONICLE_ORDER_PURGE
 	pool_weight = 0
 	rumor_cost = 0
+	defense_cost = 0
 	hunt_duration = PURGE_HUNT_TIMER
 	hunt_overtime_max = QUEST_KILL_HUNT_OVERTIME_MAX
 	hunt_warn_text = "before the heretic escapes"
@@ -16,6 +17,8 @@
 	blood_marques_played = PURGE_BLOOD_MARQUES_PLAYED
 	dust_boss_corpse = TRUE
 	lieutenant_slot_tp = PURGE_LIEUTENANT_SLOT_TP
+	lieutenant_mode_allowed = FALSE
+	strong_goons = FALSE
 	takeover_bonus_mult = 0
 	writ_type = WRIT_TYPE_PURGE
 	levy_exempt = TRUE
@@ -44,5 +47,6 @@
 	. += list(list("text" = "Like normal Notorious contract, a moderate heal is applied to all participants whether it is won or lost."))
 	. += list(list("text" = "You are not immune to being escalated on or attacked for any valid reasons when you go out for a Purge contract as members of the Inquisition."))
 	. += list(list("text" = "PVE Only mode do not offer the heretics to ghost, but still expect a proper challenge from the NPCs."))
+	. += parley_explanation()
 	. += fleeing_explanation()
 	. += interference_explanation()

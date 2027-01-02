@@ -23,6 +23,7 @@
 	associated_skill = /datum/skill/misc/music
 
 	var/datum/status_effect/song_effect = null
+	var/min_bard_tier = BARD_T1
 
 /// Check if user is holding an instrument in either hand
 /datum/action/cooldown/spell/song/proc/has_instrument(mob/living/carbon/human/user)
@@ -66,16 +67,18 @@
 	// Explicitly clean up lingering song buffs from the old song
 	if(H.inspiration)
 		for(var/mob/living/carbon/human/guy in H.inspiration.audience)
-			for(var/datum/status_effect/buff/song/old_buff in guy.status_effects)
-				guy.remove_status_effect(old_buff)
-		// TA ADDITION START
-		for(var/mob/living/carbon/human/enemy in hearers(10, H))
+			guy.clear_song_buffs()
+		for(var/mob/living/carbon/human/enemy in hearers(10, H)) // TA EDIT START
 			for(var/datum/status_effect/debuff/song/old_debuff in enemy.status_effects)
-				enemy.remove_status_effect(old_debuff)
-		// TA ADDITION END
+				enemy.remove_status_effect(old_debuff) // TA EDIT END
 	// Apply new song - on_apply will immediately grant effects
 	H.apply_status_effect(song_effect)
 	return TRUE
+
+/mob/living/proc/clear_song_buffs()
+	for(var/datum/status_effect/effect in status_effects)
+		if(istype(effect, /datum/status_effect/buff/song) || istype(effect, /datum/status_effect/buff/healing/rejuvenationsong))
+			remove_status_effect(effect)
 
 // ---- Playing Status Effects (on the bard, handles ticking) ----
 
@@ -94,8 +97,7 @@
 		owner.remove_status_effect(dirges)
 	// TA ADDITION END
 	for(var/mob/living/carbon/human/guy in owner.inspiration.audience)
-		for(var/datum/status_effect/buff/song/song2remove in guy.status_effects)
-			guy.remove_status_effect(song2remove)
+		guy.clear_song_buffs()
 	to_chat(owner, span_warning("I lost my instrument - my song fades."))
 	return FALSE
 
@@ -161,5 +163,4 @@
 	if(!O.inspiration)
 		return
 	for(var/mob/living/carbon/human/guy in O.inspiration.audience)
-		for(var/datum/status_effect/buff/song/song2remove in guy.status_effects)
-			guy.remove_status_effect(song2remove)
+		guy.clear_song_buffs()

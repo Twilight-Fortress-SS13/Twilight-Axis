@@ -30,6 +30,7 @@
 #define WEATHER_EFFECT_PLANE -1
 #define BLACKNESS_PLANE 0
 #define CANOPY_PLANE 1
+#define SEETHROUGH_PLANE 2
 
 #define SPACE_LAYER 1.8
 //#define TURF_LAYER 2 //For easy recordkeeping; this is a byond define
@@ -118,13 +119,9 @@
 
 #define GRAIN_LAYER 13
 
-#define WEATHER_PLANE 13
-
 /// Fog weather rendering
 #define PLANE_FOG_CUTTER 14
 #define FOG_RENDER_TARGET "*FOG_RENDER_TARGET"
-
-#define INDOOR_PLANE 15
 
 #define SUNLIGHTING_PLANE 16
 #define SUNLIGHTING_RENDER_TARGET "*SUNLIGHT_PLANE"

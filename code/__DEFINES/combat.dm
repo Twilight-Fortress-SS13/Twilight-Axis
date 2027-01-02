@@ -470,6 +470,7 @@ GLOBAL_LIST_INIT(shove_disarming_types, typecacheof(list(
 //Base weapon-defense for an unarmed parry. Multiplied by PARRY_PER_WDEF_POINT to become a parry percentage.
 #define UNARMED_BASE_WDEF_BARE 2		// Bare fists — still bad, but not hopeless
 #define UNARMED_BASE_WDEF_EQUIPPED 8	// Bracers / knuckles / bandages — 80 base parry for expert pugilists
+#define SIMPLEMOB_NATURAL_WDEF_STRONG 4
 
 /// Damage multiplier of silver weapons against mobs with TRAIT_SIMPLE_WOUNDS
 #define SILVER_SIMPLEMOB_DAM_MULT 3
@@ -512,7 +513,7 @@ GLOBAL_LIST_INIT(shove_disarming_types, typecacheof(list(
 #define SWIFTCAP_CHEST 10
 #define SWIFTCAP_LIMBS 25
 #define SWIFTCAP_PRECISE 45
-#define STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL -3
+//TA EDIT
 
 /* TEMPO DEFINES */
 #define TEMPO_CULL_DELAY	12 SECONDS	//Interval for checking our tempo lists. Only relevant to player mobs with TRAIT_TEMPO
@@ -541,6 +542,8 @@ GLOBAL_LIST_INIT(shove_disarming_types, typecacheof(list(
 	#define TEMPO_DODGE_LOSS_NONE 2
 #define TEMPO_TAG_BINDABLE "defbindable"
 #define TEMPO_TAG_EQUIPTOSS "equiptoss"
+#define TEMPO_MARK_SLOW "markslow"
+#define TEMPO_MARK_EFFECT "markvuln"
 
 #define TEMPO_FACTION_KEEP (1 << 0)
 #define TEMPO_FACTION_WRETCH (1 << 1)

@@ -87,7 +87,9 @@
 	tactics = NPC_TACTICS_TRAINED
 	name = "Orc Warlord"
 	threat_point = THREAT_DEADLY
-	statpack = /datum/npc_statpack/heavy/t3
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 2, "willpower" = 2, "constitution" = 1)
+	player_statpack = /datum/statpack/physical/trained
 	armor_training = ARMOR_CLASS_HEAVY
 	melee = SKILL_LEVEL_EXPERT
 	brawl = SKILL_LEVEL_EXPERT
@@ -103,6 +105,8 @@
 	threat_point = THREAT_ELITE
 	body = /datum/npc_body/orc/juggernaut
 	statpack = /datum/npc_statpack/heavy/t4
+	stat_modifiers = list("intelligence" = -2, "strength" = 1)
+	player_statpack = null
 	traits = list(TRAIT_BADTRAINER)
 	melee = SKILL_LEVEL_EXPERT
 	skills = list(/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT)
@@ -112,18 +116,39 @@
 		/datum/npc_loadout/weapon/orc_warlord,
 	)
 
+/datum/npc_archetype/orc/warlord/infamous
+	tactics = NPC_TACTICS_ELITE
+	threat_point = THREAT_APEX
+	custom_fit_kit = TRUE
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/orc_infamous,
+		/datum/npc_loadout/kit/orc_fur_flavor/warlord,
+		/datum/npc_loadout/weapon/orc_warlord/infamous,
+	)
+
 /datum/npc_archetype/orc/warlord/graggarite
 	name = "Graggarite Warlord"
 	job = "Graggarite Warlord"
 	threat_point = THREAT_ELITE_PLUS
 	statpack = /datum/npc_statpack/heavy/t4
 	stat_modifiers = list("strength" = 1, "perception" = 1, "intelligence" = 1)
+	player_statpack = null
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
 	loadouts = list(
 		/datum/npc_loadout/kit/graggar_knight_flavor,
 		/datum/npc_loadout/kit/orc_fur_flavor/warlord/graggarite,
 		/datum/npc_loadout/armor/luxplate/graggar,
 		/datum/npc_loadout/weapon/graggar,
+	)
+
+/datum/npc_archetype/orc/warlord/juggernaut/infamous
+	tactics = NPC_TACTICS_ELITE
+	threat_point = THREAT_APEX
+	custom_fit_kit = TRUE
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/orc_infamous,
+		/datum/npc_loadout/kit/orc_fur_flavor/warlord,
+		/datum/npc_loadout/weapon/orc_warlord/infamous,
 	)
 
 /datum/npc_archetype/orc/warlord/juggernaut/graggarite
@@ -143,6 +168,19 @@
 
 /datum/npc_body/orc/juggernaut/get_head_sellprice()
 	return HEAD_BOUNTY_BIG_GUY
+
+//** ARMOR **//
+
+/datum/npc_loadout/armor/heavy/orc_infamous
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/knight
+	neck = /obj/item/clothing/neck/roguetown/bevor
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/full
+	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/platelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather
 
 //** FLAVOR **//
 
@@ -262,4 +300,13 @@
 		list(/obj/item/rogueweapon/eaglebeak/lucerne),
 		list(/obj/item/rogueweapon/mace/goden),
 		list(/obj/item/rogueweapon/greatsword/iron),
+	)
+
+/datum/npc_loadout/weapon/orc_warlord/infamous
+	weapons = list(
+		list(/obj/item/rogueweapon/halberd/bardiche),
+		list(/obj/item/rogueweapon/halberd),
+		list(/obj/item/rogueweapon/greataxe/steel),
+		list(/obj/item/rogueweapon/eaglebeak),
+		list(/obj/item/rogueweapon/mace/goden/steel),
 	)

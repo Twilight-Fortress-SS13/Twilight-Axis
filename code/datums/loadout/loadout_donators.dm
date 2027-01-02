@@ -521,6 +521,31 @@
 	path = /obj/item/clothing/suit/roguetown/shirt/dress/silkdress/steward/donator_fregian_mage
 	ckeywhitelist = list("lucine", "boryatheslayer")
 
+/datum/loadout_item/donator/lucine_scholar_beret
+	name = "Scholar's Beret"
+	path = /obj/item/clothing/head/roguetown/donator_scholar_beret
+	ckeywhitelist = list("lucine")
+
+/datum/loadout_item/donator/lucine_scholar_top
+	name = "Scholar's Blouse and Corset"
+	path = /obj/item/clothing/suit/roguetown/shirt/undershirt/donator_scholar_top
+	ckeywhitelist = list("lucine")
+
+/datum/loadout_item/donator/lucine_scholar_skirt
+	name = "Scholar's Skirt"
+	path = /obj/item/storage/belt/rogue/leather/donator_scholar_skirt
+	ckeywhitelist = list("lucine")
+
+/datum/loadout_item/donator/lucine_scholar_gloves
+	name = "Scholar's Gloves"
+	path = /obj/item/clothing/gloves/roguetown/fingerless/donator_scholar_gloves
+	ckeywhitelist = list("lucine")
+
+/datum/loadout_item/donator/lucine_scholar_boots
+	name = "Scholar's Boots"
+	path = /obj/item/clothing/shoes/roguetown/boots/leather/donator_scholar_boots
+	ckeywhitelist = list("lucine")
+
 /datum/loadout_item/donator/lucine_enduring_codex
 	name = "Donator Kit - The Enduring Codex"
 	path = /obj/item/enchantingkit/triumph_tomekit_enduring
@@ -571,6 +596,11 @@
 /datum/loadout_item/donator/rebel
 	name = "Donator Kit - Gilded Sallet"
 	path = /obj/item/enchantingkit/rebel
+	ckeywhitelist = list("rebel0")
+
+/datum/loadout_item/donator/rebel_sword
+	name = "Donator Kit - 'Tribute' Sabre"
+	path = /obj/item/enchantingkit/rebel_sabre
 	ckeywhitelist = list("rebel0")
 
 /datum/loadout_item/donator/bigfoot
@@ -743,7 +773,7 @@
 
 /datum/loadout_item/donator/stinketh
 	name = "Donator Kit - Silver Shashka"
-	path = /obj/item/enchantingkit/stinketh_shashka
+	path = /obj/item/enchantingkit/weapon/stinketh_shashka
 	ckeywhitelist = list("stinkethstonketh")
 
 /datum/loadout_item/donator/stinketh/pike
@@ -865,14 +895,14 @@
 	path = /obj/item/enchantingkit/weapon/koruu_longsword
 	ckeywhitelist = list("koruu", "pneumothorax")
 
-/datum/loadout_item/donator/koruu_etrusc
+/datum/loadout_item/donator/pneumothorax_etrusc
 	name = "Donator Kit - Colada"
-	path = /obj/item/enchantingkit/weapon/koruu_etrusca
+	path = /obj/item/enchantingkit/weapon/pneumothorax_etrusc
 	ckeywhitelist = list("koruu", "pneumothorax")
 
-/datum/loadout_item/donator/koruu_judgement
+/datum/loadout_item/donator/pneumothorax_judgement
 	name = "Donator Kit - A Durthurian Tale"
-	path = /obj/item/enchantingkit/weapon/koruu_judgement
+	path = /obj/item/enchantingkit/weapon/pneumothorax_judgement
 	ckeywhitelist = list("koruu", "pneumothorax")
 
 /datum/loadout_item/donator/magi1138
@@ -942,7 +972,7 @@
 /datum/loadout_item/donator/bobby
 	name = "Donator Kit - Holy Astratan Bascinet"
 	path = /obj/item/enchantingkit/bobby_helm
-	ckeywhitelist = list("spartanbobby")
+	ckeywhitelist = list("spartanbobby", "castortroy23")
 
 /datum/loadout_item/donator/ollanius_sword
 	name = "Donator Kit - Azurosa-Wrapped Sword"
@@ -993,6 +1023,11 @@
 	name = "Donator Kit - Solace"
 	path = /obj/item/enchantingkit/weapon/athena_solace
 	ckeywhitelist = list("athena14")
+
+/datum/loadout_item/donator/kadedruid
+	name = "Donator kit - Cropped Druid Armor"
+	path = /obj/item/enchantingkit/kadedruid
+	ckeywhitelist = list("shiroseschnee, limetease")
 
 /datum/loadout_item/donator/longest_night
 	name = "Donator Item - Longest Night Cloak"
@@ -1461,7 +1496,7 @@
 /datum/loadout_item/donator/easternpipe
 	name = "Donator Item - Ornate Eastern Pipe"
 	path = /obj/item/clothing/mask/cigarette/pipe/donator_eastern
-	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes", "clemtheduck", "ceehaw")
+	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes", "clemtheduck", "ceehaw", "hawkefire", "persephoneq")
 
 /datum/loadout_item/donator/forgefiendrobe
 	name = "Donator Item - Forgefiend Robes"
@@ -1527,4 +1562,13 @@
 	path = /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
 	ckeywhitelist = list("teoti")
 
+/datum/loadout_item/donator/wazkatana
+	name = "Donator Kit - Shogyō Mujō"
+	path = /obj/item/enchantingkit/wazkatana
+	ckeywhitelist = list("limetease", "koruu")
+
+/datum/loadout_item/donator/limekatana
+	name = "Donator Kit - Sureiyā"
+	path = /obj/item/enchantingkit/limekatana
+	ckeywhitelist = list("limetease", "koruu")
 */

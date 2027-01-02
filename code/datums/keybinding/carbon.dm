@@ -28,10 +28,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/intent_one/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.rog_intent_change(1)
+	var/mob/living/L = user.mob
+	L.rog_intent_change(1)
 /*	if(C.active_hand_index == 2)
 		if(C.swap_hand(1))
 			C.rog_intent_change(1)
@@ -51,10 +51,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/intent_two/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.rog_intent_change(2)
+	var/mob/living/L = user.mob
+	L.rog_intent_change(2)
 	return TRUE
 
 /datum/keybinding/carbon/intent_three
@@ -65,10 +65,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/intent_three/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.rog_intent_change(3)
+	var/mob/living/L = user.mob
+	L.rog_intent_change(3)
 	return TRUE
 
 /datum/keybinding/carbon/intent_four
@@ -79,17 +79,17 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/intent_four/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.rog_intent_change(4)
+	var/mob/living/L = user.mob
+	L.rog_intent_change(4)
 	return TRUE
 
 /datum/keybinding/carbon/toggle_arc_mode
 	hotkey_keys = list("ShiftG")
 	name = "toggle_arc_mode"
 	full_name = "Toggle Spell Alt Mode"
-	description = "Toggle alt mode on the currently active spell - arc mode for projectiles, ward type cycling, etc."
+	description = "Toggle alt mode on the currently active spell - arc mode for projectiles, ward type cycling, etc. With no spell active and an empty hand, switches your unarmed balance stance if proficient enough." //TA EDIT
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/toggle_arc_mode/down(client/user)
@@ -111,6 +111,20 @@
 	// Fall back to old proc_holder system
 	var/obj/effect/proc_holder/spell/invoked/projectile/spell = H.ranged_ability
 	if(!istype(spell))
+		//TA EDIT START - no spell alt mode: toggle unarmed balance stance instead
+		if(!H.get_active_held_item())
+			if(H.get_skill_level(/datum/skill/combat/unarmed) < SKILL_LEVEL_JOURNEYMAN)
+				to_chat(H, span_warning("i'm not proficient enough to change stances."))
+				return TRUE
+			if(H.unarmed_balance == WBALANCE_SWIFT)
+				H.unarmed_balance = WBALANCE_HEAVY
+				to_chat(H, span_notice("I shift into a heavy stance."))
+			else
+				H.unarmed_balance = WBALANCE_SWIFT
+				to_chat(H, span_notice("I shift into a swift stance."))
+			H.update_a_intents()
+			return TRUE
+		// TA EDIT END
 		to_chat(H, span_warning("No active spell with an alt mode."))
 		return TRUE
 	spell.toggle_arc_mode(H)
@@ -140,9 +154,9 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/guard/down(client/user)
-	if(!ishuman(user.mob))
+	if(!ishuman(user.mob) && !isanimal(user.mob))
 		return FALSE
-	var/mob/living/carbon/human/H = user.mob
+	var/mob/living/H = user.mob
 	if(!H.cmode)
 		to_chat(H, span_warning("I need to be in combat mode to guard."))
 		return FALSE
@@ -203,9 +217,9 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/kick_intent/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!iscarbon(user.mob) && !isanimal(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
+	var/mob/living/C = user.mob
 	C.mmb_intent_change(QINTENT_KICK)
 	return TRUE
 
@@ -301,10 +315,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/rmb_intent_1/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.swap_rmb_intent(null, 1)
+	var/mob/living/C = user.mob
+	C.swap_rmb_intent(/datum/rmb_intent/feint)
 	return TRUE
 
 /datum/keybinding/carbon/rmb_intent_2
@@ -315,10 +329,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/rmb_intent_2/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.swap_rmb_intent(null, 2)
+	var/mob/living/C = user.mob
+	C.swap_rmb_intent(/datum/rmb_intent/aimed)
 	return TRUE
 
 /datum/keybinding/carbon/rmb_intent_3
@@ -329,10 +343,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/rmb_intent_3/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.swap_rmb_intent(null, 3)
+	var/mob/living/C = user.mob
+	C.swap_rmb_intent(/datum/rmb_intent/strong)
 	return TRUE
 
 /datum/keybinding/carbon/rmb_intent_4
@@ -343,10 +357,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/rmb_intent_4/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.swap_rmb_intent(null, 4)
+	var/mob/living/C = user.mob
+	C.swap_rmb_intent(/datum/rmb_intent/swift)
 	return TRUE
 
 /datum/keybinding/carbon/rmb_intent_5
@@ -357,10 +371,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/rmb_intent_5/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.swap_rmb_intent(null, 5)
+	var/mob/living/C = user.mob
+	C.swap_rmb_intent(/datum/rmb_intent/riposte)
 	return TRUE
 
 /datum/keybinding/carbon/rmb_intent_6
@@ -371,10 +385,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/rmb_intent_6/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.swap_rmb_intent(null, 6)
+	var/mob/living/C = user.mob
+	C.swap_rmb_intent(/datum/rmb_intent/weak)
 	return TRUE
 
 /datum/keybinding/carbon/cycle_rmb_intent
@@ -385,8 +399,8 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/cycle_rmb_intent/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
+	var/mob/living/C = user.mob
 	C.cycle_rmb_intent()
 	return TRUE

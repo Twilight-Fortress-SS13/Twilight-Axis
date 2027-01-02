@@ -144,6 +144,16 @@
 	wretch_job.current_positions = max(0, wretch_job.current_positions - 1)
 	update_wretch_slots()
 
+/datum/advclass/wretch/post_equip(mob/living/carbon/human/H)
+	. = ..()
+	var/obj/item/goldleech/leech = new(H)
+	for(var/slot in list(SLOT_BACK_L, SLOT_BACK_R, SLOT_BELT))
+		var/obj/item/container = H.get_item_by_slot(slot)
+		if(container && SEND_SIGNAL(container, COMSIG_TRY_STORAGE_INSERT, leech, null, TRUE, TRUE))
+			return
+	qdel(leech)
+	H.mind?.special_items["Goldleech"] = /obj/item/goldleech
+
 /proc/wretch_select_bounty(mob/living/carbon/human/H)
 	var/datum/wanted_bounty/bounty = new /datum/wanted_bounty/wretch(H)
 	bounty.ask(H)

@@ -299,6 +299,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 	/// A lazylist to store inhands data.
 	var/list/onprop
+	var/list/adopted_onmob_props
+	var/look_icon_state
+	var/look_name_text
+	var/look_desc_text
 	var/d_type = "blunt"
 	var/force_reupdate_inhand = TRUE
 	/// Sanity for smelteries to avoid runtimes, if this is a bar smelted through ore for exp gain
@@ -402,7 +406,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	if(ismob(loc))
 		if(altgripped)
 			if(gripsprite)
-				icon_state = "[initial(icon_state)]1"
+				icon_state = "[get_base_icon_state()]1"
 				var/datum/component/decal/blood/B = GetComponent(/datum/component/decal/blood)
 				if(B)
 					B.remove()
@@ -416,7 +420,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			return
 		if(wielded)
 			if(gripsprite)
-				icon_state = "[initial(icon_state)]1"
+				icon_state = "[get_base_icon_state()]1"
 				var/datum/component/decal/blood/B = GetComponent(/datum/component/decal/blood)
 				if(B)
 					B.remove()
@@ -430,7 +434,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			return
 		if(gripsprite)
 			if(!override_state)
-				icon_state = initial(icon_state)
+				icon_state = get_base_icon_state()
 			else
 				icon_state = "[override_state]"
 			var/datum/component/decal/blood/B = GetComponent(/datum/component/decal/blood)
@@ -589,7 +593,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		to_chat(usr, output)
 
 	if(href_list["explainbalance"])
-		var/output = span_red("A <b>heavy</b> weapon is easier to dodge, and inflicts <b>[STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL]</b> stamina damage per level of STR difference on a parrying defender.\n")
+		var/output = span_red("A <b>heavy</b> weapon: when an enemy parries your blow, each of your STR points above 10 damages their weapon's integrity by <b>0.30%</b> (up to <b>1.5%</b> at STR 15) and its sharpness by 70% of that.\n") //TA EDIT
 
 		output += span_nicegreen("A <b>swift</b> balance weapon reduces the enemy's parry chance depending on SPD difference. \n\
 		Targeting harder to hit zones such as hands, feet, stomach or face zones has a defense reduction cap at [SWIFTCAP_PRECISE]%</b>. \n\
@@ -599,8 +603,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		Defender's difference in INT and PER (if higher) may reduce the parry penalty in some circumstances. \n\
 		Having a swift weapon in your dominant hand and nothing in your off-hand increases your parry chance.")
 
-		output += span_notice("A <b>normal</b> balance weapon helps against both balances by lowering swift's parry reduction by <b>10</b>, \n\
-		and blocking <b>[abs(STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL)]</b> stamina damage done by heavy balance")
+		output += span_notice("A <b>normal</b> balance weapon reduces the cooldown of your RMB abilities - bait, feint, defend and special - by <b>30%</b>, and lowers the extra stamina swift and strong attacks cost from <b>10</b> to <b>7</b>.") //TA EDIT
 
 		if(!usr.client.prefs.no_examine_blocks)
 			output = examine_block(output)
@@ -1089,6 +1092,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.
 //Set disable_warning to TRUE if you wish it to not give you outputs.
 /obj/item/proc/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
+	if(SEND_SIGNAL(src, COMSIG_ITEM_MOB_CAN_EQUIP, M, slot, disable_warning) & COMPONENT_ITEM_BLOCK_EQUIP)
+		return FALSE
 	if((is_silver || (is_even_lesser_silver && is_npc(M)) || smeltresult == /obj/item/ingot/silver) && !is_lesser_silver && (HAS_TRAIT(M, TRAIT_SILVER_WEAK) &&	!M.has_status_effect(STATUS_EFFECT_ANTIMAGIC)))
 		var/datum/antagonist/vampire/V_lord = M.mind?.has_antag_datum(/datum/antagonist/vampire/)
 		if(V_lord?.generation >= GENERATION_METHUSELAH)
@@ -1848,7 +1853,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		damage_overlay = null
 	if (!obj_broken)
 		return
-	var/icon/damaged_icon = icon(initial(icon), icon_state, , TRUE)
+	var/icon/damaged_icon = icon(icon, icon_state, , TRUE)
 	damaged_icon.Blend("#fff", ICON_ADD)
 	damaged_icon.Blend(icon(dam_icon, dam_icon_state), ICON_MULTIPLY)
 	var/mutable_appearance/damage = new(damaged_icon)

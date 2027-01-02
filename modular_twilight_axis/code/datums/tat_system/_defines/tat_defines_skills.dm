@@ -115,6 +115,8 @@
 #define TAT_VIRTUE_CHOICE_COMBAT_MACES "Mace Skill (JMAN)"
 #define TAT_VIRTUE_CHOICE_COMBAT_POLEARMS "Polearm Skill (JMAN)"
 #define TAT_VIRTUE_CHOICE_COMBAT_STAVES "Staves Skill (JMAN)"
+#define TAT_VIRTUE_CHOICE_COMBAT_BOWS "Bow Skill (JMAN)"
+#define TAT_VIRTUE_CHOICE_COMBAT_CROSSBOWS "Crossbow Skill (JMAN)"
 
 #define TAT_VIRTUE_CHOICE_APPRENTICE_MINING "Mining Skill (+3, Up to Legendary)"
 #define TAT_VIRTUE_CHOICE_APPRENTICE_LUMBERJACKING "Lumberjacking Skill (+3, Up to Legendary)"
@@ -141,6 +143,7 @@
 #define TAT_VIRTUE_SKILL_CAP_BONUS_RULES list( \
 	/datum/virtue/combat/magical_potential = list(/datum/skill/magic/arcane = 1), \
 	/datum/virtue/combat/devotee = list(/datum/skill/magic/holy = 1), \
+	/datum/virtue/utility/riding = list(/datum/skill/misc/riding = SKILL_LEVEL_MASTER), \
 	/datum/virtue/utility/performer = list(/datum/skill/misc/music = 6) \
 )
 
@@ -164,7 +167,9 @@
 		TAT_VIRTUE_CHOICE_COMBAT_WHIPS = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN), \
 		TAT_VIRTUE_CHOICE_COMBAT_MACES = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN), \
 		TAT_VIRTUE_CHOICE_COMBAT_POLEARMS = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN), \
-		TAT_VIRTUE_CHOICE_COMBAT_STAVES = list(/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN) \
+		TAT_VIRTUE_CHOICE_COMBAT_STAVES = list(/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN), \
+		TAT_VIRTUE_CHOICE_COMBAT_BOWS = list(/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN), \
+		TAT_VIRTUE_CHOICE_COMBAT_CROSSBOWS = list(/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN) \
 	), \
 	/datum/virtue/utility/apprentice = list( \
 		TAT_VIRTUE_CHOICE_APPRENTICE_MINING = list(/datum/skill/labor/mining = SKILL_LEVEL_JOURNEYMAN), \

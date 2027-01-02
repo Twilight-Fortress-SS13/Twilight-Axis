@@ -44,7 +44,7 @@
 		inqdesc = "An ever-attentive ear... [span_notice("This ear hasn't been bent. It's unlabelled.")]"
 		desc = inqdesc
 		return
-	label = uppertext(trim(input, 7))
+	label = sanitize(uppertext(trim(input, 7)))
 	inqdesc = "An ever-attentive ear... [span_notice("This ear's been bent. It's labelled as [label].")]"
 	desc = inqdesc
 	return

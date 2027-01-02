@@ -33,7 +33,10 @@
 		if(recently_cleared)
 			continue
 		var/threat_region_id = get_subroute_threat_region(subroute)
-		if(!pick_blockade_faction_for(SSregionthreat.get_region(threat_region_id)))
+		var/datum/threat_region/threat_region = SSregionthreat.get_region(threat_region_id)
+		if(threat_region?.get_danger_level() == DANGER_LEVEL_SAFE)
+			continue
+		if(!pick_blockade_faction_for(threat_region))
 			continue
 		if(!SSquestpool.has_landmark_for_region(threat_region_id))
 			continue
@@ -100,11 +103,25 @@
 		ER.day_last_cleared = ECONOMY_DAY
 	SStreasury.dirty_market_view()
 	GLOB.active_blockades -= B
-	release_manor_backlogs() //TA EDIT
+	INVOKE_ASYNC(src, PROC_REF(release_manor_backlogs)) // TA EDIT
 	if(reason == "cleared")
 		record_round_statistic(STATS_BLOCKADES_CLEARED, 1)
 		announce_blockade_cleared(B)
 	qdel(B)
+
+/datum/controller/subsystem/economy/proc/relieve_blockade(region_id, cause)
+	var/datum/blockade/oldest
+	for(var/datum/blockade/B as anything in GLOB.active_blockades)
+		if(B.threat_region_name != region_id || B.has_active_scroll())
+			continue
+		if(!oldest || B.day_started < oldest.day_started)
+			oldest = B
+	if(!oldest)
+		return FALSE
+	record_round_statistic(STATS_BLOCKADES_CLEARED, 1)
+	announce_blockade_relieved(oldest, cause)
+	clear_blockade(oldest, "relieved")
+	return TRUE
 
 /datum/controller/subsystem/economy/proc/roundstart_blockades()
 	var/count = rand(BLOCKADE_ROUNDSTART_COUNT_MIN, BLOCKADE_ROUNDSTART_COUNT_MAX)
@@ -135,3 +152,6 @@
 
 /datum/controller/subsystem/economy/proc/announce_blockade_cleared(datum/blockade/B)
 	scom_announce("<font color='#5cb85c'>The blockade on the road to [B.get_region_names()] has been broken.</font>")
+
+/datum/controller/subsystem/economy/proc/announce_blockade_relieved(datum/blockade/B, cause)
+	scom_announce("<font color='#5cb85c'>The blockade on the road to [B.get_region_names()] has been broken. [cause]</font>")

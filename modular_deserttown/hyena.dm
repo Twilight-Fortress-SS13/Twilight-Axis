@@ -46,18 +46,11 @@
 	name = "remains"
 	gender = PLURAL
 	icon_state = "bones"
-//	icon = 'icons/roguetown/mob/monster/vol.dmi'
+	icon = 'modular_deserttown/icons/Hyena.dmi'
 
 /mob/living/simple_animal/hostile/retaliate/rogue/hyena/Initialize()
 	. = ..()
-	AddElement(/datum/element/ai_flee_while_injured, 0.75, 0.4)
 	AddComponent(/datum/component/deaggro_despawn, 44 SECONDS)
-
-	gender = MALE
-	if(prob(33))
-		gender = FEMALE
-	ADD_TRAIT(src, TRAIT_CRITICAL_WEAKNESS, TRAIT_GENERIC)
-	update_icon()
 
 /mob/living/simple_animal/hostile/retaliate/rogue/hyena/death(gibbed)
 	..()

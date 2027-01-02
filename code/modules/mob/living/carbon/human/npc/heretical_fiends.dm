@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/heretical_fiend_no_gear
+	MAP_LABEL("FIEND - NO GEAR")
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_HERETICAL_FIEND, FACTION_DUNDEAD)
 	ambushable = FALSE
@@ -53,11 +54,11 @@
 			beltr = /obj/item/reagent_containers/glass/bottle/alchemical/healthpot
 
 /mob/living/carbon/human/species/human/northern/heretical_fiend_no_gear/zizo_cultist
+	MAP_LABEL("FIEND - ZIZO")
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_HERETICAL_FIEND, FACTION_DUNDEAD)
 	ambushable = FALSE
 	cmode = 1
-	dodgetime = 30
 	a_intent = INTENT_HELP
 	d_intent = INTENT_DODGE
 	possible_mmb_intents = list(INTENT_BITE, INTENT_JUMP, INTENT_KICK, INTENT_SPECIAL)

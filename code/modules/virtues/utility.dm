@@ -286,6 +286,12 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 	. = ..()
 	add_verb(recipient, /mob/living/carbon/human/proc/praysuicide)
 
+/datum/virtue/utility/hollow/handle_traits(mob/living/carbon/human/recipient)
+	..()
+	if(HAS_TRAIT(recipient, TRAIT_HEMOPHAGE))
+		to_chat(recipient, "My reliance on lyfeblood cannot be severed!")
+		REMOVE_TRAIT(recipient, TRAIT_NOHUNGER, TRAIT_VIRTUE)
+
 /datum/virtue/utility/deadened
 	name = "Deadened"
 	desc = "Some terrible incident colours my past, and now, I feel nothing."
@@ -360,6 +366,7 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 	added_traits = list(TRAIT_HOMESTEAD_EXPERT)
 	desc = "You've worked in or around the docks enough to steal away a sack of supplies that no one would surely miss, just in case. You've picked up on some cooking and fishing tips in your spare time, as well."
 	ui_fa_icon = "fish-fins"
+	unlisted = TRUE //TA EDIT (вывод из выбора до переработки)
 	added_stashed_items = list("Bag of Food" = /obj/item/storage/roguebag/food)
 	added_skills = list(list(/datum/skill/craft/cooking, 3, 6),
 						list(/datum/skill/labor/fishing, 2, 6))

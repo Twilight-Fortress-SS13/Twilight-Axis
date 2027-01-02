@@ -25,8 +25,9 @@
 	var/autoupdate = TRUE
 	/// If the UI has been initialized yet.
 	var/initialized = FALSE
-	/// Time of opening the window.
-	var/opened_at
+	/// The world.time this UI has to finish its first handshake by, set once in open()
+	var/initialization_deadline
+	var/opened_at // TA EDIT
 	/// Stops further updates when close() was called.
 	var/closing = FALSE
 	/// The status/visibility of the UI.
@@ -100,9 +101,9 @@
 	window = SStgui.request_pooled_window(user)
 	if(!window)
 		return FALSE
-	opened_at = world.time
 	window.acquire_lock(src)
 	if(!window.is_ready())
+		initialization_deadline = world.time + TGUI_WINDOW_STARTUP_TIMEOUT
 		var/datum/asset/core_asset = get_asset_datum(/datum/asset/simple/tgui) // TA EDIT START
 		if(!can_continue_open())
 			return FALSE
@@ -110,6 +111,7 @@
 			strict_mode = TRUE,
 			assets = list(core_asset)) // TA EDIT END
 	else
+		initialization_deadline = world.time + (isnewplayer(user) ? 30 SECONDS : TGUI_PING_TIMEOUT) // TA EDIT
 		window.send_message("ping")
 	if(!can_continue_open()) // TA EDIT START
 		return FALSE
@@ -354,9 +356,8 @@
 		close(can_be_suspended = FALSE)
 		return
 	// Validate ping
-	var/ping_timeout = isnewplayer(user) ? 30 SECONDS : TGUI_PING_TIMEOUT // TA EDIT START
-	if(!initialized && world.time - opened_at > ping_timeout)
-		log_tgui(user, "Error: Zombie window detected, closing. (interface=[interface], elapsed=[(world.time - opened_at) / 10]s, timeout=[ping_timeout / 10]s)", // TA EDIT END
+	if(!initialized && world.time > initialization_deadline)
+		log_tgui(user, "Error: Zombie window detected, closing. (interface=[interface], elapsed=[(world.time - opened_at) / 10]s, timeout=[(initialization_deadline - opened_at) / 10]s)", // TA EDIT
 			window = window,
 			src_object = src_object)
 		close(can_be_suspended = FALSE)

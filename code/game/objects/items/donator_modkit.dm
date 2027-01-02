@@ -5,8 +5,7 @@
 
 // Two things to note;
 	// Weapon-specific morphing elixirs are available under "enchantingkit/weapon". Make sure the resulting item(s) has "rogueweapon/example/[X]" as its path, or else the reskinning code'll screw up.
-	// Non-weapon-specific mrphing elixirs with multiple target items should be sorted by the amount of subpaths they have, from highest to lowest, to avoid unintended overwrites.
-		// I.E - "sword/long/exe/cloth" should be placed above "sword/long/exe", "sword/long/exe" should be placed above "sword/long", and so forth.
+	// Morphing elixirs with multiple target items always use the listed path closest to the item's own, so the order of target_items doesn't matter.
 
 /obj/item/enchantingkit
 	name = "morphing elixir"
@@ -24,57 +23,29 @@
 	/// Basically checks whether anything forked off the listed paths can be transformed, or if it'll only work with the specifically-listed items. Tick this to TRUE if you want to avoid unintentional upgrades.
 	var/custom_name = FALSE
 	/// Similar to using a quill on an item, this attaches the original item's name onto the newly-transformed one (like "plate arm harness (bracers)".) If ticked, transforming an item makes it completely adopt the new name.
+	var/reject_artifacts = FALSE
+	/// Swaps the item for a new result item instead of only changing its look. For results with behavior of their own.
+	var/replaces_item = FALSE
 
-/obj/item/enchantingkit/proc/can_morph_item(obj/item/I)
-	if(!I || !LAZYLEN(target_items))
-		return FALSE
+/obj/item/enchantingkit/proc/get_target_type(obj/item/I)
+	if(exact_type)
+		if(I.type in target_items)
+			return I.type
+		if(!HAS_TRAIT(I, TRAIT_RELIC))
+			return null
+		var/base_type = type2parent(I.type)
+		while(base_type && is_abstract(base_type))
+			base_type = type2parent(base_type)
+		return (base_type in target_items) ? base_type : null
+	var/current_type = I.type
+	while(current_type)
+		if(current_type in target_items)
+			return current_type
+		current_type = type2parent(current_type)
+	return null
 
-	for(var/T in target_items)
-		if(exact_type)
-			if(I.type == T)
-				return TRUE
-		else if(istype(I, T))
-			return TRUE
-
-	return FALSE
-
-/obj/item/enchantingkit/proc/get_result_type(obj/item/I)
-	if(!can_morph_item(I))
-		return null
-
-	var/result_type = null
-
-	for(var/T in target_items)
-		if(exact_type)
-			if(I.type != T)
-				continue
-		else if(!istype(I, T))
-			continue
-
-		result_type = target_items[T]
-		break
-
-	if(!result_type && result_item)
-		result_type = result_item
-
-	if(!result_type && !result_item)
-		CRASH("No result_item on a donator kit while result_type was empty. Something went wrong.")
-
-	return result_type
-
-/obj/item/enchantingkit/proc/prepare_morph_target(obj/item/I, mob/user)
-	if(!I || !user)
-		return FALSE
-
-	if(I.GetComponent(/datum/component/conjured_item))
-		to_chat(user, span_warning("[src] cannot morph conjured items."))
-		return FALSE // TA EDIT
-
-	if(I.loc == user)
-		user.temporarilyRemoveItemFromInventory(I, TRUE)
-
-	remove_item_from_storage(I)
-	return TRUE
+/obj/item/enchantingkit/proc/can_morph_item(obj/item/I) // TA EDIT
+	return I && length(target_items) && get_target_type(I) // TA EDIT
 
 /obj/item/enchantingkit/proc/copy_item_var(datum/source, datum/target, var_name)
 	if(!source || !target || !var_name)
@@ -218,17 +189,49 @@
 	if(!I || !user)
 		return ..()
 
-	if(!can_morph_item(I))
+	var/target_type = get_target_type(I) // TA EDIT START
+	if(!target_type)
 		return ..()
 
-	var/result_type = selected_result_type || get_result_type(I) // TA EDIT
+	var/result_type = selected_result_type || target_items[target_type] || result_item // TA EDIT END
 
 	if(!result_type)
 		to_chat(user, span_warning("[src] doesn't know how to morph [I]."))
 		return TRUE
 
-	if(!prepare_morph_target(I, user)) // TA EDIT
-		return TRUE // TA EDIT
+	if(I.item_flags & NO_RESKIN)
+		to_chat(user, span_warning("[I] cannot be morphed."))
+		return TRUE
+
+	if(I.GetComponent(/datum/component/conjured_item))
+		to_chat(user, span_warning("[src] cannot morph conjured items."))
+		return TRUE
+
+	var/is_relic = HAS_TRAIT(I, TRAIT_RELIC)
+	if(is_relic && reject_artifacts)
+		to_chat(user, span_warning("[src] cannot morph artifacts."))
+		return TRUE
+
+	if(is_relic || !replaces_item)
+		var/obj/item/look = new result_type()
+		to_chat(user, span_notice("You apply the [src] to [I], using the enchanting dust and tools to turn it into [look]."))
+		if(is_relic)
+			I.add_look_text(look.name, look.desc)
+		else
+			I.name = custom_name ? look.name : "[look.name] <font size = 1>([I.name])</font>"
+			I.desc = look.desc
+		I.adopt_look(look)
+		qdel(look)
+		I.update_slot_icon()
+		user.update_inv_hands()
+		user.update_body()
+		qdel(src)
+		return TRUE
+
+	if(I.loc == user)
+		user.temporarilyRemoveItemFromInventory(I, TRUE)
+
+	remove_item_from_storage(I)
 
 	var/turf/T = get_turf(user)
 	if(!T)
@@ -287,9 +290,108 @@
 	qdel(src)
 	return TRUE
 
+/obj/item/proc/add_look_text(look_name, look_desc)
+	if(look_name_text)
+		name = replacetextEx(name, look_name_text, "")
+	if(look_desc_text)
+		desc = replacetextEx(desc, look_desc_text, "")
+	look_name_text = " <font size = 1>([look_name])</font>"
+	look_desc_text = look_desc ? "</br>\"[look_desc]\"" : null
+	name += look_name_text
+	desc += look_desc_text
+
+/obj/item/proc/get_base_icon_state()
+	return look_icon_state || initial(icon_state)
+
+/obj/item/proc/adopt_look(obj/item/look)
+	cut_overlays()
+	icon = look.icon
+	icon_state = look.icon_state
+	look_icon_state = look.icon_state
+	item_state = look.item_state
+	gripsprite = look.gripsprite
+	override_state = gripsprite ? look.icon_state : null
+	lefthand_file = look.lefthand_file
+	righthand_file = look.righthand_file
+	mob_overlay_icon = look.mob_overlay_icon
+	alternate_worn_layer = look.alternate_worn_layer
+	worn_x_dimension = look.worn_x_dimension
+	worn_y_dimension = look.worn_y_dimension
+	inhand_x_dimension = look.inhand_x_dimension
+	inhand_y_dimension = look.inhand_y_dimension
+	worn_offsets = look.worn_offsets
+	bigboy = look.bigboy
+	dropshrink = look.dropshrink
+	pixel_x = look.pixel_x
+	pixel_y = look.pixel_y
+	icon_angle = look.icon_angle
+	icon_angle_wielded = look.icon_angle_wielded
+	experimental_inhand = look.experimental_inhand
+	experimental_onhip = look.experimental_onhip
+	experimental_onback = look.experimental_onback
+	sleeved = look.sleeved
+	sleevetype = look.sleevetype
+	nodismemsleeves = look.nodismemsleeves
+	boobed = look.boobed
+	boobed_detail = look.boobed_detail
+	sleeved_detail = look.sleeved_detail
+	detail_tag = look.detail_tag
+	detail_color = look.detail_color
+	altdetail_tag = look.altdetail_tag
+	altdetail_color = look.altdetail_color
+	bloody_icon = look.bloody_icon
+	bloody_icon_state = look.bloody_icon_state
+	dam_icon = look.dam_icon
+	dam_icon_state = look.dam_icon_state
+	var/list/look_highlight = look.get_examine_highlight_status()
+	examine_highlight_severity = look_highlight?[1]
+	examine_highlight_desc = look_highlight?[2]
+	remove_atom_colour(FIXED_COLOUR_PRIORITY)
+	if(look.color)
+		add_atom_colour(look.color, FIXED_COLOUR_PRIORITY)
+	onprop = null
+	adopted_onmob_props = list()
+	for(var/prop_tag in list("gen", "wielded", "altgrip", "onbelt", "onback"))
+		adopted_onmob_props[prop_tag] = look.getonmobprop(prop_tag)
+	refresh_detail_overlay()
+	update_damaged_state()
+	var/datum/component/decal/blood/blood_decal = GetComponent(/datum/component/decal/blood)
+	if(blood_decal)
+		blood_decal.generate_appearance()
+		blood_decal.apply()
+	update_transform()
+
+/obj/item/rogueweapon/adopt_look(obj/item/rogueweapon/look)
+	if(istype(look))
+		sheathe_icon = look.sheathe_icon
+		if(!look.base_implement_name)
+			base_implement_name = null
+	return ..()
+
+/obj/item/rogueweapon/spellbook/adopt_look(obj/item/rogueweapon/spellbook/look)
+	. = ..()
+	if(istype(look))
+		base_icon_state = look.base_icon_state
+		picked = look.picked
+	update_icon()
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/adopt_look(obj/item/look)
+	. = ..()
+	shiftable = FALSE
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/adopt_look(obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/look)
+	. = ..()
+	if(istype(look))
+		hasloadedsprite = look.hasloadedsprite
+	update_icon()
+
 /obj/item/enchantingkit/weapon/pre_attack(obj/item/I, mob/user)
 	if(!I || !user)
 		return ..()
+
+	if(I.item_flags & NO_RESKIN)
+		to_chat(user, span_warning("[I] cannot be morphed."))
+		return TRUE
 
 	if(!isturf(I.loc))
 		to_chat(user, span_info("This should be on the floor, lest I spill it onto myself."))
@@ -298,10 +400,18 @@
 	if(!istype(I, /obj/item/rogueweapon))
 		return ..()
 
-	if(!can_morph_item(I))
+	var/target_type = get_target_type(I) // TA EDIT START
+	if(!target_type)
 		return ..()
 
-	var/R_type = result_item
+	if(I.GetComponent(/datum/component/conjured_item))
+		to_chat(user, span_warning("[src] cannot morph conjured items."))
+		return TRUE
+	if(reject_artifacts && HAS_TRAIT(I, TRAIT_RELIC))
+		to_chat(user, span_warning("[src] cannot morph artifacts."))
+		return TRUE
+
+	var/R_type = target_items[target_type] || result_item // TA EDIT END
 
 	if(!R_type)
 		to_chat(user, span_warning("[src] doesn't know how to morph [I]."))
@@ -316,6 +426,7 @@
 
 	TI.icon = RI::icon
 	TI.icon_state = RI::icon_state
+	TI.look_icon_state = RI::icon_state
 	TI.item_state = RI::item_state
 	TI.override_state = RI::icon_state
 	TI.lefthand_file = RI::lefthand_file
@@ -341,11 +452,13 @@
 		TI.vars["is_silver"] = old_is_silver
 
 	to_chat(user, span_notice("You apply the [src] to [I], using the enchanting dust and tools to turn it into [RI::name]."))
-	if(custom_name == FALSE)
-		I.name = "[RI::name] <font size = 1>([I.name])</font>"
+	if(HAS_TRAIT(I, TRAIT_RELIC))
+		I.add_look_text(RI::name, RI::desc)
+		I.adopted_onmob_props = null
+		I.onprop = null
 	else
-		I.name = RI::name
-	I.desc = RI::desc
+		I.name = custom_name ? RI::name : "[RI::name] <font size = 1>([I.name])</font>"
+		I.desc = RI::desc
 	I.update_transform()
 
 	if(ismob(user))
@@ -510,7 +623,9 @@
 	custom_name = TRUE
 	icon_loadout = /obj/item/clothing/suit/roguetown/armor/chainmail/donator
 
+// Visually look skimpier for coverage, so making them reject artifacts for now.
 /obj/item/enchantingkit/heartplate
+	reject_artifacts = TRUE
 	name = "'Heartplate' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Bronze Cuirass, an Iron Breastplate, a Steel Cuirass, or a set of Leather Armor."
 	target_items = list(
@@ -618,14 +733,14 @@
 	target_items = list(
 		/obj/item/rogueweapon/sword/long
 	)
-	result_item = /obj/item/rogueweapon/donator_longsword
+	result_item = /obj/item/rogueweapon/example/donator_longsword
 
 /obj/item/enchantingkit/weapon/donator_imbuedlongsword
 	name = "'Imbued Longsword' morphing elixir"
 	target_items = list(
 		/obj/item/rogueweapon/sword/long
 	)
-	result_item = /obj/item/rogueweapon/donator_imbuedlongsword
+	result_item = /obj/item/rogueweapon/example/donator_imbuedlongsword
 
 /obj/item/enchantingkit/jadehalfmask
 	name = "'Jade Halfmask' morphing elixir"
@@ -640,7 +755,9 @@
 	custom_name = TRUE
 	icon_loadout = /obj/item/clothing/mask/rogue/facemask/steel/donator
 
+// Visually look skimpier for coverage, so making them reject artifacts for now.
 /obj/item/enchantingkit/plackart
+	reject_artifacts = TRUE
 	name = "'Plackart' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Bronze Cuirass, an Iron Breastplate, a Steel Cuirass, a Fencing Cuirass, or a set of Leather Armor."
 	target_items = list(
@@ -740,6 +857,7 @@
 	exact_type = TRUE
 
 /obj/item/enchantingkit/donator_jacketed_gambeson_short
+	replaces_item = TRUE
 	name = "'Short Jacketed Gambeson' morphing elixr"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Padded Gambeson, Gambeson, or Light Gambeson.."
 	target_items = list(
@@ -752,6 +870,7 @@
 	icon_loadout = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/donator_arming
 
 /obj/item/enchantingkit/donator_jacketed_gambeson_long
+	replaces_item = TRUE
 	name = "'Long Jacketed Gambeson' morphing elixr"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Padded Gambeson, Gambeson, or Light Gambeson."
 	target_items = list(
@@ -778,6 +897,7 @@
 	custom_name = TRUE
 
 /obj/item/enchantingkit/donator_case
+	replaces_item = TRUE
 	name = "'Cased Satchel' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Satchel, Backpack \
 	or Rucksack. Note that this will dissolve any items stored inside the chosen Satchel; make sure to empty it out, beforehand!"
@@ -797,6 +917,7 @@
 	result_item = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/avantyne
 
 /obj/item/enchantingkit/donator_rockhillarmet
+	replaces_item = TRUE
 	name = "'Knight-Errant's Armet' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Steel or Iron Knight's Armet."
 	target_items = list(
@@ -892,6 +1013,7 @@
 
 // Strudel
 /obj/item/enchantingkit/strudel1
+	replaces_item = TRUE
 	name = "'Grenzelhoft Mage Vest' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Robe"
 	target_items = list(/obj/item/clothing/suit/roguetown/shirt/robe,
@@ -941,6 +1063,12 @@
 	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Visored Sallet"
 	target_items = list(/obj/item/clothing/head/roguetown/helmet/sallet/visored)
 	result_item = /obj/item/clothing/head/roguetown/helmet/sallet/visored/gilded
+
+/obj/item/enchantingkit/rebel_sabre
+	replaces_item = TRUE
+	name = "'Tribute' morphing elixir"
+	target_items = list(/obj/item/rogueweapon/sword/sabre)
+	result_item = /obj/item/rogueweapon/sword/sabre/tribute
 
 // Bigfoot
 /obj/item/enchantingkit/bigfoot
@@ -1188,7 +1316,7 @@
 	) // TA EDIT END
 	result_item = /obj/item/rogueweapon/example/koruu_longsword
 
-/obj/item/enchantingkit/weapon/koruu_etrusca
+/obj/item/enchantingkit/weapon/pneumothorax_etrusc
 	name = "'Colada' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Longsword" // TA EDIT
 	target_items = list( // TA EDIT START
@@ -1197,9 +1325,9 @@
 		/obj/item/rogueweapon/sword/long/etruscan,
 		/obj/item/rogueweapon/sword/long/ap
 	) // TA EDIT END
-	result_item = /obj/item/rogueweapon/example/koruu_etrusca
+	result_item = /obj/item/rogueweapon/example/pneumothorax_etrusc
 
-/obj/item/enchantingkit/weapon/koruu_judgement
+/obj/item/enchantingkit/weapon/pneumothorax_judgement
 	name = "'A Durthurian Tale' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specifc item. Required: Longsword or Judgement" // TA EDIT
 	target_items = list( // TA EDIT START
@@ -1209,7 +1337,7 @@
 		/obj/item/rogueweapon/sword/long/judgement,
 		/obj/item/rogueweapon/sword/long/ap
 	) // TA EDIT END
-	result_item = /obj/item/rogueweapon/example/koruu_judgement
+	result_item = /obj/item/rogueweapon/example/pneumothorax_judgement
 
 /obj/item/enchantingkit/bloakplate
 	name = "'Woad-Blessed Cuirass' morphing elixir"
@@ -1348,6 +1476,7 @@
 	result_item = /obj/item/rogueweapon/example/euthanasia
 
 /obj/item/enchantingkit/donator_rivercadaver_tabis
+	replaces_item = TRUE
 	name = "'Tabis' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of some Leather Boots, Hardened \
 	Leather Boots, Psydonic Leather Boots, or Inquisitorial Boots."
@@ -1472,6 +1601,7 @@
 
 // LimeTease
 /obj/item/enchantingkit/limetease
+	replaces_item = TRUE
 	name = "'visored sallet - abyssor templar' morphing elixir"
 	target_items = list(
 		/obj/item/clothing/head/roguetown/helmet/sallet/visored					= /obj/item/clothing/head/roguetown/helmet/sallet/visored/limetease,
@@ -1627,6 +1757,7 @@
 
 // Truill
 /obj/item/enchantingkit/truill_flowerblade
+	replaces_item = TRUE
 	name = "'Beflowered Longsword' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of an Enduring Longsword, a Psydonic Longsword, or an Anointed Longsword."
 	target_items = list(
@@ -1684,7 +1815,9 @@
 	result_item = null
 	icon_loadout = /obj/item/rogueweapon/woodstaff/implement/greater/blacksteel/donator_rhynn/glow
 
+// Have sex restrictions, so cannot accept artifacts.
 /obj/item/enchantingkit/rhynnrhynn_brigandine
+	reject_artifacts = TRUE
 	name = "'Jacketed Brigandine' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Lightweight Brigandine vest."
 	target_items = list(/obj/item/clothing/suit/roguetown/armor/brigandine/light)
@@ -1764,6 +1897,7 @@
 	exact_type = TRUE
 
 /obj/item/enchantingkit/hellpossum_apostle_helm
+	replaces_item = TRUE
 	name = "'Apostle's Heavy Burgeonet' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Pigface Bascinet, Hounskull Bascinet, Roundface Bascinet, or its Aventailed \
 	variant."
@@ -1778,6 +1912,7 @@
 	exact_type = TRUE
 
 /obj/item/enchantingkit/hellpossum_apostle_winghelm
+	replaces_item = TRUE
 	name = "'Apostle's Winged Burgeonet' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Pigface Bascinet, Hounskull Bascinet, or Roundface Bascinet."
 	target_items = list(
@@ -1790,6 +1925,7 @@
 	exact_type = TRUE
 
 /obj/item/enchantingkit/hellpossum_apostle_wingsallet
+	replaces_item = TRUE
 	name = "'Apostle's Winged Sallet' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Visored Sallet."
 	target_items = list(
@@ -1857,6 +1993,14 @@
 		/obj/item/rogueweapon/greataxe
 	)
 	result_item = /obj/item/rogueweapon/example/kadeguandao
+
+/obj/item/enchantingkit/kadedruid
+	name = "'Cropped druidic armor' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of A druid's armor."
+	target_items = list(
+		/obj/item/clothing/suit/roguetown/armor/leather/druid
+	)
+	result_item = /obj/item/clothing/suit/roguetown/armor/leather/druid/kade
 
 /obj/item/enchantingkit/weapon/kadedao
 	name = "'Spring Cometh' morphing elixr"
@@ -2025,6 +2169,7 @@
 
 // Scidragon
 /obj/item/enchantingkit/sci_flame
+	replaces_item = TRUE
 	name = "'Flametongue' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Shamshir."
 	target_items = list(
@@ -2033,6 +2178,7 @@
 	icon_loadout = /obj/item/rogueweapon/sword/sabre/shamshir/dono_scidragon_flame
 
 /obj/item/enchantingkit/sci_sand
+	replaces_item = TRUE
 	name = "'Sandlash' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Shamshir."
 	target_items = list(
@@ -2060,6 +2206,7 @@
 	result_item = /obj/item/rogueweapon/sword/long/ap/yoshi_estoc
 
 /obj/item/enchantingkit/limeastratahelm
+	replaces_item = TRUE
 	name = "The True Astratan Helmet"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of an Astratan Helmet."
 	target_items = list(
@@ -2140,6 +2287,7 @@
 	result_item = /obj/item/rogueweapon/example/dominion_shield
 
 /obj/item/enchantingkit/dominion_cestus
+	replaces_item = TRUE
 	name = "'Dominion Cestus' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of Weighted Bandages, Pugilistic Bandages, \
 	Leather Gloves, Hardened Leather Gloves, Chain Gauntlets, Plate Gauntlets, Steel Knuckles, Bronze Knuckles, Iron Knuckles, Silver Knuckles, or Blacksteel Knuckles."
@@ -2174,6 +2322,7 @@
 
 // Flybrokenwings, Revennui
 /obj/item/enchantingkit/slagsword
+	replaces_item = TRUE
 	name = "'slag sword' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Longsword."
 	target_items = list(/obj/item/rogueweapon/sword/long = /obj/item/rogueweapon/sword/long/slagsword)
@@ -2243,3 +2392,17 @@
 	target_items = list(/obj/item/rogueweapon/sword/long)
 	result_item = /obj/item/rogueweapon/sword/long/litepurple
 	custom_name = TRUE
+
+// LimeTease
+/obj/item/enchantingkit/wazkatana
+	name = "'Shogyō Mujō' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Ssangsudo."
+	target_items = list(/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo)
+	result_item = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/wazkatana
+
+// LimeTease
+/obj/item/enchantingkit/limekatana
+	name = "'Sureiyā' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Ssangsudo."
+	target_items = list(/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo)
+	result_item = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/limekatana

@@ -4,11 +4,11 @@
 */
 
 /mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter
+	MAP_LABEL("MADHUNT")
 	ai_controller = /datum/ai_controller/human_npc
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_MADMEN, FACTION_BANDITS) // Avoid them hitting bandits in dungeon
 	ambushable = FALSE
-	dodgetime = 15
 	npc_archetype = /datum/npc_archetype/mad_touched/hunter
 
 /mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/ambush
@@ -158,6 +158,7 @@
 	REMOVE_TRAIT(src, TRAIT_NODROP, CURSED_ITEM_TRAIT)
 
 /mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/archer
+	MAP_LABEL("MADHUNT - ARC")
 	ai_controller = /datum/ai_controller/human_npc/archer
 	npc_archetype = /datum/npc_archetype/mad_touched/marksman
 

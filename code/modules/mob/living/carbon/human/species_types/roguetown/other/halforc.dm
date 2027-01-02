@@ -4,6 +4,9 @@
 /datum/species/halforc
 	name = "Half Orc"
 	id = "halforc"
+	race_titles = list(
+		"Orc",			//We do this to avoid adding more individual races.
+	)
 	origin_default = /datum/virtue/origin/avar
 	origin = "Aavnr"
 	base_name = "Humen"
@@ -121,7 +124,8 @@
 		"Spirit Crusher" = SKIN_COLOR_SPIRITCRUSHER,
 		"Iron Splinter" = SKIN_COLOR_IRON_SPLINTER,
 		"Glass Crag" = SKIN_COLOR_GLASS_CRAG,
-		"Daemonscar" = SKIN_COLOR_DAEMONSCAR
+		"Daemonscar" = SKIN_COLOR_DAEMONSCAR,
+		"Stoneground" = SKIN_COLOR_STONEGROUND,
 	)
 
 /datum/species/halforc/get_hairc_list()
