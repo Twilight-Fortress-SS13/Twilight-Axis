@@ -265,30 +265,30 @@
 	)
 
 /datum/action/cooldown/spell/undivided/undivided_spellpack/cast(atom/cast_on)
-    if(choosing_bundle) //TA EDIT START
-        return FALSE
+	if(choosing_bundle) //TA EDIT START
+		return FALSE
 
-    . = ..()
-    choosing_bundle = TRUE
+	. = ..()
+	choosing_bundle = TRUE
 
-    var/choice = chosen_bundle
-    if(!chosen_bundle)
-        choice = alert(owner, "What type of miracles did the Divines bless you with?", "CHOOSE PATH", "Generalist", "Acolyte", "Templar")
-        chosen_bundle = choice
+	var/choice = chosen_bundle
+	if(!chosen_bundle)
+		choice = alert(owner, "What type of miracles did the Divines bless you with?", "CHOOSE PATH", "Generalist", "Acolyte", "Templar")
+		chosen_bundle = choice
 
-    switch(choice)
-        if("Generalist")
-            add_spells(owner, miracle_generalist_bundle, choice_count = 3)
-        if("Acolyte")
-            add_spells(owner, miracle_acolyte_bundle, choice_count = 2)
-        if("Templar")
-            add_spells(owner, miracle_templar_bundle, choice_count = 2)
-        else
-            choosing_bundle = FALSE
-            return FALSE
+	switch(choice)
+		if("Generalist")
+			add_spells(owner, miracle_generalist_bundle, choice_count = 3)
+		if("Acolyte")
+			add_spells(owner, miracle_acolyte_bundle, choice_count = 2)
+		if("Templar")
+			add_spells(owner, miracle_templar_bundle, choice_count = 2)
+		else
+			choosing_bundle = FALSE
+			return FALSE
 
-    owner?.mind?.RemoveSpell(src.type)
-    return TRUE			//TA EDIT END
+	owner?.mind?.RemoveSpell(src.type)
+	return TRUE			//TA EDIT END
 
 /datum/action/cooldown/spell/undivided/undivided_spellpack/proc/add_spells(mob/owner, list/spells, choice_count = 1, grant_all = FALSE)
 	for(var/spell_type in spells)
